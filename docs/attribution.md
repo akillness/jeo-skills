@@ -137,6 +137,14 @@ The `rete` skill is original source-pinned operator documentation; it bundles no
 
 The `ephyra` skill is original source-pinned operator documentation for Datadog Systems Research's agentic property-based testing and inductive generator synthesis framework; it bundles no upstream crates, binaries, or artifacts and records audited commit/file hashes in `.agent-skills/ephyra/references/source.json`.
 
+## Enterprise cross-repository code understanding operators
+
+| Component | Source | License |
+|-----------|--------|---------|
+| `codekb` | [awslabs/codekb @ a3cebdf](https://github.com/awslabs/codekb/tree/a3cebdfcd7b8378a1595299ec49017e676711f83) | Apache-2.0 |
+
+The `codekb` skill is original source-pinned operator documentation for AWS Labs' enterprise cross-repository code understanding and autonomous software factory platform; it bundles no upstream binaries, Docker images, or external codebases and records audited commit/file hashes in `.agent-skills/codekb/references/source.json`.
+
 ## Trending GitHub AI & agent operators
 
 | Component | Source | License |

@@ -4155,6 +4155,20 @@ What catalog install does vs what remains gated:
 - Do not mutate host workspace `Cargo.toml` manifests without user approval; prefer isolated test crates or submodules.
 - Fuzzing loops must be bounded and isolated from destructive system calls or unbounded network egress.
 
+### CodeKB enterprise cross-repository code understanding operator (on demand)
+
+Install only if you need cross-repository code understanding, semantic component discovery, or autonomous agent grounding across enterprise codebases (`awslabs/codekb`, pinned commit `a3cebdfcd7b8378a1595299ec49017e676711f83`, Apache-2.0):
+
+```bash
+python3 "$SKILLS_ROOT/jeo-skill/scripts/jeo-skill.py" install codekb --global --dry-run
+python3 "$SKILLS_ROOT/codekb/scripts/preflight.py" --json
+```
+
+What catalog install does vs what remains gated:
+- Installing `codekb` copies only `SKILL.md`, `SKILL.toon`, `references/upstream.md`, `references/source.json`, `evals/evals.json`, and the offline `scripts/preflight.py` checker — it does not clone target repositories, launch Docker services, or deploy AWS ECS infrastructure.
+- Model Context Protocol (MCP) Streamable HTTP endpoint (`/mcp/mcp`) requires local backend startup (`uv run`) or remote connection to an authorized deployment.
+- Gate mass multi-repository branch modification or automated pull request submission with explicit user confirmation.
+
 ### Trending GitHub AI & Agent Operators (On-Demand, 10 Curated Repositories)
 
 The `trending-github-ai` bundle collects 10 high-impact open-source AI and agent tools from trending GitHub repositories across game generation, assembly bare-metal inference, security scanning, interactive diagrams, hardware upscaling, complexity proofs, multi-provider routing, sales prospecting, local media creation, and robotics:

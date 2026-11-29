@@ -1,7 +1,7 @@
 {
   "version": "2.1.0",
   "generated": "2026-10-21",
-  "skill_count": 509,
+  "skill_count": 510,
   "taxonomy": {
     "web": {
       "subcategories": [
@@ -521,7 +521,8 @@
       "mobile-agent-testers",
       "serena",
       "llm-asm",
-      "ephyra"
+      "ephyra",
+      "codekb"
     ],
     "research": [
       "academic-research",
@@ -1166,7 +1167,8 @@
       "code-navigation": [
         "codebase-search",
         "codebase-memory-mcp",
-        "serena"
+        "serena",
+        "codekb"
       ]
     },
     "research": {
@@ -17977,6 +17979,23 @@
         "coverage-guided",
         "rust",
         "fuzzing"
+      ]
+    },
+    {
+      "name": "codekb",
+      "category": "engineering",
+      "subcategory": "code-navigation",
+      "description": "Operate awslabs/codekb, an enterprise cross-repository code understanding and autonomous software factory platform by AWS Labs. Use when discovering relevant repositories for a task, performing architectural impact analysis, tracing cross-service dependency graphs, or connecting LLM coding agents via Model Context Protocol (MCP Streamable HTTP /mcp/mcp). Do not use for single-file syntax linting (route to code-quality) or basic grep search. Triggers on: codekb, code understanding, cross repository search, aws codekb, awslabs/codekb, enterprise code graph, autonomous software factory.",
+      "interface": "cli",
+      "path": "codekb/SKILL.md",
+      "tags": [
+        "codekb",
+        "code-understanding",
+        "cross-repository",
+        "aws-labs",
+        "mcp-server",
+        "brownfield-development",
+        "impact-analysis"
       ]
     }
   ]

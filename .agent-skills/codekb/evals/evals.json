@@ -1,0 +1,23 @@
+{
+  "skill_name": "codekb",
+  "evals": [
+    {
+      "id": "codekb-mcp-configuration",
+      "prompt": "How do I connect my AI coding assistant to a local CodeKB instance via MCP?",
+      "expected_outcome": "Explains adding CodeKB to the MCP client configuration using the Streamable HTTP transport endpoint at http://localhost:8000/mcp/mcp.",
+      "assertions": [
+        "specifies Streamable HTTP endpoint URL /mcp/mcp",
+        "explains client MCP JSON configuration format"
+      ]
+    },
+    {
+      "id": "codekb-cross-repo-discovery",
+      "prompt": "How does CodeKB help an agent identify which repositories need changes when updating an enterprise payment contract?",
+      "expected_outcome": "Details using get_component_from_description and dependency traversal tools to discover affected services across the organization.",
+      "assertions": [
+        "identifies semantic component discovery tool",
+        "explains dependency and dependent mapping across repositories"
+      ]
+    }
+  ]
+}

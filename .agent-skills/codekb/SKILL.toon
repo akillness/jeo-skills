@@ -1,0 +1,9 @@
+name: codekb
+category: engineering
+subcategory: code-navigation
+interface: cli
+license: Apache-2.0
+tools: python3,uv
+triggers: codekb,code-understanding,cross-repository,aws-codekb,software-factory
+source: https://github.com/awslabs/codekb
+commit: a3cebdf

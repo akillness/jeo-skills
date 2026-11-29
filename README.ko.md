@@ -369,7 +369,7 @@ node ~/.agents/jev/jev-harness.mjs \
 
 ## 📚 스킬 목록
 
-> `.agent-skills/skills.json`에서 생성 · 509개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
+> `.agent-skills/skills.json`에서 생성 · 510개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
 
 ### 🌐 웹 (78개)
 
@@ -793,9 +793,9 @@ node ~/.agents/jev/jev-harness.mjs \
 
 </details>
 
-### 🧰 엔지니어링 (31개)
+### 🧰 엔지니어링 (32개)
 
-하위 분류: `code-quality` (14), `testing` (5), `architecture` (7), `documentation` (2), `code-navigation` (3)
+하위 분류: `code-quality` (14), `testing` (5), `architecture` (7), `documentation` (2), `code-navigation` (4)
 
 <details>
 <summary>스킬 보기</summary>
@@ -833,6 +833,7 @@ node ~/.agents/jev/jev-harness.mjs \
 | `serena` |
 | `llm-asm` |
 | `ephyra` |
+| `codekb` |
 
 </details>
 

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "skill": "codekb",
+  "repository": "awslabs/codekb",
+  "commit": "a3cebdfcd7b8378a1595299ec49017e676711f83",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "36cb69c8780bd0f1f54069341593be1b123797332b1f8a7d2e24b9b82755aa4c",
+      "url": "https://github.com/awslabs/codekb/blob/a3cebdfcd7b8378a1595299ec49017e676711f83/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+      "url": "https://github.com/awslabs/codekb/blob/a3cebdfcd7b8378a1595299ec49017e676711f83/LICENSE"
+    },
+    {
+      "path": "NOTICE",
+      "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
+      "url": "https://github.com/awslabs/codekb/blob/a3cebdfcd7b8378a1595299ec49017e676711f83/NOTICE"
+    },
+    {
+      "path": "backend/pyproject.toml",
+      "sha256": "7c15734c31a89b3a88868390ed23d1bae1e7648c70ad8f11040a495f84793394",
+      "url": "https://github.com/awslabs/codekb/blob/a3cebdfcd7b8378a1595299ec49017e676711f83/backend/pyproject.toml"
+    },
+    {
+      "path": "docs/mcp.md",
+      "sha256": "3ca1974ef45d975a63a1bd9e5b57b501cf28bd86bd9fdcca599008fb855d50c0",
+      "url": "https://github.com/awslabs/codekb/blob/a3cebdfcd7b8378a1595299ec49017e676711f83/docs/mcp.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    },
+    {
+      "name": "uv"
+    }
+  ]
+}
