@@ -1,0 +1,24 @@
+{
+  "skill_name": "ephyra",
+  "evals": [
+    {
+      "id": "ephyra-property-oracle",
+      "prompt": "How do I formulate a round-trip property test with Ephyra for a custom binary serializer in Rust?",
+      "expected_outcome": "Explains defining a property function with decode(encode(x)) == x, setting up Ephyra test attributes, and inductive generator synthesis.",
+      "assertions": [
+        "uses #[ephyra::test] attribute syntax",
+        "formulates decode(encode(val)) == val invariant",
+        "explains coverage-guided generator optimization"
+      ]
+    },
+    {
+      "id": "ephyra-non-rust-system",
+      "prompt": "Can Ephyra test a non-Rust system such as an embedded SQLite database or C CLI tool?",
+      "expected_outcome": "Explains writing a Rust driver harness that wraps the C/SQLite API or executes commands, maintaining property invariants across inputs.",
+      "assertions": [
+        "describes Rust driver harness architecture for external systems",
+        "identifies crash, hang, and state invariant oracles"
+      ]
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "version": "2.1.0",
   "generated": "2026-10-21",
-  "skill_count": 508,
+  "skill_count": 509,
   "taxonomy": {
     "web": {
       "subcategories": [
@@ -520,7 +520,8 @@
       "fast-anything",
       "mobile-agent-testers",
       "serena",
-      "llm-asm"
+      "llm-asm",
+      "ephyra"
     ],
     "research": [
       "academic-research",
@@ -1146,7 +1147,8 @@
         "scaffold-exercises",
         "tdd",
         "testing-strategies",
-        "mobile-agent-testers"
+        "mobile-agent-testers",
+        "ephyra"
       ],
       "architecture": [
         "improve-codebase-architecture",
@@ -17958,6 +17960,23 @@
         "discord-bot",
         "chat-control",
         "agent-dispatch"
+      ]
+    },
+    {
+      "name": "ephyra",
+      "category": "engineering",
+      "subcategory": "testing",
+      "description": "Operate datadog-labs/ephyra, an agentic property-based testing and inductive generator synthesis framework by Datadog Systems Research. Use when specifying mathematical invariants, coverage-guided hill-climbing generator optimization, differential fuzzing, or triage of deep state edge cases across Rust, SQLite, PostgreSQL, and distributed database systems. Do not use for basic unit test scaffolding (route to testing) or pure browser UI interactions. Triggers on: ephyra, property-based testing, agentic testing, datadog ephyra, inductive test generator, coverage guided property test, datadog-labs/ephyra.",
+      "interface": "cli",
+      "path": "ephyra/SKILL.md",
+      "tags": [
+        "ephyra",
+        "property-based-testing",
+        "datadog",
+        "agentic-testing",
+        "coverage-guided",
+        "rust",
+        "fuzzing"
       ]
     }
   ]

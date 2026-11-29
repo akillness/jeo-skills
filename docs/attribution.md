@@ -129,6 +129,14 @@ These thirteen guides join six pre-existing catalog operators (`rtk`, `context-m
 
 The `rete` skill is original source-pinned operator documentation; it bundles no upstream crates, binaries, WASM artifacts, or MCP extensions and records audited commit/file hashes in `.agent-skills/rete/references/source.json`.
 
+## Agentic property-based testing operators
+
+| Component | Source | License |
+|-----------|--------|---------|
+| `ephyra` | [datadog-labs/ephyra @ e80b0ca](https://github.com/datadog-labs/ephyra/tree/e80b0cafb23432b3f4952424c3627fe2b4538436) | MIT |
+
+The `ephyra` skill is original source-pinned operator documentation for Datadog Systems Research's agentic property-based testing and inductive generator synthesis framework; it bundles no upstream crates, binaries, or artifacts and records audited commit/file hashes in `.agent-skills/ephyra/references/source.json`.
+
 ## Trending GitHub AI & agent operators
 
 | Component | Source | License |

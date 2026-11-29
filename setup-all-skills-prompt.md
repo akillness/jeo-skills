@@ -4141,6 +4141,20 @@ What catalog install does vs what remains gated:
 - Never send private `.rete` files or confidential RDF text to the hosted Hugging Face MCP (`https://katospiegel-rete.hf.space/mcp/`); use local `rete.mcpb` or explicit approval before running `rete serve`, editing S3/R2 CORS headers, or mutating `.rete` files with `rete recard --in-place`.
 
 
+### Ephyra agentic property-based testing operator (on demand)
+
+Install only if you need property-based testing, inductive generator optimization, or coverage-guided fuzzing for coding agents (`datadog-labs/ephyra`, pinned commit `e80b0cafb23432b3f4952424c3627fe2b4538436`, MIT):
+
+```bash
+python3 "$SKILLS_ROOT/jeo-skill/scripts/jeo-skill.py" install ephyra --global --dry-run
+python3 "$SKILLS_ROOT/ephyra/scripts/preflight.py" --json
+```
+
+What catalog install does vs what remains gated:
+- Installing `ephyra` copies only `SKILL.md`, `SKILL.toon`, `references/upstream.md`, `references/source.json`, `evals/evals.json`, and the offline `scripts/preflight.py` checker — it does not install `cargo`, `ephyra-cli`, or external LLVM coverage tooling.
+- Do not mutate host workspace `Cargo.toml` manifests without user approval; prefer isolated test crates or submodules.
+- Fuzzing loops must be bounded and isolated from destructive system calls or unbounded network egress.
+
 ### Trending GitHub AI & Agent Operators (On-Demand, 10 Curated Repositories)
 
 The `trending-github-ai` bundle collects 10 high-impact open-source AI and agent tools from trending GitHub repositories across game generation, assembly bare-metal inference, security scanning, interactive diagrams, hardware upscaling, complexity proofs, multi-provider routing, sales prospecting, local media creation, and robotics:

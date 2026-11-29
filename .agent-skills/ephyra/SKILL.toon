@@ -1,0 +1,9 @@
+name: ephyra
+category: engineering
+subcategory: testing
+interface: cli
+license: MIT
+tools: python3,cargo
+triggers: ephyra,property-based-testing,agentic-testing,datadog-ephyra,inductive-generator
+source: https://github.com/datadog-labs/ephyra
+commit: e80b0ca

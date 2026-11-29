@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "skill": "ephyra",
+  "repository": "datadog-labs/ephyra",
+  "commit": "e80b0cafb23432b3f4952424c3627fe2b4538436",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "f93e82111523e29a8b31ce61b694bada99fbef2aff7e324377f46f8260ccd02a",
+      "url": "https://github.com/datadog-labs/ephyra/blob/e80b0cafb23432b3f4952424c3627fe2b4538436/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "1339eedb15d8ab7927e011b28d8102a461bae25ca36a0c3489d0916e43650fb1",
+      "url": "https://github.com/datadog-labs/ephyra/blob/e80b0cafb23432b3f4952424c3627fe2b4538436/LICENSE"
+    },
+    {
+      "path": "Cargo.toml",
+      "sha256": "b1bd7f883049beb4c03f4d770ba79c3e8e67d892a5fb940c230c24f6c9439a45",
+      "url": "https://github.com/datadog-labs/ephyra/blob/e80b0cafb23432b3f4952424c3627fe2b4538436/Cargo.toml"
+    },
+    {
+      "path": "API.md",
+      "sha256": "d177dc123eea56b8b67376652029e7df2f65fffc2b0b2b8ef742dd32a33ac2d2",
+      "url": "https://github.com/datadog-labs/ephyra/blob/e80b0cafb23432b3f4952424c3627fe2b4538436/API.md"
+    },
+    {
+      "path": "STARTUP.md",
+      "sha256": "8fa5039351721e7f1f6e20e127ed41e18fc3b04bb72616cc3c12c72c86517e5a",
+      "url": "https://github.com/datadog-labs/ephyra/blob/e80b0cafb23432b3f4952424c3627fe2b4538436/STARTUP.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    },
+    {
+      "name": "cargo"
+    }
+  ]
+}
