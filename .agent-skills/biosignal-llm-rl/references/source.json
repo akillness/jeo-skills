@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "skill": "biosignal-llm-rl",
+  "repository": "brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning",
+  "commit": "e7890b441cced4b923e2acba20e1b61e56d363d5",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "50962f23341f1532d0942e0dbf3409e8526f38ae0d5d6f768beccf3d7a842cdb",
+      "url": "https://github.com/brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning/blob/e7890b441cced4b923e2acba20e1b61e56d363d5/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "768f66a5833ce49c7213d73b1735ebb1aac415056bbdab99cb5f2fb3014e0a50",
+      "url": "https://github.com/brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning/blob/e7890b441cced4b923e2acba20e1b61e56d363d5/LICENSE"
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "eff168d8f3b1bb12541eb80643a5ff7c5dd046c8f52f537ec7ee633f357d9d0e",
+      "url": "https://github.com/brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning/blob/e7890b441cced4b923e2acba20e1b61e56d363d5/pyproject.toml"
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    }
+  ]
+}

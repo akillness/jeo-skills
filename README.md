@@ -364,7 +364,7 @@ node ~/.agents/jev/jev-harness.mjs --profile "${JEV_PROFILE:?Select the current 
 
 ## 📚 Skills List
 
-> Generated from `.agent-skills/skills.json` · 498 skills · expand a category to see its skills.
+> Generated from `.agent-skills/skills.json` · 508 skills · expand a category to see its skills.
 
 ### 🌐 Web (78)
 
@@ -456,9 +456,9 @@ Subcategories: `frontend` (16), `backend` (3), `design` (17), `api` (2), `auth` 
 
 </details>
 
-### 🏗 Infrastructure (23)
+### 🏗 Infrastructure (24)
 
-Subcategories: `deployment` (2), `environment` (2), `observability` (4), `security` (5), `cloud-data` (9), `automation` (0), `tooling` (1)
+Subcategories: `deployment` (2), `environment` (2), `observability` (4), `security` (6), `cloud-data` (9), `automation` (0), `tooling` (1)
 
 <details>
 <summary>Show Infrastructure skills</summary>
@@ -488,6 +488,7 @@ Subcategories: `deployment` (2), `environment` (2), `observability` (4), `securi
 | `artex` |
 | `rete` |
 | `safe-anything` |
+| `gguf-radar` |
 
 </details>
 
@@ -559,9 +560,9 @@ Subcategories: `client` (10), `web` (5), `server` (1), `design-ui` (7), `audio` 
 
 </details>
 
-### 🎬 Creative Media (45)
+### 🎬 Creative Media (48)
 
-Subcategories: `image` (11), `video` (19), `motion` (2), `audio` (2), `presentation` (1), `diagram` (3), `design` (5), `capture` (0), `storytelling` (2)
+Subcategories: `image` (11), `video` (22), `motion` (2), `audio` (2), `presentation` (1), `diagram` (3), `design` (5), `capture` (0), `storytelling` (2)
 
 <details>
 <summary>Show Creative Media skills</summary>
@@ -613,6 +614,9 @@ Subcategories: `image` (11), `video` (19), `motion` (2), `audio` (2), `presentat
 | `inkworks` |
 | `waifu2x-vulkan` |
 | `h3-creator-studio` |
+| `captae` |
+| `agentnative-v2` |
+| `video-watermark-remover` |
 
 </details>
 
@@ -679,9 +683,9 @@ Subcategories: `developer-cli` (12), `ai-cli` (21), `media-cli` (1), `automation
 
 </details>
 
-### 🤖 AI & Agents (90)
+### 🤖 AI & Agents (93)
 
-Subcategories: `orchestration` (25), `agent-frameworks` (23), `skill-authoring` (6), `evaluation` (10), `memory` (8), `planning-review` (13), `discovery` (3), `prompting` (2)
+Subcategories: `orchestration` (27), `agent-frameworks` (24), `skill-authoring` (6), `evaluation` (10), `memory` (8), `planning-review` (13), `discovery` (3), `prompting` (2)
 
 <details>
 <summary>Show AI &amp; Agents skills</summary>
@@ -778,6 +782,9 @@ Subcategories: `orchestration` (25), `agent-frameworks` (23), `skill-authoring` 
 | `wshobson-agents` |
 | `freellm-router` |
 | `rollerskate-robot` |
+| `gemini-trading-agents` |
+| `crypto-ai-trading-bot` |
+| `rpocket-agentower` |
 
 </details>
 
@@ -823,9 +830,9 @@ Subcategories: `code-quality` (14), `testing` (4), `architecture` (7), `document
 
 </details>
 
-### 🔭 Research & Analysis (20)
+### 🔭 Research & Analysis (23)
 
-Subcategories: `academic` (4), `web-research` (5), `data-analysis` (2), `experimentation` (3), `benchmarking` (2), `intelligence` (4)
+Subcategories: `academic` (5), `web-research` (5), `data-analysis` (3), `experimentation` (4), `benchmarking` (2), `intelligence` (4)
 
 <details>
 <summary>Show Research &amp; Analysis skills</summary>
@@ -852,6 +859,9 @@ Subcategories: `academic` (4), `web-research` (5), `data-analysis` (2), `experim
 | `last30days` |
 | `opencompass` |
 | `pequalnp-proofs` |
+| `biosignal-llm-rl` |
+| `aigc-paper-rewrite` |
+| `smartgrow-plant-monitor` |
 
 </details>
 

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "skill": "gemini-trading-agents",
+  "repository": "51bodila/Gemini-TradingAgents",
+  "commit": "63e28ef906c538c1cabde4e9fad2c2c5f6c0b3bf",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "7de2463a540f012c8357e799710f0d8aa458c49fd37a5a62eb13f91c70314ce7",
+      "url": "https://github.com/51bodila/Gemini-TradingAgents/blob/63e28ef906c538c1cabde4e9fad2c2c5f6c0b3bf/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "5f6269681896d1f7ac7989b4ed4bd9bcb0f926971ee4ac3da870249003cd4c64",
+      "url": "https://github.com/51bodila/Gemini-TradingAgents/blob/63e28ef906c538c1cabde4e9fad2c2c5f6c0b3bf/LICENSE"
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "0137db8a08ad1da49ef0dfd2df85c5077bffff897daaea7228c3d6b3ad407f17",
+      "url": "https://github.com/51bodila/Gemini-TradingAgents/blob/63e28ef906c538c1cabde4e9fad2c2c5f6c0b3bf/pyproject.toml"
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    },
+    {
+      "name": "uv"
+    }
+  ]
+}

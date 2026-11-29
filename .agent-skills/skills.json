@@ -1,7 +1,7 @@
 {
   "version": "2.1.0",
   "generated": "2026-10-21",
-  "skill_count": 498,
+  "skill_count": 508,
   "taxonomy": {
     "web": {
       "subcategories": [
@@ -231,7 +231,8 @@
       "langfuse",
       "artex",
       "rete",
-      "safe-anything"
+      "safe-anything",
+      "gguf-radar"
     ],
     "game": [
       "implement-fog-of-war",
@@ -336,7 +337,10 @@
       "3dviz-pro-max",
       "inkworks",
       "waifu2x-vulkan",
-      "h3-creator-studio"
+      "h3-creator-studio",
+      "captae",
+      "agentnative-v2",
+      "video-watermark-remover"
     ],
     "cli-tools": [
       "context7",
@@ -481,7 +485,10 @@
       "official-agent-skills",
       "wshobson-agents",
       "freellm-router",
-      "rollerskate-robot"
+      "rollerskate-robot",
+      "gemini-trading-agents",
+      "crypto-ai-trading-bot",
+      "rpocket-agentower"
     ],
     "engineering": [
       "audit-reference-originality",
@@ -535,7 +542,10 @@
       "new-term-radar",
       "last30days",
       "opencompass",
-      "pequalnp-proofs"
+      "pequalnp-proofs",
+      "biosignal-llm-rl",
+      "aigc-paper-rewrite",
+      "smartgrow-plant-monitor"
     ],
     "business": [
       "marketing-automation",
@@ -770,7 +780,8 @@
         "strix",
         "zurp",
         "artex",
-        "safe-anything"
+        "safe-anything",
+        "gguf-radar"
       ],
       "cloud-data": [
         "firebase-cli",
@@ -904,7 +915,10 @@
         "autoclip",
         "moneyprinter-turbo",
         "opencreator",
-        "h3-creator-studio"
+        "h3-creator-studio",
+        "captae",
+        "agentnative-v2",
+        "video-watermark-remover"
       ],
       "motion": [
         "video-motion-previs",
@@ -1026,7 +1040,9 @@
         "superpowers",
         "gstack",
         "wshobson-agents",
-        "freellm-router"
+        "freellm-router",
+        "gemini-trading-agents",
+        "rpocket-agentower"
       ],
       "agent-frameworks": [
         "microsoft-agent-framework",
@@ -1051,7 +1067,8 @@
         "agent-s",
         "kagent",
         "fastmcp",
-        "rollerskate-robot"
+        "rollerskate-robot",
+        "crypto-ai-trading-bot"
       ],
       "skill-authoring": [
         "article-prompts-to-skills",
@@ -1155,7 +1172,8 @@
         "academic-research",
         "research-paper-writing",
         "scientific-agent-skills",
-        "pequalnp-proofs"
+        "pequalnp-proofs",
+        "aigc-paper-rewrite"
       ],
       "web-research": [
         "deep-research",
@@ -1166,12 +1184,14 @@
       ],
       "data-analysis": [
         "data-analysis",
-        "pattern-detection"
+        "pattern-detection",
+        "smartgrow-plant-monitor"
       ],
       "experimentation": [
         "autoresearch",
         "fineenvs",
-        "minimind"
+        "minimind",
+        "biosignal-llm-rl"
       ],
       "benchmarking": [
         "scientific-llm-benchmarks",
@@ -1505,6 +1525,18 @@
       "garimpo",
       "h3-creator-studio",
       "rollerskate-robot"
+    ],
+    "emerging-ai-apps": [
+      "captae",
+      "agentnative-v2",
+      "gemini-trading-agents",
+      "biosignal-llm-rl",
+      "aigc-paper-rewrite",
+      "gguf-radar",
+      "video-watermark-remover",
+      "smartgrow-plant-monitor",
+      "crypto-ai-trading-bot",
+      "rpocket-agentower"
     ]
   },
   "retired_skills": {
@@ -17774,6 +17806,158 @@
         "reinforcement-learning",
         "esp32",
         "physical-agent"
+      ]
+    },
+    {
+      "name": "captae",
+      "category": "creative-media",
+      "subcategory": "video",
+      "description": "Operate sol1560/Captae, a cross-platform local media downloader and library manager for macOS, Windows, and Linux with browser extension integration. Use when organizing video downloads, indexing local collections, converting streaming media, or configuring yt-dlp/ffmpeg backend pipelines. Do not use for general video editing (route to media-video) or cloud video hosting (route to cloud-data). Triggers on: captae, media downloader, video library, local media library, stream downloader, sol1560/captae.",
+      "interface": "cli",
+      "path": "captae/SKILL.md",
+      "tags": [
+        "captae",
+        "media-downloader",
+        "video-library",
+        "desktop-app",
+        "yt-dlp",
+        "ffmpeg"
+      ]
+    },
+    {
+      "name": "agentnative-v2",
+      "category": "creative-media",
+      "subcategory": "video",
+      "description": "Operate agentnativeinc/v2, a specialized version control and diffing system for video projects created with coding agents. Use when branching video timelines, tracking asset variations across iterations, hashing render outputs, or synchronizing prompt-driven video assets. Do not use for generic text git tracking (route to git) or video playback engines. Triggers on: agentnative, video vcs, video version control, agent video project, agentnativeinc/v2.",
+      "interface": "cli",
+      "path": "agentnative-v2/SKILL.md",
+      "tags": [
+        "agentnative",
+        "video-vcs",
+        "agent-video",
+        "version-control",
+        "video-projects"
+      ]
+    },
+    {
+      "name": "gemini-trading-agents",
+      "category": "ai-agents",
+      "subcategory": "orchestration",
+      "description": "Operate 51bodila/Gemini-TradingAgents, a multi-agent financial analysis and algorithmic trading framework powered by Google Gemini. Use when orchestrating market sentiment agents, technical analysis workers, risk assessment roles, and automated portfolio rebalancing simulations. Do not use for live brokerage execution without confirmed paper trading (route to crypto-trading or live brokerage API). Triggers on: gemini trading agents, trading agents, market sentiment agent, gemini finance, 51bodila/gemini-tradingagents.",
+      "interface": "cli",
+      "path": "gemini-trading-agents/SKILL.md",
+      "tags": [
+        "gemini",
+        "trading-agents",
+        "financial-analysis",
+        "market-signals",
+        "multi-agent-trading"
+      ]
+    },
+    {
+      "name": "biosignal-llm-rl",
+      "category": "research",
+      "subcategory": "experimentation",
+      "description": "Operate brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning, an experimental research framework for biosignal-guided reinforcement learning in LLM agents using organoid neural recordings and EEG feedback loops. Use when preprocessing neural signal arrays, computing reward shaping from biological data, or fine-tuning language models with neuro-feedback. Do not use for clinical medical diagnostics. Triggers on: biosignal llm rl, organoid rl, eeg llm, neural feedback rl, brainintelli.",
+      "interface": "cli",
+      "path": "biosignal-llm-rl/SKILL.md",
+      "tags": [
+        "biosignal",
+        "eeg",
+        "organoid-intelligence",
+        "reinforcement-learning",
+        "llm-alignment"
+      ]
+    },
+    {
+      "name": "aigc-paper-rewrite",
+      "category": "research",
+      "subcategory": "academic",
+      "description": "Operate vanh83ec-sys/aigc-paper-rewrite, an academic paper semantic polishing and AIGC detector score optimization toolkit for research articles. Use when identifying high-perplexity paragraphs, performing semantic restructuring to reduce automated AI detection signatures, and polishing academic prose across Chinese/English academic standards. Do not use for academic fraud or plagiarized text fabrication. Triggers on: aigc paper rewrite, paper rewrite, reduce ai detection, academic polishing, vanh83ec-sys.",
+      "interface": "cli",
+      "path": "aigc-paper-rewrite/SKILL.md",
+      "tags": [
+        "aigc-detection",
+        "paper-rewrite",
+        "academic-polishing",
+        "semantic-rewriting",
+        "cnki-vip"
+      ]
+    },
+    {
+      "name": "gguf-radar",
+      "category": "infrastructure",
+      "subcategory": "security",
+      "description": "Operate Root0ne/gguf-radar, a static analyzer and security auditing tool for GGUF model files that inspects metadata, chat templates, and tensor layouts for hidden malware, payload injections, and poisoned system prompts without loading model weights into memory. Use when vetting downloaded GGUF weights, auditing HuggingFace model artifacts, or validating Jinja chat templates. Do not use for runtime inference (route to ollama or llama.cpp). Triggers on: gguf-radar, gguf security, poisoned chat template, model malware check, Root0ne/gguf-radar.",
+      "interface": "cli",
+      "path": "gguf-radar/SKILL.md",
+      "tags": [
+        "gguf",
+        "model-security",
+        "malware-detection",
+        "chat-template-audit",
+        "llm-supply-chain"
+      ]
+    },
+    {
+      "name": "video-watermark-remover",
+      "category": "creative-media",
+      "subcategory": "video",
+      "description": "Operate xuliang2024/video-watermark-remover, an AI-powered video watermark and hardcoded subtitle removal pipeline using spatial-temporal inpainting models and FFmpeg. Use when erasing fixed or floating logos, removing burned-in subtitles, or cleaning video backgrounds. Do not use for copyright infringement or illicit asset scrubbing. Triggers on: video watermark remover, subtitle remover, watermark inpainting, clean video logo, xuliang2024.",
+      "interface": "cli",
+      "path": "video-watermark-remover/SKILL.md",
+      "tags": [
+        "video-watermark",
+        "subtitle-remover",
+        "deep-learning-inpainting",
+        "video-cleaning",
+        "ffmpeg"
+      ]
+    },
+    {
+      "name": "smartgrow-plant-monitor",
+      "category": "research",
+      "subcategory": "data-analysis",
+      "description": "Operate LucasValimPereira/smartgrow-ai-plant-monitor, an AI-based desktop monitoring and computer vision system for tracking plant growth, leaf health, and environmental conditions. Use when analyzing time-lapse plant photography, detecting chlorosis or wilting symptoms, and logging growth metrics. Do not use for automated pesticide dispensing or industrial greenhouse HVAC control. Triggers on: smartgrow, plant monitor, ai plant health, leaf disease detection, LucasValimPereira.",
+      "interface": "cli",
+      "path": "smartgrow-plant-monitor/SKILL.md",
+      "tags": [
+        "smartgrow",
+        "plant-monitor",
+        "computer-vision",
+        "agritech",
+        "iot-camera"
+      ]
+    },
+    {
+      "name": "crypto-ai-trading-bot",
+      "category": "ai-agents",
+      "subcategory": "agent-frameworks",
+      "description": "Operate Agenord/crypto-ai-trading-bot, a community-driven cryptocurrency algorithmic trading bot featuring real-time market data analysis, technical indicators, and automated portfolio rebalancing. Use when backtesting trading strategies across historical orderbooks, simulating risk-parity allocations, or configuring exchange API connectors. Do not use for live leverage trading without extensive dry-run verification. Triggers on: crypto ai trading bot, crypto trading bot, ccxt bot, algorithmic crypto, Agenord.",
+      "interface": "cli",
+      "path": "crypto-ai-trading-bot/SKILL.md",
+      "tags": [
+        "crypto-trading",
+        "ai-trading-bot",
+        "ccxt",
+        "portfolio-management",
+        "algorithmic-trading"
+      ]
+    },
+    {
+      "name": "rpocket-agentower",
+      "category": "ai-agents",
+      "subcategory": "orchestration",
+      "description": "Operate mddark826/rpocket-agentower, a community-driven control bot and dispatch gateway for managing autonomous agents across Telegram and Discord chat interfaces. Use when bridging chat commands to coding agents, routing inbound user requests to specialized worker bots, or streaming agent execution logs into chat channels. Do not use for automated spam or unmonitored mass messaging. Triggers on: rpocket, agentower, chat control bot, telegram agent bot, discord agent dispatcher, mddark826.",
+      "interface": "cli",
+      "path": "rpocket-agentower/SKILL.md",
+      "tags": [
+        "rpocket",
+        "agentower",
+        "telegram-bot",
+        "discord-bot",
+        "chat-control",
+        "agent-dispatch"
       ]
     }
   ]

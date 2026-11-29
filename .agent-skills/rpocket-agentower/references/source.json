@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "skill": "rpocket-agentower",
+  "repository": "mddark826/rpocket-agentower",
+  "commit": "bbf39f5089a714e632dd5738cc41a83542f95f25",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "dd1467ea18b3a0e1eb77d24c74d0a59ee281880ac3373d953d8097a45c2bce44",
+      "url": "https://github.com/mddark826/rpocket-agentower/blob/bbf39f5089a714e632dd5738cc41a83542f95f25/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "a11a593a8e09b9a441c7e694806be5f1c0e9c624ab30f34694edd2f86c4f1d6e",
+      "url": "https://github.com/mddark826/rpocket-agentower/blob/bbf39f5089a714e632dd5738cc41a83542f95f25/LICENSE"
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    },
+    {
+      "name": "node"
+    }
+  ]
+}

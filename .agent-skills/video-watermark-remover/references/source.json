@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "skill": "video-watermark-remover",
+  "repository": "xuliang2024/video-watermark-remover",
+  "commit": "ff80d518c175d92fe1e600b0d38645776eab61a5",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "b6142a5a8ab190779cd5a6efd2f2b357a14cea689a7f31dc98eee6a3b9503dc5",
+      "url": "https://github.com/xuliang2024/video-watermark-remover/blob/ff80d518c175d92fe1e600b0d38645776eab61a5/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "87b969ab5d79095d9fcc059abfa75fdc0b87e24f1f8fa8259e2797345e5058cd",
+      "url": "https://github.com/xuliang2024/video-watermark-remover/blob/ff80d518c175d92fe1e600b0d38645776eab61a5/LICENSE"
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    },
+    {
+      "name": "ffmpeg"
+    }
+  ]
+}

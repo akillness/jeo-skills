@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "skill": "captae",
+  "repository": "sol1560/Captae",
+  "commit": "aa60a59af2c083d2f1b176f7d8ef7e244a255f28",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "0e8ab5aab3470be7ce1848b24a840a8ae224c740b2c05f3ca8271fa315b80451",
+      "url": "https://github.com/sol1560/Captae/blob/aa60a59af2c083d2f1b176f7d8ef7e244a255f28/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
+      "url": "https://github.com/sol1560/Captae/blob/aa60a59af2c083d2f1b176f7d8ef7e244a255f28/LICENSE"
+    },
+    {
+      "path": "Cargo.toml",
+      "sha256": "989ed6baed00101926db29df6eb99fc6771f9dc5224a7c26585bbdae07c2dab7",
+      "url": "https://github.com/sol1560/Captae/blob/aa60a59af2c083d2f1b176f7d8ef7e244a255f28/Cargo.toml"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "dd25889f513248a2f35d5f0d44744d022b04d0da45e3cad475d7a1426a282cbd",
+      "url": "https://github.com/sol1560/Captae/blob/aa60a59af2c083d2f1b176f7d8ef7e244a255f28/AGENTS.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    },
+    {
+      "name": "cargo"
+    },
+    {
+      "name": "ffmpeg"
+    }
+  ]
+}

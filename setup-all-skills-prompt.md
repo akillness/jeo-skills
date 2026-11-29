@@ -4168,6 +4168,34 @@ python3 "$SKILLS_ROOT/opengame/scripts/preflight.py" --json
 python3 "$SKILLS_ROOT/llm-asm/scripts/preflight.py" --json
 python3 "$SKILLS_ROOT/safe-anything/scripts/preflight.py" --json
 ```
+
+### Emerging Community AI & Agent Applications (On-Demand, 10 Curated Repositories)
+
+The `emerging-ai-apps` bundle curates 10 specialized open-source tools and autonomous agents from trending community repositories:
+
+| Skill (Local Name) | Upstream Repository | Focus & Approval Boundary |
+|---|---|---|
+| [`captae`](.agent-skills/captae/SKILL.md) | `sol1560/Captae` | Local media downloader and video library manager with browser extension. Route heavy editing to media-video. |
+| [`agentnative-v2`](.agent-skills/agentnative-v2/SKILL.md) | `agentnativeinc/v2` | Version control and timeline diffing for video projects built with coding agents. |
+| [`gemini-trading-agents`](.agent-skills/gemini-trading-agents/SKILL.md) | `51bodila/Gemini-TradingAgents` | Multi-agent financial sentiment, technical analysis, and portfolio simulation with Google Gemini. Mandates paper trading. |
+| [`biosignal-llm-rl`](.agent-skills/biosignal-llm-rl/SKILL.md) | `brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning` | Biosignal-guided reinforcement learning for LLMs using organoid and EEG recordings. Strictly non-clinical research. |
+| [`aigc-paper-rewrite`](.agent-skills/aigc-paper-rewrite/SKILL.md) | `vanh83ec-sys/aigc-paper-rewrite` | Academic paper semantic polishing and AIGC detector score reduction. Strictly academic assistance, refusing fraudulent claims. |
+| [`gguf-radar`](.agent-skills/gguf-radar/SKILL.md) | `Root0ne/gguf-radar` | Static security scanner for GGUF model files auditing malware and poisoned chat templates without loading weights. |
+| [`video-watermark-remover`](.agent-skills/video-watermark-remover/SKILL.md) | `xuliang2024/video-watermark-remover` | Deep learning spatial-temporal inpainting pipeline to remove burned-in watermarks and subtitles via FFmpeg. |
+| [`smartgrow-plant-monitor`](.agent-skills/smartgrow-plant-monitor/SKILL.md) | `LucasValimPereira/smartgrow-ai-plant-monitor` | AI-based desktop monitoring and computer vision system for plant growth, leaf health, and disease detection. |
+| [`crypto-ai-trading-bot`](.agent-skills/crypto-ai-trading-bot/SKILL.md) | `Agenord/crypto-ai-trading-bot` | Community-driven cryptocurrency algorithmic trading bot with real-time CCXT analysis and portfolio risk management. |
+| [`rpocket-agentower`](.agent-skills/rpocket-agentower/SKILL.md) | `mddark826/rpocket-agentower` | Community-driven chat gateway and dispatch bot for autonomous agents across Telegram and Discord. |
+
+Installing these skills copies markdown guides and the offline manifest preflight helper (`scripts/preflight.py`) only — upstream runtimes, model weights, and external daemons remain on demand:
+
+```bash
+python3 "$SKILLS_ROOT/jeo-skill/scripts/jeo-skill.py" install \
+  --bundle emerging-ai-apps --global --dry-run
+
+python3 "$SKILLS_ROOT/captae/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/gguf-radar/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/gemini-trading-agents/scripts/preflight.py" --json
+```
 ---
 
 ## Guard Boundaries

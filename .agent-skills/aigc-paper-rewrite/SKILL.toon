@@ -1,0 +1,9 @@
+name: aigc-paper-rewrite
+category: research
+subcategory: academic
+interface: cli
+license: MIT
+tools: python3
+triggers: aigc-detection,paper-rewrite,academic-polishing,semantic-rewriting,cnki-vip
+source: https://github.com/vanh83ec-sys/aigc-paper-rewrite
+commit: 017cdc1

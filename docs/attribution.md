@@ -145,3 +145,20 @@ The `rete` skill is original source-pinned operator documentation; it bundles no
 | `rollerskate-robot` | [AI-FanGe/A-MicroRobot-that-can-Rollerskate @ f4de92b](https://github.com/AI-FanGe/A-MicroRobot-that-can-Rollerskate/tree/f4de92baffe394cd82d5d7140f3a48c4ed7282d4) | GPL-3.0 (software) / CC-BY-SA-4.0 (hardware) |
 
 These ten source-pinned operator skills form the `trending-github-ai` bundle, providing verified documentation, evals, and offline `scripts/preflight.py` manifest checks for leading open-source AI repositories. No upstream binaries or external codebases are vendored.
+
+## Emerging community AI & agent applications
+
+| Component | Source | License |
+|-----------|--------|---------|
+| `captae` | [sol1560/Captae @ aa60a59](https://github.com/sol1560/Captae/tree/aa60a59b7dfb114d2417dbeff55c91ffec9758f8) | AGPL-3.0 |
+| `agentnative-v2` | [agentnativeinc/v2 @ 66a323b](https://github.com/agentnativeinc/v2/tree/66a323b6b1988863f663f73cbe5402660d5bfa17) | MIT |
+| `gemini-trading-agents` | [51bodila/Gemini-TradingAgents @ 63e28ef](https://github.com/51bodila/Gemini-TradingAgents/tree/63e28ef050b10be5f9737f1e73994348270da6b9) | MIT |
+| `biosignal-llm-rl` | [brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning @ e7890b4](https://github.com/brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning/tree/e7890b411d9d5926ec0e02f5a549117ff5cf0383) | MIT |
+| `aigc-paper-rewrite` | [vanh83ec-sys/aigc-paper-rewrite @ 017cdc1](https://github.com/vanh83ec-sys/aigc-paper-rewrite/tree/017cdc1bc5a587428876c1257121287c8846c4f0) | MIT |
+| `gguf-radar` | [Root0ne/gguf-radar @ 4e10c41](https://github.com/Root0ne/gguf-radar/tree/4e10c41093126ec86be2be723aa9e1c3a6479fbc) | MIT |
+| `video-watermark-remover` | [xuliang2024/video-watermark-remover @ ff80d51](https://github.com/xuliang2024/video-watermark-remover/tree/ff80d51785feadcc856cbf05ff645b23d91caee1) | Apache-2.0 |
+| `smartgrow-plant-monitor` | [LucasValimPereira/smartgrow-ai-plant-monitor @ fb91710](https://github.com/LucasValimPereira/smartgrow-ai-plant-monitor/tree/fb91710ee9cfcf6365a1e7bf2f6764d0d0c3ebbb) | MIT |
+| `crypto-ai-trading-bot` | [Agenord/crypto-ai-trading-bot @ 3e62b32](https://github.com/Agenord/crypto-ai-trading-bot/tree/3e62b3226dbdbf97adbc3b417e1f409549f697fe) | MIT |
+| `rpocket-agentower` | [mddark826/rpocket-agentower @ bbf39f5](https://github.com/mddark826/rpocket-agentower/tree/bbf39f50e7a2b97cbb45f94bfa2e2bc13d8dbece) | MIT |
+
+These ten source-pinned operator skills form the `emerging-ai-apps` bundle, providing verified documentation, evals, and offline `scripts/preflight.py` manifest checks for community AI tools and autonomous agent applications. No upstream binaries or external codebases are vendored.

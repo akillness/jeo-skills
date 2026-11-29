@@ -1,0 +1,9 @@
+name: gemini-trading-agents
+category: ai-agents
+subcategory: orchestration
+interface: cli
+license: MIT
+tools: python3,uv
+triggers: gemini,trading-agents,financial-analysis,market-signals,multi-agent-trading
+source: https://github.com/51bodila/Gemini-TradingAgents
+commit: 63e28ef

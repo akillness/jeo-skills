@@ -1,0 +1,9 @@
+name: captae
+category: creative-media
+subcategory: video
+interface: cli
+license: AGPL-3.0
+tools: python3,cargo,ffmpeg
+triggers: captae,media-downloader,video-library,desktop-app,yt-dlp
+source: https://github.com/sol1560/Captae
+commit: aa60a59

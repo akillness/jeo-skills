@@ -1,0 +1,9 @@
+name: crypto-ai-trading-bot
+category: ai-agents
+subcategory: agent-frameworks
+interface: cli
+license: MIT
+tools: python3
+triggers: crypto-trading,ai-trading-bot,ccxt,portfolio-management,algorithmic-trading
+source: https://github.com/Agenord/crypto-ai-trading-bot
+commit: 3e62b32

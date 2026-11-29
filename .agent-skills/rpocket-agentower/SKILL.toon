@@ -1,0 +1,9 @@
+name: rpocket-agentower
+category: ai-agents
+subcategory: orchestration
+interface: cli
+license: MIT
+tools: python3,node
+triggers: rpocket,agentower,telegram-bot,discord-bot,chat-control
+source: https://github.com/mddark826/rpocket-agentower
+commit: bbf39f5

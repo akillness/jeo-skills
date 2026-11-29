@@ -1,0 +1,9 @@
+name: biosignal-llm-rl
+category: research
+subcategory: experimentation
+interface: cli
+license: MIT
+tools: python3
+triggers: biosignal,eeg,organoid-intelligence,reinforcement-learning,llm-alignment
+source: https://github.com/brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning
+commit: e7890b4

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "skill": "aigc-paper-rewrite",
+  "repository": "vanh83ec-sys/aigc-paper-rewrite",
+  "commit": "017cdc12cbf5c80845fc88c6ebe031691bcf56b7",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "eec8b0b8006df4d34e51a764ca43a5e18df6eaa394094f4f58bbf9c64c2bc1ec",
+      "url": "https://github.com/vanh83ec-sys/aigc-paper-rewrite/blob/017cdc12cbf5c80845fc88c6ebe031691bcf56b7/README.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    }
+  ]
+}

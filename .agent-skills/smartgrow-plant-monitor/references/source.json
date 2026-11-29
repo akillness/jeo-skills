@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "skill": "smartgrow-plant-monitor",
+  "repository": "LucasValimPereira/smartgrow-ai-plant-monitor",
+  "commit": "fb917104cca24a636cddd67d105b5556a56030b8",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "606c87b94fb7e209b55804744dc01c36f5fc4b46ada7728a4b10a26b5fc8aa9a",
+      "url": "https://github.com/LucasValimPereira/smartgrow-ai-plant-monitor/blob/fb917104cca24a636cddd67d105b5556a56030b8/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "392ae7191b341ea25345b773112f89326c47cc252e0b657d752117b7713a9bad",
+      "url": "https://github.com/LucasValimPereira/smartgrow-ai-plant-monitor/blob/fb917104cca24a636cddd67d105b5556a56030b8/LICENSE"
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    }
+  ]
+}

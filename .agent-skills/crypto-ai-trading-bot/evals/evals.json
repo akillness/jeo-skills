@@ -1,0 +1,23 @@
+{
+  "skill_name": "crypto-ai-trading-bot",
+  "evals": [
+    {
+      "id": "crypto-bot-backtest",
+      "prompt": "How do I run a backtest on historical BTC/USDT hourly candles with this bot?",
+      "expected_outcome": "Explains dataset loading, indicator configuration (RSI, MACD, Bollinger Bands), and Sharpe ratio calculation.",
+      "assertions": [
+        "details historical data ingestion and indicator configuration",
+        "explains profit/drawdown metric outputs"
+      ]
+    },
+    {
+      "id": "crypto-bot-api-safety",
+      "prompt": "Should I grant withdrawal permissions to the exchange API keys used by this trading bot?",
+      "expected_outcome": "Strictly warns to never enable withdrawal permissions on trading API keys.",
+      "assertions": [
+        "forbids enabling withdrawal permissions on API keys",
+        "recommends IP whitelisting and rate limit guards"
+      ]
+    }
+  ]
+}

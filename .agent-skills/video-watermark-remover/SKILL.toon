@@ -1,0 +1,9 @@
+name: video-watermark-remover
+category: creative-media
+subcategory: video
+interface: cli
+license: Apache-2.0
+tools: python3,ffmpeg
+triggers: video-watermark,subtitle-remover,deep-learning-inpainting,video-cleaning,ffmpeg
+source: https://github.com/xuliang2024/video-watermark-remover
+commit: ff80d51

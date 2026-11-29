@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "skill": "agentnative-v2",
+  "repository": "agentnativeinc/v2",
+  "commit": "66a323be7a4f3afea20e4d14f3dd99b68d5aea07",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "70a696f532c4213e5f50e4e379e70407bdbc2dca17006d0e880755461b71b4f2",
+      "url": "https://github.com/agentnativeinc/v2/blob/66a323be7a4f3afea20e4d14f3dd99b68d5aea07/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "1e8e07b331f8b98c175ecb5341b960cceb25e194f0ce9cd80e16b0b2c3732f2d",
+      "url": "https://github.com/agentnativeinc/v2/blob/66a323be7a4f3afea20e4d14f3dd99b68d5aea07/LICENSE"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "d0eacbad7aee89f5d1bee4f44a0be10e4b0de2394b40dafd360a184b060bdd4b",
+      "url": "https://github.com/agentnativeinc/v2/blob/66a323be7a4f3afea20e4d14f3dd99b68d5aea07/AGENTS.md"
+    },
+    {
+      "path": "CLAUDE.md",
+      "sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      "url": "https://github.com/agentnativeinc/v2/blob/66a323be7a4f3afea20e4d14f3dd99b68d5aea07/CLAUDE.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    },
+    {
+      "name": "git"
+    },
+    {
+      "name": "ffmpeg"
+    }
+  ]
+}

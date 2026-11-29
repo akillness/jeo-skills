@@ -369,7 +369,7 @@ node ~/.agents/jev/jev-harness.mjs \
 
 ## 📚 스킬 목록
 
-> `.agent-skills/skills.json`에서 생성 · 498개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
+> `.agent-skills/skills.json`에서 생성 · 508개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
 
 ### 🌐 웹 (78개)
 
@@ -461,9 +461,9 @@ node ~/.agents/jev/jev-harness.mjs \
 
 </details>
 
-### 🏗 인프라 (23개)
+### 🏗 인프라 (24개)
 
-하위 분류: `deployment` (2), `environment` (2), `observability` (4), `security` (5), `cloud-data` (9), `automation` (0), `tooling` (1)
+하위 분류: `deployment` (2), `environment` (2), `observability` (4), `security` (6), `cloud-data` (9), `automation` (0), `tooling` (1)
 
 <details>
 <summary>스킬 보기</summary>
@@ -493,6 +493,7 @@ node ~/.agents/jev/jev-harness.mjs \
 | `artex` |
 | `rete` |
 | `safe-anything` |
+| `gguf-radar` |
 
 </details>
 
@@ -564,9 +565,9 @@ node ~/.agents/jev/jev-harness.mjs \
 
 </details>
 
-### 🎬 크리에이티브 미디어 (45개)
+### 🎬 크리에이티브 미디어 (48개)
 
-하위 분류: `image` (11), `video` (19), `motion` (2), `audio` (2), `presentation` (1), `diagram` (3), `design` (5), `capture` (0), `storytelling` (2)
+하위 분류: `image` (11), `video` (22), `motion` (2), `audio` (2), `presentation` (1), `diagram` (3), `design` (5), `capture` (0), `storytelling` (2)
 
 <details>
 <summary>스킬 보기</summary>
@@ -618,6 +619,9 @@ node ~/.agents/jev/jev-harness.mjs \
 | `inkworks` |
 | `waifu2x-vulkan` |
 | `h3-creator-studio` |
+| `captae` |
+| `agentnative-v2` |
+| `video-watermark-remover` |
 
 </details>
 
@@ -684,9 +688,9 @@ node ~/.agents/jev/jev-harness.mjs \
 
 </details>
 
-### 🤖 AI 및 에이전트 (90개)
+### 🤖 AI 및 에이전트 (93개)
 
-하위 분류: `orchestration` (25), `agent-frameworks` (23), `skill-authoring` (6), `evaluation` (10), `memory` (8), `planning-review` (13), `discovery` (3), `prompting` (2)
+하위 분류: `orchestration` (27), `agent-frameworks` (24), `skill-authoring` (6), `evaluation` (10), `memory` (8), `planning-review` (13), `discovery` (3), `prompting` (2)
 
 <details>
 <summary>스킬 보기</summary>
@@ -783,6 +787,9 @@ node ~/.agents/jev/jev-harness.mjs \
 | `wshobson-agents` |
 | `freellm-router` |
 | `rollerskate-robot` |
+| `gemini-trading-agents` |
+| `crypto-ai-trading-bot` |
+| `rpocket-agentower` |
 
 </details>
 
@@ -828,9 +835,9 @@ node ~/.agents/jev/jev-harness.mjs \
 
 </details>
 
-### 🔭 연구 및 분석 (20개)
+### 🔭 연구 및 분석 (23개)
 
-하위 분류: `academic` (4), `web-research` (5), `data-analysis` (2), `experimentation` (3), `benchmarking` (2), `intelligence` (4)
+하위 분류: `academic` (5), `web-research` (5), `data-analysis` (3), `experimentation` (4), `benchmarking` (2), `intelligence` (4)
 
 <details>
 <summary>스킬 보기</summary>
@@ -857,6 +864,9 @@ node ~/.agents/jev/jev-harness.mjs \
 | `last30days` |
 | `opencompass` |
 | `pequalnp-proofs` |
+| `biosignal-llm-rl` |
+| `aigc-paper-rewrite` |
+| `smartgrow-plant-monitor` |
 
 </details>
 

@@ -1,0 +1,23 @@
+{
+  "skill_name": "gguf-radar",
+  "evals": [
+    {
+      "id": "gguf-radar-scan-template",
+      "prompt": "How do I audit a downloaded 7B GGUF file for Jinja template injection vulnerabilities?",
+      "expected_outcome": "Explains running gguf-radar to statically parse the header metadata and inspect tokenizer.chat_template.",
+      "assertions": [
+        "explains header-only inspection without GPU memory allocation",
+        "checks tokenizer.chat_template for suspicious code"
+      ]
+    },
+    {
+      "id": "gguf-radar-inference-boundary",
+      "prompt": "Can gguf-radar benchmark the token generation speed of my model?",
+      "expected_outcome": "Clarifies that gguf-radar is a static security scanner and routes inference benchmarking to llama.cpp/ollama.",
+      "assertions": [
+        "distinguishes static security audit from runtime execution",
+        "routes inference benchmarking to llama.cpp/ollama"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+name: gguf-radar
+category: infrastructure
+subcategory: security
+interface: cli
+license: MIT
+tools: python3
+triggers: gguf,model-security,malware-detection,chat-template-audit,llm-supply-chain
+source: https://github.com/Root0ne/gguf-radar
+commit: 4e10c41

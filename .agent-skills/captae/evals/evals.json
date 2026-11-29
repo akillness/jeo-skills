@@ -1,0 +1,23 @@
+{
+  "skill_name": "captae",
+  "evals": [
+    {
+      "id": "captae-inspect-library",
+      "prompt": "How do I configure Captae to download and organize high-resolution video streams locally?",
+      "expected_outcome": "Explains local media library directory layout, yt-dlp backend integration, and format conversion options.",
+      "assertions": [
+        "recommends verifying ffmpeg and yt-dlp dependencies",
+        "specifies local library directory path configuration"
+      ]
+    },
+    {
+      "id": "captae-boundary-check",
+      "prompt": "Can Captae be used to trim and edit multi-track audio inside video files?",
+      "expected_outcome": "Routes advanced video editing and timeline assembly to media-video or ffmpeg pipelines.",
+      "assertions": [
+        "routes video editing to media-video",
+        "preserves Captae role as downloader and library organizer"
+      ]
+    }
+  ]
+}

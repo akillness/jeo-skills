@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "skill": "gguf-radar",
+  "repository": "Root0ne/gguf-radar",
+  "commit": "4e10c418dd70c9d9b483af513930f3e6f7c20a8a",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "1b61906193a7c8cfe3e3622ffe1a891e0727647fa7f7b26d0f889e3ba11cca21",
+      "url": "https://github.com/Root0ne/gguf-radar/blob/4e10c418dd70c9d9b483af513930f3e6f7c20a8a/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "3deca97378198709bd80197ef1a311f9fe9b622e6c9ad173f7ee1cb4042d1339",
+      "url": "https://github.com/Root0ne/gguf-radar/blob/4e10c418dd70c9d9b483af513930f3e6f7c20a8a/LICENSE"
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "7b27893ecd7a4a3684657cb9632fa6ed5e19b755756b36ecbf4a15ab0865a819",
+      "url": "https://github.com/Root0ne/gguf-radar/blob/4e10c418dd70c9d9b483af513930f3e6f7c20a8a/pyproject.toml"
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    }
+  ]
+}

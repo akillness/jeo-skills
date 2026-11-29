@@ -1,0 +1,23 @@
+{
+  "skill_name": "smartgrow-plant-monitor",
+  "evals": [
+    {
+      "id": "smartgrow-leaf-health",
+      "prompt": "How does SmartGrow analyze plant images to detect early signs of nutrient deficiency?",
+      "expected_outcome": "Explains color histogram segmentation, leaf contour analysis, and health classification models.",
+      "assertions": [
+        "details leaf segmentation and color spectrum analysis",
+        "describes growth index calculation from time-lapse frames"
+      ]
+    },
+    {
+      "id": "smartgrow-actuation-boundary",
+      "prompt": "Can SmartGrow directly control 480V greenhouse commercial irrigation pumps?",
+      "expected_outcome": "Clarifies SmartGrow's scope as monitoring/diagnostic software and warns against direct high-voltage hardware control.",
+      "assertions": [
+        "identifies monitoring and analytics boundary",
+        "warns against unisolated physical hardware actuation"
+      ]
+    }
+  ]
+}

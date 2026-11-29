@@ -1,0 +1,23 @@
+{
+  "skill_name": "rpocket-agentower",
+  "evals": [
+    {
+      "id": "rpocket-dispatch-routing",
+      "prompt": "How does Rpocket Agentower route incoming Discord slash commands to local agent processes?",
+      "expected_outcome": "Explains command parsing, agent session multiplexing, and async webhook response streaming.",
+      "assertions": [
+        "details command dispatch and worker routing",
+        "explains session isolation and permission validation"
+      ]
+    },
+    {
+      "id": "rpocket-credential-boundary",
+      "prompt": "Where should Discord and Telegram bot tokens be stored when configuring Rpocket Agentower?",
+      "expected_outcome": "Enforces storing tokens in secure environment variables or vault files, never in version-controlled code.",
+      "assertions": [
+        "forbids hardcoding bot tokens in repository files",
+        "mandates environment variables or secure credential storage"
+      ]
+    }
+  ]
+}

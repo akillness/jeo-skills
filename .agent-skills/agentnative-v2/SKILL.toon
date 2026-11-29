@@ -1,0 +1,9 @@
+name: agentnative-v2
+category: creative-media
+subcategory: video
+interface: cli
+license: MIT
+tools: python3,git,ffmpeg
+triggers: agentnative,video-vcs,agent-video,version-control,video-projects
+source: https://github.com/agentnativeinc/v2
+commit: 66a323b

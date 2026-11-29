@@ -1,0 +1,23 @@
+{
+  "skill_name": "agentnative-v2",
+  "evals": [
+    {
+      "id": "agentnative-v2-timeline-diff",
+      "prompt": "How does AgentNative v2 track revisions across prompt-generated video scenes?",
+      "expected_outcome": "Explains asset hashing, timeline JSON diffing, and reproducible render metadata tracking.",
+      "assertions": [
+        "identifies timeline snapshot diffing",
+        "explains video asset hashing without storing redundant binary blobs"
+      ]
+    },
+    {
+      "id": "agentnative-v2-git-boundary",
+      "prompt": "Should AgentNative v2 replace normal git repository commits in my software repo?",
+      "expected_outcome": "Clarifies that AgentNative v2 manages video project artifacts alongside regular git version control.",
+      "assertions": [
+        "differentiates video artifact versioning from code git tracking",
+        "routes source code commits to standard git"
+      ]
+    }
+  ]
+}

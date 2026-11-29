@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "skill": "crypto-ai-trading-bot",
+  "repository": "Agenord/crypto-ai-trading-bot",
+  "commit": "3e62b3274ed997a9aa2c92b96abeaaa4225e2676",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "4ca1ed2bd1837bcdbb31086c88e287862ced6e82d63ff48edc4a2f8267ffe542",
+      "url": "https://github.com/Agenord/crypto-ai-trading-bot/blob/3e62b3274ed997a9aa2c92b96abeaaa4225e2676/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "1959deea24096490035d604b49db865d2ae8351141c1972e8af5dadc5792f66f",
+      "url": "https://github.com/Agenord/crypto-ai-trading-bot/blob/3e62b3274ed997a9aa2c92b96abeaaa4225e2676/LICENSE"
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    }
+  ]
+}

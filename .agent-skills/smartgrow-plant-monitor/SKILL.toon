@@ -1,0 +1,9 @@
+name: smartgrow-plant-monitor
+category: research
+subcategory: data-analysis
+interface: cli
+license: MIT
+tools: python3
+triggers: smartgrow,plant-monitor,computer-vision,agritech,iot-camera
+source: https://github.com/LucasValimPereira/smartgrow-ai-plant-monitor
+commit: fb91710
