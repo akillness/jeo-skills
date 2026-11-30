@@ -84,7 +84,7 @@ Run in this order. If a tool is missing, say so in one line and continue.
    `semble find-related <file> <line> <path>`. No grep-and-read of whole files.
 4. **jev** — only after steps 2 and 3 both ran for this prompt, and only when a Jev
    profile is enabled (`node ~/.agents/jev/jev-harness.mjs --profile "$JEV_PROFILE" status`).
-   Then `route-skills --prefilter bm25 --top-k 3 "<task>"` is the unified skill router
+   Then `route-skills --prefilter bm25 --top-k 5 "<task>"` is the unified skill router
    (combining `skills.json` metadata BM25, `SKILL.toon`/section excerpts, and OpenSpace's
    BM25 prior weights) and, before a risky action, `review` / `gate-tool`. Never run
    jev before rtk and semble; skip silently when no profile is enabled (step 1 openspace
