@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "skill": "100x-engineer",
+  "repository": "DeadInternetStudios/100x-engineer-skill",
+  "commit": "b3e610e494efe59ba4a1c1391d8e7e6d8094d38c",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "77e98b7edf08814e20cacb976fc5c6bf522e747e571c53a3fecd9f2751592b6d",
+      "url": "https://github.com/DeadInternetStudios/100x-engineer-skill/blob/b3e610e494efe59ba4a1c1391d8e7e6d8094d38c/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "1f4ccb31aea5cd9457327d361500fc51221e097a9cfd8e50c5a256b976a780e0",
+      "url": "https://github.com/DeadInternetStudios/100x-engineer-skill/blob/b3e610e494efe59ba4a1c1391d8e7e6d8094d38c/LICENSE"
+    },
+    {
+      "path": "package.json",
+      "sha256": "bd9883842aa3beeeabec584082d67aac55b0346cab8b0babe076a3dbaffa118c",
+      "url": "https://github.com/DeadInternetStudios/100x-engineer-skill/blob/b3e610e494efe59ba4a1c1391d8e7e6d8094d38c/package.json"
+    }
+  ],
+  "tools": [
+    {
+      "name": "node"
+    },
+    {
+      "name": "npm"
+    }
+  ]
+}

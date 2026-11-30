@@ -1,0 +1,23 @@
+{
+  "skill_name": "100x-engineer",
+  "evals": [
+    {
+      "id": "100x-engineer-verify-ledger",
+      "prompt": "How do I use 100x to verify a non-trivial change and keep its proof from going stale?",
+      "expected_outcome": "Explains the six properties per small block, exhaustive checking, the committed verification ledger and stale detection.",
+      "assertions": [
+        "names the six stated properties",
+        "explains stale-ledger detection after code changes"
+      ]
+    },
+    {
+      "id": "100x-engineer-scope-boundary",
+      "prompt": "Should I run 100x for a one-line typo fix or a quick question?",
+      "expected_outcome": "Declines small tasks and keeps 100x scoped to work that deserves a plan, test and review.",
+      "assertions": [
+        "declines one-line fixes",
+        "keeps 100x for substantial planned work"
+      ]
+    }
+  ]
+}

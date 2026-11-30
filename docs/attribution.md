@@ -195,3 +195,11 @@ These ten source-pinned operator skills form the `emerging-ai-apps` bundle, prov
 | `memochka-telegram-bot` | [mlksbry16-prog/memochka-telegram-bot @ dfaf1ba](https://github.com/mlksbry16-prog/memochka-telegram-bot/tree/dfaf1ba9d3634fadc37d870c1c5be950b9014f82) | MIT |
 
 These ten source-pinned operator skills form the `community-ai-tools` bundle, providing verified documentation, evals, and offline `scripts/preflight.py` manifest checks for trending community AI repositories. `ai-api-proxy`, `ai-nsfw-art-generator` and `signal-ai-chatbot` have no LICENSE file at their pinned commits and are recorded as `NOASSERTION`; `gemini-pro-engine`'s pinned MIT LICENSE takes precedence over its conflicting README badge. No upstream binaries, installers or external codebases are vendored.
+
+## Formally verified coding agent operator
+
+| Component | Source | License |
+|-----------|--------|---------|
+| `100x-engineer` | [DeadInternetStudios/100x-engineer-skill @ b3e610e](https://github.com/DeadInternetStudios/100x-engineer-skill/tree/b3e610e494efe59ba4a1c1391d8e7e6d8094d38c) | MIT |
+
+The `100x-engineer` skill is original source-pinned operator documentation for Dead Internet Studios' agentic formal-verification workflow; it bundles no upstream release binaries, installer scripts or artifacts and records audited commit/file hashes in `.agent-skills/100x-engineer/references/source.json`.

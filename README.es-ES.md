@@ -367,7 +367,7 @@ Consulta la [guía de instalación](setup-all-skills-prompt.md#jev-control-plane
 
 ## 📚 Lista de Habilidades
 
-> Generado desde `.agent-skills/skills.json` · 520 habilidades · despliega una categoría para ver sus habilidades.
+> Generado desde `.agent-skills/skills.json` · 521 habilidades · despliega una categoría para ver sus habilidades.
 
 ### 🌐 Web (78)
 
@@ -798,9 +798,9 @@ Subcategorías: `orchestration` (29), `agent-frameworks` (25), `skill-authoring`
 
 </details>
 
-### 🧰 Ingeniería (32)
+### 🧰 Ingeniería (33)
 
-Subcategorías: `code-quality` (14), `testing` (5), `architecture` (7), `documentation` (2), `code-navigation` (4)
+Subcategorías: `code-quality` (15), `testing` (5), `architecture` (7), `documentation` (2), `code-navigation` (4)
 
 <details>
 <summary>Ver habilidades</summary>
@@ -839,6 +839,7 @@ Subcategorías: `code-quality` (14), `testing` (5), `architecture` (7), `documen
 | `llm-asm` |
 | `ephyra` |
 | `codekb` |
+| `100x-engineer` |
 
 </details>
 

@@ -1,0 +1,9 @@
+name: 100x-engineer
+category: engineering
+subcategory: code-quality
+interface: workflow
+license: MIT
+tools: node,npm
+triggers: 100x,formal-verification,code-quality,verification-ledger,agent-skill,production-ready
+source: https://github.com/DeadInternetStudios/100x-engineer-skill
+commit: b3e610e

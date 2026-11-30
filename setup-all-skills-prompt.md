@@ -4253,6 +4253,19 @@ python3 "$SKILLS_ROOT/es-ine-mcp/scripts/preflight.py" --json
 python3 "$SKILLS_ROOT/gemini-pro-engine/scripts/preflight.py" --json
 ```
 
+
+### Formally Verified Coding Agent (On-Demand)
+
+Install only if you want a coding-agent workflow that states six properties for small code blocks, checks them exhaustively and keeps a stale-aware verification ledger in the repo (`DeadInternetStudios/100x-engineer-skill`, pinned commit `b3e610e`, MIT):
+
+```bash
+python3 "$SKILLS_ROOT/jeo-skill/scripts/jeo-skill.py" install 100x-engineer --global --dry-run
+python3 "$SKILLS_ROOT/100x-engineer/scripts/preflight.py" --json
+```
+
+- Installing `100x-engineer` copies only `SKILL.md`, `SKILL.toon`, `references/upstream.md`, `references/source.json`, `evals/evals.json`, and the offline `scripts/preflight.py` checker — it does not run the upstream installer, download a pinned release, or launch long-running `/100x-overnight` jobs.
+- Upstream is beta and claims productivity numbers that this catalog does not verify; require a real `100x verify run` and a committed `verify/ledger.tsv` before trusting a proof. Not for one-line fixes or quick questions.
+
 ---
 
 ## Guard Boundaries

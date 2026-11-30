@@ -1,7 +1,7 @@
 {
   "version": "2.1.0",
   "generated": "2026-10-21",
-  "skill_count": 520,
+  "skill_count": 521,
   "taxonomy": {
     "web": {
       "subcategories": [
@@ -529,7 +529,8 @@
       "serena",
       "llm-asm",
       "ephyra",
-      "codekb"
+      "codekb",
+      "100x-engineer"
     ],
     "research": [
       "academic-research",
@@ -1159,7 +1160,8 @@
         "implement",
         "ponytail",
         "rust-anything",
-        "fast-anything"
+        "fast-anything",
+        "100x-engineer"
       ],
       "testing": [
         "scaffold-exercises",
@@ -18179,6 +18181,22 @@
         "persona",
         "memes",
         "python"
+      ]
+    },
+    {
+      "name": "100x-engineer",
+      "category": "engineering",
+      "subcategory": "code-quality",
+      "description": "Operate DeadInternetStudios/100x-engineer-skill (100x), a coding-agent skill that turns prompts into formally verified, production-ready code by stating state, transitions, preconditions, postconditions, invariants and liveness for small blocks, checking every reachable state, and keeping a stale-aware verification ledger in the repo. Use when a substantial task deserves a plan, exhaustive small-block checks, multi-round review and a shipped PR. Do not use for one-line fixes, simple questions, or guaranteed productivity metrics; route small edits to debugging or code-refactoring and formal methods research to testing. Triggers on: 100x, 100x engineer, formally verified code, verification ledger, 100x-setup, 100x-overnight, DeadInternetStudios.",
+      "interface": "workflow",
+      "path": "100x-engineer/SKILL.md",
+      "tags": [
+        "100x",
+        "formal-verification",
+        "code-quality",
+        "verification-ledger",
+        "agent-skill",
+        "production-ready"
       ]
     }
   ]
