@@ -337,7 +337,7 @@ async function main() {
       const t0 = performance.now();
       let res;
       if (opts.mode === 'jev-fast') {
-        res = await harness.routeSkills(prompt, { topK: 3, fast: true, localOnly: true });
+        res = await harness.routeSkills(prompt, { topK: 5, fast: true, localOnly: true });
       } else if (opts.mode === 'jev-full') {
         res = await harness.routeSkills(prompt, { topK: 10, fast: false, localOnly: true });
       } else if (opts.mode === 'jev-v2') {
