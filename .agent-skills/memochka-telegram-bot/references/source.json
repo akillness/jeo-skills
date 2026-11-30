@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "skill": "memochka-telegram-bot",
+  "repository": "mlksbry16-prog/memochka-telegram-bot",
+  "commit": "dfaf1ba9d3634fadc37d870c1c5be950b9014f82",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "4e6af51a0cb3762da05db49227ed2ff5eb471b681be6d7de1ed492dbbc206c1a",
+      "url": "https://github.com/mlksbry16-prog/memochka-telegram-bot/blob/dfaf1ba9d3634fadc37d870c1c5be950b9014f82/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "b42ce86e1892ae5179ca168bc520a18f4ca300ddb901f5867e45102198dda5c2",
+      "url": "https://github.com/mlksbry16-prog/memochka-telegram-bot/blob/dfaf1ba9d3634fadc37d870c1c5be950b9014f82/LICENSE"
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    },
+    {
+      "name": "powershell"
+    }
+  ]
+}

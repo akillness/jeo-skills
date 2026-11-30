@@ -1,0 +1,23 @@
+{
+  "skill_name": "gemini-pro-engine",
+  "evals": [
+    {
+      "id": "gemini-pro-engine-gemini-engine-sdk",
+      "prompt": "How do I use Gemini Pro Engine for a multimodal pipeline with long documents?",
+      "expected_outcome": "Explains the Python SDK, multimodal orchestration and semantic-token chunking for long context.",
+      "assertions": [
+        "names semantic tokenization",
+        "keeps it a developer SDK workflow"
+      ]
+    },
+    {
+      "id": "gemini-pro-engine-gemini-engine-boundary",
+      "prompt": "Is this a replacement for a multi-provider production gateway?",
+      "expected_outcome": "Routes generic multi-provider routing and large-scale serving to the appropriate skills.",
+      "assertions": [
+        "declines gateway scope",
+        "preserves Gemini SDK scope"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+name: 3ds-max-modeling-suite
+category: game
+subcategory: art-resources
+interface: desktop
+license: MIT
+tools: powershell
+triggers: 3ds-max,arnold-render,modeling,animation,windows
+source: https://github.com/SenpaiSpider664/3ds-max-modeling-suite
+commit: 8dffa79

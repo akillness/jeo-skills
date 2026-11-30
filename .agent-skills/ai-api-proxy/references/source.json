@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "skill": "ai-api-proxy",
+  "repository": "MathewJames044/ai-api-proxy",
+  "commit": "d02637affd03b44ac955f071ac8dfc2240405cda",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "d6b6198b7da7303de68c19f3fe006a75aa02ccb42c3cc7c600f6186bc888ca13",
+      "url": "https://github.com/MathewJames044/ai-api-proxy/blob/d02637affd03b44ac955f071ac8dfc2240405cda/README.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "powershell"
+    }
+  ]
+}

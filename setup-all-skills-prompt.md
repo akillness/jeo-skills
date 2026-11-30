@@ -4224,6 +4224,35 @@ python3 "$SKILLS_ROOT/captae/scripts/preflight.py" --json
 python3 "$SKILLS_ROOT/gguf-radar/scripts/preflight.py" --json
 python3 "$SKILLS_ROOT/gemini-trading-agents/scripts/preflight.py" --json
 ```
+
+### Community AI Tools (On-Demand, 10 Curated Repositories)
+
+The `community-ai-tools` bundle curates 10 trending community repositories spanning analysis, search, MCP, routing, chat and creative tooling:
+
+| Skill (Local Name) | Upstream Repository | Focus & Approval Boundary |
+|---|---|---|
+| [`pokerwise-ai-trainer`](.agent-skills/pokerwise-ai-trainer/SKILL.md) | `Clasponpierce/pokerwise-ai-trainer` | Local AI poker coach that reviews your own hand histories offline; no gambling advice. |
+| [`caldrin-search-oss`](.agent-skills/caldrin-search-oss/SKILL.md) | `ankurmans/caldrin-search-oss` | Self-hosted SEO and AI-answer visibility monitoring on Cloudflare with an MCP server. |
+| [`es-ine-mcp`](.agent-skills/es-ine-mcp/SKILL.md) | `es-ine/mcp` | Read-only MCP server for Spain's official INE statistics over stdio or Streamable HTTP. |
+| [`ai-api-proxy`](.agent-skills/ai-api-proxy/SKILL.md) | `MathewJames044/ai-api-proxy` | Windows desktop router consolidating multiple AI providers behind one OpenAI-compatible endpoint. |
+| [`gemini-pro-engine`](.agent-skills/gemini-pro-engine/SKILL.md) | `idjqhs/gemini-pro-engine` | Python Gemini multimodal orchestration SDK with semantic tokenization. |
+| [`ai-nsfw-art-generator`](.agent-skills/ai-nsfw-art-generator/SKILL.md) | `zsedrtgyhjn/ai-nsfw-art-generator` | Windows tool for prompt-driven adult artwork, restricted to lawful consensual adult use. |
+| [`signal-ai-chatbot`](.agent-skills/signal-ai-chatbot/SKILL.md) | `shravanxx/signal-ai-chatbot` | Community AI chat companion; verify transports (upstream docs name Discord/Telegram) before use. |
+| [`ai-youtube-shorts-generator`](.agent-skills/ai-youtube-shorts-generator/SKILL.md) | `diaaothman5/ai-youtube-shorts-generator` | Windows idea-to-1080p vertical short generator with storyboard review. |
+| [`3ds-max-modeling-suite`](.agent-skills/3ds-max-modeling-suite/SKILL.md) | `SenpaiSpider664/3ds-max-modeling-suite` | AI-assisted 3ds Max modeling with Arnold rendering, from blockout to photoreal finish. |
+| [`memochka-telegram-bot`](.agent-skills/memochka-telegram-bot/SKILL.md) | `mlksbry16-prog/memochka-telegram-bot` | Telegram AI chat companion with persistent memory, local memes and reactions. |
+
+Installing these skills copies markdown guides and the offline manifest preflight helper (`scripts/preflight.py`) only — upstream runtimes, installers, model weights and external daemons remain on demand:
+
+```bash
+python3 "$SKILLS_ROOT/jeo-skill/scripts/jeo-skill.py" install \
+  --bundle community-ai-tools --global --dry-run
+
+python3 "$SKILLS_ROOT/pokerwise-ai-trainer/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/es-ine-mcp/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/gemini-pro-engine/scripts/preflight.py" --json
+```
+
 ---
 
 ## Guard Boundaries

@@ -1,0 +1,23 @@
+{
+  "skill_name": "3ds-max-modeling-suite",
+  "evals": [
+    {
+      "id": "3ds-max-modeling-suite-max-suite-workflow",
+      "prompt": "How do I take a 3ds Max blockout to a photoreal Arnold render with this suite?",
+      "expected_outcome": "Explains AI-assisted modeling, animation helpers and Arnold render setup in a Windows 3ds Max workflow.",
+      "assertions": [
+        "mentions AI-assisted blockout",
+        "mentions Arnold render setup"
+      ]
+    },
+    {
+      "id": "3ds-max-modeling-suite-max-suite-boundary",
+      "prompt": "Can I use this for Blender or Unreal scenes?",
+      "expected_outcome": "Routes Blender work to blender-mcp and engine work to the Unity/Unreal skills.",
+      "assertions": [
+        "declines Blender/Unreal scope",
+        "preserves 3ds Max scope"
+      ]
+    }
+  ]
+}

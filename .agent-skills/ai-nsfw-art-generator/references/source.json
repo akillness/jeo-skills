@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "skill": "ai-nsfw-art-generator",
+  "repository": "zsedrtgyhjn/ai-nsfw-art-generator",
+  "commit": "424233146c339317247069a4ea1129defd2e54ee",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "54f8c8338691bb730ad13e3f60864e4226c7a7fb143c2723c970c4c99ca68e96",
+      "url": "https://github.com/zsedrtgyhjn/ai-nsfw-art-generator/blob/424233146c339317247069a4ea1129defd2e54ee/README.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "powershell"
+    }
+  ]
+}

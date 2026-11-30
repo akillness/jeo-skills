@@ -1,0 +1,9 @@
+name: gemini-pro-engine
+category: ai-agents
+subcategory: agent-frameworks
+interface: library
+license: MIT
+tools: python3,powershell
+triggers: gemini,multimodal,semantic-tokenization,sdk,python
+source: https://github.com/idjqhs/gemini-pro-engine
+commit: b16a212

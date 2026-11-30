@@ -369,7 +369,7 @@ node ~/.agents/jev/jev-harness.mjs \
 
 ## 📚 스킬 목록
 
-> `.agent-skills/skills.json`에서 생성 · 510개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
+> `.agent-skills/skills.json`에서 생성 · 520개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
 
 ### 🌐 웹 (78개)
 
@@ -497,9 +497,9 @@ node ~/.agents/jev/jev-harness.mjs \
 
 </details>
 
-### 🎮 게임 (56개)
+### 🎮 게임 (57개)
 
-하위 분류: `client` (10), `web` (5), `server` (1), `design-ui` (7), `audio` (1), `animation` (5), `motion-vfx` (4), `sprite-image` (3), `art-resources` (4), `storytelling` (0), `tooling` (9), `qa-performance` (5), `release` (2)
+하위 분류: `client` (10), `web` (5), `server` (1), `design-ui` (7), `audio` (1), `animation` (5), `motion-vfx` (4), `sprite-image` (3), `art-resources` (5), `storytelling` (0), `tooling` (9), `qa-performance` (5), `release` (2)
 
 <details>
 <summary>스킬 보기</summary>
@@ -562,12 +562,13 @@ node ~/.agents/jev/jev-harness.mjs \
 | `unimate` |
 | `3d-vibe-coding` |
 | `opengame` |
+| `3ds-max-modeling-suite` |
 
 </details>
 
-### 🎬 크리에이티브 미디어 (48개)
+### 🎬 크리에이티브 미디어 (50개)
 
-하위 분류: `image` (11), `video` (22), `motion` (2), `audio` (2), `presentation` (1), `diagram` (3), `design` (5), `capture` (0), `storytelling` (2)
+하위 분류: `image` (12), `video` (23), `motion` (2), `audio` (2), `presentation` (1), `diagram` (3), `design` (5), `capture` (0), `storytelling` (2)
 
 <details>
 <summary>스킬 보기</summary>
@@ -622,6 +623,8 @@ node ~/.agents/jev/jev-harness.mjs \
 | `captae` |
 | `agentnative-v2` |
 | `video-watermark-remover` |
+| `ai-nsfw-art-generator` |
+| `ai-youtube-shorts-generator` |
 
 </details>
 
@@ -688,9 +691,9 @@ node ~/.agents/jev/jev-harness.mjs \
 
 </details>
 
-### 🤖 AI 및 에이전트 (93개)
+### 🤖 AI 및 에이전트 (97개)
 
-하위 분류: `orchestration` (27), `agent-frameworks` (24), `skill-authoring` (6), `evaluation` (10), `memory` (8), `planning-review` (13), `discovery` (3), `prompting` (2)
+하위 분류: `orchestration` (29), `agent-frameworks` (25), `skill-authoring` (6), `evaluation` (10), `memory` (9), `planning-review` (13), `discovery` (3), `prompting` (2)
 
 <details>
 <summary>스킬 보기</summary>
@@ -790,6 +793,10 @@ node ~/.agents/jev/jev-harness.mjs \
 | `gemini-trading-agents` |
 | `crypto-ai-trading-bot` |
 | `rpocket-agentower` |
+| `ai-api-proxy` |
+| `gemini-pro-engine` |
+| `signal-ai-chatbot` |
+| `memochka-telegram-bot` |
 
 </details>
 
@@ -837,9 +844,9 @@ node ~/.agents/jev/jev-harness.mjs \
 
 </details>
 
-### 🔭 연구 및 분석 (23개)
+### 🔭 연구 및 분석 (25개)
 
-하위 분류: `academic` (5), `web-research` (5), `data-analysis` (3), `experimentation` (4), `benchmarking` (2), `intelligence` (4)
+하위 분류: `academic` (5), `web-research` (5), `data-analysis` (5), `experimentation` (4), `benchmarking` (2), `intelligence` (4)
 
 <details>
 <summary>스킬 보기</summary>
@@ -869,12 +876,14 @@ node ~/.agents/jev/jev-harness.mjs \
 | `biosignal-llm-rl` |
 | `aigc-paper-rewrite` |
 | `smartgrow-plant-monitor` |
+| `pokerwise-ai-trainer` |
+| `es-ine-mcp` |
 
 </details>
 
-### 📣 비즈니스 (72개)
+### 📣 비즈니스 (73개)
 
-하위 분류: `marketing` (6), `support` (2), `publishing` (1), `pm-toolkit` (5), `pm-discovery` (13), `pm-strategy` (12), `pm-execution` (12), `pm-market-research` (7), `pm-analytics` (3), `pm-go-to-market` (6), `pm-growth` (5)
+하위 분류: `marketing` (7), `support` (2), `publishing` (1), `pm-toolkit` (5), `pm-discovery` (13), `pm-strategy` (12), `pm-execution` (12), `pm-market-research` (7), `pm-analytics` (3), `pm-go-to-market` (6), `pm-growth` (5)
 
 <details>
 <summary>스킬 보기</summary>
@@ -953,6 +962,7 @@ node ~/.agents/jev/jev-harness.mjs \
 | `value-prop-statements` |
 | `moneyprinter-v2` |
 | `garimpo` |
+| `caldrin-search-oss` |
 
 </details>
 

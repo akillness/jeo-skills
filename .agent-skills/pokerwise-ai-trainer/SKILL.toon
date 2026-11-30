@@ -1,0 +1,9 @@
+name: pokerwise-ai-trainer
+category: research
+subcategory: data-analysis
+interface: desktop
+license: MIT
+tools: node,npm
+triggers: riverwise,poker-coach,hand-history,local-llm,desktop-app
+source: https://github.com/Clasponpierce/pokerwise-ai-trainer
+commit: 5ae581a

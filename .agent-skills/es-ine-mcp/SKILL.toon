@@ -1,0 +1,9 @@
+name: es-ine-mcp
+category: research
+subcategory: data-analysis
+interface: mcp
+license: EUPL-1.2
+tools: python3,pip
+triggers: ine,spain-statistics,mcp-server,read-only,python
+source: https://github.com/es-ine/mcp
+commit: 36cba9c

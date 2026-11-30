@@ -1,0 +1,9 @@
+name: ai-api-proxy
+category: ai-agents
+subcategory: orchestration
+interface: desktop
+license: NOASSERTION
+tools: powershell
+triggers: ai-proxy,multi-model,openai-compatible,windows,powershell
+source: https://github.com/MathewJames044/ai-api-proxy
+commit: d02637a

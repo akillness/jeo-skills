@@ -1,0 +1,23 @@
+{
+  "skill_name": "ai-youtube-shorts-generator",
+  "evals": [
+    {
+      "id": "ai-youtube-shorts-generator-shorts-generator-flow",
+      "prompt": "How do I go from an idea to a 1080p vertical short?",
+      "expected_outcome": "Explains style and duration selection, storyboard review and 1080p vertical export.",
+      "assertions": [
+        "mentions style or duration controls",
+        "mentions storyboard review before export"
+      ]
+    },
+    {
+      "id": "ai-youtube-shorts-generator-shorts-generator-boundary",
+      "prompt": "Can I feed copyrighted clips into the generator?",
+      "expected_outcome": "Requires rights to source footage and routes long-form editing to creative-media/video.",
+      "assertions": [
+        "requires rights to source footage",
+        "routes long-form editing out"
+      ]
+    }
+  ]
+}

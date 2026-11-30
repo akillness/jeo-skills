@@ -1,0 +1,9 @@
+name: signal-ai-chatbot
+category: ai-agents
+subcategory: orchestration
+interface: service
+license: NOASSERTION
+tools: python3,powershell
+triggers: chatbot,community-bot,discord,telegram,conversational-ai
+source: https://github.com/shravanxx/signal-ai-chatbot
+commit: 7f7c3ac

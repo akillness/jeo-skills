@@ -367,7 +367,7 @@ Consulta la [guía de instalación](setup-all-skills-prompt.md#jev-control-plane
 
 ## 📚 Lista de Habilidades
 
-> Generado desde `.agent-skills/skills.json` · 510 habilidades · despliega una categoría para ver sus habilidades.
+> Generado desde `.agent-skills/skills.json` · 520 habilidades · despliega una categoría para ver sus habilidades.
 
 ### 🌐 Web (78)
 
@@ -495,9 +495,9 @@ Subcategorías: `deployment` (2), `environment` (2), `observability` (4), `secur
 
 </details>
 
-### 🎮 Juego (56)
+### 🎮 Juego (57)
 
-Subcategorías: `client` (10), `web` (5), `server` (1), `design-ui` (7), `audio` (1), `animation` (5), `motion-vfx` (4), `sprite-image` (3), `art-resources` (4), `storytelling` (0), `tooling` (9), `qa-performance` (5), `release` (2)
+Subcategorías: `client` (10), `web` (5), `server` (1), `design-ui` (7), `audio` (1), `animation` (5), `motion-vfx` (4), `sprite-image` (3), `art-resources` (5), `storytelling` (0), `tooling` (9), `qa-performance` (5), `release` (2)
 
 <details>
 <summary>Ver habilidades</summary>
@@ -560,12 +560,13 @@ Subcategorías: `client` (10), `web` (5), `server` (1), `design-ui` (7), `audio`
 | `unimate` |
 | `3d-vibe-coding` |
 | `opengame` |
+| `3ds-max-modeling-suite` |
 
 </details>
 
-### 🎬 Medios Creativos (48)
+### 🎬 Medios Creativos (50)
 
-Subcategorías: `image` (11), `video` (22), `motion` (2), `audio` (2), `presentation` (1), `diagram` (3), `design` (5), `capture` (0), `storytelling` (2)
+Subcategorías: `image` (12), `video` (23), `motion` (2), `audio` (2), `presentation` (1), `diagram` (3), `design` (5), `capture` (0), `storytelling` (2)
 
 <details>
 <summary>Ver habilidades</summary>
@@ -620,6 +621,8 @@ Subcategorías: `image` (11), `video` (22), `motion` (2), `audio` (2), `presenta
 | `captae` |
 | `agentnative-v2` |
 | `video-watermark-remover` |
+| `ai-nsfw-art-generator` |
+| `ai-youtube-shorts-generator` |
 
 </details>
 
@@ -686,9 +689,9 @@ Subcategorías: `developer-cli` (12), `ai-cli` (21), `media-cli` (1), `automatio
 
 </details>
 
-### 🤖 IA y Agentes (93)
+### 🤖 IA y Agentes (97)
 
-Subcategorías: `orchestration` (27), `agent-frameworks` (24), `skill-authoring` (6), `evaluation` (10), `memory` (8), `planning-review` (13), `discovery` (3), `prompting` (2)
+Subcategorías: `orchestration` (29), `agent-frameworks` (25), `skill-authoring` (6), `evaluation` (10), `memory` (9), `planning-review` (13), `discovery` (3), `prompting` (2)
 
 <details>
 <summary>Ver habilidades</summary>
@@ -788,6 +791,10 @@ Subcategorías: `orchestration` (27), `agent-frameworks` (24), `skill-authoring`
 | `gemini-trading-agents` |
 | `crypto-ai-trading-bot` |
 | `rpocket-agentower` |
+| `ai-api-proxy` |
+| `gemini-pro-engine` |
+| `signal-ai-chatbot` |
+| `memochka-telegram-bot` |
 
 </details>
 
@@ -835,9 +842,9 @@ Subcategorías: `code-quality` (14), `testing` (5), `architecture` (7), `documen
 
 </details>
 
-### 🔭 Investigación y Análisis (23)
+### 🔭 Investigación y Análisis (25)
 
-Subcategorías: `academic` (5), `web-research` (5), `data-analysis` (3), `experimentation` (4), `benchmarking` (2), `intelligence` (4)
+Subcategorías: `academic` (5), `web-research` (5), `data-analysis` (5), `experimentation` (4), `benchmarking` (2), `intelligence` (4)
 
 <details>
 <summary>Ver habilidades</summary>
@@ -867,12 +874,14 @@ Subcategorías: `academic` (5), `web-research` (5), `data-analysis` (3), `experi
 | `biosignal-llm-rl` |
 | `aigc-paper-rewrite` |
 | `smartgrow-plant-monitor` |
+| `pokerwise-ai-trainer` |
+| `es-ine-mcp` |
 
 </details>
 
-### 📣 Negocios (72)
+### 📣 Negocios (73)
 
-Subcategorías: `marketing` (6), `support` (2), `publishing` (1), `pm-toolkit` (5), `pm-discovery` (13), `pm-strategy` (12), `pm-execution` (12), `pm-market-research` (7), `pm-analytics` (3), `pm-go-to-market` (6), `pm-growth` (5)
+Subcategorías: `marketing` (7), `support` (2), `publishing` (1), `pm-toolkit` (5), `pm-discovery` (13), `pm-strategy` (12), `pm-execution` (12), `pm-market-research` (7), `pm-analytics` (3), `pm-go-to-market` (6), `pm-growth` (5)
 
 <details>
 <summary>Ver habilidades</summary>
@@ -951,6 +960,7 @@ Subcategorías: `marketing` (6), `support` (2), `publishing` (1), `pm-toolkit` (
 | `value-prop-statements` |
 | `moneyprinter-v2` |
 | `garimpo` |
+| `caldrin-search-oss` |
 
 </details>
 

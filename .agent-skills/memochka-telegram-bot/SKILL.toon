@@ -1,0 +1,9 @@
+name: memochka-telegram-bot
+category: ai-agents
+subcategory: memory
+interface: service
+license: MIT
+tools: python3,powershell
+triggers: telegram-bot,chat-memory,persona,memes,python
+source: https://github.com/mlksbry16-prog/memochka-telegram-bot
+commit: dfaf1ba

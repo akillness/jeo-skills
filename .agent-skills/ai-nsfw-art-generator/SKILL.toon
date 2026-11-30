@@ -1,0 +1,9 @@
+name: ai-nsfw-art-generator
+category: creative-media
+subcategory: image
+interface: desktop
+license: NOASSERTION
+tools: powershell
+triggers: adult-art,prompt-styles,windows,powershell,image-generation
+source: https://github.com/zsedrtgyhjn/ai-nsfw-art-generator
+commit: 4242331

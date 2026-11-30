@@ -1,0 +1,9 @@
+name: caldrin-search-oss
+category: business
+subcategory: marketing
+interface: service
+license: AGPL-3.0
+tools: node,npm,wrangler
+triggers: caldrin,seo,ai-visibility,cloudflare,mcp-server,self-hosted
+source: https://github.com/ankurmans/caldrin-search-oss
+commit: 05bb468

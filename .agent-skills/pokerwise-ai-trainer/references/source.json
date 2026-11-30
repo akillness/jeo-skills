@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "skill": "pokerwise-ai-trainer",
+  "repository": "Clasponpierce/pokerwise-ai-trainer",
+  "commit": "5ae581a85551642328a30d7f53decb695f6c2258",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "c6cb9074476049221233980a1b97a5b295d65f8fbfc7df5c103b7bfd945cdbad",
+      "url": "https://github.com/Clasponpierce/pokerwise-ai-trainer/blob/5ae581a85551642328a30d7f53decb695f6c2258/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "38e856157d62ddfee9d77cc205789ccc385d5d0bf98631ec8816d4916f02289a",
+      "url": "https://github.com/Clasponpierce/pokerwise-ai-trainer/blob/5ae581a85551642328a30d7f53decb695f6c2258/LICENSE"
+    },
+    {
+      "path": "package.json",
+      "sha256": "ca4a779e0e3dfa93ff60db1edb651dc4da94ac0dbea214fef1ba8fc8391df7c4",
+      "url": "https://github.com/Clasponpierce/pokerwise-ai-trainer/blob/5ae581a85551642328a30d7f53decb695f6c2258/package.json"
+    }
+  ],
+  "tools": [
+    {
+      "name": "node"
+    },
+    {
+      "name": "npm"
+    }
+  ]
+}

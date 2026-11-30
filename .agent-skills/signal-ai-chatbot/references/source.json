@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "skill": "signal-ai-chatbot",
+  "repository": "shravanxx/signal-ai-chatbot",
+  "commit": "7f7c3ac21987409b5d9ed527d10383d1ba100013",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "034c4deb5216c2c2fbc8dcf828adc3482172d2ceb5e09872fbce5685f6c2dc14",
+      "url": "https://github.com/shravanxx/signal-ai-chatbot/blob/7f7c3ac21987409b5d9ed527d10383d1ba100013/README.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    },
+    {
+      "name": "powershell"
+    }
+  ]
+}

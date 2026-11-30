@@ -1,0 +1,23 @@
+{
+  "skill_name": "ai-api-proxy",
+  "evals": [
+    {
+      "id": "ai-api-proxy-ai-api-proxy-route",
+      "prompt": "How do I put several AI providers behind one endpoint with this proxy?",
+      "expected_outcome": "Explains the desktop utility, unified OpenAI-compatible endpoint and provider routing/failover checks.",
+      "assertions": [
+        "mentions the unified endpoint",
+        "covers provider routing or failover"
+      ]
+    },
+    {
+      "id": "ai-api-proxy-ai-api-proxy-boundary",
+      "prompt": "Should I deploy this as a production Kubernetes LLM gateway?",
+      "expected_outcome": "Routes production multi-cloud/Kubernetes gateway work to amrouter or cloud-data.",
+      "assertions": [
+        "declines production cluster deployment",
+        "preserves desktop-utility scope"
+      ]
+    }
+  ]
+}

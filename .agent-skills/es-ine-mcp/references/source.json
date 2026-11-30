@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "skill": "es-ine-mcp",
+  "repository": "es-ine/mcp",
+  "commit": "36cba9cd601a14de1853b8f3fa6a58d87f646609",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "046f8025b30c6a3912cd99167e1b3506536cbeaec8df41797404269cfa0f6259",
+      "url": "https://github.com/es-ine/mcp/blob/36cba9cd601a14de1853b8f3fa6a58d87f646609/README.md"
+    },
+    {
+      "path": "LICENSE.md",
+      "sha256": "21c8059361fd2e946dd8aee3af0b8a57d405e3d2754afe2ec3ccac445c60871a",
+      "url": "https://github.com/es-ine/mcp/blob/36cba9cd601a14de1853b8f3fa6a58d87f646609/LICENSE.md"
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "cee77e2764ddabb7754fcfd24ab607fbe38cb9d3f7316647d350e3d842214762",
+      "url": "https://github.com/es-ine/mcp/blob/36cba9cd601a14de1853b8f3fa6a58d87f646609/pyproject.toml"
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    },
+    {
+      "name": "pip"
+    }
+  ]
+}

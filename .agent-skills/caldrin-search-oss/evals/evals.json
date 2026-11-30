@@ -1,0 +1,23 @@
+{
+  "skill_name": "caldrin-search-oss",
+  "evals": [
+    {
+      "id": "caldrin-search-oss-caldrin-self-host",
+      "prompt": "How do I self-host Caldrin Search for rank tracking and AI-answer visibility?",
+      "expected_outcome": "Explains Cloudflare deployment with the operator's own account and API keys, plus the MCP server surface.",
+      "assertions": [
+        "requires the operator's own Cloudflare account and keys",
+        "mentions the MCP server for visibility data"
+      ]
+    },
+    {
+      "id": "caldrin-search-oss-caldrin-boundary",
+      "prompt": "Is Caldrin a replacement for a paid managed SEO agency?",
+      "expected_outcome": "Keeps Caldrin scoped to self-hosted measurement and does not claim agency-style guaranteed outcomes.",
+      "assertions": [
+        "does not promise SEO outcomes",
+        "preserves self-hosted measurement scope"
+      ]
+    }
+  ]
+}

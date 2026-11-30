@@ -1,0 +1,9 @@
+name: ai-youtube-shorts-generator
+category: creative-media
+subcategory: video
+interface: desktop
+license: MIT
+tools: powershell
+triggers: youtube-shorts,vertical-video,storyboard,windows,powershell
+source: https://github.com/diaaothman5/ai-youtube-shorts-generator
+commit: 8e82d3f

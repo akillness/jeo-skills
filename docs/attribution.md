@@ -178,3 +178,20 @@ These ten source-pinned operator skills form the `trending-github-ai` bundle, pr
 | `rpocket-agentower` | [mddark826/rpocket-agentower @ bbf39f5](https://github.com/mddark826/rpocket-agentower/tree/bbf39f50e7a2b97cbb45f94bfa2e2bc13d8dbece) | MIT |
 
 These ten source-pinned operator skills form the `emerging-ai-apps` bundle, providing verified documentation, evals, and offline `scripts/preflight.py` manifest checks for community AI tools and autonomous agent applications. No upstream binaries or external codebases are vendored.
+
+## Community AI tools & chat/creative operators
+
+| Component | Source | License |
+|-----------|--------|---------|
+| `pokerwise-ai-trainer` | [Clasponpierce/pokerwise-ai-trainer @ 5ae581a](https://github.com/Clasponpierce/pokerwise-ai-trainer/tree/5ae581a85551642328a30d7f53decb695f6c2258) | MIT |
+| `caldrin-search-oss` | [ankurmans/caldrin-search-oss @ 05bb468](https://github.com/ankurmans/caldrin-search-oss/tree/05bb468546f585cc474ac2a84afa5b55f5b3b389) | AGPL-3.0 |
+| `es-ine-mcp` | [es-ine/mcp @ 36cba9c](https://github.com/es-ine/mcp/tree/36cba9cd601a14de1853b8f3fa6a58d87f646609) | EUPL-1.2 |
+| `ai-api-proxy` | [MathewJames044/ai-api-proxy @ d02637a](https://github.com/MathewJames044/ai-api-proxy/tree/d02637affd03b44ac955f071ac8dfc2240405cda) | NOASSERTION |
+| `gemini-pro-engine` | [idjqhs/gemini-pro-engine @ b16a212](https://github.com/idjqhs/gemini-pro-engine/tree/b16a212a6310b5e6286d7f8147e1949648944355) | MIT |
+| `ai-nsfw-art-generator` | [zsedrtgyhjn/ai-nsfw-art-generator @ 4242331](https://github.com/zsedrtgyhjn/ai-nsfw-art-generator/tree/424233146c339317247069a4ea1129defd2e54ee) | NOASSERTION |
+| `signal-ai-chatbot` | [shravanxx/signal-ai-chatbot @ 7f7c3ac](https://github.com/shravanxx/signal-ai-chatbot/tree/7f7c3ac21987409b5d9ed527d10383d1ba100013) | NOASSERTION |
+| `ai-youtube-shorts-generator` | [diaaothman5/ai-youtube-shorts-generator @ 8e82d3f](https://github.com/diaaothman5/ai-youtube-shorts-generator/tree/8e82d3fea7307b26bd37e5f0fb976c5e7b04a15e) | MIT |
+| `3ds-max-modeling-suite` | [SenpaiSpider664/3ds-max-modeling-suite @ 8dffa79](https://github.com/SenpaiSpider664/3ds-max-modeling-suite/tree/8dffa79a4850e7e35fc5cacd500ab8f24492258f) | MIT |
+| `memochka-telegram-bot` | [mlksbry16-prog/memochka-telegram-bot @ dfaf1ba](https://github.com/mlksbry16-prog/memochka-telegram-bot/tree/dfaf1ba9d3634fadc37d870c1c5be950b9014f82) | MIT |
+
+These ten source-pinned operator skills form the `community-ai-tools` bundle, providing verified documentation, evals, and offline `scripts/preflight.py` manifest checks for trending community AI repositories. `ai-api-proxy`, `ai-nsfw-art-generator` and `signal-ai-chatbot` have no LICENSE file at their pinned commits and are recorded as `NOASSERTION`; `gemini-pro-engine`'s pinned MIT LICENSE takes precedence over its conflicting README badge. No upstream binaries, installers or external codebases are vendored.

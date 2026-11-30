@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "skill": "3ds-max-modeling-suite",
+  "repository": "SenpaiSpider664/3ds-max-modeling-suite",
+  "commit": "8dffa79a4850e7e35fc5cacd500ab8f24492258f",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "a5f4b4d89b4cbc66da64db37fd0fddc04366e8ca3fa8ce594064cb531a4b1aed",
+      "url": "https://github.com/SenpaiSpider664/3ds-max-modeling-suite/blob/8dffa79a4850e7e35fc5cacd500ab8f24492258f/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "67ea1caf4bdf3f60a678a0ed0afc4da520bbfc40ee214e6e0f5a84d7e2738ac8",
+      "url": "https://github.com/SenpaiSpider664/3ds-max-modeling-suite/blob/8dffa79a4850e7e35fc5cacd500ab8f24492258f/LICENSE"
+    }
+  ],
+  "tools": [
+    {
+      "name": "powershell"
+    }
+  ]
+}

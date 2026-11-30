@@ -1,0 +1,23 @@
+{
+  "skill_name": "es-ine-mcp",
+  "evals": [
+    {
+      "id": "es-ine-mcp-ine-mcp-setup",
+      "prompt": "How do I connect an AI assistant to Spain's official statistics via MCP?",
+      "expected_outcome": "Explains the read-only INE MCP server, its two transports and the official public JSON API boundary.",
+      "assertions": [
+        "names stdio and Streamable HTTP",
+        "keeps the server read-only"
+      ]
+    },
+    {
+      "id": "es-ine-mcp-ine-mcp-boundary",
+      "prompt": "Can the INE MCP server fetch live stock prices?",
+      "expected_outcome": "Routes live market data away from INE and keeps this server to official Spanish statistics.",
+      "assertions": [
+        "declines live market data",
+        "preserves INE official-statistics scope"
+      ]
+    }
+  ]
+}

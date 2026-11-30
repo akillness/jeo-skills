@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "skill": "gemini-pro-engine",
+  "repository": "idjqhs/gemini-pro-engine",
+  "commit": "b16a212a6310b5e6286d7f8147e1949648944355",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "57fb277277ff7b14788352439dee0294010c28c9950fbd8ae3772eee5bb7cba0",
+      "url": "https://github.com/idjqhs/gemini-pro-engine/blob/b16a212a6310b5e6286d7f8147e1949648944355/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "c6be8a3de3a34fe2e89152cfb886b3e7f251492ee119a01b8c7a0ff49eff404a",
+      "url": "https://github.com/idjqhs/gemini-pro-engine/blob/b16a212a6310b5e6286d7f8147e1949648944355/LICENSE"
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    },
+    {
+      "name": "powershell"
+    }
+  ]
+}

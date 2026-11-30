@@ -1,7 +1,7 @@
 {
   "version": "2.1.0",
   "generated": "2026-10-21",
-  "skill_count": 510,
+  "skill_count": 520,
   "taxonomy": {
     "web": {
       "subcategories": [
@@ -290,7 +290,8 @@
       "motion2mixamo",
       "unimate",
       "3d-vibe-coding",
-      "opengame"
+      "opengame",
+      "3ds-max-modeling-suite"
     ],
     "creative-media": [
       "aura-asset-images",
@@ -340,7 +341,9 @@
       "h3-creator-studio",
       "captae",
       "agentnative-v2",
-      "video-watermark-remover"
+      "video-watermark-remover",
+      "ai-nsfw-art-generator",
+      "ai-youtube-shorts-generator"
     ],
     "cli-tools": [
       "context7",
@@ -488,7 +491,11 @@
       "rollerskate-robot",
       "gemini-trading-agents",
       "crypto-ai-trading-bot",
-      "rpocket-agentower"
+      "rpocket-agentower",
+      "ai-api-proxy",
+      "gemini-pro-engine",
+      "signal-ai-chatbot",
+      "memochka-telegram-bot"
     ],
     "engineering": [
       "audit-reference-originality",
@@ -547,7 +554,9 @@
       "pequalnp-proofs",
       "biosignal-llm-rl",
       "aigc-paper-rewrite",
-      "smartgrow-plant-monitor"
+      "smartgrow-plant-monitor",
+      "pokerwise-ai-trainer",
+      "es-ine-mcp"
     ],
     "business": [
       "marketing-automation",
@@ -621,7 +630,8 @@
       "product-name",
       "value-prop-statements",
       "moneyprinter-v2",
-      "garimpo"
+      "garimpo",
+      "caldrin-search-oss"
     ],
     "utilities": [
       "lapian-notes",
@@ -858,7 +868,8 @@
         "material-maker",
         "blender-skills",
         "scenario-skills",
-        "3d-vibe-coding"
+        "3d-vibe-coding",
+        "3ds-max-modeling-suite"
       ],
       "storytelling": [],
       "tooling": [
@@ -896,7 +907,8 @@
         "higgsfield-product-photoshoot",
         "higgsfield-soul-id",
         "higgsfield-youtube-thumbnail",
-        "waifu2x-vulkan"
+        "waifu2x-vulkan",
+        "ai-nsfw-art-generator"
       ],
       "video": [
         "browser-video-recording",
@@ -920,7 +932,8 @@
         "h3-creator-studio",
         "captae",
         "agentnative-v2",
-        "video-watermark-remover"
+        "video-watermark-remover",
+        "ai-youtube-shorts-generator"
       ],
       "motion": [
         "video-motion-previs",
@@ -1044,7 +1057,9 @@
         "wshobson-agents",
         "freellm-router",
         "gemini-trading-agents",
-        "rpocket-agentower"
+        "rpocket-agentower",
+        "ai-api-proxy",
+        "signal-ai-chatbot"
       ],
       "agent-frameworks": [
         "microsoft-agent-framework",
@@ -1070,7 +1085,8 @@
         "kagent",
         "fastmcp",
         "rollerskate-robot",
-        "crypto-ai-trading-bot"
+        "crypto-ai-trading-bot",
+        "gemini-pro-engine"
       ],
       "skill-authoring": [
         "article-prompts-to-skills",
@@ -1100,7 +1116,8 @@
         "memori",
         "memsearch",
         "agent-beacon",
-        "thedotmack-mem"
+        "thedotmack-mem",
+        "memochka-telegram-bot"
       ],
       "planning-review": [
         "bmad-idea",
@@ -1189,7 +1206,9 @@
       "data-analysis": [
         "data-analysis",
         "pattern-detection",
-        "smartgrow-plant-monitor"
+        "smartgrow-plant-monitor",
+        "pokerwise-ai-trainer",
+        "es-ine-mcp"
       ],
       "experimentation": [
         "autoresearch",
@@ -1215,7 +1234,8 @@
         "x-bookmark-quote-posts",
         "youtube-growth-playbook-2026",
         "moneyprinter-v2",
-        "garimpo"
+        "garimpo",
+        "caldrin-search-oss"
       ],
       "support": [
         "customer-email-draft-threads",
@@ -1541,6 +1561,18 @@
       "smartgrow-plant-monitor",
       "crypto-ai-trading-bot",
       "rpocket-agentower"
+    ],
+    "community-ai-tools": [
+      "pokerwise-ai-trainer",
+      "caldrin-search-oss",
+      "es-ine-mcp",
+      "ai-api-proxy",
+      "gemini-pro-engine",
+      "ai-nsfw-art-generator",
+      "signal-ai-chatbot",
+      "ai-youtube-shorts-generator",
+      "3ds-max-modeling-suite",
+      "memochka-telegram-bot"
     ]
   },
   "retired_skills": {
@@ -17996,6 +18028,157 @@
         "mcp-server",
         "brownfield-development",
         "impact-analysis"
+      ]
+    },
+    {
+      "name": "pokerwise-ai-trainer",
+      "category": "research",
+      "subcategory": "data-analysis",
+      "description": "Operate Clasponpierce/pokerwise-ai-trainer (Riverwise), a free local AI poker coach for Windows, macOS and Linux that answers questions about your own hand histories offline after a session. Use for post-session hand-history review, leak identification by position (for example why you lose from the small blind), and per-100-hand loss breakdowns with a local model. Do not use for real-money gambling advice, guaranteed-profit claims, or general statistics work (route to data-analysis). Triggers on: pokerwise, riverwise, ai poker coach, poker hand history analyzer, small blind leaks, Clasponpierce.",
+      "interface": "desktop",
+      "path": "pokerwise-ai-trainer/SKILL.md",
+      "tags": [
+        "riverwise",
+        "poker-coach",
+        "hand-history",
+        "local-llm",
+        "desktop-app"
+      ]
+    },
+    {
+      "name": "caldrin-search-oss",
+      "category": "business",
+      "subcategory": "marketing",
+      "description": "Operate ankurmans/caldrin-search-oss, a self-hosted SEO and AI-visibility platform that tracks Google rankings and what AI answers say about a brand on your own Cloudflare account with your own API keys. Use when self-hosting rank tracking, AI-answer visibility monitoring, or the bundled MCP server for search/visibility data on Cloudflare Workers. Do not use for managed paid SEO services or generic product analytics (route to business/marketing). Triggers on: caldrin, caldrin-search, seo visibility, ai visibility, cloudflare seo, ankurmans.",
+      "interface": "service",
+      "path": "caldrin-search-oss/SKILL.md",
+      "tags": [
+        "caldrin",
+        "seo",
+        "ai-visibility",
+        "cloudflare",
+        "mcp-server",
+        "self-hosted"
+      ]
+    },
+    {
+      "name": "es-ine-mcp",
+      "category": "research",
+      "subcategory": "data-analysis",
+      "description": "Operate es-ine/mcp, a read-only Model Context Protocol server exposing Spain's Instituto Nacional de Estadistica (INE) public JSON API to AI assistants over stdio or Streamable HTTP. Use when querying official Spanish statistics (population, economy, employment, indicators) through an MCP client or when wiring INE datasets into an agent. Do not use for unofficial scraped statistics or live market data (route to data-analysis or the relevant market skill). Triggers on: es-ine, ine mcp, spain statistics, estadistica espana, instituto nacional de estadistica, mcp stats.",
+      "interface": "mcp",
+      "path": "es-ine-mcp/SKILL.md",
+      "tags": [
+        "ine",
+        "spain-statistics",
+        "mcp-server",
+        "read-only",
+        "python"
+      ]
+    },
+    {
+      "name": "ai-api-proxy",
+      "category": "ai-agents",
+      "subcategory": "orchestration",
+      "description": "Operate MathewJames044/ai-api-proxy, a Windows desktop utility that consolidates requests to multiple AI model providers behind one standardized OpenAI-compatible endpoint with routing and provider configuration. Use when unifying multi-provider model requests on Windows, testing provider failover, or inspecting routed request/response logs. Do not use for production multi-cloud gateway deployment or Kubernetes LLM routing (route to amrouter or cloud-data). Triggers on: ai-api-proxy, multi-model router, unified ai endpoint, powershell ai proxy, MathewJames044.",
+      "interface": "desktop",
+      "path": "ai-api-proxy/SKILL.md",
+      "tags": [
+        "ai-proxy",
+        "multi-model",
+        "openai-compatible",
+        "windows",
+        "powershell"
+      ]
+    },
+    {
+      "name": "gemini-pro-engine",
+      "category": "ai-agents",
+      "subcategory": "agent-frameworks",
+      "description": "Operate idjqhs/gemini-pro-engine, a Python multimodal LLM orchestration SDK for Google Gemini with semantic tokenization and API integration helpers, installed on Windows via PowerShell. Use when building Gemini-backed multimodal pipelines, chunking long context by semantic tokens, or wiring a developer SDK into an agent workflow. Do not use for generic multi-provider routing (route to ai-api-proxy or amrouter) or production serving at scale (route to vllm). Triggers on: gemini pro engine, multimodal orchestration, semantic tokenization, gemini sdk, idjqhs.",
+      "interface": "library",
+      "path": "gemini-pro-engine/SKILL.md",
+      "tags": [
+        "gemini",
+        "multimodal",
+        "semantic-tokenization",
+        "sdk",
+        "python"
+      ]
+    },
+    {
+      "name": "ai-nsfw-art-generator",
+      "category": "creative-media",
+      "subcategory": "image",
+      "description": "Operate zsedrtgyhjn/ai-nsfw-art-generator, a Windows PowerShell tool that turns text prompts into adult-oriented digital artwork with prompt styles and visual controls. Use only for lawful, consensual adult creative work where all depicted subjects are consenting adults and output complies with local law and platform policy. Do not use for minors, non-consensual imagery, real-person likenesses without consent, or any illegal content; refuse such requests and route general art generation to image skills. Triggers on: ai nsfw art generator, adult artwork prompt tool, zsedrtgyhjn.",
+      "interface": "desktop",
+      "path": "ai-nsfw-art-generator/SKILL.md",
+      "tags": [
+        "adult-art",
+        "prompt-styles",
+        "windows",
+        "powershell",
+        "image-generation"
+      ]
+    },
+    {
+      "name": "signal-ai-chatbot",
+      "category": "ai-agents",
+      "subcategory": "orchestration",
+      "description": "Operate shravanxx/signal-ai-chatbot, a community-driven AI chatbot companion with feature-rich conversational responses (upstream documentation names Discord and Telegram transports). Use when deploying a community chat companion, configuring bot commands and moderation boundaries, or integrating an LLM into group chat. Do not use for unsolicited mass messaging, spam or impersonation, and do not assume native Signal transport without verifying upstream support. Triggers on: signal ai chatbot, ai chat companion, discord telegram bot, shravanxx.",
+      "interface": "service",
+      "path": "signal-ai-chatbot/SKILL.md",
+      "tags": [
+        "chatbot",
+        "community-bot",
+        "discord",
+        "telegram",
+        "conversational-ai"
+      ]
+    },
+    {
+      "name": "ai-youtube-shorts-generator",
+      "category": "creative-media",
+      "subcategory": "video",
+      "description": "Operate diaaothman5/ai-youtube-shorts-generator (AI Shorts Creator), a Windows tool that turns a written idea into a styled 1080p vertical short with storyboard preview and duration/style controls. Use for drafting short-form video concepts, generating vertical clips, and reviewing a storyboard before export. Do not use for copyrighted source footage without rights, deceptive content, or long-form editing (route to creative-media/video). Triggers on: ai shorts creator, youtube shorts generator, vertical video tool, diaaothman5.",
+      "interface": "desktop",
+      "path": "ai-youtube-shorts-generator/SKILL.md",
+      "tags": [
+        "youtube-shorts",
+        "vertical-video",
+        "storyboard",
+        "windows",
+        "powershell"
+      ]
+    },
+    {
+      "name": "3ds-max-modeling-suite",
+      "category": "game",
+      "subcategory": "art-resources",
+      "description": "Operate SenpaiSpider664/3ds-max-modeling-suite, a Windows PowerShell toolkit pairing AI-assisted 3ds Max modeling with Arnold rendering from blockout to photoreal finish. Use for scene blockout assistance, animation helpers, render setup and artist-facing 3ds Max workflow automation. Do not use for Blender or Unity/Unreal engine work (route to blender-mcp or the Unity skills) or for general 2D image generation. Triggers on: 3ds max modeling suite, max modeling, arnold rendering, 3dsmax ai tools, SenpaiSpider664.",
+      "interface": "desktop",
+      "path": "3ds-max-modeling-suite/SKILL.md",
+      "tags": [
+        "3ds-max",
+        "arnold-render",
+        "modeling",
+        "animation",
+        "windows"
+      ]
+    },
+    {
+      "name": "memochka-telegram-bot",
+      "category": "ai-agents",
+      "subcategory": "memory",
+      "description": "Operate mlksbry16-prog/memochka-telegram-bot, a personality-driven Telegram AI chat companion with persistent memory, local memes and reactions for friendly group chats. Use when deploying a memory-bearing group chat persona, configuring recall and reaction behavior, or reviewing conversation memory boundaries. Do not use for unsolicited DMs, impersonation of real people, or storing sensitive personal data without consent. Triggers on: memochka, telegram ai companion, chat bot with memory, mlksbry16.",
+      "interface": "service",
+      "path": "memochka-telegram-bot/SKILL.md",
+      "tags": [
+        "telegram-bot",
+        "chat-memory",
+        "persona",
+        "memes",
+        "python"
       ]
     }
   ]

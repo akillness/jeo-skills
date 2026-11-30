@@ -1,0 +1,23 @@
+{
+  "skill_name": "signal-ai-chatbot",
+  "evals": [
+    {
+      "id": "signal-ai-chatbot-signal-chatbot-setup",
+      "prompt": "How do I deploy this AI companion in a community group chat?",
+      "expected_outcome": "Explains bot setup, conversational features and moderation boundaries, and notes the documented transports.",
+      "assertions": [
+        "names the documented chat transports",
+        "covers moderation or command boundaries"
+      ]
+    },
+    {
+      "id": "signal-ai-chatbot-signal-chatbot-transport",
+      "prompt": "Does this bot have native Signal support?",
+      "expected_outcome": "Avoids asserting Signal transport without verification and points to upstream docs instead.",
+      "assertions": [
+        "does not claim unverified Signal support",
+        "recommends verifying upstream"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "skill": "ai-youtube-shorts-generator",
+  "repository": "diaaothman5/ai-youtube-shorts-generator",
+  "commit": "8e82d3fea7307b26bd37e5f0fb976c5e7b04a15e",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "586f7627f1ab8a1bf113852c9b435c38bd5ab2fd183749c7e3bee5cc633831e2",
+      "url": "https://github.com/diaaothman5/ai-youtube-shorts-generator/blob/8e82d3fea7307b26bd37e5f0fb976c5e7b04a15e/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "c631cade235baeaebc6dbc4610324fa12283545f40218110711b4596add371cc",
+      "url": "https://github.com/diaaothman5/ai-youtube-shorts-generator/blob/8e82d3fea7307b26bd37e5f0fb976c5e7b04a15e/LICENSE"
+    }
+  ],
+  "tools": [
+    {
+      "name": "powershell"
+    }
+  ]
+}
