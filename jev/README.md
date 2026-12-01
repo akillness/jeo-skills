@@ -2,7 +2,7 @@
 
 Optional TypeSafe System One harness for BM25+metadata skill routing, context & memory pruning, proposal review, and extended System One operations (`decide-action`, `route-model`, `gate-tool`, `moderate`, `evaluate-run`, `calibrate-judge`, `manage-memory`, `rerank`). Named profiles select isolated backends. Codex lifecycle hooks can inject selected skill context and review proposed tool calls; Claude and Pi-family extensions can inject hierarchical skill context. Host permissions remain authoritative.
 
-![Jev control-plane flow](./assets/jev-flow.gif)
+![Jev control-plane flow](../assets/jev-control-plane-flow.webp)
 
 ## Optional setup
 

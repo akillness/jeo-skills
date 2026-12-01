@@ -318,6 +318,8 @@ launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.jeo-skills.skills-up
 
 ## 🔌 Integraciones opcionales
 
+<img src="assets/jev-control-plane-flow.es-ES.webp" alt="Flujo del plano de control de Jev en cuatro columnas: (1) entrada por hooks de 15 hosts (extensiones nativas, hooks/adaptadores y arnés manual) y una puerta de perfil y caché TTL que falla en cerrado; (2) la canalización route-skills (abstención, híbrido BM25 más denso con RRF, puerta de verificación, modo de inyección) y el bucle de protección del turno (prune-context, review y gate-tool, moderate, evaluate-run); (3) sidecars semánticos en los puertos 18018 y 18019 y una cola de prioridad en 127.0.0.1:8017; (4) backends por nivel de confianza (api, systemone, local, ollama, lmstudio) tras un cortafuegos de confianza. Tres salvaguardas abajo: los permisos del host prevalecen, fallo en cerrado sin alternativas silenciosas y solo las cabezas atestadas pueden devolver permit" width="100%">
+
 <details>
 <summary>Configurar Jev y consultar los límites de integración</summary>
 

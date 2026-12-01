@@ -315,6 +315,8 @@ launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.jeo-skills.skills-up
 
 ## 🔌 선택적 통합
 
+<img src="assets/jev-control-plane-flow.ko.webp" alt="Jev 컨트롤 플레인 흐름을 네 열로 나타낸 그림: (1) 15개 호스트의 훅 진입(네이티브 확장, 훅·어댑터, 수동 하네스)과 실패 시 차단되는 프로필·TTL 캐시 게이트, (2) route-skills 파이프라인(기권, BM25+밀집 하이브리드와 RRF, 검증 게이트, 주입 모드)과 턴 보호 루프(prune-context, review·gate-tool, moderate, evaluate-run), (3) 18018·18019 포트의 시맨틱 사이드카와 127.0.0.1:8017 우선순위 큐, (4) 신뢰 방화벽 뒤의 신뢰 등급별 백엔드(api, systemone, local, ollama, lmstudio). 하단의 세 가지 가드레일: 호스트 권한 우선, 조용한 대체 없는 실패 차단, 증명된 헤드만 permit 반환" width="100%">
+
 <details>
 <summary>선택적 라우팅·검색 통합과 Jev 프로필 경계 보기</summary>
 

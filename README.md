@@ -315,6 +315,8 @@ launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.jeo-skills.skills-up
 
 ## 🔌 Optional integrations
 
+<img src="assets/jev-control-plane-flow.webp" alt="Jev control-plane flow in four columns: (1) host hook entry for 15 hosts, split into native extensions, hooks/adapters and manual harness, then a fail-closed profile and TTL cache gate; (2) the route-skills pipeline (abstain, BM25 plus dense hybrid with RRF, verify gate, inject mode) and the turn protection loop (prune-context, review and gate-tool, moderate, evaluate-run); (3) semantic sidecars on ports 18018 and 18019 and a priority queue on 127.0.0.1:8017; (4) trust-tiered backends (api, systemone, local, ollama, lmstudio) behind a trust firewall. Three guardrails along the bottom: host permissions stay authoritative, fail closed with no silent fallbacks, and only attested heads can return permit" width="100%">
+
 <details>
 <summary>Choose an optional routing or discovery integration</summary>
 

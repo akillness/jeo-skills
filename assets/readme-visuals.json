@@ -29,5 +29,15 @@
     "authoring": "Generated from text prompts that spell out every label; labels were checked by eye against the README, skills.json categories and jeo-skill commands. Replaces the earlier hand-authored SVGs.",
     "source_of_truth": ["README.md", ".agent-skills/skills.json", "install.sh", ".agent-skills/jeo-skill/SKILL.md", "jev/README.md"],
     "boundary": "Static illustrations, not screenshots. Installation, host activation, optional routing, provider authorization and maintainer retirement are distinct."
+  },
+  "jev_control_plane_diagrams": {
+    "paths": ["assets/jev-control-plane-flow.webp", "assets/jev-control-plane-flow.ko.webp", "assets/jev-control-plane-flow.es-ES.webp"],
+    "generator": "Localized HTML/CSS (en, ko, es-ES) rendered by headless Chrome via Playwright; deterministic, not generative AI",
+    "published_size": "3280x1960",
+    "published_format": "WebP",
+    "conversion": "cwebp -quiet -q 90 -m 6",
+    "authoring": "Hand-authored with a DOM audit for text overflow and connector alignment. Labels follow jev/README.md and jev/jev-control-plane.rule.md.",
+    "source_of_truth": ["jev/README.md", "jev/jev-control-plane.rule.md", "README.md"],
+    "boundary": "Static illustration, not a screenshot. Host permissions stay authoritative; the diagram does not claim any host is activated."
   }
 }
