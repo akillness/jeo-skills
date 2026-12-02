@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "skill": "claude-code-router",
+  "repository": "musistudio/claude-code-router",
+  "commit": "6b6ca0cbc47398fb95d55cf01cc5734d45da1130",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "1e202b89934571f0102d68e7fbff5d7502bdd4405e6381abb7bcea51f044aebf",
+      "url": "https://github.com/musistudio/claude-code-router/blob/6b6ca0cbc47398fb95d55cf01cc5734d45da1130/README.md",
+      "size": 23001
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "20e078455c0d684ded1ed410cbc48c59b9b1da14a3a72ba9ec6301db1fdc9bb4",
+      "url": "https://github.com/musistudio/claude-code-router/blob/6b6ca0cbc47398fb95d55cf01cc5734d45da1130/LICENSE",
+      "size": 1067
+    },
+    {
+      "path": "package.json",
+      "sha256": "e4f850d3e46dc6449691838ccfec09f506e820dd76a8754239459b792118db66",
+      "url": "https://github.com/musistudio/claude-code-router/blob/6b6ca0cbc47398fb95d55cf01cc5734d45da1130/package.json",
+      "size": 5215
+    }
+  ],
+  "tools": [
+    {
+      "name": "node"
+    },
+    {
+      "name": "npm"
+    }
+  ]
+}

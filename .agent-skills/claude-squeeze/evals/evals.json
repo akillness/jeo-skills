@@ -1,0 +1,24 @@
+{
+  "skill_name": "claude-squeeze",
+  "evals": [
+    {
+      "id": "claude-squeeze-pipe",
+      "prompt": "How do I use Claude-Squeeze to compress a 5000-line test suite output before Claude reads it?",
+      "expected_outcome": "Explains piping `<test_command> 2>&1 | squeeze compress` to retain first 8/last 20 lines, errors, and stack traces.",
+      "assertions": [
+        "shows piping command output to squeeze compress",
+        "explains error retention and noise folding",
+        "demonstrates token savings"
+      ]
+    },
+    {
+      "id": "claude-squeeze-hook",
+      "prompt": "How do Sentinel hooks in Claude-Squeeze automatically intercept noisy commands?",
+      "expected_outcome": "Details configuring the post-tool-use hook in Claude Code to transparently compress Bash command outputs.",
+      "assertions": [
+        "explains hook integration with Claude Code",
+        "describes seamless output truncation with disk-backed recovery"
+      ]
+    }
+  ]
+}

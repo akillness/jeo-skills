@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "skill": "skillspector",
+  "repository": "NVIDIA/SkillSpector",
+  "commit": "6fbea4d5f2500435ae0cd66ee9ca794d89afe927",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "ae025a137066c45e83c1bd403fa3cc9a18270b8bb6801b185261e88429369719",
+      "url": "https://github.com/NVIDIA/SkillSpector/blob/6fbea4d5f2500435ae0cd66ee9ca794d89afe927/README.md",
+      "size": 78465
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "9f8785b47596b2993a17a3fa8d747ae63126a2c5e80a9e77195a907273d71839",
+      "url": "https://github.com/NVIDIA/SkillSpector/blob/6fbea4d5f2500435ae0cd66ee9ca794d89afe927/LICENSE",
+      "size": 10782
+    },
+    {
+      "path": "package.json",
+      "sha256": "93e781a3d395610f4300643b40294db5aefc117e141983f002bf4ec3d0c1f567",
+      "url": "https://github.com/NVIDIA/SkillSpector/blob/6fbea4d5f2500435ae0cd66ee9ca794d89afe927/package.json",
+      "size": 447
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "bc1eda5d485f4fca79a6e08d9f947cb7c5f5b2b887b7e962cda1d59fbf2b4946",
+      "url": "https://github.com/NVIDIA/SkillSpector/blob/6fbea4d5f2500435ae0cd66ee9ca794d89afe927/pyproject.toml",
+      "size": 3754
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    }
+  ]
+}

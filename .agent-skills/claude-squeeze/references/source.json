@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "skill": "claude-squeeze",
+  "repository": "jongwooish/Claude-Squeeze",
+  "commit": "4495cf9c501cb000d95bd3719126f0d1a8d5f7d2",
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha256": "5d3256d2f327e545d6d7e4f25cb87cde47d8688baca2c958f2af34999f966535",
+      "url": "https://github.com/jongwooish/Claude-Squeeze/blob/4495cf9c501cb000d95bd3719126f0d1a8d5f7d2/LICENSE",
+      "size": 1068
+    },
+    {
+      "path": "CLAUDE.md",
+      "sha256": "8493ce85a31cbdbe7b2c54feb0fc077eb4d5f397d57ee2311deeba49b77143c3",
+      "url": "https://github.com/jongwooish/Claude-Squeeze/blob/4495cf9c501cb000d95bd3719126f0d1a8d5f7d2/CLAUDE.md",
+      "size": 3558
+    },
+    {
+      "path": "README/README.md",
+      "sha256": "35934c20ba78a0dac95530668b04e9aa21ea3fe87065645fbac866c4c64d1c41",
+      "url": "https://github.com/jongwooish/Claude-Squeeze/blob/4495cf9c501cb000d95bd3719126f0d1a8d5f7d2/README/README.md",
+      "size": 21441
+    },
+    {
+      "path": "INSTALL/install.sh",
+      "sha256": "56d0e576d6cb7f22f56bf7f814ac8062dbaf5f40b1e13dc185544e90c506ac66",
+      "url": "https://github.com/jongwooish/Claude-Squeeze/blob/4495cf9c501cb000d95bd3719126f0d1a8d5f7d2/INSTALL/install.sh",
+      "size": 2606
+    }
+  ],
+  "tools": [
+    {
+      "name": "cargo"
+    }
+  ]
+}

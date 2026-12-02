@@ -1,0 +1,9 @@
+name: token-optimizer
+category: ai-agents
+subcategory: orchestration
+interface: cli
+license: NOASSERTION
+tools: python3
+triggers: token-optimizer,context-compaction,ghost-tokens,prompt-caching,claude-code
+source: https://github.com/alexgreensh/token-optimizer
+commit: 622ad74

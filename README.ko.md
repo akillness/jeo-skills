@@ -371,7 +371,7 @@ node ~/.agents/jev/jev-harness.mjs \
 
 ## 📚 스킬 목록
 
-> `.agent-skills/skills.json`에서 생성 · 521개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
+> `.agent-skills/skills.json`에서 생성 · 529개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
 
 ### 🌐 웹 (78개)
 
@@ -463,9 +463,9 @@ node ~/.agents/jev/jev-harness.mjs \
 
 </details>
 
-### 🏗 인프라 (24개)
+### 🏗 인프라 (30개)
 
-하위 분류: `deployment` (2), `environment` (2), `observability` (4), `security` (6), `cloud-data` (9), `automation` (0), `tooling` (1)
+하위 분류: `deployment` (2), `environment` (2), `observability` (4), `security` (9), `cloud-data` (9), `automation` (0), `tooling` (4)
 
 <details>
 <summary>스킬 보기</summary>
@@ -496,6 +496,12 @@ node ~/.agents/jev/jev-harness.mjs \
 | `rete` |
 | `safe-anything` |
 | `gguf-radar` |
+| `promptfoo` |
+| `skills-janitor` |
+| `skillspector` |
+| `claude-code-router` |
+| `claude-squeeze` |
+| `snyk-agent-scan` |
 
 </details>
 
@@ -693,9 +699,9 @@ node ~/.agents/jev/jev-harness.mjs \
 
 </details>
 
-### 🤖 AI 및 에이전트 (97개)
+### 🤖 AI 및 에이전트 (98개)
 
-하위 분류: `orchestration` (29), `agent-frameworks` (25), `skill-authoring` (6), `evaluation` (10), `memory` (9), `planning-review` (13), `discovery` (3), `prompting` (2)
+하위 분류: `orchestration` (30), `agent-frameworks` (25), `skill-authoring` (6), `evaluation` (10), `memory` (9), `planning-review` (13), `discovery` (3), `prompting` (2)
 
 <details>
 <summary>스킬 보기</summary>
@@ -799,12 +805,13 @@ node ~/.agents/jev/jev-harness.mjs \
 | `gemini-pro-engine` |
 | `signal-ai-chatbot` |
 | `memochka-telegram-bot` |
+| `token-optimizer` |
 
 </details>
 
-### 🧰 엔지니어링 (33개)
+### 🧰 엔지니어링 (34개)
 
-하위 분류: `code-quality` (15), `testing` (5), `architecture` (7), `documentation` (2), `code-navigation` (4)
+하위 분류: `code-quality` (15), `testing` (6), `architecture` (7), `documentation` (2), `code-navigation` (4)
 
 <details>
 <summary>스킬 보기</summary>
@@ -844,6 +851,7 @@ node ~/.agents/jev/jev-harness.mjs \
 | `ephyra` |
 | `codekb` |
 | `100x-engineer` |
+| `keploy` |
 
 </details>
 

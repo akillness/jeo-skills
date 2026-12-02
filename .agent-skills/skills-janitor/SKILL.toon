@@ -1,0 +1,9 @@
+name: skills-janitor
+category: infrastructure
+subcategory: tooling
+interface: cli
+license: MIT
+tools: sh
+triggers: skills-janitor,claude-code,skill-audit,context-optimization,mcp-cleanup
+source: https://github.com/khendzel/skills-janitor
+commit: 4b42f39

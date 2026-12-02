@@ -1,0 +1,24 @@
+{
+  "skill_name": "promptfoo",
+  "evals": [
+    {
+      "id": "promptfoo-redteam-eval",
+      "prompt": "How do I configure promptfoo to scan an agent workflow for prompt injection and PII leakage?",
+      "expected_outcome": "Explains creating a promptfooconfig.yaml with redteam plugins for prompt-injection and pii, and executing `promptfoo eval`.",
+      "assertions": [
+        "identifies promptfooconfig.yaml setup",
+        "specifies redteam plugins for injection and PII",
+        "explains executing promptfoo eval"
+      ]
+    },
+    {
+      "id": "promptfoo-model-comparison",
+      "prompt": "How can I compare Claude 3.5 Sonnet and GPT-4o on prompt injection resilience using promptfoo?",
+      "expected_outcome": "Details defining multi-provider targets in promptfoo and running comparative scoring assertions.",
+      "assertions": [
+        "configures multiple providers in promptfoo",
+        "evaluates comparative pass rate and latency"
+      ]
+    }
+  ]
+}

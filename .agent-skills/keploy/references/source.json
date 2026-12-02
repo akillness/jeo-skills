@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "skill": "keploy",
+  "repository": "keploy/keploy",
+  "commit": "a13830f7bf5685e4265b04bf2ecaee931e3717d0",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "e7a4825432e279e8940dcb24e354e2571f8659a17813905d0465eec66e6aa6e3",
+      "url": "https://github.com/keploy/keploy/blob/a13830f7bf5685e4265b04bf2ecaee931e3717d0/README.md",
+      "size": 11191
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "0b113ce452e5690666fc4e8d09a20254cad18e00423c34208c9e8579bee9df8b",
+      "url": "https://github.com/keploy/keploy/blob/a13830f7bf5685e4265b04bf2ecaee931e3717d0/LICENSE",
+      "size": 11340
+    },
+    {
+      "path": "go.mod",
+      "sha256": "3086e06e7293dc32a5834e6d173e9f62394885a80091bb28c6213cd22bb366b4",
+      "url": "https://github.com/keploy/keploy/blob/a13830f7bf5685e4265b04bf2ecaee931e3717d0/go.mod",
+      "size": 8839
+    }
+  ],
+  "tools": [
+    {
+      "name": "go"
+    },
+    {
+      "name": "docker"
+    }
+  ]
+}

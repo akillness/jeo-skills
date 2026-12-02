@@ -203,3 +203,18 @@ These ten source-pinned operator skills form the `community-ai-tools` bundle, pr
 | `100x-engineer` | [DeadInternetStudios/100x-engineer-skill @ b3e610e](https://github.com/DeadInternetStudios/100x-engineer-skill/tree/b3e610e494efe59ba4a1c1391d8e7e6d8094d38c) | MIT |
 
 The `100x-engineer` skill is original source-pinned operator documentation for Dead Internet Studios' agentic formal-verification workflow; it bundles no upstream release binaries, installer scripts or artifacts and records audited commit/file hashes in `.agent-skills/100x-engineer/references/source.json`.
+
+## Claude security and cost optimization operators
+
+| Component | Source | License |
+|-----------|--------|---------|
+| `promptfoo` | [promptfoo/promptfoo @ 7f3ed47](https://github.com/promptfoo/promptfoo/tree/7f3ed47c5243434d8c5b0fdcdb8a1f97a1f9bd91) | MIT |
+| `skills-janitor` | [khendzel/skills-janitor @ 4b42f39](https://github.com/khendzel/skills-janitor/tree/4b42f391fd537b791d1c09c7825be0bc641fd41c) | MIT |
+| `skillspector` | [NVIDIA/SkillSpector @ 6fbea4d](https://github.com/NVIDIA/SkillSpector/tree/6fbea4d5f2500435ae0cd66ee9ca794d89afe927) | Apache-2.0 |
+| `token-optimizer` | [alexgreensh/token-optimizer @ 622ad74](https://github.com/alexgreensh/token-optimizer/tree/622ad74584d21e407f6c5b5c67caabb4e988e46a) | NOASSERTION |
+| `claude-code-router` | [musistudio/claude-code-router @ 6b6ca0c](https://github.com/musistudio/claude-code-router/tree/6b6ca0c62cefb47348e3cf55eb8447883fc51480) | MIT |
+| `claude-squeeze` | [jongwooish/Claude-Squeeze @ 4495cf9](https://github.com/jongwooish/Claude-Squeeze/tree/4495cf9c501cb000d95bd3719126f0d1a8d5f7d2) | MIT |
+| `keploy` | [keploy/keploy @ a13830f](https://github.com/keploy/keploy/tree/a13830f7bf5685e4265b04bf2ecaee931e3717d0) | Apache-2.0 |
+| `snyk-agent-scan` | [snyk/agent-scan @ e9cedaf](https://github.com/snyk/agent-scan/tree/e9cedaf1b3f4868c7962610efbfed95d87ffab51) | Apache-2.0 |
+
+These eight source-pinned operator skills form the `claude-security-and-cost` bundle, providing verified documentation, evals, and offline `scripts/preflight.py` manifest checks for cutting Claude Code context costs and hardening AI agent skill security. `token-optimizer` has no LICENSE file at its pinned commit and is recorded as `NOASSERTION`. No upstream binaries or external codebases are vendored.

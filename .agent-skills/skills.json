@@ -1,7 +1,7 @@
 {
   "version": "2.1.0",
   "generated": "2026-10-21",
-  "skill_count": 521,
+  "skill_count": 529,
   "taxonomy": {
     "web": {
       "subcategories": [
@@ -232,7 +232,13 @@
       "artex",
       "rete",
       "safe-anything",
-      "gguf-radar"
+      "gguf-radar",
+      "promptfoo",
+      "skills-janitor",
+      "skillspector",
+      "claude-code-router",
+      "claude-squeeze",
+      "snyk-agent-scan"
     ],
     "game": [
       "implement-fog-of-war",
@@ -495,7 +501,8 @@
       "ai-api-proxy",
       "gemini-pro-engine",
       "signal-ai-chatbot",
-      "memochka-telegram-bot"
+      "memochka-telegram-bot",
+      "token-optimizer"
     ],
     "engineering": [
       "audit-reference-originality",
@@ -530,7 +537,8 @@
       "llm-asm",
       "ephyra",
       "codekb",
-      "100x-engineer"
+      "100x-engineer",
+      "keploy"
     ],
     "research": [
       "academic-research",
@@ -794,7 +802,10 @@
         "zurp",
         "artex",
         "safe-anything",
-        "gguf-radar"
+        "gguf-radar",
+        "promptfoo",
+        "skillspector",
+        "snyk-agent-scan"
       ],
       "cloud-data": [
         "firebase-cli",
@@ -809,7 +820,10 @@
       ],
       "automation": [],
       "tooling": [
-        "unity-cli"
+        "unity-cli",
+        "skills-janitor",
+        "claude-code-router",
+        "claude-squeeze"
       ]
     },
     "game": {
@@ -1060,7 +1074,8 @@
         "gemini-trading-agents",
         "rpocket-agentower",
         "ai-api-proxy",
-        "signal-ai-chatbot"
+        "signal-ai-chatbot",
+        "token-optimizer"
       ],
       "agent-frameworks": [
         "microsoft-agent-framework",
@@ -1168,7 +1183,8 @@
         "tdd",
         "testing-strategies",
         "mobile-agent-testers",
-        "ephyra"
+        "ephyra",
+        "keploy"
       ],
       "architecture": [
         "improve-codebase-architecture",
@@ -1575,6 +1591,16 @@
       "ai-youtube-shorts-generator",
       "3ds-max-modeling-suite",
       "memochka-telegram-bot"
+    ],
+    "claude-security-and-cost": [
+      "promptfoo",
+      "skills-janitor",
+      "skillspector",
+      "token-optimizer",
+      "claude-code-router",
+      "claude-squeeze",
+      "keploy",
+      "snyk-agent-scan"
     ]
   },
   "retired_skills": {
@@ -18197,6 +18223,142 @@
         "verification-ledger",
         "agent-skill",
         "production-ready"
+      ]
+    },
+    {
+      "name": "promptfoo",
+      "category": "infrastructure",
+      "subcategory": "security",
+      "description": "Operate promptfoo/promptfoo, an industry-standard AI red teaming, vulnerability pentesting, and prompt evaluation framework. Use when testing LLM prompts, agent workflows, and RAG pipelines for prompt injection, jailbreaks, PII leakage, hallucination, or comparing model robustness across Claude, GPT, Gemini, and DeepSeek. Do not use for basic unit test assertions (route to testing). Triggers on: promptfoo, ai red teaming, prompt pentesting, prompt injection test, jailbreak eval, promptfoo eval, rag security test.",
+      "interface": "cli",
+      "path": "promptfoo/SKILL.md",
+      "tags": [
+        "promptfoo",
+        "ai-red-teaming",
+        "prompt-injection",
+        "vulnerability-scanning",
+        "llm-eval",
+        "security",
+        "jailbreak-testing"
+      ]
+    },
+    {
+      "name": "skills-janitor",
+      "category": "infrastructure",
+      "subcategory": "tooling",
+      "description": "Operate khendzel/skills-janitor, a zero-dependency context pruner and security audit utility for Claude Code skills, subagents, and MCP servers. Use when auditing installed skills for prompt injection risks, measuring wasted context tokens loaded at session startup, and safely removing unused skills or subagents. Do not use for general file deletion. Triggers on: skills-janitor, skill janitor, clean claude skills, audit mcp servers, prune agent skills, token waste claude code.",
+      "interface": "cli",
+      "path": "skills-janitor/SKILL.md",
+      "tags": [
+        "skills-janitor",
+        "claude-code",
+        "skill-audit",
+        "context-optimization",
+        "mcp-cleanup",
+        "token-cost",
+        "agent-hygiene"
+      ]
+    },
+    {
+      "name": "skillspector",
+      "category": "infrastructure",
+      "subcategory": "security",
+      "description": "Operate NVIDIA/SkillSpector, an enterprise security scanner for AI agent skills and tools. Use when vetting Claude Code, Codex, and MCP skills before installation to detect malicious code execution, prompt injection, data exfiltration, reverse shells, and supply-chain vulnerabilities. Do not use for application runtime monitoring (route to observability). Triggers on: skillspector, nvidia skillspector, skill security scanner, pre-install skill check, scan mcp skill, agent skill pentest.",
+      "interface": "cli",
+      "path": "skillspector/SKILL.md",
+      "tags": [
+        "skillspector",
+        "nvidia",
+        "skill-security",
+        "static-analysis",
+        "supply-chain-security",
+        "prompt-injection",
+        "mcp-scanner"
+      ]
+    },
+    {
+      "name": "token-optimizer",
+      "category": "ai-agents",
+      "subcategory": "orchestration",
+      "description": "Operate alexgreensh/token-optimizer, an advanced context diagnostic and token optimizer for long-running Claude coding sessions. Use when debugging ghost tokens, preventing context compaction quality decay, profiling conversation turn bloat, and recovering lost prompt cache stability. Do not use for raw terminal pipe compression (route to claude-squeeze). Triggers on: token-optimizer, ghost tokens, context compaction, claude token waste, context quality decay, prompt cache optimization.",
+      "interface": "cli",
+      "path": "token-optimizer/SKILL.md",
+      "tags": [
+        "token-optimizer",
+        "context-compaction",
+        "ghost-tokens",
+        "prompt-caching",
+        "claude-code",
+        "token-diagnostics",
+        "context-quality"
+      ]
+    },
+    {
+      "name": "claude-code-router",
+      "category": "infrastructure",
+      "subcategory": "tooling",
+      "description": "Operate musistudio/claude-code-router, an open-source local control plane and intelligent multi-model router for AI coding agents. Use when directing simple code edits, linting, and boilerplate tasks to fast/cheap models (Claude 3.5 Haiku, DeepSeek V3, Ollama) while reserving heavy architectural reasoning for flagship models (Claude 3.5 Sonnet / Opus). Do not use for reverse proxying raw non-AI HTTP traffic. Triggers on: claude-code-router, model router, ai control plane, cheap model routing, multi-model claude, cost-effective coding agent.",
+      "interface": "cli",
+      "path": "claude-code-router/SKILL.md",
+      "tags": [
+        "claude-code-router",
+        "multi-model-router",
+        "cost-optimization",
+        "ai-control-plane",
+        "claude-code",
+        "model-fallback",
+        "intelligent-routing"
+      ]
+    },
+    {
+      "name": "claude-squeeze",
+      "category": "infrastructure",
+      "subcategory": "tooling",
+      "description": "Operate jongwooish/Claude-Squeeze, a zero-dependency Rust CLI and Claude Code hook that compresses long terminal outputs by up to 95%. Use when running verbose build tools, massive test suites, or package managers to catch noisy outputs, preserve error stack traces with contextual lines, and prevent terminal flood from blowing Claude's context window. Do not use for semantic document summarization (route to prompt-engineering). Triggers on: claude-squeeze, squeeze, compress terminal output, token saver claude, terminal noise filter, log compression hook.",
+      "interface": "cli",
+      "path": "claude-squeeze/SKILL.md",
+      "tags": [
+        "claude-squeeze",
+        "terminal-compression",
+        "rust-cli",
+        "token-saver",
+        "claude-code-hook",
+        "build-log-filter",
+        "context-preservation"
+      ]
+    },
+    {
+      "name": "keploy",
+      "category": "engineering",
+      "subcategory": "testing",
+      "description": "Operate keploy/keploy, an open-source testing platform that generates automated API tests and data mocks directly from real network traffic. Use when capturing production/staging HTTP, gRPC, and SQL interactions to create hermetic, zero-maintenance integration test suites and isolated sandbox mocks for microservices. Do not use for unit test mocking of pure functions. Triggers on: keploy, traffic to tests, api test generator, automated e2e tests, mock network traffic, zero code testing, regression sandbox.",
+      "interface": "cli",
+      "path": "keploy/SKILL.md",
+      "tags": [
+        "keploy",
+        "api-testing",
+        "traffic-recording",
+        "mock-generation",
+        "integration-testing",
+        "e2e-testing",
+        "sandbox-testing"
+      ]
+    },
+    {
+      "name": "snyk-agent-scan",
+      "category": "infrastructure",
+      "subcategory": "security",
+      "description": "Operate snyk/agent-scan, Snyk's official security scanner for AI agents, MCP servers, and agent skills. Use when auditing already installed skills, configuration files, and live MCP server manifests for known CVEs, malicious dependencies, dangerous tool permissions, and prompt injection vulnerabilities. Do not use for application container image scanning (route to snyk-cli). Triggers on: snyk-agent-scan, snyk agent scan, mcp security audit, scan installed skills, agent vulnerability scanner, snyk toxic skills.",
+      "interface": "cli",
+      "path": "snyk-agent-scan/SKILL.md",
+      "tags": [
+        "snyk-agent-scan",
+        "snyk",
+        "mcp-security",
+        "skill-audit",
+        "vulnerability-scanner",
+        "agentic-security",
+        "toxic-skills"
       ]
     }
   ]

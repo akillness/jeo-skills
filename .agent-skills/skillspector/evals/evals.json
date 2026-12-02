@@ -1,0 +1,24 @@
+{
+  "skill_name": "skillspector",
+  "evals": [
+    {
+      "id": "skillspector-scan-skill",
+      "prompt": "How do I scan a newly downloaded Claude Code skill with NVIDIA SkillSpector before installing it?",
+      "expected_outcome": "Explains running `skillspector scan --path <skill_dir>` to perform static analysis for malicious code, network calls, and prompt injection.",
+      "assertions": [
+        "specifies skillspector scan command",
+        "describes AST and heuristic rule checks",
+        "blocks installation on high-severity findings"
+      ]
+    },
+    {
+      "id": "skillspector-mcp-vetting",
+      "prompt": "What types of vulnerabilities does SkillSpector detect in MCP server configs and skill scripts?",
+      "expected_outcome": "Details detection of credential leakage, arbitrary subprocess execution, reverse shells, and untrusted network egress.",
+      "assertions": [
+        "details subprocess and shell injection detection",
+        "identifies credential exfiltration patterns"
+      ]
+    }
+  ]
+}

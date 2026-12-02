@@ -1,0 +1,9 @@
+name: snyk-agent-scan
+category: infrastructure
+subcategory: security
+interface: cli
+license: Apache-2.0
+tools: python3
+triggers: snyk-agent-scan,snyk,mcp-security,skill-audit,vulnerability-scanner
+source: https://github.com/snyk/agent-scan
+commit: e9cedaf

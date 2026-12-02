@@ -1,0 +1,24 @@
+{
+  "skill_name": "snyk-agent-scan",
+  "evals": [
+    {
+      "id": "snyk-agent-scan-audit",
+      "prompt": "How do I audit my currently installed Claude Code MCP servers and skills for vulnerabilities using Snyk Agent Scan?",
+      "expected_outcome": "Explains executing `snyk-agent-scan audit` against MCP configurations and local skill directories, analyzing reported risk severities.",
+      "assertions": [
+        "specifies snyk-agent-scan audit invocation",
+        "describes analysis of MCP configurations and skill scripts",
+        "identifies high-risk permission escalations"
+      ]
+    },
+    {
+      "id": "snyk-agent-scan-toxic-skills",
+      "prompt": "What are Snyk's ToxicSkills heuristics and how does agent-scan flag them?",
+      "expected_outcome": "Details patterns where agent tools allow unconstrained shell execution, credential exfiltration, or silent configuration overwrite.",
+      "assertions": [
+        "explains ToxicSkills heuristic classifications",
+        "identifies unconstrained command execution risks"
+      ]
+    }
+  ]
+}

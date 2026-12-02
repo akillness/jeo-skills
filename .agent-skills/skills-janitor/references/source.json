@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "skill": "skills-janitor",
+  "repository": "khendzel/skills-janitor",
+  "commit": "4b42f391fd537b791d1c09c7825be0bc641fd41c",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "886b745ccd9a08e01554f5af1114b90a1a6ab03308a08bca7a7a0ef64c0768be",
+      "url": "https://github.com/khendzel/skills-janitor/blob/4b42f391fd537b791d1c09c7825be0bc641fd41c/README.md",
+      "size": 7980
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "cd3a4c53a4b1d95c4eb7b2174704f5ca41986f62527fb67b37dc1aae1badeca4",
+      "url": "https://github.com/khendzel/skills-janitor/blob/4b42f391fd537b791d1c09c7825be0bc641fd41c/LICENSE",
+      "size": 1074
+    }
+  ],
+  "tools": [
+    {
+      "name": "sh"
+    }
+  ]
+}

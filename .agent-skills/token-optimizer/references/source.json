@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "skill": "token-optimizer",
+  "repository": "alexgreensh/token-optimizer",
+  "commit": "622ad74584d21e407f6c5b5c67caabb4e988e46a",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "75555b4708b3aa7a83b53f1d3da7c8fcd62e7a542755fdfd43b188119a1d51fe",
+      "url": "https://github.com/alexgreensh/token-optimizer/blob/622ad74584d21e407f6c5b5c67caabb4e988e46a/README.md",
+      "size": 60696
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "f30e9282c8cc25748987f9d4493b3d5301341087973a98cf1278836599e659b5",
+      "url": "https://github.com/alexgreensh/token-optimizer/blob/622ad74584d21e407f6c5b5c67caabb4e988e46a/LICENSE",
+      "size": 4710
+    },
+    {
+      "path": "package.json",
+      "sha256": "f00e26e528950acd8863ed0a4f00c227107fae82da79d6f5d390c4705debf1d7",
+      "url": "https://github.com/alexgreensh/token-optimizer/blob/622ad74584d21e407f6c5b5c67caabb4e988e46a/package.json",
+      "size": 366
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    }
+  ]
+}

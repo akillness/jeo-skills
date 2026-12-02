@@ -1,0 +1,24 @@
+{
+  "skill_name": "claude-code-router",
+  "evals": [
+    {
+      "id": "claude-code-router-setup",
+      "prompt": "How do I configure claude-code-router to route easy linting tasks to DeepSeek and architecture questions to Claude 3.5 Sonnet?",
+      "expected_outcome": "Explains configuring routing rules based on task complexity, mapping endpoints, and proxying agent calls.",
+      "assertions": [
+        "specifies router configuration format",
+        "maps lightweight tasks to cost-effective models",
+        "preserves frontier model routing for complex tasks"
+      ]
+    },
+    {
+      "id": "claude-code-router-fallback",
+      "prompt": "How does claude-code-router handle rate limits or outages on primary model providers?",
+      "expected_outcome": "Details automatic failover routing across backup model endpoints with minimal disruption to the active coding session.",
+      "assertions": [
+        "explains automatic failover mechanism",
+        "preserves conversation state during reroute"
+      ]
+    }
+  ]
+}

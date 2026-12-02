@@ -1,0 +1,9 @@
+name: promptfoo
+category: infrastructure
+subcategory: security
+interface: cli
+license: MIT
+tools: node,npm
+triggers: promptfoo,ai-red-teaming,prompt-injection,vulnerability-scanning,llm-eval
+source: https://github.com/promptfoo/promptfoo
+commit: 7f3ed47

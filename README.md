@@ -366,7 +366,7 @@ node ~/.agents/jev/jev-harness.mjs --profile "${JEV_PROFILE:?Select the current 
 
 ## 📚 Skills List
 
-> Generated from `.agent-skills/skills.json` · 521 skills · expand a category to see its skills.
+> Generated from `.agent-skills/skills.json` · 529 skills · expand a category to see its skills.
 
 ### 🌐 Web (78)
 
@@ -458,9 +458,9 @@ Subcategories: `frontend` (16), `backend` (3), `design` (17), `api` (2), `auth` 
 
 </details>
 
-### 🏗 Infrastructure (24)
+### 🏗 Infrastructure (30)
 
-Subcategories: `deployment` (2), `environment` (2), `observability` (4), `security` (6), `cloud-data` (9), `automation` (0), `tooling` (1)
+Subcategories: `deployment` (2), `environment` (2), `observability` (4), `security` (9), `cloud-data` (9), `automation` (0), `tooling` (4)
 
 <details>
 <summary>Show Infrastructure skills</summary>
@@ -491,6 +491,12 @@ Subcategories: `deployment` (2), `environment` (2), `observability` (4), `securi
 | `rete` |
 | `safe-anything` |
 | `gguf-radar` |
+| `promptfoo` |
+| `skills-janitor` |
+| `skillspector` |
+| `claude-code-router` |
+| `claude-squeeze` |
+| `snyk-agent-scan` |
 
 </details>
 
@@ -688,9 +694,9 @@ Subcategories: `developer-cli` (12), `ai-cli` (21), `media-cli` (1), `automation
 
 </details>
 
-### 🤖 AI & Agents (97)
+### 🤖 AI & Agents (98)
 
-Subcategories: `orchestration` (29), `agent-frameworks` (25), `skill-authoring` (6), `evaluation` (10), `memory` (9), `planning-review` (13), `discovery` (3), `prompting` (2)
+Subcategories: `orchestration` (30), `agent-frameworks` (25), `skill-authoring` (6), `evaluation` (10), `memory` (9), `planning-review` (13), `discovery` (3), `prompting` (2)
 
 <details>
 <summary>Show AI &amp; Agents skills</summary>
@@ -794,12 +800,13 @@ Subcategories: `orchestration` (29), `agent-frameworks` (25), `skill-authoring` 
 | `gemini-pro-engine` |
 | `signal-ai-chatbot` |
 | `memochka-telegram-bot` |
+| `token-optimizer` |
 
 </details>
 
-### 🧰 Engineering (33)
+### 🧰 Engineering (34)
 
-Subcategories: `code-quality` (15), `testing` (5), `architecture` (7), `documentation` (2), `code-navigation` (4)
+Subcategories: `code-quality` (15), `testing` (6), `architecture` (7), `documentation` (2), `code-navigation` (4)
 
 <details>
 <summary>Show Engineering skills</summary>
@@ -839,6 +846,7 @@ Subcategories: `code-quality` (15), `testing` (5), `architecture` (7), `document
 | `ephyra` |
 | `codekb` |
 | `100x-engineer` |
+| `keploy` |
 
 </details>
 

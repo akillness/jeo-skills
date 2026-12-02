@@ -1,0 +1,24 @@
+{
+  "skill_name": "skills-janitor",
+  "evals": [
+    {
+      "id": "skills-janitor-audit",
+      "prompt": "How do I use skills-janitor to find which Claude Code skills are wasting tokens?",
+      "expected_outcome": "Explains running skills-janitor to analyze ~/.claude/skills, reviewing context token overhead per skill, and pruning candidates.",
+      "assertions": [
+        "identifies skills-janitor inspection workflow",
+        "evaluates token cost per skill",
+        "explains safe pruning procedure"
+      ]
+    },
+    {
+      "id": "skills-janitor-security-check",
+      "prompt": "How does skills-janitor detect prompt injection patterns in third-party SKILL.md files?",
+      "expected_outcome": "Details heuristic pattern matching against prompt hijacking, credential access, and hidden instructions inside SKILL.md.",
+      "assertions": [
+        "explains heuristic scan for prompt injection",
+        "checks SKILL.md instructions for privilege escalation"
+      ]
+    }
+  ]
+}

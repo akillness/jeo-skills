@@ -1,0 +1,9 @@
+name: claude-squeeze
+category: infrastructure
+subcategory: tooling
+interface: cli
+license: MIT
+tools: cargo
+triggers: claude-squeeze,terminal-compression,rust-cli,token-saver,claude-code-hook
+source: https://github.com/jongwooish/Claude-Squeeze
+commit: 4495cf9

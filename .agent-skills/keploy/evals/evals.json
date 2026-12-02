@@ -1,0 +1,24 @@
+{
+  "skill_name": "keploy",
+  "evals": [
+    {
+      "id": "keploy-record-test",
+      "prompt": "How do I use Keploy to automatically record integration tests from live API calls to my backend service?",
+      "expected_outcome": "Explains running `keploy record -c '<start_cmd>'`, sending API traffic, and verifying generated YAML test cases and mocks.",
+      "assertions": [
+        "specifies keploy record command",
+        "explains automatic mock generation for databases/APIs",
+        "details running keploy test for verification"
+      ]
+    },
+    {
+      "id": "keploy-pii-masking",
+      "prompt": "How can I prevent sensitive user credentials from being captured in Keploy test cases?",
+      "expected_outcome": "Details configuring Keploy filter rules and header/body masking patterns in keploy.yml.",
+      "assertions": [
+        "explains configuring mask rules in keploy.yml",
+        "scrubs Authorization headers and PII fields"
+      ]
+    }
+  ]
+}

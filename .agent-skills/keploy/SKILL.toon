@@ -1,0 +1,9 @@
+name: keploy
+category: engineering
+subcategory: testing
+interface: cli
+license: Apache-2.0
+tools: go,docker
+triggers: keploy,api-testing,traffic-recording,mock-generation,integration-testing
+source: https://github.com/keploy/keploy
+commit: a13830f

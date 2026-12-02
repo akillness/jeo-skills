@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "skill": "promptfoo",
+  "repository": "promptfoo/promptfoo",
+  "commit": "7f3ed47c5243434d8c5b0fdcdb8a1f97a1f9bd91",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "7fd57809624e22da73bf6b6feb027c9e09aec74e0099bdea711fe2e276e87c4a",
+      "url": "https://github.com/promptfoo/promptfoo/blob/7f3ed47c5243434d8c5b0fdcdb8a1f97a1f9bd91/README.md",
+      "size": 4599
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "bf813686553f451e1b833fbd827488aee49b60b189626915bf3108d10b754e44",
+      "url": "https://github.com/promptfoo/promptfoo/blob/7f3ed47c5243434d8c5b0fdcdb8a1f97a1f9bd91/LICENSE",
+      "size": 1053
+    },
+    {
+      "path": "package.json",
+      "sha256": "1bec82c635b4c7d396e10f9f31adb0b443d1005a43c1214efd8c345debe319fc",
+      "url": "https://github.com/promptfoo/promptfoo/blob/7f3ed47c5243434d8c5b0fdcdb8a1f97a1f9bd91/package.json",
+      "size": 14086
+    }
+  ],
+  "tools": [
+    {
+      "name": "node"
+    },
+    {
+      "name": "npm"
+    }
+  ]
+}

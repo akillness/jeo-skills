@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "skill": "snyk-agent-scan",
+  "repository": "snyk/agent-scan",
+  "commit": "e9cedaf1b3f4868c7962610efbfed95d87ffab51",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "3f4dd3769d7211186769d143141c5890f901b2aa199eb6b4da277d1e370241e5",
+      "url": "https://github.com/snyk/agent-scan/blob/e9cedaf1b3f4868c7962610efbfed95d87ffab51/README.md",
+      "size": 25816
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "90154031b70befefac025106f493124530e13c608b876cc1418b5f65ba945f14",
+      "url": "https://github.com/snyk/agent-scan/blob/e9cedaf1b3f4868c7962610efbfed95d87ffab51/LICENSE",
+      "size": 11347
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "81bf23e3b874c01a147a39cf613df714b0e524ce78d6ea374bcaec601ec022e9",
+      "url": "https://github.com/snyk/agent-scan/blob/e9cedaf1b3f4868c7962610efbfed95d87ffab51/pyproject.toml",
+      "size": 4132
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    }
+  ]
+}

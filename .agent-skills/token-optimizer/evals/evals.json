@@ -1,0 +1,24 @@
+{
+  "skill_name": "token-optimizer",
+  "evals": [
+    {
+      "id": "token-optimizer-ghost-tokens",
+      "prompt": "How does token-optimizer identify ghost tokens and compaction decay in a Claude Code project?",
+      "expected_outcome": "Explains analyzing conversation history, measuring repetitive tokens, cache invalidations, and compaction loss.",
+      "assertions": [
+        "explains ghost token identification",
+        "details compaction survival strategies",
+        "focuses on prompt cache stability"
+      ]
+    },
+    {
+      "id": "token-optimizer-workflow",
+      "prompt": "What steps should an agent take when session context approaches the compaction limit?",
+      "expected_outcome": "Details using token-optimizer diagnostics to summarize stale turn histories and preserve essential technical invariants.",
+      "assertions": [
+        "identifies pre-compaction summarization",
+        "preserves core architecture constraints"
+      ]
+    }
+  ]
+}

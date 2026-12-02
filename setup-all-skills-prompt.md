@@ -4266,6 +4266,33 @@ python3 "$SKILLS_ROOT/100x-engineer/scripts/preflight.py" --json
 - Installing `100x-engineer` copies only `SKILL.md`, `SKILL.toon`, `references/upstream.md`, `references/source.json`, `evals/evals.json`, and the offline `scripts/preflight.py` checker — it does not run the upstream installer, download a pinned release, or launch long-running `/100x-overnight` jobs.
 - Upstream is beta and claims productivity numbers that this catalog does not verify; require a real `100x verify run` and a committed `verify/ledger.tsv` before trusting a proof. Not for one-line fixes or quick questions.
 
+
+### Claude Security & Cost Optimization Operators (On-Demand, 8 Curated Repositories)
+
+The `claude-security-and-cost` bundle collects 8 curated tools from the popular open-source guide for slashing Claude Code context spend and locking down AI agent skill security:
+
+| Skill (Local Name) | Upstream Repository | Focus & Approval Boundary |
+|---|---|---|
+| [`promptfoo`](.agent-skills/promptfoo/SKILL.md) | `promptfoo/promptfoo` | AI red teaming, prompt injection pentesting, and automated safety evals across Claude/GPT/Gemini. Gate automated penetration runs against production APIs. |
+| [`skills-janitor`](.agent-skills/skills-janitor/SKILL.md) | `khendzel/skills-janitor` | Context pruner and security audit tool for Claude Code skills and MCP servers. Gate permanent skill deletions with explicit user approval. |
+| [`skillspector`](.agent-skills/skillspector/SKILL.md) | `NVIDIA/SkillSpector` | Pre-installation security scanner for agent skills detecting reverse shells, injection, and data exfiltration. Gate installing skills failing high-severity checks. |
+| [`token-optimizer`](.agent-skills/token-optimizer/SKILL.md) | `alexgreensh/token-optimizer` | Diagnostic optimizer recovering prompt cache stability and preventing context compaction decay. Gate lossy compaction of core architectural constraints. |
+| [`claude-code-router`](.agent-skills/claude-code-router/SKILL.md) | `musistudio/claude-code-router` | Intelligent local multi-model control plane routing routine edits to cheap models. Gate fallback routing with output quality checks. |
+| [`claude-squeeze`](.agent-skills/claude-squeeze/SKILL.md) | `jongwooish/Claude-Squeeze` | Zero-dependency Rust CLI and Claude Code hook compressing verbose terminal/test outputs by up to 95%. Gate raw log suppression for build errors. |
+| [`keploy`](.agent-skills/keploy/SKILL.md) | `keploy/keploy` | Open-source API testing platform generating zero-maintenance integration tests and data mocks from live network traffic. Gate production recording to ensure PII masking. |
+| [`snyk-agent-scan`](.agent-skills/snyk-agent-scan/SKILL.md) | `snyk/agent-scan` | Security scanner auditing installed MCP servers and skills for CVEs and ToxicSkills heuristics. Gate tool execution requesting unconstrained shell access. |
+
+Installing these skills copies markdown guides and the offline manifest preflight helper (`scripts/preflight.py`) only — upstream runtimes, CLIs, package managers, and proxy endpoints remain on demand:
+
+```bash
+python3 "$SKILLS_ROOT/jeo-skill/scripts/jeo-skill.py" install \
+  --bundle claude-security-and-cost --global --dry-run
+
+python3 "$SKILLS_ROOT/promptfoo/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/skills-janitor/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/skillspector/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/claude-squeeze/scripts/preflight.py" --json
+```
 ---
 
 ## Guard Boundaries

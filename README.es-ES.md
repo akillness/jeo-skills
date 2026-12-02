@@ -369,7 +369,7 @@ Consulta la [guía de instalación](setup-all-skills-prompt.md#jev-control-plane
 
 ## 📚 Lista de Habilidades
 
-> Generado desde `.agent-skills/skills.json` · 521 habilidades · despliega una categoría para ver sus habilidades.
+> Generado desde `.agent-skills/skills.json` · 529 habilidades · despliega una categoría para ver sus habilidades.
 
 ### 🌐 Web (78)
 
@@ -461,9 +461,9 @@ Subcategorías: `frontend` (16), `backend` (3), `design` (17), `api` (2), `auth`
 
 </details>
 
-### 🏗 Infraestructura (24)
+### 🏗 Infraestructura (30)
 
-Subcategorías: `deployment` (2), `environment` (2), `observability` (4), `security` (6), `cloud-data` (9), `automation` (0), `tooling` (1)
+Subcategorías: `deployment` (2), `environment` (2), `observability` (4), `security` (9), `cloud-data` (9), `automation` (0), `tooling` (4)
 
 <details>
 <summary>Ver habilidades</summary>
@@ -494,6 +494,12 @@ Subcategorías: `deployment` (2), `environment` (2), `observability` (4), `secur
 | `rete` |
 | `safe-anything` |
 | `gguf-radar` |
+| `promptfoo` |
+| `skills-janitor` |
+| `skillspector` |
+| `claude-code-router` |
+| `claude-squeeze` |
+| `snyk-agent-scan` |
 
 </details>
 
@@ -691,9 +697,9 @@ Subcategorías: `developer-cli` (12), `ai-cli` (21), `media-cli` (1), `automatio
 
 </details>
 
-### 🤖 IA y Agentes (97)
+### 🤖 IA y Agentes (98)
 
-Subcategorías: `orchestration` (29), `agent-frameworks` (25), `skill-authoring` (6), `evaluation` (10), `memory` (9), `planning-review` (13), `discovery` (3), `prompting` (2)
+Subcategorías: `orchestration` (30), `agent-frameworks` (25), `skill-authoring` (6), `evaluation` (10), `memory` (9), `planning-review` (13), `discovery` (3), `prompting` (2)
 
 <details>
 <summary>Ver habilidades</summary>
@@ -797,12 +803,13 @@ Subcategorías: `orchestration` (29), `agent-frameworks` (25), `skill-authoring`
 | `gemini-pro-engine` |
 | `signal-ai-chatbot` |
 | `memochka-telegram-bot` |
+| `token-optimizer` |
 
 </details>
 
-### 🧰 Ingeniería (33)
+### 🧰 Ingeniería (34)
 
-Subcategorías: `code-quality` (15), `testing` (5), `architecture` (7), `documentation` (2), `code-navigation` (4)
+Subcategorías: `code-quality` (15), `testing` (6), `architecture` (7), `documentation` (2), `code-navigation` (4)
 
 <details>
 <summary>Ver habilidades</summary>
@@ -842,6 +849,7 @@ Subcategorías: `code-quality` (15), `testing` (5), `architecture` (7), `documen
 | `ephyra` |
 | `codekb` |
 | `100x-engineer` |
+| `keploy` |
 
 </details>
 

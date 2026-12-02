@@ -1,0 +1,9 @@
+name: claude-code-router
+category: infrastructure
+subcategory: tooling
+interface: cli
+license: MIT
+tools: node,npm
+triggers: claude-code-router,multi-model-router,cost-optimization,ai-control-plane,claude-code
+source: https://github.com/musistudio/claude-code-router
+commit: 6b6ca0c
