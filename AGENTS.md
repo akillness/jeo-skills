@@ -42,7 +42,7 @@ After meaningful work, run GROW:
 - Write: bump `last_updated` on changed scaffold files and run `mex log` when rationale matters
 
 ## Navigation
-At the start of every session, read `.mex/ROUTER.md` before doing anything else.
+Read `.mex/ROUTER.md` (about 17 KB) when the task needs project structure, conventions or patterns — not for trivial or conversational turns.
 For full project context, patterns, and task guidance — everything is there.
 
 <!-- JEO-WORKFLOWS:START -->
