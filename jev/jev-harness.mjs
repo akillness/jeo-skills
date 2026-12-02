@@ -1343,9 +1343,35 @@ async function loadCatalog(preferredPath = null) {
     try {
       if (!Array.isArray(catalog.skills) || !catalog.categories || typeof catalog.categories !== 'object') throw new Error('Unexpected skills catalog schema');
       if (catalog.model_policies !== undefined && (typeof catalog.model_policies !== 'object' || Array.isArray(catalog.model_policies))) throw new Error('model_policies must be an object');
-      const result = { ...catalog, __path: candidate };
+      const baseCatalog = { ...catalog, __path: candidate };
+      const excerptRoot = await resolveExcerptRoot(baseCatalog);
+      const isSnapshot = candidate === CATALOG_SNAPSHOT
+        || resolve(candidate) === resolve(CATALOG_SNAPSHOT)
+        || resolve(candidate) === resolve(join(homedir(), '.agents', 'jev', 'skills.json'));
+      const includeExpanded = process.env.JEV_INCLUDE_EXPANDED !== '0'
+        && Boolean(excerptRoot)
+        && (isSnapshot || process.env.JEV_INCLUDE_EXPANDED === '1');
+      const effectiveSkills = [...catalog.skills];
+      if (includeExpanded && Array.isArray(catalog.expanded_skills)) {
+        const seenNames = new Set(effectiveSkills.map(s => s?.name).filter(Boolean));
+        for (const exp of catalog.expanded_skills) {
+          if (!exp || typeof exp.name !== 'string' || !exp.name || seenNames.has(exp.name)) continue;
+          const directRel = typeof exp.path === 'string' && exp.path ? exp.path : `${exp.name}/SKILL.md`;
+          const sourceRel = typeof exp.source_path === 'string' && exp.source_path ? exp.source_path : null;
+          const hasDirect = existsSync(join(excerptRoot, directRel));
+          const hasSource = Boolean(sourceRel && existsSync(join(excerptRoot, sourceRel)));
+          if (!hasDirect && !hasSource) continue;
+          seenNames.add(exp.name);
+          effectiveSkills.push({ ...exp, path: hasDirect ? directRel : sourceRel });
+        }
+      }
+      const result = {
+        ...baseCatalog,
+        skills: effectiveSkills,
+        canonicalSkillCount: catalog.skills.length,
+        expandedActiveCount: effectiveSkills.length - catalog.skills.length,
+      };
       const relationshipsByName = buildSkillRelationshipsMap(result);
-      const excerptRoot = await resolveExcerptRoot(result);
       let auxList = null;
       let cachedIndex = null;
       let auxCachePath = null;
@@ -1354,20 +1380,20 @@ async function loadCatalog(preferredPath = null) {
       const rawTmp = resolve(tmpdir());
       const isTmpPath = p => [sysTmp, rawTmp, '/tmp', '/private/tmp', '/var/folders', '/private/var/folders'].some(pref => p === pref || p.startsWith(pref + sep));
       const isNonTempCatalog = excerptRoot && !isTmpPath(resolve(candidate)) && !isTmpPath(resolve(excerptRoot));
-      if (catalog.skills.length >= 64 && isNonTempCatalog && process.env.JEV_NO_CATALOG_CACHE !== '1') {
+      if (result.skills.length >= 64 && isNonTempCatalog && process.env.JEV_NO_CATALOG_CACHE !== '1') {
         try {
           const rootInfo = await stat(excerptRoot, { bigint: true });
           const cacheKey = createHash('sha256')
-            .update(`${candidate}\0${info.mtimeNs}\0${info.size}\0${excerptRoot}\0${rootInfo.mtimeNs}\0${catalog.skills.length}`)
+            .update(`${candidate}\0${info.mtimeNs}\0${info.size}\0${excerptRoot}\0${rootInfo.mtimeNs}\0${result.skills.length}\0${result.canonicalSkillCount}`)
             .digest('hex')
             .slice(0, 24);
           indexCachePath = join(tmpdir(), `jev-index-v4-${cacheKey}.json`);
           auxCachePath = join(tmpdir(), `jev-aux-v1-${cacheKey}.json`);
           try {
             const v4 = JSON.parse(await readFile(indexCachePath, 'utf8'));
-            if (v4 && v4.version === 4 && v4.skillCount === catalog.skills.length
+            if (v4 && v4.version === 4 && v4.skillCount === result.skills.length
                 && Array.isArray(v4.auxList) && Array.isArray(v4.bm25Rows)
-                && v4.bm25Rows.length === catalog.skills.length && v4.idf && typeof v4.avgDocLen === 'number') {
+                && v4.bm25Rows.length === result.skills.length && v4.idf && typeof v4.avgDocLen === 'number') {
               cachedIndex = v4;
               auxList = v4.auxList;
             }
@@ -1376,7 +1402,7 @@ async function loadCatalog(preferredPath = null) {
           }
           if (!auxList) {
             const cachedAux = JSON.parse(await readFile(auxCachePath, 'utf8'));
-            if (Array.isArray(cachedAux) && cachedAux.length === catalog.skills.length) auxList = cachedAux;
+            if (Array.isArray(cachedAux) && cachedAux.length === result.skills.length) auxList = cachedAux;
           }
         } catch {
           auxList = null;
@@ -1384,11 +1410,11 @@ async function loadCatalog(preferredPath = null) {
         }
       }
       if (!auxList) {
-        auxList = await mapConcurrent(catalog.skills, CATALOG_AUX_CONCURRENCY, skill => readSkillAuxHeader(excerptRoot, skill));
+        auxList = await mapConcurrent(result.skills, CATALOG_AUX_CONCURRENCY, skill => readSkillAuxHeader(excerptRoot, skill));
       }
       const auxByName = Object.create(null);
       const byName = Object.create(null);
-      const entries = new Array(catalog.skills.length);
+      const entries = new Array(result.skills.length);
       let idf;
       let avgDocLen;
       let fullTokens;
@@ -1397,8 +1423,8 @@ async function loadCatalog(preferredPath = null) {
         avgDocLen = cachedIndex.avgDocLen;
         fullTokens = cachedIndex.fullTokens || 0;
         const rows = cachedIndex.bm25Rows;
-        for (let i = 0; i < catalog.skills.length; i++) {
-          const skill = catalog.skills[i];
+        for (let i = 0; i < result.skills.length; i++) {
+          const skill = result.skills[i];
           if (!skill.name || !skill.category || !skill.description) throw new Error(`Malformed skill entry in catalog (${skill.name || '<unnamed>'})`);
           byName[skill.name] = skill;
           const aux = auxList[i] || extractAuxFrontmatter({}, skill);
@@ -1426,11 +1452,11 @@ async function loadCatalog(preferredPath = null) {
         }
       } else {
         const df = Object.create(null);
-        const bm25Rows = indexCachePath ? new Array(catalog.skills.length) : null;
+        const bm25Rows = indexCachePath ? new Array(result.skills.length) : null;
         let totalDocLen = 0;
         fullTokens = 0;
-        for (let i = 0; i < catalog.skills.length; i++) {
-          const skill = catalog.skills[i];
+        for (let i = 0; i < result.skills.length; i++) {
+          const skill = result.skills[i];
           if (!skill.name || !skill.category || !skill.description) throw new Error(`Malformed skill entry in catalog (${skill.name || '<unnamed>'})`);
           byName[skill.name] = skill;
           const aux = auxList[i] || extractAuxFrontmatter({}, skill);
@@ -1491,7 +1517,7 @@ async function loadCatalog(preferredPath = null) {
           try {
             writeFileSync(tmpCache, JSON.stringify({
               version: 4,
-              skillCount: catalog.skills.length,
+              skillCount: result.skills.length,
               auxList,
               idf,
               avgDocLen,

@@ -801,6 +801,58 @@ class HostSkillIsolationTests(unittest.TestCase):
         self.assertEqual(d1["status"], "deleted")
         self.assertEqual(d1["total_triples"], 1)
 
+    def test_sync_expanded_skills_check_and_refresh_host_links_materialize(self):
+        sync_proc = subprocess.run(
+            [sys.executable, str(ROOT / "scripts/sync-expanded-skills.py"), "--check"],
+            capture_output=True, text=True, check=False,
+        )
+        self.assertEqual(sync_proc.returncode, 0, sync_proc.stdout + sync_proc.stderr)
+        self.assertIn("444 skills", sync_proc.stdout)
+
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        home = Path(tmp.name)
+        shared = home / ".agents/skills"
+        parent_sub = shared / "scenario-skills/skills/dcc/blender/scenario-blender-animation"
+        parent_sub.mkdir(parents=True)
+        (shared / "scenario-skills/SKILL.md").write_text("---\nname: scenario-skills\ndescription: Scenario pack.\n---\n", encoding="utf-8")
+        (parent_sub / "SKILL.md").write_text("---\nname: scenario-blender-animation\ndescription: Blender animation.\n---\n", encoding="utf-8")
+
+        catalog = home / "skills.json"
+        catalog.write_text(json.dumps({
+            "skills": [{"name": "scenario-skills"}],
+            "expanded_skills": [{
+                "name": "scenario-blender-animation",
+                "parent": "scenario-skills",
+                "path": "scenario-blender-animation/SKILL.md",
+                "source_path": "scenario-skills/skills/dcc/blender/scenario-blender-animation/SKILL.md",
+            }],
+        }), encoding="utf-8")
+
+        claude_dir = home / ".claude/skills"
+        pi_dir = home / ".pi/agent/skills"
+        (claude_dir / "scenario-blender-animation").mkdir(parents=True)
+        (claude_dir / "scenario-blender-animation/SKILL.md").write_text("legacy copy\n", encoding="utf-8")
+        pi_dir.mkdir(parents=True)
+
+        script = ROOT / "scripts/refresh-host-links.py"
+        proc = subprocess.run(
+            [sys.executable, str(script), "--hosts", "claude,pi", "--apply", "--replace-copies", "--materialize-expanded"],
+            env={
+                "HOME": str(home),
+                "JEO_SKILLS_SHARED_ROOT": str(shared),
+                "JEO_SKILLS_CATALOG_JSON": str(catalog),
+                "JEO_SKILLS_STATE_DIR": str(home / ".state/jeo-skill"),
+            },
+            capture_output=True, text=True, check=True,
+        )
+        report = json.loads(proc.stdout)
+        self.assertEqual(report["tally"].get("materialize-expanded"), 1)
+        self.assertEqual(report["tally"].get("replace-copy"), 1)
+        self.assertTrue((shared / "scenario-blender-animation/SKILL.md").is_file())
+        self.assertTrue((claude_dir / "scenario-blender-animation").is_symlink())
+        self.assertTrue((pi_dir / "scenario-blender-animation").is_symlink())
+
 
 if __name__ == "__main__":
     unittest.main()

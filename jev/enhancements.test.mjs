@@ -1273,3 +1273,67 @@ test('jeopi context hook protects parallel trailing active tool results and neve
     else process.env.HOME = previousHome;
   }
 });
+
+test('jev-harness snapshot catalog activates installed expanded_skills while staying canonical when absent', () => {
+  const root = mkdtempSync(join(tmpdir(), 'jev-expanded-'));
+  fixtures.push(root);
+  const home = join(root, 'home');
+  const jevDir = join(home, '.agents', 'jev');
+  const skillsDir = join(home, '.agents', 'skills');
+  mkdirSync(jevDir, { recursive: true });
+  const snapshotPayload = {
+    skills: [
+      {
+        name: 'scenario-skills',
+        category: 'game',
+        subcategory: 'art-resources',
+        interface: 'workflow',
+        path: 'scenario-skills/SKILL.md',
+        description: 'Scenario AI agent skills for generating game assets.',
+      },
+    ],
+    expanded_skill_count: 1,
+    expanded_skills: [
+      {
+        name: 'scenario-blender-animation',
+        parent: 'scenario-skills',
+        category: 'game',
+        subcategory: 'art-resources',
+        interface: 'workflow',
+        path: 'scenario-blender-animation/SKILL.md',
+        source_path: 'scenario-skills/skills/dcc/blender/scenario-blender-animation/SKILL.md',
+        tags: ['scenario-skills', 'expanded-skill', 'blender', 'animation'],
+        description: 'Blender keyframe and character animation inside Scenario DCC pipelines.',
+      },
+    ],
+    categories: { game: ['scenario-skills'] },
+    model_policies: {},
+  };
+  writeFileSync(join(jevDir, 'skills.json'), JSON.stringify(snapshotPayload));
+  const harnessPath = join(here, 'jev-harness.mjs');
+  const env = { ...process.env, HOME: home, JEV_NO_CATALOG_CACHE: '1' };
+  delete env.JEV_CATALOG_PATH;
+  delete env.JEV_INCLUDE_EXPANDED;
+
+  // Without ~/.agents/skills installed, only canonical skills are active.
+  const withoutSkills = spawnSync(
+    process.execPath,
+    [harnessPath, 'route-skills', '--mock', '--top-k', '2', 'scenario-blender-animation'],
+    { cwd: root, env, encoding: 'utf8', timeout: 8000 }
+  );
+  assert.equal(withoutSkills.status, 0, withoutSkills.stderr);
+  assert.equal(JSON.parse(withoutSkills.stdout).fullCatalogSkills, 1);
+
+  // Once ~/.agents/skills/scenario-blender-animation/SKILL.md exists, expanded_skills activates.
+  write(join(skillsDir, 'scenario-skills', 'SKILL.md'), '---\nname: scenario-skills\ndescription: Scenario pack.\n---\n');
+  write(join(skillsDir, 'scenario-blender-animation', 'SKILL.md'), '---\nname: scenario-blender-animation\ndescription: Blender animation.\n---\n');
+  const withSkills = spawnSync(
+    process.execPath,
+    [harnessPath, 'route-skills', '--mock', '--top-k', '2', 'scenario-blender-animation'],
+    { cwd: root, env, encoding: 'utf8', timeout: 8000 }
+  );
+  assert.equal(withSkills.status, 0, withSkills.stderr);
+  const parsed = JSON.parse(withSkills.stdout);
+  assert.equal(parsed.fullCatalogSkills, 2);
+  assert.equal(parsed.topK[0]?.name, 'scenario-blender-animation');
+});

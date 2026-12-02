@@ -169,6 +169,8 @@ def copy_tree(src: Path, dst: Path) -> int:
 RETIRED_INSTALLS: dict[str, tuple[str, str]] = {
     "jeo": ("ooo", "# JEO — Integrated Agent Orchestration"),
     "harness": ("harness2", "# harness - Agent Team & Skill Architect"),
+    "agenticskills": ("agentic-skills", "# AgenticSkills — One-shot installer for oh-my-gods"),
+    "game-studio-harness": ("donchitos-game-studios", "# Game Studio Harness"),
 }
 MAX_FINGERPRINT_BYTES = 256 * 1024
 

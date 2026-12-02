@@ -283,17 +283,21 @@ function buildKoAliases(skill) {
   return [...bag].slice(0, 24).join(' ');
 }
 
-function readToonTriggers(skillPath) {
-  try {
-    const toonPath = join(REPO_ROOT, '.agent-skills', skillPath.replace(/\/SKILL\.md$/, '/SKILL.toon'));
-    if (!existsSync(toonPath)) return '';
-    const txt = readFileSync(toonPath, 'utf8');
-    // Extract concise trigger / heading lines (max 240 chars)
-    const lines = txt.split('\n').filter(l => /^(?:D:|T:|W:|U:|triggers?:|when:)/i.test(l.trim())).slice(0, 4);
-    return lines.join(' ').replace(/\s+/g, ' ').slice(0, 240);
-  } catch {
-    return '';
+function readToonTriggers(skillPath, sourcePath = null) {
+  for (const rel of [skillPath, sourcePath]) {
+    if (!rel) continue;
+    try {
+      const toonPath = join(REPO_ROOT, '.agent-skills', rel.replace(/\/SKILL\.md$/, '/SKILL.toon'));
+      if (!existsSync(toonPath)) continue;
+      const txt = readFileSync(toonPath, 'utf8');
+      // Extract concise trigger / heading lines (max 240 chars)
+      const lines = txt.split('\n').filter(l => /^(?:D:|T:|W:|U:|triggers?:|when:)/i.test(l.trim())).slice(0, 4);
+      return lines.join(' ').replace(/\s+/g, ' ').slice(0, 240);
+    } catch {
+      /* continue */
+    }
   }
+  return '';
 }
 
 async function embedBatch(endpoint, model, texts) {
@@ -326,6 +330,7 @@ function parseCliArgs(argv) {
     embedModel: DEFAULT_EMBED_MODEL,
     batchSize: 16,
     skipEmbed: false,
+    includeExpanded: null,
   };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
@@ -335,6 +340,8 @@ function parseCliArgs(argv) {
     else if (a === '--embed-model') opts.embedModel = argv[++i];
     else if (a === '--batch-size') opts.batchSize = Number(argv[++i]) || 16;
     else if (a === '--skip-embed') opts.skipEmbed = true;
+    else if (a === '--include-expanded') opts.includeExpanded = true;
+    else if (a === '--no-expanded') opts.includeExpanded = false;
   }
   return opts;
 }
@@ -345,7 +352,19 @@ async function main() {
   const rawCatalog = readFileSync(opts.catalog, 'utf8');
   const catalogSha256 = createHash('sha256').update(rawCatalog).digest('hex');
   const catalog = JSON.parse(rawCatalog);
-  const skills = catalog.skills || [];
+  const sharedSkillsRoot = join(homedir(), '.agents', 'skills');
+  const baseSkills = [...(catalog.skills || [])];
+  const seenNames = new Set(baseSkills.map(s => s.name));
+  if (opts.includeExpanded !== false && Array.isArray(catalog.expanded_skills)) {
+    for (const exp of catalog.expanded_skills) {
+      if (!exp || typeof exp.name !== 'string' || seenNames.has(exp.name)) continue;
+      if (opts.includeExpanded === true || existsSync(join(sharedSkillsRoot, `${exp.name}/SKILL.md`))) {
+        seenNames.add(exp.name);
+        baseSkills.push(exp);
+      }
+    }
+  }
+  const skills = baseSkills;
   const validSkillSet = new Set(skills.map(s => s.name));
 
   const entries = [];
@@ -356,7 +375,7 @@ async function main() {
     const s = skills[i];
     const { positiveText, negativeText, redirects } = splitBoundaryDescription(s.description || '', s.name, validSkillSet);
     const koAliases = buildKoAliases(s, positiveText);
-    const toonHint = readToonTriggers(s.path || `${s.name}/SKILL.md`);
+    const toonHint = readToonTriggers(s.path || `${s.name}/SKILL.md`, s.source_path || null);
     const tags = Array.isArray(s.tags) ? s.tags : [];
 
     // Positive document for dense embedding: clean name + taxonomy + positive description + tags + KO aliases
@@ -380,6 +399,7 @@ async function main() {
       category: s.category || '',
       subcategory: s.subcategory || '',
       path: String(s.path || `${s.name}/SKILL.md`).replace(/\\/g, '/'),
+      ...(s.source_path ? { sourcePath: String(s.source_path).replace(/\\/g, '/') } : {}),
       tags,
       positiveText,
       negativeText,

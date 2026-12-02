@@ -1096,7 +1096,15 @@ export function finalizeDynamicSelection({
 
     score = Math.max(0, score - c.vetoPenalty * 0.90);
 
-    const skillPath = c.entry.path || `${c.entry.name}/SKILL.md`;
+    const rawSkillPath = String(c.entry.path || `${c.entry.name}/SKILL.md`).replace(/\\/g, '/');
+    const sourceSkillPath = c.entry.sourcePath ? String(c.entry.sourcePath).replace(/\\/g, '/') : null;
+    const useSourceFallback = Boolean(
+      catalogRoot
+      && !existsSync(resolve(catalogRoot, rawSkillPath))
+      && sourceSkillPath
+      && existsSync(resolve(catalogRoot, sourceSkillPath))
+    );
+    const skillPath = useSourceFallback ? sourceSkillPath : rawSkillPath;
     const toonRel = skillPath.replace(/\/SKILL\.md$/, '/SKILL.toon');
     const resolvedPath = catalogRoot ? resolve(catalogRoot, skillPath) : `.agent-skills/${skillPath}`;
     const resolvedToon = catalogRoot ? resolve(catalogRoot, toonRel) : `.agent-skills/${toonRel}`;

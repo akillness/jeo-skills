@@ -63,22 +63,89 @@ def shared_root() -> Path:
     return (Path.home() / ".agents" / "skills").absolute()
 
 
-def catalog_names() -> set[str]:
+def _load_catalog_data() -> dict | list:
     here = Path(__file__).resolve().parent
     configured = os.environ.get(CATALOG_JSON_ENV)
     path = Path(configured).expanduser() if configured else here.parent / ".agent-skills" / "skills.json"
     with path.open(encoding="utf-8") as fh:
-        data = json.load(fh)
-    skills = data["skills"] if isinstance(data, dict) and "skills" in data else data
-    if isinstance(skills, dict):
-        return set(skills.keys())
+        return json.load(fh)
+
+
+def _extract_names(items: object) -> set[str]:
+    if isinstance(items, dict):
+        return set(items.keys())
+    if not isinstance(items, list):
+        return set()
     names: set[str] = set()
-    for item in skills:
+    for item in items:
         if isinstance(item, dict):
             names.add(item["name"])
         else:
             names.add(str(item))
     return names
+
+
+def catalog_names() -> set[str]:
+    data = _load_catalog_data()
+    if isinstance(data, dict):
+        names = _extract_names(data.get("skills", []))
+        names |= _extract_names(data.get("expanded_skills", []))
+        return names
+    return _extract_names(data)
+
+
+def expanded_entries() -> list[dict]:
+    data = _load_catalog_data()
+    if isinstance(data, dict) and isinstance(data.get("expanded_skills"), list):
+        return [e for e in data["expanded_skills"] if isinstance(e, dict)]
+    return []
+
+
+def _copy_expanded_dir(src_dir: Path, dst_dir: Path, shared: Path) -> None:
+    """Copy a bundled expansion skill folder into `shared/<name>` without following symlinks."""
+    if not src_dir.is_dir() or os.path.islink(src_dir):
+        raise ValueError(f"Unsafe expansion source directory: {src_dir}")
+    resolved_shared = shared.resolve()
+    if not src_dir.resolve().is_relative_to(resolved_shared):
+        raise ValueError(f"Expansion source escapes shared root: {src_dir}")
+    dst_dir.mkdir(parents=True, exist_ok=True)
+    for cur, dirs, files in os.walk(src_dir, followlinks=False):
+        cur_path = Path(cur)
+        dirs[:] = [d for d in dirs if d != "__pycache__" and not os.path.islink(cur_path / d)]
+        rel = cur_path.relative_to(src_dir)
+        out_dir = dst_dir / rel
+        out_dir.mkdir(parents=True, exist_ok=True)
+        for fn in files:
+            if fn == ".DS_Store" or fn.endswith(".pyc"):
+                continue
+            src_file = cur_path / fn
+            if os.path.islink(src_file):
+                continue
+            shutil.copy2(src_file, out_dir / fn)
+
+
+def materialize_expanded(shared: Path, expanded: list[dict], *, apply: bool) -> list[dict]:
+    """Ensure bundled `expanded_skills` from installed parents exist at `shared/<name>`."""
+    actions: list[dict] = []
+    resolved_shared = shared.resolve()
+    for entry in expanded:
+        name = entry.get("name")
+        parent = entry.get("parent")
+        source_path = entry.get("source_path")
+        if not all(isinstance(v, str) and v for v in (name, parent, source_path)):
+            continue
+        dst = shared / name
+        if dst.exists() or os.path.islink(dst):
+            continue
+        if not (shared / parent).is_dir():
+            continue
+        src_md = shared / source_path
+        if not src_md.is_file() or os.path.islink(src_md) or not src_md.resolve().is_relative_to(resolved_shared):
+            continue
+        actions.append(_action("shared", name, "materialize-expanded", dst, detail=f"from={source_path}"))
+        if apply:
+            _copy_expanded_dir(src_md.parent, dst, shared)
+    return actions
 
 
 def is_inside_shared(candidate: Path, shared: Path) -> bool:
@@ -232,6 +299,11 @@ def main() -> int:
         action="store_true",
         help="remove redundant symlinks in shared-root hosts (opencode, cursor, jeo) pointing into ~/.agents/skills",
     )
+    parser.add_argument(
+        "--materialize-expanded",
+        action="store_true",
+        help="copy missing bundled expanded_skills from installed parent packs into ~/.agents/skills",
+    )
     args = parser.parse_args()
 
     host_ids = [h.strip() for h in args.hosts.split(",") if h.strip()]
@@ -251,6 +323,8 @@ def main() -> int:
             host_roots.setdefault(h, p.expanduser())
 
     plan: list[dict] = []
+    if args.materialize_expanded:
+        plan.extend(materialize_expanded(shared, expanded_entries(), apply=args.apply))
     for host, root in host_roots.items():
         if host in host_ids:
             plan.extend(plan_host(host, root, shared, catalog, args.replace_copies))
@@ -263,7 +337,10 @@ def main() -> int:
     if args.apply:
         results = []
         for item in plan:
-            outcome = apply_action(item, host_roots)
+            if item["action"] == "materialize-expanded":
+                outcome = "materialized"
+            else:
+                outcome = apply_action(item, host_roots)
             results.append({"host": item["host"], "name": item["name"], "action": item["action"], "outcome": outcome})
         report["results"] = results
     print(json.dumps(report, indent=2, ensure_ascii=False))

@@ -81,7 +81,7 @@ if [[ -f "$REPO_DIR/.agent-skills/skills.json" ]] && [[ -f "$HOME/.agents/jev/sk
     echo "would refresh: $HOME/.agents/jev/skills.json"
   else
     cp "$REPO_DIR/.agent-skills/skills.json" "$HOME/.agents/jev/skills.json"
-    for JEV_ASSET in jev-harness.mjs jev-plugin.mjs jev-gateway.mjs jev-setup.sh jev_local_server.py jev-control-plane.rule.md README.md com.jeo-skills.qev-server.plist com.jeo-skills.qev-gateway.plist; do
+    for JEV_ASSET in jev-harness.mjs routing-engine.mjs jev-plugin.mjs jev-gateway.mjs jev-setup.sh jev_local_server.py jev-control-plane.rule.md README.md com.jeo-skills.qev-server.plist com.jeo-skills.qev-gateway.plist; do
       if [[ -f "$REPO_DIR/jev/$JEV_ASSET" ]] && [[ ! -L "$HOME/.agents/jev/$JEV_ASSET" ]]; then
         cp -f "$REPO_DIR/jev/$JEV_ASSET" "$HOME/.agents/jev/$JEV_ASSET"
       fi
@@ -122,7 +122,7 @@ step "5/6 reconcile host symlinks"
 # refresh-host-links.py has no --dry-run; it is read-only without --apply.
 # In dry-run mode, do NOT pass --apply (the old code passed both, which
 # would have written links while claiming to be a plan).
-REFRESH_ARGS=(--prune-shared-links)
+REFRESH_ARGS=(--prune-shared-links --materialize-expanded)
 [[ "$DRY_RUN" -eq 0 ]] && REFRESH_ARGS+=(--apply)
 [[ "$REPLACE_COPIES" -eq 1 ]] && REFRESH_ARGS+=(--replace-copies)
 [[ -n "$HOSTS" ]] && REFRESH_ARGS+=(--hosts "$HOSTS")

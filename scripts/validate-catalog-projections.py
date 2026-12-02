@@ -197,7 +197,65 @@ def validate_manifest(repo_root: Path) -> tuple[list[str], dict[str, list[str]]]
     declared_paths = set(paths)
     require(live_paths == declared_paths, "live .agent-skills SKILL.md coverage differs from manifest paths: " + _set_difference_message(declared_paths, live_paths))
 
+    if "expanded_skills" in manifest:
+        validate_expanded_skills(manifest, manifest_root, name_set, set(retired_skills))
+
     return names, normalized_categories
+
+
+def validate_expanded_skills(
+    manifest: dict[str, Any],
+    manifest_root: Path,
+    top_names: set[str],
+    retired_names: set[str],
+) -> None:
+    try:
+        import yaml
+    except ImportError:
+        raise ValidationError("PyYAML is required to validate expanded_skills: pip install pyyaml")
+
+    expanded = manifest.get("expanded_skills")
+    require(isinstance(expanded, list), "manifest.expanded_skills must be a list")
+    require(
+        isinstance(manifest.get("expanded_skill_count"), int)
+        and manifest["expanded_skill_count"] == len(expanded),
+        f"manifest.expanded_skill_count ({manifest.get('expanded_skill_count')!r}) != len(expanded_skills) ({len(expanded)})",
+    )
+    seen: set[str] = set()
+    for index, entry in enumerate(expanded, start=1):
+        require(isinstance(entry, dict), f"manifest.expanded_skills[{index}] must be an object")
+        name = entry.get("name")
+        parent = entry.get("parent")
+        category = entry.get("category")
+        subcategory = entry.get("subcategory")
+        interface = entry.get("interface")
+        path_value = entry.get("path")
+        source_path_value = entry.get("source_path")
+        description = entry.get("description")
+        require(isinstance(name, str) and name, f"expanded_skills[{index}] missing name")
+        require(name not in seen, f"expanded_skills contains duplicate name {name!r}")
+        seen.add(name)
+        require(name not in top_names, f"expanded skill {name!r} collides with top-level skills")
+        require(name not in retired_names, f"expanded skill {name!r} collides with retired_skills")
+        require(isinstance(parent, str) and parent in top_names, f"expanded skill {name!r} has unknown parent {parent!r}")
+        require(isinstance(category, str) and category, f"expanded skill {name!r} missing category")
+        require(isinstance(subcategory, str) and subcategory, f"expanded skill {name!r} missing subcategory")
+        require(isinstance(interface, str) and interface, f"expanded skill {name!r} missing interface")
+        require(path_value == f"{name}/SKILL.md", f"expanded skill {name!r} has invalid path {path_value!r}")
+        require(isinstance(source_path_value, str) and source_path_value, f"expanded skill {name!r} missing source_path")
+        src_path = Path(source_path_value)
+        require(not src_path.is_absolute() and ".." not in src_path.parts, f"expanded skill {name!r} source_path escapes .agent-skills: {source_path_value!r}")
+        require(src_path.name == "SKILL.md" and src_path.parent.name == name, f"expanded skill {name!r} source_path must end in {name}/SKILL.md: {source_path_value!r}")
+        full_src = manifest_root / src_path
+        require(full_src.is_file(), f"expanded skill {name!r} declares missing file: .agent-skills/{src_path.as_posix()}")
+        require(isinstance(description, str) and 15 <= len(description) <= 2048, f"expanded skill {name!r} description length out of range")
+        text = full_src.read_text(encoding="utf-8")
+        end = text.find("\n---", 3) if text.startswith("---") else -1
+        require(end > 0, f"expanded skill {name!r} missing terminated YAML frontmatter")
+        data = _safe_yaml_load(yaml, text[3:end])
+        require(isinstance(data, dict) and data.get("name") == name, f"expanded skill {name!r} frontmatter name mismatch")
+        fm_desc = " ".join(str(data.get("description", "")).split())
+        require(description == fm_desc, f"expanded skill {name!r} description differs from source_path SKILL.md")
 
 
 def _set_difference_message(expected: set[str], actual: set[str]) -> str:
