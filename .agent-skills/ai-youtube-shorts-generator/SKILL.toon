@@ -1,9 +1,16 @@
-name: ai-youtube-shorts-generator
-category: creative-media
-subcategory: video
-interface: desktop
-license: MIT
-tools: powershell
-triggers: youtube-shorts,vertical-video,storyboard,windows,powershell
-source: https://github.com/diaaothman5/ai-youtube-shorts-generator
-commit: 8e82d3f
+N:ai-youtube-shorts-generator
+D:Operate diaaothman5/ai-youtube-shorts-generator (AI Shorts Creator), a Windows tool that turns a written idea into a styled 1080p vertical short with storyboard preview and duration/style controls. Use for drafting short
+G:ai-youtube-shorts-generator creative-media video youtube-shorts vertical-video storyboard windows powershell
+U[3]:
+  Operate diaaothman5/ai-youtube-shorts-generator (AI Shorts Creator), a Windows tool that turns a written idea 
+  Triggers on: youtube-shorts,vertical-video,storyboard,windows,powershell
+  Route out where appropriate to specialized ecosystem tools
+S[6]{n,action}:
+  1,Run offline preflight first to confirm tool availability and pinned file integrity
+  2,Verify installation channels & environment prerequisites
+  3,Official repository: git clone https://github.com/diaaothman5/ai-youtube-shorts-generator
+  4,Upstream commit pin: 8e82d3fea7307b26bd37e5f0fb976c5e7b04a15e (2026-11-30)
+  5,Upstream license: MIT
+  6,Execute verified workflows & operations
+R[1]:
+  Follow repository conventions and verify changes

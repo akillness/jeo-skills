@@ -149,10 +149,30 @@ _NOISE_OR_DELEGATION_PREFIXES = (
     "[Executor subagent]",
     "[Critic subagent]",
     "[jeo /orch",
+    "[Spiral ",
+    "[pre-prompt hook context",
+    "[Earlier conversation summary]",
     "Your last reply was not a valid tool call",
     "You modified files this turn",
     '{"tool":',
+    '{ "tool":',
+    '{"tools":',
+    "Stopped: ",
+    "(step budget of ",
     "UNVERIFIED - the completion gate",
+    "UNVERIFIED — the completion gate",
+)
+
+_NOISE_PROMPT_RE = re.compile(
+    r"(?:^\[Spiral\b.*\bWorker-\d+\b"
+    r'|^"?Worker-\d+[\s:는은이가]'
+    r"|^This turn completed Worker-\d+\b"
+    r"|^Cycle\s*#\d+\b.*\bWorker-\d+\b"
+    r"|^\s*(?:```(?:json)?\s*\n)?\s*\{\s*\"tools?\"\s*:"
+    r"|^Stopped:\s*\d+\s+consecutive\s+failing"
+    r"|^\(step\s+budget\s+of\s+\d+\s+reached"
+    r"|^UNVERIFIED\s*[-\u2014]\s*the\s+completion\s+gate)",
+    re.IGNORECASE,
 )
 
 
@@ -161,7 +181,9 @@ def is_noise_or_delegation_prompt(prompt: str) -> bool:
     s = (prompt or "").strip()
     if not s:
         return False
-    return s.startswith(_NOISE_OR_DELEGATION_PREFIXES)
+    if len(s) <= 2 or s.lower() in {"ok", "okay", "ping", "test", "hi", "hello", "안녕", "안녕."}:
+        return True
+    return s.startswith(_NOISE_OR_DELEGATION_PREFIXES) or bool(_NOISE_PROMPT_RE.search(s))
 
 # Vault dirs that are never wiki pages (shared with the ctx vault layer lint).
 IGNORE_DIRS = {".obsidian", ".trash", ".git", ".graphify", "graphify-out", ".state", ".venv", ".jeo", ".survey"}
@@ -342,7 +364,7 @@ def _compact_index_auto_bullets(
     atomic_write(archive_path, existing + "\n".join(archived_lines) + "\n")
 
     kept = [ln for i, ln in enumerate(lines) if i not in drop_set]
-    return "\n".join(kept)
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(kept))
 
 
 def insert_marker_line(file_path: Path, marker: str, line: str) -> None:

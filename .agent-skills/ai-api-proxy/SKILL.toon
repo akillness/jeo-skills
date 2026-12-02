@@ -1,9 +1,16 @@
-name: ai-api-proxy
-category: ai-agents
-subcategory: orchestration
-interface: desktop
-license: NOASSERTION
-tools: powershell
-triggers: ai-proxy,multi-model,openai-compatible,windows,powershell
-source: https://github.com/MathewJames044/ai-api-proxy
-commit: d02637a
+N:ai-api-proxy
+D:Operate MathewJames044/ai-api-proxy, a Windows desktop utility that consolidates requests to multiple AI model providers behind one standardized OpenAI-compatible endpoint with routing and provider configuration. Use whe
+G:ai-api-proxy ai-agents orchestration ai-proxy multi-model openai-compatible windows powershell
+U[3]:
+  Operate MathewJames044/ai-api-proxy, a Windows desktop utility that consolidates requests to multiple AI model
+  Triggers on: ai-proxy,multi-model,openai-compatible,windows,powershell
+  Route out where appropriate to specialized ecosystem tools
+S[6]{n,action}:
+  1,Run offline preflight first to confirm tool availability and pinned file integrity
+  2,Verify installation channels & environment prerequisites
+  3,Official repository: git clone https://github.com/MathewJames044/ai-api-proxy
+  4,Upstream commit pin: d02637affd03b44ac955f071ac8dfc2240405cda (2026-11-30)
+  5,Upstream license: NOASSERTION
+  6,Execute verified workflows & operations
+R[1]:
+  Follow repository conventions and verify changes

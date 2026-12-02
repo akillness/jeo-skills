@@ -1,9 +1,16 @@
-name: smartgrow-plant-monitor
-category: research
-subcategory: data-analysis
-interface: cli
-license: MIT
-tools: python3
-triggers: smartgrow,plant-monitor,computer-vision,agritech,iot-camera
-source: https://github.com/LucasValimPereira/smartgrow-ai-plant-monitor
-commit: fb91710
+N:smartgrow-plant-monitor
+D:Operate LucasValimPereira/smartgrow-ai-plant-monitor, an AI-based desktop monitoring and computer vision system for tracking plant growth, leaf health, and environmental conditions. Use when analyzing time-lapse plant ph
+G:smartgrow-plant-monitor research data-analysis smartgrow plant-monitor computer-vision agritech iot-camera
+U[3]:
+  Operate LucasValimPereira/smartgrow-ai-plant-monitor, an AI-based desktop monitoring and computer vision syste
+  Triggers on: smartgrow, plant-monitor, computer-vision, agritech, iot-camera
+  Route out where appropriate to specialized ecosystem tools
+S[6]{n,action}:
+  1,Run offline preflight first to confirm tool availability and pinned file integrity
+  2,Verify installation channels & environment prerequisites
+  3,Official repository: git clone https://github.com/LucasValimPereira/smartgrow-ai-plant-monitor
+  4,Upstream commit pin: fb917104cca24a636cddd67d105b5556a56030b8 (2026-11-28)
+  5,Upstream license: MIT
+  6,Execute verified workflows & operations
+R[1]:
+  Follow repository conventions and verify changes

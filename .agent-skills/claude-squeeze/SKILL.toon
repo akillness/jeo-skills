@@ -1,9 +1,15 @@
-name: claude-squeeze
-category: infrastructure
-subcategory: tooling
-interface: cli
-license: MIT
-tools: cargo
-triggers: claude-squeeze,terminal-compression,rust-cli,token-saver,claude-code-hook
-source: https://github.com/jongwooish/Claude-Squeeze
-commit: 4495cf9
+N:claude-squeeze
+D:Operate jongwooish/Claude-Squeeze, a zero-dependency Rust CLI and Claude Code hook that compresses long terminal outputs by up to 95%. Use when running verbose build tools, massive test suites, or package managers to cat
+G:claude-squeeze infrastructure tooling terminal-compression rust-cli token-saver claude-code-hook build-log-filter context-preservation
+U[3]:
+  Operate jongwooish/Claude-Squeeze, a zero-dependency Rust CLI and Claude Code hook that compresses long termin
+  Triggers on: claude-squeeze, terminal-compression, rust-cli, token-saver, claude-code-hook, build-log-filter, 
+  Boundary: Gate all mutating system commands, network egress, and irreversible file removals with user confirma
+S[5]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Install squeeze binary via cargo install --path . or standalone binary installation
+  3,Pipe verbose commands directly: <command> 2>&1 | squeeze compress
+  4,Enable Sentinel Claude Code hooks to automatically compress Bash tool outputs before they enter the model cont
+  5,Recover uncompressed original output on demand using squeeze expand <id>
+R[1]:
+  Follow repository conventions and verify changes

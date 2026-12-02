@@ -1,9 +1,16 @@
-name: 100x-engineer
-category: engineering
-subcategory: code-quality
-interface: workflow
-license: MIT
-tools: node,npm
-triggers: 100x,formal-verification,code-quality,verification-ledger,agent-skill,production-ready
-source: https://github.com/DeadInternetStudios/100x-engineer-skill
-commit: b3e610e
+N:100x-engineer
+D:Operate DeadInternetStudios/100x-engineer-skill (100x), a coding-agent skill that turns prompts into formally verified, production-ready code by stating state, transitions, preconditions, postconditions, invariants and l
+G:100x-engineer engineering code-quality 100x formal-verification verification-ledger agent-skill production-ready
+U[3]:
+  Operate DeadInternetStudios/100x-engineer-skill (100x), a coding-agent skill that turns prompts into formally 
+  Triggers on: 100x,formal-verification,code-quality,verification-ledger,agent-skill,production-ready
+  Route out where appropriate to specialized ecosystem tools
+S[6]{n,action}:
+  1,Run offline preflight first to confirm tool availability and pinned file integrity
+  2,Verify installation channels & environment prerequisites
+  3,Official repository: git clone https://github.com/DeadInternetStudios/100x-engineer-skill
+  4,Upstream commit pin: b3e610e494efe59ba4a1c1391d8e7e6d8094d38c (2026-11-30)
+  5,Upstream license: MIT
+  6,Execute verified workflows & operations
+R[1]:
+  Follow repository conventions and verify changes

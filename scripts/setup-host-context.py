@@ -523,6 +523,16 @@ def _strip_frontmatter(text: str) -> str:
     return text
 
 
+def _render_claude_conditional_rule(src_text: str) -> str | None:
+    fm_match = re.match(r"^---\n(.*?)\n---\n", src_text, re.DOTALL)
+    if not fm_match or not re.search(r"(?m)^alwaysApply\s*:\s*false\b", fm_match.group(1)):
+        return None
+    fm_body = fm_match.group(1).rstrip("\n")
+    if not re.search(r"(?m)^paths\s*:", fm_body):
+        fm_body += '\npaths:\n  - "**/.agents/jev/**"\n  - "**/jev/**"'
+    return f"---\n{fm_body}\n---\n" + src_text[fm_match.end():]
+
+
 def _ensure_rule_link(
     src_rule: Path,
     dst_rule: Path,
@@ -530,6 +540,7 @@ def _ensure_rule_link(
     home: Path,
     dry_run: bool = False,
     transform_cursor_mdc: bool = False,
+    claude_conditional_paths: bool = False,
 ) -> tuple[bool, str | None]:
     if not src_rule.is_file():
         return False, None
@@ -538,8 +549,13 @@ def _ensure_rule_link(
 
     if transform_cursor_mdc:
         src_text = src_rule.read_text(encoding="utf-8")
-        if src_text.startswith("---\n"):
-            rendered = src_text
+        fm_match = re.match(r"^---\n(.*?)\n---\n", src_text, re.DOTALL)
+        if fm_match:
+            if not re.search(r"(?m)^alwaysApply\s*:", fm_match.group(1)):
+                fm_body = fm_match.group(1).rstrip("\n") + "\nalwaysApply: true"
+                rendered = f"---\n{fm_body}\n---\n" + src_text[fm_match.end():]
+            else:
+                rendered = src_text
         else:
             rendered = (
                 "---\n"
@@ -551,6 +567,14 @@ def _ensure_rule_link(
             if not dry_run:
                 dst_rule.unlink()
         return _atomic_write_text(dst_rule, rendered, mode=0o644, dry_run=dry_run), None
+
+    if claude_conditional_paths:
+        src_text = src_rule.read_text(encoding="utf-8")
+        conditional = _render_claude_conditional_rule(src_text)
+        if conditional is not None:
+            if dst_rule.is_symlink() and not dry_run:
+                dst_rule.unlink()
+            return _atomic_write_text(dst_rule, conditional, mode=0o644, dry_run=dry_run), None
 
     resolved_src = src_rule.resolve()
     if dst_rule.is_symlink():
@@ -852,9 +876,13 @@ def _sync_global_ssot(
             )
             pattern = re.compile(re.escape(TOOL_FLOW_START) + r".*?" + re.escape(TOOL_FLOW_END), re.DOTALL)
             updated_tf = pattern.sub(lambda _m: marker_chunk, existing_tf, count=1)
-            if not updated_tf.startswith("---\n"):
+            front_match = re.match(r"^---\n(.*?)\n---\n", updated_tf, re.DOTALL)
+            if not front_match:
                 front = new_tf_body.split(TOOL_FLOW_START, 1)[0]
                 updated_tf = front + updated_tf.lstrip("\n")
+            elif not re.search(r"(?m)^alwaysApply\s*:", front_match.group(1)):
+                fm_body = front_match.group(1).rstrip("\n") + "\nalwaysApply: true"
+                updated_tf = f"---\n{fm_body}\n---\n" + updated_tf[front_match.end():]
             if not updated_tf.endswith("\n"):
                 updated_tf += "\n"
         else:
@@ -1005,6 +1033,7 @@ def _sync_rules_dir(
             home=home,
             dry_run=dry_run,
             transform_cursor_mdc=cursor_mdc,
+            claude_conditional_paths=(not cursor_mdc and rules_target_dir.parent.name == ".claude"),
         )
         if did_change:
             changed.append(str(rules_target_dir / dst_name))
@@ -2241,6 +2270,43 @@ def verify_host_context(
     return all_ok, checks
 
 
+def refresh_existing_rules(home: Path, *, dry_run: bool = False) -> list[str]:
+    """Refresh existing host rule projections (.mdc / Claude conditional paths / tool-flow frontmatter) without creating new host files."""
+    changed: list[str] = []
+    rules_dir = home / ".agents" / "rules"
+    tool_flow_path = rules_dir / "jeo-tool-flow.md"
+    if tool_flow_path.is_file() and not tool_flow_path.is_symlink():
+        tf_text = tool_flow_path.read_text(encoding="utf-8", errors="replace")
+        fm_match = re.match(r"^---\n(.*?)\n---\n", tf_text, re.DOTALL)
+        if fm_match and not re.search(r"(?m)^alwaysApply\s*:", fm_match.group(1)):
+            fm_body = fm_match.group(1).rstrip("\n") + "\nalwaysApply: true"
+            updated_tf = f"---\n{fm_body}\n---\n" + tf_text[fm_match.end():]
+            if _atomic_write_text(tool_flow_path, updated_tf, mode=0o644, dry_run=dry_run):
+                changed.append(str(tool_flow_path))
+
+    cursor_rules_dir = home / ".cursor" / "rules"
+    claude_rules_dir = home / ".claude" / "rules"
+    for rule_name in RULE_NAMES:
+        src = rules_dir / rule_name
+        if not src.is_file():
+            continue
+        cursor_dst = cursor_rules_dir / Path(rule_name).with_suffix(".mdc").name
+        if cursor_dst.exists() or cursor_dst.is_symlink():
+            did_change, _ = _ensure_rule_link(
+                src, cursor_dst, home=home, dry_run=dry_run, transform_cursor_mdc=True
+            )
+            if did_change:
+                changed.append(str(cursor_dst))
+        claude_dst = claude_rules_dir / rule_name
+        if claude_dst.exists() or claude_dst.is_symlink():
+            did_change, _ = _ensure_rule_link(
+                src, claude_dst, home=home, dry_run=dry_run, claude_conditional_paths=True
+            )
+            if did_change:
+                changed.append(str(claude_dst))
+    return changed
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description="Sync shared jeo-skills context assets into detected coding-agent host directories."
@@ -2253,12 +2319,25 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--no-hooks", action="store_true", help="Sync rules/config pointers only, skip host hooks")
     parser.add_argument("--dry-run", action="store_true", help="Report planned changes without modifying files")
     parser.add_argument("--verify", action="store_true", help="Verify global and detected host context wiring")
+    parser.add_argument(
+        "--refresh-existing-rules",
+        action="store_true",
+        help="Refresh already-installed host rule projections without creating new host files",
+    )
     parser.add_argument("--json", action="store_true", help="Emit JSON report")
     args = parser.parse_args(argv)
 
     home = Path(args.home).expanduser() if args.home else Path.home()
     repo_root = Path(args.repo_root).expanduser() if args.repo_root else None
     include_hooks = not args.no_hooks
+
+    if args.refresh_existing_rules:
+        changed = refresh_existing_rules(home, dry_run=args.dry_run)
+        if args.json:
+            print(json.dumps({"changed": changed}, indent=2, ensure_ascii=False))
+        else:
+            print(f"existing-rules refreshed: {len(changed)} file(s)")
+        return 0
 
     if args.verify:
         ok, checks = verify_host_context(

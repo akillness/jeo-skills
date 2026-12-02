@@ -2431,7 +2431,7 @@ async function jeoPrePrompt(flags, { localOnly = false } = {}) {
       const preferredCatalog = explicitEnvCatalog || projectCatalogOverride(ctx.projectOverride) || join(homes().jev, 'skills.json');
       const promptCacheTtlMs = ttlMsSetting(ctx.state.values.JEV_PROMPT_CACHE_TTL_MS, DEFAULT_PROMPT_CACHE_TTL_MS);
       const cacheFile = promptCacheTtlMs > 0
-        ? ttlCachePath('jeo-preprompt-v3', [
+        ? ttlCachePath('jeo-preprompt-v4', [
             ctx.profile,
             sessionScopeFor(event, 'jeo'),
             mode,
@@ -2442,6 +2442,7 @@ async function jeoPrePrompt(flags, { localOnly = false } = {}) {
             fileMtimeMs(profilePath(ctx.profile)),
             fileMtimeMs(join(HERE, 'jev-harness.mjs')),
             fileMtimeMs(join(HERE, 'routing-engine.mjs')),
+            fileMtimeMs(join(HERE, 'routing-index.v1.json')),
             prompt,
           ])
         : null;

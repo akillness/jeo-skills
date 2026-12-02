@@ -1,1 +1,18 @@
-ooo|ouroboros,interview,seed,run workflow,evaluate,evolve,ooo ralph,specification first,socratic interview,git-aware interview,ambiguity reduction,execution plan,cli harness execute,persistent completion|Ouroboros spec-first loop: git-grounded interview→seed→plan(spec-kit)→execute(cli-anything)→evaluate→evolve. Interview Context scored against .ouroboros/interview-context.md regenerated from live git data (scripts/git-interview-context.sh); frozen seed rendered to execution plan via /speckit.plan→/speckit.tasks (seed→plan one-way; spec-first authoring belongs to spec-kit); run stage executes through CLI-Hub harnesses (cli-hub search→install→launch, --json output = evaluate evidence, name harnesses in seed constraints). Install: bash scripts/install.sh (knobs OOO_GIT_INTERVIEW, OOO_SPEC_KIT, OOO_CLI_ANYTHING, SPEC_KIT_REF, CLI_ANYTHING_HUB_SPEC). Plugin: claude plugin marketplace add Q00/ouroboros. pip: ouroboros-ai[all]. Commands: ouroboros init start, ouroboros run workflow, ouroboros status, ouroboros tui monitor, ouroboros cancel, ouroboros mcp serve.|Q00/ouroboros|MIT|0.29.0
+N:ooo
+D:Run the Ouroboros specification-first development loop: reduce ambiguity with a Socratic interview grounded in live git data (commits, churn, contributors), freeze an immutable seed/spec, render the execution plan throug
+G:ooo cli-tools ai-cli ouroboros specification-first socratic interview seed evaluate evolve loop completion
+U[5]:
+  Vague request needs a Socratic interview before coding starts
+  Interview must be grounded in updated git data (commits, churn, contributors), not chat memory
+  Requirements should become an immutable seed/spec before implementation
+  Task needs a verify-before-done loop, not a one-shot answer
+  You want to keep going until completion is actually verified
+S[3]{n,action}:
+  1,Git-aware interview — the Socratic interview scores its brownfield
+  2,spec-kit execution planning — after the seed freezes; GitHub
+  3,cli-anything execute harnesses — the run stage drives real software
+R[4]:
+  Task is mainly platform setup or runtime commands → oh-my-claudecode / oh-my-codex / oh-my-agent
+  Task is mainly permission posture, sandbox, trust folders → (configure via ouroboros setup)
+  Task needs integrated project ledgers + plan review + cleanup workflow → jeo
+  Task is only pre-implementation landscape research → survey

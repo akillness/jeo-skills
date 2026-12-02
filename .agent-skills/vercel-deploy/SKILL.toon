@@ -1,22 +1,18 @@
 N:vercel-deploy
-D:Run Vercel-specific deployment operations for linked web/fullstack projects: preview deploys, direct production deploys, staged deploy + promote flows, aliases/domains, environment-variable sync, and rollback response. Use when the request is specifically about operating a project on Vercel after the provider is already chosen — especially when someone needs a preview URL, stable alias, custom domain, env-scope fix, production cutover, or rollback on Vercel. Triggers on: Vercel deploy, Vercel preview URL, vercel promote, vercel alias, Vercel domain, Vercel env, Vercel rollback, and Vercel CLI deployment. Route provider-neutral release strategy to `deployment-automation`, CI/workflow authoring to `deployment-automation`, and local install/auth/bootstrap work to `system-environment-setup`.
-G:vercel|deployment|preview|production|promote|alias|domains|environment-variables|rollback
-
-U[4]:
-  Preview deploy — when asked "Deploy this branch to a Vercel preview"
-  Production cutover — when asked "Ship this on Vercel now" or "Promote this staged Vercel deploy"
-  URL/domain ops — when asked "Give this Vercel deploy a stable URL" or "Attach the custom domain"
-  Env/rollback repair — when asked "The Vercel env is wrong" or "Roll back the broken Vercel deploy"
-S[3]{n,action,details}:
-  1,Classify Packet,Choose one primary mode: preview-deploy / production-deploy / promote-preview / alias-domain / env-sync / rollback-response
-  2,Pull Truthful State,Confirm linked-project state, target environment, build mode, URL goal, and verification depth before commands
-  3,Execute + Report,Use the matching command/reference packet and return a Vercel operation summary with URL, verification, and remaining risk
-R[4]:
-  Route generic rollout strategy to deployment-automation
-  Route CI/workflow authoring to deployment-automation
-  Treat env changes as applying to new deployments, not old ones
-  Do not treat promote/rollback as lossless; report manual caveats and verification
-E[3]{desc,in,out}:
-  "Preview deploy with stable alias","Deploy this linked Next.js app to a Vercel preview URL and give me a stable alias for QA.","Selects preview-deploy, uses Vercel deploy plus alias handling, and returns generated + stable URLs"
-  "Promote verified deployment","This Vercel preview already passed QA. Promote it to production and verify it.","Selects promote-preview, verifies the exact deployment, runs vercel promote, and reports post-promotion checks"
-  "Route out rollout policy","Help me design a staging-to-production rollout policy with canary rules across providers.","Routes the main job to deployment-automation and keeps only Vercel-specific follow-up here"
+D:Run Vercel-specific deployment operations for linked web/fullstack projects: preview deploys, direct production deploys, staged deploy + promote flows, aliases/domains, environment-variable sync, and rollback response. U
+G:vercel-deploy infrastructure deployment vercel preview production promote alias domains environment-variables rollback
+U[5]:
+  The user explicitly wants to deploy a project on Vercel
+  The job is about a Vercel preview URL, preview alias, or stable demo environment
+  A linked Vercel deployment already exists and needs promotion or rollback handling
+  The main issue is Vercel env scope, Vercel domain/alias state, or Vercel-specific release verification
+  The provider has already been chosen and the user needs Vercel operator guidance rather than vendor-neutral re
+S[6]{n,action}:
+  1,preview-deploy — create or refresh a testable Vercel preview
+  2,production-deploy — run a direct fresh production deployment
+  3,promote-preview — verify an existing deployment; then make it current
+  4,alias-domain — apply/verify a stable preview alias or custom domain
+  5,env-sync — fix environment-variable scope or stale local/project env state
+  6,rollback-response — move production back to a known-good deployment and verify recovery
+R[1]:
+  Follow repository conventions and verify changes

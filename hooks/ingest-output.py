@@ -117,7 +117,18 @@ VAULT_ROOT = resolve_vault_root()
 STATE_FILE = VAULT_ROOT / ".state" / "ingest-output.json"
 RTK_BIN = os.environ.get("RTK_BIN", "rtk")
 MAX_TITLE = 64
-IGNORE_TITLES = {"", "ok", "okay", "done", "tool_use"}
+IGNORE_TITLES = {"", "ok", "okay", "done", "tool_use", "tool-done"}
+_NOISE_OUTPUT_RE = re.compile(
+    r"(?:^\s*(?:```(?:json)?\s*\n)?\s*\{\s*\"tools?\"\s*:"
+    r"|^\[Spiral\b.*\bWorker-\d+\b"
+    r'|^"?Worker-\d+[\s:는은이가]'
+    r"|^This turn completed Worker-\d+\b"
+    r"|^Cycle\s*#\d+\b.*\bWorker-\d+\b"
+    r"|^Stopped:\s*\d+\s+consecutive\s+failing"
+    r"|^\(step\s+budget\s+of\s+\d+\s+reached"
+    r"|^UNVERIFIED\s*[-\u2014]\s*the\s+completion\s+gate)",
+    re.IGNORECASE,
+)
 VAULT_LOCK_WAIT = float(os.environ.get("CTX_VAULT_LOCK_WAIT", "1.0"))
 AUTO_END = "<!-- ctx:auto:END -->"
 AUTO_INDEX_MAX_BULLETS = 80
@@ -366,7 +377,7 @@ def _compact_index_auto_bullets(
     atomic_write(archive_path, existing + "\n".join(archived_lines) + "\n")
 
     kept = [ln for i, ln in enumerate(lines) if i not in drop_set]
-    return "\n".join(kept)
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(kept))
 
 
 def insert_marker_line(file_path: Path, marker: str, line: str) -> None:
@@ -583,7 +594,12 @@ def ingest_output_payload(payload: dict[str, Any]) -> int:
         session_id = extract_session_id(payload)
         output_text = extract_last_assistant_output(payload)
         stripped = output_text.strip() if output_text else ""
-        if not stripped or stripped.startswith('{"tool":') or title_for(output_text).lower() in IGNORE_TITLES:
+        if (
+            not stripped
+            or len(stripped) <= 2
+            or _NOISE_OUTPUT_RE.search(stripped)
+            or title_for(output_text).lower() in IGNORE_TITLES
+        ):
             return 0
         if is_duplicate(session_id, output_text):
             return 0

@@ -1,9 +1,17 @@
-name: ephyra
-category: engineering
-subcategory: testing
-interface: cli
-license: MIT
-tools: python3,cargo
-triggers: ephyra,property-based-testing,agentic-testing,datadog-ephyra,inductive-generator
-source: https://github.com/datadog-labs/ephyra
-commit: e80b0ca
+N:ephyra
+D:Operate datadog-labs/ephyra, an agentic property-based testing and inductive generator synthesis framework by Datadog Systems Research. Use when specifying mathematical invariants, coverage-guided hill-climbing generator
+G:ephyra engineering testing property-based-testing datadog agentic-testing coverage-guided rust fuzzing
+U[4]:
+  Operate datadog-labs/ephyra for property-based testing and inductive test generator synthesis with LLM agents
+  Formulate properties and oracles: Crash (panic/assert/hang), Round trip (decode(encode(x)) == x), Reference mo
+  Triggers on: ephyra, property-based testing, agentic testing, datadog ephyra, inductive test generator, covera
+  Cross-routing boundaries: route out to testing for standard unit mocks or code-quality for linters
+S[6]{n,action}:
+  1,Run offline preflight first to confirm tool availability and pinned file integrity
+  2,Verify installation channels & environment prerequisites
+  3,Official repository: git clone https://github.com/datadog-labs/ephyra
+  4,Rust crate dependency: ephyra = "0.0.1" in [dev-dependencies]
+  5,CLI companion: cargo install ephyra-cli (provides ephyra guide; runner; and coverage loop)
+  6,Enable debug assertions: build with debug-assertions = true and overflow-checks = true in release/test profile
+R[1]:
+  Follow repository conventions and verify changes

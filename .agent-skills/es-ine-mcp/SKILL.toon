@@ -1,9 +1,16 @@
-name: es-ine-mcp
-category: research
-subcategory: data-analysis
-interface: mcp
-license: EUPL-1.2
-tools: python3,pip
-triggers: ine,spain-statistics,mcp-server,read-only,python
-source: https://github.com/es-ine/mcp
-commit: 36cba9c
+N:es-ine-mcp
+D:Operate es-ine/mcp, a read-only Model Context Protocol server exposing Spain's Instituto Nacional de Estadistica (INE) public JSON API to AI assistants over stdio or Streamable HTTP. Use when querying official Spanish st
+G:es-ine-mcp research data-analysis ine spain-statistics mcp-server read-only python
+U[3]:
+  Operate es-ine/mcp, a read-only Model Context Protocol server exposing Spain's Instituto Nacional de Estadisti
+  Triggers on: ine,spain-statistics,mcp-server,read-only,python
+  Route out where appropriate to specialized ecosystem tools
+S[6]{n,action}:
+  1,Run offline preflight first to confirm tool availability and pinned file integrity
+  2,Verify installation channels & environment prerequisites
+  3,Official repository: git clone https://github.com/es-ine/mcp
+  4,Upstream commit pin: 36cba9cd601a14de1853b8f3fa6a58d87f646609 (2026-11-30)
+  5,Upstream license: EUPL-1.2
+  6,Execute verified workflows & operations
+R[1]:
+  Follow repository conventions and verify changes

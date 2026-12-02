@@ -1,9 +1,16 @@
-name: gemini-trading-agents
-category: ai-agents
-subcategory: orchestration
-interface: cli
-license: MIT
-tools: python3,uv
-triggers: gemini,trading-agents,financial-analysis,market-signals,multi-agent-trading
-source: https://github.com/51bodila/Gemini-TradingAgents
-commit: 63e28ef
+N:gemini-trading-agents
+D:Operate 51bodila/Gemini-TradingAgents, a multi-agent financial analysis and algorithmic trading framework powered by Google Gemini. Use when orchestrating market sentiment agents, technical analysis workers, risk assessm
+G:gemini-trading-agents ai-agents orchestration gemini trading-agents financial-analysis market-signals multi-agent-trading
+U[3]:
+  Operate 51bodila/Gemini-TradingAgents, a multi-agent financial analysis and algorithmic trading framework powe
+  Triggers on: gemini, trading-agents, financial-analysis, market-signals, multi-agent-trading
+  Route out where appropriate to specialized ecosystem tools
+S[6]{n,action}:
+  1,Run offline preflight first to confirm tool availability and pinned file integrity
+  2,Verify installation channels & environment prerequisites
+  3,Official repository: git clone https://github.com/51bodila/Gemini-TradingAgents
+  4,Upstream commit pin: 63e28ef906c538c1cabde4e9fad2c2c5f6c0b3bf (2026-11-26)
+  5,Upstream license: MIT
+  6,Execute verified workflows & operations
+R[1]:
+  Follow repository conventions and verify changes

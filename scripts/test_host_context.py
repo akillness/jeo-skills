@@ -627,6 +627,51 @@ class HostContextUnitAndIntegrationTests(unittest.TestCase):
             self.assertEqual(len(out_kept), 80)
             self.assertIn("q-006", out_kept[0])
             self.assertIn("r-new", out_kept[-1])
+    def test_noise_filters_cover_spiral_json_tools_and_trivial_replies(self) -> None:
+        ingest_mod = load_module(HOOKS / "ingest-prompt.py", "ingest_prompt_noise_extra")
+        output_mod = load_module(HOOKS / "ingest-output.py", "ingest_output_noise_extra")
+
+        self.assertTrue(ingest_mod.is_noise_or_delegation_prompt("[Spiral v2 Cycle #43 · Phase A 2/3 Impl · Worker-2] implement X"))
+        self.assertTrue(ingest_mod.is_noise_or_delegation_prompt('{ "tool": "read", "arguments": {} }'))
+        self.assertTrue(ingest_mod.is_noise_or_delegation_prompt("UNVERIFIED — the completion gate blocked done"))
+        self.assertTrue(ingest_mod.is_noise_or_delegation_prompt("2"))
+        self.assertFalse(ingest_mod.is_noise_or_delegation_prompt("실동작 검증하고 깃푸시까지 진행해줘"))
+
+        self.assertTrue(bool(output_mod._NOISE_OUTPUT_RE.search('{ "tool": "read" }')))
+        self.assertTrue(bool(output_mod._NOISE_OUTPUT_RE.search('```json\n{"tool": "edit"}\n```')))
+        self.assertTrue(bool(output_mod._NOISE_OUTPUT_RE.search("[Spiral v2 Cycle #43 · Worker-5] done")))
+
+    def test_claude_conditional_rule_paths_and_refresh_existing_rules(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            home = Path(td)
+            rules_dir = home / ".agents" / "rules"
+            rules_dir.mkdir(parents=True)
+            legacy_tf = (
+                "---\n"
+                "description: Tool flow\n"
+                "---\n"
+                "<!-- JEO-TOOL-FLOW:START -->\n# Tool Flow\n<!-- JEO-TOOL-FLOW:END -->\n"
+            )
+            (rules_dir / "jeo-tool-flow.md").write_text(legacy_tf, encoding="utf-8")
+            (rules_dir / "jev-control-plane.md").write_text(
+                "---\ndescription: Jev\nalwaysApply: false\n---\n# Jev Control Plane\n",
+                encoding="utf-8",
+            )
+            cursor_rules = home / ".cursor" / "rules"
+            cursor_rules.mkdir(parents=True)
+            (cursor_rules / "jev-control-plane.mdc").write_text("---\ndescription: Jev\n---\n# stale\n", encoding="utf-8")
+            claude_rules = home / ".claude" / "rules"
+            claude_rules.mkdir(parents=True)
+            (claude_rules / "jev-control-plane.md").symlink_to(rules_dir / "jev-control-plane.md")
+
+            changed = hc.refresh_existing_rules(home)
+            self.assertTrue(any(p.endswith("jeo-tool-flow.md") for p in changed))
+            self.assertIn("alwaysApply: true", (rules_dir / "jeo-tool-flow.md").read_text(encoding="utf-8"))
+            self.assertIn("alwaysApply: false", (cursor_rules / "jev-control-plane.mdc").read_text(encoding="utf-8"))
+            claude_jcp = claude_rules / "jev-control-plane.md"
+            self.assertFalse(claude_jcp.is_symlink())
+            self.assertIn('paths:\n  - "**/.agents/jev/**"\n  - "**/jev/**"', claude_jcp.read_text(encoding="utf-8"))
+            self.assertFalse((home / ".claude" / "CLAUDE.md").exists())
 
 
 if __name__ == "__main__":

@@ -1,23 +1,18 @@
 N:agent-pulse
-D:Operate and extend barretlee/agent-pulse as an evidence-backed AI industry intelligence system: source lifecycle, safe collection, signal normalization, Event clustering, system evaluation, Scout hypotheses, privacy-safe export, and release verification.
-G:agent-pulse ai-intelligence evidence source-catalog collectors event-clustering scout github-pages industry-intelligence
-U[8]:
-  Run Agent Pulse locally and inspect its Control Room or public static site
-  Add or audit a SourceAdapter with lifecycle, provenance, fixtures, and failure isolation
-  Collect eligible signals, deduplicate and cluster Events, or audit source health
-  Evaluate system capability and compare a baseline for regressions
-  Generate bounded evidence-linked Scout opportunities
-  Export and validate the privacy-safe public Pages site
-  Change schemas, ranking, publication gates, or source lifecycle docs-first
-  Report facts, evidence, judgments, uncertainty, and next signals separately
-R[7]:
-  Treat Agent Pulse as evidence-backed intelligence, not a news aggregator
-  Aggregators are discovery or heat signals and never sole factual evidence
-  Do not equate heat with factual confidence
-  Do not bypass login, WAF, CAPTCHA, paywalls, robots, licenses, or rate limits
-  Keep automatic Events in review until deterministic readiness gates pass
-  Never export raw payloads, credentials, private operations, or database data to Pages
-  Do not describe Scout hypotheses, seed data, or experimental features as facts or production capability
-E[2]{desc,in,out}:
-  "Add an official RSS source to Agent Pulse","SourceAdapter extension with fixtures, lifecycle gates, and npm run check","docs-first source change with safe adapter tests and audit-ready handoff"
-  "Publish a hot Agent Pulse story from an aggregator","Evidence and readiness review before privacy-safe export","canonical original evidence, review status, and no aggregator-only publication"
+D:Operate and extend barretlee/agent-pulse, the evidence-backed AI industry intelligence system: inspect source catalog and lifecycle, collect and normalize signals, bind evidence, cluster Events, evaluate system health, g
+G:agent-pulse research intelligence ai-intelligence evidence source-catalog collectors event-clustering scout github-pages
+U[5]:
+  The user wants to run Agent Pulse locally, refresh its repository snapshot, or inspect the Control Room and pu
+  The user needs to add, classify, test, activate, degrade, quarantine, or retire a data source
+  The user asks to collect signals, deduplicate or cluster Events, audit source health, or evaluate system capab
+  The user wants a narrative, weekly brief, Scout opportunity, or privacy-safe static export
+  The user is changing collectors, schemas, ranking, publication gates, source lifecycle, or public DTOs
+S[6]{n,action}:
+  1,Outcome: operate; investigate; change code/schema; refresh data; publish; or research
+  2,Plane: server-only Control Room/database; collection pipeline; or public static export
+  3,Object: Source; SourceRun; Signal; Event; Track; Actor; Resource; View; Job; or Scout opportunity
+  4,Evidence: primary URL or paper; source tier; provenance; freshness; and uncertainty
+  5,Scope: one source; eligible batch; all sources; a narrative; or a release
+  6,Proof: focused test; npm run check; export validation; privacy scan; or browser smoke
+R[1]:
+  Follow repository conventions and verify changes

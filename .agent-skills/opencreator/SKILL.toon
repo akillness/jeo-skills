@@ -1,31 +1,17 @@
-skill: opencreator
-version: 1.0.0
-source: https://github.com/krillinai/OpenCreator
-upstream_commit: b01a9f71165b9010216e25c462653b0cfa33cbce
-category: creative-media/video
-interface: desktop
-purpose: Operate the named Codex CLI-based OpenCreator workspace across Desktop, CLI, Server, Skills/MCP/schedules, creator runs, source checks, and troubleshooting.
-routes:
-  - code-first video pipeline -> video-production
-  - long-form clipping -> autoclip
-  - local timeline editing -> opencut
-  - general Skill authoring -> skill-standardization
-safety:
-  - approval before download, installer, source dependencies, provider linking, credentials, paid generation, credit purchase, MCP/schedule activation, external publication, network exposure, or deletion
-  - never read or print credential files; no automatic paid retries
-  - use pinned upstream reference and release-matched checksums
-  - source preflight is offline/read-only and always reports runtime_verified=false
-paths:
-  - orient
-  - install
-  - configure
-  - creator-task
-  - skills-mcp
-  - source-work
-  - troubleshoot
-files:
-  - SKILL.md
-  - references/upstream.md
-  - scripts/preflight.py
-  - evals/evals.json
-  - scripts/test_opencreator_preflight.py
+N:opencreator
+D:Operate krillinai/OpenCreator, the Codex CLI-based creator workspace: choose the Desktop, CLI, or Server path; inspect a pinned checkout; configure integrations; use creator tasks; manage Skills, MCP, and schedules; or t
+G:opencreator creative-media video krillinai codex-cli creator-workspace skills-mcp video-generation
+U[5]:
+  Choose or operate OpenCreator Desktop, KrillinAI CLI/Server, or a source checkout
+  Configure its Codex-backed agent conversation, creator tools, or local integrations
+  Add or troubleshoot a custom Skill, MCP server, schedule, or provider connection
+  Run a creator workflow and verify its files, status, cost, and external effects
+  Diagnose a failed run or review whether a pinned checkout matches this guide
+S[5]{n,action}:
+  1,OpenCreator operator
+  2,When to use this skill
+  3,Instructions
+  4,1. Choose one route and read the pinned reference
+  5,2. Establish the product surface and release
+R[1]:
+  Follow repository conventions and verify changes

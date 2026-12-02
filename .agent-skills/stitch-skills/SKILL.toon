@@ -1,1 +1,20 @@
-stitch-skills|stitch,stitch-design,stitch-loop,enhance-prompt,react-components,remotion,shadcn-ui,screen generation,ui generation,design-md|Agent Skills for Stitch MCP: generate UI screens, multi-page sites, DESIGN.md docs, enhance prompts, convert to React/shadcn-ui, create Remotion videos. Install: npx skills add google-labs-code/stitch-skills --skill <name> --global. Plugin: claude plugin marketplace add google-labs-code/stitch-skills.|google-labs-code/stitch-skills|Apache-2.0|latest
+N:stitch-skills
+D:A collection of Agent Skills for the Stitch MCP server: generate high-fidelity UI screens, create multi-page websites from a single prompt, produce DESIGN.md documentation, enhance vague UI prompts, convert designs to Re
+G:stitch-skills web design stitch stitch-design stitch-loop screen-generation ui-generation enhance-prompt react-components remotion shadcn-ui
+U[5]:
+  Generate high-fidelity UI screens from natural-language prompts via Stitch
+  Create multi-page websites from a single prompt with automated file organization
+  Produce DESIGN.md documentation that translates design systems for AI agents
+  Refine vague UI ideas into polished, Stitch-optimized prompts with specificity
+  Convert Stitch designs into React component architectures with consistency checks
+S[5]{n,action}:
+  1,stitch-skills — Agent Skills for Stitch MCP
+  2,Installation
+  3,Plugin (Claude Code)
+  4,Skill (any platform)
+  5,When to use
+R[4]:
+  You need token-level design system lint/diff/export → route to google-design
+  You need WCAG contrast audit only → route to web-accessibility
+  You need full backend API design → route to backend-api
+  You need generic React state management → route to react-patterns

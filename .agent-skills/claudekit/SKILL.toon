@@ -1,1 +1,16 @@
-claudekit|claudekit,claude code plugin,workflow toolkit,init wizard,mcp,hooks,rules,modes|Claude Code workflow toolkit plugin. Installs reusable skills/agents and scaffolds project rules, modes, hooks, and MCP config via /claudekit:init.|duthaho/claudekit|MIT|latest
+N:claudekit
+D:Claude Code hook library — pre-built PreToolUse/PostToolUse hooks for common guardrails, auto-formatting, workflow automation
+G:claudekit cli-tools ai-cli claude-code workflow plugin skills agents mcp hooks
+U[3]:
+  You want project-level rules/modes/hooks/MCP scaffolding quickly
+  You need repeatable Claude Code workflows across teammates
+  You want a curated starter set of planning/review/build skills
+S[6]{n,action}:
+  1,Add marketplace and install plugin
+  2,Run setup wizard
+  3,Verify generated files exist
+  4,.claude/rules/
+  5,.claude/modes/
+  6,.claude/hooks/ + settings.local.json
+R[1]:
+  Follow repository conventions and verify changes

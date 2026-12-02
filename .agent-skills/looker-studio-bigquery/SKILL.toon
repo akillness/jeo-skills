@@ -1,1 +1,17 @@
-N:looker-studio-bigquery D:"Route BigQuery-backed Looker Studio work into one stakeholder-reporting packet: dashboard-spec, slow-dashboard triage, refresh-shape choice, audience split, or exec-handoff. Use when the user needs KPI boards, PM/ops reviews, marketing / GTM reporting, product funnel summaries, or game/live-ops telemetry dashboards on top of curated BigQuery data. Route KPI explanation to data-analysis, repeated anomaly hunting to pattern-detection, telemetry/alerting coverage to monitoring-observability, and semantic-platform choice to survey." T:Read|Write|Edit|Glob|Grep P:infrastructure/looker-studio-bigquery G:looker-studio|data-studio|bigquery|dashboard|kpi|analytics|reporting|marketing|pm-ops|live-ops|bi-engine F:Claude|ChatGPT|Gemini|Codex
+N:looker-studio-bigquery
+D:Route BigQuery-backed Looker Studio work into one stakeholder-reporting packet: dashboard-spec, slow-dashboard triage, refresh-shape choice, audience split, or exec-handoff. Use when the user needs KPI boards, PM/ops rev
+G:looker-studio-bigquery infrastructure cloud-data looker-studio data-studio bigquery dashboard kpi analytics reporting marketing pm-ops
+U[5]:
+  The user explicitly wants Looker Studio / Data Studio + BigQuery help
+  The data already lives in BigQuery, or the dashboard clearly sits on curated BigQuery tables/views
+  The main job is dashboard structure, refresh/cost shape, audience-specific delivery, or export-ready reporting
+  The request is about KPI boards, PM/ops reviews, marketing/GTM reporting, product summary dashboards, or game/
+  The real risk is dashboard trust, refresh design, or mixed-audience sprawl rather than raw SQL interpretation 
+S[5]{n,action}:
+  1,dashboard-spec — build or redesign a stakeholder dashboard
+  2,slow-dashboard — fix a dashboard that is slow; expensive; or brittle
+  3,refresh-shape — decide live vs scheduled vs snapshot vs BI Engine
+  4,audience-split — separate one overloaded report into audience-specific artifacts
+  5,exec-handoff — produce a thin dashboard plus export/sheet/deck handoff for commentary and approvals
+R[1]:
+  Follow repository conventions and verify changes

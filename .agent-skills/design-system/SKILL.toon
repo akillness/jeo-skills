@@ -1,27 +1,17 @@
 N:design-system
-D:Define or refactor a shared frontend UI system before polishing one screen at a time. Use when the user needs token governance, visual-language rules, primitive naming, page-system direction, cross-product consistency, or a design handoff that should stay coherent across landing pages, dashboards, forms, and component libraries, including the reusable primitive / slot / variant APIs that system owns. Not for responsive layout-only fixes, accessibility-only remediation, or broad UI critique. Triggers on: design system, design tokens, visual language, component library foundations, UI governance, cross-product consistency, landing page plus dashboard system, primitive naming, token policy, component API architecture.
-G:frontend design-system ui ux design-tokens governance visual-language accessibility
-
+D:Define or refactor a shared frontend UI system before polishing one screen at a time. Use when the user needs token governance, visual-language rules, primitive naming, page-system direction, cross-product consistency, o
+G:design-system web design frontend ui ux design-tokens governance visual-language accessibility
 U[5]:
-  Shared UI-system direction across products/surfaces — choose what stays consistent before local implementation
-  Foundations and governance mode — tokens, naming, density, motion, breakpoint policy, primitive promotion
-  Cross-surface alignment mode — keep marketing/app/dashboard/form surfaces coherent without making them identical
-  System review mode — decide whether inconsistency is really a design-system problem or should route out
-  Design System Packet handoff — compact packet for downstream design/dev execution
-S[6]{n,action,details}:
-  1,Choose Mode,Foundations vs cross-surface alignment vs primitive governance vs system handoff vs system review
-  2,Define Scope,Decide what the shared system owns: tokens, naming, governance, baseline accessibility, breakpoint policy
-  3,Make Minimum Shared Decisions,Set foundations + primitive policy + surface guidance before examples
-  4,Route Neighbors Out,Keep component API work here; send responsive layout to responsive-design; a11y remediation and broad critique to web-accessibility
-  5,Write Packet,Leave a compact Design System Packet with scope/foundations/primitive policy/surface guidance/route-outs/open decisions
-  6,Add Small Example Only If Needed,Use one or two examples after the rules instead of dumping a giant mock
-R[5]:
-  Rules before examples
-  Governance is part of the system, not optional polish
-  Shared breakpoint policy can stay here; collapse strategy belongs in responsive-design
-  Shared accessibility baseline can stay here; remediation belongs in web-accessibility
-  frontend-design-system stays a compatibility alias, not a peer canonical skill
-E[3]{desc,in,out}:
-  "Cross-surface system","We need one design system for our marketing site and B2B dashboard","Shared foundations + surface differences + Design System Packet"
-  "Token governance","Our team keeps adding random colors and spacing values","Naming rules + review policy + primitive promotion thresholds"
-  "Mixed breakpoint question","Should the dashboard and mobile app share one breakpoint policy, and how should layout collapse?","Shared breakpoint policy kept here, collapse strategy routed to responsive-design"
+  Define or refactor a shared design system for a product, product suite, or app + marketing surface
+  Set token policy for color, typography, spacing, radius, elevation, motion, and breakpoint scales
+  Choose primitive naming rules, contribution boundaries, and reusable visual-language conventions
+  Create a coherent system direction for landing pages, dashboards, forms, and component libraries that must fee
+  Turn vague requests like “our UI feels inconsistent” into a system-level direction packet instead of a one-off
+S[5]{n,action}:
+  1,Foundations mode — tokens; scales; naming; motion; density; breakpoint policy
+  2,Cross-surface alignment mode — landing page + dashboard + app-shell consistency; shared hierarchy; shared bran
+  3,Primitive governance mode — when the team needs rules for primitive naming; ownership; contribution boundaries
+  4,System handoff mode — package already-decided system rules into a concise artifact for design/dev execution
+  5,System review mode — assess whether inconsistency is really a design-system problem or should route to a neigh
+R[1]:
+  show one token naming pattern

@@ -304,3 +304,30 @@ test('rerankWithCrossEncoder degrades gracefully to null when endpoint is unreac
   });
   assert.equal(res, null);
 });
+
+test('matchesFunctionalPolarityVeto blocks vertical support and playable-web-games skills on generic engineering prompts', () => {
+  const prompt = '실동작검증했어? 재설치후에 테스트해봐야지. subagent 이용해. 추가 개선 부분없는지 확인해줘';
+  const supportVeto = matchesFunctionalPolarityVeto(prompt, {
+    name: 'customer-support-verification',
+    category: 'business',
+    subcategory: 'support',
+    positiveText: 'Verify customer support work, SaaS refund and ticket closure.',
+  });
+  assert.equal(supportVeto.hardVeto, true);
+
+  const supportAllowed = matchesFunctionalPolarityVeto('고객 환불 티켓 취소 검증해줘', {
+    name: 'customer-support-verification',
+    category: 'business',
+    subcategory: 'support',
+    positiveText: 'Verify customer support work, SaaS refund and ticket closure.',
+  });
+  assert.equal(supportAllowed.hardVeto, false);
+
+  const gameVeto = matchesFunctionalPolarityVeto(prompt, {
+    name: 'test-playable-web-games',
+    category: 'testing',
+    subcategory: 'web',
+    positiveText: 'Playtest playable web games in browser.',
+  });
+  assert.equal(gameVeto.hardVeto, true);
+});

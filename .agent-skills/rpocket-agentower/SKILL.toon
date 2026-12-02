@@ -1,9 +1,16 @@
-name: rpocket-agentower
-category: ai-agents
-subcategory: orchestration
-interface: cli
-license: MIT
-tools: python3,node
-triggers: rpocket,agentower,telegram-bot,discord-bot,chat-control
-source: https://github.com/mddark826/rpocket-agentower
-commit: bbf39f5
+N:rpocket-agentower
+D:Operate mddark826/rpocket-agentower, a community-driven control bot and dispatch gateway for managing autonomous agents across Telegram and Discord chat interfaces. Use when bridging chat commands to coding agents, routi
+G:rpocket-agentower ai-agents orchestration rpocket agentower telegram-bot discord-bot chat-control agent-dispatch
+U[3]:
+  Operate mddark826/rpocket-agentower, a community-driven control bot and dispatch gateway for managing autonomo
+  Triggers on: rpocket, agentower, telegram-bot, discord-bot, chat-control, agent-dispatch
+  Route out where appropriate to specialized ecosystem tools
+S[6]{n,action}:
+  1,Run offline preflight first to confirm tool availability and pinned file integrity
+  2,Verify installation channels & environment prerequisites
+  3,Official repository: git clone https://github.com/mddark826/rpocket-agentower
+  4,Upstream commit pin: bbf39f5089a714e632dd5738cc41a83542f95f25 (2026-11-28)
+  5,Upstream license: MIT
+  6,Execute verified workflows & operations
+R[1]:
+  Follow repository conventions and verify changes

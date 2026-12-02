@@ -1,1 +1,15 @@
-N:agentation D:"Capture exact rendered-UI feedback and hand it to an agent as selectors, element paths, and structured annotation packets. Use when a human needs to point at a real UI issue, run a sync/watch loop, or wire browser feedback into Claude Code, Codex, Gemini CLI, or OpenCode. Not for fresh-session browser verification (browser-harness), running-browser reuse (playwriter), or plan/diff approval (plannotator)." T:Read|Write|Bash|Grep|Glob P:planning-review/agentation G:ui-feedback|browser-annotation|visual-feedback|mcp|react|ai-agent|design-review|css-selector
+N:agentation
+D:Exact rendered-UI feedback router → choose copy-paste review, watch-loop sync, self-driving critique, or platform setup. MCP: add-mcp@2.6.1 with agentation-mcp@1.3.2.
+G:agentation web capture ui-feedback browser-annotation visual-feedback mcp react ai-agent design-review css-selector
+U[5]:
+  a human reviewer pointing at a real UI element instead of describing it vaguely
+  structured feedback packets with selectors, element paths, bounding boxes, or copied markdown
+  a local copy-paste review loop between a browser and a coding agent
+  an MCP-backed sync/watch loop where new annotations flow into the agent context automatically
+  a self-driving critique/fix loop that still starts from rendered UI evidence
+S[3]{n,action}:
+  1,Use browser-harness when you want a clean disposable verification browser
+  2,Use playwriter when you must reuse the user's real browser session
+  3,Use agentation once there is a rendered page that a human or loop should annotate precisely
+R[1]:
+  Follow repository conventions and verify changes

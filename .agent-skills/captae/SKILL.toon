@@ -1,9 +1,16 @@
-name: captae
-category: creative-media
-subcategory: video
-interface: cli
-license: AGPL-3.0
-tools: python3,cargo,ffmpeg
-triggers: captae,media-downloader,video-library,desktop-app,yt-dlp
-source: https://github.com/sol1560/Captae
-commit: aa60a59
+N:captae
+D:Operate sol1560/Captae, a cross-platform local media downloader and library manager for macOS, Windows, and Linux with browser extension integration. Use when organizing video downloads, indexing local collections, conve
+G:captae creative-media video media-downloader video-library desktop-app yt-dlp ffmpeg
+U[3]:
+  Operate sol1560/Captae, a cross-platform local media downloader and library manager for macOS, Windows, and Li
+  Triggers on: captae, media-downloader, video-library, desktop-app, yt-dlp, ffmpeg
+  Route out where appropriate to specialized ecosystem tools
+S[6]{n,action}:
+  1,Run offline preflight first to confirm tool availability and pinned file integrity
+  2,Verify installation channels & environment prerequisites
+  3,Official repository: git clone https://github.com/sol1560/Captae
+  4,Upstream commit pin: aa60a59af2c083d2f1b176f7d8ef7e244a255f28 (2026-11-28)
+  5,Upstream license: AGPL-3.0
+  6,Execute verified workflows & operations
+R[1]:
+  Follow repository conventions and verify changes

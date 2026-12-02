@@ -75,13 +75,32 @@ step "2/6 catalog doctor"
 "$JEO_SKILL_CMD" doctor || true
 
 step "3/6 shared-root refresh (never per-host copy targets)"
-"$JEO_SKILL_CMD" install --all --global --yes "${DRY_FLAG[@]+"${DRY_FLAG[@]}"}"
+SOURCE_FLAG=(); [[ -f "$REPO_DIR/.agent-skills/skills.json" ]] && SOURCE_FLAG=(--source "$REPO_DIR")
+"$JEO_SKILL_CMD" install --all --global "${SOURCE_FLAG[@]+"${SOURCE_FLAG[@]}"}" --yes "${DRY_FLAG[@]+"${DRY_FLAG[@]}"}"
+if [[ "$DRY_RUN" -eq 0 ]] && [[ -d "$REPO_DIR/.agent-skills" ]] && [[ -d "$HOME/.agents/skills" ]]; then
+  python3 - "$REPO_DIR/.agent-skills" "$HOME/.agents/skills" <<'PY'
+import pathlib, shutil, sys
+src_root, dst_root = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+for sdir in src_root.iterdir():
+    if not sdir.is_dir() or not (sdir / "SKILL.md").is_file():
+        continue
+    td = dst_root / sdir.name
+    if not td.is_dir() or td.is_symlink():
+        continue
+    for fname in ("SKILL.md", "SKILL.toon"):
+        sf = sdir / fname
+        if sf.is_file():
+            df = td / fname
+            if not df.exists() or df.read_bytes() != sf.read_bytes():
+                shutil.copy2(sf, df)
+PY
+fi
 if [[ -f "$REPO_DIR/.agent-skills/skills.json" ]] && [[ -f "$HOME/.agents/jev/skills.json" ]] && [[ ! -L "$HOME/.agents/jev/skills.json" ]]; then
   if [[ "$DRY_RUN" -eq 1 ]]; then
     echo "would refresh: $HOME/.agents/jev/skills.json"
   else
     cp "$REPO_DIR/.agent-skills/skills.json" "$HOME/.agents/jev/skills.json"
-    for JEV_ASSET in jev-harness.mjs routing-engine.mjs jev-plugin.mjs jev-gateway.mjs jev-setup.sh jev_local_server.py jev-control-plane.rule.md README.md com.jeo-skills.qev-server.plist com.jeo-skills.qev-gateway.plist; do
+    for JEV_ASSET in jev-harness.mjs routing-engine.mjs jev-plugin.mjs jev-gateway.mjs jev-setup.sh jev_local_server.py jev-control-plane.rule.md openspace-routing-bridge.mjs README.md com.jeo-skills.qev-server.plist com.jeo-skills.qev-gateway.plist; do
       if [[ -f "$REPO_DIR/jev/$JEV_ASSET" ]] && [[ ! -L "$HOME/.agents/jev/$JEV_ASSET" ]]; then
         cp -f "$REPO_DIR/jev/$JEV_ASSET" "$HOME/.agents/jev/$JEV_ASSET"
       fi
@@ -113,7 +132,9 @@ if [[ "${JEO_SKILLS_WORKSPACE:-}" != skip ]] && [[ -f "$REPO_DIR/scripts/setup-w
     echo "skills-upgrade: WARNING: global workflow rule refresh failed (see above); re-run scripts/setup-workspace.py --global-only" >&2
   fi
 fi
-
+if [[ "${JEO_SKILLS_HOST_CONTEXT:-}" != skip ]] && [[ -f "$REPO_DIR/scripts/setup-host-context.py" ]]; then
+  python3 "$REPO_DIR/scripts/setup-host-context.py" --refresh-existing-rules "${DRY_FLAG[@]+"${DRY_FLAG[@]}"}" >/dev/null || true
+fi
 
 step "4/6 prune retired catalog copies"
 "$JEO_SKILL_CMD" prune-retired --global "${DRY_FLAG[@]+"${DRY_FLAG[@]}"}"

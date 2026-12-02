@@ -1,9 +1,15 @@
-name: claude-code-router
-category: infrastructure
-subcategory: tooling
-interface: cli
-license: MIT
-tools: node,npm
-triggers: claude-code-router,multi-model-router,cost-optimization,ai-control-plane,claude-code
-source: https://github.com/musistudio/claude-code-router
-commit: 6b6ca0c
+N:claude-code-router
+D:Operate musistudio/claude-code-router, an open-source local control plane and intelligent multi-model router for AI coding agents. Use when directing simple code edits, linting, and boilerplate tasks to fast/cheap models
+G:claude-code-router infrastructure tooling multi-model-router cost-optimization ai-control-plane claude-code model-fallback intelligent-routing
+U[3]:
+  Operate musistudio/claude-code-router, an open-source local control plane and intelligent multi-model router f
+  Triggers on: claude-code-router, multi-model-router, cost-optimization, ai-control-plane, claude-code, model-f
+  Boundary: Gate all mutating system commands, network egress, and irreversible file removals with user confirma
+S[5]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Deploy and start the local router: npx claude-code-router or configure backend endpoints
+  3,Configure task routing rules: map routine code edits to budget models and complex designs to frontier models
+  4,Monitor per-request token usage; latency; and cost savings across model providers
+  5,Gate routing fallbacks with automated quality validation checks
+R[1]:
+  Follow repository conventions and verify changes

@@ -490,12 +490,13 @@ const EDIT_MUTATE_INTENT_RE = /(?:편집|수정|치환|바꿔|바꾸|변경|덮�
 const READ_ONLY_SKILL_RE = /\b(?:read[-\s]?only|read\/convert\s+only|parse[-\s]?only|do not use for (?:binary )?editing|for (?:binary )?editing[^.;]{0,50}\buse\b)/i;
 const LOCAL_OSS_INTENT_RE = /(?:로컬|오픈소스|무료\s*로컬|\blocal\b|\bopen[- ]?source\b|\bself[- ]?hosted\b)/i;
 const PAID_CLOUD_ONLY_RE = /\b(?:higgsfield|paid\s+cloud|commercial\s+api|hosted\s+saas|subscription\s+required)\b/i;
-const GAME_INTENT_RE = /\b(?:game|games|gaming|unity|unreal|godot|shader|shaders|vfx|fps|rpg|npc|mixamo|rigging|voxel|sprite|gameplay|player|level\s+design|boss|ability|three\.?js|webgl|blender|3d\s+(?:model|scene|character|asset|game|animation))\b|(?:게임|유니티|언리얼|고도|셰이더|보스|캐릭터\s*리깅|스킬\s*이펙트|블렌더|쓰리제이에스|복셀|이펙트|사운드|게임\s*개발|게임\s*엔진|게임\s*빌드)/i;
+const GAME_INTENT_RE = /\b(?:game|games|gaming|unity|unreal|godot|shader|shaders|vfx|fps|rpg|npc|mixamo|rigging|voxel|sprite|gameplay|player|level\s+design|boss|ability|three\.?js|webgl|blender|3d\s+(?:model|scene|character|asset|game|animation))\b|(?:게임|유니티|언리얼|고도\s*엔진|셰이더|보스|캐릭터\s*리깅|스킬\s*이펙트|블렌더|쓰리제이에스|복셀|이펙트|사운드|게임\s*개발|게임\s*엔진|게임\s*빌드)/i;
+const SUPPORT_INTENT_RE = /\b(?:customer|support|saas|refund|cancellation|cancel|renewal|billing|ticket|trustpilot|account[- ]access)\b|(?:고객|환불|취소|구독|결제|고객지원|티켓)/i;
 
 /**
  * General functional & domain polarity veto (zero skill-name hardcoding):
  *  - Prevents read-only/parse-only skills from leaking onto binary edit/mutate prompts
- *  - Prevents game-development domain skills from leaking onto non-game web/backend/devops prompts
+ *  - Prevents game-development and customer-support vertical skills from leaking onto unrelated engineering prompts
  *  - Nudges cloud-only paid skills down when the prompt explicitly asks for local/open-source tools
  */
 export function matchesFunctionalPolarityVeto(task, entry) {
@@ -507,9 +508,15 @@ export function matchesFunctionalPolarityVeto(task, entry) {
     penalty += 0.65;
     hardVeto = true;
   }
-  const isGameSkill = entry?.category === 'game-development' || /^game-/.test(entry?.name || '');
+  const skillName = String(entry?.name || '');
+  const isGameSkill = entry?.category === 'game-development' || entry?.category === 'game' || /^game-|playable-web-games?$/i.test(skillName);
   if (isGameSkill && !GAME_INTENT_RE.test(prompt)) {
     penalty += 0.40;
+    hardVeto = true;
+  }
+  const isSupportSkill = (entry?.category === 'business' && entry?.subcategory === 'support') || /^(?:customer-support|handle-saas|trustpilot)/i.test(skillName);
+  if (isSupportSkill && !SUPPORT_INTENT_RE.test(prompt)) {
+    penalty += 0.55;
     hardVeto = true;
   }
   if (

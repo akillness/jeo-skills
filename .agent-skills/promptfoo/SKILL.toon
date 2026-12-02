@@ -1,9 +1,15 @@
-name: promptfoo
-category: infrastructure
-subcategory: security
-interface: cli
-license: MIT
-tools: node,npm
-triggers: promptfoo,ai-red-teaming,prompt-injection,vulnerability-scanning,llm-eval
-source: https://github.com/promptfoo/promptfoo
-commit: 7f3ed47
+N:promptfoo
+D:Operate promptfoo/promptfoo, an industry-standard AI red teaming, vulnerability pentesting, and prompt evaluation framework. Use when testing LLM prompts, agent workflows, and RAG pipelines for prompt injection, jailbrea
+G:promptfoo infrastructure security ai-red-teaming prompt-injection vulnerability-scanning llm-eval jailbreak-testing
+U[3]:
+  Operate promptfoo/promptfoo, an industry-standard AI red teaming, vulnerability pentesting, and prompt evaluat
+  Triggers on: promptfoo, ai-red-teaming, prompt-injection, vulnerability-scanning, llm-eval, security, jailbrea
+  Boundary: Gate all mutating system commands, network egress, and irreversible file removals with user confirma
+S[5]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Verify installation channels: npm install -g promptfoo or npx promptfoo@latest init
+  3,Run declarative red-teaming evaluations via promptfoo eval or CI/CD pipelines
+  4,Compare LLM provider outputs against safety benchmarks and scoring plugins
+  5,Gate production automated penetration runs against external APIs with cost and rate-limit guardrails
+R[1]:
+  Follow repository conventions and verify changes

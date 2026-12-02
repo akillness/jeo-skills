@@ -1,42 +1,18 @@
 N:scrapling
-D:[scrapling] Route web-scraping work into the lightest workable Scrapling mode instead of defaulting to a browser. Use when the user needs HTML extraction, JS-rendered page retrieval, protected-target escalation, quick CLI scraping, agent-facing MCP access, or a larger crawl with Scrapling spiders.
-G:scrapling web-scraping crawling adaptive-scraping mcp cli playwright cloudflare spiders python selector-drift research-harvesting ai4s-research-open-science
-
-U[8]:
-  Capture one intake packet: target class, output, scope, and constraints before choosing tools
-  Start with Selector or Fetcher and escalate to DynamicFetcher or StealthyFetcher only on evidence
-  Use adaptive scraping for selector drift, not as a blanket fix for auth or anti-bot failures
-  Prefer direct API or request interception when the DOM is not the real source of truth
-  Use CLI and shell for quick probes and bounded extraction output
-  Use MCP when the goal is agent-facing web tools rather than custom scraper code
-  Switch to spiders only when crawl state, queues, retries, or checkpoints are the real problem
-  Route honestly to managed unblockers or other stacks when Scrapling is no longer the best fit
-
-S[7]{n,action,details}:
-  1,Intake,capture target class output scope constraints and source-of-truth before choosing a mode
-  2,Install,npx skills@1.9.0 add https://github.com/akillness/jeo-skills --skill scrapling then bash scripts/install.sh --profile parser|fetchers|shell|ai|all and run scrapling install only for browser-backed paths
-
-  3,Choose extraction,use Selector or Fetcher first then escalate to DynamicFetcher or StealthyFetcher only when evidence requires it
-  4,Handle drift,use adaptive=True and auto_save or retrieve or relocate only for brittle selectors
-  5,Choose surface,use bash scripts/run-extract.sh or bash scripts/run-mcp.sh when CLI or agent access is better than bespoke code
-  6,Scale or route out,move to spiders for crawl state and route to direct API interception browser automation or managed unblockers when Scrapling is the wrong layer
-  7,Research harvesting,run python3 scripts/research_harvest_gate.py on literature/dataset targets and resolve robots.txt and paywall-heuristic findings before scraping (ai4s-research/open-science pattern)
-
-R[8]:
-  The lightest workable mode beats browser-first scraping most of the time
-  Adaptive scraping helps with selector drift not auth or protection guarantees
-  Session reuse is better than repeated one-off browser launches for multi-page work
-  CSS selectors plus md or txt outputs reduce token and storage overhead
-  MCP is the simplest local agent integration when the user wants tool exposure not scraper design
-  Spiders are justified when queueing traversal retries and checkpoints become the job
-  Stealth is a later escalation not a guaranteed bypass
-  If the real data is an API response route there instead of forcing DOM scraping
-
-E[7]{type,command}:
-  Parser,python -c 'from scrapling import Selector; page=Selector("<html></html>", url="https://example.com")'
-  Static CLI,bash scripts/run-extract.sh get "https://example.com" content.md --css-selector "article"
-  Dynamic CLI,bash scripts/run-extract.sh fetch "https://app.example.com" content.md --network-idle
-  Stealth CLI,bash scripts/run-extract.sh stealth "https://protected.example.com" content.md --solve-cloudflare
-  MCP,bash scripts/run-mcp.sh --http --host 127.0.0.1 --port 8000
-  Spider,python your_spider.py
-  Research gate,python3 scripts/research_harvest_gate.py "https://arxiv.org/abs/2401.00001"
+D:Route web-scraping work into the lightest workable Scrapling mode instead of defaulting to a browser. Use when the user needs HTML extraction, JS-rendered page retrieval, protected-target escalation, quick CLI scraping, 
+G:scrapling cli-tools search-cli web-scraping crawling adaptive-scraping mcp cli playwright cloudflare spiders python
+U[5]:
+  The user needs one page or a few pages extracted and you must decide between parser-only, HTTP fetch, browser 
+  The user wants to prototype with scrapling extract, scrapling shell, or wrapper scripts instead of writing Pyt
+  The user wants adaptive selector recovery because the target DOM changes over time
+  The user wants Scrapling exposed to an agent via MCP
+  The user is about to turn repeated fetches into a site crawl and needs to know when Scrapling spiders are just
+S[6]{n,action}:
+  1,Target class: raw HTML; normal web page; JS-rendered app; protected site; or many-page crawl
+  2,Desired output: CSS/XPath extraction; Markdown/text file; structured records; or long-running crawl output
+  3,Operational need: quick probe; repeated session reuse; agent/MCP access; or resumable crawling
+  4,Constraint: install budget; browser availability; auth/proxy limits; and whether direct API/JSON access may be
+  5,If HTML is already available; start with Selector
+  6,If a live page is needed; start with Fetcher
+R[1]:
+  Follow repository conventions and verify changes

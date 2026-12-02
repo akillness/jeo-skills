@@ -412,6 +412,15 @@ _BOILERPLATE_SLUGS = (
     "your-last-reply-was-not-a-valid-tool-call",
     "you-modified-files-this-turn",
     "unverified-the-completion-gate",
+    "-tool-done",
+    "-spiral-v2-cycle",
+    "-worker-1",
+    "-worker-2",
+    "-worker-3",
+    "-worker-4",
+    "-worker-5",
+    "stopped-1-consecutive",
+    "step-budget-of-",
 )
 _AUTO_TS_BULLET_RE = re.compile(
     r"^\s*-\s+\[\[wiki/(?:sources|queries|reports)/\d{4}-\d{2}-\d{2}-\d{6}-"
@@ -1058,9 +1067,10 @@ def _apply_regenerate(action: Action, ctx: Context, src: Path) -> None:
     new_text = "\n".join(kept)
     if src.name == "index.md":
         head_before = split_synthesis(text)[0]
-        head_after = split_synthesis(new_text)[0]
+        head_after, tail_after = split_synthesis(new_text)
         if head_before != head_after:
             raise AssertionError("index.md Synthesis section would change; refusing")
+        new_text = head_after + re.sub(r"\n{3,}", "\n\n", tail_after)
     atomic_write_text(src, new_text)
 
 

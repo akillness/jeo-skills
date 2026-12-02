@@ -1,24 +1,18 @@
 N:bmad-gds
-D:AI-driven Game Development Studio (BMAD-GDS). Routes game projects through Pre-production, Design, Architecture, Production, and Game Testing phases using 6 specialized agents. Supports Unity, Unreal Engine, Godot, and custom engines.
-G:bmad|gds|game-development|game-design|gdd|unity|unreal|godot|multi-agent|workflow|sprint|architecture|playtesting
-
+D:AI-driven Game Development Studio (BMAD-GDS). Routes game projects through Pre-production, Design, Architecture, Production, and Game Testing phases using 6 specialized agents. Supports Unity, Unreal Engine, Godot, and c
+G:bmad-gds game design-ui bmad gds game-development game-production gdd milestone-planning playtesting launch-ops orchestration
 U[5]:
-  Start a new game project with structured pre-production and design workflow
-  Create Game Design Documents, narrative designs, and technical architecture docs
-  Manage sprints, dev stories, and code reviews for game teams
-  Set up and run automated tests, E2E, playtest plans for Unity/Unreal/Godot
-  Quick prototype, spec, or dev for rapid iteration without full planning overhead
-
-S[6]{n,action,details}:
-  1,Phase1,Run bmad-gds-brainstorm-game → brainstorm session, then bmad-gds-game-brief → game brief doc
-  2,Phase2,Run bmad-gds-gdd → Game Design Document; optionally bmad-gds-narrative → narrative design
-  3,Phase3,Run bmad-gds-game-architecture → technical architecture; optionally bmad-gds-test-design → QA plan
-  4,Phase4,Run bmad-gds-sprint-planning → sprint-status.yaml, then cycle: bmad-gds-create-story → bmad-gds-dev-story → bmad-gds-code-review
-  5,Testing,Run bmad-gds-test-framework for initial setup; use bmad-gds-test-automate|e2e-scaffold|playtest-plan|performance-test as needed
-  6,Anytime,Use bmad-gds-quick-prototype|quick-spec|quick-dev for rapid work; bmad-gds-document-project for existing projects
-
-R[4]:
-  Phases are sequential by default (Pre-production → Design → Technical → Production) but anytime/quick commands bypass phasing
-  Required workflows (marked required=true in module): bmad-gds-game-architecture, bmad-gds-sprint-planning, bmad-gds-create-story, bmad-gds-dev-story
-  Agent routing is automatic: game-designer for design phases, game-architect for technical, game-dev for implementation, game-qa for testing
-  Solo-dev mode (game-solo-dev agent) handles quick-prototype, quick-spec, quick-dev for single-developer workflows
+  A game idea, prototype, or existing project needs to be turned into a milestone brief or production plan
+  A small team needs help converting a GDD or design brief into epics, stories, and review checkpoints
+  Playtest notes, bug lists, and milestone pressure need one cross-functional reprioritization pass
+  A public beat such as a demo, festival, playtest, or launch target is forcing design, QA, and production decis
+  The user needs one coordinating artifact first, then wants the skill to point toward the correct specialist fo
+S[6]{n,action}:
+  1,Concept → milestone brief
+  2,Use when the team has an idea; prototype; or vague direction
+  3,Goal: define pillars; scope guardrails; first milestone; and risks
+  4,GDD → backlog slice
+  5,Use when design intent exists but implementation slices are weak
+  6,Goal: convert the GDD into epics; stories; acceptance checks; and review gates
+R[1]:
+  Follow repository conventions and verify changes

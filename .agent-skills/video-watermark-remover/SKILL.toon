@@ -1,9 +1,16 @@
-name: video-watermark-remover
-category: creative-media
-subcategory: video
-interface: cli
-license: Apache-2.0
-tools: python3,ffmpeg
-triggers: video-watermark,subtitle-remover,deep-learning-inpainting,video-cleaning,ffmpeg
-source: https://github.com/xuliang2024/video-watermark-remover
-commit: ff80d51
+N:video-watermark-remover
+D:Operate xuliang2024/video-watermark-remover, an AI-powered video watermark and hardcoded subtitle removal pipeline using spatial-temporal inpainting models and FFmpeg. Use when erasing fixed or floating logos, removing b
+G:video-watermark-remover creative-media video video-watermark subtitle-remover deep-learning-inpainting video-cleaning ffmpeg
+U[3]:
+  Operate xuliang2024/video-watermark-remover, an AI-powered video watermark and hardcoded subtitle removal pipe
+  Triggers on: video-watermark, subtitle-remover, deep-learning-inpainting, video-cleaning, ffmpeg
+  Route out where appropriate to specialized ecosystem tools
+S[6]{n,action}:
+  1,Run offline preflight first to confirm tool availability and pinned file integrity
+  2,Verify installation channels & environment prerequisites
+  3,Official repository: git clone https://github.com/xuliang2024/video-watermark-remover
+  4,Upstream commit pin: ff80d518c175d92fe1e600b0d38645776eab61a5 (2026-11-27)
+  5,Upstream license: Apache-2.0
+  6,Execute verified workflows & operations
+R[1]:
+  Follow repository conventions and verify changes

@@ -169,29 +169,73 @@ def build_toon(skill_dir: Path, catalog_meta: dict[str, dict]) -> str:
     while len(text.encode("utf-8")) > MAX_BYTES:
         if len(r_items) > 1:
             r_items.pop()
-        elif len(s_items) > 2:
+        elif len(s_items) > 1:
             s_items.pop()
         elif len(u_items) > 1:
             u_items.pop()
         elif len(desc) > 80:
             desc = desc[: len(desc) - 20].rstrip()
+        elif any(len(x) > 48 for x in u_items + s_items + r_items):
+            u_items = [x[:48].rstrip() for x in u_items]
+            s_items = [x[:48].rstrip() for x in s_items]
+            r_items = [x[:48].rstrip() for x in r_items]
         else:
-            g_line = " ".join(g_line.split()[:4])
+            if "|" in g_line:
+                g_line = "|".join(g_line.split("|")[:4])
+            elif len(g_line) > 32:
+                g_line = g_line[:32].rstrip()
+            if len(desc) > 24:
+                desc = desc[: max(24, len(desc) - 20)].rstrip()
             text = render(u_items, s_items, r_items, desc, g_line)
+            while len(text.encode("utf-8")) > MAX_BYTES:
+                if r_items:
+                    r_items.pop()
+                elif s_items:
+                    s_items.pop()
+                elif u_items:
+                    u_items.pop()
+                elif len(g_line) > 8:
+                    g_line = g_line[:-4].rstrip("| ")
+                elif len(desc) > 8:
+                    desc = desc[:-4].rstrip()
+                else:
+                    break
+                text = render(u_items, s_items, r_items, desc, g_line)
             break
         text = render(u_items, s_items, r_items, desc, g_line)
     return text
 
 
+def validate_toon_bytes(raw: bytes, skill_name: str) -> str | None:
+    if len(raw) > MAX_BYTES:
+        return "oversized"
+    try:
+        txt = raw.decode("utf-8")
+    except UnicodeDecodeError:
+        return "non_canonical"
+    lines = txt.splitlines()
+    if not lines or lines[0] != f"N:{skill_name}":
+        return "non_canonical"
+    if not any(line.startswith("D:") for line in lines[1:]):
+        return "non_canonical"
+    if not any(line.startswith("G:") for line in lines[1:]):
+        return "non_canonical"
+    if any(line.startswith(("name:", "category:", "---")) for line in lines):
+        return "non_canonical"
+    return None
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Generate compact SKILL.toon files from SKILL.md.")
-    parser.add_argument("--check", action="store_true", help="Exit non-zero if targeted SKILL.toon files are missing.")
+    parser.add_argument("--check", action="store_true", help="Exit non-zero if any SKILL.toon is missing, invalid, or oversized.")
     parser.add_argument("--dry-run", action="store_true", help="Show planned writes without modifying files.")
     parser.add_argument("--missing-only", action="store_true", help="Only process skills missing SKILL.toon.")
+    parser.add_argument("--repair", action="store_true", help="Regenerate missing, non-canonical, or oversized SKILL.toon files.")
     parser.add_argument("--write", action="store_true", help="Write generated SKILL.toon files.")
     parser.add_argument("--stats", action="store_true", help="Print coverage and size statistics.")
     args = parser.parse_args(argv)
 
+    should_write = (args.write or args.repair) and not args.dry_run
     catalog_meta = load_catalog_meta()
     skill_dirs = sorted(
         d for d in SKILLS_DIR.iterdir() if d.is_dir() and (d / "SKILL.md").is_file()
@@ -199,6 +243,8 @@ def main(argv: list[str] | None = None) -> int:
 
     existing = 0
     missing = 0
+    invalid = 0
+    oversized = 0
     written = 0
     max_bytes = 0
     pending: list[Path] = []
@@ -206,33 +252,50 @@ def main(argv: list[str] | None = None) -> int:
     for d in skill_dirs:
         toon_path = d / "SKILL.toon"
         has_toon = toon_path.is_file()
+        reason: str | None = None
+        disk_size = 0
         if has_toon:
             existing += 1
+            raw = toon_path.read_bytes()
+            disk_size = len(raw)
+            reason = validate_toon_bytes(raw, d.name)
+            if reason == "oversized":
+                oversized += 1
+            elif reason is not None:
+                invalid += 1
             if args.missing_only:
+                max_bytes = max(max_bytes, disk_size)
+                continue
+            if args.repair and reason is None:
+                max_bytes = max(max_bytes, disk_size)
                 continue
         else:
             missing += 1
 
         content = build_toon(d, catalog_meta)
-        size = len(content.encode("utf-8"))
-        if size > max_bytes:
-            max_bytes = size
+        encoded = content.encode("utf-8")
+        size = len(encoded)
+        if validate_toon_bytes(encoded, d.name) is not None:
+            raise ValueError(f"Generated SKILL.toon for {d.name} is invalid or exceeds {MAX_BYTES} bytes ({size}B)")
 
-        if args.write and not args.dry_run:
+        if should_write:
             toon_path.write_text(content, encoding="utf-8")
             written += 1
-        elif not has_toon:
-            pending.append(toon_path)
+            max_bytes = max(max_bytes, size)
+        else:
+            max_bytes = max(max_bytes, disk_size if has_toon else size)
+            if not has_toon or reason is not None:
+                pending.append(toon_path)
 
-    if args.stats or args.dry_run or args.write or args.check:
+    if args.stats or args.dry_run or args.write or args.repair or args.check:
         print(
             f"skills={len(skill_dirs)} existing={existing} missing={missing} "
-            f"written={written} pending={len(pending)} max_bytes={max_bytes}"
+            f"invalid={invalid} oversized={oversized} written={written} "
+            f"pending={len(pending)} max_bytes={max_bytes}"
         )
 
-    if args.check and missing:
+    if args.check and (missing or invalid or oversized):
         return 1
     return 0
-
 if __name__ == "__main__":
     sys.exit(main())

@@ -1,9 +1,18 @@
-name: codekb
-category: engineering
-subcategory: code-navigation
-interface: cli
-license: Apache-2.0
-tools: python3,uv
-triggers: codekb,code-understanding,cross-repository,aws-codekb,software-factory
-source: https://github.com/awslabs/codekb
-commit: a3cebdf
+N:codekb
+D:Operate awslabs/codekb, an enterprise cross-repository code understanding and autonomous software factory platform by AWS Labs. Use when discovering relevant repositories for a task, performing architectural impact analy
+G:codekb engineering code-navigation code-understanding cross-repository aws-labs mcp-server brownfield-development impact-analysis
+U[5]:
+  Operate awslabs/codekb for enterprise-scale cross-repository code understanding, semantic discovery, and auton
+  Automatically identify affected repositories for brownfield feature development, refactoring, and dependency i
+  Connect coding agents (Claude Code, Codex, Aside) via CodeKB's Model Context Protocol (MCP) Streamable HTTP tr
+  Triggers on: codekb, code understanding, cross repository search, aws codekb, awslabs/codekb, enterprise code 
+  Cross-routing boundaries: route out to code-quality for single-file syntax linting or git for workspace branch
+S[6]{n,action}:
+  1,Run offline preflight first to confirm tool availability and pinned file integrity
+  2,Verify installation channels & environment prerequisites
+  3,Official repository: git clone https://github.com/awslabs/codekb
+  4,Backend requirements: Python 3.10+; uv package manager; Docker / AWS ECS infrastructure
+  5,MCP transport: Streamable HTTP mounted at http://<host>:8000/mcp/mcp (or AWS deployment endpoint)
+  6,Execute verified agent workflows
+R[1]:
+  Follow repository conventions and verify changes

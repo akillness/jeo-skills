@@ -1,1 +1,19 @@
-zeude|zeude,ai adoption,claude code adoption,enterprise claude,opentelemetry claude,skill sync,team claude management,mcp sync,hook sync,adoption analytics|Enterprise AI adoption platform for Claude Code — 3x adoption improvement via OpenTelemetry measurement, centralized skill/MCP/hook sync (Zeude Shim), and context-aware skill suggestions. Requires Supabase + ClickHouse. Self-hosted dashboard (Go CLI + Next.js).|zep-us/zeude|Apache-2.0|latest
+N:zeude
+D:Enterprise AI adoption platform for Claude Code — measures team usage via OpenTelemetry, syncs skills/MCP servers/hooks from a central dashboard, and delivers context-aware skill suggestions at prompt time. Solves the In
+G:zeude cli-tools ai-cli enterprise ai-adoption claude-code opentelemetry clickhouse supabase team-management skill-sync mcp-management
+U[5]:
+  Measure Claude Code adoption rates across an engineering org without mandating behavior
+  Centrally deploy skills, MCP servers, and hooks to all developers in one push
+  Surface context-aware skill suggestions at the moment a developer types a prompt
+  Identify power users and surface their best practices to the rest of the team
+  Run OpenTelemetry traces on Claude Code sessions for usage analytics in ClickHouse
+S[5]{n,action}:
+  1,zeude — Enterprise AI Adoption Platform for Claude Code
+  2,Installation
+  3,Plugin (Claude Code)
+  4,Self-hosted (recommended for enterprise)
+  5,Skill (any platform)
+R[3]:
+  You need a single-developer setup → use standard skills add directly
+  You don't have Supabase + ClickHouse infrastructure → prerequisites block self-hosting
+  You need a fully managed SaaS → contact enterprise sales at jaegyu.lee@zep.us

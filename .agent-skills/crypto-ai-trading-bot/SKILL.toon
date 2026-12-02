@@ -1,9 +1,16 @@
-name: crypto-ai-trading-bot
-category: ai-agents
-subcategory: agent-frameworks
-interface: cli
-license: MIT
-tools: python3
-triggers: crypto-trading,ai-trading-bot,ccxt,portfolio-management,algorithmic-trading
-source: https://github.com/Agenord/crypto-ai-trading-bot
-commit: 3e62b32
+N:crypto-ai-trading-bot
+D:Operate Agenord/crypto-ai-trading-bot, a community-driven cryptocurrency algorithmic trading bot featuring real-time market data analysis, technical indicators, and automated portfolio rebalancing. Use when backtesting t
+G:crypto-ai-trading-bot ai-agents agent-frameworks crypto-trading ai-trading-bot ccxt portfolio-management algorithmic-trading
+U[3]:
+  Operate Agenord/crypto-ai-trading-bot, a community-driven cryptocurrency algorithmic trading bot featuring rea
+  Triggers on: crypto-trading, ai-trading-bot, ccxt, portfolio-management, algorithmic-trading
+  Route out where appropriate to specialized ecosystem tools
+S[6]{n,action}:
+  1,Run offline preflight first to confirm tool availability and pinned file integrity
+  2,Verify installation channels & environment prerequisites
+  3,Official repository: git clone https://github.com/Agenord/crypto-ai-trading-bot
+  4,Upstream commit pin: 3e62b3274ed997a9aa2c92b96abeaaa4225e2676 (2026-11-28)
+  5,Upstream license: MIT
+  6,Execute verified workflows & operations
+R[1]:
+  Follow repository conventions and verify changes

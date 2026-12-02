@@ -1,33 +1,17 @@
 N:skill-autoresearch
-D:Route reusable skill-improvement work into one bounded repo-local ratcheting packet: ratchet eligibility, benchmark readiness, loop charter freeze, baseline scoring, one-change mutation, support-surface sync, or final keep/revert report. Use when a SKILL.md, SOP, prompt, or workflow doc may need a frozen local benchmark and append-only experiment logs, or when you need to prove no ratchet is justified yet. Route GPU-bound `autoresearch` runs and hosted eval/observability platforms outward.
-G:skill-autoresearch skill-optimization evals prompt-iteration benchmark mutation-loop ratcheting autoresearch
-
+D:Route reusable skill-improvement work into one bounded repo-local ratcheting packet: ratchet eligibility, benchmark readiness, loop charter freeze, baseline scoring, one-change mutation, support-surface sync, or final ke
+G:skill-autoresearch ai-agents evaluation skill-optimization evals prompt-iteration benchmarking mutation-loop ratcheting karpathy
 U[5]:
-  Improve a reusable repo artifact with a frozen local benchmark instead of ad hoc rewriting
-  Choose one packet before editing: readiness, charter, baseline, mutation, support-sync, final report, or route-out
-  Keep one primary mutable artifact and one meaningful change per iteration
-  Sync compact/docs/manifests only after the core ratchet holds
-  Preserve append-only keep/revert history in repo-visible artifacts
-
-S[7]{n,action,details}:
-  1,ChoosePacket,Normalize the request into benchmark-readiness; charter-freeze; baseline-score; one-change-mutation; support-sync; final-report; or route-out
-  2,ReadTarget,Read the primary artifact and only the neighboring support/discovery surfaces that matter for this run
-  3,FreezeEvaluator,Write loop-charter.md with goal; baseline; fixed harness; scope; constraints; rejected directions
-  4,Baseline,Create a baseline copy and record experiment 0 on the frozen harness
-  5,MutateOnce,Make one meaningful change; rerun the same harness; keep only score-improving changes; revert ties or regressions unless the charter says otherwise
-  6,SyncSupport,Update evals; compact variants; manifests; README/setup surfaces only after the main ratchet is justified
-  7,Deliver,Report baseline-to-final delta; keep-vs-revert count; remaining failures; artifact paths
-
-R[7]:
-  Do not start without representative prompts or scenarios plus binary evals
-  Do not change prompts; eval wording; or scoring rules mid-run
-  Keep one primary mutable artifact even if support files are later in scope
-  Change one meaningful thing at a time so the result stays attributable
-  Log both keeps and reverts
-  Route hosted eval/tracing work outward instead of stretching this skill
-  Apply the same frozen-harness rule when the target is skill-autoresearch itself
-
-E[3]{desc,in,out}:
-  "Trigger repair","A reusable skill over-triggers and needs a bounded loop","packet chosen; evaluator frozen; one wording mutation kept or reverted by score"
-  "Benchmark drift repair","The maintainer keeps changing tests while editing the skill","run halted into readiness/charter packet until the evaluator is frozen or a new comparison track begins"
-  "Support-surface follow-up","The main skill improved and README/setup/compact wording may now be stale","support-sync happens only after the core ratchet is proven"
+  A reusable SKILL.md or workflow document works inconsistently and needs a bounded improvement loop
+  You need to decide whether the current artifact even deserves another ratchet, or whether no ratchet justified
+  You want to tighten triggers, route-outs, or execution steps without moving the benchmark mid-run
+  You need to add or refresh references/, evals/, compact variants, or discovery wording only after the main bou
+  You need append-only keep/revert history that survives in git and PR review
+S[5]{n,action}:
+  1,ratchet-eligibility — decide whether the run should stop as no ratchet justified; jump to support-sync; or con
+  2,benchmark-readiness — the loop cannot start until prompts/evals/scope are frozen
+  3,charter-freeze — write the loop contract before any mutation
+  4,baseline-score — snapshot the current artifact and record experiment 0
+  5,one-change-mutation — make exactly one meaningful change; rerun; keep or revert
+R[1]:
+  The user already knows the exact rewrite they want and does not need a benchmark loop

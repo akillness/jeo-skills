@@ -1,1 +1,16 @@
-deepinit|deepinit,deep init,AGENTS.md,codebase initialization,hierarchical docs,agent docs,omx,oma,antigravity|Create or refresh hierarchical AGENTS.md documentation across Claude, Codex/OMX, Gemini, and Antigravity/OMA projects while preserving manual notes, excluding runtime state, and validating parent links.|core-orchestration/deepinit|MIT|latest
+N:deepinit
+D:Create or refresh hierarchical AGENTS.md documentation for Claude Code, Codex/OMX, Gemini, and Antigravity/OMA projects, preserving manual notes while excluding runtime state such as root .omc, .omx, .survey, .codex, and
+G:deepinit ai-agents orchestration
+U[4]:
+  What each directory contains
+  How components relate to each other
+  Special instructions for working in that area
+  Dependencies and relationships
+S[2]{n,action}:
+  1,.git/; node_modules/; dist/; build/; coverage/; .next/; .nuxt/; __pycache__/; .venv/; venv/
+  2,Root runtime state: .omc/; .omx/; .survey/; .codex/; .claude/; .gemini/; .agents/; .opencode/; .ouroboros/
+R[4]:
+  Same-level directories: Process in parallel
+  Different levels: Sequential (parent first)
+  Large directories: Spawn dedicated agent per directory
+  Small directories: Batch multiple into one agent

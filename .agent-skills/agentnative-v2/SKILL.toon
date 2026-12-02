@@ -1,9 +1,16 @@
-name: agentnative-v2
-category: creative-media
-subcategory: video
-interface: cli
-license: MIT
-tools: python3,git,ffmpeg
-triggers: agentnative,video-vcs,agent-video,version-control,video-projects
-source: https://github.com/agentnativeinc/v2
-commit: 66a323b
+N:agentnative-v2
+D:Operate agentnativeinc/v2, a specialized version control and diffing system for video projects created with coding agents. Use when branching video timelines, tracking asset variations across iterations, hashing render o
+G:agentnative-v2 creative-media video agentnative video-vcs agent-video version-control video-projects
+U[3]:
+  Operate agentnativeinc/v2, a specialized version control and diffing system for video projects created with co
+  Triggers on: agentnative, video-vcs, agent-video, version-control, video-projects
+  Route out where appropriate to specialized ecosystem tools
+S[6]{n,action}:
+  1,Run offline preflight first to confirm tool availability and pinned file integrity
+  2,Verify installation channels & environment prerequisites
+  3,Official repository: git clone https://github.com/agentnativeinc/v2
+  4,Upstream commit pin: 66a323be7a4f3afea20e4d14f3dd99b68d5aea07 (2026-11-25)
+  5,Upstream license: MIT
+  6,Execute verified workflows & operations
+R[1]:
+  Follow repository conventions and verify changes

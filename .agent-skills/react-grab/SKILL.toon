@@ -1,29 +1,16 @@
 N:react-grab
-D:Capture exact React element context from a live browser UI and hand it to an AI coding agent as component name, source file path, line number, and HTML. Use when the user wants `react-grab`, element-context copy, component-source lookup from the browser, clipboard-to-agent React debugging, or MCP-backed element selection for React apps. Not for generic browser automation or login/session reuse (`browser-harness`, `playwriter`), broad UI annotation/review (`agentation`), React performance audits (`react-best-practices`), or general design-system work (`design-system`). Triggers on: react-grab, grab element context, copy component to AI, browser component picker, React component inspector, clipboard component source, get element context from browser, grab UI element.
-G:react-grab grab element-context ai-agent clipboard component-inspector dev-tools react browser mcp component-source browser-component-picker plugin freeze
-
+D:Capture exact React element context from a live browser UI and hand it to an AI coding agent as component name, source file path, line number, and HTML. Use when the user wants react-grab, element-context copy, component
+G:react-grab web capture grab element-context ai-agent clipboard component-inspector dev-tools react browser mcp
 U[5]:
   Install react-grab in a React project so agents can copy exact component context from the browser
   Choose between clipboard flow, MCP flow, and plugin/API flow for React element capture
   Fix react-grab setup issues like wrong load point, missing file paths, or empty MCP responses
-  Add or remove a specific agent integration (claude-code, cursor, codex, gemini, mcp, etc.)
-  Build a custom plugin or use primitives like freeze() and getElementContext()
-
-S[4]{n,action,details}:
-  1,Classify,choose clipboard install/use vs MCP vs plugin/API vs troubleshooting/removal
-  2,Prereqs,confirm upstream truth: Node.js >=22 and development-only browser overlay
-  3,Default path,use npx -y grab@0.2.0 init unless the user explicitly needs MCP or manual framework setup
-  4,Route,send generic browser automation to browser-harness/playwriter and UI review to agentation
-
-R[5]:
-  Use npx -y grab@0.2.0 init as the default install path from project root
-  For tool-based retrieval after browser selection use npx -y grab@0.2.0 add mcp
-  Keep react-grab dev-only; never position it as a production feature
-  Use references/install-and-routing.md, references/agent-workflows.md, references/troubleshooting.md, and references/api.md for depth
-  State the Node.js >=22 prerequisite truthfully before recommending install commands
-
-E[4]{type,command}:
-  Default install,npx -y grab@0.2.0 init
-  MCP workflow,npx -y grab@0.2.0 add mcp
-  Agent integration,npx -y grab@0.2.0 add claude-code
-  Removal,npx -y grab@0.2.0 remove cursor
+  Add or remove an agent integration (claude-code, cursor, codex, gemini, mcp, etc.)
+  Build a custom plugin or use the primitives API for a project-specific workflow
+S[4]{n,action}:
+  1,Clipboard install/use — user wants to hover; press Cmd/Ctrl+C; and paste context into an AI agent
+  2,MCP workflow — user wants the agent to call a tool like get_element_context after browser selection
+  3,Plugin/API workflow — user wants custom actions; lifecycle hooks; formatting; or primitives like freeze()
+  4,Troubleshooting/removal — user wants to fix setup problems or remove the integration cleanly
+R[1]:
+  Follow repository conventions and verify changes

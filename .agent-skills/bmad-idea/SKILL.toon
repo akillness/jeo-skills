@@ -1,22 +1,20 @@
 N:bmad-idea
-D:Turn raw ideas into one clear pre-planning concept artifact by choosing the right framing mode: problem framing, audience and value framing, concept shaping, game concept framing, or story packaging. Use when the user needs the next artifact before PRDs, sprint plans, launch execution, or game-production routing.
-G:bmad|ideation|concept-design|problem-framing|positioning|storytelling|product-discovery|game-concept|creative-routing
-
+D:Turn raw ideas into one clear pre-planning concept artifact by choosing the right framing mode: problem framing, audience and value framing, concept shaping, game concept framing, or story packaging. Use when the user ne
+G:bmad-idea ai-agents planning-review bmad ideation concept-design problem-framing positioning storytelling product-discovery game-concept creative-routing
 U[5]:
-  Clarify a fuzzy opportunity into a problem brief before planning starts
-  Turn rough offer notes into audience, value, and differentiation framing
-  Shape multiple half-ideas into one tighter concept brief with constraints
-  Define game pillars, player fantasy, and core loop before GDD or milestone planning
-  Package a concept into a narrative or pitch packet for alignment and buy-in
-
-S[5]{n,action,details}:
-  1,Problem framing,Normalize the idea packet → identify strongest unknown → return one problem brief → optionally route to bmad
-  2,Audience/value framing,Clarify audience/JTBD/pains/gains/differentiation → return one positioning brief → optionally route to marketing-automation
-  3,Concept shaping,Tighten scattered notes into one concept brief with scope boundaries and open questions → route to bmad or task-planning when approved
-  4,Game concept framing,Define fantasy/pillars/core loop/audience/first-playable proof → return one game concept packet → route to bmad-gds
-  5,Story packaging,Turn a concept into a clear narrative or pitch packet with promise/proof/ask → route to marketing or stakeholder review workflows
-
-R[3]:
-  Choose exactly one primary mode per run; do not dump multiple creativity frameworks at once.
-  Produce one reusable concept artifact, not a brainstorm transcript or full execution plan.
-  Treat legacy BMAD-CIS commands/personas as compatibility hints, not separate first-class workflows.
+  The user has a rough idea and needs a clearer problem, audience, concept, or story before planning starts
+  The request is still ambiguous enough that jumping straight to a PRD, sprint plan, or launch plan would be pre
+  A product, service, content, or GTM idea needs one concept brief, positioning brief, or narrative packet first
+  A game idea needs pillars, player fantasy, core loop, and first concept framing before bmad-gds or task decomp
+  The user explicitly mentions brainstorming, concept shaping, design thinking, positioning, JTBD-style framing,
+S[5]{n,action}:
+  1,problem brief
+  2,positioning brief
+  3,concept brief
+  4,game concept packet
+  5,story / pitch packet
+R[4]:
+  bmad → when the next job is phase routing and selecting PRD / tech spec / architecture / sprint-plan depth
+  task-planning → when the concept is approved and needs backlog slices, milestones, or execution packets
+  marketing-automation → when the concept is sound and now needs launch, messaging operations, campaign structur
+  bmad-gds → when the game concept is strong enough to turn into milestones, GDD slices, playtest planning, or p

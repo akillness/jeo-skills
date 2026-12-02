@@ -1,9 +1,16 @@
-name: aigc-paper-rewrite
-category: research
-subcategory: academic
-interface: cli
-license: MIT
-tools: python3
-triggers: aigc-detection,paper-rewrite,academic-polishing,semantic-rewriting,cnki-vip
-source: https://github.com/vanh83ec-sys/aigc-paper-rewrite
-commit: 017cdc1
+N:aigc-paper-rewrite
+D:Operate vanh83ec-sys/aigc-paper-rewrite, an academic paper semantic polishing and AIGC detector score optimization toolkit for research articles. Use when identifying high-perplexity paragraphs, performing semantic restr
+G:aigc-paper-rewrite research academic aigc-detection paper-rewrite academic-polishing semantic-rewriting cnki-vip
+U[3]:
+  Operate vanh83ec-sys/aigc-paper-rewrite, an academic paper semantic polishing and AIGC detector score optimiza
+  Triggers on: aigc-detection, paper-rewrite, academic-polishing, semantic-rewriting, cnki-vip
+  Route out where appropriate to specialized ecosystem tools
+S[6]{n,action}:
+  1,Run offline preflight first to confirm tool availability and pinned file integrity
+  2,Verify installation channels & environment prerequisites
+  3,Official repository: git clone https://github.com/vanh83ec-sys/aigc-paper-rewrite
+  4,Upstream commit pin: 017cdc12cbf5c80845fc88c6ebe031691bcf56b7 (2026-11-24)
+  5,Upstream license: MIT
+  6,Execute verified workflows & operations
+R[1]:
+  Follow repository conventions and verify changes

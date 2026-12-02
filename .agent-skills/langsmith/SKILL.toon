@@ -1,31 +1,18 @@
 N:langsmith
-D:[langsmith] Route LangSmith work into one workflow packet before touching SDK code. Use when users need LangSmith tracing, offline evals, annotation/review queues, prompt-registry decisions, audit/gap review, or cross-service trace propagation for an LLM app or agent workflow. Choose one packet: trace-debug, eval, review, prompt-registry, propagation, or audit. Triggers on: LangSmith, LangChain tracing, @traceable/traceable, wrap_openai/wrapOpenAI, datasets, experiments, annotation queues, feedback criteria, Prompt Hub, run trees, or trace IDs. Not for generic alerting/SLO design, deployment orchestration, or runtime guardrails outside LangSmith.
-G:langsmith langchain tracing observability evaluation prompt-hub datasets openevals traceable wrap_openai wrapOpenAI annotation-queue run-tree trace-id propagation audit
-
-U[6]:
-  Add or review LangSmith tracing for chat apps, RAG pipelines, tool-calling backends, or agents
-  Build offline eval packets before a prompt/model/app change ships
-  Add online feedback, annotation queues, or review rubrics for production traces
-  Compare Prompt Hub against Git/app-config prompt ownership
-  Preserve trace lineage across services, workers, or agent/tool boundaries
-  Audit an existing LangSmith setup that still lacks trustworthy visibility or evaluation
-
-S[5]{n,action,details}:
-  1,Normalize request,Classify app shape runtime current evidence confidence problem and next route before naming APIs
-  2,Choose packet,Pick trace-debug eval review prompt-registry propagation or audit
-  3,Choose surface,Select wrappers decorators tracing context annotation queues datasets experiments CLI flows or propagation headers
-  4,Return brief,Include required config IDs metadata verification step and one next artifact
-  5,Route out,Send generic observability debugging deployment analytics or policy work to adjacent skills instead of overclaiming LangSmith
-
-R[5]:
-  Treat LangSmith as a trace/eval/review substrate not the whole production control plane
-  Preserve run_id trace_id project env tags and metadata deliberately
-  Use the smallest useful surface first
-  Keep deterministic checks LLM judges and human review distinct
-  Include flush or wait behavior for short-lived scripts workers and CLIs
-
-E[4]{type,code}:
-  Trace-debug packet,packet=trace-debug plus wrappers/decorators project tags metadata and flush step
-  Eval packet,packet=eval plus dataset evaluators experiment prefix baseline/candidate comparison
-  Review packet,packet=review plus feedback keys annotation queue rubric and run_id preservation
-  Prompt packet,packet=prompt-registry plus Prompt Hub vs Git ownership and experiment linkage
+D:Route LangSmith work into one workflow packet before touching SDK code. Use when the user needs LangSmith tracing, offline evals, annotation/review queues, prompt-registry decisions, audit/gap review, or cross-service tr
+G:langsmith ai-agents evaluation langchain tracing observability llm-monitoring prompt-hub datasets openevals
+U[5]:
+  The user already chose LangSmith and needs the smallest useful packet for tracing, evals, review, prompt owner
+  A request mentions LangChain tracing, @traceable / traceable, wrap_openai / wrapOpenAI, annotation queues, run
+  The team needs to decide whether a change needs debugging traces, an offline eval gate, an online review queue
+  The user has some LangSmith setup already, but confidence is still low and they need an audit / gap review
+  The real job is generic dashboards / alerts / SLOs / telemetry ownership → monitoring-observability
+S[6]{n,action}:
+  1,Prefer trace-debug when the team cannot explain the run tree
+  2,Prefer eval when the next risk is shipping without a regression gate
+  3,Prefer review when real-user output needs human or structured quality feedback
+  4,Prefer prompt-registry only when prompt/version choice is the actual bottleneck
+  5,Prefer propagation when one request fans out beyond a single service boundary
+  6,Prefer audit when the system already “has LangSmith” but confidence is still low
+R[1]:
+  Follow repository conventions and verify changes

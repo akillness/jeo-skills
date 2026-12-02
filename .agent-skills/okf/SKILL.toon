@@ -1,20 +1,20 @@
 N:okf
-D:Create, validate, and consume Google's Open Knowledge Format (OKF) v0.1 bundles — YAML-frontmatter Markdown atoms for interoperable AI-agent knowledge sharing. Route the separate OKF v0.2 Go CLI/MCP project-memory runtime to okf-agent-memory.
-T:Read|Write|Edit|Bash|Grep|Glob|WebFetch
-G:Google OKF v0.1|open knowledge format|knowledge bundle|okf document|llm wiki standard|knowledge atom|agent context format|okf frontmatter|okf bundle|knowledge interoperability
-F:Claude|Codex|Gemini|Cursor|Copilot|OpenCode|All
-S:
-  1:Bootstrap a bundle — `mkdir my-knowledge-bundle && mkdir -p tables metrics runbooks concepts api`
-  2:Author an atom — add YAML frontmatter (type/title/description + optional resource/tags/timestamp) + Markdown body (Overview, Schema, Examples, Joins, Citations)
-  3:Cross-link atoms — use absolute bundle-root links `/tables/customers.md` (recommended) or relative `./other.md`
-  4:Validate — run the bundled Python linter; checks type/title/description presence in all OKF .md files
-  5:Distribute — tarball, git repo (recommended for freshness via timestamp), or filesystem mount
-  6:Consume — walk bundle with pyyaml, filter by frontmatter.type, inject relevant atoms into agent context
-  7:Integrate with llm-wiki — promote raw wiki captures to OKF format (add required frontmatter + organize into typed subdirectories)
-  8:Plugin install — `npx skills@1.9.0 add https://github.com/akillness/jeo-skills --skill okf`
-R:
-  okf-agent-memory:Separate OKF v0.2 Go CLI/MCP project-memory runtime
-  llm-wiki:Raw source capture, summarization, and git/Obsidian vault maintenance
-  obsidian:Obsidian vault automation (plugin dev, CLI, URI handoff)
-  graphify:Durable committed knowledge graphs from code and docs
-  scrapling:Web-content extraction to feed OKF knowledge documents
+D:Create, validate, and consume Google Open Knowledge Format (OKF) v0.1 bundles — YAML-frontmatter Markdown knowledge atoms for portable, interoperable AI-agent sharing. Routes: use okf-agent-memory for the separate OKF v0
+G:okf cli-tools automation-cli open-knowledge-format knowledge-bundle llm-wiki knowledge-graph metadata context-engineering interoperability yaml-frontmatter google
+U[5]:
+  You need to create structured knowledge documents an AI agent can parse —
+  You want a portable knowledge bundle that survives tool changes (no
+  You're building a multi-agent context layer where different systems need
+  You want to cross-link knowledge atoms into a richer relationship graph
+  You need to publish or distribute knowledge as a tarball, git repo, or
+S[5]{n,action}:
+  1,Check active connections: SELECT count(*) FROM pg_stat_activity
+  2,Identify blocking queries: see slow-query runbook
+  3,Kill idle connections older than 5 min if count > threshold
+  4,Scale pool via connection pooler config
+  5,Page DBA on-call if not resolved in 10 min
+R[4]:
+  llm-wiki for raw source capture and vault maintenance
+  obsidian for Obsidian vault automation
+  graphify for durable committed knowledge graphs
+  scrapling for web-content extraction into OKF documents

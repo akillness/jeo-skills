@@ -1,9 +1,15 @@
-name: skillspector
-category: infrastructure
-subcategory: security
-interface: cli
-license: Apache-2.0
-tools: python3
-triggers: skillspector,nvidia,skill-security,static-analysis,supply-chain-security
-source: https://github.com/NVIDIA/SkillSpector
-commit: 6fbea4d
+N:skillspector
+D:Operate NVIDIA/SkillSpector, an enterprise security scanner for AI agent skills and tools. Use when vetting Claude Code, Codex, and MCP skills before installation to detect malicious code execution, prompt injection, dat
+G:skillspector infrastructure security nvidia skill-security static-analysis supply-chain-security prompt-injection mcp-scanner
+U[3]:
+  Operate NVIDIA/SkillSpector, an enterprise security scanner for AI agent skills and tools. Use when vetting Cl
+  Triggers on: skillspector, nvidia, skill-security, static-analysis, supply-chain-security, prompt-injection, m
+  Boundary: Gate all mutating system commands, network egress, and irreversible file removals with user confirma
+S[5]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Clone or install NVIDIA/SkillSpector: pip install -e . or run via Python 3.10+
+  3,Scan skill directories before deployment: skillspector scan --path /path/to/skill
+  4,Review static analysis AST findings; regex patterns for data exfiltration; and dangerous system calls
+  5,Gate installation of skills failing high-severity security rules
+R[1]:
+  Follow repository conventions and verify changes

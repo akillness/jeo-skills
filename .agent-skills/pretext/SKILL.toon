@@ -1,1 +1,20 @@
-pretext|pretext,text measurement,text layout,paragraph height,line layout,text reflow,canvas text measurement,DOM reflow,multiline text,CJK text,rich text|Fast accurate multiline text measurement & layout without DOM reflow. npm: @chenglou/pretext. API: prepare/layout (height), prepareWithSegments/layoutWithLines (per-line). Supports emoji, CJK, RTL, letter-spacing, soft hyphens. Output: DOM/Canvas/SVG.|chenglou/pretext|MIT|latest
+N:pretext
+D:Fast, accurate, and comprehensive multiline text measurement and layout library for JavaScript/TypeScript — without DOM reflow. Use when the user needs to calculate paragraph heights, line counts, manual line layouts (te
+G:pretext cli-tools developer-cli text-measurement text-layout typography canvas dom svg reflow multiline cjk
+U[5]:
+  Calculate paragraph heights and line counts without measuring in the DOM
+  Build manual line layouts for text flowing around floated images or variable-width containers
+  Handle rich text with emoji, CJK characters, RTL text, and mixed-language content
+  Render measured text to DOM, Canvas, or SVG with accurate metrics
+  Implement soft hyphenation, letter-spacing, or locale-aware word breaking
+S[5]{n,action}:
+  1,pretext — Fast Multiline Text Measurement & Layout
+  2,Installation
+  3,Plugin (Claude Code)
+  4,npm
+  5,Skill (any platform)
+R[4]:
+  You need full CSS text engine fidelity → rely on DOM measurements directly
+  You need OpenType feature support (ligatures, kerning tables) → use a dedicated font shaping library
+  You need PDF text layout → route to a PDF generation library
+  Your target environment lacks Intl.Segmenter and Canvas 2D support

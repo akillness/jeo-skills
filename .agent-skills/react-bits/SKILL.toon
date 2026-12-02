@@ -1,18 +1,13 @@
-N: react-bits
-D: Integrate, customize, and contribute to react-bits, the creative animated React component library.
-G: react-bits, animated components, gsap react, three fiber, tailwind v4, jsrepo
-U:
-- Install peer dependencies (gsap, motion, @react-three/fiber) in the target project before adding react-bits components.
-- Use useGSAP or clean up GSAP timelines inside useLayoutEffect to prevent memory leaks in React Strict Mode.
-- Scaffold new components using npm run new:component to maintain registry compatibility.
-- Follow the feat/<feature-name> branch naming convention for all pull requests.
-S:
-- Identify the target component and its peer dependencies from the react-bits catalog.
-- Install the required animation libraries (e.g., gsap, motion, @react-three/fiber) in the target project.
-- Copy the component source code or use jsrepo to import it.
-- Customize animation parameters (durations, eases, triggers) safely using React refs and lifecycle hooks.
-- Validate the integration by testing component mount/unmount cycles to ensure no animation memory leaks.
-R:
-- package.json: Project dependencies (GSAP, Three.js, Tailwind v4) and scripts
-- CONTRIBUTING.md: Branch naming conventions (feat/<feature-name>) and PR guidelines
-- jsrepo.config.ts: Registry configuration for component distribution
+N:react-bits
+D:Integrate, customize, and contribute to react-bits (github.com/DavidHDev/react-bits) — the largest and most creative library of animated React components. It covers Vite, Tailwind CSS v4, Three.js/Fiber, GSAP, and Framer
+G:react-bits web frontend animated-components gsap three-js framer-motion tailwind-v4 jsrepo react vite
+U[3]:
+  When you need to integrate highly creative, animated React components (text animations, background effects, in
+  When you need to customize or debug existing react-bits components (e.g., adjusting GSAP timelines, Three.js c
+  When contributing new animated components to the react-bits repository under the feat/<feature-name> branch co
+S[3]{n,action}:
+  1,Identify the desired component from the react-bits catalog (e.g.; Text Animations; Backgrounds; UI Components)
+  2,Install the required peer dependencies in the target project (e.g.; gsap; motion; @react-three/fiber; lucide-r
+  3,Copy the component source code or use jsrepo if configured in the target project
+R[1]:
+  Follow repository conventions and verify changes

@@ -395,3 +395,39 @@ class IndexCompactionTests(unittest.TestCase):
             self.assertEqual(len(arch_bullets), 20)
             self.assertIn("q-000]", arch_bullets[0])
             self.assertIn("q-019]", arch_bullets[-1])
+
+    def test_regenerate_drops_spiral_and_tool_done_and_collapses_blank_lines(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            vault = Path(td)
+            (vault / "raw" / "sources").mkdir(parents=True)
+            (vault / "wiki" / "queries").mkdir(parents=True)
+            bp_tool = "wiki/queries/2026-12-02-151120-tool-done"
+            bp_spiral = "wiki/queries/2026-12-02-151414-spiral-v2-cycle-43-worker-2"
+            keep_q = "wiki/queries/2026-12-02-152000-real-query"
+            for slug in (bp_tool, bp_spiral, keep_q):
+                (vault / f"{slug}.md").write_text("# Entry\n", encoding="utf-8")
+
+            synthesis = "# Vault Index\n\n## Synthesis\n- [[wiki/concepts/core]] - Pinned\n"
+            body = (
+                "\n## Auto-captured (ctx-managed)\n"
+                "<!-- ctx:auto:START -->\n"
+                f"- [[{bp_tool}]] - tool_use\n\n\n\n"
+                f"- [[{bp_spiral}]] - worker noise\n\n\n\n"
+                f"- [[{keep_q}]] - real entry\n"
+                "<!-- ctx:auto:END -->\n"
+            )
+            index_md = vault / "index.md"
+            index_md.write_text(synthesis + body, encoding="utf-8")
+
+            ctx = _ctx(vault, dry_run=False)
+            idx = V._Index(ctx)
+            acts = V._plan_index_log(ctx, idx)
+            self.assertEqual(len(acts), 1)
+            V._apply_regenerate(acts[0], ctx, index_md)
+
+            after = index_md.read_text(encoding="utf-8")
+            self.assertEqual(V.split_synthesis(synthesis + body)[0], V.split_synthesis(after)[0])
+            self.assertNotIn("151120-tool-done", after)
+            self.assertNotIn("spiral-v2-cycle", after)
+            self.assertIn("2026-12-02-152000-real-query", after)
+            self.assertNotIn("\n\n\n", after)

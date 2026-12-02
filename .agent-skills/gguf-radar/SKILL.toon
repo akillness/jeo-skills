@@ -1,9 +1,16 @@
-name: gguf-radar
-category: infrastructure
-subcategory: security
-interface: cli
-license: MIT
-tools: python3
-triggers: gguf,model-security,malware-detection,chat-template-audit,llm-supply-chain
-source: https://github.com/Root0ne/gguf-radar
-commit: 4e10c41
+N:gguf-radar
+D:Operate Root0ne/gguf-radar, a static analyzer and security auditing tool for GGUF model files that inspects metadata, chat templates, and tensor layouts for hidden malware, payload injections, and poisoned system prompts
+G:gguf-radar infrastructure security gguf model-security malware-detection chat-template-audit llm-supply-chain
+U[3]:
+  Operate Root0ne/gguf-radar, a static analyzer and security auditing tool for GGUF model files that inspects me
+  Triggers on: gguf, model-security, malware-detection, chat-template-audit, llm-supply-chain
+  Route out where appropriate to specialized ecosystem tools
+S[6]{n,action}:
+  1,Run offline preflight first to confirm tool availability and pinned file integrity
+  2,Verify installation channels & environment prerequisites
+  3,Official repository: git clone https://github.com/Root0ne/gguf-radar
+  4,Upstream commit pin: 4e10c418dd70c9d9b483af513930f3e6f7c20a8a (2026-11-28)
+  5,Upstream license: MIT
+  6,Execute verified workflows & operations
+R[1]:
+  Follow repository conventions and verify changes

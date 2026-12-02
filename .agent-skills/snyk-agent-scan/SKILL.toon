@@ -1,9 +1,15 @@
-name: snyk-agent-scan
-category: infrastructure
-subcategory: security
-interface: cli
-license: Apache-2.0
-tools: python3
-triggers: snyk-agent-scan,snyk,mcp-security,skill-audit,vulnerability-scanner
-source: https://github.com/snyk/agent-scan
-commit: e9cedaf
+N:snyk-agent-scan
+D:Operate snyk/agent-scan, Snyk's official security scanner for AI agents, MCP servers, and agent skills. Use when auditing already installed skills, configuration files, and live MCP server manifests for known CVEs, malic
+G:snyk-agent-scan infrastructure security snyk mcp-security skill-audit vulnerability-scanner agentic-security toxic-skills
+U[3]:
+  Operate snyk/agent-scan, Snyk's official security scanner for AI agents, MCP servers, and agent skills. Use wh
+  Triggers on: snyk-agent-scan, snyk, mcp-security, skill-audit, vulnerability-scanner, agentic-security, toxic-
+  Boundary: Gate all mutating system commands, network egress, and irreversible file removals with user confirma
+S[5]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Install Snyk Agent Scan: pip install snyk-agent-scan or run via Python 3.10+
+  3,Audit installed MCP servers and skills: snyk-agent-scan audit --all
+  4,Inspect detected ToxicSkills heuristics; privilege escalation flags; and vulnerable dependencies
+  5,Gate execution of MCP tools that request dangerous filesystem or network access without boundaries
+R[1]:
+  Follow repository conventions and verify changes

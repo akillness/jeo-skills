@@ -1,1 +1,20 @@
-compresso|compresso,compress video,compress image,batch compression,ffmpeg compression,offline video compress,tauri desktop compression,pngquant,jpegoptim,gifski|Free offline desktop video/image compression (Tauri+React). Batch compress, trim, convert, embed subtitles. Uses FFmpeg/pngquant/jpegoptim/gifski. Install: brew install --cask codeforreal1/tap/compresso or download DMG/MSI/AppImage from releases.|codeforreal1/compressO|AGPL-3.0|latest
+N:compresso
+D:Free offline desktop video/image compression (Tauri+React) — batch compress, trim/split, convert formats, embed subtitles. Install: brew install --cask codeforreal1/tap/compresso
+G:compresso cli-tools media-cli compression video-compression image-compression batch-compression ffmpeg tauri offline cross-platform pngquant
+U[5]:
+  Compress a single video or batch of videos without uploading to a third-party service
+  Reduce image file sizes (PNG → pngquant, JPEG → jpegoptim, GIF → gifski)
+  Trim or split video content without a full video editor
+  Convert between video/image formats via the FFmpeg pipeline
+  Embed subtitles into video files locally
+S[5]{n,action}:
+  1,compresso — Offline Batch Video & Image Compression
+  2,Installation
+  3,Plugin (Claude Code)
+  4,Homebrew (macOS)
+  5,Installer (all platforms)
+R[4]:
+  You need cloud-based transcoding or CDN delivery → route to a managed video service
+  You need programmatic FFmpeg scripting in CI/CD → call ffmpeg CLI directly
+  You need advanced NLE editing (multi-track, color grading) → route to a full video editor
+  You need streaming video packaging (HLS, DASH) → route to a dedicated packaging tool

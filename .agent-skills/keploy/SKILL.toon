@@ -1,9 +1,15 @@
-name: keploy
-category: engineering
-subcategory: testing
-interface: cli
-license: Apache-2.0
-tools: go,docker
-triggers: keploy,api-testing,traffic-recording,mock-generation,integration-testing
-source: https://github.com/keploy/keploy
-commit: a13830f
+N:keploy
+D:Operate keploy/keploy, an open-source testing platform that generates automated API tests and data mocks directly from real network traffic. Use when capturing production/staging HTTP, gRPC, and SQL interactions to creat
+G:keploy engineering testing api-testing traffic-recording mock-generation integration-testing e2e-testing sandbox-testing
+U[3]:
+  Operate keploy/keploy, an open-source testing platform that generates automated API tests and data mocks direc
+  Triggers on: keploy, api-testing, traffic-recording, mock-generation, integration-testing, e2e-testing, sandbo
+  Boundary: Gate all mutating system commands, network egress, and irreversible file removals with user confirma
+S[5]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Install Keploy binary via curl installer or Docker container: curl --silent -O -L https://keploy.io/install.sh
+  3,Record real traffic: keploy record -c "<app_startup_command>"
+  4,Test recorded traffic in isolated sandbox: keploy test -c "<app_startup_command>"
+  5,Gate production traffic recording to ensure sensitive PII or credentials are scrubbed via test config masks
+R[1]:
+  Follow repository conventions and verify changes

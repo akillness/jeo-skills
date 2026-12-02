@@ -1,1 +1,18 @@
-N:presentation-builder D:"Build real deck artifacts when the user needs editable slides, not just prose: investor, roadmap/QBR, launch, architecture/demo, workshop/training, and game pitch decks. Use when the job is to choose one deck mode, one smallest useful artifact packet, and one honest handoff surface (HTML review, PPTX, PDF, Google Slides, or Figma Slides). Route long-form docs to technical-writing, end-user tutorials to technical-writing, research manuscripts to research-paper-writing, and broad marketing planning to marketing-automation." P:documentation/presentation-builder G:presentation|slides-grab|pitch-deck|roadmap-deck|investor-deck|demo-deck|pptx|pdf|html-slides|storytelling F:Claude|ChatGPT|Gemini|Codex
+N:presentation-builder
+D:Build real deck artifacts when the user needs editable slides, not just prose: investor decks, roadmap/QBR decks, launch decks, architecture/demo decks, workshop/training decks, and game pitch or milestone decks. Use whe
+G:presentation-builder creative-media presentation slides-grab pitch-deck roadmap-deck investor-deck demo-deck pptx pdf html-slides storytelling
+U[5]:
+  The user needs an actual slide deck, not just bullets or a memo
+  The workflow needs slide planning, visual iteration, and deck-specific evidence
+  The work must survive browser review before export or downstream office/design-tool cleanup
+  The output needs an editable or shareable slide surface such as HTML viewer, PPTX, PDF, Google Slides, or Figm
+  The request names a deck artifact directly or clearly implies a presentation deliverable for review, pitching,
+S[6]{n,action}:
+  1,investor → fundraising; board; strategic pitch; or executive narrative deck
+  2,roadmap-review → roadmap; QBR; planning; KPI; status; or decision-review deck
+  3,launch-gtm → launch briefing; sales-enablement; product narrative; or GTM deck
+  4,architecture-demo → technical walkthrough; architecture review; developer talk; or demo deck
+  5,workshop-training → workshop; training; keynote; or enablement deck
+  6,game-pitch → publisher pitch; game concept; milestone update; or studio BD deck
+R[1]:
+  Follow repository conventions and verify changes

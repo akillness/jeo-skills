@@ -1,9 +1,16 @@
-name: pokerwise-ai-trainer
-category: research
-subcategory: data-analysis
-interface: desktop
-license: MIT
-tools: node,npm
-triggers: riverwise,poker-coach,hand-history,local-llm,desktop-app
-source: https://github.com/Clasponpierce/pokerwise-ai-trainer
-commit: 5ae581a
+N:pokerwise-ai-trainer
+D:Operate Clasponpierce/pokerwise-ai-trainer (Riverwise), a free local AI poker coach for Windows, macOS and Linux that answers questions about your own hand histories offline after a session. Use for post-session hand-his
+G:pokerwise-ai-trainer research data-analysis riverwise poker-coach hand-history local-llm desktop-app
+U[3]:
+  Operate Clasponpierce/pokerwise-ai-trainer (Riverwise), a free local AI poker coach for Windows, macOS and Lin
+  Triggers on: riverwise,poker-coach,hand-history,local-llm,desktop-app
+  Route out where appropriate to specialized ecosystem tools
+S[6]{n,action}:
+  1,Run offline preflight first to confirm tool availability and pinned file integrity
+  2,Verify installation channels & environment prerequisites
+  3,Official repository: git clone https://github.com/Clasponpierce/pokerwise-ai-trainer
+  4,Upstream commit pin: 5ae581a85551642328a30d7f53decb695f6c2258 (2026-11-30)
+  5,Upstream license: MIT
+  6,Execute verified workflows & operations
+R[1]:
+  Follow repository conventions and verify changes

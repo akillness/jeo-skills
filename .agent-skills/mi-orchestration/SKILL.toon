@@ -1,24 +1,16 @@
 N:mi-orchestration
-D:Design, audit, and safely resume mobile-game market-intelligence data flow from licensed raw snapshots through core, mart, health, candidate signals, report slots, and separate human decision records.
-G:mi-orchestration market-intelligence mobile-games Sensor-Tower Playliner data-lineage weekly backfill quarantine right-censoring human-ledger
-U[6]:
-  Design a versioned MI data-flow contract without inventing an upstream implementation
-  Audit existing artifact bytes and dependency fingerprints with the offline Node CLI
-  Plan the smallest safe resume boundary without running collectors or rebuilding state
-  Distinguish weekly health holds from limited backfill period exceptions
-  Review evidence-linked candidate signals and human-only decision handoffs
-  Separate authorized vendor access, content quality, integrity, and observed completion
-R[10]:
-  Default to read-only audit or resume planning
-  Do not turn API=0 into free data, UI automation, or permission exemption
-  Do not automate vendor web UI downloads or reuse unofficial endpoints
-  Require a qualifying Permitted AI Tool before licensed data inference; never train or distill it
-  Treat flowchart counts, dates, quotas, and thresholds as unverified examples
-  Preserve raw snapshots and keep human decisions out of core rebuilds
-  Block normal signals and render on failure or hold; preserve partial evidence in inbox
-  Mark only defined follow-up outcomes cut at observation end as right-censored; other gaps are incomplete/missing
-  Do not promote censored candidates or peer reviews into human decisions
-  Offline fixture PASS verifies integrity and structure, not live collection or business correctness
-E[2]{desc,in,out}:
-  "Resume a stale MI weekly report","existing run manifest, raw/config bytes, and read-only plan command","first stale stage, downstream dependency blockers, no executed rebuild"
-  "Backfill a partial month and accept its signal","incomplete window and candidate evidence","incomplete/missing reason, censor only a defined cut-off follow-up outcome, validity checks retained, human decision required"
+D:Design, audit, and safely resume mobile-game market-intelligence pipelines across licensed collection, immutable raw snapshots, normalized core, analytical marts, health gates, candidate signals, report rendering, and hu
+G:mi-orchestration research intelligence market-intelligence mobile-games sensor-tower playliner data-lineage reproducibility health-gates backfill human-decisions
+U[4]:
+  주간 MI 리포트의 raw → core → mart → health → signals → render/inbox 계보를 설계·감사한다
+  중단된 회차의 최신 증거와 재개 가능한 가장 작은 경계를 찾는다
+  weekly와 backfill, 결측과 0, 추정치와 실제값, 후보와 인간 결정을 구분한다
+  coverage/flip hold, quarantine, right-censoring, 보고서 슬롯, human-only 원장을 검토한다
+S[5]{n,action}:
+  1,MI orchestration
+  2,When to use this skill
+  3,Instructions
+  4,1. 작업 한 묶음을 고정한다
+  5,2. 수집 권한을 먼저 분리한다
+R[1]:
+  Follow repository conventions and verify changes

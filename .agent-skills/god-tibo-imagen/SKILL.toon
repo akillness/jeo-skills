@@ -1,1 +1,19 @@
-god-tibo-imagen|god-tibo-imagen,gti,image generation,codex image,chatgpt image,ai image generation,gpt image,ai image|Generate images via Codex ChatGPT backend with zero deps. CLI: gti --prompt "..." --output out.png. Reuses ~/.codex/auth.json — no new credentials. npm install -g god-tibo-imagen. Python: pip install god-tibo-imagen. Supports PNG/JPG/GIF/WebP input, dry-run, debug mode.|NomaDamas/god-tibo-imagen|MIT|latest
+N:god-tibo-imagen
+D:Generate images using Codex's ChatGPT backend with zero production dependencies. Reuses existing local Codex authentication (~/.codex/auth.json) — no new credentials needed. Supports CLI (gti command), Node.js library, a
+G:god-tibo-imagen creative-media image image-generation ai-image codex chatgpt gti cli npm python multimodal
+U[5]:
+  Generate AI images without a separate API key — reuses Codex auth
+  Automate image generation from shell scripts, Node.js, or Python workflows
+  Use reference images as context for guided generation (up to multiple images)
+  Run dry-run validation before submitting real generation requests
+  Integrate image generation into agent pipelines via the Python Client class
+S[5]{n,action}:
+  1,god-tibo-imagen — AI Image Generation via Codex Backend
+  2,Installation
+  3,Plugin (Claude Code)
+  4,npm (CLI — global)
+  5,npm (Library)
+R[3]:
+  You need a supported public API (this uses an undocumented internal backend — may change)
+  You do not have an active Codex / ChatGPT subscription with a valid ~/.codex/auth.json
+  You need guaranteed SLA or production-grade image generation → use DALL-E API or Stable Diffusion

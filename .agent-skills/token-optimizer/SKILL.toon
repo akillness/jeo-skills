@@ -1,9 +1,15 @@
-name: token-optimizer
-category: ai-agents
-subcategory: orchestration
-interface: cli
-license: NOASSERTION
-tools: python3
-triggers: token-optimizer,context-compaction,ghost-tokens,prompt-caching,claude-code
-source: https://github.com/alexgreensh/token-optimizer
-commit: 622ad74
+N:token-optimizer
+D:Operate alexgreensh/token-optimizer, an advanced context diagnostic and token optimizer for long-running Claude coding sessions. Use when debugging ghost tokens, preventing context compaction quality decay, profiling con
+G:token-optimizer ai-agents orchestration context-compaction ghost-tokens prompt-caching claude-code token-diagnostics context-quality
+U[3]:
+  Operate alexgreensh/token-optimizer, an advanced context diagnostic and token optimizer for long-running Claud
+  Triggers on: token-optimizer, context-compaction, ghost-tokens, prompt-caching, claude-code, token-diagnostics
+  Boundary: Gate all mutating system commands, network egress, and irreversible file removals with user confirma
+S[5]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Analyze transcript sessions in ~/.claude/projects to quantify ghost token generation and compaction drop-offs
+  3,Identify recurring prompt bloat; repeated tool outputs; and cache-breaking modifications
+  4,Apply targeted compaction rules and structured memory handoffs to preserve reasoning quality
+  5,Gate aggressive context truncation to ensure critical architectural decisions are not lost
+R[1]:
+  Follow repository conventions and verify changes
