@@ -63,20 +63,17 @@ BRAIN_DEFAULTS = {
 RULE_TEMPLATE = """\
 # Workflow Rules (openspace → rtk → semble → jev, then project memory)
 
-Applies automatically to every prompt in every project. The user never has to
-name these tools or run setup. Written and refreshed by `scripts/setup-workspace.py`;
-re-running the installer updates this block in place.
+Applies to every prompt in every project. Written and refreshed by
+`scripts/setup-workspace.py`; re-running the installer updates this block in place.
 
 ## Per-prompt order
 
 Run in this order. If a tool is missing, say so in one line and continue.
 
-1. **openspace** — weighted prior / standalone fallback. When a Jev profile is enabled
-   for this host, OpenSpace's local BM25 (`~/.agents/venvs/openspace/bin/python ~/.agents/skills/openspace/scripts/route_prompt.py --json "<prompt>"`)
-   acts only as a weighted prior fed into Jev (do not treat a standalone OpenSpace hook
-   note as final when Jev is active). When NO Jev profile is enabled, OpenSpace is the
-   standalone skill router: load the named skill from any hook note, or run
-   `~/.agents/venvs/openspace/bin/python ~/.agents/skills/openspace/scripts/route_prompt.py --explain "<prompt>"`
+1. **openspace** — skill-router prior. With a Jev profile enabled it is only a weighted
+   prior fed into Jev (`~/.agents/venvs/openspace/bin/python ~/.agents/skills/openspace/scripts/route_prompt.py --json "<prompt>"`).
+   With NO Jev profile it is the standalone router: load the skill named by any hook
+   note, or run `~/.agents/venvs/openspace/bin/python ~/.agents/skills/openspace/scripts/route_prompt.py --explain "<prompt>"`
    (the system `python3` lacks the `openspace` module) and load the top match.
 2. **rtk** — every shell command goes through the rtk hook; where the hook is not
    active, prefix the command with `rtk`.
@@ -84,12 +81,22 @@ Run in this order. If a tool is missing, say so in one line and continue.
    `semble find-related <file> <line> <path>`. No grep-and-read of whole files.
 4. **jev** — only after steps 2 and 3 both ran for this prompt, and only when a Jev
    profile is enabled (`node ~/.agents/jev/jev-harness.mjs --profile "$JEV_PROFILE" status`).
-   Then `route-skills --prefilter bm25 --top-k 5 "<task>"` is the unified skill router
-   (combining `skills.json` metadata BM25, `SKILL.toon`/section excerpts, and OpenSpace's
-   BM25 prior weights) and, before a risky action, `review` / `gate-tool`. Never run
-   jev before rtk and semble; skip silently when no profile is enabled (step 1 openspace
-   handles routing). Details: `jev-control-plane.md`.
+   Then `route-skills --prefilter bm25 --top-k 2 "<task>"` is the unified skill router
+   and, before a risky action, `review` / `gate-tool`. Never run jev before rtk and
+   semble; skip silently when no profile is enabled. Details: `jev-control-plane.md`.
 5. **Route by query type** (below).
+
+## Context budget
+
+Overrides the order above; context stays available and is loaded on demand.
+
+- Steps 1-4 are for discovery when the exact file or symbol is unknown. Skip them when
+  the user names the file or the turn is conversational.
+- A pre-prompt hook note already carries the Jev result: do not re-run `route-skills`
+  for the same prompt, only when no note is present or the task changes materially.
+- Never run `mex-agent graph scope` and `semble search` for the same question. Cap
+  exploratory output (`| head -80`, `--limit`), read files by line range, and do not
+  re-read a file or re-load a skill whose body is already in context.
 
 ## Route by query type
 
@@ -97,8 +104,8 @@ Run in this order. If a tool is missing, say so in one line and continue.
   `knowledge/work/active/`, paired to code via `.mex/context/knowledge-pairings.md`)
   and second-brain vault `{vault}`. Read `knowledge/index.md` or vault `index.md`
   first; `raw/**` is immutable. If neither is initialised, say "second-brain pending"
-  and fall back to normal search. For direct second-brain CRUD & search use
-  `second-brain save|update|delete|search|init-indexes` (or MCP `sb_save`/`sb_update`/`sb_delete`/`sb_search`).
+  and fall back to normal search. Direct CRUD & search:
+  `second-brain save|update|delete|search|init-indexes`.
 - **Code structure, callers, impact, project conventions** → mex. Read
   `.mex/ROUTER.md` first when it exists (an empty `.mex/` means mex has not run:
   say so and use semble), then `mex-agent wiki for-code <nodeId>`,
@@ -108,37 +115,31 @@ Run in this order. If a tool is missing, say so in one line and continue.
   - Past queries/work/concepts: `zg query "<q>" -g 'knowledge/**' -g '!knowledge/raw/**' -g '!knowledge/work/archive/**' --preview none --limit 5`, then read matched line ranges only.
   - Code only: `zg query "<q>" -g '!knowledge/**' --preview none --limit 8`, then confirm with `rg` or a file read. Exact identifiers go to `rg`, not `zg`.
   If `zg status --check-ready` fails, run `zg index` (incremental), then query.
-- **Code graph / DB fallback (jeox via ../jeo-code)** — when `.mex/` is missing or mex is unavailable,
-  `.jeo/db/jeo.db` is managed exclusively by `../jeo-code` (`jeo jeox` / `packages/jeo-mem`):
+- **Code graph / DB fallback (jeox)** — when `.mex/` is missing or mex is unavailable;
+  `.jeo/db/jeo.db` is managed exclusively by `../jeo-code`:
   `jeo jeox who-calls|what-calls|where-defined|impact <name>`, `jeo jeox query "<q>" -g GLOB...`,
-  `jeo jeox build` to refresh. MCP hosts call the same via the `jeox` server
-  (`jeox_where_defined`, `jeox_who_calls`, ...).
+  `jeo jeox build` to refresh (MCP hosts: the `jeox` server).
 - **RDF / OWL / SHACL / ontology work** → the `open-ontologies` skill, via its CLI
-  `batch -` mode (`open-ontologies --no-connect --pretty batch -`) and `jeo-ontology save|update|delete|search`
-  (or managed stdio MCP `open-ontologies` registered by `setup-mcp-hosts.py`). Start no network listener and register no MCP server on your own.
+  `batch -` mode (`open-ontologies --no-connect --pretty batch -`) and `jeo-ontology save|update|delete|search`.
+  Start no network listener and register no MCP server on your own.
 - **Improving this agent harness (rules, prompts, skills, hooks)** → harness2 method
   mode. `.harness2/workspace.json` maps the eight harness components to real files.
 
-## Global Default vs Project Override
+## Global default vs project override
 
-- **Global defaults** live in `~/.agents/rules/{rule}` and `~/.agents/harness/workspace.json`.
-  Every project inherits this workflow automatically unless overridden locally.
-- **Per-project isolated workflow**: configuring `<project>/.harness2/workspace.json` with
-  `"workflow": {"custom": true, ...}` (via `scripts/setup-workspace.py --custom-workflow`)
-  isolates that project's pipeline order, Jev profile, and skill root so global refreshes
-  preserve project-specific workflows untouched.
+Global defaults live in `~/.agents/rules/{rule}` and `~/.agents/harness/workspace.json`.
+A project isolates its own order, Jev profile and skill root with `"workflow": {"custom": true, ...}`
+in `.harness2/workspace.json` (`scripts/setup-workspace.py --custom-workflow`); global
+refreshes preserve it.
 
 ## Staying current
 
-- After meaningful work: `mex-agent log "<note>"`, `mex-agent check`, `zg index`.
-- Git post-commit hooks (`mex-agent watch` and the `zg index` block) and the
-  second-brain cron schedules refresh memory without a command from the user.
-- Re-running the installer refreshes rules, `.mex/`, the zvec index and the
-  `.harness2/` manifest.
-- **Single-source host skill isolation**: shared-root runtimes (`jeopi`, `omp`, `gjc`,
-  `jeo`, `codex`, `opencode`, `cursor`, `kimi`) read `~/.agents/skills` and their own
-  native root without scanning foreign `.claude/skills` or duplicating shared-root symlinks.
+After meaningful work: `mex-agent log "<note>"`, `mex-agent check`, `zg index`. Git
+post-commit hooks and second-brain cron schedules refresh memory on their own; re-running
+the installer refreshes rules, `.mex/`, the zvec index and the `.harness2/` manifest.
+
 """
+
 
 POINTER_TEMPLATE = """\
 ## Workflow rules
@@ -1095,6 +1096,11 @@ def step_rules(ctx: Ctx) -> dict:
             changed.append(f"{project_rule}: {upsert_rule_file(ctx, project_rule, proj_text, custom_workflow=is_custom)}")
 
         anchors = [ctx.project / n for n in ("AGENTS.md", "CLAUDE.md") if (ctx.project / n).is_file()]
+        # A CLAUDE.md that only imports AGENTS.md already carries its pointer block; a second copy
+        # would load the same text twice on every prompt.
+        if (ctx.project / "AGENTS.md").is_file() and ctx.project / "CLAUDE.md" in anchors \
+                and any(ln.strip() == "@AGENTS.md" for ln in (ctx.project / "CLAUDE.md").read_text(encoding="utf-8").splitlines()):
+            anchors.remove(ctx.project / "CLAUDE.md")
         for anchor in anchors or [ctx.project / "AGENTS.md"]:
             changed.append(f"{anchor.name}: {upsert_block(ctx, anchor, pointer)}")
     else:

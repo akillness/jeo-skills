@@ -1033,7 +1033,7 @@ backend and fallback allow-list. Configure or change a profile only after explic
 for that exact host and change. Never replace an unavailable backend by another profile.
 When Jev is explicitly invoked for a task, check the current host/profile, then run
 `node "$USER_HOME/.agents/jev/jev-harness.mjs" --profile "$JEV_PROFILE" status --operation route-skills`
-and `node "$USER_HOME/.agents/jev/jev-harness.mjs" --profile "$JEV_PROFILE" route-skills --top-k 5 "<approved task text>"`.
+and `node "$USER_HOME/.agents/jev/jev-harness.mjs" --profile "$JEV_PROFILE" route-skills --top-k 2 "<approved task text>"`.
 
 Run the second command only when the status permits it and transmission of the exact task
 text to the resolved endpoint and any allowed fallback destinations is approved. Local

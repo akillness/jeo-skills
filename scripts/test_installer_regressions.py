@@ -2388,5 +2388,83 @@ if not os.environ.get("NPM_NO_BINARY"):
         self.assertIn("Selected installation completed", result.stdout)
 
 
+class SkillsUpgradeRuleRefreshTests(unittest.TestCase):
+    """skills-upgrade.sh must re-copy installed rule files so template changes reach existing installs."""
+
+    STALE = "stale rule from an older release\n"
+    # An install written by an older release: the managed block holds the old template.
+    STALE_WORKFLOW = f"<!-- JEO-WORKFLOWS:START -->\n{STALE}<!-- JEO-WORKFLOWS:END -->\n"
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory(prefix="jeo-upgrade-rules-")
+        self.addCleanup(tmp.cleanup)
+        base = Path(tmp.name)
+        self.home = base / "home"
+        (self.home / ".agents/skills").mkdir(parents=True)
+        self.rules = self.home / ".agents/rules"
+        self.rules.mkdir(parents=True)
+        self.fake_cli = base / "bin/jeo-skill"
+        self.fake_cli.parent.mkdir()
+        self.fake_cli.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+        self.fake_cli.chmod(0o755)
+        self.workflow = self.rules / "jeo-workflows.md"
+        self.jev = self.rules / "jev-control-plane.md"
+
+    def upgrade(self, *args, env_extra=None):
+        env = {"PATH": os.environ["PATH"], "HOME": str(self.home), "JEO_SKILL_CMD": str(self.fake_cli)}
+        env.update(env_extra or {})
+        return subprocess.run(
+            ["bash", str(ROOT / "scripts/skills-upgrade.sh"), "--skip-pull", "--hosts", "", *args],
+            env=env, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=120,
+        )
+
+    def test_refreshes_installed_workflow_and_jev_rules(self):
+        self.workflow.write_text(self.STALE_WORKFLOW + "\n## My own rule\nkeep me\n", encoding="utf-8")
+        self.jev.write_text(self.STALE, encoding="utf-8")
+        result = self.upgrade()
+        self.assertEqual(result.returncode, 0, result.stdout)
+        workflow = self.workflow.read_text(encoding="utf-8")
+        self.assertNotIn(self.STALE, workflow)
+        self.assertIn("## My own rule\nkeep me\n", workflow, "text outside the managed block must survive")
+        self.assertIn("## Context budget", workflow)
+        self.assertIn("--top-k 2", workflow)
+        self.assertEqual(self.jev.read_text(encoding="utf-8"),
+                         (ROOT / "jev/jev-control-plane.rule.md").read_text(encoding="utf-8"))
+
+    def test_never_creates_rules_without_a_prior_install(self):
+        result = self.upgrade()
+        self.assertEqual(result.returncode, 0, result.stdout)
+        self.assertFalse(self.workflow.exists())
+        self.assertFalse(self.jev.exists())
+        self.assertFalse((self.home / ".claude/CLAUDE.md").exists(), "host pointer blocks must not appear on upgrade")
+
+    def test_dry_run_leaves_installed_rules_untouched(self):
+        self.workflow.write_text(self.STALE_WORKFLOW, encoding="utf-8")
+        self.jev.write_text(self.STALE, encoding="utf-8")
+        result = self.upgrade("--dry-run")
+        self.assertEqual(result.returncode, 0, result.stdout)
+        self.assertEqual(self.workflow.read_text(encoding="utf-8"), self.STALE_WORKFLOW)
+        self.assertEqual(self.jev.read_text(encoding="utf-8"), self.STALE)
+        self.assertIn(f"would refresh: {self.jev}", result.stdout)
+
+    def test_workspace_skip_opt_out_keeps_the_workflow_rule(self):
+        self.workflow.write_text(self.STALE_WORKFLOW, encoding="utf-8")
+        result = self.upgrade(env_extra={"JEO_SKILLS_WORKSPACE": "skip"})
+        self.assertEqual(result.returncode, 0, result.stdout)
+        self.assertEqual(self.workflow.read_text(encoding="utf-8"), self.STALE_WORKFLOW)
+
+    def test_symlinked_rules_are_left_alone(self):
+        shared = self.home / "shared"
+        shared.mkdir()
+        (shared / "workflow.md").write_text(self.STALE, encoding="utf-8")
+        (shared / "jev.md").write_text(self.STALE, encoding="utf-8")
+        self.workflow.symlink_to(shared / "workflow.md")
+        self.jev.symlink_to(shared / "jev.md")
+        result = self.upgrade()
+        self.assertEqual(result.returncode, 0, result.stdout)
+        self.assertEqual((shared / "workflow.md").read_text(encoding="utf-8"), self.STALE)
+        self.assertEqual((shared / "jev.md").read_text(encoding="utf-8"), self.STALE)
+
+
 if __name__ == "__main__":
     unittest.main()

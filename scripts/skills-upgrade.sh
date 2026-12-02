@@ -92,6 +92,28 @@ if [[ -f "$REPO_DIR/.agent-skills/skills.json" ]] && [[ -f "$HOME/.agents/jev/sk
     fi
   fi
 fi
+# Installed rule files are copies, not links: re-copy them from the checkout so a template change
+# (shorter workflow rule, context-budget section, --top-k 2) reaches existing installs too.
+# Only refresh rules a prior install already wrote; never create them on an upgrade.
+JEV_RULE_SRC="$REPO_DIR/jev/jev-control-plane.rule.md"
+JEV_RULE_DST="$HOME/.agents/rules/jev-control-plane.md"
+if [[ -f "$JEV_RULE_SRC" ]] && [[ -f "$JEV_RULE_DST" ]] && [[ ! -L "$JEV_RULE_DST" ]]; then
+  if [[ "$DRY_RUN" -eq 1 ]]; then
+    echo "would refresh: $JEV_RULE_DST"
+  else
+    cp -f "$JEV_RULE_SRC" "$JEV_RULE_DST"
+  fi
+fi
+WORKFLOW_RULE_DST="$HOME/.agents/rules/jeo-workflows.md"
+if [[ "${JEO_SKILLS_WORKSPACE:-}" != skip ]] && [[ -f "$REPO_DIR/scripts/setup-workspace.py" ]] \
+    && [[ -f "$WORKFLOW_RULE_DST" ]] && [[ ! -L "$WORKFLOW_RULE_DST" ]]; then
+  if ! python3 "$REPO_DIR/scripts/setup-workspace.py" --global-only \
+      --skip second-brain --skip host-context --skip host-isolation \
+      "${DRY_FLAG[@]+"${DRY_FLAG[@]}"}" </dev/null; then
+    echo "skills-upgrade: WARNING: global workflow rule refresh failed (see above); re-run scripts/setup-workspace.py --global-only" >&2
+  fi
+fi
+
 
 step "4/6 prune retired catalog copies"
 "$JEO_SKILL_CMD" prune-retired --global "${DRY_FLAG[@]+"${DRY_FLAG[@]}"}"

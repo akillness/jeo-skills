@@ -189,6 +189,7 @@ class WorkspaceSetupTests(unittest.TestCase):
             self.assertIn("JEO-WORKFLOWS:START", text)
             self.assertIn(f".agents/rules/{RULE}", text)
         self.assertIn("keep this line", (box.project / "AGENTS.md").read_text(encoding="utf-8"))
+
     def test_agy_host_gets_global_gemini_pointer_preserving_existing_rules(self):
         box = self.sandbox(tools=BIN_TOOLS + ("agy",))
         gemini = box.home / ".gemini/GEMINI.md"
@@ -226,6 +227,30 @@ class WorkspaceSetupTests(unittest.TestCase):
         self.assertIn("only after steps 2 and 3 both ran", text)
         for needle in ("knowledge/", "knowledge-pairings.md", "second-brain", "mex-agent", "zg query", "-g 'knowledge/**' -g '!knowledge/raw/**'", "open-ontologies", "harness2", ".harness2/workspace.json"):
             self.assertIn(needle, text)
+
+    def test_claude_md_importing_agents_md_gets_no_second_pointer(self):
+        # `@AGENTS.md` inlines AGENTS.md into CLAUDE.md, so a pointer block in both loads it twice.
+        box = self.sandbox()
+        (box.project / "AGENTS.md").write_text("# Mine\n", encoding="utf-8")
+        (box.project / "CLAUDE.md").write_text("@AGENTS.md\n", encoding="utf-8")
+        for _ in range(2):
+            proc, _ = box.run()
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertEqual((box.project / "CLAUDE.md").read_text(encoding="utf-8"), "@AGENTS.md\n")
+        self.assertEqual((box.project / "AGENTS.md").read_text(encoding="utf-8").count("JEO-WORKFLOWS:START"), 1)
+
+    def test_rules_carry_context_budget_and_stay_small(self):
+        # The rule is injected into every prompt: it must tell the agent to skip discovery when the
+        # target is known, not to re-run the hook-driven Jev router, and to keep the router's top-k small.
+        box = self.sandbox()
+        box.run()
+        for path in (box.home / ".agents/rules" / RULE, box.project / ".agents/rules" / RULE):
+            text = path.read_text(encoding="utf-8")
+            self.assertIn("## Context budget", text)
+            self.assertIn("do not re-run `route-skills`", text)
+            self.assertIn("--top-k 2", text)
+            self.assertNotIn("--top-k 5", text)
+            self.assertLess(len(text), 5400, f"{path}: workflow rule grew past its per-prompt context budget")
 
     def test_rule_files_are_always_applied_harness_rules(self):
         # jeopi injects a rule only with `alwaysApply: true` (or lists it with a description), and it parses
