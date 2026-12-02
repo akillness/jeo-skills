@@ -1,0 +1,16 @@
+N:opportunity-solution-tree
+D:Build an Opportunity Solution Tree (OST) to structure product discovery — map a desired outcome to opportunities, solutions, and experiments. Based on Teresa Torres' Continuous Discovery Habits. Use when structuring disc
+G:opportunity-solution-tree business pm-discovery pm-skills product-management opportunity solution tree
+U[4]:
+  Desired Outcome (top) — The measurable business or product outcome the team is pursuing. Should be a single, c
+  Opportunities (second level) — Customer needs, pain points, or desires discovered through research. These are 
+  Solutions (third level) — Possible ways to address each opportunity. Generate multiple solutions per opportuni
+  Experiments (bottom) — Fast, cheap tests to validate whether a solution actually addresses the opportunity. Us
+S[5]{n,action}:
+  1,Define the desired outcome — Confirm or help articulate a single; measurable outcome at the top of the tree
+  2,Map opportunities — From provided research; identify 3-7 customer opportunities (needs/pains). Group related o
+  3,Prioritize opportunities — Use Opportunity Score or qualitative assessment to rank. Focus on the top 2-3
+  4,Generate solutions — For each prioritized opportunity; brainstorm 3+ solutions from PM; Designer; and Engineer
+  5,Design experiments — For the most promising solutions; suggest 1-2 fast experiments. Specify: hypothesis; meth
+R[1]:
+  Follow repository conventions and verify changes

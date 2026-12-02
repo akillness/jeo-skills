@@ -1,0 +1,16 @@
+N:turbovec
+D:Use the RyanCodrai/turbovec project when integrating its in-process Python or Rust TurboQuant vector index: create an index, quantize/search vectors, persist/load a file, apply ID filters, or choose its framework adapter
+G:turbovec web data vector-index turboquant quantization python rust
+U[4]:
+  Check the actual checkout and source pin. From the jeo-skills repository root run python3 .agent-skills/turbov
+  Choose the library surface. Python imports TurboQuantIndex or IdMapIndex from turbovec; Rust uses the turbovec
+  Validate data shape and quality needs. Confirm vector dimension, row-major float32 input for Python, bit width
+  Get approval before effects. Ask before installing the package/toolchain, downloading models or vector dataset
+S[5]{n,action}:
+  1,Check the actual checkout and source pin. From the jeo-skills repository root run python3 .agent-skills/turbov
+  2,Choose the library surface. Python imports TurboQuantIndex or IdMapIndex from turbovec; Rust uses the turbovec
+  3,Validate data shape and quality needs. Confirm vector dimension; row-major float32 input for Python; bit width
+  4,Get approval before effects. Ask before installing the package/toolchain; downloading models or vector dataset
+  5,Check the pinned API and verify round-trip. After approval; inspect the checkout's Python/Rust API docs and pa
+R[1]:
+  Follow repository conventions and verify changes

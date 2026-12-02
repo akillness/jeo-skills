@@ -1,0 +1,15 @@
+N:mroffice
+D:Deploy, build, and orchestrate open-source AI office suite editors for documents, spreadsheets, and presentations using XinaTian/MROffice.
+G:mroffice utilities productivity office-suite document-editor spreadsheet presentation ai-office react
+U[3]:
+  MR Office online and the desktop app — free: real Word, Excel, PowerPoint and PDF editing, live co-editing and
+  The embed, for your own app — free to start, with everything included: the full formula engine, real Office fi
+  Businesses with heavier use — pay as you go on a fully hosted service: Starter at US$29 a month with 5,000 ses
+S[5]{n,action}:
+  1,MR Office
+  2,Free for individuals and small teams
+  3,AI that works inside your files
+  4,Let your AI agent edit Office files (MCP)
+  5,For developers
+R[1]:
+  Follow repository conventions and verify changes

@@ -1,0 +1,17 @@
+N:job-stories
+D:Create job stories using the 'When [situation], I want to [motivation], so I can [outcome]' format with detailed acceptance criteria. Use when writing job stories, creating JTBD-style backlog items, or expressing user si
+G:job-stories business pm-execution pm-skills product-management job stories
+U[4]:
+  $PRODUCT: The product or system name
+  $FEATURE: The new feature to break into job stories
+  $DESIGN: Link to design files (Figma, Miro, etc.)
+  $CONTEXT: User situations or job scenarios
+S[6]{n,action}:
+  1,Identify user situations that trigger the need
+  2,Define motivations underlying the user's behavior
+  3,Clarify outcomes the user wants to achieve
+  4,Apply JTBD framework: Focus on the job; not the role
+  5,Create acceptance criteria that validate the outcome is achieved
+  6,Use observable; measurable language
+R[1]:
+  Follow repository conventions and verify changes

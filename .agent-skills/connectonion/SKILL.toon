@@ -1,0 +1,18 @@
+N:connectonion
+D:Operate openonion/connectonion, the Apache-2.0 Python agent CLI harness whose single co command gives an AI agent accounts and tools: Gmail, Outlook, Google Calendar/Drive, YouTube, Slack, Discord, Telegram, WhatsApp, Li
+G:connectonion cli-tools automation-cli co-cli agent-cli gmail outlook calendar slack browser mcp rem
+U[5]:
+  Installing, upgrading, or diagnosing co (co --version, co doctor, co status)
+  Finding the right command: co commands | grep <word>, then co <group> --help (every page lists what it changes
+  Reading or acting on connected accounts: co gmail, co outlook, co gcalendar, co gdrive, co youtube, co slack, 
+  Driving the persistent browser (co browser), web search/fetch (co search, co fetch), or existing MCP servers a
+  Skills and context: co skills, co sub, co setup, co rem (notebook built from mail and coding sessions), co han
+S[6]{n,action}:
+  1,Run the offline gate
+  2,Find or install co (only if the user asked). If co is on PATH; continue. Otherwise show the user the two docum
+  3,Confirm the version and capabilities read-only
+  4,Classify the requested action with the tier table; then run the narrowest command. Quote the real --help "Effe
+  5,Preview; approve; apply. If the command has a preview; run it without --yes/--confirm; show it; ask; then re-r
+  6,Verify. For sends/posts use the matching list/read command or co approvals to confirm the effect; report what 
+R[1]:
+  Follow repository conventions and verify changes

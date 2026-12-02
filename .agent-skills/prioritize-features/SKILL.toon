@@ -1,0 +1,17 @@
+N:prioritize-features
+D:Prioritize a backlog of feature ideas based on impact, effort, risk, and strategic alignment with top 5 recommendations. Use when prioritizing a feature backlog, making scope decisions, or ranking product ideas.
+G:prioritize-features business pm-discovery pm-skills product-management prioritize features
+U[4]:
+  Understand priorities: Confirm the product objective and success metrics
+  Evaluate each feature against
+  Impact: How much does it move the needle on desired outcomes? Consider Opportunity Score if customer data is a
+  Effort: How much development, design, and coordination is required?
+S[6]{n,action}:
+  1,Understand priorities: Confirm the product objective and success metrics
+  2,Evaluate each feature against
+  3,Impact: How much does it move the needle on desired outcomes? Consider Opportunity Score if customer data is a
+  4,Effort: How much development; design; and coordination is required?
+  5,Risk: How much uncertainty exists? What assumptions need testing?
+  6,Strategic alignment: How well does it fit the product vision and current goals?
+R[1]:
+  Follow repository conventions and verify changes

@@ -1,0 +1,14 @@
+N:langchain-bmad
+D:Use when the user needs BMAD-style phased delivery for a LangChain, LangGraph, or Deep Agents project and wants the right framework skill at the right BMAD phase. Triggers on: langchain bmad, bmad langchain, langgraph bm
+G:langchain-bmad ai-agents agent-frameworks oh-my-gods agent-engineering langchain langgraph deep-agents bmad workflow structured-development framework-selection
+U[5]:
+  Start a new agent project and choose between LangChain, LangGraph, and Deep
+  Route a BMAD artifact or phase gate for a LangChain ecosystem project
+  Decide which framework-specific skill should be loaded next after a BMAD
+  Install the BMAD and LangChain skill sets together for one project
+  Keep framework choice, persistence, and HITL decisions aligned with BMAD
+S[2]{n,action}:
+  1,BMAD lane: bootstrap; phase-status; artifact-routing; phase-gate; or
+  2,Framework lane: LangChain; LangGraph; Deep Agents; or framework-selection
+R[1]:
+  Follow repository conventions and verify changes

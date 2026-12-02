@@ -1,0 +1,15 @@
+N:langchain-fundamentals
+D:Create LangChain agents with create_agent, define tools, and use middleware for human-in-the-loop and error handling.
+G:langchain-fundamentals ai-agents agent-frameworks langchain-skills langchain fundamentals
+U[3]:
+  HITL: middleware=[HumanInTheLoopMiddleware(interrupt_on={"dangerous_tool": True})] — requires checkpointer + t
+  Resume after interrupt: agent.invoke(types.Command(resume={"decisions": [{"type": "approve"}]}), config=config
+  Custom middleware: @wrap_tool_call decorator (Python) or createMiddleware({ wrapToolCall: ... }) (TypeScript)
+S[5]{n,action}:
+  1,Creating Agents with create_agent
+  2,Agent Configuration Options
+  3,Defining Tools
+  4,Middleware for Agent Control
+  5,Structured Output
+R[1]:
+  Follow repository conventions and verify changes

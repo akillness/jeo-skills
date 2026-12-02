@@ -1983,6 +1983,45 @@ test('jeo-preprompt mapped profile OFF and project OFF both suppress routing', (
   assert.equal(existsSync(projectOff.routeLog), false);
 });
 
+test('jeo-preprompt assist mode caps injected skills at <=2 skills and <=16 KiB', () => {
+  const f = fixture({ enabled: true });
+  const jevHome = join(f.home, '.agents', 'jev');
+  privateWrite(join(f.profileDir, `${f.profile}.env`), 'JEV_ENABLED=true\nJEV_MODE=api\nJEV_RUNTIME_MODE=assist\n');
+  const skills = join(f.root, 'skills');
+  const catalog = join(skills, 'skills.json');
+  privateWrite(catalog, JSON.stringify({
+    skills: [
+      { name: 'skill-a', path: 'skill-a/SKILL.md', category: 'engineering', description: 'Skill A' },
+      { name: 'skill-b', path: 'skill-b/SKILL.md', category: 'engineering', description: 'Skill B' },
+      { name: 'skill-c', path: 'skill-c/SKILL.md', category: 'engineering', description: 'Skill C' },
+    ],
+    categories: { engineering: ['skill-a', 'skill-b', 'skill-c'] },
+    model_policies: {},
+  }));
+  const largeBody = 'X'.repeat(10_000);
+  for (const name of ['skill-a', 'skill-b', 'skill-c']) {
+    privateWrite(join(skills, name, 'SKILL.md'), `---\nname: ${name}\ndescription: ${name}\n---\n# ${name}\n${largeBody}\n`);
+  }
+  const controller = join(jevHome, 'jev-plugin.mjs');
+  mkdirSync(jevHome, { recursive: true });
+  copyFileSync(plugin, controller);
+  writeFileSync(join(jevHome, 'jev-harness.mjs'), [
+    'export async function routeSkills() {',
+    "  return { topK: [{ name: 'skill-a' }, { name: 'skill-b' }, { name: 'skill-c' }], routing: [] };",
+    '}',
+    '',
+  ].join('\n'));
+  const result = runPlugin(f, ['jeo-preprompt', '--agent', 'jeo', '--profile', f.profile], {
+    input: JSON.stringify({ prompt: 'run engineering task', cwd: f.root }),
+    env: { JEV_PLUGIN_CONTROLLER: controller, JEV_CATALOG_PATH: catalog },
+    entry: controller,
+    cwd: f.root,
+  });
+  assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
+  const skillHeaders = result.stdout.match(/### Skill: /g) || [];
+  assert.ok(skillHeaders.length <= 2, `Expected <=2 injected skills, got ${skillHeaders.length}`);
+  assert.ok(Buffer.byteLength(result.stdout, 'utf8') <= 16_384, `Expected <=16384 bytes, got ${Buffer.byteLength(result.stdout, 'utf8')}`);
+});
 
 test('jev-controller forwards JEV_DEADLINE_MS and memoizes unchanged context events in jev-only mode', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'jev-ctrl-memo-'));

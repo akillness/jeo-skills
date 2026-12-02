@@ -1,0 +1,17 @@
+N:lazyweb
+D:Lazyweb is the design-evidence skill for AI coding agents. Use it when designing, critiquing, or changing product UI — it provides real app screenshots, competitor references, best practices, quick examples, creative cro
+G:lazyweb web design design-research ui-reference product-design competitive-analysis paywall-optimization a-b-testing monetization
+U[2]:
+  Refero Styles — Real product screenshots and monochrome interface references for cohesive design systems
+  React Bits — Visual components and effects library with interactive examples
+S[5]{n,action}:
+  1,Design References
+  2,First Run
+  3,Routing
+  4,Mode Handoff
+  5,Search Discipline
+R[4]:
+  Always inspect the live MCP tool list before assuming optional filters or backend
+  The current public gateway normally exposes lazyweb_health, lazyweb_search
+  All current public Lazyweb MCP tools and visible workflow skills are free
+  Pass high_design_bar: true only to tools whose live schema exposes it, and

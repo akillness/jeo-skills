@@ -1,0 +1,16 @@
+N:repo-knowledge-wiki
+D:Manage a repository-local LLM wiki, query history, and active work-check memory alongside code in one Git repository without mixing noise into code search. Pairs knowledge/ documents with code symbols via .mex/context/kn
+G:repo-knowledge-wiki utilities knowledge llm-wiki mex zvec-grep knowledge-base code-doc-pairing work-memory context-gate
+U[4]:
+  Bootstrapping a repository-local knowledge/ tree (raw/, queries/, work/active/, work/archive/, concepts/) sepa
+  Pairing query history, design decisions, or active work checklists to exact code symbols via .mex/context/know
+  Running minimal-context retrieval (Context Gate) so code searches exclude wiki noise and wiki searches exclude
+  Auditing pairing drift between knowledge/ frontmatter (paired_symbols) and .mex/ grounded entities
+S[5]{n,action}:
+  1,When to use this skill
+  2,Architecture (Dual-Layer Bridge)
+  3,Instructions
+  4,1. Bootstrap a repository
+  5,2. Follow the Context Gate on every lookup
+R[1]:
+  Follow repository conventions and verify changes

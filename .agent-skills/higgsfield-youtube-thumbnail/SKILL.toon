@@ -1,0 +1,18 @@
+N:higgsfield-youtube-thumbnail
+D:Create high-click-through YouTube thumbnails and vertical video covers through the Higgsfield CLI. Builds a truthful information-gap concept, preserves up to three referenced identities, supports logos and controlled var
+G:higgsfield-youtube-thumbnail creative-media image higgsfield higgsfield-cli youtube thumbnail
+U[3]:
+  If higgsfield is missing, ask the user to install it after inspecting the official installer script from https
+  If higgsfield account status reports Session expired or Not authenticated, ask the user to run higgsfield auth
+  Confirm the locked model contracts when the catalog may have changed
+S[5]{n,action}:
+  1,Higgsfield YouTube Thumbnail
+  2,Bootstrap
+  3,UX rules
+  4,Intake gates
+  5,Concept gate
+R[4]:
+  Match the user's language. Keep CLI/model mechanics out of normal chat
+  Do not ask for facts already present in the brief. Ask one compact question only when a missing choice changes
+  Never invent claims, outcomes, products, people, screenshots, or statistics that are not true of the video
+  Do not print raw JSON or job IDs to the user. Deliver the image URL and a short variant label

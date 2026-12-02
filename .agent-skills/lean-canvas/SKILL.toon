@@ -1,0 +1,16 @@
+N:lean-canvas
+D:Generate a Lean Canvas with problem, solution, metrics, cost structure, UVP, unfair advantage, channels, segments, and revenue. Use when exploring a lean startup canvas, testing a business hypothesis, or modeling a new v
+G:lean-canvas business pm-strategy pm-skills product-management lean canvas
+U[3]:
+  Name: lean-canvas
+  Description: Generate a Lean Canvas business model with detailed sections for problem, solution, metrics, cost
+  Triggers: lean canvas, startup canvas, lean model, business hypothesis
+S[6]{n,action}:
+  1,Define the core problem(s) being solved
+  2,Outline 2-3 solution approaches
+  3,Craft a compelling UVP
+  4,Identify what creates competitive advantage
+  5,Target 1-2 customer segments
+  6,Map acquisition channels
+R[1]:
+  Follow repository conventions and verify changes

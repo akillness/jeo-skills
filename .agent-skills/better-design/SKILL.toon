@@ -1,0 +1,16 @@
+N:better-design
+D:Operate marvkr/better-design as a schema-checked design MCP and shadcn registry workflow: retrieve focused guidance, choose an approved system, inspect tokens and component payloads, and review a UI with explicit evidenc
+G:better-design web design ui-design source-pinned
+U[4]:
+  Load Better Design guidance for an explicitly selected UI task
+  Inspect or integrate one Better Design shadcn registry item
+  Choose a starting theme for a new interface with user selection
+  Explain connection requirements or review claims without executing setup
+S[5]{n,action}:
+  1,Better Design
+  2,When to use this skill
+  3,Instructions
+  4,1. Choose guidance; registry; connection or review
+  5,2. Discover actual tools before invoking them
+R[1]:
+  Follow repository conventions and verify changes

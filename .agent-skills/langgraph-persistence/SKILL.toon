@@ -1,0 +1,15 @@
+N:langgraph-persistence
+D:INVOKE THIS SKILL when your LangGraph needs to persist state, remember conversations, travel through history, or configure subgraph checkpointer scoping. Covers checkpointers, thread_id, time travel, Store, and subgraph 
+G:langgraph-persistence ai-agents agent-frameworks langchain-skills langgraph persistence
+U[3]:
+  checkpointer=False — Subgraph doesn't need interrupts or persistence. Simplest option, no checkpoint overhead
+  None (default / omit checkpointer) — Subgraph needs interrupt() but not multi-turn memory. Each invocation sta
+  checkpointer=True — Subgraph needs to remember state across invocations (multi-turn conversations). Each call 
+S[5]{n,action}:
+  1,Checkpointer Setup
+  2,Thread Management
+  3,State History & Time Travel
+  4,Subgraph Checkpointer Scoping
+  5,When to use each mode
+R[1]:
+  Follow repository conventions and verify changes

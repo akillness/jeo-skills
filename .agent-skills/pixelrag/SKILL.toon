@@ -1,0 +1,16 @@
+N:pixelrag
+D:Operate StarTrail-org/PixelRAG for screenshot-based visual retrieval: render pages or documents into image tiles, chunk/embed them, build a FAISS index, configure local search, or inspect its search API. Use when the tas
+G:pixelrag web data visual-rag faiss screenshots multimodal-retrieval pixelshot
+U[4]:
+  Check the source pin. From jeo-skills root use python3 .agent-skills/pixelrag/scripts/preflight.py --repo /abs
+  Choose local or hosted retrieval explicitly. PixelRAG renders visual documents/pages to image tiles, embeds vi
+  Map the local pipeline. Separate pixelshot capture from pixelrag stages (chunk, embed, build-index, index, ser
+  Get approval before effects. Ask before installing extras/native packages; downloading model weights or datase
+S[5]{n,action}:
+  1,Check the source pin. From jeo-skills root use python3 .agent-skills/pixelrag/scripts/preflight.py --repo /abs
+  2,Choose local or hosted retrieval explicitly. PixelRAG renders visual documents/pages to image tiles; embeds vi
+  3,Map the local pipeline. Separate pixelshot capture from pixelrag stages (chunk; embed; build-index; index; ser
+  4,Get approval before effects. Ask before installing extras/native packages; downloading model weights or datase
+  5,Verify by stage. After approval; inspect pixelrag <stage> --help; run a small authorized sample; verify render
+R[1]:
+  Follow repository conventions and verify changes

@@ -1,0 +1,17 @@
+N:metrics-dashboard
+D:Define and design a product metrics dashboard with key metrics, data sources, visualization types, and alert thresholds. Use when creating a metrics dashboard, defining KPIs, setting up product analytics, or building a d
+G:metrics-dashboard business pm-discovery pm-skills product-management metrics dashboard
+U[4]:
+  Identify the metrics framework — organize metrics into layers
+  For each metric, define
+  Design the dashboard layout
+  Set review cadence
+S[6]{n,action}:
+  1,Identify the metrics framework — organize metrics into layers
+  2,For each metric; define
+  3,Design the dashboard layout
+  4,Set review cadence
+  5,Daily: Operational health (errors; latency; critical flows)
+  6,Weekly: Input metrics and engagement trends
+R[1]:
+  Follow repository conventions and verify changes

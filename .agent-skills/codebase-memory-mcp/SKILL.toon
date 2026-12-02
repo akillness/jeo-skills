@@ -1,0 +1,16 @@
+N:codebase-memory-mcp
+D:Operate DeusData/codebase-memory-mcp, the local code-graph and MCP server: inspect indexing, graph queries, daemon/config behavior, releases and client integration. Use when the user names this exact project or its CLI/M
+G:codebase-memory-mcp engineering code-navigation code-graph mcp codebase-memory indexing static-analysis
+U[4]:
+  Confirm the repo/commit against references/source.json. For a checkout, from repo root run python3 .agent-skil
+  Classify the request: code graph/index, CLI/daemon settings, release wrapper, or MCP client integration. For a
+  Inspect actual distribution/version before recommending installation. The pinned Go wrapper downloads the rele
+  Require explicit approval before downloading/installing, registering MCP configuration, starting daemon/watche
+S[5]{n,action}:
+  1,Confirm the repo/commit against references/source.json. For a checkout; from repo root run python3 .agent-skil
+  2,Classify the request: code graph/index; CLI/daemon settings; release wrapper; or MCP client integration. For a
+  3,Inspect actual distribution/version before recommending installation. The pinned Go wrapper downloads the rele
+  4,Require explicit approval before downloading/installing; registering MCP configuration; starting daemon/watche
+  5,Report observed commit and package path; exact config/index/client effects; and whether a daemon or MCP client
+R[1]:
+  Follow repository conventions and verify changes

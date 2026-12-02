@@ -23,16 +23,9 @@ A curated, cross-platform catalog of categorized AI agent skills (current count:
 - Browse/install: `jeo-skill categories` / `jeo-skill install <names> --dry-run`
 
 ## Code Graph
-The repo is indexed into `.mex/graph.db`. Use it to avoid re-reading code you already have — it is one tool alongside Grep/Glob, not a replacement for them.
-- Resolve the binary before the first call. TeX Live also ships a `mex`, and on this machine bare `mex` resolves to it. `mex --version` must print a bare semver (e.g. `0.7.1`); if it prints `pdfTeX ...` or is missing, use `mex-agent` (installed at `~/.local/bin/mex-agent`) or `npx mex-agent`. Sandboxes with a minimal PATH (e.g. Aside) see neither — call the package entrypoint by absolute path instead. Never assume bare `mex` is mex-agent.
-- If you know the symbol name, go straight to it: `mex graph query <who-calls|what-calls|where-defined> <symbol>` and `mex graph get <id>` are exact and cheap. This is the strongest part of the graph. Give it exact names — an approximate name can return a confident wrong match.
-- Exploring an unfamiliar task? `mex graph scope "<task>"` returns a compact JSONL manifest (`meta`, `fact`s, `summary`). Scope matches on words, not meaning: if your phrasing does not share vocabulary with the code, results will be weak. Treat it as a starting point, never as a complete answer.
-- If the manifest does not clearly contain what you need, use Grep/Glob instead. Do not expand node ids that look irrelevant, and do not re-run `scope` with reworded phrasing more than once — that costs more than searching directly.
-- Treat any source the graph DOES return as ALREADY READ; do not re-open those files.
-- Pick 1-3 relevant node ids from the manifest and expand only those with `mex graph get <id> --detail source`.
-- Before editing a symbol, run `mex impact <symbol|file>` to see affected callers and scaffold memory.
-- If a result is `truncated`, do NOT repeat the broad query — narrow the task or use the summary's `suggestedNextCommands`. Scale through a few focused calls, never one giant response.
-- During `mex sync`, adjudicate any AMBIGUOUS grounding; after repairs, ensure the refreshed grounding is re-emitted.
+- Use `mex-agent` (never bare `mex`, which resolves to TeX Live) or `npx mex-agent`.
+- Run `mex-agent graph query <who-calls|what-calls|where-defined> <symbol>` and `mex-agent impact <symbol|file>` before editing symbols; treat graph-returned source as already read.
+- Consult `.mex/ROUTER.md` when project structure, conventions, or patterns are needed.
 
 ## After Every Task
 After meaningful work, run GROW:

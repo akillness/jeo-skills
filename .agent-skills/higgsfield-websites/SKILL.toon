@@ -1,0 +1,18 @@
+N:higgsfield-websites
+D:Build, edit, and deploy full-stack websites, apps and games via the Higgsfield CLI (higgsfield website …). Each is a React 19 + TanStack Start SSR app in one Cloudflare Worker (D1/R2/KV/DO/Containers). THREE product type
+G:higgsfield-websites web frontend higgsfield higgsfield-cli websites
+U[3]:
+  --type website — a standalone product with NO Higgsfield integration
+  --type app — a product tightly integrated with Higgsfield: its users
+  --type game — a browser game: realtime multiplayer rooms on the game
+S[5]{n,action}:
+  1,Higgsfield website builder (CLI) — three product types; three flows
+  2,The three types — and the REQUIRED --type on create
+  3,Always set a subdomain on create
+  4,Prerequisites
+  5,Pick the path; then follow ONE flow end-to-end
+R[4]:
+  Be concise. No raw website IDs, tokens, or JSON dumps in chat. After a
+  Never echo the scoped git token back to the user, and never commit it
+  Detect the user's language from the first message and reply in it. CLI flags
+  Every deploy ships the live public site immediately — there is no

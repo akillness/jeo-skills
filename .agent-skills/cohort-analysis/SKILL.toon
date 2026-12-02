@@ -1,0 +1,15 @@
+N:cohort-analysis
+D:Perform cohort analysis on user engagement data — retention curves, feature adoption trends, and segment-level insights. Use when analyzing user retention by cohort, studying feature adoption over time, investigating chu
+G:cohort-analysis business pm-analytics pm-skills product-management cohort analysis
+U[4]:
+  Accept CSV, Excel, or JSON data files with user cohort information
+  Verify data structure: cohort identifier, time periods, engagement metrics
+  Check for missing values and data quality issues
+  Summarize key statistics (cohort sizes, date ranges, metrics available)
+S[4]{n,action}:
+  1,Accept CSV; Excel; or JSON data files with user cohort information
+  2,Verify data structure: cohort identifier; time periods; engagement metrics
+  3,Check for missing values and data quality issues
+  4,Summarize key statistics (cohort sizes; date ranges; metrics available)
+R[1]:
+  Follow repository conventions and verify changes

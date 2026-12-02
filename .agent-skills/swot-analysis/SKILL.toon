@@ -1,0 +1,16 @@
+N:swot-analysis
+D:Perform a detailed SWOT analysis — strengths, weaknesses, opportunities, and threats with actionable recommendations. Use when doing strategic assessment, competitive analysis, or evaluating a product or business positio
+G:swot-analysis business pm-strategy pm-skills product-management swot analysis
+U[3]:
+  Name: swot-analysis
+  Description: Perform a detailed SWOT analysis for a product. Identifies strengths, weaknesses, opportunities, 
+  Triggers: SWOT analysis, strengths weaknesses, SWOT matrix, strategic assessment
+S[6]{n,action}:
+  1,Identify 5-7 strengths (be honest about competitive advantages)
+  2,List 5-7 weaknesses (avoid minimizing; focus on addressable gaps)
+  3,Map 5-7 opportunities (prioritize by market size and alignment)
+  4,Flag 5-7 threats (assess probability and impact)
+  5,Cross-reference analysis for strategic insights
+  6,How do we leverage strengths to capture opportunities?
+R[1]:
+  Follow repository conventions and verify changes

@@ -1,0 +1,16 @@
+N:flide
+D:Operate OmniJev Flide decision inference with exact state forking and its System One API. Use when the user asks to install, serve, verify, or troubleshoot Flide, run OneJev or other supported decision models on NVIDIA G
+G:flide cli-tools ai-cli decision-inference onejev system-one nvidia state-forking
+U[4]:
+  Read operation.md, then identify the target host, Python environment, model, GPU memory, data sensitivity and 
+  Before installation or execution, obtain authorization appropriate to the operation: package/model downloads a
+  If approved, follow the upstream install and serve examples in the reference. Bind explicitly to loopback: ups
+  Submit only approved test data to the user's authorized endpoint; inspect the response and errors. Verify exac
+S[5]{n,action}:
+  1,Read operation.md; then identify the target host; Python environment; model; GPU memory; data sensitivity and 
+  2,Before installation or execution; obtain authorization appropriate to the operation: package/model downloads a
+  3,If approved; follow the upstream install and serve examples in the reference. Bind explicitly to loopback: ups
+  4,Submit only approved test data to the user's authorized endpoint; inspect the response and errors. Verify exac
+  5,Report exact commands; model; environment and observed outputs. Do not infer GPU compatibility or successful i
+R[1]:
+  Follow repository conventions and verify changes

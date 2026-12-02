@@ -1,0 +1,17 @@
+N:pricing-strategy
+D:Analyze and design pricing strategies including pricing models, competitive pricing analysis, willingness-to-pay estimation, and price elasticity. Use when setting prices, evaluating pricing models, preparing for a prici
+G:pricing-strategy business pm-strategy pm-skills product-management pricing strategy
+U[4]:
+  Understand the value delivered
+  What is the core value proposition?
+  What is the customer's alternative (and its cost)?
+  What quantifiable outcomes does the product deliver? (time saved, revenue gained, cost reduced)
+S[6]{n,action}:
+  1,Understand the value delivered
+  2,What is the core value proposition?
+  3,What is the customer's alternative (and its cost)?
+  4,What quantifiable outcomes does the product deliver? (time saved; revenue gained; cost reduced)
+  5,What is the customer's willingness to pay based on that value?
+  6,Evaluate pricing models — recommend the best fit
+R[1]:
+  Follow repository conventions and verify changes

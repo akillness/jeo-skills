@@ -1,0 +1,15 @@
+N:openrig
+D:Operate mvschwarz/openrig, the Apache-2.0 OpenRig CLI, daemon, TUI and persistent multi-agent rig system for Claude Code, Codex and Pi. Use when a user names OpenRig, the rig CLI, @openrig/cli, rig specs, kernel/operator
+G:openrig cli-tools ai-cli rig multi-agent agent-harness claude-code codex tmux herdr tui daemon
+U[3]:
+  Fit-check, install, upgrade, configure, preflight, operate, recover, or troubleshoot OpenRig
+  Work with @openrig/cli, rig specs and bundles, the kernel/operator, tmux/Herdr views, seats, queues, snapshots
+  Read references/upstream.md when the request reaches daemon/kernel/seat state, installation, RigSpec, host top
+S[5]{n,action}:
+  1,OpenRig operator
+  2,When to use this skill
+  3,Instructions
+  4,1. Freeze the surface
+  5,2. Run the offline gate first
+R[1]:
+  Follow repository conventions and verify changes

@@ -1,0 +1,17 @@
+N:palmier-pro
+D:Drive Palmier Pro, an open source AI-native macOS video editor (Swift, SwiftUI/AppKit, AVFoundation) that exposes its timeline as an MCP server at http://127.0.0.1:19789/mcp so Claude Code/Desktop, Cursor, or Codex can r
+G:palmier-pro creative-media video video-editor mcp swift swiftui avfoundation ai-video timeline-editing macos generative-ai
+U[5]:
+  Connecting an MCP client (Claude Code, Claude Desktop, Cursor, Codex) to a
+  Reading or editing a Palmier Pro project's timeline, tracks, clips, media
+  Triggering generative AI (generate_video, generate_image
+  Building, running, or testing the Palmier Pro Swift app from source
+  Debugging or extending the MCP tool surface itself
+S[5]{n,action}:
+  1,Palmier Pro — AI-native video editor via MCP
+  2,When to use this skill
+  3,When not to use this skill
+  4,Instructions
+  5,Step 1: Confirm the app is open; then connect your MCP client
+R[1]:
+  Follow repository conventions and verify changes

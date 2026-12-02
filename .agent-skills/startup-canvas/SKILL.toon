@@ -1,0 +1,16 @@
+N:startup-canvas
+D:Generate a Startup Canvas combining Product Strategy (9 sections) and Business Model (costs + revenue) for a new product. An alternative to BMC and Lean Canvas that separates strategy from business model. Use when launch
+G:startup-canvas business pm-strategy pm-skills product-management startup canvas
+U[3]:
+  Name: startup-canvas
+  Description: Generate a Startup Canvas for a new product. Combines the 9-section Product Strategy Canvas with 
+  Triggers: startup canvas, new product canvas, startup strategy, startup business model
+S[6]{n,action}:
+  1,Define the vision and aspirational impact
+  2,Identify 2–3 target market segments with JTBD
+  3,Establish cost positioning (low cost vs premium)
+  4,Develop value propositions for each segment
+  5,List explicit trade-offs
+  6,Set North Star and quarterly OMTM
+R[1]:
+  Follow repository conventions and verify changes

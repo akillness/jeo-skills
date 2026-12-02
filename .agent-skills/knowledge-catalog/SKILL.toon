@@ -1,0 +1,16 @@
+N:knowledge-catalog
+D:Work with GoogleCloudPlatform/knowledge-catalog, a repository of Google Cloud Knowledge Catalog samples, agents, and tools. Use when inspecting its OKF reference-agent, mdcode/kcmd semantic-model catalog workflows, sampl
+G:knowledge-catalog infrastructure cloud-data google-cloud semantic-model governance samples
+U[4]:
+  Route by component, not name. This exact repository contains tools, agent samples, and examples around Google 
+  Identify the path: OKF reference-agent enrichment, mdcode's kcmd semantic-model workflow, or a particular samp
+  Separate local transformation from cloud operations. The mdcode semantic emitter is a pure IR-to-resource mapp
+  Keep scope and version explicit. Use pinned source evidence as a snapshot, then inspect the user's checkout an
+S[5]{n,action}:
+  1,Route by component; not name. This exact repository contains tools; agent samples; and examples around Google 
+  2,Identify the path: OKF reference-agent enrichment; mdcode's kcmd semantic-model workflow; or a particular samp
+  3,Separate local transformation from cloud operations. The mdcode semantic emitter is a pure IR-to-resource mapp
+  4,Keep scope and version explicit. Use pinned source evidence as a snapshot; then inspect the user's checkout an
+  5,Gate external effects individually. Approval is required before installing packages; downloading/cloning sourc
+R[1]:
+  Follow repository conventions and verify changes

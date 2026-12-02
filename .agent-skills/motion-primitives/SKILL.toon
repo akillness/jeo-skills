@@ -1,0 +1,15 @@
+N:motion-primitives
+D:Inspect, integrate, and adapt ibelick/motion-primitives React components from their source and registry definitions. Use when the user names Motion Primitives, motion-primitives.com, TextEffect, InView, or its composable
+G:motion-primitives web frontend ui-design source-pinned
+U[3]:
+  Select or customize an exact ibelick/motion-primitives component in a React web app
+  Reconcile a docs example with its registry payload, helpers, exports, or installed source
+  Review the library's text, in-view, or dialog behavior before application integration
+S[5]{n,action}:
+  1,Motion Primitives
+  2,When to use this skill
+  3,Instructions
+  4,1. Bound the component request
+  5,2. Resolve the distribution and dependency contract
+R[1]:
+  Follow repository conventions and verify changes

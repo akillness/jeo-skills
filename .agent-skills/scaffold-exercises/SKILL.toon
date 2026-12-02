@@ -1,0 +1,17 @@
+N:scaffold-exercises
+D:Create exercise directory structures with sections, problems, solutions, and explainers that pass linting. Use when user wants to scaffold exercises, create exercise stubs, or set up a new course section.
+G:scaffold-exercises engineering testing exercise-scaffolding ai-hero-cli course-sections problem-solution lint-compliant
+U[2]:
+  Create exercise directory structures with sections, problems, solutions, and explainers that pass linting
+  Use when user wants to scaffold exercises, create exercise stubs, or set up a new course section
+S[5]{n,action}:
+  1,Parse the plan - extract section names; exercise names; and variant types
+  2,Create directories - mkdir -p for each path
+  3,Create stub readmes - one readme.md per variant folder with a title
+  4,Run lint - pnpm ai-hero-cli internal lint to validate
+  5,Fix any errors - iterate until lint passes
+R[4]:
+  Each exercise has subfolders (problem/, solution/, explainer/)
+  At least one of problem/, explainer/, or explainer.1/ exists
+  readme.md exists and is non-empty in the primary subfolder
+  No .gitkeep files

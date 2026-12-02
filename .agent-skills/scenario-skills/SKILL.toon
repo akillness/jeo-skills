@@ -1,0 +1,15 @@
+N:scenario-skills
+D:Scenario AI agent skills for generating game textures, skyboxes, audio, and 3D assets with expert DCC integrations for Blender, Maya, ZBrush, Unreal, and Unity.
+G:scenario-skills game art-resources scenario textures skybox 3d-assets maya zbrush unreal unity
+U[4]:
+  Specialized workflows - Multi-step procedures for specific domains
+  Tool integrations - Instructions for working with specific file formats or APIs
+  Domain expertise - Company-specific knowledge, schemas, business logic
+  Bundled resources - Scripts, references, and assets for complex and repetitive tasks
+S[4]{n,action}:
+  1,"What functionality should the image-editor skill support? Editing; rotating; anything else?"
+  2,"Can you give some examples of how this skill would be used?"
+  3,"I can imagine users asking for things like 'Remove the red-eye from this image' or 'Rotate this image'. Are t
+  4,"What would a user say that should trigger this skill?"
+R[1]:
+  Follow repository conventions and verify changes

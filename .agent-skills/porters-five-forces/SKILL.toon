@@ -1,0 +1,16 @@
+N:porters-five-forces
+D:Perform Porter's Five Forces analysis — competitive rivalry, supplier power, buyer power, threat of substitutes, and threat of new entrants. Use when analyzing industry dynamics, assessing competitive forces, or evaluati
+G:porters-five-forces business pm-strategy pm-skills product-management porters five forces
+U[3]:
+  Name: porters-five-forces
+  Description: Perform a Porter's Five Forces analysis evaluating competitive rivalry, supplier power, buyer pow
+  Triggers: Porter's five forces, competitive forces, industry analysis, market forces, competitive dynamics
+S[6]{n,action}:
+  1,Assess each of the five forces (High; Medium; Low)
+  2,Rate industry attractiveness (High rivalry + strong forces = less attractive)
+  3,For each force; identify
+  4,Current state and trend (getting stronger/weaker)
+  5,Key players or dynamics
+  6,Implications for profitability
+R[1]:
+  Follow repository conventions and verify changes

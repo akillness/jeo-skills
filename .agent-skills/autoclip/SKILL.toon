@@ -1,0 +1,15 @@
+N:autoclip
+D:Operate artbyjazi/autoclip, the MIT-licensed local-first AI video clipper that turns long-form video into ranked, caption-burned, speaker-tracked 9:16 vertical clips. Run autoclip doctor to check ffmpeg-full (libass/libx
+G:autoclip creative-media video video-clipper shorts reels tiktok podcast-clips local-first whisper mediapipe speaker-tracking
+U[5]:
+  Converting long YouTube videos, podcasts, webinars, or raw footage into vertical 9:16 clips for Shorts, Reels,
+  Finding viral hooks and high-engagement moments in long audio/video files automatically
+  Reframing widescreen 16:9 footage into vertical 9:16 while tracking who is speaking using face detection (Medi
+  Burning animated karaoke or bold pop captions directly into the output video without external tools
+  Operating the full pipeline locally with offline Whisper and Ollama for privacy or zero API costs
+S[3]{n,action}:
+  1,Python is 3.11 or 3.12 (Python 3.13 is unsupported by MediaPipe)
+  2,FFmpeg includes libass for subtitle burning (brew install ffmpeg-full on macOS; not plain ffmpeg)
+  3,Both ffmpeg and ffprobe are reachable on PATH
+R[1]:
+  Follow repository conventions and verify changes

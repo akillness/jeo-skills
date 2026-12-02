@@ -1,0 +1,17 @@
+N:identify-assumptions-new
+D:Identify risky assumptions for a new product idea across 8 risk categories including Go-to-Market, Strategy, and Team. Use when evaluating startup risks, assessing a new product concept, or mapping assumptions for a new 
+G:identify-assumptions-new business pm-discovery pm-skills product-management identify assumptions
+U[4]:
+  Think from three perspectives about why this product might fail
+  Product Manager: Market demand, willingness to pay, competitive landscape
+  Designer: First-time user experience, onboarding, engagement
+  Engineer: Build vs. buy decisions, scalability, technical debt
+S[6]{n,action}:
+  1,Think from three perspectives about why this product might fail
+  2,Product Manager: Market demand; willingness to pay; competitive landscape
+  3,Designer: First-time user experience; onboarding; engagement
+  4,Engineer: Build vs. buy decisions; scalability; technical debt
+  5,Identify assumptions across 8 risk categories
+  6,Value: Will it create value for customers? Will they keep using it?
+R[1]:
+  Follow repository conventions and verify changes

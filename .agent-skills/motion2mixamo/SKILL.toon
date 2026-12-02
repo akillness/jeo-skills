@@ -1,0 +1,16 @@
+N:motion2mixamo
+D:Extracts and retargets human body motion from single video or photo sources to Adobe Mixamo character rigs with GLB export.
+G:motion2mixamo game animation motion-capture mixamo retargeting character-rig glb-export
+U[4]:
+  Download the zip for your platform, e.g. motion2mixamorig-<version>-macos-arm64.zip, from the latest release
+  In Blender: Edit → Preferences → Get Extensions → ∨ → Install from Disk…, pick the zip
+  3D Viewport → press N → Motion2MixamoRig tab → Install Runtime (one click)
+  Choose SMPL-X Model… (a free download) and pick a Mixamo character FBX
+S[5]{n,action}:
+  1,Motion2MixamoRig
+  2,Two ways to use it
+  3,🎨 In Blender — no coding
+  4,💻 Command line — for developers
+  5,Prerequisites
+R[1]:
+  Follow repository conventions and verify changes

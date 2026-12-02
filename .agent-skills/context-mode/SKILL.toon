@@ -1,0 +1,15 @@
+N:context-mode
+D:Operate mksglu/context-mode, the Elastic License 2.0 MCP and hook/plugin system for temporary-script subprocess execution (not an OS/security sandbox), FTS5 indexing, context-savings telemetry, and session recovery. Use 
+G:context-mode cli-tools ai-cli mcp hooks subprocess-execution fts5 session-recovery context-savings claude-code codex gemini
+U[3]:
+  Audit an install, runtime, MCP registration, host adapter, storage root, duplicate entry, or recovery path
+  Plan or perform one explicitly approved install, upgrade, purge, hook/config change, or fixed-workload measure
+  Explain host-specific MCP, plugin, hook, routing, and no-hook limits
+S[5]{n,action}:
+  1,Context Mode operator
+  2,When to use this skill
+  3,Route out
+  4,Instructions
+  5,1. Freeze scope and read the right reference
+R[1]:
+  Follow repository conventions and verify changes

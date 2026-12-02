@@ -1,0 +1,14 @@
+N:langchain-middleware
+D:INVOKE THIS SKILL when you need human-in-the-loop approval, custom middleware, or structured output. Covers HumanInTheLoopMiddleware for human approval of dangerous tool calls, creating custom middleware with hooks, Comm
+G:langchain-middleware ai-agents agent-frameworks langchain-skills langchain middleware
+U[3]:
+  HumanInTheLoopMiddleware / humanInTheLoopMiddleware: Pause before dangerous tool calls for human approval
+  Custom middleware: Intercept tool calls for error handling, logging, retry logic
+  Command resume: Continue execution after human decisions (approve, edit, reject)
+S[4]{n,action}:
+  1,Human-in-the-Loop
+  2,What You CAN Configure
+  3,Custom Middleware Hooks
+  4,What You CANNOT Configure
+R[1]:
+  Follow repository conventions and verify changes

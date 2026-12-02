@@ -1,0 +1,16 @@
+N:the-forge
+D:Operate The Forge graphics framework at its current Codeberg source: inspect pinned Windows/D3D12 scope, audit component licenses, plan example builds, integrate IApp/resources/FSL, and debug graphics ownership. Use when
+G:the-forge game client graphics directx12 rendering game-framework
+U[4]:
+  Run only the offline bundled helper with local Python already available
+  Append --repo only for an explicitly supplied absolute, non-symlink source directory. The helper permits the f
+  Keep runtime_verified, whole_revision_verified and tool_versions_verified false. Tool discovery is information
+  Current README says this public repository contains only PC/DirectX 12 runtime. The product list includes Stea
+S[5]{n,action}:
+  1,The Forge
+  2,When to use this skill
+  3,Instructions
+  4,1. Freeze identity and choose one independent mode
+  5,2. Source-license-preflight: scope before execution
+R[1]:
+  Follow repository conventions and verify changes

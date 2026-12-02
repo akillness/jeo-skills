@@ -1,0 +1,18 @@
+N:open-design-game-ui-concept
+D:Prepare, generate, and review game UI concepts through the local nexu-io/Open Design app using real runtime screenshots and project assets. Use when Codex must design or redesign Darkbone Archer UI for phone, tablet, des
+G:open-design-game-ui-concept game design-ui open-design game-ui design-concept game-development interactive-lab
+U[2]:
+  use open-design-game-ui-handoff before generation to capture current identity, motion, source anchors, and
+  use open-design-game-ui-takeover only after owner approval to integrate approved axes without degrading
+S[6]{n,action}:
+  1,Read darkbone-visual-language.md and open
+  2,Capture the live runtime before proposing a layout
+  3,Review representative captures at actual size. Evaluate first-glance comprehension; player fantasy; hierarchy;
+  4,Run open-design-game-ui-handoff. Build one complete handoff folder under
+  5,Validate and zip it
+  6,Import the folder into Open Design and start a Codex run. Read open-design-control.md first. This workflow is 
+R[4]:
+  Every handoff folder must contain darkbone-visual-language.md and exemplar-craft.html (copied from
+  Use real rendered screenshots, not source-code guesses
+  Preserve or upgrade all seven quality dimensions: identity, composition, information, interaction, motion
+  Assign authority per component for layout, identity, motion, interaction, copy, and data. Runtime is the

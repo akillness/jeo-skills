@@ -1,0 +1,16 @@
+N:mono-pix
+D:Snaps blurry AI-generated pseudo-pixel-art into true discrete pixel grids with palette quantization and transparent sprite sheet export.
+G:mono-pix game sprite-image pixel-art grid-alignment palette-quantization sprites
+U[4]:
+  Snap — auto-detect pixel grid in AI art, rebuild with perfect alignment. Transparency preserved
+  Clean / Detail — convert any image to pixel art, 8×8 to 256×256
+  Crop — 1:1 editor with drag & zoom
+  Compare — before / after / split views + Monocle magnifier for snap results
+S[5]{n,action}:
+  1,MonoPix
+  2,Try It Now
+  3,Snap — Turn Fake Pixel Art into Real Pixel Art
+  4,Clean & Detail — Generate Pixel Art from Any Image
+  5,Features
+R[1]:
+  Follow repository conventions and verify changes

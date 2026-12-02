@@ -1,0 +1,16 @@
+N:voicestudio
+D:Use when operating debpalash/VoiceStudio as a local-first voice cloning, voice design, speech generation, transcription, and video-dubbing repository: inspect the Electron and FastAPI surfaces, check host fit offline, pr
+G:voicestudio creative-media audio voice-cloning voice-design speech dubbing hugging-face electron fastapi
+U[4]:
+  Run the offline gate first. From the repository root run python3 .agent-skills/voicestudio/scripts/preflight.p
+  For a checkout, use --repo PATH --expect-commit 28bf2c7a83b8a64836297340c52a45d716684aed; report missing marke
+  Select the maintained Electron desktop path. Source setup is bun install, bun run setup:api, then bun run dev;
+  Before any install, launch, server/port bind, credential entry, model or weight download, remote API call, ana
+S[5]{n,action}:
+  1,Run the offline gate first. From the repository root run python3 .agent-skills/voicestudio/scripts/preflight.p
+  2,For a checkout; use --repo PATH --expect-commit 28bf2c7a83b8a64836297340c52a45d716684aed; report missing marke
+  3,Select the maintained Electron desktop path. Source setup is bun install; bun run setup:api; then bun run dev;
+  4,Before any install; launch; server/port bind; credential entry; model or weight download; remote API call; ana
+  5,For voice cloning; require documented consent from the speaker for a real person's voice. Refuse impersonation
+R[1]:
+  Follow repository conventions and verify changes

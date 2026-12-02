@@ -1,0 +1,17 @@
+N:codeburn
+D:Drive CodeBurn, a free open-source local-first CLI/TUI/web/menubar tool that reads the session files already on disk from 40 AI coding tools (Claude Code, Codex, Cursor, Gemini CLI, Grok, OpenCode, and more) and breaks d
+G:codeburn cli-tools developer-cli ai-cost-tracking token-usage claude-code codex cursor observability cost-optimization cli mcp
+U[5]:
+  Getting a quick answer to "where did my AI budget go this week/month?"
+  Finding concrete token/dollar waste in a Claude Code setup — re-read files
+  Capping runaway session spend before it happens, or flagging projects with
+  Deciding which model is actually worth its price for a given kind of work
+  Checking whether AI-assisted work actually shipped, or was reverted /
+S[5]{n,action}:
+  1,CodeBurn — see where your AI coding spend goes
+  2,When to use this skill
+  3,When not to use this skill
+  4,Instructions
+  5,Step 1: Run it instantly; no install
+R[1]:
+  Follow repository conventions and verify changes

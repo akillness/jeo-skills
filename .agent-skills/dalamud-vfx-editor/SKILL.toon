@@ -1,0 +1,15 @@
+N:dalamud-vfx-editor
+D:Install, operate, and troubleshoot 0ceal0t/Dalamud-VFXEditor for user-owned Final Fantasy XIV visual-effect, animation, sound, physics, UI, texture, material, model, and shader files. Use when a user asks about /vfxedit,
+G:dalamud-vfx-editor game motion-vfx game-development ffxiv dalamud vfx modding asset-editor
+U[4]:
+  Install the main plugin from /xlplugins or configure the beta repository
+  Identify which FFXIV file type owns an effect, animation, timeline, sound, or material change
+  Replace and edit an effect while preserving a rollback copy
+  Inspect plugin release metadata or contribute to the C# source
+S[4]{n,action}:
+  1,Main plugin install — XIVLauncher → /xlplugins → VFXEditor → /vfxedit
+  2,Beta plugin — add the upstream repo.json URL in /xlsettings > Experimental; enable only one of main/beta; then
+  3,Asset edit — identify the owning file type; snapshot the source; edit a loaded replacement; update; test; and 
+  4,Source contribution — clone a pinned commit; restore/build the VFXEditor.csproj; and follow current Dalamud SD
+R[1]:
+  Follow repository conventions and verify changes

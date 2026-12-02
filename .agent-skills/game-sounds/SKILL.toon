@@ -1,0 +1,15 @@
+N:game-sounds
+D:Install, configure, and troubleshoot Citedy's game-sounds feedback audio for Claude Code and supported CLI environments. Use when a user wants coding-agent event sounds, sound-pack rotation, volume or event toggles, play
+G:game-sounds utilities workspace developer-experience audio claude-code hooks sound-packs
+U[4]:
+  Install or verify @citedy/game-sounds
+  Switch a sound pack, manage rotation, set volume, or toggle event categories
+  Diagnose a silent hook or create a custom local pack
+  Explain the difference between the standalone CLI and Claude Code hook integration
+S[4]{n,action}:
+  1,host: Claude Code plugin; global npm CLI; or cloned plugin directory
+  2,action: install; status; configure; test; or custom pack
+  3,platform player: afplay on macOS; paplay; pw-play; or ffplay on Linux
+  4,acceptable audio behavior: volume; enabled events; and whether random rotation is desired
+R[1]:
+  Follow repository conventions and verify changes

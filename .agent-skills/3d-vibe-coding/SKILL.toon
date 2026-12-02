@@ -1,0 +1,15 @@
+N:3d-vibe-coding
+D:Comprehensive 386-page 3D Vibe Coding handbook and demo toolset covering image-to-3D, retopology, decimation, rigging, and troubleshooting indexes.
+G:3d-vibe-coding game art-resources retopology decimation rigging troubleshooting handbook
+U[3]:
+  Three.js — MIT License，随各 demo 附带许可证全文
+  OpenStreetMap — 巴黎 demo 的路网与河道几何源自 OSM 贡献者，按 ODbL 使用；本应用为艺术化改编，不是导航地图
+  巴黎的程序化城市层复用自花叔自己的「巴黎3D地图-202608」项目，各 demo 的 ATTRIBUTION.txt 有完整署名
+S[5]{n,action}:
+  1,3D Vibe Coding 手册
+  2,先读哪一页
+  3,资源包（11 个，按需下载）
+  4,仓库里有什么
+  5,关于模型资产
+R[1]:
+  Follow repository conventions and verify changes

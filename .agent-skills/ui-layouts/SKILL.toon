@@ -1,0 +1,13 @@
+N:ui-layouts
+D:Select and adapt UI Layouts components and blocks from ui-layouts/uilayouts: inspect registry payloads, reconcile imports and dependencies, preserve responsive behavior, and verify interaction semantics. Use when the req
+G:ui-layouts web frontend ui-design source-pinned
+U[1]:
+  Select and adapt UI Layouts components and blocks from ui-layouts/uilayouts: inspect registry payloa
+S[5]{n,action}:
+  1,UI Layouts
+  2,Route first
+  3,1. Select the actual artifact
+  4,2. Resolve dependency and installation drift
+  5,3. Adapt only the chosen component
+R[1]:
+  Follow repository conventions and verify changes

@@ -1,0 +1,16 @@
+N:agent-substrate
+D:Operate agent-substrate/substrate, the Apache-2.0 Kubernetes-native platform for running AI coding agents at scale with stateful, suspendable sandbox actors, shared worker pools, and namespace-scoped resource management.
+G:agent-substrate ai-agents orchestration kubernetes sandbox actor-model cloud-native worker-pool claude-code
+U[4]:
+  ActorTemplate (ate.dev/v1alpha1): defines the container image, ports, environment
+  WorkerPool (ate.dev/v1alpha1): a set of worker pods that host actor instances; multiple
+  Actor: a running instance of an ActorTemplate inside a WorkerPool worker. Actors are
+  SubstrateProxy (ate.dev/v1alpha1): the routing layer that maps external requests to
+S[5]{n,action}:
+  1,Agent Substrate
+  2,Preflight
+  3,Core Concepts
+  4,Local Development (kind)
+  5,GKE Deployment
+R[1]:
+  Follow repository conventions and verify changes

@@ -1,0 +1,17 @@
+N:helix-foundry
+D:Operate HelixDB/helix-foundry, the local-first company-data workspace that connects databases, hosted providers, APIs, files, Stripe, WorkOS and PostHog into an ontology backed by HelixDB and DuckDB. Use when the user na
+G:helix-foundry web data helixdb duckdb ontology local-first docker-compose data-connectors
+U[4]:
+  Freeze scope before touching the stack. Confirm the repository path and
+  Keep the service loopback-only. Compose publishes to 127.0.0.1; do not
+  Classify reads honestly. Health, Compose status/log inventory, API docs
+  Gate all consequential work. Require explicit approval and the correct
+S[6]{n,action}:
+  1,Freeze scope before touching the stack. Confirm the repository path and
+  2,Keep the service loopback-only. Compose publishes to 127.0.0.1; do not
+  3,Classify reads honestly. Health; Compose status/log inventory; API docs
+  4,Gate all consequential work. Require explicit approval and the correct
+  5,Protect data and recovery boundaries. Never use docker compose down -v
+  6,Use the pinned operational reference conditionally. For exact Compose
+R[1]:
+  Follow repository conventions and verify changes

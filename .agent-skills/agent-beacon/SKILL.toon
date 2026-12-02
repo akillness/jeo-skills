@@ -1,0 +1,16 @@
+N:agent-beacon
+D:Operate Asymptote-Labs/agent-beacon, the cross-harness coding-agent session history and self-improving memory layer. Use when users name Agent Beacon, beacon.sh, Beacon endpoint capture, trace replay, lenses, memory reca
+G:agent-beacon ai-agents memory agent-memory session-history trace-replay cross-harness privacy
+U[3]:
+  Use for the named Asymptote-Labs/agent-beacon CLI and its local endpoint, cross-harness session capture, trace
+  Use when a user names Agent Beacon, beacon.sh, beacon endpoint, beacon traces, beacon memory, beacon lenses, b
+  Route generic tracing/telemetry SDK selection, generic memory-backend architecture, and generic agent-team orc
+S[6]{n,action}:
+  1,Pin and preflight offline. Verify the source pin and selected public-file hashes before runtime work
+  2,Inspect the intended mode and data. Decide whether the user needs local observation; local capture; Cloud forw
+  3,Check the installed surface only after approval. Use the installed binary's own help (beacon --help; beacon en
+  4,Choose local-only observation first. beacon endpoint status --json reports local configuration; collector/serv
+  5,Install or repair only with approval. beacon endpoint install --dry-run prints planned endpoint actions withou
+  6,Select the destination explicitly. Interactive setup preselects Beacon Cloud and offers Local as an explicit o
+R[1]:
+  Follow repository conventions and verify changes

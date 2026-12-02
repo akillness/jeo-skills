@@ -1,0 +1,17 @@
+N:gbro-collage-broll
+D:Turn a 5-second voiceover script, opinion statement, or abstract concept into an editorial halftone paper-collage assemble-from-empty B-roll video. Use when the user requests "collage b-roll", "paper collage B-roll", "ha
+G:gbro-collage-broll creative-media video video-generation b-roll paper-collage halftone gemini-omni-flash editorial-animation
+U[5]:
+  User asks for "collage b-roll", "paper collage B-roll", "halftone collage", "纸拼贴 b-roll", "半调拼贴", or "gbro-col
+  Converting voiceover lines or abstract concepts into editorial halftone paper-collage visual metaphors
+  Generating assemble-from-empty 9:16 vertical video clips via Gemini Omni Flash with strict 3-gate human approv
+  User requires frame-by-frame exact layer manipulation, timeline editing, or transparent assets (use HyperFrame
+  User only wants video prompts without rendering final MP4 clips
+S[5]{n,action}:
+  1,Compress the ~5s script into one clear visual thesis (core meaning; emotion; action verb; 3–6 key objects; bac
+  2,Output the metaphor proposal without generating images/videos; then STOP and await user approval
+  3,After Gate 1 approval; write <project>/visual-spec.json and generate the 9:16 still frame via Codex image_gen
+  4,Generate contact sheet <project>/still-contact-sheet.jpg and write <project>/gate2-qa.md. STOP and await user 
+  5,After Gate 2 approval; prepare empty color first frame (<project>/first-frame.png) and target last frame (<pro
+R[1]:
+  Follow repository conventions and verify changes

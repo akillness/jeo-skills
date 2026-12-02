@@ -1,0 +1,17 @@
+N:ruflo
+D:Use when operating the source-pinned ruvnet/ruflo repository or Ruflo CLI for fit checks, offline preflight, initialization previews, Claude Code or Codex swarm and hive-mind orchestration, MCP registration, memory inspe
+G:ruflo ai-agents orchestration claude-flow swarm hive-mind mcp memory
+U[4]:
+  Run the offline gate first. From the repository root run python3 .agent-skills/ruflo/scripts/preflight.py --js
+  For a source audit, use --repo PATH --expect-commit a00b2855e5b8204aec61133d5fbc53060e1726b5; confirm the Git 
+  Use ruflo --help, ruflo --version, or equivalent package metadata as read-only discovery. Do not infer runtime
+  Before init, show the exact target paths and generated components. Approval is mandatory because init can crea
+S[6]{n,action}:
+  1,Run the offline gate first. From the repository root run python3 .agent-skills/ruflo/scripts/preflight.py --js
+  2,For a source audit; use --repo PATH --expect-commit a00b2855e5b8204aec61133d5fbc53060e1726b5; confirm the Git 
+  3,Use ruflo --help; ruflo --version; or equivalent package metadata as read-only discovery. Do not infer runtime
+  4,Before init; show the exact target paths and generated components. Approval is mandatory because init can crea
+  5,For swarm or hive runs; record the requested topology and strategy first. Swarm supports hierarchical; mesh; r
+  6,Treat MCP registration as a separate approval gate. Inspect existing .mcp.json; parent and global Claude regis
+R[1]:
+  Follow repository conventions and verify changes

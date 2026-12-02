@@ -1,0 +1,13 @@
+N:to-questionnaire
+D:Turn a decision you can't fully answer into a questionnaire for someone else to fill in. Use when a decision needs another person's input before it can be settled. Triggers on: to- questionnaire, make this a questionnair
+G:to-questionnaire ai-agents planning-review questionnaire delegated-decision open-questions stakeholder-input decision-capture
+U[3]:
+  Turn a decision you can't fully answer into a questionnaire for someone else to fill in
+  Use when a decision needs another person's input before it can be settled
+  Triggers on: to-questionnaire, make this a questionnaire, ask them these questions
+S[3]{n,action}:
+  1,Who is it going to? Ask; in one exchange; the recipient's role; expertise; and relationship to the user. This 
+  2,What do you need back? Ask; in one exchange; the specific decisions or facts the user can't resolve alone and 
+  3,Write the questionnaire. Draft questions aimed at the gap from steps 1–2; following the Document structure bel
+R[1]:
+  Follow repository conventions and verify changes

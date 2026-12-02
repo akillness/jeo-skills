@@ -1,0 +1,17 @@
+N:astryx
+D:Build fully customizable, agent-ready design systems with Astryx — Meta's production design system now open source. Ships 150+ React components built on StyleX with zero styling lock-in, component swizzling, brand themin
+G:astryx web design design-system react-components component-library design-tokens accessibility stylex theming ui-framework meta
+U[5]:
+  You're building or scaling a component library and want production-proven
+  You need 150+ accessible, ready-to-ship React components with dark mode
+  Your design system must support both human and AI co-creation — agents need
+  You want zero styling lock-in — bring your own CSS framework (Tailwind
+  You need component swizzling — ability to eject a component's full source
+S[5]{n,action}:
+  1,Astryx — Agent-Ready Design System
+  2,When to use this skill
+  3,When NOT to use this skill
+  4,Quick Start
+  5,Step 1 — Install Astryx into your project
+R[1]:
+  Follow repository conventions and verify changes

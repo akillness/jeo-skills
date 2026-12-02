@@ -1,0 +1,17 @@
+N:anyjev
+D:Operate nokia-applied-research/AnyJev, the Apache-2.0 Python library for training-free typed choice, yes/no, and score decisions from next-token probabilities. Use when pinning or inspecting a checkout, selecting raw/L0 
+G:anyjev ai-agents agent-frameworks tacit typed-decisions logprobs l0 vllm sglang llama.cpp open-llm
+U[5]:
+  Inspect or pin an AnyJev checkout without downloading weights or datasets
+  Build a training-free Decider readout and distinguish raw from L0
+  Run an approved Tacit checkpoint with transformers, vLLM, or a vLLM server
+  Configure HF, vLLM, SGLang, or GGUF/llama.cpp backends and tokenizer rules
+  Evaluate adaptive rotation calibration or the local anyjev.serve gateway
+S[5]{n,action}:
+  1,AnyJev operator
+  2,When to use this skill
+  3,Instructions
+  4,1. Choose one route
+  5,2. Run the offline preflight first
+R[1]:
+  Follow repository conventions and verify changes

@@ -1,0 +1,13 @@
+N:aider-cli-workflow
+D:Runs a scope-locked, test-backed Aider coding loop with commit hygiene; use for local-repo AI pair-programming on one small feature or bug.
+G:aider-cli-workflow cli-tools ai-cli aider cli ai-pair-programming git test-driven code-review
+U[3]:
+  Aider 설치/초기 설정 확인부터 실행까지 한번에 정리해야 할 때
+  작은 기능/버그를 테스트 기준으로 AI pair-programming으로 처리할 때
+  Aider가 만든 변경을 커밋 단위로 검증/정리해야 할 때
+S[3]{n,action}:
+  1,저장소 루트 확인: git rev-parse --show-toplevel
+  2,Aider 설치 확인: aider --version
+  3,기본 검증 명령 확인: 테스트/린트 명령 1개 이상 확보
+R[1]:
+  Follow repository conventions and verify changes

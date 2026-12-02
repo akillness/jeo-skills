@@ -1,0 +1,16 @@
+N:cocoindex
+D:Operate cocoindex-io/cocoindex when building or troubleshooting incremental Python data flows: declare sources, transformations, targets, app state, CLI updates, live processing, or connectors for RAG/indexing. Use when 
+G:cocoindex infrastructure cloud-data incremental-etl dataflow connectors rag-indexing
+U[4]:
+  Resolve source and pin. From the jeo-skills repo root, run python3 .agent-skills/cocoindex/scripts/preflight.p
+  Model the pipeline, not a database. CocoIndex declares source state, transformations/processing components, an
+  Map the flow before running it. Inspect the app target, source connector, transforms and memoization, target c
+  Request approval for effects. Ask before installing packages/extras; ingesting private or third-party source d
+S[5]{n,action}:
+  1,Resolve source and pin. From the jeo-skills repo root; run python3 .agent-skills/cocoindex/scripts/preflight.p
+  2,Model the pipeline; not a database. CocoIndex declares source state; transformations/processing components; an
+  3,Map the flow before running it. Inspect the app target; source connector; transforms and memoization; target c
+  4,Request approval for effects. Ask before installing packages/extras; ingesting private or third-party source d
+  5,Use the actual CLI contract and verify. Check cocoindex --help and cocoindex update --help in the inspected ch
+R[1]:
+  Follow repository conventions and verify changes

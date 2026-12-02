@@ -1,0 +1,17 @@
+N:kadath
+D:Run KADATH (Kernel for Agentic Darwinian Adaptation, Tooling, and Heredity), a Docker-based evolutionary kernel that turns a goal into a locked, Architect-authored benchmark, then evolves a population of smolagents-based
+G:kadath ai-agents evaluation evolutionary-agents smolagents multi-agent agent-benchmarking docker llm-agents genetic-algorithm python
+U[5]:
+  Standing up a new KADATH run: proposing a goal, letting the Architect draft a benchmark, and
+  Launching, pausing, resuming, or continuing an evolutionary run, or watching its live dashboard
+  Exporting a finished run's winning agent population, or continuing evolution from one specific
+  Explaining or debugging KADATH's Architect/Grader/Tweaker/Birther pipeline, evidence-freezing
+  Running the read-only local Docker stack (kadath.sh) that provides PostgreSQL, MinIO
+S[5]{n,action}:
+  1,Interactive run (goal → epoch duration → population → epoch count; with Architect
+  2,Non-interactive/scriptable run → the kadath CLI: kadath init (propose only) or
+  3,Operate an existing run → ./kadath.sh status|dashboard|pause|resume|export RUN_ID
+  4,Continue evolution from a specific genome → kadath continue RUN_ID --genome HASH --epochs N
+  5,Retrieve results → kadath export RUN_ID; then read
+R[1]:
+  Follow repository conventions and verify changes

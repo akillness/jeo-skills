@@ -1,0 +1,18 @@
+N:open-design
+D:Route design-generation work into the right Open Design workflow mode — prototype, deck, document, or media artifact. Use when the user needs local-first UI prototype generation, presentation deck creation, or design-sys
+G:open-design creative-media design design-tool local-first prototype deck ui-generation multi-format design-system media-generation html-export
+U[5]:
+  The user needs a local-first UI prototype, presentation deck, or document artifact from a single prompt
+  The user wants to generate design artifacts using coding agents they already have installed (Claude Code, Curs
+  The user wants to apply one of 72 built-in design systems (Linear, Stripe, Vercel, Notion, Apple, etc.) to the
+  The user needs multi-format export: HTML review → PDF, PPTX, ZIP, or Markdown
+  The user wants AI-generated images, video, or audio media embedded in design artifacts
+S[6]{n,action}:
+  1,Output type: UI prototype; presentation deck; landing page; document; or media artifact
+  2,Design system: one of the 72 built-ins (Linear; Stripe; Vercel; Notion; Tesla; Apple…) or custom
+  3,Visual direction: one of 5 directions (minimal; bold; playful; enterprise; dark)
+  4,Export format: HTML review; PDF; PPTX; ZIP; or Markdown
+  5,Agent: which installed CLI to delegate to (auto-detected or explicit)
+  6,If output is a UI prototype or landing page → choose prototype mode
+R[1]:
+  The task is live UI component authoring in a real codebase → route to stitch-skills or design-system

@@ -1,0 +1,17 @@
+N:brainstorm-ideas-new
+D:Brainstorm feature ideas for a new product in initial discovery from PM, Designer, and Engineer perspectives. Use when starting product discovery for a new product, exploring features for a startup idea, or doing initial
+G:brainstorm-ideas-new business pm-discovery pm-skills product-management brainstorm ideas
+U[4]:
+  Understand the opportunity: Confirm the product concept, target market segment, and what the users want to ach
+  Ideate from three perspectives — generate 5 specific feature ideas each from
+  Product Manager: Focus on market fit, value creation, and competitive advantage
+  Product Designer: Focus on user experience, onboarding, and engagement
+S[6]{n,action}:
+  1,Understand the opportunity: Confirm the product concept; target market segment; and what the users want to ach
+  2,Ideate from three perspectives — generate 5 specific feature ideas each from
+  3,Product Manager: Focus on market fit; value creation; and competitive advantage
+  4,Product Designer: Focus on user experience; onboarding; and engagement
+  5,Software Engineer: Focus on technical innovation; API integrations; and platform capabilities
+  6,Prioritize the top 5 ideas across all perspectives. For a new product; weight heavily toward
+R[1]:
+  Follow repository conventions and verify changes

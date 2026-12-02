@@ -1,0 +1,16 @@
+N:video-motion-previs
+D:Install and drive Motion Previs Studio v4 from the video-motion-previs CLI to turn reference video into pose, depth, camera-motion, control-layer, and AI-video/Blender production packs. Use when an agent must check or in
+G:video-motion-previs creative-media motion video-motion previsualization ai-video pose-extraction depth camera-motion openpose control-layers cli
+U[4]:
+  a packaged install in /Applications or ~/Applications on macOS
+  a source checkout from MOTION_PREVIS_SOURCE or common local paths
+  a live app with a healthy protocol-v1 control server
+  Node/platform incompatibility and stale discovery files
+S[5]{n,action}:
+  1,Video Motion Previs
+  2,When to use this skill
+  3,Instructions
+  4,1. Check before installing
+  5,2. Install only when needed
+R[1]:
+  Follow repository conventions and verify changes

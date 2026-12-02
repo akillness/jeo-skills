@@ -1,0 +1,17 @@
+N:fineenvs
+D:Inspect and run the source-verified adithya-s-k/FineEnvs environment and dataset projects, including OpenEnv, ORS, NeMo Gym, Verifiers, SkyRL Gym, and GEM dialects. Use when the user names FineEnvs, supplies a checkout, 
+G:fineenvs research experimentation reinforcement-learning rl-environments openenv openreward nemo-gym verifiers smoldataenvs grpo hugging-face
+U[4]:
+  Inspect or pin a FineEnvs checkout and select one environment/project path
+  Run a no-backend Wordle smoke or another explicitly approved local fixture check
+  Read reward, grader, coverage, data-license, or framework-contract evidence
+  Author a new environment using the bundled domain and framework-generator contracts
+S[6]{n,action}:
+  1,Preflight offline. From the repo root run
+  2,Pin and read. Verify the supplied checkout commit; then read its project-local README and
+  3,Classify before acting. Keep inventory; source inspection; and no-backend local fixtures
+  4,Choose the smallest path. Wordle Verifiers is the low-cost local route
+  5,Preserve evidence. Report the pinned commit; project path; resolved versions or commits
+  6,Author safely. Keep one framework-independent domain module; gather goal/action/state/
+R[1]:
+  Follow repository conventions and verify changes

@@ -1,0 +1,13 @@
+N:modern-web-guidance
+D:Search tool for modern web development best practices. Execute first for all HTML/CSS and client-side JS tasks: modals, dialogs, popovers, tables, dark mode, anchor positioning, container queries, view transitions, scrol
+G:modern-web-guidance web frontend modern-web html css javascript web-components accessibility performance cwv google-chrome
+U[3]:
+  Keep queries focused and generic: Describe the user-visible capability (<verb> + <UI/platform object>, optiona
+  Name implied UI primitives: When the user's prompt expresses intent without naming the UI primitive (e.g. "con
+  Example: Search "light dismiss dialog" or "responsive data table", not "dialog" (too terse), "responsive table
+S[3]{n,action}:
+  1,Keep queries focused and generic: Describe the user-visible capability (<verb> + <UI/platform object>; optiona
+  2,Name implied UI primitives: When the user's prompt expresses intent without naming the UI primitive (e.g. "con
+  3,Example: Search "light dismiss dialog" or "responsive data table"; not "dialog" (too terse); "responsive table
+R[1]:
+  Follow repository conventions and verify changes

@@ -1283,8 +1283,10 @@ function extractHostInvokedSkills(promptText) {
   return names;
 }
 
-function selectedSkillContext(routed, preloaded = null, skipNames = null) {
-  const picks = Array.isArray(routed?.topK) ? routed.topK.slice(0, 3) : [];
+function selectedSkillContext(routed, preloaded = null, skipNames = null, opts = {}) {
+  const maxSkills = opts.maxSkills ?? 3;
+  const maxBytes = opts.maxBytes ?? 24_576;
+  const picks = Array.isArray(routed?.topK) ? routed.topK.slice(0, maxSkills) : [];
   const wanted = new Set();
   for (const selected of picks) {
     const name = selected?.name || '';
@@ -1389,7 +1391,7 @@ function selectedSkillContext(routed, preloaded = null, skipNames = null) {
 
       const section = `### Skill: ${skill.name}\nSource: ${path}\n${metaHeader}${headerNote}\n\n${sectionBody}`;
       const sectionBytes = Buffer.byteLength(section);
-      if (size + sectionBytes > 98_304) continue;
+      if (size + sectionBytes > maxBytes) continue;
       sections.push(section);
       injected.push(skill.name);
       size += sectionBytes;
@@ -2458,7 +2460,7 @@ async function jeoPrePrompt(flags, { localOnly = false } = {}) {
         mode === 'assist' && typeof harness.getCachedCatalogMeta === 'function'
           ? harness.getCachedCatalogMeta(preferredCatalog).catch(() => null)
           : null,
-        wantSkillRoute ? harness.routeSkills(prompt, { topK: 10, localOnly }).catch(() => null) : null,
+        wantSkillRoute ? harness.routeSkills(prompt, { topK: 5, localOnly }).catch(() => null) : null,
         wantModelRoute && typeof harness.routeModel === 'function' ? harness.routeModel(prompt).catch(() => null) : null,
       ]);
       const lines = [];
@@ -2474,7 +2476,7 @@ async function jeoPrePrompt(flags, { localOnly = false } = {}) {
         }
         let selected = { context: '', injected: [] };
         try {
-          if (mode === 'assist') selected = selectedSkillContext(routed, preloadedCatalog, extractHostInvokedSkills(prompt));
+          if (mode === 'assist') selected = selectedSkillContext(routed, preloadedCatalog, extractHostInvokedSkills(prompt), { maxSkills: 2, maxBytes: 16_384 });
         } catch {}
         if (selected.context) lines.push(selected.context);
         try {

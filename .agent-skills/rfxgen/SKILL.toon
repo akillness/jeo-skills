@@ -1,0 +1,17 @@
+N:rfxgen
+D:Generate, convert, preview, and integrate retro game sound effects with raysan5/rfxgen. Use when a user needs coin, laser, explosion, power-up, hit, jump, or blip SFX; wants .rfx parameters converted to WAV/raw/C headers
+G:rfxgen game audio game-development sound-effects procedural-audio raylib cli
+U[4]:
+  Generate compact retro/chiptune sound effects from named presets
+  Tune and save .rfx parameter files in the desktop UI
+  Convert .rfx into .wav, .qoa, .raw, or C header data
+  Batch sound generation or diagnose an rFXGen source build
+S[6]{n,action}:
+  1,confirm the file exists and is non-empty
+  2,inspect sample rate; bit depth; and channels with ffprobe or equivalent
+  3,audition on target hardware
+  4,confirm no clipping and no unintended long tail
+  5,verify the game event triggers the right semantic sound
+  6,preserve attribution/license information when distributing source or modified rFXGen code
+R[1]:
+  Follow repository conventions and verify changes

@@ -1,0 +1,19 @@
+N:unirig
+D:Automatically rig 3D models with UniRig (VAST-AI-Research, SIGGRAPH'25) — predict a skeleton, predict skinning weights, and merge the rig back onto the original mesh. Use when the user wants auto-rigging for .obj/.fbx/.g
+G:unirig game animation 3d-rigging auto-rigging skeleton-prediction skinning-weights blender fbx glb vrm character-animation
+U[5]:
+  The user wants a static 3D character/creature/prop turned into a rigged asset
+  The user needs a skeleton only, or skin weights for a skeleton they already edited
+  The user needs UniRig installed and verified on a CUDA machine, or wants to know up front that
+  The user wants to batch-rig a directory of models
+  The user is choosing between UniRig, its successor SkinTokens, or classical/hosted riggers
+S[6]{n,action}:
+  1,Asset: file format (.obj; .fbx/.FBX; .dae; .glb; .gltf; .vrm); poly count; single
+  2,Goal: skeleton only; skin only; or a fully rigged deliverable
+  3,Hardware: NVIDIA GPU + CUDA version; VRAM; OS (no CUDA ⇒ no inference; route out)
+  4,Constraint: install budget (UniRig needs spconv; flash_attn; torch_scatter
+  5,Static mesh; no skeleton yet → skeleton stage (--stage skeleton)
+  6,Skeleton exists (predicted or hand-edited) → skin stage (--stage skin)
+R[2]:
+  Merge the skin file, not the skeleton file. merge.sh --source <skeleton>.fbx produces an
+  Fix the skeleton before skinning. Skin quality collapses when bones are missing (tails

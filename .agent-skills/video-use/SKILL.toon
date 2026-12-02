@@ -1,0 +1,19 @@
+N:video-use
+D:Drive browser-use/video-use, the open-source conversational video editor for Claude Code, Codex, and coding agents. Drop raw footage into a directory and edit by natural language chat: transcribe and build packed phrase-
+G:video-use creative-media video video-editing conversational-video claude-code ffmpeg elevenlabs transcript subtitles color-grading overlays
+U[5]:
+  Editing raw multi-take footage through natural conversation with Claude Code or Codex
+  Cutting out filler words (umm, uh, false starts) and dead space between takes
+  Auto color grading footage segments (warm cinematic, neutral punch, or custom FFmpeg chains)
+  Applying clean audio cuts with 30ms audio fades at segment boundaries to prevent pops
+  Generating and burning custom styled subtitles (2-word uppercase chunks, karaoke, or lower thirds)
+S[4]{n,action}:
+  1,Check that ffmpeg and ffprobe are installed and available on PATH
+  2,Ensure ELEVENLABS_API_KEY is set in the environment or in .env at the video-use repository root
+  3,Install dependencies via uv sync or pip install -e . inside the video-use workspace
+  4,Verify user footage exists in a target folder
+R[4]:
+  Rule 1 (Subtitles Last): Subtitles are burned LAST in the filter chain after all overlays
+  Rule 2 (Lossless Concat): Per-segment extract with grading → lossless -c copy concat
+  Rule 3 (Audio Fades): Add 30ms audio fades at every segment boundary (afade=t=in:st=0:d=0.03,afade=t=out:st={d
+  Rule 4 (Overlay PTS): Shift overlay start via setpts=PTS-STARTPTS+T/TB

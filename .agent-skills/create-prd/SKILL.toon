@@ -1,0 +1,17 @@
+N:create-prd
+D:Create a Product Requirements Document using a comprehensive 8-section template covering problem, objectives, segments, value propositions, solution, and release planning. Use when writing a PRD, documenting product requ
+G:create-prd business pm-execution pm-skills product-management create prd
+U[4]:
+  Gather Information: If the user provides files, read them carefully. If they mention research, URLs, or custom
+  Think Step by Step: Before writing, analyze
+  What problem are we solving?
+  Who are we solving it for?
+S[6]{n,action}:
+  1,Gather Information: If the user provides files; read them carefully. If they mention research; URLs; or custom
+  2,Think Step by Step: Before writing; analyze
+  3,What problem are we solving?
+  4,Who are we solving it for?
+  5,How will we measure success?
+  6,What are our constraints and assumptions?
+R[1]:
+  Follow repository conventions and verify changes

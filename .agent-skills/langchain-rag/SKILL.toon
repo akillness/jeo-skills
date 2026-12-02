@@ -1,0 +1,16 @@
+N:langchain-rag
+D:INVOKE THIS SKILL when building ANY retrieval-augmented generation (RAG) system. Covers document loaders, RecursiveCharacterTextSplitter, embeddings (OpenAI), and vector stores (Chroma, FAISS, Pinecone).
+G:langchain-rag ai-agents agent-frameworks langchain-skills langchain rag
+U[4]:
+  Index: Load → Split → Embed → Store
+  Retrieve: Query → Embed → Search → Return docs
+  Generate: Docs + Query → LLM → Response
+  Document Loaders: Ingest data from files, web, databases
+S[5]{n,action}:
+  1,Complete RAG Pipeline
+  2,Document Loaders
+  3,Text Splitting
+  4,Vector Stores
+  5,Retrieval
+R[1]:
+  Follow repository conventions and verify changes

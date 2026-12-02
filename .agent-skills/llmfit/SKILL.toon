@@ -1,0 +1,16 @@
+N:llmfit
+D:Operate AlexsJones/llmfit to inspect detected hardware, rank model fit, estimate plans and storage, run the local REST API, and separate formula-based estimates from measured inference. Use when a user asks what LLMs fit
+G:llmfit cli-tools ai-cli llm hardware-fit gpu-detection model-selection inference-estimation benchmark-boundary rust-cli
+U[4]:
+  Run the offline gate first. From the repository root run python3 .agent-skills/llmfit/scripts/preflight.py --j
+  Establish binary and scope. Run llmfit --version and llmfit --help; if unavailable, stop at an install/source-
+  Capture read-only hardware evidence. Run llmfit system --json; use llmfit doctor only for a diagnostic request
+  Run a static fit query. Prefer llmfit recommend --json --limit N (optionally a supported --use-case) or llmfit
+S[5]{n,action}:
+  1,Run the offline gate first. From the repository root run python3 .agent-skills/llmfit/scripts/preflight.py --j
+  2,Establish binary and scope. Run llmfit --version and llmfit --help; if unavailable; stop at an install/source-
+  3,Capture read-only hardware evidence. Run llmfit system --json; use llmfit doctor only for a diagnostic request
+  4,Run a static fit query. Prefer llmfit recommend --json --limit N (optionally a supported --use-case) or llmfit
+  5,Apply the source thresholds. memory_required / memory_available gives Perfect at ≤0.60; Good at ≤0.85; Margina
+R[1]:
+  Follow repository conventions and verify changes

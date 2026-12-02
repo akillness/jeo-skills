@@ -1,0 +1,17 @@
+N:pixeltable
+D:Build or operate applications with pixeltable/pixeltable, the Python multimodal database and pxt catalog CLI. Use for tables/views, computed columns and indexes, media ingestion/query workflows, schema reconciliation, lo
+G:pixeltable web data multimodal-database computed-columns media pxt
+U[4]:
+  Confirm Pixeltable is the target. This is a multimodal database with Python APIs and a pxt CLI, not a knowledg
+  Classify the task: local catalog/table/query, media or computed-column workflow, schema reconciliation, local 
+  Start with inspection. Prefer pxt --help, per-command help, pxt health, pxt status, pxt ls, pxt describe, pxt 
+  Treat mutation and remote access as distinct. Catalog operations include destructive drop, drop-dir, recompute
+S[6]{n,action}:
+  1,Confirm Pixeltable is the target. This is a multimodal database with Python APIs and a pxt CLI; not a knowledg
+  2,Classify the task: local catalog/table/query; media or computed-column workflow; schema reconciliation; local 
+  3,Start with inspection. Prefer pxt --help; per-command help; pxt health; pxt status; pxt ls; pxt describe; pxt 
+  4,Treat mutation and remote access as distinct. Catalog operations include destructive drop; drop-dir; recompute
+  5,Handle credentials safely. Pixeltable can resolve environment/config/login settings; provider keys belong in s
+  6,Respect project/config semantics. pxt init writes project configuration and can amend pyproject.toml; it refus
+R[1]:
+  Follow repository conventions and verify changes

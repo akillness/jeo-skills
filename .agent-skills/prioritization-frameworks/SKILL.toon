@@ -1,0 +1,15 @@
+N:prioritization-frameworks
+D:Reference guide to 9 prioritization frameworks with formulas, when-to-use guidance, and templates — RICE, ICE, Kano, MoSCoW, Opportunity Score, and more. Use when selecting a prioritization method, comparing frameworks l
+G:prioritization-frameworks business pm-execution pm-skills product-management prioritization frameworks
+U[3]:
+  Current value = Importance × Satisfaction
+  Opportunity Score = Importance × (1 − Satisfaction)
+  Customer value created = Importance × (S2 − S1), where S1 = satisfaction before, S2 = satisfaction after
+S[5]{n,action}:
+  1,Prioritization Frameworks Reference
+  2,Core Principle
+  3,Opportunity Score (Dan Olsen; The Lean Product Playbook)
+  4,ICE Framework
+  5,RICE Framework
+R[1]:
+  Follow repository conventions and verify changes

@@ -1,0 +1,16 @@
+N:a2a-protocol
+D:Agent-to-Agent horizontal messaging — Linux Foundation AAIF 2026 standard. Use when multiple agents across systems/vendors need to exchange tasks, results, or capabilities without sharing a runtime.
+G:a2a-protocol ai-agents agent-frameworks oh-my-gods agent-engineering a2a protocol
+U[4]:
+  Two agents need to collaborate across runtime/vendor boundaries
+  You're tired of writing custom HTTP wrappers between agent systems
+  Cross-org agent collaboration (your billing agent ↔ vendor support agent)
+  Mesh / federated agent systems
+S[5]{n,action}:
+  1,A2A Protocol
+  2,Overview
+  3,When to use
+  4,Don't use when
+  5,Core concepts
+R[1]:
+  Follow repository conventions and verify changes

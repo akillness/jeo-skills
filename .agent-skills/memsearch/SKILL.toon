@@ -1,0 +1,16 @@
+N:memsearch
+D:Operate zilliztech/memsearch, the Markdown-canonical agent memory tool with a Milvus search index: CLI, platform plugins, config, indexing, recall and reset. Use when a request names this exact project. For neutral memor
+G:memsearch ai-agents memory markdown-memory milvus semantic-search memory-index
+U[4]:
+  Confirm the repo/commit against references/source.json. For a checkout, from repo root run python3 .agent-skil
+  Inspect current Markdown root, Milvus URI/collection, config precedence and plugin capture state. Preserve Mar
+  Choose exactly one operation. index, watch, plugin capture, compact, local model fetch and reset have distinct
+  Require explicit approval before installation/plugin hooks, network/model downloads, enabling capture/watch, i
+S[5]{n,action}:
+  1,Confirm the repo/commit against references/source.json. For a checkout; from repo root run python3 .agent-skil
+  2,Inspect current Markdown root; Milvus URI/collection; config precedence and plugin capture state. Preserve Mar
+  3,Choose exactly one operation. index; watch; plugin capture; compact; local model fetch and reset have distinct
+  4,Require explicit approval before installation/plugin hooks; network/model downloads; enabling capture/watch; i
+  5,Verify by inspecting resulting state only after authorized action. State separately whether Markdown changed; 
+R[1]:
+  Follow repository conventions and verify changes

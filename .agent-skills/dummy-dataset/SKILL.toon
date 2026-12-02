@@ -1,0 +1,17 @@
+N:dummy-dataset
+D:Generate realistic dummy datasets for testing with customizable columns, constraints, and output formats (CSV, JSON, SQL, Python script). Use when creating test data, building mock datasets, or generating sample data for
+G:dummy-dataset business pm-execution pm-skills product-management dummy dataset
+U[4]:
+  $PRODUCT: The product or system name
+  $DATASET_TYPE: Type of data (e.g., customer feedback, transactions, user profiles)
+  $ROWS: Number of rows to generate (default: 100)
+  $COLUMNS: Specific columns or fields to include
+S[6]{n,action}:
+  1,Identify dataset type - Understand the data domain
+  2,Define column specifications - Names; data types; and value ranges
+  3,Determine row count - How many sample records needed
+  4,Select output format - CSV; JSON; SQL INSERT; or Python script
+  5,Apply realistic patterns - Ensure data looks authentic and valid
+  6,Add business constraints - Respect business logic and relationships
+R[1]:
+  Follow repository conventions and verify changes

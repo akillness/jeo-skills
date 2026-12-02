@@ -316,3 +316,82 @@ def consolidation_resume(args) -> int:
     shutil.rmtree(work, ignore_errors=True)
     print("OK")
     return 0
+
+
+import unittest
+
+
+class IndexCompactionTests(unittest.TestCase):
+    def test_regenerate_drops_boilerplate_and_archives_excess_preserving_synthesis_and_raw(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            vault = Path(td)
+            (vault / "raw" / "sources").mkdir(parents=True)
+            raw_keep = vault / "raw" / "sources" / "keep.md"
+            raw_keep.write_text("immutable raw\n", encoding="utf-8")
+
+            queries_dir = vault / "wiki" / "queries"
+            queries_dir.mkdir(parents=True)
+            reports_dir = vault / "wiki" / "reports"
+            reports_dir.mkdir(parents=True)
+            (reports_dir / "2026-10-17-authored-release.md").write_text("# Release\n", encoding="utf-8")
+            (reports_dir / "2026-10-18-tail-summary.md").write_text("# Tail\n", encoding="utf-8")
+
+            bullets: List[str] = []
+            for i in range(100):
+                slug = f"q-{i:03d}"
+                (queries_dir / f"{slug}.md").write_text(f"# Q {i}\n", encoding="utf-8")
+                bullets.append(f"- [[wiki/queries/{slug}]] - Query {i} " + ("x" * 300))
+            bp1 = "wiki/queries/2026-01-01-complete-the-assignment-below-thoroughly"
+            bp2 = "wiki/queries/2026-01-01-your-last-reply-was-not-a-valid-tool-call"
+            (vault / f"{bp1}.md").write_text("# bp1\n", encoding="utf-8")
+            (vault / f"{bp2}.md").write_text("# bp2\n", encoding="utf-8")
+
+            synthesis = "# Vault Index\n\n## Synthesis\n- [[wiki/concepts/core]] - Pinned\n"
+            authored_raw_line = "- [[wiki/reports/2026-10-17-authored-release]] — Authored summary"
+            tail_authored_line = "- [[wiki/reports/2026-10-18-tail-summary]] — Tail authored summary"
+            auto_block = (
+                "\n## Raw ingest (auto-captured)\n"
+                f"{authored_raw_line}\n\n"
+                "## Auto-captured (ctx-managed)\n"
+                "<!-- ctx:auto:START -->\n"
+                f"- [[{bp1}]] - boilerplate 1\n"
+                f"- [[{bp2}]] - boilerplate 2\n"
+                + "\n".join(bullets)
+                + "\n<!-- ctx:auto:END -->\n"
+                f"{tail_authored_line}\n"
+            )
+            index_md = vault / "index.md"
+            index_md.write_text(synthesis + auto_block, encoding="utf-8")
+            self.assertGreater(index_md.stat().st_size, 32768)
+
+            ctx = _ctx(vault, dry_run=False)
+            idx = V._Index(ctx)
+            acts = V._plan_index_log(ctx, idx)
+            self.assertEqual(len(acts), 1)
+            self.assertEqual(acts[0].kind, "regenerate")
+
+            V._apply_regenerate(acts[0], ctx, index_md)
+
+            after = index_md.read_text(encoding="utf-8")
+            self.assertEqual(V.split_synthesis(synthesis + auto_block)[0], V.split_synthesis(after)[0])
+            self.assertEqual(raw_keep.read_text(encoding="utf-8"), "immutable raw\n")
+            self.assertIn(authored_raw_line, after)
+            self.assertIn(tail_authored_line, after)
+            self.assertNotIn("complete-the-assignment-below-thoroughly", after)
+            self.assertNotIn("your-last-reply-was-not-a-valid-tool-call", after)
+            self.assertLess(len(after.encode("utf-8")), 32768)
+            kept_bullets = [ln for ln in after.splitlines() if ln.startswith("- [[wiki/queries/q-")]
+            self.assertEqual(len(kept_bullets), 80)
+            self.assertIn("q-020]", kept_bullets[0])
+            self.assertIn("q-099]", kept_bullets[-1])
+
+            archive_md = vault / "wiki" / "archive" / "auto-index.md"
+            self.assertTrue(archive_md.is_file())
+            arch_text = archive_md.read_text(encoding="utf-8")
+            self.assertNotIn("complete-the-assignment-below-thoroughly", arch_text)
+            self.assertNotIn(authored_raw_line, arch_text)
+            self.assertNotIn(tail_authored_line, arch_text)
+            arch_bullets = [ln for ln in arch_text.splitlines() if ln.startswith("- [[wiki/queries/q-")]
+            self.assertEqual(len(arch_bullets), 20)
+            self.assertIn("q-000]", arch_bullets[0])
+            self.assertIn("q-019]", arch_bullets[-1])

@@ -1,0 +1,16 @@
+N:langchain-dependencies
+D:INVOKE THIS SKILL when setting up a new project or when asked about package versions, installation, or dependency management for LangChain, LangGraph, LangSmith, or Deep Agents. Covers required packages, minimum versions
+G:langchain-dependencies ai-agents agent-frameworks langchain-skills langchain dependencies
+U[4]:
+  LangChain 1.0 is the current LTS release. Always start new projects on 1.0+. LangChain 0.3 is legacy maintenan
+  langchain-core is the shared foundation: always install it explicitly alongside any other package
+  langchain-community (Python only) does NOT follow semantic versioning; pin it conservatively
+  LangGraph vs Deep Agents: choose one orchestration approach based on your use case — they are alternatives, no
+S[5]{n,action}:
+  1,Environment Requirements
+  2,Framework Choice
+  3,Core Packages
+  4,Python — always required
+  5,Python — orchestration (pick one)
+R[1]:
+  Follow repository conventions and verify changes

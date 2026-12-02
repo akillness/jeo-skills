@@ -1,0 +1,16 @@
+N:product-vision
+D:Brainstorm an inspiring, achievable, and emotional product vision that motivates teams and aligns stakeholders. Use when defining or refining a product vision, creating a vision statement, or aligning the team around a s
+G:product-vision business pm-strategy pm-skills product-management product vision
+U[3]:
+  Name: product-vision
+  Description: Brainstorm an inspiring, achievable, and emotional product vision. Use when defining or refining 
+  Triggers: product vision, vision statement, create vision, inspiring vision, north star vision
+S[6]{n,action}:
+  1,Review provided company and product information
+  2,Identify the core problem being solved
+  3,Envision the ideal future state for customers and the company
+  4,Draft multiple vision options (3-5 variations)
+  5,Select the strongest vision and briefly explain your rationale
+  6,Highlight how this vision aligns with company values and market opportunity
+R[1]:
+  Follow repository conventions and verify changes

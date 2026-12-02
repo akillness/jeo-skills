@@ -1,0 +1,17 @@
+N:pre-mortem
+D:Run a pre-mortem risk analysis on a PRD or launch plan. Categorizes risks as Tigers (real problems), Paper Tigers (overblown concerns), and Elephants (unspoken worries), then classifies as launch-blocking, fast-follow, o
+G:pre-mortem business pm-execution pm-skills product-management pre mortem
+U[4]:
+  Gather the PRD: If the user provides a PRD or product plan file, read it thoroughly. Understand the product, t
+  Think Step by Step
+  Imagine the product launches in 14 days
+  Now imagine it fails—customers don't adopt it, revenue targets miss, reputation takes a hit
+S[6]{n,action}:
+  1,Gather the PRD: If the user provides a PRD or product plan file; read it thoroughly. Understand the product; t
+  2,Think Step by Step
+  3,Imagine the product launches in 14 days
+  4,Now imagine it fails—customers don't adopt it; revenue targets miss; reputation takes a hit
+  5,What went wrong?
+  6,What did we miss or not execute well?
+R[1]:
+  Follow repository conventions and verify changes

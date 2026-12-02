@@ -1,0 +1,17 @@
+N:agent-guardrails
+D:Layered agent safety — prompt-injection defense, data exfiltration prevention, tool-misuse blocking via NeMo Guardrails + Lakera / LLM Guard / Llama Guard. Use before any agent reads untrusted input or executes tools wit
+G:agent-guardrails ai-agents orchestration oh-my-gods agent-engineering agent guardrails
+U[5]:
+  Agent reads untrusted input (web pages, emails, user uploads)
+  Agent has tools that touch real systems (DB, API, money, send messages)
+  Compliance requires PII redaction or content policy enforcement
+  You've seen prompt injection or data exfiltration attempts in logs
+  LLM-as-judge alone has been bypassed in red-team tests
+S[5]{n,action}:
+  1,Agent Guardrails
+  2,Overview
+  3,When to use
+  4,Threat model (2026)
+  5,Defense layers (apply all)
+R[1]:
+  Follow repository conventions and verify changes

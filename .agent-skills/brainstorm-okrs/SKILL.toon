@@ -1,0 +1,17 @@
+N:brainstorm-okrs
+D:Brainstorm team-level OKRs aligned with company objectives — qualitative objectives with measurable key results. Use when setting quarterly OKRs, aligning team goals with company strategy, drafting objectives, or learnin
+G:brainstorm-okrs business pm-execution pm-skills product-management brainstorm okrs
+U[4]:
+  Objective (Why, What, When): Qualitative, inspirational, time-bound goal. Typically quarterly. Should be SMART
+  Key Results (How much): Quantitative metrics (typically 3) and their expected values
+  Key Results always refer to quantitative metrics, some of which might be KPIs
+  KPIs = a few key quantitative metrics tracked over a longer period. Can be used as Key Results, as health metr
+S[6]{n,action}:
+  1,Gather Context: If the user provides company objectives; strategic documents; or team context as files; read t
+  2,Understand the Framework: OKRs have two components
+  3,Objective: A qualitative; inspirational goal describing the directional intent
+  4,Key Results: 3 quantitative metrics (typically) measuring progress toward the objective
+  5,Think Step by Step
+  6,What is the company strategy?
+R[1]:
+  Follow repository conventions and verify changes

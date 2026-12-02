@@ -1,0 +1,16 @@
+N:memmachine
+D:Operate MemMachine/MemMachine, the agent long-term memory server, Python/TypeScript clients and MCP integration. Use when a task names this exact repository, its server, memory APIs, deployment or MCP tools. For general 
+G:memmachine ai-agents memory agent-memory long-term-memory memory-server mcp
+U[4]:
+  Confirm the repo/commit against references/source.json. For a checkout, from repo root run python3 .agent-skil
+  Identify the chosen surface: client SDK, local server, HTTP/MCP, or hosted platform. Inspect actual deployment
+  Read pinned MCP source for the actual operations. Treat add/write and delete as mutations. Resolve project/org
+  Require explicit approval before install/download, multi-service startup, service exposure, MCP registration, 
+S[5]{n,action}:
+  1,Confirm the repo/commit against references/source.json. For a checkout; from repo root run python3 .agent-skil
+  2,Identify the chosen surface: client SDK; local server; HTTP/MCP; or hosted platform. Inspect actual deployment
+  3,Read pinned MCP source for the actual operations. Treat add/write and delete as mutations. Resolve project/org
+  4,Require explicit approval before install/download; multi-service startup; service exposure; MCP registration; 
+  5,Report what was merely inspected versus actually started/connected; whether a remote service/provider was invo
+R[1]:
+  Follow repository conventions and verify changes

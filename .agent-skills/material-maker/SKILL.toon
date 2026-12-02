@@ -1,0 +1,16 @@
+N:material-maker
+D:Operate RodZill4/material-maker for procedural PBR node graphs, 3D texture painting, profile-aware CLI exports, version-fit source packaging, and Material Maker failures. Use when the request names Material Maker, its .p
+G:material-maker game art-resources materials procedural-textures pbr painting
+U[4]:
+  version-fit: compare actual app release, project.godot and workflow before changing anything. Official release
+  material-graph: on an approved copy, begin with Material output node, add a named library generator such as Pa
+  texture-paint: confirm owned/approved model and texture resolution, create File/New Paint Project, choose mode
+  cli-export: read installed parse_args.gd/profile definitions before constructing command. Choose exact profile
+S[5]{n,action}:
+  1,version-fit: compare actual app release; project.godot and workflow before changing anything. Official release
+  2,material-graph: on an approved copy; begin with Material output node; add a named library generator such as Pa
+  3,texture-paint: confirm owned/approved model and texture resolution; create File/New Paint Project; choose mode
+  4,cli-export: read installed parse_args.gd/profile definitions before constructing command. Choose exact profile
+  5,source-package: use matching Godot4.7.2 workflow evidence and export templates; not a guessed latest engine. D
+R[1]:
+  Follow repository conventions and verify changes

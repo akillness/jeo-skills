@@ -1,0 +1,15 @@
+N:grill-with-docs
+D:A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go. Use when the grilling session should also leave ADRs and glossary entries behind. Triggers on: grill with docs, g
+G:grill-with-docs ai-agents planning-review plan-review adr glossary grilling-entrypoint domain-modeling
+U[3]:
+  A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go
+  Use when the grilling session should also leave ADRs and glossary entries behind
+  Triggers on: grill with docs, grill and document, grill this and write the ADR
+S[5]{n,action}:
+  1,Grill with Docs
+  2,When to use this skill
+  3,Instructions
+  4,Examples
+  5,Best practices
+R[1]:
+  Follow repository conventions and verify changes

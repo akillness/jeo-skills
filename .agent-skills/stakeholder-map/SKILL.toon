@@ -1,0 +1,17 @@
+N:stakeholder-map
+D:Build a stakeholder map using a power/interest grid, identify communication strategies per quadrant, and generate a communication plan. Use when managing stakeholders, preparing for a launch, aligning cross-functional te
+G:stakeholder-map business pm-execution pm-skills product-management stakeholder map
+U[4]:
+  Identify stakeholders: List all relevant individuals and groups — executives, engineering leads, designers, ma
+  Classify each stakeholder on two dimensions
+  Power (High/Low): Their ability to influence decisions, resources, or outcomes
+  Interest (High/Low): How much the project directly affects them or how engaged they are
+S[6]{n,action}:
+  1,Identify stakeholders: List all relevant individuals and groups — executives; engineering leads; designers; ma
+  2,Classify each stakeholder on two dimensions
+  3,Power (High/Low): Their ability to influence decisions; resources; or outcomes
+  4,Interest (High/Low): How much the project directly affects them or how engaged they are
+  5,Place stakeholders in the Power × Interest grid
+  6,For each quadrant; recommend
+R[1]:
+  Follow repository conventions and verify changes

@@ -1,0 +1,13 @@
+N:scientific-llm-benchmarks
+D:A comprehensive reference of benchmarks for evaluating large language models on scientific reasoning and discovery.
+G:scientific-llm-benchmarks research benchmarking llm-benchmarks science-llms evaluation awesome-list reasoning discovery stem
+U[2]:
+  References List: references/benchmarks.md
+  Data (YAML format): data/benchmarks.yaml
+S[4]{n,action}:
+  1,Scientific LLM Benchmarks
+  2,Contents
+  3,Benchmark Domains Covered
+  4,Helper Scripts
+R[1]:
+  Follow repository conventions and verify changes

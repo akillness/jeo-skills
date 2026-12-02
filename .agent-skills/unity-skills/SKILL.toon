@@ -1,0 +1,16 @@
+N:unity-skills
+D:Unity Technologies official agent skills for automated project creation, builds, package management, URP rendering, and editor workflow automation.
+G:unity-skills game tooling unity game-engine build urp packages xr shader-graph
+U[4]:
+  Read the Editor version from ProjectSettings/ProjectVersion.txt and the installed UGS package versions from Pa
+  Create a restore point you can roll back to if your changes fail: commit the project in version control. If th
+  If the project has no Unity Cloud link and the task needs service calls or asks to link, follow references/lin
+  Before you go forward with a workflow or diagnosis, open and read the documentation pages for the service you 
+S[5]{n,action}:
+  1,Build a Live Game With Unity Gaming Services
+  2,Before You Start
+  3,Glossary
+  4,Documentation Map
+  5,UGS Packages
+R[1]:
+  Follow repository conventions and verify changes

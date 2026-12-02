@@ -1,0 +1,16 @@
+N:test-scenarios
+D:Create comprehensive test scenarios from user stories with test objectives, starting conditions, user roles, step-by-step actions, and expected outcomes. Use when writing QA test cases, creating test plans, defining acce
+G:test-scenarios business pm-execution pm-skills product-management test scenarios
+U[3]:
+  $PRODUCT: The product or system name
+  $USER_STORY: The user story to test (title and acceptance criteria)
+  $CONTEXT: Additional testing context or constraints
+S[6]{n,action}:
+  1,Review the user story and acceptance criteria
+  2,Define test objectives - What specific behavior to validate
+  3,Establish starting conditions - System state; data setup; configurations
+  4,Identify user roles - Who performs the test actions
+  5,Create test steps - Break down interactions step-by-step
+  6,Define expected outcomes - Observable results after each step
+R[1]:
+  Follow repository conventions and verify changes

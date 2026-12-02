@@ -138,7 +138,30 @@ VAULT_ROOT = resolve_vault_root()
 STATE_FILE = VAULT_ROOT / ".state" / "ingest-prompt.json"
 MAX_PROMPT_SNIPPET = 80
 VAULT_LOCK_WAIT = float(os.environ.get("CTX_VAULT_LOCK_WAIT", "1.0"))
+AUTO_START = "<!-- ctx:auto:START -->"
 AUTO_END = "<!-- ctx:auto:END -->"
+AUTO_INDEX_MAX_BULLETS = 80
+
+_NOISE_OR_DELEGATION_PREFIXES = (
+    "Complete the assignment below thoroughly",
+    "[Planner subagent]",
+    "[Architect subagent]",
+    "[Executor subagent]",
+    "[Critic subagent]",
+    "[jeo /orch",
+    "Your last reply was not a valid tool call",
+    "You modified files this turn",
+    '{"tool":',
+    "UNVERIFIED - the completion gate",
+)
+
+
+def is_noise_or_delegation_prompt(prompt: str) -> bool:
+    """Return True for subagent delegation prompts and harness/retry noise."""
+    s = (prompt or "").strip()
+    if not s:
+        return False
+    return s.startswith(_NOISE_OR_DELEGATION_PREFIXES)
 
 # Vault dirs that are never wiki pages (shared with the ctx vault layer lint).
 IGNORE_DIRS = {".obsidian", ".trash", ".git", ".graphify", "graphify-out", ".state", ".venv", ".jeo", ".survey"}
@@ -264,6 +287,64 @@ def fenced_block(text: str, info: str = "text") -> str:
     return f"{delim}{info}\n{text}\n{delim}"
 
 
+_AUTO_BULLET_RE = re.compile(r"^\s*-\s+\[\[[^\]]+\]\]")
+
+
+def _compact_index_auto_bullets(
+    text: str,
+    vault_root: Path,
+    max_bullets: int = AUTO_INDEX_MAX_BULLETS,
+    max_bytes: int = 32768,
+    min_bullets: int = 20,
+) -> str:
+    """If index.md auto-captured bullets exceed max_bullets or max_bytes, roll oldest to wiki/archive/auto-index.md."""
+    lines = text.split("\n")
+    # Collect indices of auto-captured bullets inside managed marker blocks (never Synthesis).
+    in_managed = False
+    auto_indices: list[int] = []
+    for i, ln in enumerate(lines):
+        if any(f"<!-- {m}:START -->" in ln for m in ("ctx:auto", "SOURCES", "QUERIES", "REPORTS")):
+            in_managed = True
+            continue
+        if any(f"<!-- {m}:END -->" in ln for m in ("ctx:auto", "SOURCES", "QUERIES", "REPORTS")):
+            in_managed = False
+            continue
+        if in_managed and _AUTO_BULLET_RE.match(ln):
+            auto_indices.append(i)
+
+    drop_list: list[int] = []
+    if len(auto_indices) > max_bullets:
+        overflow_count = len(auto_indices) - max_bullets
+        drop_list.extend(auto_indices[:overflow_count])
+        auto_indices = auto_indices[overflow_count:]
+
+    drop_set = set(drop_list)
+    cur_bytes = sum(len((ln + "\n").encode("utf-8")) for i, ln in enumerate(lines) if i not in drop_set)
+    while cur_bytes > max_bytes and len(auto_indices) > min_bullets:
+        oldest = auto_indices.pop(0)
+        drop_list.append(oldest)
+        drop_set.add(oldest)
+        cur_bytes -= len((lines[oldest] + "\n").encode("utf-8"))
+
+    if not drop_list:
+        return text
+
+    archived_lines = [lines[i] for i in drop_list]
+
+    archive_path = vault_root / "wiki" / "archive" / "auto-index.md"
+    archive_path.parent.mkdir(parents=True, exist_ok=True)
+    if archive_path.exists():
+        existing = archive_path.read_text(encoding="utf-8")
+        if existing and not existing.endswith("\n"):
+            existing += "\n"
+    else:
+        existing = "# Archived Auto-Index\n\n"
+    atomic_write(archive_path, existing + "\n".join(archived_lines) + "\n")
+
+    kept = [ln for i, ln in enumerate(lines) if i not in drop_set]
+    return "\n".join(kept)
+
+
 def insert_marker_line(file_path: Path, marker: str, line: str) -> None:
     """Insert `line` before `<!-- MARKER:END -->`; else before the ctx:auto END
     marker (so auto bullets stay inside the ctx-managed block instead of growing
@@ -278,8 +359,9 @@ def insert_marker_line(file_path: Path, marker: str, line: str) -> None:
         text = text.replace(AUTO_END, line + "\n" + AUTO_END, 1)
     else:
         text = text.rstrip() + "\n\n" + line + "\n"
+    if file_path.name == "index.md":
+        text = _compact_index_auto_bullets(text, file_path.parent)
     atomic_write(file_path, text)
-
 
 def atomic_write(file_path: Path, text: str) -> None:
     tmp = file_path.with_name(f".{file_path.name}.{os.getpid()}.tmp")
@@ -571,6 +653,8 @@ def main() -> int:
         else:
             return 0
         if not prompt_text:
+            return 0
+        if is_noise_or_delegation_prompt(prompt_text):
             return 0
         session_id = extract_session_id(payload)
         ensure_vault()

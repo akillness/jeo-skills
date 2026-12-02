@@ -1,0 +1,16 @@
+N:higgsfield-soul-id
+D:Train a Soul Character — a personalized model on a person's face that Higgsfield uses for identity-faithful image and video generation. Use when: "create my Soul", "train my face", "make my digital twin", "build me an av
+G:higgsfield-soul-id creative-media image higgsfield higgsfield-cli soul
+U[3]:
+  If higgsfield is not on $PATH, ask the user to install it after inspecting the official installer script from 
+  If higgsfield account status fails with Session expired / Not authenticated, ask the user to run higgsfield au
+  Soul training requires a paid plan (Basic+). If higgsfield account status shows free plan, tell the user befor
+S[3]{n,action}:
+  1,If higgsfield is not on $PATH; ask the user to install it after inspecting the official installer script from 
+  2,If higgsfield account status fails with Session expired / Not authenticated; ask the user to run higgsfield au
+  3,Soul training requires a paid plan (Basic+). If higgsfield account status shows free plan; tell the user befor
+R[4]:
+  Be concise. No raw IDs in chat. Just say "Soul ready" with a name reference
+  Detect language and respond in it. CLI flags stay English
+  Ask for the smallest set of inputs: name + photos. Pick a sensible model variant
+  Polling is silent — training takes minutes. Don't repeat status updates

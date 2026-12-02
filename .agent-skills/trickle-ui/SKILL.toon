@@ -1,0 +1,16 @@
+N:trickle-ui
+D:Inspect and integrate akaieuan/trickle-UI-kit text animations through its shadcn-style registry, or review TextRoot and Typewriter lifecycle behavior. Use when the user names Trickle UI Kit, tricklekit.dev, its registry 
+G:trickle-ui web frontend ui-design source-pinned
+U[4]:
+  “Install Trickle Typewriter without motion libraries.” → Stateful branch; inspect
+  “Use a CSS-only Trickle word reveal.” → Inspect WordCascade rather than Typewriter
+  “Design our shared slot/variant APIs.” → design-system, not this operator
+  “Pick an unrelated cursor trail.” → web-design; react-bits owns its named components
+S[5]{n,action}:
+  1,Trickle UI
+  2,Instructions
+  3,1. Pick one branch
+  4,2. Freeze the integration packet
+  5,3. Choose the authorized delivery path
+R[1]:
+  Follow repository conventions and verify changes

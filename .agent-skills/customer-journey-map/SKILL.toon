@@ -1,0 +1,17 @@
+N:customer-journey-map
+D:Create an end-to-end customer journey map with stages, touchpoints, emotions, pain points, and opportunities. Use when mapping the customer experience, identifying friction points, improving onboarding, or visualizing th
+G:customer-journey-map business pm-market-research pm-skills product-management customer journey map
+U[4]:
+  Define the persona: Who is traveling this journey? Use a specific persona with JTBD, not a generic user
+  Map the journey stages (adapt to the product)
+  For each stage, document
+  Touchpoints: Where the user interacts with the product, brand, or team (website, email, in-app, support, socia
+S[6]{n,action}:
+  1,Define the persona: Who is traveling this journey? Use a specific persona with JTBD; not a generic user
+  2,Map the journey stages (adapt to the product)
+  3,For each stage; document
+  4,Touchpoints: Where the user interacts with the product; brand; or team (website; email; in-app; support; socia
+  5,User actions: What they do at this stage
+  6,Thoughts & questions: What's on their mind ("Is this worth my time?" "How do I...?")
+R[1]:
+  Follow repository conventions and verify changes

@@ -1,0 +1,19 @@
+N:agent-benchmarking
+D:Map agent capabilities to standard benchmarks (SWE-bench, WebArena, OSWorld, GAIA, TauBench) plus custom regression packs. Use when you need defensible numbers on agent quality, not just vibes — before shipping, after ev
+G:agent-benchmarking ai-agents evaluation oh-my-gods agent-engineering agent benchmarking
+U[4]:
+  Choosing or upgrading a base model
+  Comparing your agent vs vendor agent
+  Catching capability regressions across releases
+  Defending agent quality to stakeholders with numbers
+S[5]{n,action}:
+  1,Agent Benchmarking
+  2,Overview
+  3,When to use
+  4,Standard benchmarks (2026)
+  5,Custom regression pack
+R[4]:
+  Pass rate: primary metric for binary tasks
+  Partial credit: only when benchmark defines it (don't invent)
+  Cost per task: secondary, track alongside pass rate
+  p95 latency: SLO-relevant

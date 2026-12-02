@@ -1,0 +1,16 @@
+N:langfuse
+D:Instrument, self-host, configure, and evaluate LLM applications with observability, tracing, prompt management, and metrics using langfuse/langfuse. Manages OpenTelemetry spans, token cost tracking, Docker Compose deploy
+G:langfuse infrastructure observability llm-observability tracing opentelemetry prompt-management cost-tracking evals docker-compose
+U[4]:
+  Observability & Tracing
+  Hierarchical traces capturing multi-agent steps, function calls, retrieval contexts, and raw LLM generations
+  Measures end-to-end latency, Time-to-First-Token (TTFT), token consumption, and cost per call
+  Prompt Management
+S[5]{n,action}:
+  1,Core Capabilities
+  2,Quickstart & Operational Loop
+  3,1. Preflight Verification
+  4,2. Local Self-Hosting via Docker Compose
+  5,3. Instrumenting Python Code
+R[1]:
+  Follow repository conventions and verify changes

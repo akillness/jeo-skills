@@ -1,0 +1,16 @@
+N:effekseer
+D:Operate effekseer/Effekseer for effect authoring, runtime integration, release selection, build planning, and license review. Use when the user names Effekseer, an .efkefc effect, its Manager API, or an Effekseer rendere
+G:effekseer game motion-vfx vfx particles game-development
+U[4]:
+  release-fit: compare supplied release assets and target renderer/plugin; preserve existing engine version. Fin
+  editor-build-plan: map Git/LFS/submodules, .NET 9, Python 3.12+, CMake 3.23+, and native toolchain to the sele
+  runtime-integration: inspect the matching full backend example. Initialize renderer/device and loaders first; 
+  effect-diagnosis: reproduce with one approved effect/scene; isolate missing assets, format/plugin mismatch, ca
+S[5]{n,action}:
+  1,When to use this skill
+  2,Instructions
+  3,1. Freeze one mode and target
+  4,2. Offline preflight before source claims
+  5,3. Execute only the chosen branch within separate approval
+R[1]:
+  Follow repository conventions and verify changes

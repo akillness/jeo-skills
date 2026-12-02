@@ -404,6 +404,83 @@ def _plan_authored_archive(ctx: Context, idx: _Index) -> List[Action]:
     return acts
 
 
+INDEX_MAX_BYTES = 32768
+INDEX_MAX_AUTO_BULLETS = 80
+INDEX_MIN_AUTO_BULLETS = 20
+_BOILERPLATE_SLUGS = (
+    "complete-the-assignment-below-thoroughly",
+    "your-last-reply-was-not-a-valid-tool-call",
+    "you-modified-files-this-turn",
+    "unverified-the-completion-gate",
+)
+_AUTO_TS_BULLET_RE = re.compile(
+    r"^\s*-\s+\[\[wiki/(?:sources|queries|reports)/\d{4}-\d{2}-\d{2}-\d{6}-"
+)
+
+
+def index_compaction_plan(idx: _Index, p: Path, broken: Optional[Iterable[int]] = None) -> Tuple[Set[int], List[str]]:
+    """Return (drop_line_indices, lines_to_archive) for non-Synthesis auto bullets in index.md.
+
+    Only considers bullets inside managed marker blocks (`ctx:auto`, `SOURCES`,
+    `QUERIES`, `REPORTS`) or timestamped auto-capture bullets under `## Raw ingest`.
+    Never touches Synthesis or authored summaries placed after `<!-- ctx:auto:END -->`.
+    Drops boilerplate auto bullets and archives oldest excess bullets (keeping at
+    most INDEX_MAX_AUTO_BULLETS, or fewer down to INDEX_MIN_AUTO_BULLETS if needed
+    to reduce oversized files) to `wiki/archive/auto-index.md`.
+    """
+    if p.name != "index.md" or not p.exists():
+        return set(), []
+    text = _read(p)
+    broken_set = set(broken) if broken is not None else set(broken_auto_bullets(idx, p))
+    head, rest = split_synthesis(text)
+    offset = head.count("\n")
+    lines = rest.split("\n")
+
+    boilerplate_drop: Set[int] = set()
+    remaining_auto: List[int] = []
+    in_managed = False
+    in_raw_ingest = False
+    for i, line in enumerate(lines):
+        if any(f"<!-- {m}:START -->" in line for m in ("ctx:auto", "SOURCES", "QUERIES", "REPORTS")):
+            in_managed = True
+            in_raw_ingest = False
+            continue
+        if any(f"<!-- {m}:END -->" in line for m in ("ctx:auto", "SOURCES", "QUERIES", "REPORTS")):
+            in_managed = False
+            continue
+        if line.startswith("## Raw ingest"):
+            in_raw_ingest = True
+            continue
+        abs_idx = offset + i
+        if abs_idx in broken_set or not BULLET_LINK_RE.match(line):
+            continue
+        is_auto = in_managed or (in_raw_ingest and bool(_AUTO_TS_BULLET_RE.match(line)))
+        if not is_auto:
+            continue
+        low = line.lower()
+        if any(slug in low for slug in _BOILERPLATE_SLUGS):
+            boilerplate_drop.add(abs_idx)
+        else:
+            remaining_auto.append(abs_idx)
+
+    archive_indices: List[int] = []
+    if len(remaining_auto) > INDEX_MAX_AUTO_BULLETS:
+        overflow = len(remaining_auto) - INDEX_MAX_AUTO_BULLETS
+        archive_indices.extend(remaining_auto[:overflow])
+        remaining_auto = remaining_auto[overflow:]
+
+    all_lines = text.split("\n")
+    # If the file still exceeds INDEX_MAX_BYTES and auto bullets remain, trim oldest down to INDEX_MIN_AUTO_BULLETS.
+    drop_preview = broken_set | boilerplate_drop | set(archive_indices)
+    cur_bytes = sum(len((ln + "\n").encode("utf-8")) for idx_i, ln in enumerate(all_lines) if idx_i not in drop_preview)
+    while cur_bytes > INDEX_MAX_BYTES and len(remaining_auto) > INDEX_MIN_AUTO_BULLETS:
+        oldest = remaining_auto.pop(0)
+        archive_indices.append(oldest)
+        cur_bytes -= len((all_lines[oldest] + "\n").encode("utf-8"))
+
+    archive_lines = [all_lines[i] for i in archive_indices]
+    return boilerplate_drop | set(archive_indices), archive_lines
+
 def _plan_index_log(ctx: Context, idx: _Index) -> List[Action]:
     acts: List[Action] = []
     for name in ("index.md", "log.md"):
@@ -411,10 +488,17 @@ def _plan_index_log(ctx: Context, idx: _Index) -> List[Action]:
         if not p.exists():
             continue
         broken = broken_auto_bullets(idx, p)
-        if broken:
-            acts.append(Action("regenerate", LAYER, str(p), "drop %d auto bullet(s) pointing at missing files (temp+rename; Synthesis section byte-identical)" % len(broken)))
+        compact_drop, archive_lines = index_compaction_plan(idx, p, broken) if name == "index.md" else (set(), [])
+        total_drop = len(set(broken) | compact_drop)
+        if total_drop:
+            acts.append(Action(
+                "regenerate",
+                LAYER,
+                str(p),
+                "drop %d auto bullet(s) (broken=%d, compact/boilerplate=%d, archive=%d; temp+rename; Synthesis section byte-identical)"
+                % (total_drop, len(broken), len(compact_drop), len(archive_lines)),
+            ))
     return acts
-
 
 def broken_auto_bullets(idx: _Index, p: Path) -> List[int]:
     """Line numbers (0-based) of `- [[link]]` bullets outside the Synthesis section whose target is gone."""
@@ -951,12 +1035,23 @@ def _apply_purge(action: Action, ctx: Context, src: Path) -> None:
             break
         parent = parent.parent
 
-
 def _apply_regenerate(action: Action, ctx: Context, src: Path) -> None:
     idx = _Index(ctx)
-    drop = set(broken_auto_bullets(idx, src))
+    broken = set(broken_auto_bullets(idx, src))
+    compact_drop, archive_lines = index_compaction_plan(idx, src, broken) if src.name == "index.md" else (set(), [])
+    drop = broken | compact_drop
     if not drop:
         return
+    if archive_lines and src.name == "index.md":
+        archive_path = Path(ctx.vault) / ARCHIVE_REL / "auto-index.md"
+        archive_path.parent.mkdir(parents=True, exist_ok=True)
+        if archive_path.exists():
+            existing = _read(archive_path)
+            if existing and not existing.endswith("\n"):
+                existing += "\n"
+        else:
+            existing = "# Archived Auto-Index\n\n"
+        atomic_write_text(archive_path, existing + "\n".join(archive_lines) + "\n")
     text = _read(src)
     lines = text.split("\n")
     kept = [ln for i, ln in enumerate(lines) if i not in drop]

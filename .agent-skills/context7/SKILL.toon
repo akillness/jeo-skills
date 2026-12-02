@@ -1,0 +1,16 @@
+N:context7
+D:Operate Context7 itself: choose CLI, MCP or REST, inspect availability, configure or troubleshoot an integration, and interpret library indexing and version results. Use when the user names Context7, ctx7, its MCP server
+G:context7 cli-tools ai-cli documentation mcp cli library-versions
+U[4]:
+  Select the task: documentation lookup, setup/removal, API/integration, indexing or troubleshooting. Read opera
+  Establish the execution boundary. Resolve scripts/preflight.py relative to this installed SKILL.md, then run p
+  Before a remote request, determine the destination, account and transmitted data. Obtain authorization appropr
+  Use an existing authorized surface. For a specific library, resolve the name and question, choose the official
+S[5]{n,action}:
+  1,Select the task: documentation lookup; setup/removal; API/integration; indexing or troubleshooting. Read opera
+  2,Establish the execution boundary. Resolve scripts/preflight.py relative to this installed SKILL.md; then run p
+  3,Before a remote request; determine the destination; account and transmitted data. Obtain authorization appropr
+  4,Use an existing authorized surface. For a specific library; resolve the name and question; choose the official
+  5,Report what was actually exercised and distinguish offline discovery from live proof. On unavailable tools; mi
+R[1]:
+  Follow repository conventions and verify changes

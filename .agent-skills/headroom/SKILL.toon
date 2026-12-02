@@ -1,0 +1,17 @@
+N:headroom
+D:Install, configure, and operate Headroom, the local-first context optimization layer for coding agents. Use when the user needs proxy-level compression, Headroom MCP tools, persistent Claude/Codex/OpenCode routing, or a 
+G:headroom cli-tools ai-cli context-optimization token-savings compression proxy mcp graphify ponytail claude-code codex
+U[4]:
+  Install or update Headroom's CLI, proxy, persistent deployment, wrapper, or MCP server
+  Verify whether an agent is actually routed through a healthy Headroom proxy
+  Configure the code-work policy: Graphify preflight before source mutation and
+  Diagnose provider routing, proxy health, token savings, or a failed deployment
+S[6]{n,action}:
+  1,Check headroom --version and headroom doctor before changing routing
+  2,Choose exactly one runtime path: durable deploy; a documented persistent
+  3,Keep Headroom credentials and provider configuration outside the project
+  4,For a code-work policy; install Graphify separately and use only scope and
+  5,Invoke Ponytail only on the authoritative context_usage_percent >= 60 signal
+  6,Verify the code-policy adapter with `python3 scripts/jeo-code-policy-hook.py
+R[1]:
+  Follow repository conventions and verify changes

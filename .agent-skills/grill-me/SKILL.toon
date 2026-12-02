@@ -1,0 +1,15 @@
+N:grill-me
+D:A relentless interview to sharpen a plan or design. Use when the user wants a plan or design stress-tested. Triggers on: grill me, grill this, stress-test my plan.
+G:grill-me ai-agents planning-review plan-review stress-testing grilling-entrypoint design-tree user-invoked
+U[3]:
+  A relentless interview to sharpen a plan or design
+  Use when the user wants a plan or design stress-tested
+  Triggers on: grill me, grill this, stress-test my plan
+S[5]{n,action}:
+  1,Grill Me
+  2,When to use this skill
+  3,Instructions
+  4,Examples
+  5,Best practices
+R[1]:
+  Follow repository conventions and verify changes

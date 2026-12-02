@@ -1,0 +1,13 @@
+N:fast-anything
+D:Speed up a slow Python, Node.js/TypeScript, Ruby, Java, Go, PHP, C, C++ or C# app by porting its hottest pure functions to Rust and proving each port gives the same results on real recorded calls using EL4CTEO/fast-anyth
+G:fast-anything engineering code-quality rust performance profiling ffi hot-path optimization
+U[4]:
+  Scan: fast-anything scan -- python app.py, using the command the user runs their app with
+  Port: fast-anything port <id>. It re-runs the app, records up to 500 real calls, and creates
+  Write the Rust in src/lib.rs (Ruby, Java, Go, PHP, C, C++, C#: src/port.rs; src/lib.rs there is generated glue
+  Same semantics: Unicode code points (.chars(); JavaScript compares UTF-16 units), integer ranges, float operat
+S[2]{n,action}:
+  1,Loop
+  2,Don't
+R[1]:
+  Follow repository conventions and verify changes

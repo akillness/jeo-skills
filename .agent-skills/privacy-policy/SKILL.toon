@@ -1,0 +1,15 @@
+N:privacy-policy
+D:Draft a detailed privacy policy covering data types, jurisdiction, GDPR and compliance considerations, and clauses needing legal review. Use when creating a privacy policy, updating data protection documentation, or prep
+G:privacy-policy business pm-toolkit pm-skills product-management privacy policy
+U[4]:
+  $PRODUCT_NAME: Name of the product or service
+  $PRODUCT_URL: URL or description of the product (optional; will be researched if provided)
+  $COMPANY_NAME: Legal name of your company
+  $COMPANY_ADDRESS: Company headquarters or registered address
+S[4]{n,action}:
+  1,Visit the product website
+  2,Identify what data is collected (forms; tracking; login; payments)
+  3,Note any third-party integrations (analytics; payment processors; SDKs)
+  4,Understand the product's primary features and use cases
+R[1]:
+  Follow repository conventions and verify changes

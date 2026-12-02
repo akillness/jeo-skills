@@ -1,0 +1,16 @@
+N:paperclip
+D:Operate Paperclip's agent-company control plane: inspect and configure companies, agents, projects, workspaces, issues, company skills, routines, heartbeats, artifacts, and integrations. Use when the user names Paperclip
+G:paperclip ai-agents orchestration paperclipai agent-company agent-orchestration control-plane agent-operations heartbeats routines skills
+U[4]:
+  Use paperclip for Paperclip companies, agent identities, assignments, projects, workspaces, issues, heartbeats
+  Use agent-manager for local tmux/Python agent lifecycle management without Paperclip
+  Use clawteam for ClawTeam's team, task, inbox, worktree, and board workflow
+  Use openexecutive for the fixed self-hosted virtual-executive application
+S[5]{n,action}:
+  1,Classify the request. Separate read-only inspection; local installation; company/agent configuration; task exe
+  2,Inspect before changing state. Check the installed Paperclip version and its CLI help; the configured API orig
+  3,Load the narrow reference. Use references/upstream-map.md to select the upstream API; routine; company-skill; 
+  4,Scope the change. State the exact target; mutation; schedule/trigger; permission boundary; and expected result
+  5,Execute through the supported surface. Prefer the installed paperclipai CLI when its version supports the oper
+R[1]:
+  A Paperclip company is a data boundary. Verify the company ID on every cross-company operation; never reuse on

@@ -1,0 +1,16 @@
+N:tdd
+D:Test-driven development. Use when the user wants to build features or fix bugs test-first, mentions "red-green-refactor", or wants integration tests.
+G:tdd engineering testing red-green-refactor integration-tests mocking test-first
+U[2]:
+  Test-driven development
+  Use when the user wants to build features or fix bugs test-first, mentions "red-green-refactor", or wants inte
+S[5]{n,action}:
+  1,TDD — Test-Driven Development
+  2,When to use this skill
+  3,Instructions
+  4,Test-Driven Development
+  5,What a good test is
+R[3]:
+  Implementation-coupled: mocks internal collaborators, tests private methods, or verifies through a side channe
+  Tautological: the assertion recomputes the expected value the way the code does (expect(add(a, b)).toBe(a + b)
+  Horizontal slicing: writing all tests first, then all implementation. Bulk tests verify _imagined_ behavior: y

@@ -1,0 +1,18 @@
+N:notebooklm
+D:Queries managed Google NotebookLM notebooks for citation-backed, source-grounded answers via local Claude Code browser automation; use for uploaded sources, not live web search.
+G:notebooklm utilities knowledge google browser-automation patchright research notebook knowledge-base citation grounded-answers
+U[4]:
+  You have documents uploaded to NotebookLM and need citation-backed answers during development
+  You want to cross-reference your research notes while writing code without switching windows
+  You need source-grounded analysis from a curated document set (not a general web search)
+  You are doing research synthesis across multiple notebooks on related topics
+S[4]{n,action}:
+  1,Identify the task trigger and expected output
+  2,Follow the workflow steps in this skill from top to bottom
+  3,Validate outputs before moving to the next step
+  4,Capture blockers and fallback path if any step fails
+R[4]:
+  You need live web search — use scrapling or web-research instead
+  You need general knowledge not in your uploaded documents — ask Claude directly
+  You are running Claude from the web UI — browser automation is blocked in the sandbox
+  Your Google account has exceeded the 50 queries/day free-tier limit

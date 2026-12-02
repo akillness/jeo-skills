@@ -1,0 +1,17 @@
+N:analyze-feature-requests
+D:Analyze and prioritize a list of feature requests by theme, strategic alignment, impact, effort, and risk. Use when reviewing customer feature requests, triaging a backlog, or making prioritization decisions.
+G:analyze-feature-requests business pm-discovery pm-skills product-management analyze feature requests
+U[4]:
+  Understand the goal: Confirm the product objective and desired outcomes that will guide prioritization
+  Categorize requests into themes: Group related requests together and name each theme
+  Assess strategic alignment: For each theme, evaluate how well it aligns with the stated goals
+  Prioritize the top 3 features based on
+S[6]{n,action}:
+  1,Understand the goal: Confirm the product objective and desired outcomes that will guide prioritization
+  2,Categorize requests into themes: Group related requests together and name each theme
+  3,Assess strategic alignment: For each theme; evaluate how well it aligns with the stated goals
+  4,Prioritize the top 3 features based on
+  5,Impact: Customer value and number of users affected
+  6,Effort: Development and design resources required
+R[1]:
+  Follow repository conventions and verify changes

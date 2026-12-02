@@ -1,0 +1,14 @@
+N:vespa
+D:Deploy, configure, feed, and query enterprise-scale vector, lexical, and hybrid search applications using vespa-engine/vespa. Manages application packages (services.xml, schemas/*.sd), HNSW tensor indexing, BM25 rank pro
+G:vespa infrastructure cloud-data vector-search hybrid-search rag hnsw bm25 search-engine pyvespa yql
+U[2]:
+  services.xml: Declares container clusters (stateless query & document processing nodes) and content clusters (
+  schemas/<name>.sd: Defines document schemas, field indexing options, tensor types, and ranking profiles
+S[5]{n,action}:
+  1,Core Architecture
+  2,Operational Loop
+  3,1. Preflight Environment Check
+  4,2. Scaffold Application Package
+  5,3. Deploying to Local Container
+R[1]:
+  Follow repository conventions and verify changes

@@ -1,0 +1,14 @@
+N:moli
+D:Drive Moli (moli), Lexmount's open-source headless browser for AI agents, built around on-demand rendering: real JavaScript, DOM, and CSS by default, with layout and pixels computed only when explicitly requested via --l
+G:moli web capture lexmount headless-browser cdp webdriver web-scraping browser-automation playwright puppeteer rust
+U[5]:
+  Extracting a live, JavaScript-rendered page as Markdown, HTML, JSON, or a
+  Capturing a viewport screenshot or paginated PDF of a rendered page
+  Running a small, bounded, same-origin crawl instead of mirroring a site
+  Starting moli serve as a CDP/WebDriver endpoint for
+  Diagnosing readiness, network, frame, or TLS/proxy issues on a
+S[2]{n,action}:
+  1,One page; one artifact (Markdown/HTML/JSON/semantic-tree/screenshot/PDF) →
+  2,Ongoing browser automation from Playwright/Puppeteer/raw CDP or WebDriver
+R[1]:
+  Follow repository conventions and verify changes

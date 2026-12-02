@@ -1,0 +1,16 @@
+N:rea
+D:Operate morluto/rea (Reverse Engineer Anything), the local CLI and MCP server for evidence-backed inspection of native binaries, JavaScript/Electron apps, managed artifacts, Android packages, browser targets, firmware, a
+G:rea cli-tools developer-cli reverse-engineering binary-analysis javascript-analysis electron decompilation evidence snapshots mcp cli
+U[4]:
+  Freeze the subject. Require the caller's actual absolute artifact path
+  Route before loading detail. Choose the narrowest route: JavaScript/
+  Run the offline gate first. The bundled helper is non-interactive and
+  Open the operational reference conditionally. After the route and
+S[5]{n,action}:
+  1,Freeze the subject. Require the caller's actual absolute artifact path
+  2,Route before loading detail. Choose the narrowest route: JavaScript/
+  3,Run the offline gate first. The bundled helper is non-interactive and
+  4,Open the operational reference conditionally. After the route and
+  5,Return an evidence boundary. Keep caller-selected inputs; paths; URLs
+R[1]:
+  Follow repository conventions and verify changes

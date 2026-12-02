@@ -1,0 +1,17 @@
+N:summarize-meeting
+D:Summarize a meeting transcript into structured notes with date, participants, topic, key decisions, summary points, and action items. Use when processing meeting recordings, creating meeting notes, writing meeting minute
+G:summarize-meeting business pm-execution pm-skills product-management summarize meeting
+U[4]:
+  Gather the Meeting Content: If the user provides a meeting transcript, recording, or notes file, read them tho
+  Think Step by Step
+  Who attended and what were their roles?
+  What was the main topic or agenda?
+S[6]{n,action}:
+  1,Gather the Meeting Content: If the user provides a meeting transcript; recording; or notes file; read them tho
+  2,Think Step by Step
+  3,Who attended and what were their roles?
+  4,What was the main topic or agenda?
+  5,What decisions were made?
+  6,What are the next steps and who owns them?
+R[1]:
+  Follow repository conventions and verify changes

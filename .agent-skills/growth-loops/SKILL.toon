@@ -1,0 +1,16 @@
+N:growth-loops
+D:Identify growth loops (flywheels) for sustainable traction. Evaluates 5 loop types: Viral, Usage, Collaboration, User-Generated, and Referral. Use when designing growth mechanisms, building product-led traction, or under
+G:growth-loops business pm-go-to-market pm-skills product-management growth loops
+U[5]:
+  Designing growth mechanisms for a product
+  Building sustainable viral or referral traction
+  Reducing reliance on paid acquisition
+  Analyzing competitor growth strategies
+  Optimizing product for product-led growth
+S[4]{n,action}:
+  1,Primary action users take in your product
+  2,Value created per user action
+  3,Network effects present (if any)
+  4,Friction points in the experience
+R[1]:
+  Follow repository conventions and verify changes

@@ -1,0 +1,15 @@
+N:canvas-ui
+D:Operate DavidHDev/canvas-ui for selecting and integrating its live-DOM canvas effects, checking framework/renderer packaging, HTML-in-Canvas fallback, lifecycle and license boundaries. Use when the user names Canvas UI, 
+G:canvas-ui web graphics ui-design source-pinned
+U[3]:
+  A task names DavidHDev's Canvas UI or an @canvas-ui registry component
+  A Canvas UI integration needs a framework/renderer choice or fallback repair
+  Existing Canvas UI behavior needs lifecycle, motion or input-path inspection
+S[5]{n,action}:
+  1,Canvas UI
+  2,When to use this skill
+  3,Instructions
+  4,1. Clear the distribution boundary
+  5,2. Name the exact variant
+R[1]:
+  Follow repository conventions and verify changes

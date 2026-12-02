@@ -1,0 +1,17 @@
+N:competitor-analysis
+D:Analyze competitors with strengths, weaknesses, and differentiation opportunities. Identifies direct competitors and maps the competitive landscape. Use when doing competitive research, preparing a competitive brief, or 
+G:competitor-analysis business pm-market-research pm-skills product-management competitor analysis
+U[4]:
+  Market Scoping: Define the market, industry, and addressable customer base for $ARGUMENTS
+  Competitor Identification: Use web search to identify 5 primary direct competitors
+  Competitive Intelligence: Research each competitor's positioning, features, pricing, go-to-market strategy
+  Strengths & Weaknesses: Assess competitor capabilities, limitations, and market positioning
+S[6]{n,action}:
+  1,Market Scoping: Define the market; industry; and addressable customer base for $ARGUMENTS
+  2,Competitor Identification: Use web search to identify 5 primary direct competitors
+  3,Competitive Intelligence: Research each competitor's positioning; features; pricing; go-to-market strategy
+  4,Strengths & Weaknesses: Assess competitor capabilities; limitations; and market positioning
+  5,Differentiation Mapping: Identify gaps; overlaps; and opportunities for $ARGUMENTS to differentiate
+  6,Strategic Synthesis: Develop insights about competitive dynamics and future threats
+R[1]:
+  Follow repository conventions and verify changes

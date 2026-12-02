@@ -1,0 +1,17 @@
+N:agent-observability
+D:Instrument LLM agents with traces, metrics, and replay. Use when an agent in production is silently failing, regressing, drifting, or burning tokens. Selects LangSmith / Langfuse / Phoenix, defines node-level spans, atta
+G:agent-observability ai-agents evaluation oh-my-gods agent-engineering agent observability
+U[5]:
+  Agent works in dev, breaks in prod with no logs that explain why
+  Need to compare prompt/model changes against a baseline (eval-in-trace)
+  Token/latency cost is growing and you don't know which node is the culprit
+  A user reports a bad answer and you need to replay the exact session
+  Multiple agents/subagents — you need a single trace tree, not interleaved logs
+S[5]{n,action}:
+  1,Agent Observability
+  2,Overview
+  3,When to use
+  4,Platform selection
+  5,Instrumentation pattern (node-level spans)
+R[1]:
+  Follow repository conventions and verify changes

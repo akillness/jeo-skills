@@ -1,0 +1,16 @@
+N:artcraft
+D:Operate storytold/artcraft, the dual-licensed Rust/Tauri ArtCraft creator IDE for 2D and 3D scene blocking, hosted AI image, video, audio, mesh, and world generation, release/source-build handoff, exports, and troublesho
+G:artcraft creative-media design creator-ide scene-blocking tauri ai-image ai-video 3d desktop
+U[4]:
+  Run the offline gate first. From the repository root run python3 .agent-skills/artcraft/scripts/preflight.py -
+  Fit-check the path. Read references/upstream.md, then distinguish a signed desktop release for Windows/macOS f
+  Install a release only after approval. Confirm target OS, release URL, license/NOTICE obligations, and whether
+  Build from source only after approval. Use the pinned source and the documented Rust, Node.js 20+, npm, and Ta
+S[5]{n,action}:
+  1,Run the offline gate first. From the repository root run python3 .agent-skills/artcraft/scripts/preflight.py -
+  2,Fit-check the path. Read references/upstream.md; then distinguish a signed desktop release for Windows/macOS f
+  3,Install a release only after approval. Confirm target OS; release URL; license/NOTICE obligations; and whether
+  4,Build from source only after approval. Use the pinned source and the documented Rust; Node.js 20+; npm; and Ta
+  5,Block scenes deliberately. In the app; choose a 2D canvas or 3D stage; place image layers; props; meshes; or k
+R[1]:
+  Follow repository conventions and verify changes

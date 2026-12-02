@@ -1,0 +1,13 @@
+N:pydantic-ai
+D:Build typed LLM applications with PydanticAI: schema-constrained outputs, tool integration, validation, retries, and deterministic downstream handoffs. Use when users need reliable structured outputs instead of free-form
+G:pydantic-ai web backend pydantic structured-output validation llm-app python
+U[3]:
+  LLM 출력이 JSON/객체 스키마를 반드시 따라야 할 때
+  후속 자동화(저장/분석/API 호출)에 안정적으로 넘겨야 할 때
+  자유서술보다 검증 가능한 구조화 출력이 중요한 경우
+S[3]{n,action}:
+  1,먼저 Pydantic 모델을 정의하고 필수/선택 필드 분리
+  2,enum/range/regex 제약을 명시
+  3,오류 메시지는 사용자 교정 가능 형태로 설계
+R[1]:
+  Follow repository conventions and verify changes

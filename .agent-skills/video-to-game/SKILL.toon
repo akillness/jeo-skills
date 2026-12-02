@@ -1,0 +1,18 @@
+N:video-to-game
+D:Analyzes gameplay video footage frame-by-frame, synthesizes game assets, and generates playable browser games via fal API.
+G:video-to-game game web gameplay-analysis frame-synthesis browser-game fal-ai
+U[4]:
+  Generate or take the video. One original concept, one mechanic you can see, a third-person or side camera
+  Study it. python3 scripts/study_video.py gameplay.mp4 -o study/ saves a frame every 0.25 s, a contact sheet
+  Generate every asset with fal, one job at a time, from the video's own frames as references
+  Build the game from templates/game.html: Three.js only, one import map, a real loop (controls, goal
+S[6]{n,action}:
+  1,Generate or take the video. One original concept; one mechanic you can see; a third-person or side camera
+  2,Study it. python3 scripts/study_video.py gameplay.mp4 -o study/ saves a frame every 0.25 s; a contact sheet
+  3,Generate every asset with fal; one job at a time; from the video's own frames as references
+  4,Build the game from templates/game.html: Three.js only; one import map; a real loop (controls; goal
+  5,Match the look. Palette; fog; light; grade; bloom; vignette and grain are part of the spec from day one
+  6,Play it yourself. Write play.mjs from templates/play.mjs: keyboard only; reading window.__game
+R[2]:
+  The game looks like its video. Same camera, palette, light and materials. Every look decision is checked
+  The video's mechanic is the game. If the clip shows a girl turning the world upside down, the game is about

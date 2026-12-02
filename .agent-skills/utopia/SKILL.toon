@@ -1,0 +1,15 @@
+N:utopia
+D:Operate deeplethe/utopia, the Rust/Postgres bitemporal knowledge application with ontology-driven ingest, review, search/chat, derivation and per-base MCP. Use when users name Utopia/utopia.bi or ask to deploy, configure
+G:utopia web data ontology bitemporal postgresql knowledge-platform mcp
+U[4]:
+  Determine whether the user wants an app deployment, local development, data-backup operation, or read-only arc
+  The README documents docker compose --profile app up -d; it exposes the app on localhost:1516 and initializes 
+  Treat ingestion, extraction, model calls, database mounts, MCP writes, migrations, backup/restore, and public 
+  Preserve the app's review boundary: uncertain facts and agent write proposals require human adjudication. Do n
+S[4]{n,action}:
+  1,Determine whether the user wants an app deployment; local development; data-backup operation; or read-only arc
+  2,The README documents docker compose --profile app up -d; it exposes the app on localhost:1516 and initializes 
+  3,Treat ingestion; extraction; model calls; database mounts; MCP writes; migrations; backup/restore; and public 
+  4,Preserve the app's review boundary: uncertain facts and agent write proposals require human adjudication. Do n
+R[1]:
+  Follow repository conventions and verify changes

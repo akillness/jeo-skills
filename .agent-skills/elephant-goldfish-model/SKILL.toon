@@ -1,0 +1,16 @@
+N:elephant-goldfish-model
+D:Operate google/elephant-goldfish-model (EGM), the design-with-an-elephant and fresh-context Goldfish review plugin. Use when the user names EGM, its brainstorm, draft, review, resolve, review-loop, bootstrap or drift-rep
+G:elephant-goldfish-model ai-agents orchestration egm design-review fresh-context multi-agent workflow
+U[4]:
+  Select one job: fit/support check, offline checkout preflight, install planning, design workflow, existing-doc
+  Establish the boundary. Inspect the actual session for fresh subagent capability; product name alone proves no
+  Check the complete plugin. With an explicitly provided checkout, run python3 <installed-skill-root>/scripts/pr
+  Gate effects separately. Obtain approval before downloading or installing, changing plugin/global configuratio
+S[5]{n,action}:
+  1,Select one job: fit/support check; offline checkout preflight; install planning; design workflow; existing-doc
+  2,Establish the boundary. Inspect the actual session for fresh subagent capability; product name alone proves no
+  3,Check the complete plugin. With an explicitly provided checkout; run python3 <installed-skill-root>/scripts/pr
+  4,Gate effects separately. Obtain approval before downloading or installing; changing plugin/global configuratio
+  5,Execute only the requested mode using the installed upstream skill and its current instructions. For design re
+R[1]:
+  Follow repository conventions and verify changes

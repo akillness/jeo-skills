@@ -1,0 +1,16 @@
+N:browser-use
+D:Operate the browser-use/browser-use Python agent and CLI for AI-driven browser automation. Use when the user names Browser Use, needs its CLI, Python library, local or cloud browser, provider configuration, or troublesho
+G:browser-use web capture browser-automation ai-agent python cli
+U[4]:
+  Establish the intended task, sites, local versus hosted browser, model provider, budget, and whether authentic
+  Resolve SKILL_DIR to this skill directory and run python3 "$SKILL_DIR/scripts/preflight.py". This offline chec
+  Review setup and operation. Installation, external navigation, provider calls, cloud processing, browser profi
+  Select the CLI, Python library or hosted API intentionally. The Python Agent defaults to a cloud browser and h
+S[5]{n,action}:
+  1,Establish the intended task; sites; local versus hosted browser; model provider; budget; and whether authentic
+  2,Resolve SKILL_DIR to this skill directory and run python3 "$SKILL_DIR/scripts/preflight.py". This offline chec
+  3,Review setup and operation. Installation; external navigation; provider calls; cloud processing; browser profi
+  4,Select the CLI; Python library or hosted API intentionally. The Python Agent defaults to a cloud browser and h
+  5,Verify the actual output and report the version; browser/provider used; external effects; errors and limits. A
+R[1]:
+  Follow repository conventions and verify changes

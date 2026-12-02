@@ -1,0 +1,17 @@
+N:agent-memory-architecture
+D:Design tiered agent memory — core / recall / archival — with backend selection (mem0, Letta, Zep/Graphiti, LangMem) and temporal vs snapshot tradeoffs. Use when an agent needs persistent context across sessions, personal
+G:agent-memory-architecture ai-agents memory oh-my-gods agent-engineering agent architecture
+U[5]:
+  Agent needs to remember user preferences across sessions
+  Multi-session task continuity (Ralph, long-running research)
+  Personalization that survives restarts
+  Multi-tenant agents with strict isolation
+  Facts change over time (price, status, relationships) → temporal KG needed
+S[5]{n,action}:
+  1,Agent Memory Architecture
+  2,Overview
+  3,When to use
+  4,Backend selection
+  5,Tier design
+R[1]:
+  Follow repository conventions and verify changes

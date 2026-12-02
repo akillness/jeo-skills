@@ -1,0 +1,16 @@
+N:product-name
+D:Brainstorm 5 unique, memorable product names with rationale aligned to brand values and target audience. Use when naming a new product, rebranding, or exploring product name ideas.
+G:product-name business pm-growth pm-skills product-management product name
+U[5]:
+  Naming a new product or feature
+  Rebranding or renaming existing products
+  Exploring name options before launch
+  Testing names against brand guidelines
+  Triggers: product name, name ideas, brand name, naming, what to call, product naming
+S[4]{n,action}:
+  1,Product Name
+  2,When to Use
+  3,Prompt
+  4,Tips for Best Results
+R[1]:
+  Follow repository conventions and verify changes

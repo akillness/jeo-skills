@@ -1,0 +1,16 @@
+N:langgraph-fundamentals
+D:INVOKE THIS SKILL when writing ANY LangGraph code. Covers StateGraph, state schemas, nodes, edges, Command, Send, invoke, streaming, and error handling.
+G:langgraph-fundamentals ai-agents agent-frameworks langchain-skills langgraph fundamentals
+U[4]:
+  StateGraph: Main class for building stateful graphs
+  Nodes: Functions that perform work and update state
+  Edges: Define execution order (static or conditional)
+  START/END: Special nodes marking entry and exit points
+S[5]{n,action}:
+  1,Designing a LangGraph application
+  2,State Management
+  3,Nodes
+  4,Edges
+  5,Command
+R[1]:
+  Follow repository conventions and verify changes

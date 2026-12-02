@@ -1,0 +1,14 @@
+N:higgsfield-generate
+D:Generate images/videos/3D assets/audio via Higgsfield AI. Defaults: GPT Image 2.5 for image/design/text, Seedance 2.5 for video, Nano Banana 2/Lite/Pro for character/reference images, Marketing Studio for ads, Seed Audio
+G:higgsfield-generate creative-media image higgsfield higgsfield-cli generate
+U[2]:
+  If higgsfield is not on $PATH, ask the user to install it after inspecting the official installer script from 
+  If higgsfield account status fails with Session expired / Not authenticated, ask the user to run higgsfield au
+S[2]{n,action}:
+  1,If higgsfield is not on $PATH; ask the user to install it after inspecting the official installer script from 
+  2,If higgsfield account status fails with Session expired / Not authenticated; ask the user to run higgsfield au
+R[4]:
+  Be concise. No raw IDs, no JSON dumps in chat. Print the media URL for generated assets, or the text summary f
+  No internal jargon. Don't narrate "calling higgsfield cost", "polling job"
+  Detect the user's language from the first message and reply in it. Technical args (--aspect_ratio 16:9) stay E
+  Don't batch-ask. Pick a sane default model and ask one thing at a time only if genuinely missing

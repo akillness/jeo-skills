@@ -1,0 +1,16 @@
+N:zurp
+D:Operate facebookincubator/Zurp, the MIT-licensed Meta bug-bounty research toolkit combining a Burp Suite Java extension with three standalone stdio MCP servers: meta-context, fbdl, and sparta. Use when fitting or preflig
+G:zurp infrastructure security meta-bug-bounty burp-suite mcp fbdl meta-context sparta security-research
+U[4]:
+  Fit-check or offline-preflight a supplied Zurp checkout
+  Build the Java Jar or Node MCP package, then verify artifacts without spending API budget
+  Register absolute dist/*.js entry points with an MCP client
+  Route one meta-context, FBDL, SPARTA, or Burp request workflow and troubleshoot its first failure
+S[5]{n,action}:
+  1,Zurp operator guide
+  2,When to use this skill
+  3,Instructions
+  4,1. Select one mode
+  5,2. Run the offline preflight first
+R[1]:
+  Follow repository conventions and verify changes

@@ -1,0 +1,16 @@
+N:threejs-ability-casting
+D:League of Legends style linear skillshot ability casting VFX sandbox implemented with pure GLSL shaders in Three.js without external textures.
+G:threejs-ability-casting game motion-vfx threejs glsl shaders skillshot vfx ability-casting
+U[4]:
+  Thickness tint — a facet seen head-on has the longest path through the crystal, so it
+  Internal fracture — ridged noise sampled in world space, so the crack planes stay a fixed
+  Feather frost and rime — fbm sampled in local space (0..1 up the crystal), so the milky
+  Glint — a hard-thresholded high-frequency field scrolling in world space, biased toward
+S[5]{n,action}:
+  1,Elemental Sandbox
+  2,Quick start
+  3,Assets
+  4,Controls
+  5,Project layout
+R[1]:
+  Follow repository conventions and verify changes

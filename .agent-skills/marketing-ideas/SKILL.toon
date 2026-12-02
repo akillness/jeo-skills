@@ -1,0 +1,17 @@
+N:marketing-ideas
+D:Generate 5 creative, cost-effective marketing ideas with channels, messaging, and engagement rationale. Use when brainstorming marketing campaigns, planning product promotion, or looking for creative marketing tactics.
+G:marketing-ideas business pm-growth pm-skills product-management marketing ideas
+U[5]:
+  Brainstorming marketing campaigns
+  Planning product promotion strategies
+  Exploring creative marketing approaches
+  Building growth initiatives
+  Triggers: marketing ideas, promote product, marketing campaign, creative marketing, growth ideas
+S[5]{n,action}:
+  1,Marketing Ideas
+  2,When to Use
+  3,Prompt
+  4,Tips for Best Results
+  5,Further Reading
+R[1]:
+  Follow repository conventions and verify changes

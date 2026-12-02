@@ -1,0 +1,13 @@
+N:paper-shaders
+D:Integrate and diagnose Paper Shaders from paper-design/shaders: choose vanilla or React packages, mount a named shader, tune uniforms and rendering bounds, freeze motion, and release its WebGL resources. Use when the req
+G:paper-shaders web graphics ui-design source-pinned
+U[1]:
+  Integrate and diagnose Paper Shaders from paper-design/shaders: choose vanilla or React packages, mo
+S[5]{n,action}:
+  1,Paper Shaders
+  2,Route first
+  3,1. Establish the integration contract
+  4,2. Gate operations by their effects
+  5,3. Integrate through the inspected surface
+R[1]:
+  Follow repository conventions and verify changes

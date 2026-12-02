@@ -1,0 +1,11 @@
+N:writing-for-agents
+D:Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md.
+G:writing-for-agents ai-agents skill-authoring skill-writing agents-md claude-md skill-mechanics agent-prose
+U[2]:
+  Writing documents for agents
+  Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md
+S[2]{n,action}:
+  1,Clarity: can the agent tell done from not-done? A vague bound ("understanding reached") invites premature comp
+  2,Demand: how much it requires. "Every modified model accounted for" forces thorough work where "produce a chang
+R[1]:
+  Follow repository conventions and verify changes

@@ -1,0 +1,15 @@
+N:deep-agents-orchestration
+D:INVOKE THIS SKILL when using subagents, task planning, or human approval in Deep Agents. Covers SubAgentMiddleware, TodoList for planning, and HITL interrupts.
+G:deep-agents-orchestration ai-agents agent-frameworks langchain-skills deep-agents deep agents orchestration
+U[3]:
+  SubAgentMiddleware: Delegate work via task tool to specialized agents
+  TodoListMiddleware: Plan and track tasks via write_todos tool
+  HumanInTheLoopMiddleware: Require approval before sensitive operations
+S[5]{n,action}:
+  1,Subagents (Task Delegation)
+  2,TodoList (Task Planning)
+  3,Human-in-the-Loop (Approval Workflows)
+  4,What Agents CAN Configure
+  5,What Agents CANNOT Configure
+R[1]:
+  Follow repository conventions and verify changes

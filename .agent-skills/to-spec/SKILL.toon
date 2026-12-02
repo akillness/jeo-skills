@@ -1,0 +1,13 @@
+N:to-spec
+D:Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed. Use when the conversation is ready to become a written spec. Triggers 
+G:to-spec ai-agents planning-review spec prd issue-tracker conversation-synthesis no-interview
+U[3]:
+  Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synt
+  Use when the conversation is ready to become a written spec
+  Triggers on: to-spec, to-prd, write this up as a spec
+S[3]{n,action}:
+  1,Explore the repo to understand the current state of the codebase; if you haven't already. Use the project's do
+  2,Sketch out the seams at which you're going to test the feature. Existing seams should be preferred to new ones
+  3,Write the spec using the template below; then publish it to the project issue tracker. Apply the ready-for-age
+R[1]:
+  Follow repository conventions and verify changes

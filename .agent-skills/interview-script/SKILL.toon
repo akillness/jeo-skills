@@ -1,0 +1,19 @@
+N:interview-script
+D:Create a structured customer interview script with JTBD probing questions, warm-up, core exploration, and wrap-up sections. Follows The Mom Test principles — no leading questions, no pitching, focus on past behavior. Use
+G:interview-script business pm-discovery pm-skills product-management interview script
+U[4]:
+  Clarify research objectives
+  What specific questions does the team need answered?
+  What decisions will this research inform?
+  What assumptions need validation?
+S[5]{n,action}:
+  1,Clarify research objectives
+  2,What specific questions does the team need answered?
+  3,What decisions will this research inform?
+  4,What assumptions need validation?
+  5,Create the interview script with these sections
+R[4]:
+  Ask about their life, not your idea
+  Ask about the past, not the future ("Would you use X?" is useless)
+  Talk less, listen more — aim for 80/20 split
+  Never pitch during the interview

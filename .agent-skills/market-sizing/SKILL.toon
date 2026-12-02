@@ -1,0 +1,17 @@
+N:market-sizing
+D:Estimate market size using TAM, SAM, and SOM with top-down and bottom-up approaches. Use when sizing a market opportunity, estimating addressable market, preparing for investor pitches, or evaluating market entry.
+G:market-sizing business pm-market-research pm-skills product-management market sizing
+U[4]:
+  Market Definition: Define the market boundaries — what problem space, which customer segments, what geography 
+  Top-Down Estimation: Start from total industry size and narrow to the relevant slice
+  Bottom-Up Estimation: Build from unit economics (customers × price × frequency) to cross-validate
+  SAM Scoping: Identify which portion of TAM is realistically serviceable given product capabilities, channels, 
+S[6]{n,action}:
+  1,Market Definition: Define the market boundaries — what problem space; which customer segments; what geography 
+  2,Top-Down Estimation: Start from total industry size and narrow to the relevant slice
+  3,Bottom-Up Estimation: Build from unit economics (customers × price × frequency) to cross-validate
+  4,SAM Scoping: Identify which portion of TAM is realistically serviceable given product capabilities; channels; 
+  5,SOM Estimation: Estimate achievable share in the next 1-3 years based on competitive position and go-to-market
+  6,Growth Projection: Forecast how TAM; SAM; and SOM may evolve over the next 2-3 years
+R[1]:
+  Follow repository conventions and verify changes

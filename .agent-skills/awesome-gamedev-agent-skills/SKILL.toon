@@ -1,0 +1,16 @@
+N:awesome-gamedev-agent-skills
+D:Inspect, selectively install, and maintain gamedev-skills/awesome-gamedev-agent-skills, its cross-engine Agent Skills collection and engine/task router. Use when users name this project, its plugin bundles, or need its p
+G:awesome-gamedev-agent-skills game client game-development skill-collection selective-install cross-engine godot unity unreal defold
+U[4]:
+  The user names this repository, its router, its Claude plugin bundles, or its cross-engine catalog
+  A maintainer needs the pinned inventory, source/license evidence, or a collision-aware selection plan
+  A project needs guidance for one detected engine, task, genre, or shipping workflow from the upstream catalog
+  A maintainer needs to compare a selected upstream skill with an existing local skill before any install or ada
+S[5]{n,action}:
+  1,When to use this skill
+  2,When not to use
+  3,Instructions
+  4,1. Freeze and inspect the source
+  5,2. Detect one engine and preserve versions
+R[1]:
+  Follow repository conventions and verify changes

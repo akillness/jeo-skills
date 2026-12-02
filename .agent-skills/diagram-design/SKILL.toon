@@ -1,0 +1,16 @@
+N:diagram-design
+D:Use when creating source-grounded branded diagrams with cathrynlavery/diagram-design: run its offline preflight, choose a semantic pattern and visual type, author self-contained HTML with inline SVG, verify accessibility
+G:diagram-design creative-media diagram svg html architecture flowchart visualization editorial branding
+U[4]:
+  Run the offline gate first. From the catalog root run python3 .agent-skills/diagram-design/scripts/preflight.p
+  Confirm scope before upstream use. The documented install is npx skills@1.9.0 add cathrynlavery/diagram-design
+  Pick the semantic pattern, then type. If behavior, state, governance, or risk carries meaning, load references
+  Author one self-contained artifact. Copy the closest upstream template (assets/template.html, template-dark.ht
+S[5]{n,action}:
+  1,Run the offline gate first. From the catalog root run python3 .agent-skills/diagram-design/scripts/preflight.p
+  2,Confirm scope before upstream use. The documented install is npx skills@1.9.0 add cathrynlavery/diagram-design
+  3,Pick the semantic pattern; then type. If behavior; state; governance; or risk carries meaning; load references
+  4,Author one self-contained artifact. Copy the closest upstream template (assets/template.html; template-dark.ht
+  5,Keep the design contract. Use the current style-guide semantic roles; 4px geometry grid; orthogonal connectors
+R[1]:
+  Follow repository conventions and verify changes

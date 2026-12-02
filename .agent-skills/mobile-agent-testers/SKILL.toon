@@ -1,0 +1,19 @@
+N:mobile-agent-testers
+D:Set up and run parallel AI testers for an iOS/Android app (Flutter, React Native, Expo, native, KMP, Capacitor, MAUI) - one headless Claude Code agent per iOS Simulator or Android emulator, each with a persona and a diff
+G:mobile-agent-testers engineering testing mobile-qa ios-simulator android-emulator claude-code parallel-testing github-actions react-native flutter expo
+U[4]:
+  Runners are free only for public repos (about 20 jobs at once, 5 on
+  GitHub's terms reserve hosted runners for the project of the repository
+  A Claude Pro/Max subscription can be used up quickly: 20 agents at
+  Logs of a public repo are public. The template encrypts build logs, apps
+S[5]{n,action}:
+  1,Set up mobile agent testers
+  2,1. Tell the user the rules before anything else
+  3,2. Create the testers repo
+  4,3. Point it at the user's app
+  5,4. Personas and brief
+R[4]:
+  Runners are free only for public repos (about 20 jobs at once, 5 on
+  GitHub's terms reserve hosted runners for the project of the repository
+  A Claude Pro/Max subscription can be used up quickly: 20 agents at
+  Logs of a public repo are public. The template encrypts build logs, apps

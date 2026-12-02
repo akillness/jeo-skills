@@ -1,0 +1,15 @@
+N:handoff
+D:Compact the current conversation into a handoff document for another agent to pick up. Use when the user says handoff, is running out of context, or wants a fresh agent to pick the work up. Triggers on: handoff, hand thi
+G:handoff utilities knowledge session-handoff context-compaction agent-continuity redaction suggested-skills
+U[3]:
+  Compact the current conversation into a handoff document for another agent to pick up
+  Use when the user says handoff, is running out of context, or wants a fresh agent to pick the work up
+  Triggers on: handoff, hand this off, compact this conversation
+S[5]{n,action}:
+  1,Handoff Document
+  2,When to use this skill
+  3,Instructions
+  4,Examples
+  5,Best practices
+R[1]:
+  Follow repository conventions and verify changes

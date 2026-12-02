@@ -1,0 +1,16 @@
+N:recast-navigation
+D:Operate recastnavigation/recastnavigation for Recast baking, Detour queries, TileCache obstacles, Crowd movement, source/CMake integration, and license review. Use when the user names Recast Navigation, Detour, dtNavMesh
+G:recast-navigation game client navigation navmesh pathfinding recast detour
+U[4]:
+  source-integration: inspect the selected source headers and add only needed source directories: Recast, Detour
+  demo-build-plan: current demo/tests require C++20; demo additionally needs SDL2, OpenGL and GLU. Root CMake mi
+  bake-navmesh: inspect the matching Sample_SoloMesh.cpp or Sample_TileMesh.cpp and choose single/static versus 
+  query-path: follow exact dtNavMeshQuery signatures from the selected headers. Locate start/end polygons with t
+S[5]{n,action}:
+  1,When to use this skill
+  2,Instructions
+  3,1. Fix the module and revision boundary
+  4,2. Offline preflight is not a build
+  5,3. Work one branch with concrete checks
+R[1]:
+  Follow repository conventions and verify changes

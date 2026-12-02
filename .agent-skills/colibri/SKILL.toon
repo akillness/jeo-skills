@@ -1,0 +1,17 @@
+N:colibri
+D:Assist with Colibri: pure-C LLM inference engine for running GLM-5.2 (744B MoE) on consumer machines with ~25 GB RAM. Use when setting up, building, converting models, running inference, configuring expert streaming and 
+G:colibri web backend llm-inference glm-5.2 moe speculative-decoding quantization expert-streaming consumer-hardware c-runtime
+U[5]:
+  Setup & build: Installing C build tools, running setup.sh, configuring OpenMP, cross-platform compilation (Lin
+  Model download & conversion: Running coli convert to fetch GLM-5.2-FP8 shards, convert to int4 container, prep
+  Inference modes: Running chat mode (coli chat), API server setup, batch inference, configuring sampling and te
+  Expert caching & storage: Tuning LRU cache sizes, pin-hot-store configuration, disk I/O optimization, thermal 
+  Speculative decoding (MTP): Enabling/disabling multi-token prediction, measuring draft acceptance rates, optim
+S[5]{n,action}:
+  1,When to use this skill
+  2,When not to use this skill
+  3,Core architecture
+  4,Key parameters
+  5,Performance metrics (community benchmarks)
+R[1]:
+  Follow repository conventions and verify changes

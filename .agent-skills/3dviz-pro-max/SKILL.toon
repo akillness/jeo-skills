@@ -1,0 +1,17 @@
+N:3dviz-pro-max
+D:Creative 3D visualization skill that transforms single-line architectural or creative concepts into interactive, walkable WebGL 3D scenes.
+G:3dviz-pro-max creative-media design 3d-visualization webgl threejs walkable-scene creative-coding
+U[4]:
+  Intent and visual direction. Identify what the viewer should see, feel, understand or do
+  Reason about the important objects. Before selecting a template, identify the silhouette
+  Ground the representation. Choose illustration, discrete state, simulation or playback; a
+  Choose construction per object. Use the routing table below. Search for the missing decision
+S[6]{n,action}:
+  1,Intent and visual direction. Identify what the viewer should see; feel; understand or do
+  2,Reason about the important objects. Before selecting a template; identify the silhouette
+  3,Ground the representation. Choose illustration; discrete state; simulation or playback; a
+  4,Choose construction per object. Use the routing table below. Search for the missing decision
+  5,Set quality targets and discover tools. State what the object must withstand at overview
+  6,Build a convincing first view. Keep the user's stack. Reuse shared scripts; renderer setup
+R[1]:
+  Follow repository conventions and verify changes

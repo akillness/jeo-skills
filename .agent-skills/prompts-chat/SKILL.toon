@@ -1,0 +1,16 @@
+N:prompts-chat
+D:Discover and apply curated prompts from the prompts.chat collection to optimize AI interactions. Use when refining prompt engineering, finding domain-specific prompt templates, improving response quality, or building pro
+G:prompts-chat ai-agents prompting prompts prompt-engineering ai-optimization prompt-templates prompt-library prompt-discovery deployment-automation prompt-curation
+U[5]:
+  You need a well-crafted prompt template for a specific task or domain
+  You're optimizing an AI workflow and want proven prompt patterns
+  You're building a prompt library or managing prompt versions
+  You want to discover prompts for roles, tasks, or use cases you're unfamiliar with
+  You're troubleshooting response quality by refining the prompt structure
+S[4]{n,action}:
+  1,Relevance: Does it match your task or domain?
+  2,Quality: Is the prompt structure clear and well-organized?
+  3,Adoptability: Can you integrate it into your workflow without modification?
+  4,Reusability: Does it work as a template for variations?
+R[1]:
+  Follow repository conventions and verify changes

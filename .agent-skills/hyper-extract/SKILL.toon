@@ -1,0 +1,15 @@
+N:hyper-extract
+D:Operate yifanfeng97/Hyper-Extract, the Python he CLI for extracting structured knowledge from documents with templates, provider configuration, indexing, search and an MCP server. Use when users name Hyper-Extract, he, o
+G:hyper-extract cli-tools ai-cli knowledge-extraction document-processing mcp he provider-configuration
+U[4]:
+  Classify the task as document parsing/extraction, index/search, configuration, template management, or MCP. Ch
+  he parse <input> -t <template> -o <output> is a documented command shape; preview the source files and output 
+  Inspect provider/config location and permissions before recommending changes. The pinned implementation stores
+  Do not infer MCP safety from CLI use. Review transport, tool scope, credentials and client config; obtain appr
+S[4]{n,action}:
+  1,Classify the task as document parsing/extraction; index/search; configuration; template management; or MCP. Ch
+  2,he parse <input> -t <template> -o <output> is a documented command shape; preview the source files and output 
+  3,Inspect provider/config location and permissions before recommending changes. The pinned implementation stores
+  4,Do not infer MCP safety from CLI use. Review transport; tool scope; credentials and client config; obtain appr
+R[1]:
+  Follow repository conventions and verify changes

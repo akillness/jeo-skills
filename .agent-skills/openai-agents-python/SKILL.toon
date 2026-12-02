@@ -1,0 +1,13 @@
+N:openai-agents-python
+D:Build and operate multi-agent workflows with OpenAI Agents SDK (Python): define agents/tools/handoffs, add guardrails, run conversations, and debug orchestration behavior. Use when users ask for agent orchestration with 
+G:openai-agents-python ai-agents agent-frameworks agentic-ai multi-agent orchestration openai python handoff
+U[3]:
+  OpenAI Agents SDK 기반으로 멀티에이전트 워크플로우를 만들 때
+  tool calling, handoff, guardrail이 필요한 에이전트 설계를 할 때
+  프로토타입이 아니라 운영 가능한 에이전트 루프 구조가 필요할 때
+S[3]{n,action}:
+  1,Coordinator 1개 + Specialist N개 기본 구조로 시작
+  2,각 Specialist는 단일 책임(검색/분석/실행/검증) 원칙 유지
+  3,handoff 조건을 자연어가 아니라 명시 규칙으로 기록
+R[1]:
+  Follow repository conventions and verify changes

@@ -1,0 +1,16 @@
+N:isometric-voxel-builder
+D:Isometric voxel island builder on a 14x14 grid with block stacking, custom shaders, and lightweight browser runtime for game prototyping.
+G:isometric-voxel-builder game web isometric voxel town-builder grid-building threejs webgl
+U[4]:
+  Click-to-build isometric grid. Pick an asset from the right-side
+  One-click "Fill with grass" to carpet the island and start
+  75+ painterly assets organised into terrain, nature, props, water
+  Touch-first mobile UI. Tap to place, long-press to erase, drag
+S[5]{n,action}:
+  1,Mykonos Island Voxels
+  2,Features
+  3,Controls
+  4,Mouse + keyboard
+  5,Touch
+R[1]:
+  Follow repository conventions and verify changes

@@ -1,0 +1,13 @@
+N:microsoft-agent-framework
+D:Design enterprise-grade agent systems with Microsoft's agent framework patterns: role separation, workflow control, policy boundaries, and observability. Use when users need robust organizational agent workflows, governa
+G:microsoft-agent-framework ai-agents agent-frameworks agentic-ai microsoft enterprise governance orchestration
+U[3]:
+  조직/팀 단위로 유지되는 에이전트 시스템 설계가 필요할 때
+  책임분리, 거버넌스, 감사 가능한 실행로그가 필요할 때
+  단발성 데모가 아니라 운영/확장 가능한 구조가 필요할 때
+S[3]{n,action}:
+  1,Planner / Executor / Reviewer / Approver 역할을 분리
+  2,역할 간 입력/출력 계약(스키마) 먼저 정의
+  3,승인 단계(Approver)가 필요한 작업군을 선별
+R[1]:
+  Follow repository conventions and verify changes

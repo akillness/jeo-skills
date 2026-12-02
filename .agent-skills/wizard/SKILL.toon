@@ -1,0 +1,16 @@
+N:wizard
+D:Generate an interactive bash wizard that walks a human through steps only they can perform. Use when provisioning infrastructure, setting up credentials or CI secrets, walking an unfamiliar third-party dashboard, or runn
+G:wizard utilities productivity interactive-bash-wizard human-in-the-loop provisioning credentials cutover
+U[3]:
+  Generate an interactive bash wizard that walks a human through steps only they can perform
+  Use when provisioning infrastructure, setting up credentials or CI secrets, walking an unfamiliar third-party 
+  Don't invoke this for steps the agent can perform itself
+S[6]{n,action}:
+  1,For setup: .env; .env.example; .env.; README; docker-compose; framework config; and .github/workflows/ (every 
+  2,For a migration or transition: the current state; the target state; and the irreversible actions between them
+  3,bash -n <script>; run shellcheck if available
+  4,chmod +x <script>
+  5,Don't run it end-to-end yourself: it opens browsers and blocks on human input. Trace it statically instead: ev
+  6,Tell the user how to run it. If it's a repeatable setup path; commit it and link it from the README so the nex
+R[1]:
+  Follow repository conventions and verify changes

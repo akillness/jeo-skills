@@ -1,0 +1,17 @@
+N:open-ontologies
+D:Operate fabio-rovai/open-ontologies, the Rust RDF/OWL semantic planning and verification engine: inspect and validate ontologies, plan changes, query/reason, produce certificates, or connect its MCP interface. Use when u
+G:open-ontologies web data ontology rdf owl mcp certified-planning
+U[4]:
+  Use for Open Ontologies CLI/MCP operation: inspect RDF/OWL inputs, validate syntax or SHACL, plan semantic cha
+  Use when the user names open-ontologies, oo-cert, an onto_* MCP tool, or asks for change-impact, entailment, p
+  Route visual ontology editing/class-hierarchy authoring to Protégé or orionbelt-ontology-builder; route genera
+  Route generic database administration, hosted-provider setup, or unrelated RDF tooling to the matching platfor
+S[6]{n,action}:
+  1,Start with the bundled offline source check; before reading or running an upstream binary
+  2,From the jeo-skills repository root: python3 .agent-skills/open-ontologies/scripts/preflight.py --repo /absolu
+  3,From an installed open-ontologies skill root: python3 scripts/preflight.py --repo /absolute/path/to/upstream -
+  4,To get a working binary; after the user approves the clone; crate/Git-patch download; compile; and the copy in
+  5,Verify any binary you intend to use with python3 scripts/smoke.py --binary /path/to/open-ontologies [--json]. 
+  6,Identify the intended backend and exact ontology inputs. Inspect current source files and scope before plannin
+R[1]:
+  Follow repository conventions and verify changes

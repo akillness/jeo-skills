@@ -1,0 +1,14 @@
+N:k-skill-setup
+D:Install the k-skill bundle, use the unified CLI, resolve credentials, verify the runtime, and optionally configure update checks and GitHub starring.
+G:k-skill-setup cli-tools developer-cli k-skill korean skill setup
+U[3]:
+  Never execute payment, message/email delivery, final submission, cancellation, or public posting without the u
+  Never ask for, print, or store plaintext credentials in chat, files, or shell arguments
+  Never bypass legal, physical-presence, CAPTCHA, identity-proofing, or electronic-signature boundaries
+S[2]{n,action}:
+  1,Get the full instructions (required first step)
+  2,Hard rules even without the CLI
+R[3]:
+  Never execute payment, message/email delivery, final submission, cancellation, or public posting without the u
+  Never ask for, print, or store plaintext credentials in chat, files, or shell arguments
+  Never bypass legal, physical-presence, CAPTCHA, identity-proofing, or electronic-signature boundaries

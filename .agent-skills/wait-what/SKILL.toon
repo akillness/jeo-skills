@@ -1,0 +1,16 @@
+N:wait-what
+D:Stop. That last message did not land: re-pitch it. Use when the previous answer did not land and needs re-pitching in plain language. Triggers on: wait what, I don't follow, re-pitch that.
+G:wait-what utilities general re-pitch simplified-technical-english ubiquitous-language confusion-recovery context-md
+U[4]:
+  Stop
+  That last message did not land: re-pitch it
+  Use when the previous answer did not land and needs re-pitching in plain language
+  Triggers on: wait what, I don't follow, re-pitch that
+S[5]{n,action}:
+  1,Wait; What?
+  2,When to use this skill
+  3,Instructions
+  4,Examples
+  5,Best practices
+R[1]:
+  Follow repository conventions and verify changes

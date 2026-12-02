@@ -1,0 +1,15 @@
+N:orionbelt-ontology-builder
+D:Operate ralforion/orionbelt-ontology-builder, a Python/Streamlit browser workbench for OWL ontologies and SKOS vocabularies: inspect local launch modes, explain editing/import/reasoning/validation workflows, or troublesh
+G:orionbelt-ontology-builder web data ontology owl skos streamlit ontology-workbench
+U[4]:
+  Classify the task as browser workbench, desktop launcher, or read-only project inspection. Check the source pi
+  For the documented isolated tool route, uv tool install orionbelt-ontology-builder installs and orionbelt-onto
+  Treat imports, edits, bulk operations, deletes, and exports as changes to user data. Preview diffs, identify t
+  Report modeling boundaries: the editor surfaces OWL classes/properties and SKOS; the README says pure RDFS voc
+S[4]{n,action}:
+  1,Classify the task as browser workbench; desktop launcher; or read-only project inspection. Check the source pi
+  2,For the documented isolated tool route; uv tool install orionbelt-ontology-builder installs and orionbelt-onto
+  3,Treat imports; edits; bulk operations; deletes; and exports as changes to user data. Preview diffs; identify t
+  4,Report modeling boundaries: the editor surfaces OWL classes/properties and SKOS; the README says pure RDFS voc
+R[1]:
+  Follow repository conventions and verify changes

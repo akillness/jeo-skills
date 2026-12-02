@@ -1,0 +1,17 @@
+N:chatbot-template
+D:Scaffold and extend chatbot-template, shadcn/ui's minimal Next.js starter for building an AI chatbot with the AI SDK, shadcn/react, shadcn/typeset, and the Vercel AI Gateway. It ships streaming markdown chat, tool callin
+G:chatbot-template web frontend nextjs ai-sdk shadcn-ui shadcn-react vercel-ai-gateway streaming-chat tool-calling react
+U[5]:
+  Scaffolding a new Next.js AI chatbot instead of hand-wiring useChat
+  Adding a custom tool (server-executed or UI-answered) with a typed part
+  Restricting or reordering the model list, or wiring web search per model
+  Hardening the public /api/chat route (rate limiting, spend caps, auth)
+  Understanding how assistant message "parts" (text, tool-*
+S[5]{n,action}:
+  1,When to use this skill
+  2,When not to use this skill
+  3,Instructions
+  4,Step 1: Get the code
+  5,Step 2: Install and give the app a gateway credential
+R[1]:
+  Follow repository conventions and verify changes

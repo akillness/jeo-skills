@@ -1,0 +1,17 @@
+N:uzu
+D:Operate trymirai/uzu, Mirai's Rust-native local inference engine, on supported Apple Silicon or CPU-oriented source targets. Use when a user needs Uzu preflight, the mirai CLI, a pinned source checkout, local model acqui
+G:uzu cli-tools ai-cli trymirai local-inference apple-silicon metal rust openai-compatible benchmarking model-licenses
+U[4]:
+  Run the side-effect-free helper before choosing a path
+  Prefer the published mirai path on Apple Silicon macOS when it is already available and the user has a confirm
+  Read references/upstream.md for the pinned command, benchmark, target, model/license, and resource matrices be
+  Keep source and model actions separate. cargo tools setup can install rustup, uv, pnpm, targets, and Metal too
+S[6]{n,action}:
+  1,Run the side-effect-free helper before choosing a path
+  2,Prefer the published mirai path on Apple Silicon macOS when it is already available and the user has a confirm
+  3,Read references/upstream.md for the pinned command; benchmark; target; model/license; and resource matrices be
+  4,Keep source and model actions separate. cargo tools setup can install rustup; uv; pnpm; targets; and Metal too
+  5,Keep serving loopback-bound (127.0.0.1) by default. Check /v1/models before one chat-completions request. Expo
+  6,State platform uncertainty plainly: Apple Silicon macOS is the primary Metal path; Intel macOS; Linux; Windows
+R[1]:
+  Follow repository conventions and verify changes

@@ -1,0 +1,15 @@
+N:wayfinder
+D:Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear. Use when the work is t
+G:wayfinder ai-agents planning-review decision-tickets wayfinding-map multi-session-planning issue-tracker big-chunk
+U[3]:
+  Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your i
+  Use when the work is too large for one agent session and needs a shared decision map first
+  Triggers on: wayfinder, map this out, too big to plan in one go
+S[5]{n,action}:
+  1,When to use this skill
+  2,Instructions
+  3,Plan; don't do
+  4,Refer by name
+  5,The Map
+R[1]:
+  Follow repository conventions and verify changes

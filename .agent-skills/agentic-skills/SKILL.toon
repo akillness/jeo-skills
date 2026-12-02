@@ -1,0 +1,19 @@
+N:agentic-skills
+D:Production engineering lifecycle for spec-first, test-driven implementation, review, and staged shipping; use for disciplined software delivery with explicit quality gates.
+G:agentic-skills ai-agents prompting production-engineering spec-driven tdd code-review security performance git-workflow ci-cd google-practices
+U[5]:
+  The request needs a disciplined spec-before-code contract to prevent drift
+  You need incremental implementation with thin vertical slices and frequent verification
+  The task requires test-driven development (Red → Green → Refactor) before shipping
+  Security hardening or OWASP Top 10 prevention is in scope
+  The user wants source-driven development grounded in official docs
+S[4]{n,action}:
+  1,Identify the task trigger and expected output
+  2,Follow the workflow steps in this skill from top to bottom
+  3,Validate outputs before moving to the next step
+  4,Capture blockers and fallback path if any step fails
+R[4]:
+  The user needs multi-agent orchestration routing → route to ooo, or ruflo
+  The task is primarily pre-implementation landscape research → route to survey
+  The user needs a one-shot quick fix with no quality gate → use direct execution
+  The user wants agent team design → route to harness2 (method mode)

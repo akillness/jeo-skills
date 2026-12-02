@@ -1,0 +1,14 @@
+N:nightrun
+D:Build, test, run, and flash NightRun — a bare-metal, no_std Rust UEFI application that boots straight into a local LLM (Llama 3.2, Qwen3, or Granite 4.1) with no operating system underneath. Use when the user wants to bu
+G:nightrun engineering architecture rust no_std uefi bare-metal local-llm gguf qemu raspberry-pi
+U[5]:
+  Building BOOTX64.EFI or a full bootable nightrun.img from source
+  Converting a GGUF checkpoint into the .nrm container with nrconvert
+  Running/debugging the inference engine on the host (nrhost) before
+  Booting NightRun in QEMU/OVMF (cargo xtask run) for screenshots or
+  Flashing a real USB stick or Raspberry Pi 5 SD card via install.sh
+S[2]{n,action}:
+  1,Never run cargo build --workspace / cargo test --workspace — nr-boot
+  2,Never add ExitBootServices() and never call firmware services from AP
+R[1]:
+  Follow repository conventions and verify changes

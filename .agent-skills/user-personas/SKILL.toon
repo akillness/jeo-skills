@@ -1,0 +1,16 @@
+N:user-personas
+D:Create refined user personas from research data — 3 personas with JTBD, pains, gains, and unexpected insights. Use when building personas from survey data, creating user profiles from research, or segmenting users for pr
+G:user-personas business pm-market-research pm-skills product-management user personas
+U[4]:
+  Data Collection: Read and review all provided research data and documents
+  Pattern Recognition: Identify recurring characteristics, goals, pain points, and behaviors across users
+  Segmentation: Group similar users into distinct personas based on shared motivations and jobs-to-be-done
+  Enrichment: For each persona, synthesize data into a coherent profile
+S[5]{n,action}:
+  1,Data Collection: Read and review all provided research data and documents
+  2,Pattern Recognition: Identify recurring characteristics; goals; pain points; and behaviors across users
+  3,Segmentation: Group similar users into distinct personas based on shared motivations and jobs-to-be-done
+  4,Enrichment: For each persona; synthesize data into a coherent profile
+  5,Validation: Cross-reference insights to ensure personas are grounded in actual research findings
+R[1]:
+  Follow repository conventions and verify changes

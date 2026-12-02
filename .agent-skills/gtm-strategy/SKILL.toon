@@ -1,0 +1,17 @@
+N:gtm-strategy
+D:Create a go-to-market strategy covering marketing channels, messaging, success metrics, and launch timeline. Use when planning a product launch, creating a GTM plan from scratch, or defining a launch strategy for a new m
+G:gtm-strategy business pm-go-to-market pm-skills product-management gtm strategy
+U[5]:
+  Planning a product launch
+  Creating a GTM plan from scratch
+  Defining a launch strategy for a new market
+  Developing product-to-market fit strategy
+  Preparing a product go-live roadmap
+S[5]{n,action}:
+  1,Product description and key features
+  2,Target market segment details
+  3,Market research or validation data
+  4,Competitive landscape information
+  5,Any available customer interviews or survey data
+R[1]:
+  Follow repository conventions and verify changes

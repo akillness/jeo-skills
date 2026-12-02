@@ -1,0 +1,17 @@
+N:prototype
+D:Build a throwaway prototype to answer a design question. Use when the user wants to sanity-check whether a state model or logic feels right, or explore what a UI should look like.
+G:prototype engineering architecture throwaway-prototype design-question state-model ui-exploration spike
+U[2]:
+  Build a throwaway prototype to answer a design question
+  Use when the user wants to sanity-check whether a state model or logic feels right, or explore what a UI shoul
+S[5]{n,action}:
+  1,When to use this skill
+  2,Instructions
+  3,Pick a branch
+  4,Rules that apply to both
+  5,Examples
+R[4]:
+  Throwaway from day one, and clearly marked as such. Locate the prototype code close to where it will actually 
+  Trivial to run. A UI prototype starts from one command in the project's task runner: pnpm <name>, python <path
+  No persistence by default. State lives in memory. Persistence is the thing the prototype is _checking_, not so
+  Skip the polish. No tests, no error handling beyond what makes the prototype _runnable_, no abstractions. The 

@@ -1,0 +1,16 @@
+N:agentic-graphrag-blueprint
+D:Operate the sebastianbrzustowicz/Agentic-GraphRAG-Blueprint repository: inspect its FastAPI/React GraphRAG implementation, local Compose stack, ingestion, graph/vector stores and Azure Terraform reference. Use when a tas
+G:agentic-graphrag-blueprint ai-agents agent-frameworks graphrag fastapi react azure knowledge-graph
+U[4]:
+  Confirm the repo/commit against references/source.json. For a checkout, from repo root run python3 .agent-skil
+  Route the request: inspect retrieval/ingestion or local Compose; inspect Azure/Terraform only when the user as
+  Keep local and cloud lanes separate. Compose uses .env, exposes 8000/5173 and mounts document/index paths. The
+  Before installing/downloading, starting services, uploading documents, using a model provider or incurring cos
+S[5]{n,action}:
+  1,Confirm the repo/commit against references/source.json. For a checkout; from repo root run python3 .agent-skil
+  2,Route the request: inspect retrieval/ingestion or local Compose; inspect Azure/Terraform only when the user as
+  3,Keep local and cloud lanes separate. Compose uses .env; exposes 8000/5173 and mounts document/index paths. The
+  4,Before installing/downloading; starting services; uploading documents; using a model provider or incurring cos
+  5,Report the exact revision; files inspected; actions actually run; whether data stayed local; any provider/cost
+R[1]:
+  Follow repository conventions and verify changes

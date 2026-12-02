@@ -1,0 +1,15 @@
+N:agentic-gamedev-skills
+D:Discover, select, and safely install focused skills from abagames/agentic-gamedev-skills. Use when a user explicitly wants that upstream collection, needs to choose among its mini-game design, Godot, crisp-game-lib, pres
+G:agentic-gamedev-skills game web game-development agent-skills godot browser-games skill-installer abagames
+U[3]:
+  List or install one or more skills from abagames/agentic-gamedev-skills
+  Choose the narrowest upstream workflow for mini-game design, implementation, presentation, tuning, or workflow
+  Pin and refresh a local copy while preserving existing skills
+S[5]{n,action}:
+  1,Inventory — list available upstream skill names
+  2,Selective install — install named skills only
+  3,Full bundle — install every upstream skill after conflict review
+  4,Refresh — update explicitly selected skills from a pinned ref
+  5,Route only — identify the best sub-skill without installing anything
+R[1]:
+  Follow repository conventions and verify changes

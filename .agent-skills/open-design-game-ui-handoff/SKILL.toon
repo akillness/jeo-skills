@@ -1,0 +1,17 @@
+N:open-design-game-ui-handoff
+D:Build and validate Open Design handoffs from the real Darkbone Archer runtime — game UI (upgrade-only preservation contracts) AND VFX/skill/RIG design packages. Use whenever Codex must prepare, regenerate, or audit an Op
+G:open-design-game-ui-handoff game design-ui open-design game-design handoff preservation-contract game-development
+U[4]:
+  DESIGN.md — aspiration-first creative cover (identity, craft bar, what gorgeous looks like), pointing to
+  darkbone-visual-language.md + exemplar-craft.html (from open-design-game-ui-concept/references/) —
+  a placeholder artifact file named for the expected deliverable
+  source-manifest.json with the generation contract (codex / gpt-5.6-sol / ultra / no override)
+S[6]{n,action}:
+  1,Branch by surface type. UI surfaces (#home/mapselect/talent/masks/fusion/victory/steam-title/HUD)
+  2,Name the affected surfaces and the player job of each surface. **Copy
+  3,Read the live owner source. Record searchable source anchors for identity; motion; interaction; copy; and data
+  4,Capture the current runtime at every target viewport and locale. Use at least two states per upgraded or
+  5,Capture motion-critical behavior with real runtime video and timestamped keyframes. Home; Talent investment
+  6,Write preservation-contract.json. For every component; assign one treatment (preserve; upgrade
+R[1]:
+  Use the real running app, not reconstructed HTML or source inspection alone

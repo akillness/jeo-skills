@@ -1,0 +1,16 @@
+N:threejs-game-skills
+D:Autonomous Three.js game director skills that coordinate gameplay systems, AAA graphics shaders, UI design, spatial audio, and automated verification.
+G:threejs-game-skills game web threejs webgl game-director shaders gameplay audio ui
+U[4]:
+  Generate characters as one fused mesh: keep --quad and --generate-parts off (generate_parts disables texturing
+  Require full-body T-pose or A-pose, arms away from the body, symmetric, no props fused to the silhouette. Chec
+  Run animate_prerigcheck first (it takes no model version, costs nothing) and use the detected rig_type. riggab
+  Rig version is routed by body plan. Humanoids use v1.0-20240301 — the anatomical skeleton with twist bones and
+S[5]{n,action}:
+  1,Three.js 3D Generator
+  2,References
+  3,API key
+  4,Commands
+  5,Resuming and Recovery
+R[1]:
+  Follow repository conventions and verify changes

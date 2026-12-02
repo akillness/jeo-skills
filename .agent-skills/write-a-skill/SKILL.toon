@@ -1,0 +1,15 @@
+N:write-a-skill
+D:Creates reusable SKILL.md-based agent skills through requirements, drafting, and user review; use to formalize a workflow or add a new agent capability.
+G:write-a-skill ai-agents skill-authoring skill-creation agent-skills documentation reusability skill-design
+U[3]:
+  Formalizing a workflow into a reusable, shareable skill
+  Building new agent capabilities from scratch
+  Documenting existing patterns so agents can discover and use them
+S[5]{n,action}:
+  1,Write a Skill
+  2,Upstream status
+  3,When to use this skill
+  4,Critical design principle
+  5,Process
+R[1]:
+  Follow repository conventions and verify changes

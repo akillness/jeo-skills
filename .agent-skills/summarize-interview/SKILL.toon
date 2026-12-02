@@ -1,0 +1,13 @@
+N:summarize-interview
+D:Summarize a customer interview transcript into a structured template with JTBD, satisfaction signals, and action items. Use when processing interview recordings or transcripts, synthesizing discovery interviews, or creat
+G:summarize-interview business pm-discovery pm-skills product-management summarize interview
+U[3]:
+  Read the full transcript carefully before summarizing
+  Fill in the summary template below. Use "-" if information is unavailable. Replace numeric values with qualita
+  Use clear, simple language — a primary school graduate should be able to understand the summary
+S[3]{n,action}:
+  1,Read the full transcript carefully before summarizing
+  2,Fill in the summary template below. Use "-" if information is unavailable. Replace numeric values with qualita
+  3,Use clear; simple language — a primary school graduate should be able to understand the summary
+R[1]:
+  Follow repository conventions and verify changes

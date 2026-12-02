@@ -1,0 +1,16 @@
+N:langgraph-human-in-the-loop
+D:INVOKE THIS SKILL when implementing human-in-the-loop patterns, pausing for approval, or handling errors in LangGraph. Covers interrupt(), Command(resume=...), approval/validation workflows, and the 4-tier error handling
+G:langgraph-human-in-the-loop ai-agents agent-frameworks langchain-skills langgraph human loop
+U[4]:
+  interrupt(value) — pauses execution, surfaces a value to the caller
+  Command(resume=value) — resumes execution, providing the value back to interrupt()
+  Checkpointer — required to save state while paused
+  Thread ID — required to identify which paused execution to resume
+S[5]{n,action}:
+  1,Requirements
+  2,Basic Interrupt + Resume
+  3,Approval Workflow
+  4,Validation Loop
+  5,Multiple Interrupts
+R[1]:
+  Follow repository conventions and verify changes

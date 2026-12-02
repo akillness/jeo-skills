@@ -1,0 +1,15 @@
+N:hyperfine-benchmarking
+D:Use this skill to benchmark shell commands reliably with warmup runs, statistical summaries, and exportable artifacts using hyperfine.
+G:hyperfine-benchmarking cli-tools benchmark-cli
+U[3]:
+  Compare two or more command variants (tool-a vs tool-b)
+  Validate performance impact before/after script changes
+  Attach benchmark evidence to PRs
+S[5]{n,action}:
+  1,Confirm tool availability
+  2,Keep input/workdir/environment stable across compared commands
+  3,Run warmups and enough runs for stable variance
+  4,Export JSON/markdown outputs for review
+  5,Summarize relative speedup + risk notes
+R[1]:
+  Follow repository conventions and verify changes

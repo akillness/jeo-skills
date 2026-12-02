@@ -1,0 +1,21 @@
+N:stagehand
+D:Operate Browserbase Stagehand, the MIT-licensed browser-agent SDK and browse CLI for local or Browserbase Chromium automation, natural-language act, observe, and extract, typed WebMCP calls, cloud Search/Fetch, Playwrigh
+G:stagehand web testing browserbase browser-agents browser-automation act observe extract webmcp mcp typescript
+U[5]:
+  Build or maintain a Stagehand v4 SDK flow in TypeScript, Python, or Go
+  Choose between a local Chromium run, a Browserbase cloud session, or a CDP
+  Replace brittle selectors with bounded observe()/act() steps or typed
+  Discover and invoke a page's WebMCP tools, including their schemas and
+  Use the browse CLI for snapshot-driven navigation, cloud sessions, Fetch/
+S[6]{n,action}:
+  1,Use observe() for actionable targets and inspect the returned selector or
+  2,Give act() one action per call. Sequence a multi-step workflow in code
+  3,Use explicit page.locator() selectors and waits for stable; known DOM
+  4,Use extract() for data; always provide a narrow output schema; and validate
+  5,After every state-changing action; verify the URL; visible state; relevant
+  6,Keep metadata.actionId and metadata.cache when they matter for debugging
+R[4]:
+  The task is running inside an Aside agent session and the user wants to inspect
+  The task must reuse the user's already-open authenticated browser profile and
+  The task is repeatable clean-browser/CDP verification without the Stagehand
+  The task is parser-first scraping, a bounded crawl, or a simple rendered fetch

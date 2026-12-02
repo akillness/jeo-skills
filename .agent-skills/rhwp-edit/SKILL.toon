@@ -1,0 +1,14 @@
+N:rhwp-edit
+D:Edit HWP documents — insert/delete text, replace-all, create tables, set cell text — with the k-skill-rhwp CLI that wraps the @rhwp/core WASM engine (rhwp by Edward Kim).
+G:rhwp-edit utilities files k-skill korean rhwp edit
+U[3]:
+  Never execute payment, message/email delivery, final submission, cancellation, or public posting without the u
+  Never ask for, print, or store plaintext credentials in chat, files, or shell arguments
+  Never bypass legal, physical-presence, CAPTCHA, identity-proofing, or electronic-signature boundaries
+S[2]{n,action}:
+  1,Get the full instructions (required first step)
+  2,Hard rules even without the CLI
+R[3]:
+  Never execute payment, message/email delivery, final submission, cancellation, or public posting without the u
+  Never ask for, print, or store plaintext credentials in chat, files, or shell arguments
+  Never bypass legal, physical-presence, CAPTCHA, identity-proofing, or electronic-signature boundaries

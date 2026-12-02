@@ -1,0 +1,14 @@
+N:underworld-overseer-save-mapper
+D:Inspect Underworld Overseer JSON saves and generate or troubleshoot interactive dungeon maps with RobThePCGuy/Underworld-Overseer-Save-Mapper. Use when a user wants to validate a save's Map records, visualize room coordi
+G:underworld-overseer-save-mapper game tooling game-development save-files json map-visualization underworld-overseer
+U[4]:
+  Validate an Underworld Overseer .json save before opening it in the mapper
+  Install or update the upstream mapper without copying game saves
+  Generate an interactive HTML dungeon map or diagnose missing cells, labels, or output
+  Inspect coordinate bounds, descriptor counts, or duplicate map coordinates
+S[3]{n,action}:
+  1,Inspection only — use validate_save.py --json; no mapper install is needed
+  2,Interactive map generation — install/check upstream with scripts/setup.sh; then run its main.py in a local ter
+  3,Mapper code changes — clone a pinned ref; inspect main.py and template.html; and test against a redacted fixtu
+R[1]:
+  Follow repository conventions and verify changes

@@ -1,0 +1,15 @@
+N:moneyprinter-turbo
+D:Operate harry0703/MoneyPrinterTurbo, the open-source one-click AI short video generation engine. Provide a video topic or keyword to automatically generate video scripts, match footage (local media, Pexels, Pixabay, or t
+G:moneyprinter-turbo creative-media video ai-video short-video text-to-video faceless-video edge-tts pexels subtitles automated-shorts tiktok
+U[5]:
+  Generating finished short videos directly from a topic, keyword, or concept without existing footage
+  Automating faceless video creation for YouTube Shorts, Instagram Reels, or TikTok at scale
+  Generating voice-over narration using free, high-quality Edge TTS without an API key or account
+  Combining automated LLM scriptwriting with stock footage retrieval (Pexels, Pixabay) and BGM
+  Driving AI video generation models (MiniMax H3, Volcano Seedance, Wan, MuAPI) into coherent short videos
+S[3]{n,action}:
+  1,Free/BYOK providers: OpenAI; Claude; Gemini; DeepSeek; Kimi/Moonshot; Qwen; Ollama
+  2,Voice-over (TTS): Defaults to free Edge TTS (no API key needed); Azure; ElevenLabs; Gemini also supported
+  3,Video materials: Pexels API key (free); Pixabay (free); local folder media; or AI video generation keys
+R[1]:
+  Follow repository conventions and verify changes

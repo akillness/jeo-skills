@@ -1,0 +1,17 @@
+N:value-prop-statements
+D:Generate value proposition statements for marketing, sales, and onboarding from existing value propositions. Use when writing marketing copy, creating sales messaging, or crafting onboarding messages.
+G:value-prop-statements business pm-growth pm-skills product-management value prop statements
+U[5]:
+  Writing marketing copy and promotional content
+  Creating sales decks and pitch materials
+  Crafting customer onboarding messages
+  Developing segment-specific messaging
+  Triggers: value proposition statements, marketing copy, sales messaging, value statements, positioning copy
+S[5]{n,action}:
+  1,Value Proposition Statements
+  2,When to Use
+  3,Prompt
+  4,Example Framework (Canva)
+  5,Tips for Best Results
+R[1]:
+  Follow repository conventions and verify changes

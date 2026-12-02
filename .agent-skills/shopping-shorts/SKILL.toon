@@ -1,0 +1,17 @@
+N:shopping-shorts
+D:상품 링크나 권리 확인된 제품 사진을 근거 중심의 9:16 쇼핑 쇼츠 패키지로 전환한다. Use when 쇼핑 쇼츠·상품 추천 숏폼·어필리에이트 영상·AI 제품 광고를 조사, 기획, 생성, 검수하거나 YouTube·Instagram Reels·TikTok·X·네이버 클립과 YPP·쿠팡·지그재그 등 한국 크리에이터 수익 경로를 현재 공식 조건으로 비교할 때. Open-Generative-AI를
+G:shopping-shorts creative-media video vertical-video commerce affiliate product-evidence platform-compliance youtube instagram tiktok x
+U[5]:
+  상품 링크 또는 제품 사진으로 YouTube Shorts용 쇼핑 영상을 기획할 때
+  제휴 링크, YouTube Shopping 태그, 쿠팡 파트너스 등 상업적 이해관계가 있는 숏폼을 만들 때
+  YPP, 쿠팡, 지그재그, 네이버 클립과 Instagram Gifts·Subscriptions·Marketplace, TikTok Rewards·Gifts·One·Shop, X Rewards·Sub
+  Instagram Reels, TikTok, X의 9:16 영상에 적용할 고지·AI label·공식 API 경계를 조사할 때
+  Open-Generative-AI의 MuAPI 또는 Wan2GP 표면을 제품 영상 생성에 연결할 때
+S[5]{n,action}:
+  1,Shopping Shorts
+  2,When to use this skill
+  3,Instructions
+  4,1. Read the operating references
+  5,2. Open or resume one run
+R[1]:
+  Follow repository conventions and verify changes

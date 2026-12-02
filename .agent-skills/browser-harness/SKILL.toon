@@ -1,0 +1,18 @@
+N:browser-harness
+D:Automates and verifies multi-step browser tasks through a clean Chrome CDP session; use when repeatable autonomous browser control is needed, not an already-open authenticated profile.
+G:browser-harness web testing browser-automation self-healing cdp chrome-devtools-protocol llm-browser codex antigravity claude-code claude-vision-safe
+U[5]:
+  The user needs an LLM agent to complete a multi-step browser workflow: login, navigation, form fill, data extr
+  The workflow needs a clean browser profile or repeatable CDP verification instead of the user's already-open b
+  The user is running from Codex CLI or Antigravity and needs a local browser harness the agent can operate with
+  Claude reports image/screenshot/tool errors when browser screenshots are written, resized, or re-opened
+  The target DOM changes and the agent should add or repair helpers in agent-workspace/agent_helpers.py
+S[6]{n,action}:
+  1,local-cdp: local Chrome/Chromium with --remote-debugging-port=9222
+  2,codex-cdp: Codex CLI controls the same local checkout and CDP endpoint
+  3,antigravity-cdp: Antigravity (agy) uses the same workspace and Chrome debugging endpoint
+  4,claude-vision-safe: screenshot capture must use the safe image pipeline below
+  5,domain-skill: add or repair a site-specific helper in agent-workspace/domain-skills/
+  6,cloud-browser: Browser Use Cloud is needed and allowed
+R[1]:
+  The task is simple HTML extraction without browser state or JS interaction -> route to scrapling

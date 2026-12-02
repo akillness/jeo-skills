@@ -1,0 +1,15 @@
+N:teach
+D:Teach the user a new skill or concept, within this workspace. Use when the user wants to learn a concept or skill inside this workspace. Triggers on: teach me, help me learn, explain this properly.
+G:teach utilities general teaching learning-record mission glossary workspace-learning
+U[3]:
+  Teach the user a new skill or concept, within this workspace
+  Use when the user wants to learn a concept or skill inside this workspace
+  Triggers on: teach me, help me learn, explain this properly
+S[5]{n,action}:
+  1,When to use this skill
+  2,Instructions
+  3,Teaching Workspace
+  4,Philosophy
+  5,Lessons
+R[1]:
+  Follow repository conventions and verify changes

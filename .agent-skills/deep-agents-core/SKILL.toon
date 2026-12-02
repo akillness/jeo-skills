@@ -1,0 +1,16 @@
+N:deep-agents-core
+D:INVOKE THIS SKILL when building ANY Deep Agents application. Covers create_deep_agent(), harness architecture, SKILL.md format, and configuration options.
+G:deep-agents-core ai-agents agent-frameworks langchain-skills deep-agents deep agents core
+U[4]:
+  Task Planning: TodoListMiddleware for breaking down complex tasks
+  Context Management: Filesystem tools with pluggable backends
+  Task Delegation: SubAgent middleware for spawning specialized agents
+  Long-term Memory: Persistent storage across threads via Store
+S[5]{n,action}:
+  1,SKILL.md Format
+  2,Directory Structure
+  3,SKILL.md Format
+  4,What Agents CAN Configure
+  5,What Agents CANNOT Configure
+R[1]:
+  Follow repository conventions and verify changes

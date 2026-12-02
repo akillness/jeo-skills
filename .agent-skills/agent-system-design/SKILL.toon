@@ -1,0 +1,20 @@
+N:agent-system-design
+D:Production agent SLA discipline — MAX_LOOPS, MAX_TOKENS, MAX_COST, MAX_LATENCY, MAX_TOOL_CALLS, circuit breakers, sovereignty boundaries, degradation modes. Use before deploying any autonomous loop to production.
+G:agent-system-design ai-agents orchestration oh-my-gods agent-engineering agent system design
+U[5]:
+  Moving an agent from prototype to production
+  An agent looped, spent $200, and produced nothing useful
+  You can't answer "what is this agent allowed to do?" in one sentence
+  Need to set SLO/SLA with stakeholders
+  Multi-agent system where one agent can call another
+S[5]{n,action}:
+  1,Agent System Design
+  2,Overview
+  3,When to use
+  4,The five budgets
+  5,Loop termination rules
+R[4]:
+  Goal verified (tests pass / acceptance criteria met)
+  Budget cap hit
+  Same tool+args repeated 3× → loop detector
+  Guardrail block (see agent-guardrails)

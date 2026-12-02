@@ -1,0 +1,16 @@
+N:impeccable
+D:Operate pbakaus/impeccable, the design vocabulary and slop detector for coding agents: offline preflight, collision-aware install planning, routing to its commands (shape, init, document, extract, critique, audit, polish
+G:impeccable web design design-review ux-critique design-audit anti-slop design-detector design-md frontend-design
+U[4]:
+  The user names Impeccable, types /impeccable <command> or $impeccable, or runs
+  A project has PRODUCT.md, DESIGN.md or .impeccable/ and the user wants to work in that
+  Detector output (impeccable detect --json) needs triage, or the design hook needs to be
+  The user wants Impeccable's critique/audit scoring or a named move (bolder, quieter, distill
+S[5]{n,action}:
+  1,When to use this skill
+  2,When not to use this skill
+  3,Instructions
+  4,1. Preflight offline
+  5,2. Choose engine mode or standalone mode
+R[1]:
+  Follow repository conventions and verify changes

@@ -1,0 +1,16 @@
+N:ai-knowledge-management-platform
+D:Operate or explain TOPDEV99999/AI-Knowledge-Management-Platform, the AWS Agentic Documents Assistant sample combining document RAG, extracted relational entities, SQL question answering, and a ReAct-style agent. Use for 
+G:ai-knowledge-management-platform infrastructure cloud-data aws cdk rag sql-agent document-ingestion
+U[4]:
+  Confirm this exact repository. It is an AWS-based example app, not a general-purpose knowledge-management plat
+  Trace the data path: ingestion notebooks/pipelines extract document text and structured entities; semantic ret
+  Use the concrete backend topology. Pinned CDK backend describes API Gateway, Lambda container/Bedrock orchestr
+  Troubleshoot at the failing boundary: source preprocessing/load, vector index/embedding compatibility, retriev
+S[5]{n,action}:
+  1,Confirm this exact repository. It is an AWS-based example app; not a general-purpose knowledge-management plat
+  2,Trace the data path: ingestion notebooks/pipelines extract document text and structured entities; semantic ret
+  3,Use the concrete backend topology. Pinned CDK backend describes API Gateway; Lambda container/Bedrock orchestr
+  4,Troubleshoot at the failing boundary: source preprocessing/load; vector index/embedding compatibility; retriev
+  5,Gate every external effect separately. Approval is required before dependency/source installation; AWS login o
+R[1]:
+  Follow repository conventions and verify changes

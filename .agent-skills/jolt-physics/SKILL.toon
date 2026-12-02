@@ -1,0 +1,16 @@
+N:jolt-physics
+D:Operate jrouwe/JoltPhysics for native C++ physics integration, pinned builds, body lifecycle, collision queries, determinism checks, or Jolt-specific failures. Use when the request names Jolt Physics, its JPH API, or thi
+G:jolt-physics game client physics jolt rigid-body collision cpp
+U[4]:
+  source-fit: distinguish core CPU library, desktop visualization, GPU ComputeSystem/hair, and third-party langu
+  build-plan: consult Build/README.md and exact checked-out scripts. C++17; README baseline VS2022+, Clang16+, G
+  native-integration: include Jolt/Jolt.h first; use the pinned HelloWorld lifecycle. RegisterDefaultAllocator b
+  determinism-audit: verify identical modifying API order; same binary unless cross-platform mode is deliberatel
+S[5]{n,action}:
+  1,When to use this skill
+  2,Instructions
+  3,1. Freeze one mode and evidence boundary
+  4,2. Execute only the selected mode
+  5,3. Gate side effects and asset use
+R[1]:
+  Follow repository conventions and verify changes

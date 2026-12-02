@@ -1,0 +1,16 @@
+N:terrain3d
+D:Operate TokisanGames/Terrain3D for Godot version compatibility, addon installation or source builds, region and heightmap integration, terrain API work, upgrades, and Terrain3D-specific failures. Use when the request nam
+G:terrain3d game client godot terrain heightmap gdextension
+U[4]:
+  version-fit: compare release notes, actual source SConstruct and .gdextension with the project's engine/render
+  addon-install: preview official AssetLib/release selection and destination. After approval copy addons/terrain
+  source-build: pin main source and godot-cpp submodule, inventory Python/SCons/compiler. Read exact api_version
+  terrain-integration: add Terrain3D node; assign an empty dedicated Data Directory. Share it only when scenes i
+S[5]{n,action}:
+  1,When to use this skill
+  2,Instructions
+  3,1. Pin source; engine and renderer separately
+  4,2. Work one mode to a concrete boundary
+  5,3. Preserve architectural and permission limits
+R[1]:
+  Follow repository conventions and verify changes

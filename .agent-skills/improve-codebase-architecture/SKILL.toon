@@ -1,0 +1,16 @@
+N:improve-codebase-architecture
+D:Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick. Use when the user wants architecture improvement candidates surfaced before choosing one. Trig
+G:improve-codebase-architecture engineering architecture deepening-opportunities html-report architecture-scan seams grilling
+U[3]:
+  Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whicheve
+  Use when the user wants architecture improvement candidates surfaced before choosing one
+  Triggers on: improve the architecture, find deepening opportunities, where should we refactor
+S[6]{n,action}:
+  1,If the user named a direction (a module; a subsystem; a pain point); take it; and skip the inference below
+  2,Otherwise; walk back a good stretch of the commit history (git log --oneline) to find the codebase's hot spots
+  3,Where does understanding one concept require bouncing between many small modules?
+  4,Where are modules shallow; with an interface nearly as complex as the implementation?
+  5,Where have pure functions been extracted just for testability; but the real bugs hide in how they're called (n
+  6,Where do tightly-coupled modules leak across their seams?
+R[1]:
+  Follow repository conventions and verify changes

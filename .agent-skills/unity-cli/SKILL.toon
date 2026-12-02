@@ -1,0 +1,16 @@
+N:unity-cli
+D:Install, configure, and use the Unity Command Line Interface (CLI) for automated production workflows, project management, and cloud integration. Use when setting up CLI-based build automation, CI/CD pipelines, Editor/mo
+G:unity-cli infrastructure tooling unity cli automation ci-cd build project-management cloud licensing production
+U[5]:
+  Install and verify the Unity CLI in your environment
+  Set up authentication for CI/CD pipelines or automated builds
+  Create or manage Unity projects programmatically
+  Automate build, test, or project initialization workflows
+  Configure cloud save, licensing, or organization settings
+S[4]{n,action}:
+  1,Goal: build automation; project setup; CI/CD integration; cloud operations; or licensing
+  2,Environment: local development; GitHub Actions; Jenkins; GitLab CI; or custom runner
+  3,Scope: single project; monorepo; or organization-wide automation
+  4,Auth: service account; personal token; or interactive login
+R[1]:
+  Follow repository conventions and verify changes

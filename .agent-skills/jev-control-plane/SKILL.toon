@@ -1,0 +1,16 @@
+N:jev-control-plane
+D:Configure and operate Jev independently for each coding-agent environment, including enable/disable, status checks, and API or local backend selection. Use when installing the Jev Agent Skill plugin, changing a Jev profi
+G:jev-control-plane ai-agents orchestration jev profile-management agent-skills-plugin agent-runtime api-backend local-backend
+U[4]:
+  api: TypeSafe POST <JEV_API_ENDPOINT> with {state, model, questions} and Authorization: Bearer JEV_API_KEY
+  local: defaults to qev-0.8b-text-Q8_0 (~775 MB, ~1.0 GB RAM/VRAM, tuned for 16 GB RAM / 6 GB VRAM via llama-se
+  ollama: native /api/chat JSON-from-chat adapter
+  lmstudio: OpenAI-compatible /v1/chat/completions JSON-from-chat adapter
+S[5]{n,action}:
+  1,Jev Control Plane
+  2,When to use this skill
+  3,Select the current agent profile
+  4,Configure one environment with jev-plugin.mjs
+  5,Optional native session integration
+R[1]:
+  Follow repository conventions and verify changes

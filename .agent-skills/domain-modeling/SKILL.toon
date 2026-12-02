@@ -1,0 +1,14 @@
+N:domain-modeling
+D:Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a CONTEXT.md, or recording or editing an ADR.
+G:domain-modeling engineering architecture domain-model ubiquitous-language adr context-md terminology
+U[2]:
+  Build and sharpen a project's domain model
+  Use when discussing codebase terminology, writing or editing a CONTEXT.md, or recording or editing an ADR
+S[5]{n,action}:
+  1,Domain Modeling
+  2,When to use this skill
+  3,Instructions
+  4,Domain Modeling
+  5,File structure
+R[1]:
+  Follow repository conventions and verify changes

@@ -1,0 +1,15 @@
+N:jevgrep
+D:Operate Jevgrep (jg) as optional remote-agent discovery over explicitly scoped skills, wiki pages, or graph source documents. Use only when the user explicitly requests Jevgrep and separately approves transmitting source
+G:jevgrep cli-tools search-cli jg optional-discovery remote-search skills wiki graph-sources
+U[3]:
+  Upstream: <https://github.com/dzhng/jevgrep>
+  Pinned release: <https://github.com/dzhng/jevgrep/tree/679a0351206a99ef3e4f23e930a8529e78607ecd> (v0.8.0, npm 
+  Wrapper: ../jeo-skill/scripts/jeo-skill.py explore; upstream has no JSON-output
+S[5]{n,action}:
+  1,Jevgrep — optional remote-agent discovery
+  2,When to use this skill
+  3,Instructions
+  4,1. Freeze the source and remote boundary
+  5,2. Check installation locally; leave auth to the user
+R[1]:
+  Follow repository conventions and verify changes

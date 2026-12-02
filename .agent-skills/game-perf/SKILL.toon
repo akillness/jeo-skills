@@ -1,0 +1,12 @@
+N:game-perf
+D:Automated game performance optimization skill that analyzes and repairs 10 frame drop patterns across Three.js, PixiJS, Phaser, and React games.
+G:game-perf game qa-performance fps-optimization frame-drop threejs pixijs phaser
+U[2]:
+  path: File or directory to scan (default: current working directory)
+  --fix: If present, apply automatic fixes with user confirmation
+S[3]{n,action}:
+  1,If $ARGUMENTS contains a file path; scan that file only
+  2,If $ARGUMENTS contains a directory path; scan */.{ts;tsx;js;jsx} recursively
+  3,If no path; scan the current working directory recursively
+R[1]:
+  Follow repository conventions and verify changes

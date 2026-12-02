@@ -1,0 +1,12 @@
+N:grammar-check
+D:Identify grammar, logical, and flow errors in text and suggest targeted fixes without rewriting the entire text. Use when proofreading content, checking writing quality, or reviewing a draft.
+G:grammar-check business pm-toolkit pm-skills product-management grammar check
+U[2]:
+  $OBJECTIVE: What is the intended purpose or goal of the text? (e.g., "persuade investors to fund our Series A,
+  $TEXT: The text to review
+S[3]{n,action}:
+  1,Note the objective: Is this marketing copy; technical documentation; a presentation; an email; social media co
+  2,Identify the target audience: Experts; general public; stakeholders; customers?
+  3,Consider tone: Formal; casual; authoritative; friendly?
+R[1]:
+  Follow repository conventions and verify changes

@@ -1,0 +1,16 @@
+N:ecc
+D:Install, configure, verify, update, or recover affaan-m/ECC, the MIT-licensed agent harness with native Claude Code and Codex plugins plus selective adapters for other supported clients. Use when the user names ECC, Ever
+G:ecc ai-agents orchestration everything-claude-code agent-harness agent-operating-system claude-code codex plugin hooks quality-gates
+U[4]:
+  Install, configure, update, inspect, or recover ECC
+  Choose the native ECC path for Claude Code, Codex, Kimi Code, or another supported
+  Resolve an ECC plugin-scope conflict, duplicate installation, hook profile, or
+  Audit an existing ECC checkout or configuration before a mutation
+S[5]{n,action}:
+  1,ECC agent harness
+  2,When to use this skill
+  3,Instructions
+  4,1. Inventory before selecting an installer
+  5,2. Review each branch with the current Jev profile
+R[1]:
+  Follow repository conventions and verify changes

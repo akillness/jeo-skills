@@ -1,0 +1,17 @@
+N:meshoptimizer
+D:Operate zeux/meshoptimizer for source-pinned native or JavaScript/WASM integration, meshopt simplification, meshlets and codecs, or preservation-aware gltfpack conversion. Use when the request names meshoptimizer, meshop
+G:meshoptimizer game tooling mesh gltf compression optimization
+U[5]:
+  Inspect or integrate the named meshoptimizer C/C++ library, its meshopt APIs or JavaScript modules
+  Choose a meshopt optimization, simplification, codec or meshlet workflow against a known asset and renderer co
+  Convert an asset with gltfpack while preserving approved scene semantics and loader compatibility
+  Diagnose a MeshoptDecoder or EXT/KHR_meshopt_compression integration using the actual encoded format and loade
+  For Blender modeling, Draco-only work, generic engine rendering or Three.js gameplay without meshoptimizer, ro
+S[5]{n,action}:
+  1,When to use this skill
+  2,Instructions
+  3,1. Select one bounded mode and freeze the evidence
+  4,2. Inspect source and preserve the license boundary
+  5,3. Follow only the selected mode
+R[1]:
+  Follow repository conventions and verify changes

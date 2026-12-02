@@ -1,0 +1,16 @@
+N:donchitos-game-studios
+D:Inspect, adopt, and maintain Donchitos/Claude-Code-Game-Studios at a pinned source revision. Use when users name this template, need its prototype-to-production workflow, project.yaml rigor settings, legacy slash-command
+G:donchitos-game-studios game tooling game-development project-template claude-code prototype skill-curation source-verification
+U[4]:
+  Set up or assess the named template in a new, separate game-project directory
+  Plan brownfield adoption without overwriting existing rules or project settings
+  Select the template's browser-first prototype, engine, review or testing route
+  Interpret its previous NVIDIA quality-check results without calling them security
+S[5]{n,action}:
+  1,Claude Code Game Studios
+  2,Purpose
+  3,When to use this skill
+  4,Instructions
+  5,1. Inspect before executing
+R[1]:
+  Follow repository conventions and verify changes

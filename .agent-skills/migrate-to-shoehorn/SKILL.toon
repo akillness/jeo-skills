@@ -1,0 +1,15 @@
+N:migrate-to-shoehorn
+D:Migrate test files from as type assertions to @total-typescript/shoehorn. Use when user mentions shoehorn, wants to replace as in tests, or needs partial test data.
+G:migrate-to-shoehorn engineering code-quality typescript shoehorn type-assertions test-data total-typescript
+U[2]:
+  Migrate test files from as type assertions to @total-typescript/shoehorn
+  Use when user mentions shoehorn, wants to replace as in tests, or needs partial test data
+S[6]{n,action}:
+  1,Gather requirements - ask user
+  2,What test files have as assertions causing problems?
+  3,Are they dealing with large objects where only some properties matter?
+  4,Do they need to pass intentionally wrong data for error testing?
+  5,Install and migrate
+  6,[ ] Install: npm i @total-typescript/shoehorn
+R[1]:
+  Follow repository conventions and verify changes

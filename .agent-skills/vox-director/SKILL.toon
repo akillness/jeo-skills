@@ -1,0 +1,15 @@
+N:vox-director
+D:Turn ONE topic into a finished Vox-style paper-collage explainer / ad video, end to end on the Atlas Cloud API + local ffmpeg — script, collage keyframes, motion, voice-over, music, captions, all automated. Use this when
+G:vox-director creative-media video vox-video collage-video motion-collage paper-collage explainer-video atlas-cloud ffmpeg
+U[2]:
+  The look is born in the IMAGE step. Each beat is a finished collage poster made by a
+  The motion is added after. By default an AI video model animates the whole poster (the
+S[6]{n,action}:
+  1,Topic → beat map. First read references/beat-layer.md (the story layer) and pick a
+  2,Pick the visual style (hybrid — do this BEFORE keyframes). Do not reuse one house style
+  3,Keyframes (the collage look). python3 scripts/keyframes.py out/<project>
+  4,Motion. python3 scripts/clips.py out/<project>
+  5,Voice + music. python3 scripts/audio.py out/<project>
+  6,Assemble. python3 scripts/assemble.py out/<project>
+R[1]:
+  Follow repository conventions and verify changes

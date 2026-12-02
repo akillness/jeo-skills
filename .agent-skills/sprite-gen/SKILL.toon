@@ -1,0 +1,13 @@
+N:sprite-gen
+D:Generates 2D game character sprites, pose variations, transparent animation atlases, and motion loop videos from a single reference image.
+G:sprite-gen game sprite-image 2d-sprites sprite-sheet animation-atlas motion-loops
+U[1]:
+  Generates 2D game character sprites, pose variations, transparent animation atlases, and motion loop
+S[5]{n,action}:
+  1,Sprite Gen
+  2,Start every generation request here
+  3,When codex cannot run — exit 75
+  4,Side-view facing
+  5,Execution routes
+R[1]:
+  Follow repository conventions and verify changes

@@ -1,0 +1,16 @@
+N:ansoff-matrix
+D:Generate an Ansoff Matrix analysis mapping growth strategies across market penetration, market development, product development, and diversification. Use when considering growth options, planning market expansion, or eva
+G:ansoff-matrix business pm-strategy pm-skills product-management ansoff matrix
+U[3]:
+  Name: ansoff-matrix
+  Description: Generate an Ansoff Matrix analysis mapping growth strategies across market penetration, market de
+  Triggers: Ansoff matrix, growth matrix, market expansion, growth strategy options
+S[6]{n,action}:
+  1,Define current market and product clearly
+  2,Analyze each quadrant
+  3,Identify 2-3 specific opportunities per quadrant
+  4,Assess market size and growth potential
+  5,Estimate required resources and investment
+  6,Evaluate competitive dynamics
+R[1]:
+  Follow repository conventions and verify changes

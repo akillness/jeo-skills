@@ -1,0 +1,19 @@
+N:blender-skills
+D:28 professional Blender workflows as Agent Skills covering 3D modeling, UV unwrapping, retopology, character rigging, texture baking, and export pipelines via natural language.
+G:blender-skills game art-resources blender 3d-modeling retopology uv rigging baking animation export
+U[4]:
+  Concentric loops around the eyes and mouth (≥3 rings). The nasolabial loop flows from the nose wing to the mou
+  3 loops at every bending joint (elbow, knee, finger knuckles), plus a loop on each side to keep volume. The sh
+  Keep poles (3/5-edge verts) out of bending areas. Put them on flat, stiff regions (chest, back of skull)
+  Distribute quads evenly, with density where deformation and silhouette need it. Use triangles only in hidden, 
+S[5]{n,action}:
+  1,Retopology & UVs
+  2,Retopology
+  3,Edge flow rules for deforming meshes
+  4,UVs
+  5,Texel density targets (px/m; studio baselines; not laws)
+R[4]:
+  Concentric loops around the eyes and mouth (≥3 rings). The nasolabial loop flows from the nose wing to the mou
+  3 loops at every bending joint (elbow, knee, finger knuckles), plus a loop on each side to keep volume. The sh
+  Keep poles (3/5-edge verts) out of bending areas. Put them on flat, stiff regions (chest, back of skull)
+  Distribute quads evenly, with density where deformation and silhouette need it. Use triangles only in hidden, 

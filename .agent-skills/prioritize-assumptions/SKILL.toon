@@ -1,0 +1,17 @@
+N:prioritize-assumptions
+D:Prioritize assumptions using an Impact × Risk matrix and suggest experiments for each. Use when triaging a list of assumptions, deciding what to test first, or applying the assumption prioritization canvas.
+G:prioritize-assumptions business pm-discovery pm-skills product-management prioritize assumptions
+U[4]:
+  For each assumption, evaluate two dimensions
+  Impact: The value created by validating this assumption AND the number of customers affected (in ICE: Impact =
+  Risk: Defined as (1 - Confidence) × Effort
+  Categorize each assumption using the Impact × Risk matrix
+S[6]{n,action}:
+  1,For each assumption; evaluate two dimensions
+  2,Impact: The value created by validating this assumption AND the number of customers affected (in ICE: Impact =
+  3,Risk: Defined as (1 - Confidence) × Effort
+  4,Categorize each assumption using the Impact × Risk matrix
+  5,Low Impact; Low Risk → Defer testing until higher-priority assumptions are addressed
+  6,High Impact; Low Risk → Proceed to implementation (low risk; high reward)
+R[1]:
+  Follow repository conventions and verify changes

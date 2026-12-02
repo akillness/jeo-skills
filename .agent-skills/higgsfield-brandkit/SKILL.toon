@@ -1,0 +1,17 @@
+N:higgsfield-brandkit
+D:Create and extend complete visual brand systems through the Higgsfield CLI and bundled deterministic local tooling: palettes, SVG logo marks, typography, mockups, social graphics, packaging, signage, merchandise, posters
+G:higgsfield-brandkit creative-media design higgsfield higgsfield-cli brandkit
+U[4]:
+  Resolve SKILL_ROOT to this skill's installed directory and create a durable project directory
+  Read prerequisites. Check tools before the stage that needs them. Never install system packages without the us
+  If higgsfield is missing, install it only after permission
+  If higgsfield account status fails with an authentication or workspace error, ask the user to run higgsfield a
+S[6]{n,action}:
+  1,Classify the request
+  2,apply-existing: use supplied official assets without redesigning them
+  3,extend-partial: create only missing slots required by the requested output
+  4,create-identity: create a new logo or identity only when explicitly requested
+  5,Read state. Run
+  6,Run intake and asset analysis. Read intake; asset analysis; state routing; and exact state payloads. Lock ever
+R[1]:
+  Follow repository conventions and verify changes

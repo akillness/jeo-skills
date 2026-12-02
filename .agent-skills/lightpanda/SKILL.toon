@@ -1,0 +1,15 @@
+N:lightpanda
+D:Operate lightpanda-io/browser, the headless browser for AI and automation: offline preflight, release selection, approved fetch and CDP/MCP integration. Use when users name Lightpanda or need its source-pinned setup and 
+G:lightpanda web capture headless-browser cdp mcp browser-automation web-fetch
+U[3]:
+  Inspect Lightpanda host fit or an existing binary without executing it
+  Select a release, plan installation, or troubleshoot Lightpanda CLI, CDP or MCP
+  Assess telemetry, network exposure, browser compatibility or agent-provider boundaries
+S[5]{n,action}:
+  1,Choose the intended artifact and version; establish OS; CPU; Linux libc and trust requirements. Resolve SKILL_
+  2,Before each distinct effect get explicit approval: binary/package download and installation; executing a binar
+  3,Set LIGHTPANDA_DISABLE_TELEMETRY=true on every Lightpanda process; including the first version; help; MCP; age
+  4,Choose fetch; CDP; MCP or agent mode in the runtime reference. Bind servers to loopback; protect the endpoint;
+  5,Report the exact version and evidence actually checked; approval boundaries; failures; and remaining compatibi
+R[1]:
+  Follow repository conventions and verify changes

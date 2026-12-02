@@ -1,0 +1,13 @@
+N:deep-agents-memory
+D:INVOKE THIS SKILL when your Deep Agent needs memory, persistence, or filesystem access. Covers StateBackend (ephemeral), StoreBackend (persistent), FilesystemMiddleware, and CompositeBackend for routing.
+G:deep-agents-memory ai-agents agent-frameworks langchain-skills deep-agents deep agents memory
+U[4]:
+  Backend type and configuration
+  Routing rules for CompositeBackend
+  Root directory for FilesystemBackend
+  Human-in-the-loop for file operations
+S[2]{n,action}:
+  1,What Agents CAN Configure
+  2,What Agents CANNOT Configure
+R[1]:
+  Follow repository conventions and verify changes

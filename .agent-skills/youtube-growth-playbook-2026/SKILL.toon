@@ -1,0 +1,15 @@
+N:youtube-growth-playbook-2026
+D:Turn YouTube growth advice videos into an evidence-checked, executable 90-day channel operating plan. Use when the user asks how to grow a small YouTube channel, how to survive the early no-views phase, how to design tit
+G:youtube-growth-playbook-2026 business marketing youtube channel-growth packaging ab-test algorithm-myths retention growth playbook
+U[3]:
+  유튜브 채널 성장 전략·초기 정체(죽음의 계곡) 대응을 요청받았을 때
+  제목·썸네일·니치·업로드 빈도에 대한 실행 계획이 필요할 때
+  성장 조언 영상/글의 주장을 사실 검증해야 할 때
+S[5]{n,action}:
+  1,YouTube Growth Playbook 2026
+  2,When to use this skill
+  3,When not to use this skill
+  4,Instructions
+  5,1. 진단 (Day 0)
+R[1]:
+  Follow repository conventions and verify changes

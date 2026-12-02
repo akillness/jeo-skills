@@ -1,0 +1,11 @@
+N:filmcraft
+D:Operate the FilmCraft open-source Rust video editor through its installed filmcraft-cli headless CLI/MCP server or desktop loopback control bridge: inspect projects and sequences, import media, run undoable commands, ren
+G:filmcraft creative-media video video-editing non-linear-editor rust cli mcp control-bridge media-automation
+U[2]:
+  The user names FilmCraft, filmcraft-cli, .fcproj, the FilmCraft MCP server, or its control channel
+  The task is local timeline editing, project/sequence inspection, media import, preview rendering, export, or F
+S[2]{n,action}:
+  1,Choose a backend. Use headless CLI/MCP with filmcraft-cli --demo; --project /abs/project.fcproj; or an empty s
+  2,Respect truth boundaries. Do not claim a filmcraft doctor; remote service; folder-confinement flag; or product
+R[1]:
+  Follow repository conventions and verify changes

@@ -1,0 +1,16 @@
+N:vercel-agent-ui
+D:A library of behaviors, headless primitives, and agent-driven design patterns for AI agents building generative user interfaces using vercel-labs/ui.
+G:vercel-agent-ui web frontend vercel-ui generative-ui agent-behaviors react nextjs ai-sdk headless-primitives
+U[3]:
+  A comment that says why, in three lines at most: a browser bug and the browser, an APG rule, a trade-off, a li
+  The word "primitive", and parentheses that hold code names, like "the trigger (MenuTrigger)"
+  JSDoc on every public field and export. Make it say more; don't delete it
+S[6]{n,action}:
+  1,List what you'll change; by file; before touching anything
+  2,Make the changes
+  3,Run pnpm lint; pnpm format; pnpm typecheck and the unit tests for the packages you touched. Check exit codes
+  4,Delete each comment left in the diff and reread the code. If it still reads right; leave it deleted
+  5,Read the diff once more. Revert any change that doesn't make the code easier to read
+  6,If one pattern showed up in three or more files; propose a lint rule for it in scripts/check-code.mjs or scrip
+R[1]:
+  Follow repository conventions and verify changes

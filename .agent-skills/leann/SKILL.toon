@@ -1,0 +1,16 @@
+N:leann
+D:Operate StarTrail-org/LEANN for local document indexing and semantic retrieval: inspect a checkout, configure embeddings/backends, build or incrementally update an index, search it, or troubleshoot index behavior. Use wh
+G:leann cli-tools search-cli vector-search graph-index document-indexing semantic-search
+U[4]:
+  Identify the exact checkout and pin. From the jeo-skills repository root, run python3 .agent-skills/leann/scri
+  Keep the system model straight. LEANN is a vector index that uses graph-based selective recomputation to reduc
+  Plan local indexing before running it. Confirm source paths, file types/exclusions, index directory, chosen ba
+  Get approval before effects. Ask before installing packages or downloading models; ingesting private, regulate
+S[5]{n,action}:
+  1,Identify the exact checkout and pin. From the jeo-skills repository root; run python3 .agent-skills/leann/scri
+  2,Keep the system model straight. LEANN is a vector index that uses graph-based selective recomputation to reduc
+  3,Plan local indexing before running it. Confirm source paths; file types/exclusions; index directory; chosen ba
+  4,Get approval before effects. Ask before installing packages or downloading models; ingesting private; regulate
+  5,Use the pinned CLI and verify the result. After approval; check the checkout's own leann --help and leann <com
+R[1]:
+  Follow repository conventions and verify changes

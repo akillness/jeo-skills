@@ -1,0 +1,16 @@
+N:monetization-strategy
+D:Brainstorm 3-5 monetization strategies with audience fit, risks, and validation experiments. Use when exploring revenue models, evaluating pricing strategies, or deciding how to monetize a product.
+G:monetization-strategy business pm-strategy pm-skills product-management monetization strategy
+U[3]:
+  Name: monetization-strategy
+  Description: Brainstorm 3-5 monetization strategies with audience fit, risks, and validation experiments. Use 
+  Triggers: monetization strategy, revenue model, pricing strategy, how to monetize, make money
+S[6]{n,action}:
+  1,Brainstorm 3-5 distinct monetization strategies (avoid repeating similar models)
+  2,For each strategy
+  3,Describe how it works specifically for this product
+  4,Assess fit with target customer and willingness to pay
+  5,Outline key risks and challenges
+  6,Estimate unit economics (CAC; LTV; timeline)
+R[1]:
+  Follow repository conventions and verify changes

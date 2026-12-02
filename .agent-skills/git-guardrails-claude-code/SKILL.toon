@@ -1,0 +1,11 @@
+N:git-guardrails-claude-code
+D:Set up Claude Code hooks to block dangerous git commands (push, reset --hard, clean, branch -D, etc.) before they execute. Use when user wants to prevent destructive git operations, add git safety hooks, or block git pus
+G:git-guardrails-claude-code utilities git git-safety claude-code-hooks pretooluse destructive-commands guardrails
+U[2]:
+  Set up Claude Code hooks to block dangerous git commands (push, reset --hard, clean, branch -D, etc.) before t
+  Use when user wants to prevent destructive git operations, add git safety hooks, or block git push/reset in Cl
+S[2]{n,action}:
+  1,Project: <project-root>/hooks/block-dangerous-git.sh
+  2,Global: <user-hooks-dir>/block-dangerous-git.sh
+R[1]:
+  Follow repository conventions and verify changes

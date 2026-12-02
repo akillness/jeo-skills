@@ -559,6 +559,75 @@ class HostContextUnitAndIntegrationTests(unittest.TestCase):
             self.assertTrue((home / ".jeo" / "hooks.json").is_file())
             self.assertTrue((home / ".config" / "opencode" / "opencode.json").is_file())
 
+    def test_ingest_prompt_and_output_filter_noise_and_bound_index(self) -> None:
+        ingest_mod = load_module(HOOKS / "ingest-prompt.py", "ingest_prompt_test")
+        output_mod = load_module(HOOKS / "ingest-output.py", "ingest_output_test")
+        for noisy in (
+            "Complete the assignment below thoroughly\n...",
+            "[Planner subagent] plan this",
+            "[Architect subagent] design this",
+            "[Executor subagent] run this",
+            "[Critic subagent] review this",
+            "[jeo /orch] step 1",
+            "Your last reply was not a valid tool call.",
+            "You modified files this turn.",
+            '{"tool": "bash", "arguments": {}}',
+            "UNVERIFIED - the completion gate failed",
+        ):
+            self.assertTrue(ingest_mod.is_noise_or_delegation_prompt(noisy), f"Expected noise: {noisy!r}")
+        self.assertFalse(ingest_mod.is_noise_or_delegation_prompt("Explain how ctx checkpoint works"))
+
+        with tempfile.TemporaryDirectory() as td:
+            vault = Path(td)
+            env = clean_env(Path(td), LLM_WIKI_VAULT=str(vault))
+            proc = subprocess.run(
+                [sys.executable, str(HOOKS / "ingest-prompt.py")],
+                input=json.dumps({"prompt": "Complete the assignment below thoroughly\nDo X", "session_id": "s1"}),
+                text=True,
+                capture_output=True,
+                env=env,
+            )
+            self.assertEqual(proc.returncode, 0)
+            self.assertFalse((vault / "raw" / "sources").exists())
+
+            for noisy_out in ("tool_use", '{"tool": "read", "arguments": {}}'):
+                proc_out = subprocess.run(
+                    [sys.executable, str(HOOKS / "ingest-output.py")],
+                    input=json.dumps({"output": noisy_out, "session_id": "s1"}),
+                    text=True,
+                    capture_output=True,
+                    env=env,
+                )
+                self.assertEqual(proc_out.returncode, 0)
+            self.assertFalse((vault / "raw" / "sources" / "outputs").exists())
+
+            (vault / "wiki").mkdir(parents=True)
+            bullets = [f"- [[wiki/queries/q-{i:03d}]] - Q{i}" for i in range(85)]
+            index_md = vault / "index.md"
+            index_md.write_text(
+                "# Index\n\n## Synthesis\n- [[wiki/concepts/core]] - Keep\n\n"
+                "<!-- ctx:auto:START -->\n"
+                + "\n".join(bullets)
+                + "\n<!-- ctx:auto:END -->\n",
+                encoding="utf-8",
+            )
+            compacted = ingest_mod._compact_index_auto_bullets(index_md.read_text(encoding="utf-8"), vault)
+            kept = [ln for ln in compacted.splitlines() if ln.startswith("- [[wiki/queries/")]
+            self.assertEqual(len(kept), 80)
+            self.assertIn("q-005", kept[0])
+            self.assertIn("q-084", kept[-1])
+            arch = (vault / "wiki" / "archive" / "auto-index.md").read_text(encoding="utf-8")
+            self.assertIn("q-000", arch)
+            self.assertIn("q-004", arch)
+
+            output_mod.insert_marker_line(index_md, "REPORTS", "- [[wiki/reports/r-new]] - New Report")
+            after_text = index_md.read_text(encoding="utf-8")
+            self.assertIn("- [[wiki/concepts/core]] - Keep", after_text)
+            out_kept = [ln for ln in after_text.splitlines() if ln.startswith("- [[wiki/queries/") or ln.startswith("- [[wiki/reports/")]
+            self.assertEqual(len(out_kept), 80)
+            self.assertIn("q-006", out_kept[0])
+            self.assertIn("r-new", out_kept[-1])
+
 
 if __name__ == "__main__":
     unittest.main()

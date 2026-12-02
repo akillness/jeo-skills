@@ -1,0 +1,17 @@
+N:user-segmentation
+D:Segment users from feedback data based on behavior, JTBD, and needs. Identifies at least 3 distinct user segments. Use when segmenting a user base, analyzing diverse user feedback, or building a segmentation model.
+G:user-segmentation business pm-market-research pm-skills product-management user segmentation
+U[4]:
+  Data Preparation: Read and organize all provided user feedback and data
+  Behavior Extraction: Identify key behavioral patterns, usage modes, and user journeys
+  Needs Analysis: Map jobs-to-be-done, desired outcomes, and pain points for each user
+  Clustering: Group users into distinct segments based on behavior and needs similarity
+S[6]{n,action}:
+  1,Data Preparation: Read and organize all provided user feedback and data
+  2,Behavior Extraction: Identify key behavioral patterns; usage modes; and user journeys
+  3,Needs Analysis: Map jobs-to-be-done; desired outcomes; and pain points for each user
+  4,Clustering: Group users into distinct segments based on behavior and needs similarity
+  5,Validation: Ensure segments are coherent; non-overlapping; and actionable
+  6,Characterization: Develop rich profiles for each segment with representative quotes
+R[1]:
+  Follow repository conventions and verify changes

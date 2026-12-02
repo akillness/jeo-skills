@@ -1,0 +1,16 @@
+N:unimate
+D:Unified text-to-motion generation model supporting arbitrary skeletal topologies (humanoids, quadrupeds, birds, dragons) with custom GLB/FBX support.
+G:unimate game animation text-to-motion arbitrary-skeleton quadruped glb fbx
+U[4]:
+  [2026-10-05] Bring your own rig: rig_preprocess turns any rigged GLB / glTF / FBX, animated or not, into an as
+  [2026-09-27] Preview checkpoints are released at HuggingFace; new checkpoints will be synced there. 📦
+  [2026-09-06] The training and inference code is released. 🚀
+  [2026-08-30] The UniML3D dataset and its data-processing pipeline are released. 🚀
+S[5]{n,action}:
+  1,🔥 News
+  2,🛠️ Environment Setup
+  3,📊 Dataset & Data Processing
+  4,🏋️ Training
+  5,📌 Note
+R[1]:
+  Follow repository conventions and verify changes

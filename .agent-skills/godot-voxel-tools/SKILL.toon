@@ -1,0 +1,16 @@
+N:godot-voxel-tools
+D:Operate Zylann/godot_voxel Voxel Tools for Godot: choose module versus GDExtension, plan matching builds and export templates, configure terrain, and diagnose streaming or C# integration. Use when the user names Voxel To
+G:godot-voxel-tools game client godot voxel terrain gdextension
+U[4]:
+  edition-fit: compare module/template coupling with extension deployment. Extension omits FastNoise2; GPU compu
+  module-build-export: prepare matching Godot source first, then place module at exactly godot/modules/voxel and
+  extension-build-export: inspect chosen godot-cpp API and set GODOT_CPP_PATH rather than using SConstruct's dev
+  terrain-setup: blocky recipe uses VoxelTerrain, VoxelGeneratorNoise2D channel TYPE, VoxelMesherBlocky and Voxe
+S[5]{n,action}:
+  1,When to use this skill
+  2,Instructions
+  3,1. Freeze edition; revision and target
+  4,2. Run the installed offline helper only within its scope
+  5,3. Follow one branch and require its completion evidence
+R[1]:
+  Follow repository conventions and verify changes

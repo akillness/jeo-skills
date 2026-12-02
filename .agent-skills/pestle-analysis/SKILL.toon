@@ -1,0 +1,16 @@
+N:pestle-analysis
+D:Perform a PESTLE analysis covering Political, Economic, Social, Technological, Legal, and Environmental factors. Use when assessing the macro environment, doing strategic planning, or evaluating external factors affectin
+G:pestle-analysis business pm-strategy pm-skills product-management pestle analysis
+U[3]:
+  Name: pestle-analysis
+  Description: Perform a PESTLE analysis covering Political, Economic, Social, Technological, Legal, and Environ
+  Triggers: PESTLE analysis, macro environment, market environment, external factors analysis
+S[6]{n,action}:
+  1,For each PESTLE category; identify 3-5 relevant factors
+  2,Assess impact on product/business (High; Medium; Low)
+  3,Assess probability or likelihood (High; Medium; Low)
+  4,Prioritize factors by impact x probability
+  5,Develop strategic responses
+  6,Which factors are opportunities to leverage?
+R[1]:
+  Follow repository conventions and verify changes

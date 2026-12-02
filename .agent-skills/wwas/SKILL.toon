@@ -1,0 +1,17 @@
+N:wwas
+D:Create product backlog items in Why-What-Acceptance format — independent, valuable, testable items with strategic context. Use when writing structured backlog items, breaking features into work items, or using the WWA fo
+G:wwas business pm-execution pm-skills product-management
+U[4]:
+  $PRODUCT: The product or system name
+  $FEATURE: The new feature or capability
+  $DESIGN: Link to design files (Figma, Miro, etc.)
+  $ASSUMPTIONS: Key assumptions and strategic context
+S[6]{n,action}:
+  1,Define the strategic Why - Connect work to business and team objectives
+  2,Describe the What - Keep descriptions concise; reference designs
+  3,Write Acceptance Criteria - High-level; not detailed specifications
+  4,Ensure independence - Items can be developed in any order
+  5,Keep items negotiable - Invite team conversation; not constraints
+  6,Make items valuable - Each delivers measurable user or business value
+R[1]:
+  Follow repository conventions and verify changes

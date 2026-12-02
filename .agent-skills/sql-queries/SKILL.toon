@@ -1,0 +1,13 @@
+N:sql-queries
+D:Generate SQL queries from natural language descriptions. Supports BigQuery, PostgreSQL, MySQL, and other dialects. Reads database schemas from uploaded diagrams or documentation. Use when writing SQL, building data repor
+G:sql-queries business pm-analytics pm-skills product-management sql queries
+U[3]:
+  If you provide a schema file (SQL, documentation, or diagram description), I will read and analyze it
+  Extract table names, column definitions, data types, and relationships
+  Identify primary keys, foreign keys, and indexing strategies
+S[3]{n,action}:
+  1,If you provide a schema file (SQL; documentation; or diagram description); I will read and analyze it
+  2,Extract table names; column definitions; data types; and relationships
+  3,Identify primary keys; foreign keys; and indexing strategies
+R[1]:
+  Follow repository conventions and verify changes

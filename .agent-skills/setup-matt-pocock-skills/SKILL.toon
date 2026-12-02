@@ -1,0 +1,17 @@
+N:setup-matt-pocock-skills
+D:Configure this repo for the engineering skills: set up its issue tracker, triage label vocabulary, and domain doc layout. Run once before first use of the other engineering skills. Use when this repo has not yet been con
+G:setup-matt-pocock-skills ai-agents orchestration repo-configuration issue-tracker triage-labels domain-docs one-time-setup
+U[4]:
+  Configure this repo for the engineering skills: set up its issue tracker, triage label vocabulary, and domain 
+  Run once before first use of the other engineering skills
+  Use when this repo has not yet been configured for the suite
+  Triggers on: setup-matt-pocock-skills, configure the issue tracker, set up triage labels
+S[6]{n,action}:
+  1,git remote -v and .git/config: is this a GitHub repo? Which one?
+  2,AGENTS.md and CLAUDE.md at the repo root: does either exist? Is there already an ## Agent skills section in ei
+  3,CONTEXT.md and CONTEXT-MAP.md at the repo root
+  4,docs/adr/ and any src/*/docs/adr/ directories
+  5,docs/agents/: does this skill's prior output already exist?
+  6,.scratch/: a sign that a local-markdown issue tracker convention is already in use
+R[1]:
+  Follow repository conventions and verify changes

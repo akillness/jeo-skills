@@ -1,0 +1,17 @@
+N:fastnoise2
+D:Operate Auburn/FastNoise2 for pinned C++ or C API integration, FastSIMD node graphs, encoded tree loading, deterministic batch noise, or the optional FastNoise2 Node Editor. Use when the request names FastNoise2, its Fas
+G:fastnoise2 game tooling noise procedural simd generation
+U[4]:
+  Inspect, integrate or troubleshoot the named Auburn/FastNoise2 library, its C API or pinned FastSIMD dependenc
+  Build and evaluate FastNoise2 node trees, load encoded configurations or diagnose SIMD/determinism/threading b
+  Plan the optional FastNoise2 Node Editor build, serialization workflow or shared-memory IPC integration
+  Route FastNoise Lite, standalone GLSL noise, generic terrain meshing and unrelated noise libraries elsewhere. 
+S[6]{n,action}:
+  1,Inspect target toolchain/ABI; compiler; static/shared choice and existing package. Configure a disposable; app
+  2,Integrate source using add_subdirectory and target_link_libraries(... FastNoise); use #include <FastNoise/Fast
+  3,For installed packages inspect the exported config/targets. Current source installs package FastNoise2 and nam
+  4,On Windows discuss upstream's MSVC SIMD correctness warning and ClangCL recommendation. Changing the compiler 
+  5,After authorized build; verify one batch fixture; allocation capacity and static/shared deployment. Compiler s
+  6,Read selected-pin headers and the architecture guide. Construct nodes with FastNoise::New<T>(); required gener
+R[1]:
+  Follow repository conventions and verify changes

@@ -1,0 +1,16 @@
+N:multi-agent-eval-harness
+D:Role-level metrics, coordination-failure tests, and transcript grading for multi-agent systems. Use when single-agent eval misses bugs that only appear when agents collaborate — handoff drops, role drift, blame loops, de
+G:multi-agent-eval-harness ai-agents evaluation oh-my-gods agent-engineering multi agent eval harness
+U[4]:
+  ≥2 agents collaborating (orchestrator + workers, peer agents, A2A)
+  Bugs that only appear in production multi-agent runs
+  Need to compare orchestration patterns (hierarchical vs peer vs blackboard)
+  A2A protocol integration (see a2a-protocol)
+S[5]{n,action}:
+  1,Multi-Agent Eval Harness
+  2,Overview
+  3,When to use
+  4,What to measure
+  5,Coordination-failure test suite
+R[1]:
+  Follow repository conventions and verify changes

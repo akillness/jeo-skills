@@ -1,0 +1,17 @@
+N:brainstorm-experiments-new
+D:Design lean startup experiments (pretotypes) for a new product. Creates XYZ hypotheses and suggests low-effort validation methods like landing pages, explainer videos, and pre-orders. Use when validating a new product id
+G:brainstorm-experiments-new business pm-discovery pm-skills product-management brainstorm experiments
+U[4]:
+  Create an XYZ Hypothesis in the form: "At least X% of Y will do Z"
+  X%: The percentage of the target market expected to engage
+  Y: The specific target market (e.g., "mid-size luxury sedan buyers")
+  Z: How they will engage with the product
+S[6]{n,action}:
+  1,Create an XYZ Hypothesis in the form: "At least X% of Y will do Z"
+  2,X%: The percentage of the target market expected to engage
+  3,Y: The specific target market (e.g.; "mid-size luxury sedan buyers")
+  4,Z: How they will engage with the product
+  5,Suggest 2-3 pretotype experiments to test the hypothesis with minimal effort. Consider
+  6,Landing Page: Test interest by measuring sign-ups or clicks
+R[1]:
+  Follow repository conventions and verify changes

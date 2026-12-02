@@ -1,0 +1,14 @@
+N:diagnosing-bugs
+D:Diagnosis loop for hard bugs and performance regressions. Use when the user says "diagnose"/"debug this", or reports something broken/throwing/failing/slow.
+G:diagnosing-bugs engineering code-quality debugging diagnosis-loop performance-regression hitl-loop feedback-loop
+U[2]:
+  Diagnosis loop for hard bugs and performance regressions
+  Use when the user says "diagnose"/"debug this", or reports something broken/throwing/failing/slow
+S[5]{n,action}:
+  1,Diagnosing Bugs
+  2,When to use this skill
+  3,Instructions
+  4,Diagnosing Bugs
+  5,Redact
+R[1]:
+  Follow repository conventions and verify changes

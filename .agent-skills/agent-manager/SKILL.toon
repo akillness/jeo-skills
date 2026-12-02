@@ -1,0 +1,15 @@
+N:agent-manager
+D:tmux + Python agent lifecycle manager — start, stop, monitor, and assign tasks to AI agents running in tmux sessions. Use when managing multiple AI agents without a server, scheduling agent jobs via cron, monitoring agen
+G:agent-manager ai-agents orchestration oh-my-gods agent-engineering agent-management tmux python lifecycle scheduling heartbeat agent
+U[5]:
+  Starting/stopping/monitoring AI agents in tmux sessions
+  Scheduling agent tasks via cron (daily standups, code reviews, nightly tests)
+  Sending heartbeat check-ins to running agents
+  Assigning tasks to agents from files or stdin
+  Managing agents defined in agents/EMP_*.md YAML frontmatter files
+S[3]{n,action}:
+  1,Use agent-manager when the user wants lightweight local agent orchestration with tmux and Python instead of a 
+  2,Keep the answer centered on lifecycle management: start; stop; status; monitoring; task assignment; schedules;
+  3,If the request is only about one in-process subagent run with no persistent sessions; route to the native orch
+R[1]:
+  Follow repository conventions and verify changes

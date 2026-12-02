@@ -1,0 +1,17 @@
+N:brainstorm-ideas-existing
+D:Brainstorm product ideas for an existing product using multi-perspective ideation from PM, Designer, and Engineer viewpoints. Use when generating new feature ideas, brainstorming solutions for an identified opportunity, 
+G:brainstorm-ideas-existing business pm-discovery pm-skills product-management brainstorm ideas
+U[4]:
+  Understand the opportunity: Confirm the product, objective, market segment, and desired outcomes. Ask for clar
+  Ideate from three perspectives — generate 5 ideas each from
+  Product Manager: Focus on business value, strategic alignment, and customer impact
+  Product Designer: Focus on user experience, usability, and delight
+S[6]{n,action}:
+  1,Understand the opportunity: Confirm the product; objective; market segment; and desired outcomes. Ask for clar
+  2,Ideate from three perspectives — generate 5 ideas each from
+  3,Product Manager: Focus on business value; strategic alignment; and customer impact
+  4,Product Designer: Focus on user experience; usability; and delight
+  5,Software Engineer: Focus on technical possibilities; data leverage; and scalable solutions
+  6,Prioritize the top 5 ideas across all perspectives based on
+R[1]:
+  Follow repository conventions and verify changes

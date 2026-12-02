@@ -1,0 +1,12 @@
+N:research
+D:Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a
+G:research web-research primary-sources background-agent citation docs-research findings-file
+U[2]:
+  Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the r
+  Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a back
+S[3]{n,action}:
+  1,Investigate the question against primary sources (official docs; source code; specs; first-party APIs); not a 
+  2,Write the findings to a single Markdown file; citing each claim's source
+  3,Save it where the repo already keeps such notes; match the existing convention; and if there is none; put it s
+R[1]:
+  Follow repository conventions and verify changes

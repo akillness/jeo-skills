@@ -1,0 +1,16 @@
+N:value-proposition
+D:Design a detailed value proposition using a 6-part JTBD template — Who, Why, What before, How, What after, Alternatives. Use when creating a value proposition, analyzing customer value delivery, or articulating why custo
+G:value-proposition business pm-strategy pm-skills product-management value proposition
+U[3]:
+  Name: value-proposition
+  Description: Generate a detailed value proposition using a 6-part template with JTBD framing. Includes practic
+  Triggers: value proposition, value prop, customer value, JTBD value, value map
+S[6]{n,action}:
+  1,Identify and profile the target customer segment
+  2,Define the core problem and JTBD
+  3,Describe the current state and friction points
+  4,Articulate how the product solves the problem
+  5,Envision the improved outcome
+  6,Compare against competitive alternatives
+R[1]:
+  Follow repository conventions and verify changes

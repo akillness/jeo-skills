@@ -1,0 +1,17 @@
+N:harness2
+D:Operate google-research/harness2 (Harness²), the Apache-2.0 framework for recursive agent harnessing: refine the prompts, guardrails, memory, tool guidance, subagents, skills, scripts, and plugins around a fixed model th
+G:harness2 ai-agents evaluation recursive-harnessing propose-probe-compose agent-harness agent-team benchmark opencode codex
+U[4]:
+  Run the offline gate first. From the repository root
+  Pick one mode and load references/upstream.md for its commands
+  Demo only when the mode needs upstream code. For demo or before a first benchmark
+  Gate every benchmark side effect. Get explicit approval before harness2-setup (pinned
+S[6]{n,action}:
+  1,Run the offline gate first. From the repository root
+  2,Pick one mode and load references/upstream.md for its commands
+  3,Demo only when the mode needs upstream code. For demo or before a first benchmark
+  4,Gate every benchmark side effect. Get explicit approval before harness2-setup (pinned
+  5,Isolate the executor. Codex runs with its sandbox disabled and executors have open network
+  6,Keep run identity fixed. Judge and report with the same --bench; --subset
+R[1]:
+  Follow repository conventions and verify changes

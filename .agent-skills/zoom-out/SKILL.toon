@@ -1,0 +1,14 @@
+N:zoom-out
+D:Get higher-level architectural perspective: maps modules, callers, dependencies using domain vocabulary
+G:zoom-out engineering architecture navigation context modules codebase-understanding orientation
+U[3]:
+  Navigating unfamiliar code and needing to understand how it connects to the larger system
+  Before making changes to understand the blast radius
+  When you need a module map before diving into implementation
+S[4]{n,action}:
+  1,Identify the task trigger and expected output
+  2,Follow the workflow steps in this skill from top to bottom
+  3,Validate outputs before moving to the next step
+  4,Capture blockers and fallback path if any step fails
+R[1]:
+  Follow repository conventions and verify changes

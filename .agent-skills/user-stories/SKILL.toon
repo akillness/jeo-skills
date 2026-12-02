@@ -1,0 +1,17 @@
+N:user-stories
+D:Create user stories following the 3 C's (Card, Conversation, Confirmation) and INVEST criteria with descriptions, design links, and acceptance criteria. Use when writing user stories, breaking down features into backlog 
+G:user-stories business pm-execution pm-skills product-management user stories
+U[4]:
+  $PRODUCT: The product or system name
+  $FEATURE: The new feature to break into stories
+  $DESIGN: Link to design files (Figma, Miro, etc.)
+  $ASSUMPTIONS: Key assumptions or context
+S[6]{n,action}:
+  1,Analyze the feature based on provided design and context
+  2,Identify user roles and distinct user journeys
+  3,Apply 3 C's framework
+  4,Card: Simple title and one-liner
+  5,Conversation: Detailed discussion of intent
+  6,Confirmation: Clear acceptance criteria
+R[1]:
+  Follow repository conventions and verify changes

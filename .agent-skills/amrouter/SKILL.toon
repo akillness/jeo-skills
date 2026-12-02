@@ -1,0 +1,13 @@
+N:amrouter
+D:Self-hosted AI gateway with one OpenAI-compatible endpoint for multi-provider LLM, embedding, image, and audio routing, automatic fallback, load balancing, and cost optimization.
+G:amrouter web backend ai-gateway multi-provider openai-compatible auto-fallback load-balancing cost-optimization cloudflare-workers-ai
+U[3]:
+  Official Site: https://github.com/ahwanulm/AMRouter
+  Documentation: https://github.com/ahwanulm/AMRouter/tree/main/docs
+  Features: Multi-provider routing, auto-fallback, Cloudflare Workers AI, OpenAI-compatible REST API
+S[3]{n,action}:
+  1,Node.js 20+
+  2,Python 3.10+ (for automation features)
+  3,Chromium (for Playwright automation; optional)
+R[1]:
+  Follow repository conventions and verify changes

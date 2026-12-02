@@ -1,0 +1,16 @@
+N:to-tickets
+D:Break a plan, spec, or the current conversation into a set of tracer-bullet tickets, each declaring its blocking edges, published to the configured tracker (edges as text in one file per ticket locally, or native blockin
+G:to-tickets ai-agents planning-review tracer-bullets vertical-slices wide-refactor blocking-edges issue-tracker
+U[3]:
+  Break a plan, spec, or the current conversation into a set of tracer-bullet tickets, each declaring its blocki
+  Use when a plan or spec should become executable work items
+  Triggers on: to-tickets, to-issues, to-plan, break this into tickets
+S[6]{n,action}:
+  1,Each slice cuts a narrow but COMPLETE path through every layer (schema; API; UI; tests): vertical; NOT a horiz
+  2,A completed slice is demoable or verifiable on its own
+  3,Each slice is sized to fit in a single fresh context window
+  4,Any prefactoring should be done first
+  5,Expand: add the new form beside the old so nothing breaks
+  6,Migrate: update call sites in batches sized by blast radius (per package; per directory); each batch its own t
+R[1]:
+  Follow repository conventions and verify changes

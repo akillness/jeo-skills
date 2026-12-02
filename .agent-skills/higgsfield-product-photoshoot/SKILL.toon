@@ -1,0 +1,14 @@
+N:higgsfield-product-photoshoot
+D:Generate brand-quality product images through Higgsfield product-photoshoot prompt enhancement on GPT Image 2 / gpt_image_2. Entry point for professional brand/product visuals. Use when: "product photo", "studio shot", "
+G:higgsfield-product-photoshoot creative-media image higgsfield higgsfield-cli product photoshoot
+U[2]:
+  If higgsfield is not on $PATH, ask the user to install it after inspecting the official installer script from 
+  If higgsfield account status fails with Session expired / Not authenticated, ask the user to run higgsfield au
+S[2]{n,action}:
+  1,If higgsfield is not on $PATH; ask the user to install it after inspecting the official installer script from 
+  2,If higgsfield account status fails with Session expired / Not authenticated; ask the user to run higgsfield au
+R[4]:
+  Be concise. Print only image URLs in the final reply
+  Detect language, respond in it. Mode names and CLI flags stay English
+  Ask at most 4 short questions before submitting. Use labeled options, never open-ended
+  Skip questions whose answer is obvious from context (uploaded image, prior turn, brand memory)

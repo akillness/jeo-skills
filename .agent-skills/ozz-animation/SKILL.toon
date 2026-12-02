@@ -1,0 +1,16 @@
+N:ozz-animation
+D:Operate guillaumeblanc/ozz-animation for pinned-source preflight, glTF or FBX-to-ozz conversion, CMake/runtime integration, animation-job debugging, and format migration. Use when the request names ozz-animation, gltf2oz
+G:ozz-animation game animation skeleton skinning cpp
+U[4]:
+  With local Python already available, run the bundled helper from the consuming repository root
+  If the user supplies an absolute non-symlink source directory, append --repo followed by that approved path. T
+  Inspect the actual CMakeLists.txt and compiler settings before configuring. Baseline requires CMake 3.30 and d
+  Done means a selected-file report with explicit gaps. runtime_verified=false, whole_revision_verified=false an
+S[5]{n,action}:
+  1,When to use this skill
+  2,Instructions
+  3,1. Freeze authority and select one mode
+  4,2. Source-preflight: inventory before execution
+  5,3. Import-convert: select a dependency and rights boundary
+R[1]:
+  Follow repository conventions and verify changes

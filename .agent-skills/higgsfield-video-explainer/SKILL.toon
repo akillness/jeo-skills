@@ -1,0 +1,18 @@
+N:higgsfield-video-explainer
+D:Build a complete non-photoreal narrated explainer or story video from ordered 10-second blocks: one narrator, one universal style key, one Seed Audio take and one Gemini Omni clip per block, then server-side assembly wit
+G:higgsfield-video-explainer creative-media video higgsfield higgsfield-cli explainer
+U[3]:
+  If higgsfield is unavailable, ask the user to install it after inspecting the official installer script from h
+  If higgsfield account status fails, ask the user to run higgsfield auth login, then wait
+  Inspect the live contracts before the first submission
+S[5]{n,action}:
+  1,Higgsfield Video Explainer
+  2,MCP-to-CLI mapping
+  3,Bootstrap
+  4,Phase 0 — ask first
+  5,Turn 1 — style only
+R[4]:
+  Keep every visual strictly non-photorealistic. Repeat the same STYLE descriptor and non-realism negatives in e
+  Keep all spoken words out of video generation. Clip audio is ambient sound or music only; no dialogue, lip-syn
+  Use exactly one narration take and one clip per labeled block. Block N audio always maps to Block N video
+  Attach the same style-key image to every clip

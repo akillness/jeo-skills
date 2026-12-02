@@ -1,0 +1,15 @@
+N:pg-jev
+D:Operate realZachi/pg-jev, the jev PostgreSQL extension for plain-language row predicates, probabilities, choices, and scores backed by TypeSafe Jev. Use when a user mentions pg-jev, pgjev, CREATE EXTENSION jev, jev(), je
+G:pg-jev web data pgjev postgresql extension plpython3u typesafe jev natural-language-sql database-operator
+U[3]:
+  Name the target server/database, PostgreSQL major, installed extension version
+  Run the helper before live work; it opens no PostgreSQL/provider session
+  Treat CREATE/ALTER EXTENSION, package/PGXN/Docker installation, role/database
+S[5]{n,action}:
+  1,pg-jev — PostgreSQL Jev extension operator
+  2,When to use this skill
+  3,Instructions
+  4,1. Freeze scope and run the offline audit
+  5,2. Keep the four hard safety boundaries inline
+R[1]:
+  Follow repository conventions and verify changes

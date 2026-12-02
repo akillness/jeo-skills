@@ -1,0 +1,17 @@
+N:typesafe-computer-use
+D:Operate or integrate awlevin/typesafe-computer-use (jev): inspect its deterministic OCR/accessibility and TypeSafe Choice loop, run clicker, clicker-inspect, clicker-bench, dry-run, replay, or fixture workflows, and gate
+G:typesafe-computer-use ai-agents orchestration jev computer-use desktop-automation ocr accessibility typesafe macos windows-experimental browser-cdp
+U[4]:
+  Preflight offline first. Run the local helper; it checks Python >=3.12, uv, static Chrome
+  Classify authority. Dry-run, --image replay, and fixture-only browser loops are evidence
+  Gate egress separately from authority. A desktop classifier step sends goal-derived OCR
+  Require explicit takeover boundaries. Before --act, confirm goal, frontmost app/browser
+S[6]{n,action}:
+  1,Preflight offline first. Run the local helper; it checks Python >=3.12; uv; static Chrome
+  2,Classify authority. Dry-run; --image replay; and fixture-only browser loops are evidence
+  3,Gate egress separately from authority. A desktop classifier step sends goal-derived OCR
+  4,Require explicit takeover boundaries. Before --act; confirm goal; frontmost app/browser
+  5,Apply source guards. Password fields are refused; type_email requires CLICKER_EMAIL
+  6,Report performed state only. Prefer local fixture/replay evidence. For a run; inspect the
+R[1]:
+  Follow repository conventions and verify changes

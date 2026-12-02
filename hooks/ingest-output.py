@@ -117,10 +117,10 @@ VAULT_ROOT = resolve_vault_root()
 STATE_FILE = VAULT_ROOT / ".state" / "ingest-output.json"
 RTK_BIN = os.environ.get("RTK_BIN", "rtk")
 MAX_TITLE = 64
-IGNORE_TITLES = {"", "ok", "okay", "done"}
+IGNORE_TITLES = {"", "ok", "okay", "done", "tool_use"}
 VAULT_LOCK_WAIT = float(os.environ.get("CTX_VAULT_LOCK_WAIT", "1.0"))
 AUTO_END = "<!-- ctx:auto:END -->"
-
+AUTO_INDEX_MAX_BULLETS = 80
 
 def now_utc() -> datetime:
     frozen = os.environ.get("JEO_INGEST_FROZEN_UTC", "").strip()
@@ -313,6 +313,62 @@ def fenced_block(text: str, info: str = "text") -> str:
     return f"{delim}{info}\n{text}\n{delim}"
 
 
+_AUTO_BULLET_RE = re.compile(r"^\s*-\s+\[\[[^\]]+\]\]")
+
+
+def _compact_index_auto_bullets(
+    text: str,
+    vault_root: Path,
+    max_bullets: int = AUTO_INDEX_MAX_BULLETS,
+    max_bytes: int = 32768,
+    min_bullets: int = 20,
+) -> str:
+    """If index.md auto-captured bullets exceed max_bullets or max_bytes, roll oldest to wiki/archive/auto-index.md."""
+    lines = text.split("\n")
+    in_managed = False
+    auto_indices: list[int] = []
+    for i, ln in enumerate(lines):
+        if any(f"<!-- {m}:START -->" in ln for m in ("ctx:auto", "SOURCES", "QUERIES", "REPORTS")):
+            in_managed = True
+            continue
+        if any(f"<!-- {m}:END -->" in ln for m in ("ctx:auto", "SOURCES", "QUERIES", "REPORTS")):
+            in_managed = False
+            continue
+        if in_managed and _AUTO_BULLET_RE.match(ln):
+            auto_indices.append(i)
+
+    drop_list: list[int] = []
+    if len(auto_indices) > max_bullets:
+        overflow_count = len(auto_indices) - max_bullets
+        drop_list.extend(auto_indices[:overflow_count])
+        auto_indices = auto_indices[overflow_count:]
+
+    drop_set = set(drop_list)
+    cur_bytes = sum(len((ln + "\n").encode("utf-8")) for i, ln in enumerate(lines) if i not in drop_set)
+    while cur_bytes > max_bytes and len(auto_indices) > min_bullets:
+        oldest = auto_indices.pop(0)
+        drop_list.append(oldest)
+        drop_set.add(oldest)
+        cur_bytes -= len((lines[oldest] + "\n").encode("utf-8"))
+
+    if not drop_list:
+        return text
+
+    archived_lines = [lines[i] for i in drop_list]
+    archive_path = vault_root / "wiki" / "archive" / "auto-index.md"
+    archive_path.parent.mkdir(parents=True, exist_ok=True)
+    if archive_path.exists():
+        existing = archive_path.read_text(encoding="utf-8")
+        if existing and not existing.endswith("\n"):
+            existing += "\n"
+    else:
+        existing = "# Archived Auto-Index\n\n"
+    atomic_write(archive_path, existing + "\n".join(archived_lines) + "\n")
+
+    kept = [ln for i, ln in enumerate(lines) if i not in drop_set]
+    return "\n".join(kept)
+
+
 def insert_marker_line(file_path: Path, marker: str, line: str) -> None:
     """Insert `line` before `<!-- MARKER:END -->`; else before the ctx:auto END
     marker (so auto bullets stay inside the ctx-managed block); else create the
@@ -327,8 +383,9 @@ def insert_marker_line(file_path: Path, marker: str, line: str) -> None:
         text = text.replace(AUTO_END, f"{line}\n{AUTO_END}", 1)
     else:
         text = text.rstrip() + f"\n\n## {marker.title()}\n<!-- {marker}:START -->\n{line}\n<!-- {marker}:END -->\n"
+    if file_path.name == "index.md":
+        text = _compact_index_auto_bullets(text, file_path.parent)
     atomic_write(file_path, text)
-
 
 def atomic_write(file_path: Path, text: str) -> None:
     tmp = file_path.with_name(f".{file_path.name}.{os.getpid()}.tmp")
@@ -525,9 +582,9 @@ def ingest_output_payload(payload: dict[str, Any]) -> int:
     try:
         session_id = extract_session_id(payload)
         output_text = extract_last_assistant_output(payload)
-        if not output_text or title_for(output_text).lower() in IGNORE_TITLES:
+        stripped = output_text.strip() if output_text else ""
+        if not stripped or stripped.startswith('{"tool":') or title_for(output_text).lower() in IGNORE_TITLES:
             return 0
-        ensure_vault()
         if is_duplicate(session_id, output_text):
             return 0
         write_output_files(output_text, session_id)

@@ -1,0 +1,16 @@
+N:memori
+D:Operate MemoriLabs/Memori, its agent-memory SDKs, cloud/BYODB modes, runtime configuration and SQL storage integration. Use when the task names this exact project or its code. For product-neutral memory architecture deci
+G:memori ai-agents memory agent-memory sql-memory byodb memory-sdk
+U[4]:
+  Confirm the repo/commit against references/source.json. For a checkout, from repo root run python3 .agent-skil
+  Establish language package and actual mode from current config/code: cloud, local/BYODB, selected database and
+  Follow the specific package/runtime path. Distinguish SDK instrumentation from a separate managed cloud accoun
+  Require explicit approval before package installation, cloud/provider connection, conversation upload, paid re
+S[5]{n,action}:
+  1,Confirm the repo/commit against references/source.json. For a checkout; from repo root run python3 .agent-skil
+  2,Establish language package and actual mode from current config/code: cloud; local/BYODB; selected database and
+  3,Follow the specific package/runtime path. Distinguish SDK instrumentation from a separate managed cloud accoun
+  4,Require explicit approval before package installation; cloud/provider connection; conversation upload; paid re
+  5,Report file-level license findings carefully: GitHub API says NOASSERTION; while the root license file is Apac
+R[1]:
+  Follow repository conventions and verify changes

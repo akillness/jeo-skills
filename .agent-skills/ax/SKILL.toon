@@ -1,0 +1,17 @@
+N:ax
+D:AI-era curl for agent web fetching, structure discovery, and deterministic structured extraction with token-budgeted output.
+G:ax web frontend web-scraping web-extraction cli agent-tools structured-data token-efficient
+U[5]:
+  You need an agent to fetch a page and extract structured data
+  You want page discovery (--outline) without dumping raw HTML
+  You're extracting multi-field rows with CSS selectors (--row, --table)
+  You need token-shaped output (capped, with budget control)
+  You're building a repeatable web-scraping agent task
+S[5]{n,action}:
+  1,ax — The AI-Era Curl for Web Scraping & Extraction
+  2,Summary
+  3,When to Use ax
+  4,When NOT to Use ax
+  5,Quick Start
+R[1]:
+  Follow repository conventions and verify changes

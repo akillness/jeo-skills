@@ -1,0 +1,16 @@
+N:artex
+D:AI autonomous penetration testing and offensive security system using BaaRai/ARTEX. Coordinates reconnaissance, API security audits, patch diffing, code auditing, and exploit payload generation across automated security 
+G:artex infrastructure security penetration-testing api-security recon code-audit patch-diff exploit-generation
+U[4]:
+  Running and Debugging Playwright tests references/playwright-tests.md
+  Request mocking references/request-mocking.md
+  Running Playwright code references/running-code.md
+  Browser session management references/session-management.md
+S[5]{n,action}:
+  1,Browser Automation with playwright-cli
+  2,Quick start
+  3,Commands
+  4,Core
+  5,Navigation
+R[1]:
+  Follow repository conventions and verify changes

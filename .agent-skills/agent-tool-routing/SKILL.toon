@@ -1,0 +1,20 @@
+N:agent-tool-routing
+D:Tool registry, capability discovery, schema-first routing, router policies and fallbacks. Use when an agent has more than ~15 tools, multiple MCP servers, or needs dynamic tool selection based on context.
+G:agent-tool-routing ai-agents orchestration oh-my-gods agent-engineering agent tool routing
+U[5]:
+  Agent has 20+ tools and picks the wrong one
+  Multiple MCP servers — too many overlapping tools
+  Tools come and go at runtime (per-tenant, per-permission)
+  Need fallback chains (preferred tool → cheaper tool → cached)
+  Cost: every unused tool description wastes input tokens
+S[5]{n,action}:
+  1,Agent Tool Routing
+  2,Overview
+  3,When to use
+  4,Architecture
+  5,Tool registry
+R[4]:
+  Verb — what action it performs
+  When — what triggers using it
+  Returns — shape of output
+  Side effects — what state changes

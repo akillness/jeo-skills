@@ -1,0 +1,15 @@
+N:pm-skills
+D:AI operating system for product managers — 65 skills, 36 commands across 8 plugins encoding PM frameworks by Teresa Torres, Marty Cagan, Alberto Savoia, and other PM thought leaders. Use when doing product discovery, wri
+G:pm-skills business pm-toolkit product-management product-discovery prd strategy go-to-market user-research analytics agile skills
+U[5]:
+  Writing user stories, PRDs, or product specs from scratch
+  Running product discovery (opportunity mapping, assumption testing)
+  Defining product strategy (north star, vision, OKRs)
+  Planning and executing go-to-market launches
+  Conducting market research and competitive analysis
+S[3]{n,action}:
+  1,Describe your product challenge in natural language; or use a slash command directly
+  2,The skill selects the relevant PM framework (OST; JTBD; Pretotyping; etc.) and guides you through it
+  3,Output is structured and ready to paste into Notion; Jira; or your doc tool of choice
+R[1]:
+  Follow repository conventions and verify changes

@@ -1,0 +1,15 @@
+N:implement
+D:Implement a piece of work based on a spec or set of tickets. Use when an agreed spec or ticket set should now be built. Triggers on: implement, build this spec, work these tickets.
+G:implement engineering code-quality implementation spec-execution ticket-execution tdd-seams commit-flow
+U[3]:
+  Implement a piece of work based on a spec or set of tickets
+  Use when an agreed spec or ticket set should now be built
+  Triggers on: implement, build this spec, work these tickets
+S[5]{n,action}:
+  1,When to use this skill
+  2,Instructions
+  3,Examples
+  4,Best practices
+  5,References
+R[1]:
+  Follow repository conventions and verify changes

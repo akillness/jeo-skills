@@ -1,0 +1,17 @@
+N:outcome-roadmap
+D:Transform an output-focused roadmap into an outcome-focused one that communicates strategic intent. Rewrites initiatives as outcome statements reflecting user and business impacts. Use when shifting to outcome roadmaps, 
+G:outcome-roadmap business pm-execution pm-skills product-management outcome roadmap
+U[4]:
+  Gather Information: If the user provides a current roadmap, read it carefully. If they mention strategy docume
+  Think Step by Step
+  For each initiative, ask: "What outcome are we trying to achieve?"
+  What customer problem are we solving?
+S[6]{n,action}:
+  1,Gather Information: If the user provides a current roadmap; read it carefully. If they mention strategy docume
+  2,Think Step by Step
+  3,For each initiative; ask: "What outcome are we trying to achieve?"
+  4,What customer problem are we solving?
+  5,What business metric will improve?
+  6,How will this impact the customer experience or business?
+R[1]:
+  Follow repository conventions and verify changes

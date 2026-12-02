@@ -1,0 +1,18 @@
+N:craft-anything
+D:Operate storytold/craft-anything, the open-source pure-Rust clean-room software reverse engineering and AI rebuilding engine, its desktop app, craft-anything-cli, and MCP server. Use when a user asks to inspect how shipp
+G:craft-anything cli-tools developer-cli reverse-engineering clean-room rebuild rust cli mcp disassembler decompiler binary-analysis
+U[5]:
+  Shipped executables and libraries (ELF, PE, Mach-O), WebAssembly, Go symbols, or firmware
+  Packaged desktop apps: Electron apps, .asar archives, JavaScript bundles, or .NET assemblies
+  Mobile packages: Android APKs, DEX code, manifests, and packaged resources
+  Live network packet captures, crash dumps, or sqlite/database files
+  Rebuilding software from an existing website, app, or game using a clean-room workflow where an AI coding agen
+S[6]{n,action}:
+  1,Run the offline gate first
+  2,Fit-check the installation and tools
+  3,Rebuild targets deliberately (Study → Build → Check → Ready)
+  4,Target can be a web URL (https://...); an absolute application/file path; or - for a prompt-only build
+  5,Refinement rounds: --rounds 2 (default)
+  6,Coding agents: --backend "Claude Code" (or Copilot; Grok)
+R[1]:
+  Follow repository conventions and verify changes

@@ -1,0 +1,15 @@
+N:design-taste
+D:Operate madebymustafa/design-taste as a selective genre-and-craft reference for a brief-led marketing page or portfolio. Use when the user names Mustafa, madebymustafa/design-taste, its corporate-trust or editorial-minim
+G:design-taste web design ui-design source-pinned
+U[3]:
+  The brief explicitly selects madebymustafa/design-taste or one of its packs
+  A user wants one identity selected from this repository's genre catalog
+  A named pack must be adapted without overriding brand or accessibility needs
+S[5]{n,action}:
+  1,Design Taste
+  2,When to use this skill
+  3,Instructions
+  4,1. State the design read
+  5,2. Select one genre; then only the needed craft
+R[1]:
+  Follow repository conventions and verify changes

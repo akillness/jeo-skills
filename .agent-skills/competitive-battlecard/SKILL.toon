@@ -1,0 +1,16 @@
+N:competitive-battlecard
+D:Create sales-ready competitive battlecards comparing your product against a specific competitor — positioning, feature comparison, objection handling, and win/loss patterns. Use when preparing sales teams, creating compe
+G:competitive-battlecard business pm-go-to-market pm-skills product-management competitive battlecard
+U[3]:
+  Founded, HQ, funding/revenue (if public)
+  Target market and ICP
+  Positioning in one sentence
+S[6]{n,action}:
+  1,Research the competitor (use web search)
+  2,Current product offerings and features
+  3,Pricing tiers and model
+  4,Target market and positioning
+  5,Recent product launches or changes
+  6,Known strengths and weaknesses
+R[1]:
+  Follow repository conventions and verify changes

@@ -1,0 +1,17 @@
+N:jeo-skill
+D:Browse, group, relate, and selectively install the jeo-skills catalog through the lightweight jeo-skill CLI. Use when the user wants skills organized by web, infrastructure, game, creative media, CLI tools, AI/agents, en
+G:jeo-skill cli-tools developer-cli skill-management taxonomy selective-install categories deduplication cli
+U[5]:
+  discover skills by primary category and focused subcategory
+  install only one skill, a curated bundle, or one category slice
+  inspect related or overlapping skills before choosing one
+  avoid a full .agent-skills checkout in an agent runtime
+  verify that the local catalog and the jeo-skill executable are usable
+S[5]{n,action}:
+  1,When to use this skill
+  2,Quick Start
+  3,1. Link the CLI once
+  4,2. Browse and install
+  5,3. Treat overlap as a routing relationship
+R[1]:
+  Follow repository conventions and verify changes

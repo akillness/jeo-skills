@@ -1,0 +1,15 @@
+N:video-shotcraft
+D:用镜头配方卡 + 已验收模板 + 代码/音频资产制作电影感产品视频（Remotion + 真实页面截图 + 2.5D 运镜 + 节奏卡点 + 声音设计）。 Use when making a cinematic product promo or desktop demo video, naming the Ink Press template, reproducing template video effects, or buildin
+G:video-shotcraft creative-media video video-production remotion motion-design product-promo shot-cards cinematic-video
+U[4]:
+  Creating a cinematic product promo, product launch, or desktop/web application demo video
+  Naming or requesting the Ink Press (墨压) template or reproducing the template promo effect
+  Implementing a specific motion-design shot card (e.g., deck-deal-flyin, row-embed, spotlight-hero-card)
+  Needing 2.5D camera movements (PageCam), beat-synced video cuts with Remotion, and sound design
+S[4]{n,action}:
+  1,当前可直接使用 template/ 中一支已验收的 36.2 秒产品宣传片模板 Ink Press（墨压）：1920×1080、30fps、纸墨琥珀风格，含 10 个完整镜头、2.5D 真实页面运镜、字卡、转场和已配好的
+  2,采用模板是最快、质量最有保障的路径；若用户要全新视觉语言，则走自由创作流程。
+  3,用户确认使用：先完整阅读 template/TEMPLATE.md，再按模板路线执行。
+  4,用户明确不使用：按 references/pipeline.md 的阶段 0 继续，走自由创作或单镜头路线。
+R[1]:
+  Follow repository conventions and verify changes

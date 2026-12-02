@@ -1,0 +1,16 @@
+N:ponytail
+D:Lazy senior dev mode for coding work: ship the smallest change that fully solves the task, reuse what the codebase, stdlib, platform or installed dependencies already provide, keep validation, data-loss handling, securit
+G:ponytail engineering code-quality yagni over-engineering minimal-change code-review code-audit tech-debt testing productivity
+U[3]:
+  Any coding task (write, fix, refactor, review, pick a dependency) once the
+  A diff review (/ponytail-review), a whole-repo audit (/ponytail-audit)
+  Not for shorter replies alone (caveman), behavior-preserving restructuring
+S[6]{n,action}:
+  1,Scope before code. Read the task and the code it touches. List every
+  2,Take the first rung that fully works
+  3,Does it need to exist? Skip unrequested features; options and
+  4,Already in this codebase? Use the existing helper; component or pattern
+  5,Standard library or platform feature? Use it; unless the project has its
+  6,Installed dependency? Use it. Never add a dependency for a few lines
+R[1]:
+  Follow repository conventions and verify changes

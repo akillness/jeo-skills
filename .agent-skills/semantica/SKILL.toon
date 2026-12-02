@@ -1,0 +1,15 @@
+N:semantica
+D:Operate semantica-agi/semantica, the Python graph-native knowledge engineering toolkit: choose ingestion, parsing, extraction, graph/triplet/vector stores, CLI, server or MCP entrypoints; diagnose optional integrations a
+G:semantica web data knowledge-graph rdf graphrag provenance python
+U[4]:
+  Select the task layer first: package API, semantica CLI, standalone server/worker/explorer, MCP, or a specific
+  Treat commands and data flow as scoped examples; inspect installed CLI help/source for exact syntax. Build a m
+  Before configuring a model/provider, database, cloud service, or MCP client, obtain explicit approval for cred
+  Distinguish package graph-store backends (e.g. Neo4j/FalkorDB/Neptune/AGE) from the overall toolkit. Explain c
+S[4]{n,action}:
+  1,Select the task layer first: package API; semantica CLI; standalone server/worker/explorer; MCP; or a specific
+  2,Treat commands and data flow as scoped examples; inspect installed CLI help/source for exact syntax. Build a m
+  3,Before configuring a model/provider; database; cloud service; or MCP client; obtain explicit approval for cred
+  4,Distinguish package graph-store backends (e.g. Neo4j/FalkorDB/Neptune/AGE) from the overall toolkit. Explain c
+R[1]:
+  Follow repository conventions and verify changes

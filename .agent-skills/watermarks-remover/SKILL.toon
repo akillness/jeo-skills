@@ -1,0 +1,17 @@
+N:watermarks-remover
+D:Strip multi-vendor AI provenance marks from text and files using the guillaumemeyer/watermarks-remover Python toolkit: invisible Unicode/space homoglyphs (Layer A, deterministic), statistical token-sampling watermarks vi
+G:watermarks-remover utilities files watermark-removal ai-provenance c2pa synthid unicode-scrub metadata-stripping privacy-hygiene exif content-credentials
+U[5]:
+  Stripping invisible Unicode, bidi controls, tag characters, or exotic
+  Removing C2PA manifests, EXIF/XMP AI-provenance fields, or generator
+  Reducing a statistical (token-sampling) watermark's signal in AI-written
+  Auditing a whole directory tree or a live website (via its sitemap) for
+  Optionally scoring or removing a pixel-domain SynthID-class watermark on
+S[5]{n,action}:
+  1,Watermarks Remover — strip AI provenance marks
+  2,When to use this skill
+  3,When not to use this skill
+  4,Instructions
+  5,Step 1: Clone the repo and resolve the scripts directory
+R[1]:
+  Follow repository conventions and verify changes
