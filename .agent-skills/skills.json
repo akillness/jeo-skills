@@ -1,7 +1,7 @@
 {
   "version": "2.1.0",
   "generated": "2026-10-21",
-  "skill_count": 529,
+  "skill_count": 530,
   "taxonomy": {
     "web": {
       "subcategories": [
@@ -538,7 +538,8 @@
       "ephyra",
       "codekb",
       "100x-engineer",
-      "keploy"
+      "keploy",
+      "likec4"
     ],
     "research": [
       "academic-research",
@@ -1193,7 +1194,8 @@
         "codebase-design",
         "domain-modeling",
         "prototype",
-        "llm-asm"
+        "llm-asm",
+        "likec4"
       ],
       "documentation": [
         "changelog-maintenance",
@@ -18370,6 +18372,23 @@
         "vulnerability-scanner",
         "agentic-security",
         "toxic-skills"
+      ]
+    },
+    {
+      "name": "likec4",
+      "category": "engineering",
+      "subcategory": "architecture",
+      "description": "Operate likec4/likec4, an architecture-as-code modeling language and live diagram generator inspired by the C4 model and Structurizr DSL. Use when modeling complex software architecture, creating declarative system diagrams (.c4/.likec4), exporting to interactive web views, PNG, D2, or Mermaid, generating React/Webcomponent visual artifacts, or querying architecture models via MCP (@likec4/mcp). Do not use for raw UML sequence diagram tracing (route to plantuml or mermaid). Triggers on: likec4, architecture as code, c4 model, software architecture diagram, likec4 export, live architecture diagrams, likec4 dsl.",
+      "interface": "cli",
+      "path": "likec4/SKILL.md",
+      "tags": [
+        "likec4",
+        "architecture-as-code",
+        "c4-model",
+        "software-architecture",
+        "diagram-generation",
+        "c4-dsl",
+        "interactive-diagrams"
       ]
     }
   ],

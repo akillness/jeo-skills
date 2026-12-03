@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "skill": "likec4",
+  "repository": "likec4/likec4",
+  "commit": "9c5d75f87bec9df87dd0ebb6001c3e8caae9c5a4",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "df7a1ff8f2c034e429e412449039a716383a5aae0c538bc49c59b1ab4f840c89",
+      "size": 3492,
+      "url": "https://github.com/likec4/likec4/blob/9c5d75f87bec9df87dd0ebb6001c3e8caae9c5a4/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "536b1e1c961552038f0bda5c755fff467883f914c21535c5d20a7f08c2a5ead2",
+      "size": 1076,
+      "url": "https://github.com/likec4/likec4/blob/9c5d75f87bec9df87dd0ebb6001c3e8caae9c5a4/LICENSE"
+    },
+    {
+      "path": "package.json",
+      "sha256": "c432760a93223b14981bde1714e1cb47cf48a0bac970eac1fe37aacbcc813e45",
+      "size": 3312,
+      "url": "https://github.com/likec4/likec4/blob/9c5d75f87bec9df87dd0ebb6001c3e8caae9c5a4/package.json"
+    }
+  ],
+  "tools": [
+    {
+      "name": "node"
+    },
+    {
+      "name": "npm"
+    }
+  ]
+}

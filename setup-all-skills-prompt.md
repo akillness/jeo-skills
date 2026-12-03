@@ -4293,6 +4293,13 @@ python3 "$SKILLS_ROOT/skills-janitor/scripts/preflight.py" --json
 python3 "$SKILLS_ROOT/skillspector/scripts/preflight.py" --json
 python3 "$SKILLS_ROOT/claude-squeeze/scripts/preflight.py" --json
 ```
+
+### Software Architecture as Code (On-Demand)
+
+[`likec4`](.agent-skills/likec4/SKILL.md) (`likec4/likec4`) provides architecture-as-code modeling, live diagram previews, multi-format rendering (React, Webcomponents, PNG, D2, Mermaid), and MCP model inspection:
+
+- Installing `likec4` copies only `SKILL.md`, `SKILL.toon`, `references/upstream.md`, `references/source.json`, `evals/evals.json`, and the offline `scripts/preflight.py` checker — the upstream CLI (`npm install -D likec4` / `npx likec4`) and MCP server (`@likec4/mcp`) remain on demand.
+- Gate continuous background daemons (`likec4 start`) and mass diagram export overwrites with explicit user confirmation.
 ---
 
 ## Guard Boundaries

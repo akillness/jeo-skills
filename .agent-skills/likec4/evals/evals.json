@@ -1,0 +1,25 @@
+{
+  "skill_name": "likec4",
+  "evals": [
+    {
+      "id": "likec4-model-authoring",
+      "prompt": "How do I define a C4 software architecture model with multiple nested containers and views using LikeC4?",
+      "expected_outcome": "Explains creating a `.c4` file with `specification`, `model` (systems, containers, components), and `views` definitions.",
+      "assertions": [
+        "identifies .c4 or .likec4 file structure",
+        "specifies model elements and relationships",
+        "defines architecture views with custom predicates"
+      ]
+    },
+    {
+      "id": "likec4-export-pipeline",
+      "prompt": "How do I build a static architecture documentation site and export PNG/Mermaid diagrams from LikeC4 in CI/CD?",
+      "expected_outcome": "Details using `likec4 build` for static HTML deployment and `likec4 export [png|mermaid]` for pipeline artifact generation.",
+      "assertions": [
+        "specifies likec4 build invocation for static web output",
+        "explains likec4 export png and mermaid options",
+        "integrates into CI/CD build scripts"
+      ]
+    }
+  ]
+}

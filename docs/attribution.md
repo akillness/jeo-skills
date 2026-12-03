@@ -218,3 +218,11 @@ The `100x-engineer` skill is original source-pinned operator documentation for D
 | `snyk-agent-scan` | [snyk/agent-scan @ e9cedaf](https://github.com/snyk/agent-scan/tree/e9cedaf1b3f4868c7962610efbfed95d87ffab51) | Apache-2.0 |
 
 These eight source-pinned operator skills form the `claude-security-and-cost` bundle, providing verified documentation, evals, and offline `scripts/preflight.py` manifest checks for cutting Claude Code context costs and hardening AI agent skill security. `token-optimizer` has no LICENSE file at its pinned commit and is recorded as `NOASSERTION`. No upstream binaries or external codebases are vendored.
+
+## Software architecture-as-code operator
+
+| Component | Source | License |
+|-----------|--------|---------|
+| `likec4` | [likec4/likec4 @ 9c5d75f](https://github.com/likec4/likec4/tree/9c5d75f87bec9df87dd0ebb6001c3e8caae9c5a4) | MIT |
+
+The `likec4` skill is original source-pinned operator documentation for LikeC4's architecture-as-code modeling language and live diagram generation toolchain; it bundles no upstream release binaries or external codebases and records audited commit/file hashes in `.agent-skills/likec4/references/source.json`.
