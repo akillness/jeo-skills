@@ -46,7 +46,13 @@ def parse_frontmatter(raw: str) -> tuple[dict[str, str], str]:
             else:
                 fm[current_key] = val
         elif current_key and line.startswith((" ", "\t")):
-            fm[current_key] = normalize_ws(f"{fm[current_key]} {line.strip()}")
+            sub = line.strip()
+            sm = re.match(r"^([A-Za-z0-9_-]+):\s*(.+)$", sub)
+            if sm and current_key == "metadata":
+                sub_key = sm.group(1).strip()
+                sub_val = sm.group(2).strip().strip('"').strip("'")
+                fm.setdefault(sub_key, sub_val)
+            fm[current_key] = normalize_ws(f"{fm[current_key]} {sub}")
     return fm, body
 
 
@@ -152,7 +158,12 @@ def build_toon(skill_dir: Path, catalog_meta: dict[str, dict]) -> str:
         headings = [h for h, _ in sections if h and h.lower() != name.lower()]
         s_items = [h[:90] for h in headings[:5]] or ["Analyze task and apply skill"]
 
-    if not r_items:
+    upstream_commit = fm.get("upstream_commit", "").strip()
+    if upstream_commit:
+        pin_line = f"Pinned upstream commit {upstream_commit}"
+        if pin_line not in r_items:
+            r_items = [pin_line] + r_items
+    elif not r_items:
         r_items = ["Follow repository conventions and verify changes"]
 
     def render(u_list: list[str], s_list: list[str], r_list: list[str], d_str: str, g_str: str) -> str:
@@ -175,10 +186,10 @@ def build_toon(skill_dir: Path, catalog_meta: dict[str, dict]) -> str:
             u_items.pop()
         elif len(desc) > 80:
             desc = desc[: len(desc) - 20].rstrip()
-        elif any(len(x) > 48 for x in u_items + s_items + r_items):
+        elif any(len(x) > 48 and not x.startswith("Pinned upstream commit ") for x in u_items + s_items + r_items):
             u_items = [x[:48].rstrip() for x in u_items]
             s_items = [x[:48].rstrip() for x in s_items]
-            r_items = [x[:48].rstrip() for x in r_items]
+            r_items = [x if x.startswith("Pinned upstream commit ") else x[:48].rstrip() for x in r_items]
         else:
             if "|" in g_line:
                 g_line = "|".join(g_line.split("|")[:4])

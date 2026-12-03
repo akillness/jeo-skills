@@ -1,5 +1,5 @@
 N:opencreator
-D:Operate krillinai/OpenCreator, the Codex CLI-based creator workspace: choose the Desktop, CLI, or Server path; inspect a pinned checkout; configure integrations; use creator tasks; manage Skills, MCP, and schedules; or t
+D:Operate krillinai/OpenCreator, the Codex CLI-based creator workspace across Desktop, CLI, Server, Skills/MCP/schedules, creator runs, and troubleshooting.
 G:opencreator creative-media video krillinai codex-cli creator-workspace skills-mcp video-generation
 U[5]:
   Choose or operate OpenCreator Desktop, KrillinAI CLI/Server, or a source checkout
@@ -8,10 +8,11 @@ U[5]:
   Run a creator workflow and verify its files, status, cost, and external effects
   Diagnose a failed run or review whether a pinned checkout matches this guide
 S[5]{n,action}:
-  1,OpenCreator operator
-  2,When to use this skill
-  3,Instructions
-  4,1. Choose one route and read the pinned reference
-  5,2. Establish the product surface and release
-R[1]:
-  Follow repository conventions and verify changes
+  1,Choose route (orient/install/configure/creator-task/skills-mcp/source-work/troubleshoot)
+  2,Establish Desktop vs CLI vs Server surface and v3.2.7 release context
+  3,Run offline scripts/preflight.py and gate installs/creds/paid runs/MCP/schedules
+  4,Follow references/upstream.md and route code-first->video-production; clipping->autoclip; timeline->opencut
+  5,Verify output files; status; cost; and external effects narrowly
+R[2]:
+  Pinned upstream commit b01a9f71165b9010216e25c462653b0cfa33cbce (krillinai/OpenCreator)
+  Approval before download, installer, source dep, creds, paid gen, MCP/cron, publish, or delete

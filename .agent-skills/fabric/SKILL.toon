@@ -1,18 +1,24 @@
 N:fabric
-D:Routing-first Fabric operator skill for reusable named AI transforms over stdin, files, transcripts, notes, logs, and cleaned web text. Use when the user wants Fabric patterns, custom pattern packs, shell-pipe compositio
-G:fabric cli-tools ai-cli patterns ai-prompts prompt-orchestration content-transforms cli piping summarize extract custom-patterns
-U[5]:
-  The user explicitly wants Fabric
-  The user wants a named pattern instead of improvising a fresh prompt every time
-  The job is a repeatable transform over stdin, files, transcripts, clipboard text, notes, logs, or cleaned arti
-  The user wants a custom pattern pack for recurring work
-  Fabric should sit inside a shell pipeline or a small local toolchain
-S[6]{n,action}:
-  1,quick-transform → the text is already available and one strong Fabric pass is enough
-  2,pattern-selection → the user needs the right built-in pattern or family
-  3,custom-pattern → the workflow repeats and needs a stable output shape
-  4,shell-pipeline → Fabric is one step inside a larger terminal workflow
-  5,serve-api → another local tool or script should call Fabric over HTTP
-  6,boundary-review → the user is deciding among Fabric; a general LLM CLI; or a coding assistant
-R[1]:
-  Follow repository conventions and verify changes
+D:Routing-first Fabric operator for reusable AI patterns over stdin, files, transcripts, logs, custom packs, shell pipes, and fabric --serve.
+G:fabric patterns prompt-orchestration cli piping summarize custom-patterns rest-api
+U[4]:
+  Run named Fabric transform over stdin, files, transcripts, notes, logs
+  Pick top 1-3 built-in patterns or build custom system.md packs
+  Compose Fabric in shell pipelines or expose HTTP via fabric --serve
+  Route repo editing to coding agents and batch logic to scripts
+S[6]{n,action,details}:
+  1,Classify,Lane: transform|pattern|custom|pipeline|serve|boundary
+  2,Verify input,Confirm text source and upstream cleaning needs
+  3,Pick move,Recommend top 1-3 patterns or custom pattern path
+  4,Invoke,Provide exact CLI command or server/system.md scaffold
+  5,Surface risks,Note provider config, long-input, post-edit risks
+  6,Route out,Send repo edits to coding agents; batch logic to scripts
+R[5]:
+  Reusable pattern layer, not generic chat; return top 1-3 patterns
+  Fork custom pattern when repeating; clean noisy input upstream
+  Only use fabric --serve for local HTTP consumers
+  fabric --serve binds loopback; non-loopback needs FABRIC_API_KEY
+  Run scripts/preflight.py first (offline; blocked = missing prereq)
+E[2]{desc,in,out}:
+  "Transcript summary","cat transcript.txt | fabric -p summarize","Markdown summary"
+  "Boundary review","Fabric vs coding agent","Keep text transforms in Fabric; route edits out"

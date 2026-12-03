@@ -1,16 +1,23 @@
 N:agent-s
-D:Operate simular-ai/Agent-S, the Apache-2.0 open-source computer-use agent framework whose Agent S3 (gui-agents 0.3.2, agent_s CLI) screenshots the desktop, asks a multimodal model plus a grounding model what to do, and e
-G:agent-s ai-agents agent-frameworks gui-agents computer-use grounding ui-tars pyautogui osworld
+D:Operate simular-ai/Agent-S Agent S3 (gui-agents, agent_s CLI): supervised desktop computer-use agent via screenshots and pyautogui with preflight and gates.
+G:agent-s gui-agents computer-use agent_s ui-tars grounding pyautogui osworld
 U[4]:
-  Fit-check, install, configure, preflight, run, or troubleshoot Agent S3 and its agent_s CLI
-  Choose providers, set up a grounding model (UI-TARS), or explain --ground_ and --grounding_ flags
-  Decide whether --enable_local_env is acceptable (it runs arbitrary Python and Bash)
-  Not for Playwright or Selenium test automation, tasks with a CLI or API (browser-harness, stagehand), or Agent
-S[5]{n,action}:
-  1,Agent S operator
-  2,When to use this skill
-  3,Instructions
-  4,1. Freeze the surface
-  5,2. Run the offline gate first
-R[1]:
-  Follow repository conventions and verify changes
+  Fit-check and install Agent S3 (Python 3.9-3.11; pip rejects >=3.12.1)
+  Configure model/grounding endpoint and --ground_* flags
+  Run one supervised --task and inspect --enable_local_env risk
+  Route browser automation and Agent S4 AWS benchmarks elsewhere
+S[5]{n,action,details}:
+  1,Freeze surface,One task on disposable host; model sees full screen
+  2,Offline gate,Run scripts/preflight.py --repo/--expect-commit
+  3,Gate effects,Approve pip install grounding keys first run and local env
+  4,Follow ref,Install models run-loop and safety in references/upstream.md
+  5,Verify,Harmless --task with human watching via screen and logs
+R[5]:
+  Helper is offline and never proves runtime works
+  pip rejects gui-agents 0.3.2 on Python >=3.12.1; use 3.9-3.11
+  Generated code runs via exec with no per-action confirmation
+  --enable_local_env runs arbitrary Python/Bash (no Python timeout)
+  Never run unattended on personal machine or near sensitive windows
+E[2]{desc,in,out}:
+  "Install on Mac","Python 3.14, no grounding endpoint","Preflight noting 3.9-3.11 cap and approval plan"
+  "Unattended local env","Assumes action dialogs","Note none exist and propose supervised disposable VM"
