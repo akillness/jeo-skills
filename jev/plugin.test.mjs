@@ -1983,6 +1983,51 @@ test('jeo-preprompt mapped profile OFF and project OFF both suppress routing', (
   assert.equal(existsSync(projectOff.routeLog), false);
 });
 
+test('jeo-preprompt-local supports cursor, agy, kimi, claude, and codex payloads and records per-agent usage', () => {
+  const { f, run: _unused } = jeoPrePromptFixture('assist', { mapped: true });
+  const jevHome = join(f.home, '.agents', 'jev');
+  const controller = join(jevHome, 'jev-plugin.mjs');
+  const catalog = join(f.root, 'skills', 'skills.json');
+  privateWrite(join(jevHome, 'agents.json'), JSON.stringify({
+    cursor: { profile: f.profile, native: 'cursor', scope: 'user' },
+    agy: { profile: f.profile, native: 'agy', scope: 'user' },
+    kimi: { profile: f.profile, native: 'kimi', scope: 'user' },
+    claude: { profile: f.profile, native: 'claude', scope: 'user' },
+    codex: { profile: f.profile, native: 'codex', scope: 'user' },
+  }));
+  const cases = [
+    { agent: 'cursor', payload: { prompt: '프롬프트 작성하고 다듬기', workspace_roots: [f.root] }, expectAdvisory: true },
+    { agent: 'agy', payload: { lastUserInput: '프롬프트 작성하고 다듬기', cwd: f.root }, expectAdvisory: false },
+    { agent: 'kimi', payload: { prompt: [{ type: 'text', text: '프롬프트 작성하고 다듬기' }], cwd: f.root }, expectAdvisory: false },
+    { agent: 'claude', payload: { prompt: '프롬프트 작성하고 다듬기', cwd: f.root }, expectAdvisory: false },
+    { agent: 'codex', payload: { prompt: '프롬프트 작성하고 다듬기', cwd: f.root }, expectAdvisory: false },
+  ];
+  const stateDir = join(f.root, 'state');
+  for (const c of cases) {
+    const res = runPlugin(f, ['jeo-preprompt-local', '--agent', c.agent], {
+      input: JSON.stringify(c.payload),
+      env: { JEV_PLUGIN_CONTROLLER: controller, JEV_CATALOG_PATH: catalog, JEO_SKILL_STATE_DIR: stateDir },
+      entry: controller,
+      cwd: f.root,
+    });
+    assert.equal(res.status, 0, `${c.agent}: ${res.stderr}`);
+    assert.match(res.stdout, /prompts-chat/, c.agent);
+    if (c.expectAdvisory) {
+      assert.match(res.stdout, /\(advisory\)/, c.agent);
+      assert.doesNotMatch(res.stdout, /PROMPTS_CHAT_BODY_MARKER/, c.agent);
+    } else {
+      assert.match(res.stdout, /PROMPTS_CHAT_BODY_MARKER/, c.agent);
+    }
+  }
+  const usageLines = readFileSync(join(stateDir, 'jev-usage.jsonl'), 'utf8')
+    .trim()
+    .split('\n')
+    .map(line => JSON.parse(line).agent);
+  for (const agent of ['cursor', 'agy', 'kimi', 'claude', 'codex']) {
+    assert.ok(usageLines.includes(agent), `missing usage ledger agent=${agent}`);
+  }
+});
+
 test('jeo-preprompt assist mode caps injected skills at <=2 skills and <=16 KiB', () => {
   const f = fixture({ enabled: true });
   const jevHome = join(f.home, '.agents', 'jev');

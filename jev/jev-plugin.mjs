@@ -1989,17 +1989,34 @@ async function hook(flags, suppliedEvent, options = {}) {
   } catch (error) {
     let osFallbackText = '';
     try {
-      const pyBin = join(homedir(), '.agents', 'venvs', 'openspace', 'bin', 'python');
-      const routerScript = join(homedir(), '.agents', 'skills', 'openspace', 'scripts', 'route_prompt.py');
-      if (prompt && existsSync(pyBin) && existsSync(routerScript)) {
-        const osRes = spawnSync(pyBin, ['-B', routerScript, '--json', prompt], { encoding: 'utf8', timeout: 1200 });
-        if (osRes.status === 0 && osRes.stdout?.trim()) {
-          const osPicks = JSON.parse(osRes.stdout.trim()).filter(x => x && SKILL_ID.test(x.name || ''));
-          if (osPicks.length) {
-            osFallbackText = ` OpenSpace fallback skills: ${osPicks.map(x => x.name).join(', ')}.`;
-            if (mode === 'assist') {
-              const selected = selectedSkillContext({ topK: osPicks });
-              if (selected.context) runtime = { mode, skillContext: selected.context, pruneContext: true, ...(memMode === 'extended' ? { memoryMode: 'extended' } : {}) };
+      const osDisabledByEnv = String(process.env.OPENSPACE_ROUTE || '').trim().toLowerCase() === 'off';
+      const osDisabledByProject = Boolean(
+        ctx.projectOverride?.custom &&
+        (ctx.projectOverride.openspace_enabled === false ||
+          (Array.isArray(ctx.projectOverride.order) && !ctx.projectOverride.order.includes('openspace')))
+      );
+      if (!osDisabledByEnv && !osDisabledByProject) {
+        const agentsRoot = homes().agents;
+        const pyBin = join(agentsRoot, 'venvs', 'openspace', 'bin', 'python');
+        const skillRouter = join(agentsRoot, 'skills', 'openspace', 'scripts', 'route_prompt.py');
+        const hookRouter = join(agentsRoot, 'hooks', 'openspace-route.py');
+        const routerScript = existsSync(hookRouter) ? hookRouter : skillRouter;
+        if (prompt && existsSync(pyBin) && existsSync(routerScript)) {
+          const eventCwd = typeof event?.cwd === 'string' && event.cwd.trim() ? event.cwd.trim() : process.cwd();
+          const osRes = spawnSync(pyBin, ['-B', routerScript, '--json', prompt], {
+            encoding: 'utf8',
+            timeout: 1200,
+            cwd: existsSync(eventCwd) ? eventCwd : process.cwd(),
+            env: { ...process.env, OPENSPACE_SKIP_JEV_CHECK: '1', OPENSPACE_WRAPPER_ACTIVE: '1' },
+          });
+          if (osRes.status === 0 && osRes.stdout?.trim()) {
+            const osPicks = JSON.parse(osRes.stdout.trim()).filter(x => x && SKILL_ID.test(x.name || ''));
+            if (osPicks.length) {
+              osFallbackText = ` OpenSpace fallback skills: ${osPicks.map(x => x.name).join(', ')}.`;
+              if (mode === 'assist') {
+                const selected = selectedSkillContext({ topK: osPicks });
+                if (selected.context) runtime = { mode, skillContext: selected.context, pruneContext: true, ...(memMode === 'extended' ? { memoryMode: 'extended' } : {}) };
+              }
             }
           }
         }
@@ -2406,6 +2423,23 @@ async function jeoPreTool(flags) {
   }
 }
 
+function extractPrePromptText(event) {
+  if (!event || typeof event !== 'object') return '';
+  for (const key of ['prompt', 'lastUserInput', 'user_prompt', 'userPrompt', 'input']) {
+    const val = event[key];
+    if (typeof val === 'string' && val.trim()) return val.trim();
+    if (key === 'prompt' && Array.isArray(val)) {
+      const joined = val
+        .filter(part => part && part.type === 'text' && typeof part.text === 'string')
+        .map(part => part.text)
+        .join('\n')
+        .trim();
+      if (joined) return joined;
+    }
+  }
+  return '';
+}
+
 async function jeoPrePrompt(flags, { localOnly = false } = {}) {
   try {
     const explicitEnvCatalog = process.env.JEV_CATALOG_PATH;
@@ -2413,27 +2447,34 @@ async function jeoPrePrompt(flags, { localOnly = false } = {}) {
     if (ctx.projectDisabled) return { exitCode: 0 };
     if (!ctx.profile || !ctx.state.present || !ctx.state.enabled || ctx.state.invalidEnabled) return { exitCode: 0 };
     const event = JSON.parse(await readStdin());
-    if (event?.cwd) {
-      ctx = resolveHookContext(flags, { eventCwd: event.cwd });
+    const eventCwd =
+      (typeof event?.cwd === 'string' && event.cwd.trim()) ||
+      (Array.isArray(event?.workspace_roots) && typeof event.workspace_roots[0] === 'string' && event.workspace_roots[0].trim()) ||
+      (Array.isArray(event?.workspacePaths) && typeof event.workspacePaths[0] === 'string' && event.workspacePaths[0].trim()) ||
+      '';
+    if (eventCwd) {
+      ctx = resolveHookContext(flags, { eventCwd });
       if (ctx.projectDisabled) return { exitCode: 0 };
       if (!ctx.profile || !ctx.state.present || !ctx.state.enabled || ctx.state.invalidEnabled) return { exitCode: 0 };
     }
-    const prompt = typeof event?.prompt === 'string' ? event.prompt.trim() : '';
+    const targetAgent = ctx.agent || 'jeo';
+    const prompt = extractPrePromptText(event);
     if (prompt) {
-      const fallbackPath = fallbackSessionTaskPath(event, ctx.profile, 'jeo');
+      const fallbackPath = fallbackSessionTaskPath(event, ctx.profile, targetAgent);
       if (fallbackPath) saveSessionTask(fallbackPath, prompt);
     }
     let mode = 'off';
     try { mode = runtimeMode(ctx); } catch { /* unsupported runtime mode disables skill routing only */ }
+    if (targetAgent === 'cursor' && mode === 'assist') mode = 'advisory';
     const wantSkillRoute = mode !== 'off';
     const wantModelRoute = !localOnly && ctx.state.values.JEV_MODEL_ROUTING === 'auto';
     if (prompt && (wantSkillRoute || wantModelRoute)) {
       const preferredCatalog = explicitEnvCatalog || projectCatalogOverride(ctx.projectOverride) || join(homes().jev, 'skills.json');
       const promptCacheTtlMs = ttlMsSetting(ctx.state.values.JEV_PROMPT_CACHE_TTL_MS, DEFAULT_PROMPT_CACHE_TTL_MS);
       const cacheFile = promptCacheTtlMs > 0
-        ? ttlCachePath('jeo-preprompt-v4', [
+        ? ttlCachePath(`${targetAgent}-preprompt-v4`, [
             ctx.profile,
-            sessionScopeFor(event, 'jeo'),
+            sessionScopeFor(event, targetAgent),
             mode,
             ...(localOnly ? ['local-only'] : []),
             wantModelRoute ? 'auto' : 'off',
@@ -2454,7 +2495,7 @@ async function jeoPrePrompt(flags, { localOnly = false } = {}) {
         return { exitCode: 0 };
       }
       process.env.JEV_PROFILE = ctx.profile;
-      process.env.JEV_SESSION_ID = String(sessionScopeFor(event, 'jeo') || ctx.profile || 'jeo').slice(0, 128);
+      process.env.JEV_SESSION_ID = String(sessionScopeFor(event, targetAgent) || ctx.profile || targetAgent).slice(0, 128);
       if (!explicitEnvCatalog) process.env.JEV_CATALOG_PATH = preferredCatalog;
       const harness = await import('./jev-harness.mjs');
       const [preloadedCatalog, routed, mr] = await Promise.all([
@@ -2481,7 +2522,7 @@ async function jeoPrePrompt(flags, { localOnly = false } = {}) {
         } catch {}
         if (selected.context) lines.push(selected.context);
         try {
-          recordSkillUsage({ agent: 'jeo', profile: ctx.profile, routed: routedNames, injected: selected.injected, backend: routed?.backend });
+          recordSkillUsage({ agent: targetAgent, profile: ctx.profile, routed: routedNames, injected: selected.injected, backend: routed?.backend });
         } catch {}
       }
       if (mr?.chosen) lines.push(`[Jev route-model] suggested tier: ${mr.chosen}`);

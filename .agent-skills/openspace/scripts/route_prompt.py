@@ -40,7 +40,7 @@ import tempfile
 import time
 from pathlib import Path
 
-HOSTS = ("claude", "codex", "jeo", "gemini", "agy", "kimi", "pi", "jeopi", "omp", "gjc", "opencode", "text")
+HOSTS = ("claude", "codex", "cursor", "jeo", "gemini", "agy", "kimi", "pi", "jeopi", "omp", "gjc", "opencode", "text")
 INDEX_VERSION = 4
 BODY_CHARS = 2000  # OpenSpace's BM25 corpus uses body[:2000]
 DESCRIPTION_CHARS = 150
@@ -157,8 +157,13 @@ def _project_workflow_override(cwd: str | None = None) -> dict | None:
 def _extract_event_cwd(raw: str) -> str | None:
     try:
         event = json.loads(raw)
-        if isinstance(event, dict) and isinstance(event.get("cwd"), str) and event["cwd"].strip():
-            return event["cwd"].strip()
+        if isinstance(event, dict):
+            if isinstance(event.get("cwd"), str) and event["cwd"].strip():
+                return event["cwd"].strip()
+            for key in ("workspace_roots", "workspacePaths"):
+                roots = event.get(key)
+                if isinstance(roots, list) and roots and isinstance(roots[0], str) and roots[0].strip():
+                    return roots[0].strip()
     except ValueError:
         pass
     return None
@@ -455,9 +460,14 @@ def routing_note(suggestions: list[dict]) -> str:
     return "\n".join(lines).replace("<", "(").replace(">", ")")
 
 
+EMPTY_JSON_HOSTS = ("agy", "cursor")
+
+
 def host_output(host: str, note: str) -> str:
     if host in ("claude", "codex", "jeo"):
         return json.dumps({"hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext": note}})
+    if host == "cursor":
+        return json.dumps({"additional_context": note[:9500]}, ensure_ascii=False)
     if host == "gemini":
         return json.dumps({"hookSpecificOutput": {"hookEventName": "BeforeAgent", "additionalContext": note}})
     if host == "agy":
@@ -471,23 +481,23 @@ def prompt_from_stdin(raw: str, host: str) -> str:
     try:
         event = json.loads(raw)
     except ValueError:
-        if host == "agy":
+        if host in EMPTY_JSON_HOSTS:
             return ""
         return raw
     if isinstance(event, dict):
         if host == "agy":
             value = event.get("lastUserInput")
             return value if isinstance(value, str) else ""
-        user_text = event.get("prompt")
-        if isinstance(user_text, str):
-            return user_text
-        if host == "kimi" and isinstance(user_text, list):
-            return "\n".join(
-                part["text"] for part in user_text
-                if isinstance(part, dict) and part.get("type") == "text" and isinstance(part.get("text"), str)
-            )
+        for key in ("prompt", "user_prompt", "userPrompt", "input"):
+            user_text = event.get(key)
+            if isinstance(user_text, str):
+                return user_text
+            if host == "kimi" and key == "prompt" and isinstance(user_text, list):
+                return "\n".join(
+                    part["text"] for part in user_text
+                    if isinstance(part, dict) and part.get("type") == "text" and isinstance(part.get("text"), str)
+                )
     return ""
-
 
 
 def _parse_dotenv_map(path: Path) -> dict[str, str]:
@@ -506,50 +516,131 @@ def _parse_dotenv_map(path: Path) -> dict[str, str]:
     return out
 
 
-def _host_has_jev_prompt_hook(host: str, home: Path) -> bool:
+def _extract_hook_profile(command_text: str) -> str | None:
+    m = re.search(r"--profile(?:=|\s+)([^\s'\"]+)", command_text or "")
+    return m.group(1).strip() if m and m.group(1).strip() else None
+
+
+def _host_has_jev_prompt_hook(host: str, home: Path) -> tuple[bool, str | None]:
     try:
         if host == "claude":
-            cfg = json.loads((home / ".claude/settings.json").read_text(encoding="utf-8"))
+            cfg_dir = Path(os.environ.get("CLAUDE_CONFIG_DIR") or (home / ".claude")).expanduser()
+            cfg = json.loads((cfg_dir / "settings.json").read_text(encoding="utf-8"))
             groups = cfg.get("hooks", {}).get("UserPromptSubmit", [])
-            return any("jev-plugin.mjs" in str(h.get("command", "")) for g in groups if isinstance(g, dict) for h in (g.get("hooks") or []) if isinstance(h, dict))
+            for g in groups:
+                if not isinstance(g, dict):
+                    continue
+                for h in (g.get("hooks") or []):
+                    if not isinstance(h, dict):
+                        continue
+                    cmd = str(h.get("command", ""))
+                    if any(tok in cmd for tok in ("jev-plugin.mjs", "jev-hook.mjs", "jev-control-plane")):
+                        return True, _extract_hook_profile(cmd)
+            return False, None
         if host == "codex":
-            cfg = json.loads((home / ".codex/hooks.json").read_text(encoding="utf-8"))
+            codex_home = Path(os.environ.get("CODEX_HOME") or (home / ".codex")).expanduser()
+            cfg = json.loads((codex_home / "hooks.json").read_text(encoding="utf-8"))
             groups = cfg.get("hooks", {}).get("UserPromptSubmit", [])
-            return any("jev-plugin.mjs" in str(h.get("command", "")) for g in groups if isinstance(g, dict) for h in (g.get("hooks") or []) if isinstance(h, dict))
+            for g in groups:
+                if not isinstance(g, dict):
+                    continue
+                for h in (g.get("hooks") or []):
+                    if not isinstance(h, dict):
+                        continue
+                    cmd = str(h.get("command", ""))
+                    if any(tok in cmd for tok in ("jev-plugin.mjs", "jev-hook.mjs", "jev-control-plane")):
+                        return True, _extract_hook_profile(cmd)
+            return False, None
+        if host == "cursor":
+            cursor_dir = Path(os.environ.get("CURSOR_CONFIG_DIR") or (home / ".cursor")).expanduser()
+            cfg = json.loads((cursor_dir / "hooks.json").read_text(encoding="utf-8"))
+            entries = (cfg.get("hooks") or {}).get("beforeSubmitPrompt", [])
+            for entry in entries:
+                if not isinstance(entry, dict):
+                    continue
+                cmd = str(entry.get("command", ""))
+                if any(tok in cmd for tok in ("jev-cursor-adapter.mjs", "jev-plugin.mjs")):
+                    return True, _extract_hook_profile(cmd)
+            return False, None
         if host == "agy":
-            cfg = json.loads((home / ".gemini/config/hooks.json").read_text(encoding="utf-8"))
-            entries = (cfg.get("jev-control-plane") or {}).get("PreInvocation", [])
-            return any("jev-plugin.mjs" in str(h.get("command", "")) for h in entries if isinstance(h, dict))
-        if host in ("jeopi", "omp", "pi"):
+            agy_dir = Path(os.environ.get("AGY_CONFIG_DIR") or (home / ".gemini/config")).expanduser()
+            cfg = json.loads((agy_dir / "hooks.json").read_text(encoding="utf-8"))
+            for entry in cfg.values():
+                if not isinstance(entry, dict) or entry.get("enabled") is False:
+                    continue
+                for h in (entry.get("PreInvocation") or []):
+                    if not isinstance(h, dict):
+                        continue
+                    cmd = str(h.get("command", ""))
+                    if any(tok in cmd for tok in ("jev-plugin.mjs", "jev-hook.mjs", "jev-control-plane")):
+                        return True, _extract_hook_profile(cmd)
+            return False, None
+        if host in ("jeopi", "omp", "pi", "gjc"):
             ext_home = os.environ.get("JEV_EXTENSION_HOME")
-            ext = Path(ext_home) / "jev-control-plane.js" if ext_home else home / f".{host}" / "agent/extensions/jev-control-plane.js"
-            return ext.is_file()
+            env_dir = os.environ.get(f"{host.upper()}_CODING_AGENT_DIR")
+            ext_dir = Path(ext_home).expanduser() if ext_home else (Path(env_dir).expanduser() if env_dir else home / f".{host}" / "agent") / "extensions"
+            if any((ext_dir / name).is_file() for name in ("jev-control-plane.js", "jev-control-plane.ts")):
+                return True, None
+            return False, None
+        if host == "opencode":
+            cfg_dir = os.environ.get("OPENCODE_CONFIG_DIR")
+            base_dir = Path(cfg_dir).expanduser() if cfg_dir else Path(os.environ.get("XDG_CONFIG_HOME") or (home / ".config")).expanduser() / "opencode"
+            if any((base_dir / "plugins" / name).is_file() for name in ("jev-control-plane.js", "jev-control-plane.ts")):
+                return True, None
+            return False, None
     except (OSError, ValueError, TypeError):
+        return False, None
+    return False, None
+
+
+def _jev_disabled_by_override(override: dict | None) -> bool:
+    if not override or not override.get("custom"):
         return False
-    return False
+    if override.get("jev_enabled") is False:
+        return True
+    order = override.get("order")
+    return isinstance(order, list) and "jev" not in order
 
 
-def jev_prompt_hook_active(host: str) -> bool:
-    if os.environ.get("OPENSPACE_FORCE_ROUTE", "").strip() == "1" or host == "text":
+def jev_prompt_hook_active(host: str, cwd: str | None = None) -> bool:
+    if (
+        os.environ.get("OPENSPACE_FORCE_ROUTE", "").strip() == "1"
+        or os.environ.get("OPENSPACE_SKIP_JEV_CHECK", "").strip() == "1"
+        or host == "text"
+    ):
+        return False
+    override = _project_workflow_override(cwd)
+    if _jev_disabled_by_override(override):
         return False
     home = Path.home()
+    has_hook, hook_profile = _host_has_jev_prompt_hook(host, home)
+    if not has_hook:
+        return False
     agents_path = home / ".agents/jev/agents.json"
-    if not agents_path.is_file():
-        return False
-    try:
-        agents_cfg = json.loads(agents_path.read_text(encoding="utf-8"))
-        host_entry = agents_cfg.get(host) if isinstance(agents_cfg.get(host), dict) else (agents_cfg.get("agents") or {}).get(host, {})
-        profile = host_entry.get("profile") if isinstance(host_entry, dict) else None
-    except (OSError, ValueError, TypeError):
-        return False
-    if not isinstance(profile, str) or not profile.strip():
+    profile: str | None = None
+    if override and override.get("custom") and isinstance(override.get("jev_profile"), str) and override["jev_profile"].strip():
+        profile = override["jev_profile"].strip()
+    elif hook_profile:
+        profile = hook_profile
+    elif os.environ.get("JEV_PROFILE", "").strip():
+        profile = os.environ["JEV_PROFILE"].strip()
+    elif agents_path.is_file():
+        try:
+            agents_cfg = json.loads(agents_path.read_text(encoding="utf-8"))
+            host_entry = agents_cfg.get(host) if isinstance(agents_cfg.get(host), dict) else (agents_cfg.get("agents") or {}).get(host, {})
+            candidate = host_entry.get("profile") if isinstance(host_entry, dict) else None
+            if isinstance(candidate, str) and candidate.strip():
+                profile = candidate.strip()
+        except (OSError, ValueError, TypeError):
+            return False
+    if not profile:
         return False
     env_map = _parse_dotenv_map(home / ".agents/jev/profiles" / f"{profile}.env")
     if env_map.get("JEV_ENABLED", "").strip().lower() != "true":
         return False
     if env_map.get("JEV_RUNTIME_MODE", "").strip().lower() == "off":
         return False
-    return _host_has_jev_prompt_hook(host, home)
+    return True
 
 def top_k() -> int:
     try:
@@ -633,7 +724,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         t0 = time.perf_counter()
         cwd_override = _project_workflow_override()
-        if os.environ.get("OPENSPACE_ROUTE", "").strip().lower() == "off" or _openspace_disabled_by_override(cwd_override) or jev_prompt_hook_active(args.host):
+        if os.environ.get("OPENSPACE_ROUTE", "").strip().lower() == "off" or _openspace_disabled_by_override(cwd_override):
             if _openspace_disabled_by_override(cwd_override):
                 _append_workflow_event("openspace-skip", {
                     "host": args.host,
@@ -644,28 +735,30 @@ def main(argv: list[str] | None = None) -> int:
                     "project": cwd_override.get("project_root"),
                     "duration_ms": round((time.perf_counter() - t0) * 1000.0, 2),
                 })
-            if args.host == "agy":
+            if args.host in EMPTY_JSON_HOSTS:
                 print("{}")
             return 0
         raw_stdin = sys.stdin.read()
-        event_override = _project_workflow_override(_extract_event_cwd(raw_stdin)) if raw_stdin else cwd_override
-        if _openspace_disabled_by_override(event_override):
-            _append_workflow_event("openspace-skip", {
-                "host": args.host,
-                "outcome": "skipped",
-                "skipped": "project-workflow-disabled",
-                "flow_mode": "project-custom",
-                "workflow_order": event_override.get("order"),
-                "project": event_override.get("project_root"),
-                "duration_ms": round((time.perf_counter() - t0) * 1000.0, 2),
-            })
-            if args.host == "agy":
+        event_cwd = _extract_event_cwd(raw_stdin) if raw_stdin else None
+        event_override = _project_workflow_override(event_cwd) if event_cwd else cwd_override
+        if _openspace_disabled_by_override(event_override) or jev_prompt_hook_active(args.host, event_cwd):
+            if _openspace_disabled_by_override(event_override):
+                _append_workflow_event("openspace-skip", {
+                    "host": args.host,
+                    "outcome": "skipped",
+                    "skipped": "project-workflow-disabled",
+                    "flow_mode": "project-custom",
+                    "workflow_order": event_override.get("order"),
+                    "project": event_override.get("project_root"),
+                    "duration_ms": round((time.perf_counter() - t0) * 1000.0, 2),
+                })
+            if args.host in EMPTY_JSON_HOSTS:
                 print("{}")
             return 0
         prompt = prompt_from_stdin(raw_stdin, args.host).strip()
         # Slash commands belong to the host, not to skill routing.
         if not prompt or prompt.startswith("/"):
-            if args.host == "agy":
+            if args.host in EMPTY_JSON_HOSTS:
                 print("{}")
             return 0
         suggestions, _ = rank(prompt, load_index(skill_roots(event_override)), top_k())
@@ -681,10 +774,10 @@ def main(argv: list[str] | None = None) -> int:
         })
         if suggestions:
             sys.stdout.write(host_output(args.host, routing_note(suggestions)) + "\n")
-        elif args.host == "agy":
+        elif args.host in EMPTY_JSON_HOSTS:
             print("{}")
     except Exception as exc:  # never block the host's prompt
-        if args.host == "agy":
+        if args.host in EMPTY_JSON_HOSTS:
             print("{}")
         if os.environ.get("OPENSPACE_ROUTE_DEBUG") == "1":
             print(f"openspace route: {type(exc).__name__}: {exc}", file=sys.stderr)

@@ -709,7 +709,7 @@ class HookInstaller(Fixture):
         self.assertIn("export default {", plugin)
         self.assertIn("trust", result.stdout)
         again = self.hooks("install")
-        self.assertEqual(again.stdout.count("unchanged"), 2 + 7, again.stdout)
+        self.assertEqual(again.stdout.count("unchanged"), 3 + 7, again.stdout)
 
     def test_wrapper_runs_the_router_and_fails_open_without_the_venv(self):
         self.assertEqual(self.hooks("install").returncode, 0)
@@ -750,7 +750,7 @@ class HookInstaller(Fixture):
         self.assertEqual(json.loads(self.files["claude"].read_text()), original)
 
     def test_unmanaged_shared_runtime_files_are_not_overwritten(self):
-        for filename in ("openspace-route.sh", "openspace-route.py"):
+        for filename in ("openspace-route.sh", "openspace-route.py", "jeo-prompt-route.py"):
             with self.subTest(filename=filename):
                 hook_dir = self.home / ".agents/hooks"
                 hook_dir.mkdir(parents=True, exist_ok=True)
@@ -782,6 +782,7 @@ class HookInstaller(Fixture):
         self.assertEqual(tomllib.loads(self.files["kimi"].read_text()), tomllib.loads(self.originals["kimi"]))
         leftovers = [p for p in self.home.rglob("openspace-route*")]
         self.assertEqual(leftovers, [])
+        self.assertFalse((self.home / ".agents/hooks/jeo-prompt-route.py").exists())
 
     def test_kimi_remove_preserves_following_comments_and_section(self):
         self.assertEqual(self.hooks("install", "--host", "kimi").returncode, 0)
@@ -1067,6 +1068,292 @@ console.log(JSON.stringify(input));
             data = json.loads((home_dir / filename).read_text(encoding="utf-8"))
             self.assertIn("UserPromptSubmit", data["hooks"])
 
+    def test_cursor_install_remove_and_router_envelope(self):
+        cursor_hooks = self.home / ".cursor/hooks.json"
+        original = {
+            "version": 1,
+            "hooks": {
+                "beforeSubmitPrompt": [{"command": "custom-cursor-hook"}],
+                "preToolUse": [{"command": "keep-tool-guard"}],
+            },
+        }
+        self.write(cursor_hooks, original)
+        installed = self.hooks("install", "--host", "cursor")
+        self.assertEqual(installed.returncode, 0, installed.stdout + installed.stderr)
+        self.assertIn("cursor", installed.stdout)
+        data = json.loads(cursor_hooks.read_text(encoding="utf-8"))
+        self.assertEqual(data["version"], 1)
+        self.assertEqual(data["hooks"]["preToolUse"], original["hooks"]["preToolUse"])
+        self.assertEqual(len(data["hooks"]["beforeSubmitPrompt"]), 2)
+        wrapper = self.home / ".agents/hooks/openspace-route.sh"
+        self.assertEqual(data["hooks"]["beforeSubmitPrompt"][1]["command"], f"/bin/sh {wrapper} cursor")
+
+        routed = subprocess.run(
+            ["/bin/sh", str(wrapper), "cursor"],
+            input=json.dumps({"prompt": "use graphify", "workspace_roots": [str(self.work)]}),
+            text=True,
+            capture_output=True,
+            env={**self.env, "OPENSPACE_HOST_SKILL_DIRS": ""},
+            timeout=60,
+        )
+        self.assertEqual(routed.returncode, 0, routed.stderr)
+        payload = json.loads(routed.stdout)
+        self.assertIn("graphify", payload["additional_context"])
+
+        slash = subprocess.run(
+            ["/bin/sh", str(wrapper), "cursor"],
+            input=json.dumps({"prompt": "/help"}),
+            text=True,
+            capture_output=True,
+            env={**self.env, "OPENSPACE_HOST_SKILL_DIRS": ""},
+            timeout=60,
+        )
+        self.assertEqual(slash.returncode, 0, slash.stderr)
+        self.assertEqual(json.loads(slash.stdout), {})
+
+        removed = self.hooks("remove", "--host", "cursor")
+        self.assertEqual(removed.returncode, 0, removed.stdout + removed.stderr)
+        self.assertEqual(json.loads(cursor_hooks.read_text(encoding="utf-8")), original)
+
+
+class MultiHostMutualExclusionTests(Fixture):
+    def setUp(self):
+        super().setUp()
+        self.venv = self.work / "venv"
+        (self.venv / "bin").mkdir(parents=True)
+        (self.venv / "bin/python").symlink_to(sys.executable)
+        self.bin = self.work / "bin"
+        self.bin.mkdir()
+        self.hook_env = {
+            **self.env,
+            "PATH": f"{self.bin}:/usr/bin:/bin",
+            "OPENSPACE_VENV": str(self.venv),
+            "SKILLS_ROOT": str(self.catalog),
+            "KIMI_CODE_HOME": str(self.home / ".kimi-code"),
+        }
+
+    def hooks(self, *args):
+        return subprocess.run(
+            [sys.executable, "-B", str(HOOKS), *args],
+            capture_output=True,
+            text=True,
+            env=self.hook_env,
+            timeout=60,
+        )
+
+    def _setup_fake_jev(self, hosts_enabled: dict[str, bool], behavior: str = "route"):
+        jev_dir = self.home / ".agents/jev"
+        profiles_dir = jev_dir / "profiles"
+        profiles_dir.mkdir(parents=True, exist_ok=True)
+        plugin = jev_dir / "jev-plugin.mjs"
+        plugin.write_text("// stub\n", encoding="utf-8")
+        agents_map = {}
+        for host, enabled in hosts_enabled.items():
+            agents_map[host] = {"profile": host}
+            (profiles_dir / f"{host}.env").write_text(
+                f"JEV_ENABLED={'true' if enabled else 'false'}\nJEV_RUNTIME_MODE=advisory\n",
+                encoding="utf-8",
+            )
+        (jev_dir / "agents.json").write_text(json.dumps(agents_map), encoding="utf-8")
+
+        fake_bin = self.work / "fake-bin"
+        fake_bin.mkdir(exist_ok=True)
+        log = self.work / "jev-calls.log"
+        node = fake_bin / "node"
+        node.write_text(
+            "#!/usr/bin/env python3\n"
+            "import json, os, sys\n"
+            f"with open({str(log)!r}, 'a', encoding='utf-8') as f:\n"
+            "    f.write(json.dumps({'argv': sys.argv[1:], 'stdin': sys.stdin.read()}) + '\\n')\n"
+            f"mode = {behavior!r}\n"
+            "if mode == 'abstain':\n"
+            "    print('__JEV_ABSTAINED__')\n"
+            "    sys.exit(0)\n"
+            "if mode == 'error':\n"
+            "    sys.exit(1)\n"
+            "if mode == 'empty':\n"
+            "    sys.exit(0)\n"
+            "print('[Jev route-skills] (advisory) suggested skills: graphify')\n",
+            encoding="utf-8",
+        )
+        node.chmod(0o755)
+        return fake_bin, log
+
+    def _run_wrapper(self, host: str, payload: dict, env_extra: dict | None = None):
+        wrapper = self.home / ".agents/hooks/openspace-route.sh"
+        env = {**self.hook_env, "OPENSPACE_HOST_SKILL_DIRS": "", **(env_extra or {})}
+        return subprocess.run(
+            ["/bin/sh", str(wrapper), host],
+            input=json.dumps(payload),
+            text=True,
+            capture_output=True,
+            env=env,
+            timeout=60,
+        )
+    def test_wrapper_runs_jev_exclusively_across_all_hosts_and_honors_abstention(self):
+        all_hosts = ("claude", "codex", "cursor", "agy", "gemini", "kimi", "pi", "jeopi", "omp", "gjc", "opencode", "jeo")
+        for h in ("claude", "codex", "cursor", "gemini", "kimi", "pi", "jeopi", "omp", "gjc", "jeo"):
+            (self.home / f".{h}").mkdir(parents=True, exist_ok=True)
+        (self.home / ".config/opencode").mkdir(parents=True, exist_ok=True)
+        self.assertEqual(self.hooks("install").returncode, 0)
+
+        fake_bin, log = self._setup_fake_jev({h: True for h in all_hosts}, behavior="route")
+        env = {"PATH": f"{fake_bin}:{os.environ['PATH']}"}
+        for h in all_hosts:
+            log.unlink(missing_ok=True)
+            payload = {"lastUserInput": "use graphify"} if h == "agy" else {"prompt": "use graphify"}
+            res = self._run_wrapper(h, payload, env)
+            self.assertEqual(res.returncode, 0, f"{h}: {res.stderr}")
+            calls = [json.loads(line) for line in log.read_text(encoding="utf-8").splitlines()]
+            self.assertEqual(len(calls), 1, h)
+            self.assertEqual(calls[0]["argv"][1:4], ["jeo-preprompt-local", "--agent", h])
+            out = res.stdout.strip()
+            if h == "kimi":
+                self.assertIn("Jev route-skills", out)
+            else:
+                parsed = json.loads(out)
+                if h == "cursor":
+                    self.assertIn("Jev route-skills", parsed["additional_context"])
+                elif h == "agy":
+                    self.assertIn("Jev route-skills", parsed["injectSteps"][0]["ephemeralMessage"])
+                elif h in ("claude", "codex"):
+                    self.assertIn("Jev route-skills", parsed["hookSpecificOutput"]["additionalContext"])
+                elif h == "gemini":
+                    self.assertEqual(parsed["hookSpecificOutput"]["hookEventName"], "BeforeAgent")
+                    self.assertIn("Jev route-skills", parsed["hookSpecificOutput"]["additionalContext"])
+                elif h == "jeo":
+                    self.assertIn("Jev route-skills", parsed["additionalContext"])
+                else:
+                    self.assertIn("Jev route-skills", parsed["context"])
+            # Ensure OpenSpace did not append its own note.
+            self.assertNotIn("OpenSpace suggested", out)
+
+        # Formal Jev abstention must not fall back to OpenSpace.
+        fake_bin, log = self._setup_fake_jev({h: True for h in all_hosts}, behavior="abstain")
+        env = {"PATH": f"{fake_bin}:{os.environ['PATH']}"}
+        for h in ("cursor", "agy", "claude", "codex", "pi", "gjc"):
+            payload = {"lastUserInput": "use graphify"} if h == "agy" else {"prompt": "use graphify"}
+            res = self._run_wrapper(h, payload, env)
+            self.assertEqual(res.returncode, 0, res.stderr)
+            expected = "{}\n" if h in ("cursor", "agy") else ""
+            self.assertEqual(res.stdout, expected, f"abstention leaked fallback on {h}: {res.stdout!r}")
+
+    def test_wrapper_falls_back_to_openspace_when_jev_disabled_or_errored(self):
+        for h in ("claude", "codex", "cursor", "gemini", "kimi", "gjc"):
+            (self.home / f".{h}").mkdir(parents=True, exist_ok=True)
+        self.assertEqual(self.hooks("install").returncode, 0)
+
+        fake_bin, log = self._setup_fake_jev(
+            {"claude": False, "codex": True, "cursor": False, "agy": True, "gemini": False, "kimi": False, "gjc": True},
+            behavior="error",
+        )
+        env = {"PATH": f"{fake_bin}:{os.environ['PATH']}"}
+        for h in ("claude", "codex", "cursor", "agy", "gemini", "kimi", "gjc"):
+            payload = {"lastUserInput": "use graphify"} if h == "agy" else {"prompt": "use graphify"}
+            res = self._run_wrapper(h, payload, env)
+            self.assertEqual(res.returncode, 0, f"{h}: {res.stderr}")
+            self.assertIn("graphify", res.stdout, f"{h} failed fallback: {res.stdout!r}")
+
+    def test_native_jev_hook_mutual_exclusion_and_disabled_profile_fallback(self):
+        for h in ("claude", "codex", "cursor", "pi", "gjc"):
+            (self.home / f".{h}").mkdir(parents=True, exist_ok=True)
+        (self.home / ".gemini/config").mkdir(parents=True, exist_ok=True)
+        (self.home / ".config/opencode/plugins").mkdir(parents=True, exist_ok=True)
+        self.assertEqual(self.hooks("install").returncode, 0)
+
+        # Register native Jev prompt hooks alongside OpenSpace on all native-hook hosts.
+        claude_cfg = json.loads((self.home / ".claude/settings.json").read_text())
+        claude_cfg["hooks"]["UserPromptSubmit"].append(
+            {"hooks": [{"type": "command", "command": "node /tmp/jev-plugin.mjs codex-hook --agent claude --profile claude"}]}
+        )
+        (self.home / ".claude/settings.json").write_text(json.dumps(claude_cfg))
+
+        codex_cfg = json.loads((self.home / ".codex/hooks.json").read_text())
+        codex_cfg["hooks"]["UserPromptSubmit"].append(
+            {"hooks": [{"type": "command", "command": "node /tmp/jev-plugin.mjs codex-hook --agent codex --profile codex"}]}
+        )
+        (self.home / ".codex/hooks.json").write_text(json.dumps(codex_cfg))
+
+        cursor_cfg = json.loads((self.home / ".cursor/hooks.json").read_text())
+        cursor_cfg["hooks"]["beforeSubmitPrompt"].insert(
+            0, {"command": "node /tmp/jev-cursor-adapter.mjs --event beforeSubmitPrompt --profile cursor"}
+        )
+        (self.home / ".cursor/hooks.json").write_text(json.dumps(cursor_cfg))
+
+        agy_cfg = {
+            "jev-control-plane": {
+                "PreInvocation": [{"type": "command", "command": "node /tmp/jev-plugin.mjs codex-hook --agent agy --profile agy"}]
+            }
+        }
+        (self.home / ".gemini/config/hooks.json").write_text(json.dumps(agy_cfg))
+
+        for ext_host in ("pi", "gjc"):
+            ext_dir = self.home / f".{ext_host}/agent/extensions"
+            ext_dir.mkdir(parents=True, exist_ok=True)
+            (ext_dir / "jev-control-plane.js").write_text("// native jev\n")
+        (self.home / ".config/opencode/plugins/jev-control-plane.js").write_text("// native jev\n")
+
+        # When Jev profiles are enabled, the wrapper yields without calling node or OpenSpace.
+        fake_bin, log = self._setup_fake_jev(
+            {"claude": True, "codex": True, "cursor": True, "agy": True, "pi": True, "gjc": True, "opencode": True},
+            behavior="route",
+        )
+        env = {"PATH": f"{fake_bin}:{os.environ['PATH']}"}
+        for h in ("claude", "codex", "cursor", "agy", "pi", "gjc", "opencode"):
+            payload = {"lastUserInput": "use graphify"} if h == "agy" else {"prompt": "use graphify"}
+            res = self._run_wrapper(h, payload, env)
+            self.assertEqual(res.returncode, 0, res.stderr)
+            expected = "{}\n" if h in ("cursor", "agy") else ""
+            self.assertEqual(res.stdout, expected, f"wrapper failed to yield to native Jev on {h}: {res.stdout!r}")
+        self.assertFalse(log.exists(), "wrapper must not double-invoke Jev when native hook handles the turn")
+
+        # When the bound Jev profiles are disabled, the wrapper falls back to OpenSpace.
+        fake_bin, log = self._setup_fake_jev(
+            {"claude": False, "codex": False, "cursor": False, "agy": False, "pi": False, "gjc": False, "opencode": False},
+            behavior="route",
+        )
+        env = {"PATH": f"{fake_bin}:{os.environ['PATH']}"}
+        for h in ("claude", "codex", "cursor", "agy", "pi", "gjc", "opencode"):
+            payload = {"lastUserInput": "use graphify"} if h == "agy" else {"prompt": "use graphify"}
+            res = self._run_wrapper(h, payload, env)
+            self.assertEqual(res.returncode, 0, res.stderr)
+            self.assertIn("graphify", res.stdout, f"disabled native Jev profile did not fall back on {h}: {res.stdout!r}")
+
+        # Project override disabling Jev also falls back to OpenSpace even if profile is globally enabled.
+        self._setup_fake_jev({"cursor": True, "claude": True, "codex": True}, behavior="route")
+        proj = self.work / "no-jev-proj"
+        (proj / ".harness2").mkdir(parents=True)
+        (proj / ".harness2/workspace.json").write_text(
+            json.dumps({"workflow": {"custom": True, "jev_enabled": False, "openspace_enabled": True}}),
+            encoding="utf-8",
+        )
+        for h in ("cursor", "claude"):
+            res = self._run_wrapper(h, {"prompt": "use graphify", "cwd": str(proj)}, env)
+            self.assertEqual(res.returncode, 0, res.stderr)
+            self.assertIn("graphify", res.stdout, h)
+
+        # OPENSPACE_SKIP_JEV_CHECK=1 allows internal Jev outage fallback through route_prompt.py.
+        res = subprocess.run(
+            [sys.executable, str(SKILL / "scripts/route_prompt.py"), "--host", "claude"],
+            input=json.dumps({"prompt": "use graphify"}),
+            text=True,
+            capture_output=True,
+            env={**self.hook_env, "OPENSPACE_HOST_SKILL_DIRS": str(self.catalog), "OPENSPACE_SKIP_JEV_CHECK": "1"},
+            timeout=60,
+        )
+        self.assertEqual(res.returncode, 0, res.stderr)
+        self.assertIn("graphify", res.stdout)
+
+        # Foreign hooks containing "codex-hook.sh" (e.g., Orca status hook) must NOT look like a native Jev prompt hook.
+        codex_cfg = json.loads((self.home / ".codex/hooks.json").read_text())
+        codex_cfg["hooks"]["UserPromptSubmit"] = [
+            {"hooks": [{"type": "command", "command": "/bin/sh ~/.orca/agent-hooks/codex-hook.sh"}]},
+            codex_cfg["hooks"]["UserPromptSubmit"][0],
+        ]
+        (self.home / ".codex/hooks.json").write_text(json.dumps(codex_cfg))
+        res_codex = self._run_wrapper("codex", {"prompt": "use graphify"}, {"PATH": f"{fake_bin}:{os.environ['PATH']}"})
+        self.assertEqual(res_codex.returncode, 0, res_codex.stderr)
+        self.assertIn("Jev route-skills", res_codex.stdout)
 
 class Registrar(Fixture):
     def setUp(self):
@@ -1220,6 +1507,6 @@ if __name__ == "__main__":
     else:
         loader = unittest.defaultTestLoader
         suite = unittest.TestSuite(
-            loader.loadTestsFromTestCase(case) for case in (RouterGate, HookInstaller, Registrar, Installer, Documentation)
+            loader.loadTestsFromTestCase(case) for case in (RouterGate, HookInstaller, MultiHostMutualExclusionTests, Registrar, Installer, Documentation)
         )
     sys.exit(not unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful())
