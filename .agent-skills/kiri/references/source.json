@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "skill": "kiri",
+  "repository": "libracoder/kiri",
+  "commit": "48cda3c8fcb388d2b3845f89d53511aa459a8712",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "d7e1ffd864a1cdad6240a0a3cf26737cfa73085ac98e15058e2b7a9b8e5314c8",
+      "size": 16752,
+      "url": "https://github.com/libracoder/kiri/blob/48cda3c8fcb388d2b3845f89d53511aa459a8712/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "size": 11358,
+      "url": "https://github.com/libracoder/kiri/blob/48cda3c8fcb388d2b3845f89d53511aa459a8712/LICENSE"
+    },
+    {
+      "path": "Cargo.toml",
+      "sha256": "7cb3bf74bb67560f2eb1715b5a091c82655407af8aa695545665f0b6ea277703",
+      "size": 1090,
+      "url": "https://github.com/libracoder/kiri/blob/48cda3c8fcb388d2b3845f89d53511aa459a8712/Cargo.toml"
+    }
+  ],
+  "tools": [
+    {
+      "name": "docker"
+    },
+    {
+      "name": "brew"
+    }
+  ]
+}

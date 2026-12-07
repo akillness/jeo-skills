@@ -1,0 +1,15 @@
+N:game-anything
+D:Operate HKUDS/Game-Anything, an agent-native gaming platform and CLI harness (ga / harness/cli/ga.mjs) that turns any learning topic into an interactive game where players and AI agents share rules, seeds, and rewards. U
+G:game-anything game tooling hkuds learning-games agent-native-gaming gamehub game-harness interactive-learning
+U[2]:
+  Operate HKUDS/Game-Anything, an agent-native gaming platform and CLI harness (ga / harness/cli/ga.mjs) that tu
+  Boundary: Gate npm installs, workspace installer scripts (scripts/install.sh), game server launches, and GameH
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Inspect Node.js (20.10+) and Python (3.10+) availability before cloning HKUDS/Game-Anything
+  3,Install dependencies and verify the CLI entrypoint: npm install && node harness/cli/ga.mjs --help
+  4,Scaffold or inspect a learning game using harness/kits/genre-templates and harness/kits/style-packs
+  5,Attach to an isolated coding-agent workspace on demand with bash scripts/install.sh <workspace> --claude (or -
+  6,Validate deterministic gameplay rules; seeds; and six-check quality criteria before opening a GameHub PR
+R[1]:
+  Pinned upstream commit 61b25df648cae1029d3f5d449dd5be3c3eee578e

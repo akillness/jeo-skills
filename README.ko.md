@@ -371,7 +371,7 @@ node ~/.agents/jev/jev-harness.mjs \
 
 ## 📚 스킬 목록
 
-> `.agent-skills/skills.json`에서 생성 · 530개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
+> `.agent-skills/skills.json`에서 생성 · 538개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
 
 ### 🌐 웹 (78개)
 
@@ -463,9 +463,9 @@ node ~/.agents/jev/jev-harness.mjs \
 
 </details>
 
-### 🏗 인프라 (30개)
+### 🏗 인프라 (32개)
 
-하위 분류: `deployment` (2), `environment` (2), `observability` (4), `security` (9), `cloud-data` (9), `automation` (0), `tooling` (4)
+하위 분류: `deployment` (3), `environment` (2), `observability` (4), `security` (9), `cloud-data` (9), `automation` (0), `tooling` (5)
 
 <details>
 <summary>스킬 보기</summary>
@@ -502,12 +502,14 @@ node ~/.agents/jev/jev-harness.mjs \
 | `claude-code-router` |
 | `claude-squeeze` |
 | `snyk-agent-scan` |
+| `basinkv` |
+| `kiri` |
 
 </details>
 
-### 🎮 게임 (57개)
+### 🎮 게임 (58개)
 
-하위 분류: `client` (10), `web` (5), `server` (1), `design-ui` (7), `audio` (1), `animation` (5), `motion-vfx` (4), `sprite-image` (3), `art-resources` (5), `storytelling` (0), `tooling` (9), `qa-performance` (5), `release` (2)
+하위 분류: `client` (10), `web` (5), `server` (1), `design-ui` (7), `audio` (1), `animation` (5), `motion-vfx` (4), `sprite-image` (3), `art-resources` (5), `storytelling` (0), `tooling` (10), `qa-performance` (5), `release` (2)
 
 <details>
 <summary>스킬 보기</summary>
@@ -571,12 +573,13 @@ node ~/.agents/jev/jev-harness.mjs \
 | `3d-vibe-coding` |
 | `opengame` |
 | `3ds-max-modeling-suite` |
+| `game-anything` |
 
 </details>
 
-### 🎬 크리에이티브 미디어 (50개)
+### 🎬 크리에이티브 미디어 (51개)
 
-하위 분류: `image` (12), `video` (23), `motion` (2), `audio` (2), `presentation` (1), `diagram` (3), `design` (5), `capture` (0), `storytelling` (2)
+하위 분류: `image` (13), `video` (23), `motion` (2), `audio` (2), `presentation` (1), `diagram` (3), `design` (5), `capture` (0), `storytelling` (2)
 
 <details>
 <summary>스킬 보기</summary>
@@ -633,12 +636,13 @@ node ~/.agents/jev/jev-harness.mjs \
 | `video-watermark-remover` |
 | `ai-nsfw-art-generator` |
 | `ai-youtube-shorts-generator` |
+| `comfyui` |
 
 </details>
 
-### ⌨️ CLI 도구 (51개)
+### ⌨️ CLI 도구 (52개)
 
-하위 분류: `developer-cli` (12), `ai-cli` (21), `media-cli` (1), `automation-cli` (8), `search-cli` (8), `benchmark-cli` (1)
+하위 분류: `developer-cli` (12), `ai-cli` (22), `media-cli` (1), `automation-cli` (8), `search-cli` (8), `benchmark-cli` (1)
 
 <details>
 <summary>스킬 보기</summary>
@@ -696,12 +700,13 @@ node ~/.agents/jev/jev-harness.mjs \
 | `happy` |
 | `jarrodwatts-hud` |
 | `ccusage` |
+| `walle` |
 
 </details>
 
-### 🤖 AI 및 에이전트 (98개)
+### 🤖 AI 및 에이전트 (100개)
 
-하위 분류: `orchestration` (30), `agent-frameworks` (25), `skill-authoring` (6), `evaluation` (10), `memory` (9), `planning-review` (13), `discovery` (3), `prompting` (2)
+하위 분류: `orchestration` (31), `agent-frameworks` (26), `skill-authoring` (6), `evaluation` (10), `memory` (9), `planning-review` (13), `discovery` (3), `prompting` (2)
 
 <details>
 <summary>스킬 보기</summary>
@@ -806,6 +811,8 @@ node ~/.agents/jev/jev-harness.mjs \
 | `signal-ai-chatbot` |
 | `memochka-telegram-bot` |
 | `token-optimizer` |
+| `gora` |
+| `how-agentic` |
 
 </details>
 
@@ -856,9 +863,9 @@ node ~/.agents/jev/jev-harness.mjs \
 
 </details>
 
-### 🔭 연구 및 분석 (25개)
+### 🔭 연구 및 분석 (26개)
 
-하위 분류: `academic` (5), `web-research` (5), `data-analysis` (5), `experimentation` (4), `benchmarking` (2), `intelligence` (4)
+하위 분류: `academic` (5), `web-research` (5), `data-analysis` (6), `experimentation` (4), `benchmarking` (2), `intelligence` (4)
 
 <details>
 <summary>스킬 보기</summary>
@@ -890,6 +897,7 @@ node ~/.agents/jev/jev-harness.mjs \
 | `smartgrow-plant-monitor` |
 | `pokerwise-ai-trainer` |
 | `es-ine-mcp` |
+| `jastxmarket` |
 
 </details>
 
@@ -1062,6 +1070,25 @@ PYTHONDONTWRITEBYTECODE=1 python3 scripts/changelog.py check
 
 <!-- WHATS-NEW:START -->
 
+## 🆕 v2026-12-07 업데이트
+
+| 변경 사항 | 상세 내용 |
+|--------|---------|
+| **트렌딩 AI·인프라 오퍼레이터 번들 (`trending-ai-and-infra-operators`, 총 538개 스킬)** | 소스 고정 오퍼레이터 스킬 8종(`game-anything`, `gora`, `walle`, `how-agentic`, `jastxmarket`, `basinkv`, `kiri`, `comfyui`)을 추가했습니다. 에이전트 네이티브 학습 게임(`HKUDS/Game-Anything`), 셀프호스트 멀티 에이전트 워크스페이스(`coytx/gora`), macOS 코딩 에이전트 정리기(`sidharthrajaram/walle`), Datawhale 에이전트 설계 핸드북(`datawhalechina/how-agentic`), AI 퀀트 백테스팅(`nazribenla/jastxmarket`), 제한 VRAM 희소 KV 오프로딩(`zellige-ai/basinkv`)과 함께, 무코드 사칭 저장소 대신 공식 업스트림으로 검증된 `kiri`(`libracoder/kiri`)와 `comfyui`(`Comfy-Org/ComfyUI`)를 고정 참조합니다. 각 스킬은 `SKILL.md`, `<=1536B` 정규 `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, 오프라인 `scripts/preflight.py`, 회귀 테스트 `scripts/test_trending_ai_and_infra_operators.py`를 포함합니다. |
+
+## 🆕 v2026-11-28 업데이트
+
+| 변경 사항 | 상세 내용 |
+|--------|---------|
+| **`likec4` 소프트웨어 아키텍처 As-Code 및 실시간 다이어그램 운영 스킬 추가 (총 530개 스킬)** | [`likec4/likec4`](https://github.com/likec4/likec4) (`9c5d75f`, MIT)를 고정 참조하는 `.agent-skills/likec4` (`engineering` / `architecture`)를 추가했습니다. C4 모델 및 Structurizr DSL 기반의 아키텍처 모델링 언어(.c4/.likec4), 실시간 다이어그램 미리보기 서버(`start`), 다중 타겟 내보내기(React, Webcomponents, PNG, D2, Mermaid), 및 AI 에이전트 아키텍처 질의용 MCP(`@likec4/mcp`) 연동을 다룹니다. `SKILL.toon`, `references/upstream.md`, SHA-256 검증 `references/source.json`, 오프라인 `scripts/preflight.py`, `evals/evals.json`, `scripts/test_likec4_skill.py`를 포함합니다. |
+| **Claude 비용 절감 및 보안 강화 오퍼레이터 번들 (`claude-security-and-cost`, 총 529개 스킬)** | 소스 고정 오퍼레이터 스킬 8종 (`promptfoo`, `skills-janitor`, `skillspector`, `token-optimizer`, `claude-code-router`, `claude-squeeze`, `keploy`, `snyk-agent-scan`)을 추가했습니다. 각 스킬은 `SKILL.md`, `SKILL.toon`, `references/upstream.md`, SHA-256 검증 `references/source.json`, 오프라인 `scripts/preflight.py`, `evals/evals.json`을 포함하며 README 3종, `setup-all-skills-prompt.md`, `docs/attribution.md`와 동기화되었습니다. |
+| **`100x-engineer` 형식 검증 코딩 에이전트 워크플로 스킬 추가 (총 521개 스킬)** | [`DeadInternetStudios/100x-engineer-skill`](https://github.com/DeadInternetStudios/100x-engineer-skill) (`b3e610e`, MIT)를 고정 참조하는 `.agent-skills/100x-engineer` (`engineering` / `code-quality`)를 추가했습니다. 작은 코드 블록의 6가지 속성 명세, 모든 상태의 철저한 검사, `verify/ledger.tsv`의 최신성 관리, 장시간 실행 검토 작업의 승인 gate를 다룹니다. `SKILL.toon`, `references/upstream.md`, SHA-256 검증 `references/source.json`, 오프라인 `scripts/preflight.py`, `evals/evals.json`, `scripts/test_100x_engineer_skill.py`를 포함합니다. |
+| **커뮤니티 AI 도구 및 채팅·크리에이티브 운영 스킬 번들 (`community-ai-tools`, 총 520개 스킬)** | 소스 고정 오퍼레이터 스킬 10종 (`pokerwise-ai-trainer`, `caldrin-search-oss`, `es-ine-mcp`, `ai-api-proxy`, `gemini-pro-engine`, `ai-nsfw-art-generator`, `signal-ai-chatbot`, `ai-youtube-shorts-generator`, `3ds-max-modeling-suite`, `memochka-telegram-bot`)을 추가했습니다. 각 스킬은 `SKILL.md`, `SKILL.toon`, `references/upstream.md`, SHA-256 검증 `references/source.json`, 오프라인 `scripts/preflight.py`, `evals/evals.json`을 포함하며 README 3종, `setup-all-skills-prompt.md`, `docs/attribution.md`와 동기화되었습니다. |
+| **`codekb` 엔터프라이즈 다중 리포지토리 코드 이해(Code Understanding) 운영 스킬 추가 (총 510개 스킬)** | [`awslabs/codekb`](https://github.com/awslabs/codekb) (`a3cebdfcd7b8378a1595299ec49017e676711f83`, Apache-2.0)를 고정 참조하는 `.agent-skills/codekb` (`engineering` / `code-navigation`)를 추가했습니다. AWS Labs가 개발한 자율 소프트웨어 팩토리(Autonomous Software Factory) 플랫폼으로, 조직 내 수천 개 리포지토리 전반의 시맨틱 컴포넌트 탐색, 의존성/영향도 분석, 모델 컨텍스트 프로토콜(MCP Streamable HTTP `/mcp/mcp`) 연동을 다룹니다. `SKILL.toon`, `references/upstream.md`, SHA-256 검증 `references/source.json`(5건), 오프라인 `scripts/preflight.py`, `evals/evals.json`, `scripts/test_codekb_skill.py`를 포함합니다. |
+| **`ephyra` 에이전틱 속성 기반 테스팅(Property-Based Testing) 운영 스킬 추가 (총 509개 스킬)** | [`datadog-labs/ephyra`](https://github.com/datadog-labs/ephyra) (`e80b0cafb23432b3f4952424c3627fe2b4538436`, MIT)를 고정 참조하는 `.agent-skills/ephyra` (`engineering` / `testing`)를 추가했습니다. Datadog Systems Research가 개발한 귀납적(inductive) 테스트 생성기 합성, 커버리지 유도 힐클라이밍 최적화, 차등 퍼징 오라클(Crash, Round-trip, Reference model, Invariants) 및 비-Rust 시스템 드라이버 하네스를 다룹니다. `SKILL.toon`, `references/upstream.md`, SHA-256 검증 `references/source.json`(5건), 오프라인 `scripts/preflight.py`, `evals/evals.json`, `scripts/test_ephyra_skill.py`를 포함합니다. |
+| **신규 커뮤니티 AI 및 에이전트 애플리케이션 번들 (`emerging-ai-apps`, 총 508개 스킬)** | 트렌딩 오픈소스 AI 도구 및 자율 에이전트 10종에 대한 소스 고정 오퍼레이터 스킬 (`captae`, `agentnative-v2`, `gemini-trading-agents`, `biosignal-llm-rl`, `aigc-paper-rewrite`, `gguf-radar`, `video-watermark-remover`, `smartgrow-plant-monitor`, `crypto-ai-trading-bot`, `rpocket-agentower`)을 추가했습니다. 각 스킬은 `SKILL.md`, `SKILL.toon`, `references/upstream.md`, SHA-256 검증 `references/source.json`, 오프라인 `scripts/preflight.py`, `evals/evals.json`을 포함하며 README 3종, `setup-all-skills-prompt.md`, `docs/attribution.md`와 동기화되었습니다. |
+| **깃허브 급상승 AI 및 에이전트 오퍼레이터 번들 (`trending-github-ai`, 총 498개 스킬)** | 깃허브 급상승 AI 리포지토리 10종에 대한 소스 고정 오퍼레이터 스킬 (`opengame`, `llm-asm`, `safe-anything`, `inkworks`, `waifu2x-vulkan`, `pequalnp-proofs`, `freellm-router`, `garimpo`, `h3-creator-studio`, `rollerskate-robot`)을 추가했습니다. 각 스킬은 `SKILL.md`, `SKILL.toon`, `references/upstream.md`, SHA-256 검증 `references/source.json`, 오프라인 `scripts/preflight.py`, `evals/evals.json`을 포함하며 README 3종, `setup-all-skills-prompt.md`, `docs/attribution.md`와 동기화되었습니다. |
+
 ## 🆕 v2026-11-27 업데이트
 
 | 변경 사항 | 상세 내용 |
@@ -1087,23 +1114,6 @@ PYTHONDONTWRITEBYTECODE=1 python3 scripts/changelog.py check
 | **AI UI · CPU OCR · AI 신조어 레이더 스킬 5종 추가 (총 449개)** | `affectui` (`flohoeller/affectui` @ `60308e4e`), `open-intelligent-ui` (`thesysdev/open-intelligent-ui` @ `dd45370b`), `solid-glass` (`deeplethe/solid-glass` @ `6e8903e4`), `indra` (`datalab-to/indra` @ `ca81e18f`), `new-term-radar` (`zhuyansen/new-term-radar` @ `6ae52fc0`) 5개 스킬을 추가했습니다. 각 스킬은 표준 `SKILL.md`, 압축 요약 `SKILL.toon`, `references/`·`sources.md`, `evals/evals.json`, 오프라인 표준 라이브러리 `scripts/preflight.py` 헬퍼와 회귀 테스트(`scripts/test_five_new_skills_preflight.py`)를 포함하며 449개 카탈로그, README 3개 언어 목록, `setup-all-skills-prompt.md`를 동기화했습니다. |
 | **Jev 고빈도 훅 중복 제거·정상 출력 사전 필터링 및 `qev-0.8b` 32K/36,000자 튜닝** | 강제(`enforce`) 경계를 약화하지 않으면서 반복 에이전트 루프의 불필요한 로컬/API 호출을 크게 줄였습니다. `jev-plugin.mjs`는 `~/.agents/jev/cache/`에 프롬프트 라우팅(`route-v1`, 기본 10분 `JEV_PROMPT_CACHE_TTL_MS`)·`jeo-preprompt`·`advisory` `PreToolUse`(`pretool-v1`, 기본 60초 `JEV_PRETOOL_CACHE_TTL_MS`, `enforce`는 미캐시) TTL 캐시를 추가하고, `PostToolUse`/`jeo-posttool`에서 16자 이하 또는 의심 패턴이 없는 정상 출력을 사전 스킵합니다(`JEV_UNTRUSTED_MODERATION=strict`로 해제 가능). 확장 컨트롤러(`jeopi`/`omp`/`pi`/`gjc` 공용 `jev-controller.mjs`)는 `reviewMode === 'off'`일 때 `tool_call` 서브프로세스를 띄우지 않고, `toolCallId` 기준 중복 `tool_call`/`before_tool_call`과 동일 `context` 블록 반복을 차단합니다. `jev-harness.mjs`는 한국어 동사 어미/프롬프트 작성 BM25 확장(`jev-index-v4`)을 반영하고, `qev` `local` `maxStateChars` 상한을 `12,000`에서 `36,000`자로 상향(`JEV_QEV_MAX_STATE_CHARS`)했으며 `com.jeo-skills.qev-server.plist`·`jev-setup.sh` 기본 컨텍스트를 `-c 32768`(`JEV_QEV_CTX`)로 통일했습니다. |
 | **`setup-all-skills-prompt.md` 통합 및 `jeo` 훅·MCP 호스트 추가** | `setup.md`를 `setup-all-skills-prompt.md`로 통합하고 `jeo`(`hooks-install --agent jeo`, `jev/plugins/`, `jev-setup.sh`, `com.jeo-skills.qev-server.plist`, `setup-mcp-hosts.py` 호스트 목록)를 추가했으며 `jev/README.md`에 신규 Jev 환경 변수를 반영했습니다. |
-
-## 🆕 v2026-11-17 업데이트
-
-| 변경 사항 | 상세 내용 |
-|--------|---------|
-| **Rust Anything 점진적 코드베이스 재작성 및 차분 검증 스킬** | 업스트림 `075335cf4b05f51c82fcf389acd3003266a32fc6`에 고정한 `rust-anything`을 추가했습니다. Strangler Fig 패턴 기반 점진적 FFI 브리징(PyO3, napi-rs, C-ABI), CLI 및 HTTP 서비스에 걸친 골든 레코드-앤-리플레이 동작 검증, 허용 오차 보정, 오프라인 작업공간 프리플라이트 헬퍼를 제공합니다. 스킬 444개 카탈로그, README 3개 언어 목록과 setup 가이드를 동기화했습니다. |
-| **Arnis 현실 OpenStreetMap-마인크래프트 복셀 생성 스킬** | 업스트림 `95594dbb5164d67d9a25a410a74c16f3c99b0d0d`에 고정한 `arnis`를 추가했습니다. OpenStreetMap 벡터 피처 파싱, DEM 고도 스케일링, 건물 및 지붕 돌출, 커스텀 JSON 블록 팔레트 매핑, Anvil 리전(`.mca`) 및 WorldEdit 스키매틱(`.schem`) 내보내기, 오프라인 바운딩 박스 프리플라이트 헬퍼를 제공합니다. 스킬 442개 카탈로그, README 3개 언어 목록과 setup 가이드를 동기화했습니다. |
-| **MiniMind 초경량 LLM 밑바닥 훈련 및 정렬 스킬** | 업스트림 `233d00fa068ec2b8c0d4f07b703934d6391a5a73`에 고정한 `minimind`를 추가했습니다. 초경량 Transformer 및 MoE 아키텍처(26M–104M 파라미터), 인과적 사전 훈련, Full 및 LoRA 지시 튜닝, DPO(Direct Preference Optimization), 추론 증류(`<think>` 토큰), GGUF 변환, 오프라인 파라미터 추정 프리플라이트 헬퍼를 제공합니다. 스킬 441개 카탈로그, README 3개 언어 목록과 setup 가이드를 동기화했습니다. |
-| **Jev SSOT 메타데이터 인덱싱·BM25+IDF 프리필터링 및 3계층 `assist` 주입** | `AGENTS.md` SSOT 원칙(`category`·`subcategory`·`tags`·`relationships`는 `.agent-skills/skills.json`에만 단일 소스로 유지하고 `SKILL.md`에 중복 기재하지 않음)을 준수하면서 `loadCatalog`와 `resolveExcerptRoot`가 440개 스킬 전체의 `category`·`subcategory`·`tags`·`keyword`·`platforms` 및 최상위 `relationship_groups`와 `SKILL.md` 보조 frontmatter(`compatibility`·`permissions`·`allowed-tools`·`triggers` 및 설명 내 트리거)를 함께 인덱싱합니다. `skillMetadataAndExcerpt`는 인접 `SKILL.toon` 요약(`extractToonExcerpt`로 `U`/`R`/`S` 섹션 우선 및 중복 헤더 제거) 또는 코드 블록을 피한 `SKILL.md` 핵심 섹션(`Triggers` / `When to Use` / `Route-outs` / `Non-goals` / `Constraints`)을 우선 추출해 `budgetCandidates`로 백엔드 상태 한도 내에 직렬화합니다. `--prefilter auto`에서 64개 이상 카탈로그는 OpenSpace 로컬 BM25 사전 가중치(`openspace/scripts/route_prompt.py --json`, `OPENSPACE_PRIOR_WEIGHT = 3.0`, 비활성화 `--no-openspace-prior` / `JEV_OPENSPACE_PRIOR=0`)와 결합된 한·영 BM25/IDF 필드 가중 압축(`name > tags/triggers > category/subcategory > description/relationships`) 후 단일 Jev `which` + `fits::<name>` 정밀 검증을 수행하고(어휘 일치가 없고 샤드 `<= 4`개면 메타 병기 `sharded`로 폴백), `route-skills` `topK` 응답에 `subcategory`·`tags`·`relationships`·`permissions`·해석된 `path` 및 선택적 `toonPath`/`allowedTools`/`compatibility`를 포함합니다. `jev-plugin.mjs` `assist` 주입(`echo-turn-jeopi` / `jev-setup.sh`)은 3계층(`SKILL.toon` → 1,536바이트 초과 `SKILL.md`의 핵심 메타·섹션 + `Source:` 전체 읽기 지시 → 소형 `SKILL.md` 전문)과 Jev 백엔드 장애 시 OpenSpace 폴백을 지원하며, `scripts/skills-upgrade.sh`가 비심볼릭 `~/.agents/jev/skills.json` 스냅샷도 함께 동기화합니다. |
-| **Jev System One 7대 유스케이스 CLI 확장 및 등급 게이팅** | `decide-action`(상한 적용 UI/브라우저 행동 선택, 미검증·모의 백엔드에서 `execute`→`confirm` 강등), `route-model`(복잡도·`needs_reasoning` 기반 모델 계층 라우팅), `gate-tool`(`choiceCap` 제한 도구 실행 전 안전 게이트, 미검증·모의 백엔드에서 `allow`→`confirm` 강등), `moderate --scope untrusted`(간접 프롬프트 인젝션 점검), `evaluate-run --detailed`(`qualityGrade`·`failureCategory`), `calibrate-judge`(라벨 데이터셋 기반 TPR/TNR 혼동 행렬), `manage-memory --score-importance`, 그리고 하이브리드 BM25+등급형 `rerank`를 추가했습니다. |
-
-## 🆕 v2026-11-16 업데이트
-
-| 변경 사항 | 상세 내용 |
-|--------|---------|
-| **NVIDIA SkillEvaluator 전체 카탈로그(440개 스킬) 보안 감사 및 개선** | `.agent-skills/` 전체 440개 스킬에 `skillevaluator security-scan`(`0.8.0` / `SkillSpector 2.13.3`)을 실행하고 Jev(`jev-harness.mjs` 검토·평가), 병렬 서브에이전트 배치(`RemediateBatch01–10`, `PolishBatchA–C`, `LiveScan1–4`), `agy`(`gemini-4-carbon-high`)를 연계해 보안 취약점과 정적 경고를 체계적으로 개선했습니다. **실측 BEFORE → AFTER(`skillevaluator-security.json`, 440/440)**: 통과 스킬 **221 → 366개**(+145, 83.2%), 실패 **192 → 63개**(-67.2%), 미완료 **27 → 11개**(-59.3%), `CRITICAL`/`HIGH` 무검출 스킬 **248 → 377 / 440개(85.7%)**, `CRITICAL`/`HIGH` 보유 스킬 **192 → 63개**(-67.2%), `CRITICAL` 발견 **4 → 0건**, `HIGH` **956 → 290건**(-69.7%), `MEDIUM` **1,296 → 647건**(-50.1%), `LOW` **61 → 12건**(-80.3%)이며 `LP1`(109→0)·`E2`(21→0)·`AE1`(114→0)·`LP3`(10→0)·`SC8`/`SC9`(52→0)을 전량 해소했습니다. 사후 리뷰를 통해 `agent-manager/scripts/install.sh`(`fi` 복구)·`agent-manager/evals/evals.json`·`lightpanda/evals/evals.json` 구문 오류 및 `animato/SKILL.md`·`animato_agent.py` 독스트링 길이(`animato` `passed`, `HIGH`/`AE1` 0건)까지 수정했습니다. 주요 조치: `animato`·`gbro-collage-broll`·`scientific-llm-benchmarks`·`elevenlabs-tts`의 HTTPS/호스트 화이트리스트 및 리다이렉트 차단(`TT3`), 최소 허용 환경변수 전달(`E2`, `obsidian-second-brain`·`zvec-grep` 포함), 51개 스킬 `permissions:` 최소 권한 선언(`LP1`/`LP3`), 32개 공용 `scripts/preflight.py`의 순수 표준 라이브러리 `percent_encode` 적용, `__pycache__`/`.pyc`/`.DS_Store`·`\u200b` 제로폭 문자·과다 공백 제거(`SC8`/`SC9`/`P2`/`P9`), `npx`/`uvx` 버전 고정(`RP1`), `curl \| sh`를 다운로드-검증-실행 절차로 교체(`SC2`/`TM2`), 안전 문구·DOM 정제(`P1`/`P6`/`AR2`/`OH1`), `static_parse_limit` 정리(`AE1`), 그리고 `skills.json`/`skills.toon`/README 프로젝션 동기화를 완료했습니다. |
-| **CanyonOS·`jeox` 코드 그래프 및 설정 가이드 동기화** | 440번째 카탈로그 스킬 `canyonos`(`.canyon` 멀티에이전트 배포 운영자)와 `jeox`(`scripts/jeox.py` SQLite/FTS5 폴백 코드 그래프 및 `scripts/setup-workspace.py` `step_jeox`) 현황을 `README.md`·`README.ko.md`·`README.es-ES.md` 및 `setup-all-skills-prompt.md`(Step 5B·Step 7·온디맨드 NVIDIA SkillEvaluator 섹션)에 반영했습니다. |
 
 > 📜 이전 기록: [`changelog/ko/`](changelog/ko/) (월별 파일, 최신순).
 

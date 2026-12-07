@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "skill": "game-anything",
+  "repository": "HKUDS/Game-Anything",
+  "commit": "61b25df648cae1029d3f5d449dd5be3c3eee578e",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "3875292da242c98ee16f528d3cbb8bf5913c41f34ce89005d978700c6246eefe",
+      "size": 36001,
+      "url": "https://github.com/HKUDS/Game-Anything/blob/61b25df648cae1029d3f5d449dd5be3c3eee578e/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "a223c955c7276e23ba990c962b1b506f7e14b95aa721baedd62a9f830b5a9ca8",
+      "size": 1083,
+      "url": "https://github.com/HKUDS/Game-Anything/blob/61b25df648cae1029d3f5d449dd5be3c3eee578e/LICENSE"
+    },
+    {
+      "path": "package.json",
+      "sha256": "e2bb066a0decb4283c24839ef051583d7920d4ac14e612da2c4bbaa3f8acec9c",
+      "size": 2384,
+      "url": "https://github.com/HKUDS/Game-Anything/blob/61b25df648cae1029d3f5d449dd5be3c3eee578e/package.json"
+    }
+  ],
+  "tools": [
+    {
+      "name": "node"
+    },
+    {
+      "name": "npm"
+    },
+    {
+      "name": "python3"
+    }
+  ]
+}

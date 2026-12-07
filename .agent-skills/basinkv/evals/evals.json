@@ -1,0 +1,25 @@
+{
+  "skill_name": "basinkv",
+  "evals": [
+    {
+      "id": "basinkv-vllm-connector",
+      "prompt": "How do I enable BasinKV's RAM + NVMe tiered prefix cache in vLLM V1 for Qwen3-8B?",
+      "expected_outcome": "Explains installing `basinkv`, passing `--no-enable-prefix-caching`, and configuring `--kv-transfer-config` with `kv_connector: OasisKVConnector`, `cache_mode: mixed`, and bounded RAM/NVMe cache paths.",
+      "assertions": [
+        "specifies `OasisKVConnector` in `--kv-transfer-config`",
+        "includes `--no-enable-prefix-caching` and cache size/dir settings",
+        "gates pip install and serving daemon startup"
+      ]
+    },
+    {
+      "id": "basinkv-llamacpp-wiring",
+      "prompt": "How do I build llama.cpp with BasinKV sparse KV offloading on Apple Silicon or CUDA?",
+      "expected_outcome": "Details checking out pinned llama.cpp commit `15dd330d5`, applying `integrations/llamacpp/apply_llamacpp_wiring.py`, building with `-DGGML_CUDA=ON` or `-DGGML_METAL=ON`, and launching `llama-server --oasiskv`.",
+      "assertions": [
+        "references `apply_llamacpp_wiring.py` on pinned commit `15dd330d5`",
+        "includes CMake CUDA or Metal build flags",
+        "mentions `--oasiskv` server flags and host-check verification"
+      ]
+    }
+  ]
+}

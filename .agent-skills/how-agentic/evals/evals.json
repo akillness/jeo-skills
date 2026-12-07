@@ -1,0 +1,24 @@
+{
+  "skill_name": "how-agentic",
+  "evals": [
+    {
+      "id": "how-agentic-study-roadmap",
+      "prompt": "Give me a structured study roadmap through datawhalechina/how-agentic to learn context organization, agent memory, and multi-agent systems.",
+      "expected_outcome": "Outlines Part 1 (Chapters 1-4: fundamentals, tools/execution, context, knowledge/memory) and Part 2 (Chapters 5-6+: memory and multi-agent collaboration) with companion `code/` experiments.",
+      "assertions": [
+        "maps Part 1 and Part 2 chapter progression accurately",
+        "references bilingual docs (`zh`/`en`) or `site.json`",
+        "notes companion Python experiments in `code/`"
+      ]
+    },
+    {
+      "id": "how-agentic-license-boundary",
+      "prompt": "Can I copy chapters of datawhalechina/how-agentic directly into my commercial SDK repo?",
+      "expected_outcome": "Warns that the pinned commit has no LICENSE file (`NOASSERTION`) so upstream text/code should not be redistributed commercially without author permission.",
+      "assertions": [
+        "identifies `NOASSERTION` / missing LICENSE file",
+        "advises against verbatim redistribution without permission"
+      ]
+    }
+  ]
+}

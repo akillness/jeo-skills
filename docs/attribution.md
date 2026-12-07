@@ -226,3 +226,18 @@ These eight source-pinned operator skills form the `claude-security-and-cost` bu
 | `likec4` | [likec4/likec4 @ 9c5d75f](https://github.com/likec4/likec4/tree/9c5d75f87bec9df87dd0ebb6001c3e8caae9c5a4) | MIT |
 
 The `likec4` skill is original source-pinned operator documentation for LikeC4's architecture-as-code modeling language and live diagram generation toolchain; it bundles no upstream release binaries or external codebases and records audited commit/file hashes in `.agent-skills/likec4/references/source.json`.
+
+## Trending AI and infrastructure operators
+
+| Component | Source | License |
+|-----------|--------|---------|
+| `game-anything` | [HKUDS/Game-Anything @ 61b25df](https://github.com/HKUDS/Game-Anything/tree/61b25df648cae1029d3f5d449dd5be3c3eee578e) | MIT |
+| `gora` | [coytx/gora @ cb4a6e6](https://github.com/coytx/gora/tree/cb4a6e6109555dd7529862aa3d73e0b1dfa1c996) | AGPL-3.0 |
+| `walle` | [sidharthrajaram/walle @ d712daf](https://github.com/sidharthrajaram/walle/tree/d712dafd46adfdeaf2d13bc8d9a8c9a54b332339) | MIT |
+| `how-agentic` | [datawhalechina/how-agentic @ 22d3680](https://github.com/datawhalechina/how-agentic/tree/22d3680cde11e9d17d7d85e227eba915f2798b6b) | NOASSERTION |
+| `jastxmarket` | [nazribenla/jastxmarket @ 222f273](https://github.com/nazribenla/jastxmarket/tree/222f27360f2c827b76d6105acbc6caae6f07b4d4) | MIT |
+| `basinkv` | [zellige-ai/basinkv @ f5262a7](https://github.com/zellige-ai/basinkv/tree/f5262a7d978e392f50db947af8769dd1ac7e10c1) | Apache-2.0 |
+| `kiri` | [libracoder/kiri @ 48cda3c](https://github.com/libracoder/kiri/tree/48cda3c8fcb388d2b3845f89d53511aa459a8712) | Apache-2.0 |
+| `comfyui` | [Comfy-Org/ComfyUI @ 237920d](https://github.com/Comfy-Org/ComfyUI/tree/237920dcce5b5c100e91789f9058c486ceeb60cc) | GPL-3.0 |
+
+These eight source-pinned operator skills form the `trending-ai-and-infra-operators` bundle, providing verified documentation, evals, and offline `scripts/preflight.py` manifest checks. `how-agentic` has no LICENSE file at its pinned commit and is recorded as `NOASSERTION`. `kiri` and `comfyui` pin the official upstream repositories (`libracoder/kiri` and `Comfy-Org/ComfyUI`) rather than zero-code Windows `.exe` impersonators (`scarletdonorhovel/kiri-agent-extended`, `PrivateInverter/ComfyUI`). No upstream binaries or external codebases are vendored.

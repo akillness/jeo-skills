@@ -1,7 +1,7 @@
 {
   "version": "2.1.0",
   "generated": "2026-10-21",
-  "skill_count": 530,
+  "skill_count": 538,
   "taxonomy": {
     "web": {
       "subcategories": [
@@ -238,7 +238,9 @@
       "skillspector",
       "claude-code-router",
       "claude-squeeze",
-      "snyk-agent-scan"
+      "snyk-agent-scan",
+      "basinkv",
+      "kiri"
     ],
     "game": [
       "implement-fog-of-war",
@@ -297,7 +299,8 @@
       "unimate",
       "3d-vibe-coding",
       "opengame",
-      "3ds-max-modeling-suite"
+      "3ds-max-modeling-suite",
+      "game-anything"
     ],
     "creative-media": [
       "aura-asset-images",
@@ -349,7 +352,8 @@
       "agentnative-v2",
       "video-watermark-remover",
       "ai-nsfw-art-generator",
-      "ai-youtube-shorts-generator"
+      "ai-youtube-shorts-generator",
+      "comfyui"
     ],
     "cli-tools": [
       "context7",
@@ -402,7 +406,8 @@
       "indra",
       "happy",
       "jarrodwatts-hud",
-      "ccusage"
+      "ccusage",
+      "walle"
     ],
     "ai-agents": [
       "bmad",
@@ -502,7 +507,9 @@
       "gemini-pro-engine",
       "signal-ai-chatbot",
       "memochka-telegram-bot",
-      "token-optimizer"
+      "token-optimizer",
+      "gora",
+      "how-agentic"
     ],
     "engineering": [
       "audit-reference-originality",
@@ -566,7 +573,8 @@
       "aigc-paper-rewrite",
       "smartgrow-plant-monitor",
       "pokerwise-ai-trainer",
-      "es-ine-mcp"
+      "es-ine-mcp",
+      "jastxmarket"
     ],
     "business": [
       "marketing-automation",
@@ -785,7 +793,8 @@
     "infrastructure": {
       "deployment": [
         "deployment-automation",
-        "vercel-deploy"
+        "vercel-deploy",
+        "kiri"
       ],
       "environment": [
         "environment-setup",
@@ -824,7 +833,8 @@
         "unity-cli",
         "skills-janitor",
         "claude-code-router",
-        "claude-squeeze"
+        "claude-squeeze",
+        "basinkv"
       ]
     },
     "game": {
@@ -897,7 +907,8 @@
         "gamefactory-3a",
         "arnis",
         "unity-skills",
-        "opengame"
+        "opengame",
+        "game-anything"
       ],
       "qa-performance": [
         "game-build-log-triage",
@@ -924,7 +935,8 @@
         "higgsfield-soul-id",
         "higgsfield-youtube-thumbnail",
         "waifu2x-vulkan",
-        "ai-nsfw-art-generator"
+        "ai-nsfw-art-generator",
+        "comfyui"
       ],
       "video": [
         "browser-video-recording",
@@ -1016,7 +1028,8 @@
         "indra",
         "happy",
         "jarrodwatts-hud",
-        "ccusage"
+        "ccusage",
+        "walle"
       ],
       "media-cli": [
         "compresso"
@@ -1076,7 +1089,8 @@
         "rpocket-agentower",
         "ai-api-proxy",
         "signal-ai-chatbot",
-        "token-optimizer"
+        "token-optimizer",
+        "gora"
       ],
       "agent-frameworks": [
         "microsoft-agent-framework",
@@ -1103,7 +1117,8 @@
         "fastmcp",
         "rollerskate-robot",
         "crypto-ai-trading-bot",
-        "gemini-pro-engine"
+        "gemini-pro-engine",
+        "how-agentic"
       ],
       "skill-authoring": [
         "article-prompts-to-skills",
@@ -1228,7 +1243,8 @@
         "pattern-detection",
         "smartgrow-plant-monitor",
         "pokerwise-ai-trainer",
-        "es-ine-mcp"
+        "es-ine-mcp",
+        "jastxmarket"
       ],
       "experimentation": [
         "autoresearch",
@@ -1603,6 +1619,16 @@
       "claude-squeeze",
       "keploy",
       "snyk-agent-scan"
+    ],
+    "trending-ai-and-infra-operators": [
+      "game-anything",
+      "gora",
+      "walle",
+      "how-agentic",
+      "jastxmarket",
+      "basinkv",
+      "kiri",
+      "comfyui"
     ]
   },
   "retired_skills": {
@@ -18389,6 +18415,143 @@
         "diagram-generation",
         "c4-dsl",
         "interactive-diagrams"
+      ]
+    },
+    {
+      "name": "game-anything",
+      "category": "game",
+      "subcategory": "tooling",
+      "description": "Operate HKUDS/Game-Anything, an agent-native gaming platform and CLI harness (ga / harness/cli/ga.mjs) that turns any learning topic into an interactive game where players and AI agents share rules, seeds, and rewards. Use when scaffolding educational games from genre templates or style packs, installing the Game-Anything harness into Claude Code/Codex/Gemini workspaces, running six-check game validation, or publishing to GameHub. Do not use for standalone Unity/Three.js AAA game engine pipelines (route to unity-skills or threejs-game-skills). Triggers on: game-anything, HKUDS Game-Anything, play games learn anything, AGX gamehub, ga.mjs, agent-native learning game.",
+      "interface": "cli",
+      "path": "game-anything/SKILL.md",
+      "tags": [
+        "game-anything",
+        "hkuds",
+        "learning-games",
+        "agent-native-gaming",
+        "gamehub",
+        "game-harness",
+        "interactive-learning"
+      ]
+    },
+    {
+      "name": "gora",
+      "category": "ai-agents",
+      "subcategory": "orchestration",
+      "description": "Operate coytx/gora, a self-hosted multi-agent AI team workspace shipping an Electron desktop app, headless Node/SQLite server, web client, and Android client. Use when coordinating parallel coding agents across Claude Code, Codex, Cursor, OpenCode, Qwen, Kimi, ACP agents, and OpenAI-compatible endpoints in isolated git worktrees, or deploying the self-hosted Gora server via Docker Compose over SSH/VPN/TLS. Do not use for lightweight terminal-only git worktree scripts (route to project-session-manager). Triggers on: gora, coytx gora, self-hosted ai team, gora server, gora desktop, multi-provider agent workspace.",
+      "interface": "desktop",
+      "path": "gora/SKILL.md",
+      "tags": [
+        "gora",
+        "multi-agent",
+        "self-hosted",
+        "electron",
+        "git-worktrees",
+        "acp-agents",
+        "ai-team"
+      ]
+    },
+    {
+      "name": "walle",
+      "category": "cli-tools",
+      "subcategory": "ai-cli",
+      "description": "Operate sidharthrajaram/walle, a local macOS 13+ Swift CLI and menu bar app (WalleBar) that cleans up coding-agent exhaust left behind by Claude Code and Codex such as undo snapshots, scratch clones in /tmp, stale task worktrees, and half-written git packs. Use when reviewing recoverable disk space (`walle review`), recording persistent keep/skip rules (`walle note`), or monitoring agent artifact buildup locally without third-party cloud services. Do not use on Linux/Windows servers or for general Docker pruning. Triggers on: walle, WalleBar, agent cleanup, clean up claude code artifacts, codex disk cleanup, walle review, walle note.",
+      "interface": "cli",
+      "path": "walle/SKILL.md",
+      "tags": [
+        "walle",
+        "macos",
+        "swift",
+        "agent-cleanup",
+        "disk-hygiene",
+        "claude-code",
+        "codex"
+      ]
+    },
+    {
+      "name": "how-agentic",
+      "category": "ai-agents",
+      "subcategory": "agent-frameworks",
+      "description": "Navigate and apply datawhalechina/how-agentic (《从零开始设计智能体》 / Designing an AI Agent from Scratch), Datawhale's bilingual open-source learning handbook and companion Python experiments covering agent foundations, tool execution, context engineering, knowledge and memory architectures, and multi-agent collaboration. Use when studying or teaching 2026 agent design principles, following chapter-by-chapter Python implementations, or building local docs from `site.json`. Do not use as a production runtime SDK (route to langgraph-fundamentals or deep-agents-core). Triggers on: how-agentic, datawhale how-agentic, 从零开始设计智能体, designing an ai agent from scratch, datawhale agent handbook.",
+      "interface": "skill",
+      "path": "how-agentic/SKILL.md",
+      "tags": [
+        "how-agentic",
+        "datawhale",
+        "agent-design",
+        "context-engineering",
+        "agent-memory",
+        "multi-agent",
+        "curriculum"
+      ]
+    },
+    {
+      "name": "jastxmarket",
+      "category": "research",
+      "subcategory": "data-analysis",
+      "description": "Operate nazribenla/jastxmarket, an open-source AI-native quantitative trading workbench combining a FastAPI + NautilusTrader (Rust) + Man Group ArcticDB backend with a Next.js Quant Terminal, TradingView Pine Script v4/v5/v6 transpiler (Pine Lab), 4-agent investment committee, and Interactive Brokers paper/live runner. Use when running local quant backtests, seeding ArcticDB equity data, transpiling Pine strategies, or dry-running IBKR paper configs. Do not use for unattended live capital trading without explicit risk sign-off. Triggers on: jastxmarket, jastx, noki quant, pine lab transpiler, nautilustrader arcticdb, ai quant desk, ibkr_runner.",
+      "interface": "service",
+      "path": "jastxmarket/SKILL.md",
+      "tags": [
+        "jastxmarket",
+        "quantitative-trading",
+        "nautilustrader",
+        "arcticdb",
+        "pine-script",
+        "backtesting",
+        "fastapi"
+      ]
+    },
+    {
+      "name": "basinkv",
+      "category": "infrastructure",
+      "subcategory": "tooling",
+      "description": "Operate zellige-ai/basinkv, a bounded-VRAM sparse KV-cache offloading engine (OasisKV / SphereIndex / WHT-INT4 / RAM+NVMe tiered prefix caches) for llama.cpp, SGLang, and vLLM V1. Use when serving 64K to 256K+ long-context LLMs under tight GPU VRAM budgets without retraining, configuring `OasisKVConnector` in vLLM V1, launching SGLang with `--enable-oasiskv`, or patching pinned `llama.cpp` builds with `--oasiskv`. Do not use for general model weight quantization (route to gguf-quantization or awq-quantization). Triggers on: basinkv, oasiskv, OasisKVConnector, sparse kv cache, bounded vram kv offload, nvme kv cache, sphereindex, wht_int4.",
+      "interface": "library",
+      "path": "basinkv/SKILL.md",
+      "tags": [
+        "basinkv",
+        "oasiskv",
+        "kv-cache",
+        "sparse-attention",
+        "long-context",
+        "vllm",
+        "sglang",
+        "llama-cpp"
+      ]
+    },
+    {
+      "name": "kiri",
+      "category": "infrastructure",
+      "subcategory": "deployment",
+      "description": "Operate libracoder/kiri, a lightweight Rust container runtime for macOS, Windows, and Linux that replaces Docker Desktop while staying compatible with the `docker` CLI, Compose, and buildx. Use when installing or configuring Kiri (`kiri setup`), switching Docker contexts (`docker --context kiri` / `docker context use kiri`), running containers with `.kiri.local` hostnames, starting single-node Kubernetes (`kiri k8s start`), managing Linux VMs (`kiri machine`), or migrating from Docker Desktop/OrbStack (`kiri import`). Do not use unofficial zero-code forks or Windows .exe impersonators (e.g., `scarletdonorhovel/kiri-agent-extended`). Triggers on: kiri, libracoder kiri, runkiri, kiri container runtime, docker context kiri, kiri k8s, kiri machine.",
+      "interface": "cli",
+      "path": "kiri/SKILL.md",
+      "tags": [
+        "kiri",
+        "container-runtime",
+        "docker-alternative",
+        "rust",
+        "kubernetes",
+        "linux-vm",
+        "compose"
+      ]
+    },
+    {
+      "name": "comfyui",
+      "category": "creative-media",
+      "subcategory": "image",
+      "description": "Operate Comfy-Org/ComfyUI, the modular node-graph local AI engine and workflow API for generating images, video, 3D models, and audio with diffusion models down to 4GB VRAM via asynchronous weight streaming. Use when installing official ComfyUI, managing portable workflow JSON graphs, automating headless generation via REST/WebSocket API (`/prompt`, `/history`, `/view`), or troubleshooting PyTorch/VRAM flags. Do not use unofficial zero-code mirror/impersonator repos (e.g., `PrivateInverter/ComfyUI`). Triggers on: comfyui, Comfy-Org ComfyUI, diffusion node graph, comfy workflow json, comfyui api, local image generation pipeline.",
+      "interface": "service",
+      "path": "comfyui/SKILL.md",
+      "tags": [
+        "comfyui",
+        "diffusion",
+        "node-graph",
+        "image-generation",
+        "video-generation",
+        "workflow-api",
+        "local-ai"
       ]
     }
   ],

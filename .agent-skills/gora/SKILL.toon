@@ -1,0 +1,15 @@
+N:gora
+D:Operate coytx/gora, a self-hosted multi-agent AI team workspace shipping an Electron desktop app, headless Node/SQLite server, web client, and Android client. Use when coordinating parallel coding agents across Claude Co
+G:gora ai-agents orchestration multi-agent self-hosted electron git-worktrees acp-agents ai-team
+U[2]:
+  Operate coytx/gora, a self-hosted multi-agent AI team workspace shipping an Electron desktop app, headless Nod
+  Boundary: Gate native dependency rebuilds (npm install), binary downloads (npm run claude:download), Docker se
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Review license terms (AGPL-3.0-only / COMMERCIAL.md) and choose target surface: Electron desktop; headless Doc
+  3,For desktop local run; clone coytx/gora; run npm install (rebuilds better-sqlite3 and node-pty); and start wit
+  4,For headless self-hosting; prepare $GORA_DATA_DIR/{profile;files;vault-staging;secrets} with a mode-0600 gora-
+  5,Build and start the container via docker build -f deploy/server/Dockerfile -t gora-server:local . and deploy/i
+  6,Connect clients over SSH tunnel; VPN; or TLS rather than exposing unencrypted server ports publicly
+R[1]:
+  Pinned upstream commit cb4a6e6109555dd7529862aa3d73e0b1dfa1c996

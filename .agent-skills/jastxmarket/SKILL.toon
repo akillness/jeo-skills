@@ -1,0 +1,15 @@
+N:jastxmarket
+D:Operate nazribenla/jastxmarket, an open-source AI-native quantitative trading workbench combining a FastAPI + NautilusTrader (Rust) + Man Group ArcticDB backend with a Next.js Quant Terminal, TradingView Pine Script v4/v
+G:jastxmarket research data-analysis quantitative-trading nautilustrader arcticdb pine-script backtesting fastapi
+U[2]:
+  Operate nazribenla/jastxmarket, an open-source AI-native quantitative trading workbench combining a FastAPI + 
+  Boundary: Paper-trading and --dry-run backtesting ONLY by default. Strictly gate live Interactive Brokers exec
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Verify Python 3.11+; uv; and Node.js 20+ using node scripts/check-env.mjs inside a cloned checkout
+  3,Install backend and frontend dependencies (make install) and verify unit/API tests (cd backend && .venv/bin/py
+  4,Seed local time-series storage with cd backend && .venv/bin/python ../scripts/seed-arcticdb.py before running 
+  5,Start local services on demand (make dev-backend; make dev-frontend; or make docker-up) with API keys kept str
+  6,Validate Interactive Brokers integration in dry-run mode only: .venv/bin/python -m jastx.live.ibkr_runner --sy
+R[1]:
+  Pinned upstream commit 222f27360f2c827b76d6105acbc6caae6f07b4d4

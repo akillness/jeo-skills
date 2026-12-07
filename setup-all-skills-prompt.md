@@ -4300,6 +4300,37 @@ python3 "$SKILLS_ROOT/claude-squeeze/scripts/preflight.py" --json
 
 - Installing `likec4` copies only `SKILL.md`, `SKILL.toon`, `references/upstream.md`, `references/source.json`, `evals/evals.json`, and the offline `scripts/preflight.py` checker — the upstream CLI (`npm install -D likec4` / `npx likec4`) and MCP server (`@likec4/mcp`) remain on demand.
 - Gate continuous background daemons (`likec4 start`) and mass diagram export overwrites with explicit user confirmation.
+
+### Trending AI & Infrastructure Operators (On-Demand, 8 Curated Repositories)
+
+The `trending-ai-and-infra-operators` bundle adds 8 source-pinned operator skills covering agent-native learning games, self-hosted multi-agent workspaces, local coding-agent cleanup, agent design curricula, AI quant backtesting, bounded-VRAM sparse KV offloading, Rust container runtimes, and modular local diffusion pipelines:
+
+| Skill (Local Name) | Upstream Repository | Focus & Approval Boundary |
+|---|---|---|
+| [`game-anything`](.agent-skills/game-anything/SKILL.md) | `HKUDS/Game-Anything` | Agent-native learning game harness (`ga.mjs`), genre templates, style packs, and GameHub validation. Gate npm installs, `scripts/install.sh`, and GameHub PRs. |
+| [`gora`](.agent-skills/gora/SKILL.md) | `coytx/gora` | Self-hosted multi-agent AI team workspace (Electron, headless Node/SQLite server, web, Android) with isolated git worktrees (`AGPL-3.0`). Gate binary downloads, secrets, and Docker server deployment. |
+| [`walle`](.agent-skills/walle/SKILL.md) | `sidharthrajaram/walle` | Local macOS 13+ Swift CLI and `WalleBar` menu bar cleaner for Claude Code/Codex artifacts (`walle review`, `walle note`). Gate remote installer scripts and every file deletion. |
+| [`how-agentic`](.agent-skills/how-agentic/SKILL.md) | `datawhalechina/how-agentic` | Datawhale bilingual agent-design handbook (`《从零开始设计智能体》`) and companion Python experiments (`NOASSERTION`). Treat as study reference; gate clones and API calls. |
+| [`jastxmarket`](.agent-skills/jastxmarket/SKILL.md) | `nazribenla/jastxmarket` | AI-native quant workbench (NautilusTrader Rust, Man Group ArcticDB, Pine Lab transpiler, FastAPI/Next.js). Strictly paper-trading and `ibkr_runner --dry-run` by default; block live capital trading without explicit sign-off. |
+| [`basinkv`](.agent-skills/basinkv/SKILL.md) | `zellige-ai/basinkv` | Bounded-VRAM sparse KV offloading (`OasisKVConnector`, SphereIndex, WHT-INT4, RAM/NVMe prefix caches) for `llama.cpp`, SGLang, and vLLM V1. Gate CMake patches, NVMe cache writes, and GPU server launches. |
+| [`kiri`](.agent-skills/kiri/SKILL.md) | `libracoder/kiri` | Official lightweight Rust container runtime replacing Docker Desktop (`docker --context kiri`, `kiri k8s`, `kiri machine`). Reject zero-code Windows `.exe` impersonators (e.g., `scarletdonorhovel/kiri-agent-extended`); gate daemon installs and context switches. |
+| [`comfyui`](.agent-skills/comfyui/SKILL.md) | `Comfy-Org/ComfyUI` | Official modular node-graph local AI diffusion engine and REST/WebSocket workflow API (`POST /prompt`). Reject zero-code impersonators (e.g., `PrivateInverter/ComfyUI`); gate venv installs, weights, custom nodes, and `python main.py`. |
+
+Installing these skills copies markdown guides and the offline manifest preflight helper (`scripts/preflight.py`) only — upstream repositories, compilers, containers, model weights, and services remain on demand:
+
+```bash
+python3 "$SKILLS_ROOT/jeo-skill/scripts/jeo-skill.py" install \
+  --bundle trending-ai-and-infra-operators --global --dry-run
+
+python3 "$SKILLS_ROOT/game-anything/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/gora/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/walle/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/how-agentic/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/jastxmarket/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/basinkv/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/kiri/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/comfyui/scripts/preflight.py" --json
+```
 ---
 
 ## Guard Boundaries

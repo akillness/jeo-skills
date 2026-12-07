@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "skill": "gora",
+  "repository": "coytx/gora",
+  "commit": "cb4a6e6109555dd7529862aa3d73e0b1dfa1c996",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "5db51cf61d8e612ed5cb39a365b47299d1f7e2d0ea1d40a755530d57d2591823",
+      "size": 11578,
+      "url": "https://github.com/coytx/gora/blob/cb4a6e6109555dd7529862aa3d73e0b1dfa1c996/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
+      "size": 34523,
+      "url": "https://github.com/coytx/gora/blob/cb4a6e6109555dd7529862aa3d73e0b1dfa1c996/LICENSE"
+    },
+    {
+      "path": "package.json",
+      "sha256": "48dea0308b06bf615f166a8ed14c2e1e93b7dc9b755b49a7c1be23f4333dcebc",
+      "size": 12077,
+      "url": "https://github.com/coytx/gora/blob/cb4a6e6109555dd7529862aa3d73e0b1dfa1c996/package.json"
+    }
+  ],
+  "tools": [
+    {
+      "name": "node"
+    },
+    {
+      "name": "npm"
+    },
+    {
+      "name": "docker"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "skill": "comfyui",
+  "repository": "Comfy-Org/ComfyUI",
+  "commit": "237920dcce5b5c100e91789f9058c486ceeb60cc",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "a791fdb06b7fd88c40ebde3081029a00a1cdba7e92431c1c10c3a8a445fac232",
+      "size": 10519,
+      "url": "https://github.com/Comfy-Org/ComfyUI/blob/237920dcce5b5c100e91789f9058c486ceeb60cc/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "size": 35149,
+      "url": "https://github.com/Comfy-Org/ComfyUI/blob/237920dcce5b5c100e91789f9058c486ceeb60cc/LICENSE"
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "d61a200681d996b5ce8f8a28e9498bdd7f7693ee5c3b4cff95f5e35b37186567",
+      "size": 2017,
+      "url": "https://github.com/Comfy-Org/ComfyUI/blob/237920dcce5b5c100e91789f9058c486ceeb60cc/pyproject.toml"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "58f6370bb8e77c129b1340689a95be89dd9265489dabe6c3f902518ea1d32189",
+      "size": 530,
+      "url": "https://github.com/Comfy-Org/ComfyUI/blob/237920dcce5b5c100e91789f9058c486ceeb60cc/requirements.txt"
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    },
+    {
+      "name": "pip"
+    }
+  ]
+}

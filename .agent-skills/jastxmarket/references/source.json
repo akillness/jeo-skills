@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "skill": "jastxmarket",
+  "repository": "nazribenla/jastxmarket",
+  "commit": "222f27360f2c827b76d6105acbc6caae6f07b4d4",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "e9d14f3f2c52f2917b13056d075b150011a3b12f6aa8858be59ef96dc2af3195",
+      "size": 33450,
+      "url": "https://github.com/nazribenla/jastxmarket/blob/222f27360f2c827b76d6105acbc6caae6f07b4d4/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "232c27824022ee2dff504375111a54aa34d5375e55283d54c16099b574c9b9ff",
+      "size": 1068,
+      "url": "https://github.com/nazribenla/jastxmarket/blob/222f27360f2c827b76d6105acbc6caae6f07b4d4/LICENSE"
+    },
+    {
+      "path": "docker-compose.yml",
+      "sha256": "e5cbabd1e7c3f91b8fa5b86565a8bda16fac74033e75c20a9471da8f54b82a00",
+      "size": 646,
+      "url": "https://github.com/nazribenla/jastxmarket/blob/222f27360f2c827b76d6105acbc6caae6f07b4d4/docker-compose.yml"
+    },
+    {
+      "path": "Makefile",
+      "sha256": "84ae6169bbb84ed87a99203053f4e4bc2e1a3069880578d690dcebf179a6d62a",
+      "size": 567,
+      "url": "https://github.com/nazribenla/jastxmarket/blob/222f27360f2c827b76d6105acbc6caae6f07b4d4/Makefile"
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    },
+    {
+      "name": "uv"
+    },
+    {
+      "name": "node"
+    },
+    {
+      "name": "docker"
+    }
+  ]
+}

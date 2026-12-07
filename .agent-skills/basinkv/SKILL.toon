@@ -1,0 +1,15 @@
+N:basinkv
+D:Operate zellige-ai/basinkv, a bounded-VRAM sparse KV-cache offloading engine (OasisKV / SphereIndex / WHT-INT4 / RAM+NVMe tiered prefix caches) for llama.cpp, SGLang, and vLLM V1. Use when serving 64K to 256K+ long-conte
+G:basinkv infrastructure tooling oasiskv kv-cache sparse-attention long-context vllm sglang llama-cpp
+U[2]:
+  Operate zellige-ai/basinkv, a bounded-VRAM sparse KV-cache offloading engine (OasisKV / SphereIndex / WHT-INT4
+  Boundary: Gate GPU server launches, pinned llama.cpp source patching/CMake compilation, large NVMe cache direc
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Match workload and hardware to the target engine: llama.cpp (local single/parallel slots; CUDA or Metal); SGLa
+  3,Check model architecture compatibility in upstream docs/SUPPORTED_MODELS.md before tuning resident_tokens; pci
+  4,For vLLM V1; install basinkv and configure --no-enable-prefix-caching --kv-transfer-config with "kv_connector"
+  5,For llama.cpp; apply integrations/llamacpp/apply_llamacpp_wiring.py against pinned commit 15dd330d5 and run ma
+  6,Verify CPU tests (pytest tests/ -q) before launching long-context serving daemons
+R[1]:
+  Pinned upstream commit f5262a7d978e392f50db947af8769dd1ac7e10c1

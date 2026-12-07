@@ -1,0 +1,15 @@
+N:walle
+D:Operate sidharthrajaram/walle, a local macOS 13+ Swift CLI and menu bar app (WalleBar) that cleans up coding-agent exhaust left behind by Claude Code and Codex such as undo snapshots, scratch clones in /tmp, stale task w
+G:walle cli-tools ai-cli macos swift agent-cleanup disk-hygiene claude-code codex
+U[2]:
+  Operate sidharthrajaram/walle, a local macOS 13+ Swift CLI and menu bar app (WalleBar) that cleans up coding-a
+  Boundary: Gate remote installer scripts (curl ... install.sh | bash), file deletions during walle review, and 
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Confirm macOS 13+ environment and inspect upstream install.sh or build from source with Xcode Command Line Too
+  3,Record protected paths and retention preferences before cleaning: walle note "keep everything in ..." or walle
+  4,Run interactive item-by-item cleanup with walle review; verifying each artifact is idle and has no unpushed gi
+  5,Optionally enable the WalleBar menu bar monitor in ~/Applications to watch recurring agent disk buildup
+  6,Gate installer execution and every destructive file removal behind explicit user confirmation
+R[1]:
+  Pinned upstream commit d712dafd46adfdeaf2d13bc8d9a8c9a54b332339

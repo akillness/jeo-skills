@@ -1,0 +1,15 @@
+N:kiri
+D:Operate libracoder/kiri, a lightweight Rust container runtime for macOS, Windows, and Linux that replaces Docker Desktop while staying compatible with the docker CLI, Compose, and buildx. Use when installing or configuri
+G:kiri infrastructure deployment container-runtime docker-alternative rust kubernetes linux-vm compose
+U[2]:
+  Operate libracoder/kiri, a lightweight Rust container runtime for macOS, Windows, and Linux that replaces Dock
+  Boundary: Use ONLY official libracoder/kiri channels (runkiri.com / Homebrew tap libracoder/kiri/kiri); NEVER 
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Verify provenance against official libracoder/kiri before installing; reject unofficial Windows .exe impersona
+  3,Install desktop or headless runtime via official Homebrew formula (brew install libracoder/kiri/kiri) or verif
+  4,Initialize daemon and verify container execution non-destructively: docker --context kiri run --rm alpine echo
+  5,Optionally switch default context (docker context use kiri); run Compose (kiri compose up -d); start single-no
+  6,When migrating from Docker Desktop or OrbStack; preview scope before running kiri import
+R[1]:
+  Pinned upstream commit 48cda3c8fcb388d2b3845f89d53511aa459a8712

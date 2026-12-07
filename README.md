@@ -366,7 +366,7 @@ node ~/.agents/jev/jev-harness.mjs --profile "${JEV_PROFILE:?Select the current 
 
 ## 📚 Skills List
 
-> Generated from `.agent-skills/skills.json` · 530 skills · expand a category to see its skills.
+> Generated from `.agent-skills/skills.json` · 538 skills · expand a category to see its skills.
 
 ### 🌐 Web (78)
 
@@ -458,9 +458,9 @@ Subcategories: `frontend` (16), `backend` (3), `design` (17), `api` (2), `auth` 
 
 </details>
 
-### 🏗 Infrastructure (30)
+### 🏗 Infrastructure (32)
 
-Subcategories: `deployment` (2), `environment` (2), `observability` (4), `security` (9), `cloud-data` (9), `automation` (0), `tooling` (4)
+Subcategories: `deployment` (3), `environment` (2), `observability` (4), `security` (9), `cloud-data` (9), `automation` (0), `tooling` (5)
 
 <details>
 <summary>Show Infrastructure skills</summary>
@@ -497,12 +497,14 @@ Subcategories: `deployment` (2), `environment` (2), `observability` (4), `securi
 | `claude-code-router` |
 | `claude-squeeze` |
 | `snyk-agent-scan` |
+| `basinkv` |
+| `kiri` |
 
 </details>
 
-### 🎮 Game (57)
+### 🎮 Game (58)
 
-Subcategories: `client` (10), `web` (5), `server` (1), `design-ui` (7), `audio` (1), `animation` (5), `motion-vfx` (4), `sprite-image` (3), `art-resources` (5), `storytelling` (0), `tooling` (9), `qa-performance` (5), `release` (2)
+Subcategories: `client` (10), `web` (5), `server` (1), `design-ui` (7), `audio` (1), `animation` (5), `motion-vfx` (4), `sprite-image` (3), `art-resources` (5), `storytelling` (0), `tooling` (10), `qa-performance` (5), `release` (2)
 
 <details>
 <summary>Show Game skills</summary>
@@ -566,12 +568,13 @@ Subcategories: `client` (10), `web` (5), `server` (1), `design-ui` (7), `audio` 
 | `3d-vibe-coding` |
 | `opengame` |
 | `3ds-max-modeling-suite` |
+| `game-anything` |
 
 </details>
 
-### 🎬 Creative Media (50)
+### 🎬 Creative Media (51)
 
-Subcategories: `image` (12), `video` (23), `motion` (2), `audio` (2), `presentation` (1), `diagram` (3), `design` (5), `capture` (0), `storytelling` (2)
+Subcategories: `image` (13), `video` (23), `motion` (2), `audio` (2), `presentation` (1), `diagram` (3), `design` (5), `capture` (0), `storytelling` (2)
 
 <details>
 <summary>Show Creative Media skills</summary>
@@ -628,12 +631,13 @@ Subcategories: `image` (12), `video` (23), `motion` (2), `audio` (2), `presentat
 | `video-watermark-remover` |
 | `ai-nsfw-art-generator` |
 | `ai-youtube-shorts-generator` |
+| `comfyui` |
 
 </details>
 
-### ⌨️ CLI Tools (51)
+### ⌨️ CLI Tools (52)
 
-Subcategories: `developer-cli` (12), `ai-cli` (21), `media-cli` (1), `automation-cli` (8), `search-cli` (8), `benchmark-cli` (1)
+Subcategories: `developer-cli` (12), `ai-cli` (22), `media-cli` (1), `automation-cli` (8), `search-cli` (8), `benchmark-cli` (1)
 
 <details>
 <summary>Show CLI Tools skills</summary>
@@ -691,12 +695,13 @@ Subcategories: `developer-cli` (12), `ai-cli` (21), `media-cli` (1), `automation
 | `happy` |
 | `jarrodwatts-hud` |
 | `ccusage` |
+| `walle` |
 
 </details>
 
-### 🤖 AI & Agents (98)
+### 🤖 AI & Agents (100)
 
-Subcategories: `orchestration` (30), `agent-frameworks` (25), `skill-authoring` (6), `evaluation` (10), `memory` (9), `planning-review` (13), `discovery` (3), `prompting` (2)
+Subcategories: `orchestration` (31), `agent-frameworks` (26), `skill-authoring` (6), `evaluation` (10), `memory` (9), `planning-review` (13), `discovery` (3), `prompting` (2)
 
 <details>
 <summary>Show AI &amp; Agents skills</summary>
@@ -801,6 +806,8 @@ Subcategories: `orchestration` (30), `agent-frameworks` (25), `skill-authoring` 
 | `signal-ai-chatbot` |
 | `memochka-telegram-bot` |
 | `token-optimizer` |
+| `gora` |
+| `how-agentic` |
 
 </details>
 
@@ -851,9 +858,9 @@ Subcategories: `code-quality` (15), `testing` (6), `architecture` (8), `document
 
 </details>
 
-### 🔭 Research & Analysis (25)
+### 🔭 Research & Analysis (26)
 
-Subcategories: `academic` (5), `web-research` (5), `data-analysis` (5), `experimentation` (4), `benchmarking` (2), `intelligence` (4)
+Subcategories: `academic` (5), `web-research` (5), `data-analysis` (6), `experimentation` (4), `benchmarking` (2), `intelligence` (4)
 
 <details>
 <summary>Show Research &amp; Analysis skills</summary>
@@ -885,6 +892,7 @@ Subcategories: `academic` (5), `web-research` (5), `data-analysis` (5), `experim
 | `smartgrow-plant-monitor` |
 | `pokerwise-ai-trainer` |
 | `es-ine-mcp` |
+| `jastxmarket` |
 
 </details>
 
@@ -1054,6 +1062,25 @@ The manifest `.agent-skills/skills.json` is authoritative. Edit metadata there, 
 
 <!-- WHATS-NEW:START -->
 
+## 🆕 What's New in v2026-12-07
+
+| Change | Details |
+|--------|---------|
+| **Trending AI & infrastructure operators (`trending-ai-and-infra-operators`, 538 skills total)** | Adds 8 source-pinned operator skills (`game-anything`, `gora`, `walle`, `how-agentic`, `jastxmarket`, `basinkv`, `kiri`, `comfyui`) covering agent-native learning games (`HKUDS/Game-Anything`), self-hosted multi-agent workspaces (`coytx/gora`), local macOS coding-agent cleanup (`sidharthrajaram/walle`), Datawhale's agent design handbook (`datawhalechina/how-agentic`), AI quant backtesting (`nazribenla/jastxmarket`), bounded-VRAM sparse KV offloading (`zellige-ai/basinkv`), and verified official upstreams for `kiri` (`libracoder/kiri`) and `comfyui` (`Comfy-Org/ComfyUI`) instead of zero-code impersonator repos. Each includes `SKILL.md`, canonical `<=1536B` `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, offline `scripts/preflight.py`, and regression suite `scripts/test_trending_ai_and_infra_operators.py`. |
+
+## 🆕 What's New in v2026-11-28
+
+| Change | Details |
+|--------|---------|
+| **`likec4` software architecture-as-code operator (`530 skills total`)** | Adds `.agent-skills/likec4` (`engineering` / `architecture`), source-pinned to [`likec4/likec4`](https://github.com/likec4/likec4) (`9c5d75f`, MIT), covering architecture-as-code DSL modeling, live diagram preview server, multi-target exports (React, Webcomponents, PNG, D2, Mermaid), and `@likec4/mcp` agent integration. Includes `SKILL.toon`, `references/upstream.md`, `references/source.json` with verified SHA-256 digests, offline `scripts/preflight.py`, `evals/evals.json`, and regression suite `scripts/test_likec4_skill.py`. |
+| **Claude security & cost optimization operators (`claude-security-and-cost`, 529 skills total)** | Adds 8 source-pinned operator skills (`promptfoo`, `skills-janitor`, `skillspector`, `token-optimizer`, `claude-code-router`, `claude-squeeze`, `keploy`, `snyk-agent-scan`). Each includes `SKILL.md`, `SKILL.toon`, `references/upstream.md`, `references/source.json` with verified SHA-256 digests, offline `scripts/preflight.py`, and `evals/evals.json`, with synchronized READMEs, `setup-all-skills-prompt.md`, and `docs/attribution.md`. |
+| **`100x-engineer` formally verified coding-agent workflow (`521` skills total)** | Adds `.agent-skills/100x-engineer` (`engineering` / `code-quality`), source-pinned to [DeadInternetStudios/100x-engineer-skill](https://github.com/DeadInternetStudios/100x-engineer-skill) (`b3e610e`, MIT), covering six-property small-block specifications, exhaustive state checking, stale-aware `verify/ledger.tsv` and gated long-running review jobs. Includes `SKILL.toon`, `references/upstream.md`, `references/source.json` with verified SHA-256 digests, offline `scripts/preflight.py`, `evals/evals.json`, and `scripts/test_100x_engineer_skill.py`. |
+| **Community AI tools & chat/creative operators (`community-ai-tools`, 520 skills total)** | Adds 10 source-pinned operator skills (`pokerwise-ai-trainer`, `caldrin-search-oss`, `es-ine-mcp`, `ai-api-proxy`, `gemini-pro-engine`, `ai-nsfw-art-generator`, `signal-ai-chatbot`, `ai-youtube-shorts-generator`, `3ds-max-modeling-suite`, `memochka-telegram-bot`). Each includes `SKILL.md`, `SKILL.toon`, `references/upstream.md`, `references/source.json` with verified SHA-256 digests, offline `scripts/preflight.py`, and `evals/evals.json`, with synchronized READMEs, `setup-all-skills-prompt.md`, and `docs/attribution.md`. |
+| **`codekb` enterprise cross-repository code understanding operator (`510 skills total`)** | Adds `.agent-skills/codekb` (`engineering` / `code-navigation`), source-pinned to [`awslabs/codekb`](https://github.com/awslabs/codekb) (`a3cebdfcd7b8378a1595299ec49017e676711f83`, Apache-2.0), covering AWS Labs' autonomous software factory platform for cross-repository understanding, semantic component discovery, dependency traversal, and Model Context Protocol (MCP Streamable HTTP `/mcp/mcp`) integration. Includes `SKILL.toon`, `references/upstream.md`, `references/source.json` (5 verified SHA-256 digests), offline `scripts/preflight.py`, `evals/evals.json`, and regression suite `scripts/test_codekb_skill.py`. |
+| **`ephyra` agentic property-based testing operator (`509 skills total`)** | Adds `.agent-skills/ephyra` (`engineering` / `testing`), source-pinned to [`datadog-labs/ephyra`](https://github.com/datadog-labs/ephyra) (`e80b0cafb23432b3f4952424c3627fe2b4538436`, MIT), covering Datadog Systems Research's inductive test generator synthesis, coverage-guided hill-climbing optimization, differential fuzzing oracles (crash, round-trip, reference model, invariants), and multi-system driver harnesses. Includes `SKILL.toon`, `references/upstream.md`, `references/source.json` (5 verified SHA-256 digests), offline `scripts/preflight.py`, `evals/evals.json`, and regression suite `scripts/test_ephyra_skill.py`. |
+| **Emerging community AI & agent applications (`emerging-ai-apps`, 508 skills total)** | Adds 10 source-pinned operator skills for trending community AI tools and agent applications (`captae`, `agentnative-v2`, `gemini-trading-agents`, `biosignal-llm-rl`, `aigc-paper-rewrite`, `gguf-radar`, `video-watermark-remover`, `smartgrow-plant-monitor`, `crypto-ai-trading-bot`, `rpocket-agentower`). Each new skill includes `SKILL.md`, `SKILL.toon`, `references/upstream.md`, `references/source.json` with verified SHA-256 digests, offline `scripts/preflight.py`, and `evals/evals.json`, with synchronized READMEs, `setup-all-skills-prompt.md`, and `docs/attribution.md`. |
+| **Trending GitHub AI & agent operators (`trending-github-ai`, 498 skills total)** | Adds 10 source-pinned operator skills for trending GitHub AI repositories (`opengame`, `llm-asm`, `safe-anything`, `inkworks`, `waifu2x-vulkan`, `pequalnp-proofs`, `freellm-router`, `garimpo`, `h3-creator-studio`, `rollerskate-robot`). Each new skill includes `SKILL.md`, `SKILL.toon`, `references/upstream.md`, `references/source.json` with verified SHA-256 digests, offline `scripts/preflight.py`, and `evals/evals.json`, with synchronized READMEs, `setup-all-skills-prompt.md`, and `docs/attribution.md`. |
+
 ## 🆕 What's New in v2026-11-27
 
 | Change | Details |
@@ -1079,23 +1106,6 @@ The manifest `.agent-skills/skills.json` is authoritative. Edit metadata there, 
 | **Five AI UI, CPU OCR & term-intelligence operator skills (449 total)** | Adds `affectui` (`flohoeller/affectui` @ `60308e4e`), `open-intelligent-ui` (`thesysdev/open-intelligent-ui` @ `dd45370b`), `solid-glass` (`deeplethe/solid-glass` @ `6e8903e4`), `indra` (`datalab-to/indra` @ `ca81e18f`), and `new-term-radar` (`zhuyansen/new-term-radar` @ `6ae52fc0`), each with `SKILL.md`, compact `SKILL.toon`, curated `references/` + `sources.md`, behavioral `evals/evals.json`, offline stdlib `scripts/preflight.py` helpers, and regression tests (`scripts/test_five_new_skills_preflight.py`). The 449-skill catalog, three README inventories, and `setup-all-skills-prompt.md` are synchronized. |
 | **Jev hook deduplication, benign prefiltering & `qev-0.8b` 32K context tuning** | Cuts redundant local/API Jev backend calls across high-frequency loops without weakening enforcement: `jev-plugin.mjs` adds TTL caches in `~/.agents/jev/cache/` for prompt routing (`route-v1`, 10m default via `JEV_PROMPT_CACHE_TTL_MS`), `jeo-preprompt`, and `advisory` `PreToolUse` (`pretool-v1`, 60s default via `JEV_PRETOOL_CACHE_TTL_MS`, disabled in `enforce`), plus benign prefiltering in `PostToolUse`/`jeo-posttool` (skipping short/non-suspicious outputs unless `JEV_UNTRUSTED_MODERATION=strict`). Extension controllers (`jev-controller.mjs` across `jeopi`, `omp`, `pi`, `gjc`) skip `tool_call` subprocesses when `reviewMode === 'off'` and deduplicate `tool_call`/`before_tool_call` by `toolCallId` and unchanged `context` blocks. `jev-harness.mjs` expands Korean verb-ending/prompt-writing BM25 bridging (`jev-index-v4`), raises the `qev` `local` `maxStateChars` cap from `12,000` to `36,000` (`JEV_QEV_MAX_STATE_CHARS`), and aligns `com.jeo-skills.qev-server.plist` and `jev-setup.sh` to `-c 32768` (`JEV_QEV_CTX`). |
 | **`setup-all-skills-prompt.md` `jeo` hook & MCP parity** | Consolidates `setup.md` into `setup-all-skills-prompt.md`, adds `jeo` (`hooks-install --agent jeo`, `jev/plugins/`, `jev-setup.sh`, `com.jeo-skills.qev-server.plist`, and `setup-mcp-hosts.py` host coverage), and documents the new Jev tuning variables in `jev/README.md`. |
-
-## 🆕 What's New in v2026-11-17
-
-| Change | Details |
-|--------|---------|
-| **Rust Anything incremental codebase rewrite & differential verification skill** | Adds `rust-anything`, pinned to upstream `075335cf4b05f51c82fcf389acd3003266a32fc6`, with Strangler Fig incremental FFI bridging (PyO3, napi-rs, C-ABI), golden behavioral record-and-replay verification across CLI and HTTP services, tolerance calibration, and an offline workspace preflight helper. The 444-skill catalog, three README inventories, and setup guide are synchronized. |
-| **Arnis real-world OpenStreetMap to Minecraft voxel generation skill** | Adds `arnis`, pinned to upstream `95594dbb5164d67d9a25a410a74c16f3c99b0d0d`, with OpenStreetMap vector feature parsing, DEM elevation scaling, building and roof extrusion, custom JSON block palette mappings, Anvil region (`.mca`) and WorldEdit schematic (`.schem`) export, and an offline bounding box preflight helper. The 442-skill catalog, three README inventories, and setup guide are synchronized. |
-| **MiniMind from-scratch LLM training & alignment skill** | Adds `minimind`, pinned to upstream `233d00fa068ec2b8c0d4f07b703934d6391a5a73`, with compact Transformer and MoE architectures (26M–104M parameters), causal pretraining, full and LoRA instruction fine-tuning, Direct Preference Optimization (DPO), reasoning distillation (`<think>` tokens), GGUF export, and an offline parameter estimation preflight helper. The 441-skill catalog, three README inventories, and setup guide are synchronized. |
-| **Jev SSOT metadata indexing, BM25+IDF prefiltering & 3-tier `assist` injection** | Preserves `AGENTS.md` SSOT taxonomy rules (`category`, `subcategory`, `tags`, `relationships` live solely in `.agent-skills/skills.json`) while expanding `loadCatalog` and `resolveExcerptRoot` to index all 440 skills' `category`, `subcategory`, `tags`, `keyword`, `platforms`, and top-level `relationship_groups` alongside auxiliary `SKILL.md` frontmatter (`compatibility`, `permissions`, `allowed-tools`, `triggers`, plus inline description triggers). `skillMetadataAndExcerpt` prefers compact sibling `SKILL.toon` summaries (`extractToonExcerpt`, keeping `U`/`R`/`S` sections and trimming duplicate headers) or fenced-code-aware `SKILL.md` headings (`Triggers` / `When to Use` / `Route-outs` / `Non-goals` / `Constraints`), packed within backend state limits by `budgetCandidates`. Under `--prefilter auto`, catalogs with `>= 64` skills run bilingual KO/EN BM25+IDF field-weighted compression (`name > tags/triggers > category/subcategory > description/relationships`) unified with OpenSpace's local BM25 prior (`openspace/scripts/route_prompt.py --json`, `OPENSPACE_PRIOR_WEIGHT = 3.0`, opt-out `--no-openspace-prior` / `JEV_OPENSPACE_PRIOR=0`) before single-pass Jev `which` + `fits::<name>` verification (with metadata-annotated `sharded` fallback when lexical hits are empty and `shards <= 4`). `route-skills` `topK` returns `subcategory`, `tags`, `relationships`, `permissions`, resolved `path`, and optional `toonPath`/`allowedTools`/`compatibility`. `jev-plugin.mjs` `assist` injection (`selectedSkillContext` via `echo-turn-jeopi` / `jev-setup.sh`) uses 3 tiers (`SKILL.toon` → key metadata/sections + `Source:` escalation for `> 1,536`-byte `SKILL.md` → full body for compact skills) with OpenSpace fallback on Jev backend outages, and `scripts/skills-upgrade.sh` keeps non-symlink `~/.agents/jev/skills.json` snapshots current. |
-| **Jev System One 7-use-case CLI expansion & tier-gating** | Adds `decide-action` (bounded UI/browser action choice, tier-gated from `execute` to `confirm` when `backend.tier !== 'validated'`), `route-model` (complexity scoring + `needs_reasoning` model-tier routing), `gate-tool` (`choiceCap`-bounded pre-tool safety gate, tier-gated from `allow` to `confirm` on unvalidated/mock backends), `moderate --scope untrusted` (indirect prompt-injection checks), `evaluate-run --detailed` (`qualityGrade` + `failureCategory`), `calibrate-judge` (TPR/TNR confusion matrix on labeled examples), `manage-memory --score-importance`, and hybrid BM25 + graded `rerank`. |
-
-## 🆕 What's New in v2026-11-16
-
-| Change | Details |
-|--------|---------|
-| **Catalog-wide NVIDIA SkillEvaluator security audit & remediation (440 skills)** | Ran `skillevaluator security-scan` (`0.8.0` / `SkillSpector 2.13.3`) across all 440 skills in `.agent-skills/` and remediated findings via parallel subagent batches (`RemediateBatch01–10`, `PolishBatchA–C`, `LiveScan1–4`) plus `agy` (`gemini-4-carbon-high`) coordinated with Jev (`jev-harness.mjs` review & evaluation). **Measured BEFORE → AFTER (`skillevaluator-security.json`, 440/440)**: passing skills **221 → 366** (+145, 83.2%), failing **192 → 63** (-67.2%), incomplete **27 → 11** (-59.3%); zero-`CRITICAL`/`HIGH` skills **248 → 377 / 440 (85.7%)**; `CRITICAL`/`HIGH`-finding skills **192 → 63** (-67.2%); `CRITICAL` findings **4 → 0**; `HIGH` **956 → 290** (-69.7%); `MEDIUM` **1,296 → 647** (-50.1%); `LOW` **61 → 12** (-80.3%), with `LP1` (109 → 0), `E2` (21 → 0), `AE1` (114 → 0), `LP3` (10 → 0), and `SC8`/`SC9` (52 → 0) eliminated. Post-audit review also repaired `agent-manager/scripts/install.sh` (`fi`), `agent-manager/evals/evals.json`, `lightpanda/evals/evals.json`, and `animato/SKILL.md` + `animato_agent.py` docstring span (`animato` now `passed` with 0 `HIGH`/`AE1`). Concrete fixes include HTTPS/host allowlisting without auto-redirects in `animato`, `gbro-collage-broll`, `scientific-llm-benchmarks`, and `elevenlabs-tts`; minimal allowlisted subprocess env passing (`E2`, incl. `obsidian-second-brain` & `zvec-grep`); truthful `permissions:` capability declarations across 51 skills (`LP1`/`LP3`); pure-stdlib `percent_encode` across all 32 byte-identical `scripts/preflight.py` helpers; `__pycache__`/`.pyc`/`.DS_Store`, `\u200b` zero-width, and whitespace-padding cleanup (`SC8`/`SC9`/`P2`/`P9`); pinned `npx`/`uvx` versions (`RP1`); download-inspect-run replacing `curl \| sh` (`SC2`/`TM2`); safe DOM/prompt wording (`P1`/`P6`/`AR2`/`OH1`); `static_parse_limit` fixes (`AE1`); and synchronized `skills.json`/`skills.toon`/README projections. |
-| **CanyonOS, `jeox` code graph, and setup guide sync** | Synchronizes `canyonos` (440th catalog skill for `.canyon` multi-agent deployment) and `jeox` (`scripts/jeox.py` SQLite/FTS5 fallback code graph + `scripts/setup-workspace.py` `step_jeox`) across `README.md`, `README.ko.md`, `README.es-ES.md`, and `setup-all-skills-prompt.md` (Step 5B, Step 7, and the on-demand NVIDIA SkillEvaluator section). |
 
 > 📜 Older entries: [`changelog/en/`](changelog/en/) (monthly files, newest first).
 

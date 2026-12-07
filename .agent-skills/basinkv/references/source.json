@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "skill": "basinkv",
+  "repository": "zellige-ai/basinkv",
+  "commit": "f5262a7d978e392f50db947af8769dd1ac7e10c1",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "428d4947bbba6e18b3878ff036f69655a010f6ba8ac57d84fdd7419bdb1a18a0",
+      "size": 25682,
+      "url": "https://github.com/zellige-ai/basinkv/blob/f5262a7d978e392f50db947af8769dd1ac7e10c1/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "b1a52fe8ba965c5ee1db715cb9db7190c1d79565dce1fc6737fb011a61fd169c",
+      "size": 10615,
+      "url": "https://github.com/zellige-ai/basinkv/blob/f5262a7d978e392f50db947af8769dd1ac7e10c1/LICENSE"
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "5f34391d92a76827144880872b23e2c2d175b02f3ec24876c4e25f7da17eb79e",
+      "size": 2509,
+      "url": "https://github.com/zellige-ai/basinkv/blob/f5262a7d978e392f50db947af8769dd1ac7e10c1/pyproject.toml"
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    },
+    {
+      "name": "pip"
+    },
+    {
+      "name": "cmake"
+    }
+  ]
+}

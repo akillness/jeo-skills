@@ -1,0 +1,15 @@
+N:how-agentic
+D:Navigate and apply datawhalechina/how-agentic (《从零开始设计智能体》 / Designing an AI Agent from Scratch), Datawhale's bilingual open-source learning handbook and companion Python experiments covering agent foundations, tool exec
+G:how-agentic ai-agents agent-frameworks datawhale agent-design context-engineering agent-memory multi-agent curriculum
+U[2]:
+  Navigate and apply datawhalechina/how-agentic (《从零开始设计智能体》 / Designing an AI Agent from Scratch), Datawhale's 
+  Boundary: Upstream repository has no LICENSE file at the pinned commit (NOASSERTION); treat textbook prose and
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Select target learning path (Chinese or English) from site.json (part01 fundamentals vs part02 applied memory 
+  3,Clone datawhalechina/how-agentic locally only when running companion experiments under code/ or local docs too
+  4,Create an isolated Python virtual environment before installing chapter dependencies or calling external LLM A
+  5,Map handbook concepts (tool execution; context organization; memory; multi-agent coordination) into small runn
+  6,Respect NOASSERTION license status and gate any network installs or API key usage with explicit user confirmat
+R[1]:
+  Pinned upstream commit 22d3680cde11e9d17d7d85e227eba915f2798b6b

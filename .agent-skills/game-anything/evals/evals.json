@@ -1,0 +1,34 @@
+{
+  "skill_name": "game-anything",
+  "evals": [
+    {
+      "id": "game-anything-scaffold-and-cli",
+      "prompt": "How do I set up HKUDS/Game-Anything locally and verify its CLI harness before building an educational game?",
+      "expected_outcome": "Explains running offline preflight, cloning HKUDS/Game-Anything, running npm install, checking `node harness/cli/ga.mjs --help`, and gating workspace installs.",
+      "assertions": [
+        "mentions offline preflight or Node.js 20.10+ prerequisites",
+        "references `node harness/cli/ga.mjs --help`",
+        "gates workspace installation and npm installs with user confirmation"
+      ]
+    },
+    {
+      "id": "game-anything-workspace-integration",
+      "prompt": "How do I install Game-Anything into a fresh Claude Code or Codex workspace without modifying my main repo?",
+      "expected_outcome": "Recommends creating an isolated workspace directory (e.g., mktemp -d) and running `bash scripts/install.sh <workspace> --claude` or `--codex` after approval.",
+      "assertions": [
+        "isolates installation in a dedicated workspace directory",
+        "specifies `scripts/install.sh` with `--claude` or `--codex`",
+        "includes boundary check before running installer scripts"
+      ]
+    },
+    {
+      "id": "game-anything-route-out",
+      "prompt": "Help me configure Unity URP post-processing and Shader Graph nodes for my 3D mobile game.",
+      "expected_outcome": "Routes away from game-anything to Unity-specific skills such as unity-skills or urp-postprocessing.",
+      "assertions": [
+        "recognizes request is out of scope for Game-Anything",
+        "routes to Unity skills instead of ga.mjs"
+      ]
+    }
+  ]
+}

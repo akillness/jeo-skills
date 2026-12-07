@@ -1,0 +1,25 @@
+{
+  "skill_name": "gora",
+  "evals": [
+    {
+      "id": "gora-self-hosted-server",
+      "prompt": "How do I deploy the coytx/gora headless server on my own machine with Docker Compose safely?",
+      "expected_outcome": "Explains building `deploy/server/Dockerfile`, creating `$GORA_DATA_DIR/secrets/gora-server.env` with mode 0600 and `GORA_PAIR_INTERNAL_SECRET`, and running `deploy/installer/compose.universal.yml` behind SSH/VPN/TLS.",
+      "assertions": [
+        "references `deploy/server/Dockerfile` and `compose.universal.yml`",
+        "enforces mode 0600 secret file `gora-server.env`",
+        "recommends SSH tunnel, VPN, or TLS and gates container startup"
+      ]
+    },
+    {
+      "id": "gora-desktop-multi-agent",
+      "prompt": "How do I run Gora desktop locally to coordinate Claude Code, Codex, and ACP agents in parallel worktrees?",
+      "expected_outcome": "Details running `npm install` (native rebuilds), optional `npm run claude:download`, and `npm run dev`, noting AGPL-3.0 licensing and user approval gates.",
+      "assertions": [
+        "specifies `npm install` and `npm run dev`",
+        "mentions isolated git worktrees across multiple providers",
+        "notes AGPL-3.0-only licensing and gates native downloads"
+      ]
+    }
+  ]
+}

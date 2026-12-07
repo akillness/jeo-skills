@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "skill": "how-agentic",
+  "repository": "datawhalechina/how-agentic",
+  "commit": "22d3680cde11e9d17d7d85e227eba915f2798b6b",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "a43bc4cb961bf779183d350ec476edaf47ccd757a4ee9d8d2d383142685170f3",
+      "size": 13367,
+      "url": "https://github.com/datawhalechina/how-agentic/blob/22d3680cde11e9d17d7d85e227eba915f2798b6b/README.md"
+    },
+    {
+      "path": "README_EN.md",
+      "sha256": "964a0e2e7598e57db0f94914b860c3265236d8527685e58838ce12a8dbc88ed8",
+      "size": 13484,
+      "url": "https://github.com/datawhalechina/how-agentic/blob/22d3680cde11e9d17d7d85e227eba915f2798b6b/README_EN.md"
+    },
+    {
+      "path": "site.json",
+      "sha256": "8ab099983f5e606069ce975ac1204bf051a45c5bf8402a353ee992526f134695",
+      "size": 5579,
+      "url": "https://github.com/datawhalechina/how-agentic/blob/22d3680cde11e9d17d7d85e227eba915f2798b6b/site.json"
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

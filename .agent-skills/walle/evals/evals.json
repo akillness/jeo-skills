@@ -1,0 +1,24 @@
+{
+  "skill_name": "walle",
+  "evals": [
+    {
+      "id": "walle-review-and-notes",
+      "prompt": "Claude Code and Codex filled my Mac's disk with old worktrees and snapshots. How do I use sidharthrajaram/walle safely?",
+      "expected_outcome": "Explains checking macOS 13+ compatibility, setting retention rules via `walle note`, running `walle review` interactively, and gating deletions and installer execution.",
+      "assertions": [
+        "mentions macOS 13+ requirement",
+        "uses `walle note` to protect paths before cleanup",
+        "uses `walle review` and gates destructive deletions"
+      ]
+    },
+    {
+      "id": "walle-platform-boundary",
+      "prompt": "Install walle on my Ubuntu 24.04 CI runner to clean Docker build cache.",
+      "expected_outcome": "Clarifies that sidharthrajaram/walle is macOS 13+ Swift-only for coding-agent exhaust, not Linux Docker cache pruning.",
+      "assertions": [
+        "identifies macOS 13+ Swift platform constraint",
+        "does not run macOS install script on Ubuntu"
+      ]
+    }
+  ]
+}
