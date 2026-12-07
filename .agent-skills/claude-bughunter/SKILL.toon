@@ -1,0 +1,15 @@
+N:claude-bughunter
+D:Operate elementalsouls/Claude-BugHunter, a Claude Code skill bundle (85 skills, 16 slash commands, 681 disclosed-report patterns across 24 vulnerability classes, enterprise perimeter matrices, Burp/HackerOne MCP integrat
+G:claude-bughunter infrastructure security bug-bounty red-team appsec hackerone bugcrowd burp-mcp cbh triage authorized-security
+U[2]:
+  Operate elementalsouls/Claude-BugHunter, a Claude Code skill bundle (85 skills, 16 slash commands, 681 disclos
+  Boundary: Strictly authorized assets only — assets you own, explicit in-scope bug-bounty programs, signed pent
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Verify written authorization and generate a fail-closed scope.md via cbh scope import before any recon or acti
+  3,Choose an approved installation path (and gate installation writes with user confirmation)
+  4,Option A (Claude Code plugin): /plugin marketplace add elementalsouls/Claude-BugHunter then /plugin install cl
+  5,Option B (pinned clone copy install): clone elementalsouls/Claude-BugHunter and run bash scripts/install.sh (m
+  6,Standalone CLI runner: pipx install claude-bughunter for the terminal-native cbh CLI
+R[1]:
+  Pinned upstream commit 82f130667e74cbe6cb41430df3c3e3f5fbc75628

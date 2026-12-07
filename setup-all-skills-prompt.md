@@ -4342,6 +4342,17 @@ python3 "$SKILLS_ROOT/agentic-attack-detections/scripts/preflight.py" --json
 
 - Installing `agentic-attack-detections` copies only `SKILL.md`, `SKILL.toon`, `references/upstream.md`, `references/source.json`, `evals/evals.json`, and the offline `scripts/preflight.py` checker — upstream rule repositories, Python validation deps (`pySigma>=1.0,<2`), and SIEM/IDS integrations remain on demand.
 - Import SIEM/Sentinel/Elastic rules disabled first, baseline alerts on local telemetry, never set `agentic-attack-detections-hunting.rules`, `agentic-attack-detections-addresses.rules`, or `agentic-attack-detections-all.rules` to wholesale IPS `drop`, check `review_by` dates before blocking cloud/hosting IPs, and gate `pip install`, `lab/lab.sh up`, and live SIEM/WAF/IPS deploys with explicit user confirmation.
+
+### Claude-BugHunter (On-Demand)
+
+The [`claude-bughunter`](.agent-skills/claude-bughunter/SKILL.md) skill packages authorized bug-bounty and external red-team operator workflows for `elementalsouls/Claude-BugHunter` (v2.1.0, dual-licensed `MIT` code / `CC-BY-4.0` content), covering the 85-skill / 16-command Claude Code bundle, `cbh scope import` fail-closed scope generation, 7-Question Gate triage, and `evidence-hygiene` PII redaction:
+
+```bash
+python3 "$SKILLS_ROOT/claude-bughunter/scripts/preflight.py" --json
+```
+
+- Installing `claude-bughunter` copies only `SKILL.md`, `SKILL.toon`, `references/upstream.md`, `references/source.json`, `evals/evals.json`, and the offline `scripts/preflight.py` checker — the upstream Claude Code plugin (`/plugin marketplace add elementalsouls/Claude-BugHunter`), `~/.claude/` copy installer (`scripts/install.sh`), and `cbh` CLI (`pipx install claude-bughunter`) remain on demand.
+- Strictly enforce authorized-assets-only RoE and external-attack-surface boundaries (`SECURITY.md`): verify fail-closed scope before recon, default borderline findings to `DOWNGRADE` or `CHAIN REQUIRED`, and gate plugin installs, `~/.claude/` writes, `pipx install`, HackerOne API credentials, and any active target scanning/requests with explicit user confirmation.
 ---
 
 ## Guard Boundaries

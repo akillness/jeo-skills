@@ -1,7 +1,7 @@
 {
   "version": "2.1.0",
   "generated": "2026-10-21",
-  "skill_count": 539,
+  "skill_count": 540,
   "taxonomy": {
     "web": {
       "subcategories": [
@@ -241,7 +241,8 @@
       "snyk-agent-scan",
       "basinkv",
       "kiri",
-      "agentic-attack-detections"
+      "agentic-attack-detections",
+      "claude-bughunter"
     ],
     "game": [
       "implement-fog-of-war",
@@ -817,7 +818,8 @@
         "promptfoo",
         "skillspector",
         "snyk-agent-scan",
-        "agentic-attack-detections"
+        "agentic-attack-detections",
+        "claude-bughunter"
       ],
       "cloud-data": [
         "firebase-cli",
@@ -18574,6 +18576,26 @@
         "zeek",
         "stix",
         "siem"
+      ]
+    },
+    {
+      "name": "claude-bughunter",
+      "category": "infrastructure",
+      "subcategory": "security",
+      "description": "Operate elementalsouls/Claude-BugHunter, a Claude Code skill bundle (85 skills, 16 slash commands, 681 disclosed-report patterns across 24 vulnerability classes, enterprise perimeter matrices, Burp/HackerOne MCP integration, and the cbh CLI) for authorized bug-bounty hunting and external red-team assessments. Use when installing the Claude Code plugin or cbh runner, importing fail-closed program scopes (cbh scope import), running structured recon/hunt/triage/reporting workflows with the 7-Question Gate and evidence-hygiene PII redaction, or evaluating authorized targets with explicit written RoE. Do not use for blue-team SIEM/Suricata/Sigma detection engineering (route to agentic-attack-detections) or unauthorized targets. Triggers on: claude-bughunter, Claude-BugHunter, cbh CLI, bug bounty skill bundle, HackerOne Bugcrowd triage, 7-Question Gate, burp mcp bug hunting.",
+      "interface": "workflow",
+      "path": "claude-bughunter/SKILL.md",
+      "tags": [
+        "claude-bughunter",
+        "bug-bounty",
+        "red-team",
+        "appsec",
+        "hackerone",
+        "bugcrowd",
+        "burp-mcp",
+        "cbh",
+        "triage",
+        "authorized-security"
       ]
     }
   ],

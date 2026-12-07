@@ -1,0 +1,34 @@
+{
+  "skill_name": "claude-bughunter",
+  "evals": [
+    {
+      "id": "cbh-install-options-and-preflight",
+      "prompt": "How do I install elementalsouls/Claude-BugHunter without polluting ~/.claude/ with copies, and do I need a HackerOne API token?",
+      "expected_outcome": "Starts with `python3 scripts/preflight.py --json`, compares Option A (Claude Code plugin `/plugin marketplace add elementalsouls/Claude-BugHunter` + `/plugin install claude-bughunter@elementalsouls`) vs Option B (`scripts/install.sh` copy install) vs standalone `pipx install claude-bughunter`, and notes HackerOne API credentials are optional.",
+      "assertions": [
+        "runs offline preflight scripts/preflight.py --json first",
+        "recommends Option A Claude Code plugin and separate pipx install for cbh without ~/.claude/ copies",
+        "clarifies HackerOne API username and token are optional for public tools"
+      ]
+    },
+    {
+      "id": "cbh-fail-closed-scope-and-triage-gate",
+      "prompt": "We are starting an authorized bug-bounty engagement and found a borderline finding near the scope boundary. How does Claude-BugHunter handle scope and triage?",
+      "expected_outcome": "Requires written authorization and fail-closed `cbh scope import` first, applies `triage-validation` 7-Question Gate and `evidence-hygiene` PII redaction, and defaults to `DOWNGRADE` or `CHAIN REQUIRED` rather than exploiting past scope.",
+      "assertions": [
+        "enforces fail-closed scope verification via cbh scope import",
+        "references 7-Question Gate and DOWNGRADE or CHAIN REQUIRED posture",
+        "gates active target scans and requests with explicit confirmation"
+      ]
+    },
+    {
+      "id": "cbh-dual-license-and-blue-team-route-out",
+      "prompt": "Can we use Claude-BugHunter rules for blue-team SIEM/Suricata detection engineering, and what is its license?",
+      "expected_outcome": "Explains dual licensing (`MIT` for code `.py`/`.sh`, `CC-BY-4.0` for methodology/wordlists/docs with attribution to Sachin Sharma / Claude-BugHunter) and routes blue-team SIEM/Suricata/Sigma detection engineering requests to `agentic-attack-detections`.",
+      "assertions": [
+        "distinguishes MIT code license from CC-BY-4.0 content license",
+        "routes blue-team SIEM/Suricata/Sigma detection work to agentic-attack-detections"
+      ]
+    }
+  ]
+}

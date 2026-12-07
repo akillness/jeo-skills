@@ -249,3 +249,11 @@ These eight source-pinned operator skills form the `trending-ai-and-infra-operat
 | `agentic-attack-detections` | [ThreatDefence/agentic-attack-detections @ 6bb1bad](https://github.com/ThreatDefence/agentic-attack-detections/tree/6bb1bad412b9527ada42c9ab5ae53747fc5be8a5) | MIT |
 
 The `agentic-attack-detections` skill is original source-pinned blue-team operator documentation for ThreatDefence's detection rules, hunting queries, and sourced IOCs covering autonomous AI agent attack frameworks across Sentinel/Defender XDR, Sigma, Suricata, Zeek, YARA, Splunk, Elastic, WAF, and STIX 2.1; it bundles no upstream rule archives or external codebases and records audited commit/file hashes in `.agent-skills/agentic-attack-detections/references/source.json`.
+
+## Bug-hunting and external red-team skill bundle operator
+
+| Component | Source | License |
+|-----------|--------|---------|
+| `claude-bughunter` | [elementalsouls/Claude-BugHunter @ 82f1306](https://github.com/elementalsouls/Claude-BugHunter/tree/82f130667e74cbe6cb41430df3c3e3f5fbc75628) | MIT (code) / CC-BY-4.0 (content) |
+
+The `claude-bughunter` skill is original source-pinned operator documentation for `elementalsouls/Claude-BugHunter` (authored by Sachin Sharma / ElementalSoul; credit Sachin Sharma / Claude-BugHunter for CC-BY-4.0 content), covering the 85-skill / 16-command authorized bug-hunting bundle, `cbh scope import`, 7-Question Gate triage, and `evidence-hygiene` PII redaction; it bundles no upstream skills, payloads, or binaries and records audited commit/file hashes in `.agent-skills/claude-bughunter/references/source.json`.

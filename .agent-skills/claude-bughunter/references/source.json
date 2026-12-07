@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "skill": "claude-bughunter",
+  "repository": "elementalsouls/Claude-BugHunter",
+  "commit": "82f130667e74cbe6cb41430df3c3e3f5fbc75628",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "61a7ecedaf1dfed455708a777e89d812f613f9885b345821385afe6822440774",
+      "size": 23723,
+      "url": "https://github.com/elementalsouls/Claude-BugHunter/blob/82f130667e74cbe6cb41430df3c3e3f5fbc75628/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "177adb7c8613539a985a98b4c6d51ba09a2d3f435eb396d25cc45f4e0bf8cb45",
+      "size": 1070,
+      "url": "https://github.com/elementalsouls/Claude-BugHunter/blob/82f130667e74cbe6cb41430df3c3e3f5fbc75628/LICENSE"
+    },
+    {
+      "path": "LICENSE-CONTENT",
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+      "size": 18657,
+      "url": "https://github.com/elementalsouls/Claude-BugHunter/blob/82f130667e74cbe6cb41430df3c3e3f5fbc75628/LICENSE-CONTENT"
+    },
+    {
+      "path": "NOTICE",
+      "sha256": "547ed8bfa070693c2014bd66329dba258e0010add743fc5830e3b473b70e4eee",
+      "size": 556,
+      "url": "https://github.com/elementalsouls/Claude-BugHunter/blob/82f130667e74cbe6cb41430df3c3e3f5fbc75628/NOTICE"
+    },
+    {
+      "path": "SECURITY.md",
+      "sha256": "1b28e11009bc19a50b5a549eaef009071e763eb0617774d0f7e71098d1194dd3",
+      "size": 8932,
+      "url": "https://github.com/elementalsouls/Claude-BugHunter/blob/82f130667e74cbe6cb41430df3c3e3f5fbc75628/SECURITY.md"
+    },
+    {
+      "path": ".claude-plugin/plugin.json",
+      "sha256": "0418ca8b8d09bc8a73a586bfbbbbf1e73f9321867b009f654c6777c600a95122",
+      "size": 1603,
+      "url": "https://github.com/elementalsouls/Claude-BugHunter/blob/82f130667e74cbe6cb41430df3c3e3f5fbc75628/.claude-plugin/plugin.json"
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

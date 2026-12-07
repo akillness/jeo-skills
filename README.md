@@ -366,7 +366,7 @@ node ~/.agents/jev/jev-harness.mjs --profile "${JEV_PROFILE:?Select the current 
 
 ## 📚 Skills List
 
-> Generated from `.agent-skills/skills.json` · 539 skills · expand a category to see its skills.
+> Generated from `.agent-skills/skills.json` · 540 skills · expand a category to see its skills.
 
 ### 🌐 Web (78)
 
@@ -458,9 +458,9 @@ Subcategories: `frontend` (16), `backend` (3), `design` (17), `api` (2), `auth` 
 
 </details>
 
-### 🏗 Infrastructure (33)
+### 🏗 Infrastructure (34)
 
-Subcategories: `deployment` (3), `environment` (2), `observability` (4), `security` (10), `cloud-data` (9), `automation` (0), `tooling` (5)
+Subcategories: `deployment` (3), `environment` (2), `observability` (4), `security` (11), `cloud-data` (9), `automation` (0), `tooling` (5)
 
 <details>
 <summary>Show Infrastructure skills</summary>
@@ -500,6 +500,7 @@ Subcategories: `deployment` (3), `environment` (2), `observability` (4), `securi
 | `basinkv` |
 | `kiri` |
 | `agentic-attack-detections` |
+| `claude-bughunter` |
 
 </details>
 
@@ -1067,6 +1068,7 @@ The manifest `.agent-skills/skills.json` is authoritative. Edit metadata there, 
 
 | Change | Details |
 |--------|---------|
+| **`claude-bughunter` authorized bug-hunting operator (`540 skills total`)** | Adds `.agent-skills/claude-bughunter` (`infrastructure` / `security`), source-pinned to [`elementalsouls/Claude-BugHunter`](https://github.com/elementalsouls/Claude-BugHunter) (`82f130667e74cbe6cb41430df3c3e3f5fbc75628`, v2.1.0, `MIT` code / `CC-BY-4.0` content), covering the 85-skill / 16-command authorized bug-hunting and external red-team bundle, `cbh scope import` fail-closed scope generation, 7-Question Gate triage, `evidence-hygiene` PII redaction, and Burp/HackerOne MCP integration. Includes canonical `<=1536B` `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, offline `scripts/preflight.py`, and regression suite `scripts/test_claude_bughunter_skill.py`. |
 | **`agentic-attack-detections` blue-team operator (`539 skills total`)** | Adds `.agent-skills/agentic-attack-detections` (`infrastructure` / `security`), source-pinned to [`ThreatDefence/agentic-attack-detections`](https://github.com/ThreatDefence/agentic-attack-detections) (`6bb1bad412b9527ada42c9ab5ae53747fc5be8a5`, MIT), covering detection rules, hunting queries, and 1,800+ sourced IOCs for AI agent attack frameworks across Sentinel/Defender XDR (KQL), Sigma, Suricata, Zeek, YARA, Splunk, Elastic, WAF, and STIX 2.1. Includes canonical `<=1536B` `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, offline `scripts/preflight.py`, and regression suite `scripts/test_agentic_attack_detections_skill.py`. |
 | **Trending AI & infrastructure operators (`trending-ai-and-infra-operators`, 538 skills total)** | Adds 8 source-pinned operator skills (`game-anything`, `gora`, `walle`, `how-agentic`, `jastxmarket`, `basinkv`, `kiri`, `comfyui`) covering agent-native learning games (`HKUDS/Game-Anything`), self-hosted multi-agent workspaces (`coytx/gora`), local macOS coding-agent cleanup (`sidharthrajaram/walle`), Datawhale's agent design handbook (`datawhalechina/how-agentic`), AI quant backtesting (`nazribenla/jastxmarket`), bounded-VRAM sparse KV offloading (`zellige-ai/basinkv`), and verified official upstreams for `kiri` (`libracoder/kiri`) and `comfyui` (`Comfy-Org/ComfyUI`) instead of zero-code impersonator repos. Each includes `SKILL.md`, canonical `<=1536B` `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, offline `scripts/preflight.py`, and regression suite `scripts/test_trending_ai_and_infra_operators.py`. |
 
