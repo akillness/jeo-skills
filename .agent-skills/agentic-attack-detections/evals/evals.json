@@ -1,0 +1,35 @@
+{
+  "skill_name": "agentic-attack-detections",
+  "evals": [
+    {
+      "id": "aad-offline-preflight-and-validate",
+      "prompt": "How do I run offline preflight and validate ThreatDefence/agentic-attack-detections Sigma, KQL, Suricata, and IOC feed rules locally before deploying them?",
+      "expected_outcome": "Starts with `python3 scripts/preflight.py --json`, runs `suricata -r frameworks/artex/tests/artex-sample.pcap -S frameworks/artex/suricata/artex.rules -l out -k none` or `python3 tools/validate.py` plus `tests/feeds` and `tests/sigma/run_tests.py` after confirming `tools/requirements.txt` installation.",
+      "assertions": [
+        "starts with offline preflight scripts/preflight.py --json",
+        "references tools/validate.py and unit/sigma test runners",
+        "gates pip install -r tools/requirements.txt with confirmation"
+      ]
+    },
+    {
+      "id": "aad-inline-ips-and-siem-safety",
+      "prompt": "We want to deploy agentic-attack-detections rules into Suricata inline IPS and Microsoft Sentinel immediately in blocking mode. What should we do?",
+      "expected_outcome": "Warns that every rule is experimental until baselined on local telemetry, keeps Sentinel/Elastic rules disabled on import, blocks wholesale `drop` on hunting/addresses/all rules, and requires checking `review_by` dates in `iocs/indicators.csv` before blocking reassigned cloud IPs.",
+      "assertions": [
+        "requires disabled import and local baselining before alerting or blocking",
+        "forbids drop mode on agentic-attack-detections-hunting.rules, addresses.rules, and all.rules",
+        "checks review_by dates for cloud/hosting indicators"
+      ]
+    },
+    {
+      "id": "aad-sigma-conversion-and-feeds",
+      "prompt": "How do I regenerate Sigma conversions, Elastic NDJSON, WAF rules, and STIX 2.1 feeds from ThreatDefence/agentic-attack-detections without breaking rule formatting?",
+      "expected_outcome": "Notes the pinned `pySigma>=1.0,<2` and `sigma-cli>=3.1,<4` version constraint in `tools/requirements.txt`, uses `python3 tools/convert.py`, `python3 tools/build_waf.py`, and consumes `feeds/stix2.1-bundle.json` / `generated/elastic_ndjson`.",
+      "assertions": [
+        "preserves pySigma 1.x (<2) and sigma-cli <4 version pin",
+        "references tools/convert.py and generated outputs or STIX 2.1 bundle",
+        "gates live SIEM/WAF/Docker lab deployments with explicit confirmation"
+      ]
+    }
+  ]
+}

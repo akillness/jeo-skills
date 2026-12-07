@@ -1,0 +1,15 @@
+N:agentic-attack-detections
+D:Operate ThreatDefence/agentic-attack-detections, an MIT-licensed blue-team library of detection rules, hunting queries, and 1,800+ sourced IOCs covering autonomous AI agent attack frameworks (ARTEX, Cairn, PentAGI, HexSt
+G:agentic-attack-detections infrastructure security agentic-security blue-team detection-engineering sigma suricata kql yara zeek stix
+U[2]:
+  Operate ThreatDefence/agentic-attack-detections, an MIT-licensed blue-team library of detection rules, hunting
+  Boundary: Every rule is experimental until baselined on local telemetry. Import SIEM/Sentinel/Elastic rules di
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Clone and inspect the pinned upstream repository (ThreatDefence/agentic-attack-detections) and optionally test
+  3,Validate rules and feeds locally before conversion or deployment: install pip install -r tools/requirements.tx
+  4,Select the target platform deployment path and keep rules disabled until baselined
+  5,Microsoft Sentinel / Defender XDR: deploy deploy/sentinel/agentic-attack-detections.json (disabled analytics +
+  6,Suricata / Zeek / YARA: load frameworks//suricata/ + behaviors/suricata/; install Zeek package (zkg install) w
+R[1]:
+  Pinned upstream commit 6bb1bad412b9527ada42c9ab5ae53747fc5be8a5

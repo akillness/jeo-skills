@@ -371,7 +371,7 @@ node ~/.agents/jev/jev-harness.mjs \
 
 ## 📚 스킬 목록
 
-> `.agent-skills/skills.json`에서 생성 · 538개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
+> `.agent-skills/skills.json`에서 생성 · 539개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
 
 ### 🌐 웹 (78개)
 
@@ -463,9 +463,9 @@ node ~/.agents/jev/jev-harness.mjs \
 
 </details>
 
-### 🏗 인프라 (32개)
+### 🏗 인프라 (33개)
 
-하위 분류: `deployment` (3), `environment` (2), `observability` (4), `security` (9), `cloud-data` (9), `automation` (0), `tooling` (5)
+하위 분류: `deployment` (3), `environment` (2), `observability` (4), `security` (10), `cloud-data` (9), `automation` (0), `tooling` (5)
 
 <details>
 <summary>스킬 보기</summary>
@@ -504,6 +504,7 @@ node ~/.agents/jev/jev-harness.mjs \
 | `snyk-agent-scan` |
 | `basinkv` |
 | `kiri` |
+| `agentic-attack-detections` |
 
 </details>
 
@@ -1074,6 +1075,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 scripts/changelog.py check
 
 | 변경 사항 | 상세 내용 |
 |--------|---------|
+| **`agentic-attack-detections` 블루팀 탐지·헌팅 운영 스킬 추가 (총 539개 스킬)** | [`ThreatDefence/agentic-attack-detections`](https://github.com/ThreatDefence/agentic-attack-detections) (`6bb1bad412b9527ada42c9ab5ae53747fc5be8a5`, MIT)를 고정 참조하는 `.agent-skills/agentic-attack-detections` (`infrastructure` / `security`)를 추가했습니다. Sentinel/Defender XDR(KQL), Sigma, Suricata, Zeek, YARA, Splunk, Elastic, WAF, STIX 2.1 전반의 AI 에이전트 공격 프레임워크 탐지 룰·헌팅 쿼리·1,800+ 출처 검증 IOC 운영 및 오프라인 검증·IPS/SIEM 안전 경계를 다룹니다. `<=1536B` 정규 `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, 오프라인 `scripts/preflight.py`, 회귀 테스트 `scripts/test_agentic_attack_detections_skill.py`를 포함합니다. |
 | **트렌딩 AI·인프라 오퍼레이터 번들 (`trending-ai-and-infra-operators`, 총 538개 스킬)** | 소스 고정 오퍼레이터 스킬 8종(`game-anything`, `gora`, `walle`, `how-agentic`, `jastxmarket`, `basinkv`, `kiri`, `comfyui`)을 추가했습니다. 에이전트 네이티브 학습 게임(`HKUDS/Game-Anything`), 셀프호스트 멀티 에이전트 워크스페이스(`coytx/gora`), macOS 코딩 에이전트 정리기(`sidharthrajaram/walle`), Datawhale 에이전트 설계 핸드북(`datawhalechina/how-agentic`), AI 퀀트 백테스팅(`nazribenla/jastxmarket`), 제한 VRAM 희소 KV 오프로딩(`zellige-ai/basinkv`)과 함께, 무코드 사칭 저장소 대신 공식 업스트림으로 검증된 `kiri`(`libracoder/kiri`)와 `comfyui`(`Comfy-Org/ComfyUI`)를 고정 참조합니다. 각 스킬은 `SKILL.md`, `<=1536B` 정규 `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, 오프라인 `scripts/preflight.py`, 회귀 테스트 `scripts/test_trending_ai_and_infra_operators.py`를 포함합니다. |
 
 ## 🆕 v2026-11-28 업데이트

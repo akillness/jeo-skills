@@ -1,7 +1,7 @@
 {
   "version": "2.1.0",
   "generated": "2026-10-21",
-  "skill_count": 538,
+  "skill_count": 539,
   "taxonomy": {
     "web": {
       "subcategories": [
@@ -240,7 +240,8 @@
       "claude-squeeze",
       "snyk-agent-scan",
       "basinkv",
-      "kiri"
+      "kiri",
+      "agentic-attack-detections"
     ],
     "game": [
       "implement-fog-of-war",
@@ -815,7 +816,8 @@
         "gguf-radar",
         "promptfoo",
         "skillspector",
-        "snyk-agent-scan"
+        "snyk-agent-scan",
+        "agentic-attack-detections"
       ],
       "cloud-data": [
         "firebase-cli",
@@ -18552,6 +18554,26 @@
         "video-generation",
         "workflow-api",
         "local-ai"
+      ]
+    },
+    {
+      "name": "agentic-attack-detections",
+      "category": "infrastructure",
+      "subcategory": "security",
+      "description": "Operate ThreatDefence/agentic-attack-detections, an MIT-licensed blue-team library of detection rules, hunting queries, and 1,800+ sourced IOCs covering autonomous AI agent attack frameworks (ARTEX, Cairn, PentAGI, HexStrike, CyberStrikeAI, Strix, Hermes Agent, Agent Zero, and 60+ others) across Microsoft Sentinel/Defender XDR (KQL), Sigma, Suricata, Zeek, YARA, Splunk, Elastic, WAF (Cloudflare/AWS/Azure), and STIX 2.1. Use when hunting or detecting AI-driven intrusions, validating rules locally (tools/validate.py, suricata -r), converting Sigma rules (tools/convert.py), or importing disabled SIEM/IDS/TIP feeds with baseline testing. Do not use for offensive pentesting or exploit generation (route to artex or strix). Triggers on: agentic-attack-detections, ThreatDefence, AI agent attack detection, ARTEX detection, Sigma KQL Suricata Zeek YARA, agentic IOCs, STIX 2.1.",
+      "interface": "workflow",
+      "path": "agentic-attack-detections/SKILL.md",
+      "tags": [
+        "agentic-security",
+        "blue-team",
+        "detection-engineering",
+        "sigma",
+        "suricata",
+        "kql",
+        "yara",
+        "zeek",
+        "stix",
+        "siem"
       ]
     }
   ],

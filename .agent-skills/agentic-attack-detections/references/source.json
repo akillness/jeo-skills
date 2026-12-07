@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "skill": "agentic-attack-detections",
+  "repository": "ThreatDefence/agentic-attack-detections",
+  "commit": "6bb1bad412b9527ada42c9ab5ae53747fc5be8a5",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "86e2f45fa9f21c461678522c0e83e583971fb76a39e0682b971061e272d7eb28",
+      "size": 63036,
+      "url": "https://github.com/ThreatDefence/agentic-attack-detections/blob/6bb1bad412b9527ada42c9ab5ae53747fc5be8a5/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "e1d02ae688aa5f596e384f79afaa385e06924671060ffefe3f6f481aa989d3a0",
+      "size": 1095,
+      "url": "https://github.com/ThreatDefence/agentic-attack-detections/blob/6bb1bad412b9527ada42c9ab5ae53747fc5be8a5/LICENSE"
+    },
+    {
+      "path": "SECURITY.md",
+      "sha256": "6f432025efbd5811954be99b47d954c63828a23faff181ed92e62e167dc234bc",
+      "size": 1071,
+      "url": "https://github.com/ThreatDefence/agentic-attack-detections/blob/6bb1bad412b9527ada42c9ab5ae53747fc5be8a5/SECURITY.md"
+    },
+    {
+      "path": "tools/requirements.txt",
+      "sha256": "d035d0b7201dc257813e0ce5a636a6f9c55788b50800582f7c6a5dc6b7bcc4a9",
+      "size": 424,
+      "url": "https://github.com/ThreatDefence/agentic-attack-detections/blob/6bb1bad412b9527ada42c9ab5ae53747fc5be8a5/tools/requirements.txt"
+    },
+    {
+      "path": "tools/validate.py",
+      "sha256": "e4bc4a36640dfd6130c7130ab3e62c2d5d4d5369b7510e65ab216aa3ed1183db",
+      "size": 9135,
+      "url": "https://github.com/ThreatDefence/agentic-attack-detections/blob/6bb1bad412b9527ada42c9ab5ae53747fc5be8a5/tools/validate.py"
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    },
+    {
+      "name": "pip"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

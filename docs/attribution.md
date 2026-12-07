@@ -241,3 +241,11 @@ The `likec4` skill is original source-pinned operator documentation for LikeC4's
 | `comfyui` | [Comfy-Org/ComfyUI @ 237920d](https://github.com/Comfy-Org/ComfyUI/tree/237920dcce5b5c100e91789f9058c486ceeb60cc) | GPL-3.0 |
 
 These eight source-pinned operator skills form the `trending-ai-and-infra-operators` bundle, providing verified documentation, evals, and offline `scripts/preflight.py` manifest checks. `how-agentic` has no LICENSE file at its pinned commit and is recorded as `NOASSERTION`. `kiri` and `comfyui` pin the official upstream repositories (`libracoder/kiri` and `Comfy-Org/ComfyUI`) rather than zero-code Windows `.exe` impersonators (`scarletdonorhovel/kiri-agent-extended`, `PrivateInverter/ComfyUI`). No upstream binaries or external codebases are vendored.
+
+## Agentic attack detections operator
+
+| Component | Source | License |
+|-----------|--------|---------|
+| `agentic-attack-detections` | [ThreatDefence/agentic-attack-detections @ 6bb1bad](https://github.com/ThreatDefence/agentic-attack-detections/tree/6bb1bad412b9527ada42c9ab5ae53747fc5be8a5) | MIT |
+
+The `agentic-attack-detections` skill is original source-pinned blue-team operator documentation for ThreatDefence's detection rules, hunting queries, and sourced IOCs covering autonomous AI agent attack frameworks across Sentinel/Defender XDR, Sigma, Suricata, Zeek, YARA, Splunk, Elastic, WAF, and STIX 2.1; it bundles no upstream rule archives or external codebases and records audited commit/file hashes in `.agent-skills/agentic-attack-detections/references/source.json`.

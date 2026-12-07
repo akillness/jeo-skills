@@ -4331,6 +4331,17 @@ python3 "$SKILLS_ROOT/basinkv/scripts/preflight.py" --json
 python3 "$SKILLS_ROOT/kiri/scripts/preflight.py" --json
 python3 "$SKILLS_ROOT/comfyui/scripts/preflight.py" --json
 ```
+
+### Agentic Attack Detections (On-Demand)
+
+The [`agentic-attack-detections`](.agent-skills/agentic-attack-detections/SKILL.md) skill packages blue-team detection engineering workflows for `ThreatDefence/agentic-attack-detections` (MIT), covering Microsoft Sentinel/Defender XDR (KQL), Sigma, Suricata, Zeek, YARA, Splunk, Elastic, WAF, and STIX 2.1 feeds for 60+ autonomous AI agent attack frameworks:
+
+```bash
+python3 "$SKILLS_ROOT/agentic-attack-detections/scripts/preflight.py" --json
+```
+
+- Installing `agentic-attack-detections` copies only `SKILL.md`, `SKILL.toon`, `references/upstream.md`, `references/source.json`, `evals/evals.json`, and the offline `scripts/preflight.py` checker — upstream rule repositories, Python validation deps (`pySigma>=1.0,<2`), and SIEM/IDS integrations remain on demand.
+- Import SIEM/Sentinel/Elastic rules disabled first, baseline alerts on local telemetry, never set `agentic-attack-detections-hunting.rules`, `agentic-attack-detections-addresses.rules`, or `agentic-attack-detections-all.rules` to wholesale IPS `drop`, check `review_by` dates before blocking cloud/hosting IPs, and gate `pip install`, `lab/lab.sh up`, and live SIEM/WAF/IPS deploys with explicit user confirmation.
 ---
 
 ## Guard Boundaries
