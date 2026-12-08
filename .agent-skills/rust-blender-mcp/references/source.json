@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "skill": "rust-blender-mcp",
+  "repository": "EL4CTEO/rust-blender-mcp",
+  "commit": "9feab48b0562fda7ccab701a8498ae91c248ac11",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "95fb7970c851532cdbabfabf082345082f023bf3d61fe20b968fbf1f06b60ec3",
+      "size": 6394,
+      "url": "https://github.com/EL4CTEO/rust-blender-mcp/blob/9feab48b0562fda7ccab701a8498ae91c248ac11/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1",
+      "size": 11356,
+      "url": "https://github.com/EL4CTEO/rust-blender-mcp/blob/9feab48b0562fda7ccab701a8498ae91c248ac11/LICENSE"
+    },
+    {
+      "path": "Cargo.toml",
+      "sha256": "32f8a868b24317323c2dc5457ef34c3e4ecde2cd6488cd406318009df96e4d92",
+      "size": 612,
+      "url": "https://github.com/EL4CTEO/rust-blender-mcp/blob/9feab48b0562fda7ccab701a8498ae91c248ac11/Cargo.toml"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "e7f083d69bfb7d102dcaa872209dcbebd1e213ca8ec9f8a9ee2d51982ce4855d",
+      "size": 17513,
+      "url": "https://github.com/EL4CTEO/rust-blender-mcp/blob/9feab48b0562fda7ccab701a8498ae91c248ac11/CHANGELOG.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "npm"
+    },
+    {
+      "name": "cargo"
+    },
+    {
+      "name": "blender"
+    }
+  ]
+}

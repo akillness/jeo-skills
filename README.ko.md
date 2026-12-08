@@ -371,7 +371,7 @@ node ~/.agents/jev/jev-harness.mjs \
 
 ## 📚 스킬 목록
 
-> `.agent-skills/skills.json`에서 생성 · 540개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
+> `.agent-skills/skills.json`에서 생성 · 542개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
 
 ### 🌐 웹 (78개)
 
@@ -579,9 +579,9 @@ node ~/.agents/jev/jev-harness.mjs \
 
 </details>
 
-### 🎬 크리에이티브 미디어 (51개)
+### 🎬 크리에이티브 미디어 (53개)
 
-하위 분류: `image` (13), `video` (23), `motion` (2), `audio` (2), `presentation` (1), `diagram` (3), `design` (5), `capture` (0), `storytelling` (2)
+하위 분류: `image` (13), `video` (23), `motion` (2), `audio` (2), `presentation` (1), `diagram` (3), `design` (7), `capture` (0), `storytelling` (2)
 
 <details>
 <summary>스킬 보기</summary>
@@ -639,6 +639,8 @@ node ~/.agents/jev/jev-harness.mjs \
 | `ai-nsfw-art-generator` |
 | `ai-youtube-shorts-generator` |
 | `comfyui` |
+| `sculta` |
+| `rust-blender-mcp` |
 
 </details>
 
@@ -1072,6 +1074,12 @@ PYTHONDONTWRITEBYTECODE=1 python3 scripts/changelog.py check
 
 <!-- WHATS-NEW:START -->
 
+## 🆕 v2026-12-08 업데이트
+
+| 변경 사항 | 상세 내용 |
+|--------|---------|
+| **`sculta` · `rust-blender-mcp` Rust 3D/Blender 오퍼레이터 추가 (총 542개 스킬)** | `creative-media` / `design` 카테고리에 소스 고정 오퍼레이터 스킬 2종을 추가했습니다: [`sculta`](.agent-skills/sculta/SKILL.md)([`wrong-nebula/sculta`](https://github.com/wrong-nebula/sculta) `c2d1aa94b5be42c4445678d0114efd30eaaed51a`, GPL-3.0 — 순수 Rust 헤드리스 B-rep/다각형 CAD, `Sculta-Pipe`, GLB/STEP/3MF/SVG/PNG, `sculta-mcp`), [`rust-blender-mcp`](.agent-skills/rust-blender-mcp/SKILL.md)([`EL4CTEO/rust-blender-mcp`](https://github.com/EL4CTEO/rust-blender-mcp) `9feab48b0562fda7ccab701a8498ae91c248ac11`, Apache-2.0 — Rust/PyO3 기반 Blender 4.2+ MCP 21종 툴·트랜잭션 배치·가드 실행). 소스 코드 없이 Windows 바이너리 압축만 배포하는 `liebridunin1973/meshmuse`는 보안상 제외했습니다. 각 스킬은 `<=1536B` 정규 `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, 오프라인 `scripts/preflight.py`, 회귀 테스트 `scripts/test_rust_3d_and_blender_skills.py`를 포함합니다. |
+
 ## 🆕 v2026-12-07 업데이트
 
 | 변경 사항 | 상세 내용 |
@@ -1108,16 +1116,6 @@ PYTHONDONTWRITEBYTECODE=1 python3 scripts/changelog.py check
 | **카탈로그 474개로 확대** | `fast-anything`, `opencompass`, `vespa`, `mobile-agent-testers`, `langfuse`, `artex`, `vercel-agent-ui`, `mroffice`와 카탈로그를 466개로 만든 게임·3D·크리에이티브 AI 스킬 15종을 추가했습니다. README 3개 언어 목록, `skills.json`, `SKILL.toon`은 매니페스트에서 재생성했고 `validate-catalog-projections.py`가 474개 스킬·10개 카테고리를 확인합니다. |
 | **Jev 하이브리드 스킬 라우팅 v3** | `bge-m3` 임베딩과 `bge-reranker-v2-m3` 리랭커를 launchd 관리 로컬 백엔드로 추가했습니다(`jev/com.jeo-skills.bge-m3-embed.plist`, `jev/com.jeo-skills.bge-reranker-v2-m3.plist`). `scripts/build-skill-routing-index.mjs`, `jev/routing-eval/`의 골든 프롬프트 세트와 기준선 결과, `jev-setup.sh` 설정 자동화, 확실한 카탈로그 일치가 없으면 스킬을 억지로 고르지 않고 그렇다고 알리는 기권 인식 프롬프트 훅도 포함합니다. |
 | **설치 시 ctx 투영·지식 연결** | `jeo-skill install`이 호스트 컨텍스트 투영, `ctx` 수명 주기 CLI, 이식 가능한 훅을 연결합니다. second-brain과 온톨로지의 CRUD·검색·임베딩·MCP 등록도 설치 시 연결되고, 고정된 `install.sh` sha256이 커밋된 설치 스크립트와 다시 일치합니다. |
-
-## 🆕 v2026-11-19 업데이트
-
-| 변경 사항 | 상세 내용 |
-|--------|---------|
-| **`jev-gateway` 및 클라이언트 무병목 서빙 고도화 (누수·라이브락 제거, Keep-Alive 풀링, 데드라인 정렬)** | 게이트웨이·하네스·플러그인·컨트롤러·설치 스크립트 전반의 서빙 병목과 치명적 수명주기 버그를 해결했습니다. `jev/jev-gateway.mjs`의 `abortedBeforeDispatch` 시 `inFlight` 영구 누수·교착, 대기자 종료 시 좀비 `AbortController` 오염, 32 KiB 초과(`costBytes <= 36000`) 페이로드 DRR `guard` 라이브락(O(sessions) deficit 패스트포워드로 해결), `upstreamErrors` 누락, 에이징 시 `avgWaitMs` 덮어쓰기를 수정하고, Single-Flight `P0` 승격·`P0` 큐/슬롯 예약(`--p0-reserve`)·바이트 상한 LRU(`32 MiB`, `cacheBytes`)·`http.Agent` Keep-Alive 풀링(로컬 소켓 리셋 1회 재시도)·`/health` 500ms 캐시·IPv6 `[::1]`·`/v1/chat/completions` 및 `stream: true` 안전 키를 추가했습니다. `jev-harness.mjs`는 로컬 `503 Retry-After` 지터 재시도·`JEV_DEADLINE_MS`/`X-Jev-Agent`/`X-Jev-No-Cache` 헤더·`loadCatalog`+`fetchOpenspacePrior` 병렬화·`pruneContext` 제한 병렬 배치를 적용했고, `jev-plugin.mjs`·7개 호스트 공용 `jev-controller.mjs`는 `saveSessionTask` 중복 제거·스탬프 기반 GC 스로틀링·`hook()` `Promise.all` 병렬화·`PreToolUse` `JEV_SESSION_ID` 전달·`JEV_DEADLINE_MS` 전달 및 `jev-only` `context` 메모이제이션을 추가했습니다. `jev-setup.sh` 단독 모드 `com.jeo-skills.qev-server.plist` 다운로드·macOS launchd 안전 `--stop`, `setup-all-skills-prompt.md`의 `jev-plugin.mjs status` 수정, `scripts/skills-upgrade.sh` 전체 자산 동기화도 반영했습니다. |
-| **`jev-gateway` 다중 세션 로컬 작업 큐·요청 병합 프록시 (`:8017` → `:18017`)** | 여러 에이전트 세션이 동시에 로컬 `qev-0.8b`(`llama-server`)를 호출해도 부하·꼬임 없이 처리하도록 `jev/jev-gateway.mjs` 및 `jev/com.jeo-skills.qev-gateway.plist`를 추가하고 `jev-setup.sh`(`launchd`·`--stop`), `scripts/skills-upgrade.sh`, `jev-harness.mjs`, `jev-plugin.mjs`에 연동했습니다. 3단계 우선순위 큐(`P0` `PreToolUse` > `P1` 턴 시작 라우팅 > `P2` 백그라운드 + 에이징), 세션별 DRR 공정 스케줄링(`X-Jev-Session-Id`), 동일 요청 Single-Flight 병합 + 인메모리 LRU 캐시, 타임아웃/연결 종료 조기 폐기, `P2` 백프레셔(`503 Retry-After`), `GET /jev/queue-metrics`를 제공합니다(`jev/gateway.test.mjs`). |
-| **AI UI · CPU OCR · AI 신조어 레이더 스킬 5종 추가 (총 449개)** | `affectui` (`flohoeller/affectui` @ `60308e4e`), `open-intelligent-ui` (`thesysdev/open-intelligent-ui` @ `dd45370b`), `solid-glass` (`deeplethe/solid-glass` @ `6e8903e4`), `indra` (`datalab-to/indra` @ `ca81e18f`), `new-term-radar` (`zhuyansen/new-term-radar` @ `6ae52fc0`) 5개 스킬을 추가했습니다. 각 스킬은 표준 `SKILL.md`, 압축 요약 `SKILL.toon`, `references/`·`sources.md`, `evals/evals.json`, 오프라인 표준 라이브러리 `scripts/preflight.py` 헬퍼와 회귀 테스트(`scripts/test_five_new_skills_preflight.py`)를 포함하며 449개 카탈로그, README 3개 언어 목록, `setup-all-skills-prompt.md`를 동기화했습니다. |
-| **Jev 고빈도 훅 중복 제거·정상 출력 사전 필터링 및 `qev-0.8b` 32K/36,000자 튜닝** | 강제(`enforce`) 경계를 약화하지 않으면서 반복 에이전트 루프의 불필요한 로컬/API 호출을 크게 줄였습니다. `jev-plugin.mjs`는 `~/.agents/jev/cache/`에 프롬프트 라우팅(`route-v1`, 기본 10분 `JEV_PROMPT_CACHE_TTL_MS`)·`jeo-preprompt`·`advisory` `PreToolUse`(`pretool-v1`, 기본 60초 `JEV_PRETOOL_CACHE_TTL_MS`, `enforce`는 미캐시) TTL 캐시를 추가하고, `PostToolUse`/`jeo-posttool`에서 16자 이하 또는 의심 패턴이 없는 정상 출력을 사전 스킵합니다(`JEV_UNTRUSTED_MODERATION=strict`로 해제 가능). 확장 컨트롤러(`jeopi`/`omp`/`pi`/`gjc` 공용 `jev-controller.mjs`)는 `reviewMode === 'off'`일 때 `tool_call` 서브프로세스를 띄우지 않고, `toolCallId` 기준 중복 `tool_call`/`before_tool_call`과 동일 `context` 블록 반복을 차단합니다. `jev-harness.mjs`는 한국어 동사 어미/프롬프트 작성 BM25 확장(`jev-index-v4`)을 반영하고, `qev` `local` `maxStateChars` 상한을 `12,000`에서 `36,000`자로 상향(`JEV_QEV_MAX_STATE_CHARS`)했으며 `com.jeo-skills.qev-server.plist`·`jev-setup.sh` 기본 컨텍스트를 `-c 32768`(`JEV_QEV_CTX`)로 통일했습니다. |
-| **`setup-all-skills-prompt.md` 통합 및 `jeo` 훅·MCP 호스트 추가** | `setup.md`를 `setup-all-skills-prompt.md`로 통합하고 `jeo`(`hooks-install --agent jeo`, `jev/plugins/`, `jev-setup.sh`, `com.jeo-skills.qev-server.plist`, `setup-mcp-hosts.py` 호스트 목록)를 추가했으며 `jev/README.md`에 신규 Jev 환경 변수를 반영했습니다. |
 
 > 📜 이전 기록: [`changelog/ko/`](changelog/ko/) (월별 파일, 최신순).
 

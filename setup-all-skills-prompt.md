@@ -4353,6 +4353,18 @@ python3 "$SKILLS_ROOT/claude-bughunter/scripts/preflight.py" --json
 
 - Installing `claude-bughunter` copies only `SKILL.md`, `SKILL.toon`, `references/upstream.md`, `references/source.json`, `evals/evals.json`, and the offline `scripts/preflight.py` checker — the upstream Claude Code plugin (`/plugin marketplace add elementalsouls/Claude-BugHunter`), `~/.claude/` copy installer (`scripts/install.sh`), and `cbh` CLI (`pipx install claude-bughunter`) remain on demand.
 - Strictly enforce authorized-assets-only RoE and external-attack-surface boundaries (`SECURITY.md`): verify fail-closed scope before recon, default borderline findings to `DOWNGRADE` or `CHAIN REQUIRED`, and gate plugin installs, `~/.claude/` writes, `pipx install`, HackerOne API credentials, and any active target scanning/requests with explicit user confirmation.
+
+### Rust 3D Modeling & Blender MCP Operators (On-Demand)
+
+The [`sculta`](.agent-skills/sculta/SKILL.md) (`wrong-nebula/sculta`, GPL-3.0) and [`rust-blender-mcp`](.agent-skills/rust-blender-mcp/SKILL.md) (`EL4CTEO/rust-blender-mcp`, Apache-2.0) skills provide pure-Rust headless 3D B-rep/polyhedral CAD modeling (`sculta` / `sculta-3d` / `sculta-mcp`) and fast Rust/PyO3 Blender 4.2+ MCP control (`@el4cteo/rust-blender-mcp` / `rust-blender-mcp`):
+
+```bash
+python3 "$SKILLS_ROOT/sculta/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/rust-blender-mcp/scripts/preflight.py" --json
+```
+
+- Installing these skills copies only `SKILL.md`, `SKILL.toon`, `references/upstream.md`, `references/source.json`, `evals/evals.json`, and the offline `scripts/preflight.py` checker — `sculta-3d`, `cargo` builds, `@el4cteo/rust-blender-mcp`, and Blender extensions remain on demand.
+- Reject zero-code repositories distributing opaque Windows `.zip`/`.exe` release archives without source code (e.g., `liebridunin1973/meshmuse`). Keep `rust-blender-mcp` in `--exec guarded` (or `--read-only` / `--exec off`), bind `BMCP_TCP_LISTEN` to loopback behind SSH tunnels, and gate npm/cargo installs, Blender extension writes, MCP registration, `--exec full`, and `sculta-server` HTTP daemons with explicit user confirmation.
 ---
 
 ## Guard Boundaries

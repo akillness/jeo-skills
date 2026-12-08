@@ -1,0 +1,15 @@
+N:sculta
+D:Operate wrong-nebula/sculta, a ~1.7 MB native / ~0.8 MB WASM pure-Rust headless 3D polyhedral and B-rep CAD modeling engine, CLI (sculta / sculta-3d), and 4-tool MCP server (sculta-mcp: eval, inspect, tx, export) built f
+G:sculta creative-media design sculta-3d rust 3d-modeling cad brep step gltf wasm mcp
+U[2]:
+  Operate wrong-nebula/sculta, a ~1.7 MB native / ~0.8 MB WASM pure-Rust headless 3D polyhedral and B-rep CAD mo
+  Boundary: Gate npm install / npx -y sculta-3d package downloads, cargo build --release, MCP client registratio
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Verify Node.js (npx) or Rust (cargo) availability and choose an approved runtime path
+  3,Zero-install WASM CLI: npx -y sculta-3d eval --strict --out part.glb --render preview.png --draw blueprint.svg
+  4,Native binary build (~1.7–1.8 MB): clone wrong-nebula/sculta and run cargo build --release
+  5,Author declarative Sculta-Pipe scripts using semantic selectors (vertical; top_rim; bottom_rim; outer_rim; top
+  6,Validate geometry and assembly quality locally before export: run sculta eval --strict --critique; sculta lint
+R[1]:
+  Pinned upstream commit c2d1aa94b5be42c4445678d0114efd30eaaed51a

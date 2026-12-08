@@ -257,3 +257,12 @@ The `agentic-attack-detections` skill is original source-pinned blue-team operat
 | `claude-bughunter` | [elementalsouls/Claude-BugHunter @ 82f1306](https://github.com/elementalsouls/Claude-BugHunter/tree/82f130667e74cbe6cb41430df3c3e3f5fbc75628) | MIT (code) / CC-BY-4.0 (content) |
 
 The `claude-bughunter` skill is original source-pinned operator documentation for `elementalsouls/Claude-BugHunter` (authored by Sachin Sharma / ElementalSoul; credit Sachin Sharma / Claude-BugHunter for CC-BY-4.0 content), covering the 85-skill / 16-command authorized bug-hunting bundle, `cbh scope import`, 7-Question Gate triage, and `evidence-hygiene` PII redaction; it bundles no upstream skills, payloads, or binaries and records audited commit/file hashes in `.agent-skills/claude-bughunter/references/source.json`.
+
+## Rust 3D modeling and Blender MCP operators
+
+| Component | Source | License |
+|-----------|--------|---------|
+| `sculta` | [wrong-nebula/sculta @ c2d1aa9](https://github.com/wrong-nebula/sculta/tree/c2d1aa94b5be42c4445678d0114efd30eaaed51a) | GPL-3.0 |
+| `rust-blender-mcp` | [EL4CTEO/rust-blender-mcp @ 9feab48](https://github.com/EL4CTEO/rust-blender-mcp/tree/9feab48b0562fda7ccab701a8498ae91c248ac11) | Apache-2.0 |
+
+These two source-pinned operator skills cover pure-Rust headless B-rep/polyhedral CAD modeling (`sculta`) and Rust/PyO3 Blender 4.2+ MCP orchestration (`rust-blender-mcp`), recording audited commit/file hashes in their `references/source.json` manifests with no upstream binaries or external codebases vendored. Zero-code binary-only repositories distributing opaque Windows archives without source (e.g., `liebridunin1973/meshmuse`) are explicitly excluded on security grounds.

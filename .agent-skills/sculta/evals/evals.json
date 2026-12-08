@@ -1,0 +1,34 @@
+{
+  "skill_name": "sculta",
+  "evals": [
+    {
+      "id": "sculta-headless-cad-and-export",
+      "prompt": "How do I generate a watertight flanged bracket in GLB, STEP, 4-view PNG, and SVG blueprint without installing desktop Blender?",
+      "expected_outcome": "Starts with `python3 scripts/preflight.py --json`, uses `npx -y sculta-3d eval --strict --out ... --render ... --draw ...` or native `sculta` with `Sculta-Pipe` semantic selectors and `units(\"mm\")`, and runs `sculta lint --json` / `--critique`.",
+      "assertions": [
+        "runs offline preflight scripts/preflight.py --json first",
+        "uses Sculta-Pipe declarative pipeline via sculta-3d or native sculta",
+        "covers GLB/STEP export plus zero-GPU PNG render and SVG draw"
+      ]
+    },
+    {
+      "id": "sculta-mcp-server-wiring",
+      "prompt": "How do I attach Sculta as a compact MCP server for an AI coding agent?",
+      "expected_outcome": "Explains the 4-tool `sculta-mcp` stdio server (`eval`, `inspect`, `tx`, `export`, ~900 tokens) configured via `npx -y -p sculta-3d sculta-mcp`, gating package downloads and MCP config writes with user confirmation.",
+      "assertions": [
+        "references npx -y -p sculta-3d sculta-mcp",
+        "identifies the 4 MCP tools eval, inspect, tx, and export",
+        "gates MCP configuration writes with confirmation"
+      ]
+    },
+    {
+      "id": "sculta-live-blender-route-out",
+      "prompt": "I need to animate keyframes, tweak Cycles shader nodes, and render a camera sequence inside an open Blender 4.2 viewport.",
+      "expected_outcome": "Recognizes this requires a live Blender session rather than headless polyhedral CAD and routes to `rust-blender-mcp` or `blender-mcp`.",
+      "assertions": [
+        "routes live Blender GUI/Cycles/animation tasks to rust-blender-mcp or blender-mcp",
+        "does not force Sculta for live Blender viewport control"
+      ]
+    }
+  ]
+}

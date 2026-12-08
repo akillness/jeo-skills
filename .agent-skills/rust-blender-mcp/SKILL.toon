@@ -1,0 +1,15 @@
+N:rust-blender-mcp
+D:Operate EL4CTEO/rust-blender-mcp, an Apache-2.0 Rust/PyO3 MCP server and Blender 4.2+ extension delivering 21 typed scene/modeling/material/UV/bake/render/export tools, transactional batch undo/rollback (up to 200 ops), 
+G:rust-blender-mcp creative-media design blender mcp rust pyo3 3d-modeling rendering blender-addon transactional
+U[2]:
+  Operate EL4CTEO/rust-blender-mcp, an Apache-2.0 Rust/PyO3 MCP server and Blender 4.2+ extension delivering 21 
+  Boundary: Use ONLY official EL4CTEO/rust-blender-mcp channels (@el4cteo/rust-blender-mcp on npm or rust-blende
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Verify provenance against official EL4CTEO/rust-blender-mcp before installing; reject zero-code Windows archiv
+  3,Install the CLI and Blender 4.2+ extension after user confirmation
+  4,npm install -g @el4cteo/rust-blender-mcp (or cargo install rust-blender-mcp)
+  5,rust-blender-mcp install to install the extension into Blender; then verify with rust-blender-mcp doctor
+  6,Register the stdio MCP server in your client after confirmation (e.g.; claude mcp add --scope user blender -- 
+R[1]:
+  Pinned upstream commit 9feab48b0562fda7ccab701a8498ae91c248ac11

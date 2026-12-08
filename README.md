@@ -366,7 +366,7 @@ node ~/.agents/jev/jev-harness.mjs --profile "${JEV_PROFILE:?Select the current 
 
 ## 📚 Skills List
 
-> Generated from `.agent-skills/skills.json` · 540 skills · expand a category to see its skills.
+> Generated from `.agent-skills/skills.json` · 542 skills · expand a category to see its skills.
 
 ### 🌐 Web (78)
 
@@ -574,9 +574,9 @@ Subcategories: `client` (10), `web` (5), `server` (1), `design-ui` (7), `audio` 
 
 </details>
 
-### 🎬 Creative Media (51)
+### 🎬 Creative Media (53)
 
-Subcategories: `image` (13), `video` (23), `motion` (2), `audio` (2), `presentation` (1), `diagram` (3), `design` (5), `capture` (0), `storytelling` (2)
+Subcategories: `image` (13), `video` (23), `motion` (2), `audio` (2), `presentation` (1), `diagram` (3), `design` (7), `capture` (0), `storytelling` (2)
 
 <details>
 <summary>Show Creative Media skills</summary>
@@ -634,6 +634,8 @@ Subcategories: `image` (13), `video` (23), `motion` (2), `audio` (2), `presentat
 | `ai-nsfw-art-generator` |
 | `ai-youtube-shorts-generator` |
 | `comfyui` |
+| `sculta` |
+| `rust-blender-mcp` |
 
 </details>
 
@@ -1064,6 +1066,12 @@ The manifest `.agent-skills/skills.json` is authoritative. Edit metadata there, 
 
 <!-- WHATS-NEW:START -->
 
+## 🆕 What's New in v2026-12-08
+
+| Change | Details |
+|--------|---------|
+| **`sculta` & `rust-blender-mcp` Rust 3D/Blender operators (`542 skills total`)** | Adds 2 source-pinned operator skills (`creative-media` / `design`): [`sculta`](.agent-skills/sculta/SKILL.md) pinned to [`wrong-nebula/sculta`](https://github.com/wrong-nebula/sculta) (`c2d1aa94b5be42c4445678d0114efd30eaaed51a`, GPL-3.0) for pure-Rust headless polyhedral/B-rep CAD (`Sculta-Pipe`, GLB/STEP/3MF/SVG/PNG, `sculta-mcp`), and [`rust-blender-mcp`](.agent-skills/rust-blender-mcp/SKILL.md) pinned to [`EL4CTEO/rust-blender-mcp`](https://github.com/EL4CTEO/rust-blender-mcp) (`9feab48b0562fda7ccab701a8498ae91c248ac11`, Apache-2.0) for fast Rust/PyO3 Blender 4.2+ MCP orchestration (`21` typed tools, transactional batch undo, guarded `--exec`). Zero-code Windows archive lure `liebridunin1973/meshmuse` was excluded on security grounds. Includes canonical `<=1536B` `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, offline `scripts/preflight.py`, and regression suite `scripts/test_rust_3d_and_blender_skills.py`. |
+
 ## 🆕 What's New in v2026-12-07
 
 | Change | Details |
@@ -1100,16 +1108,6 @@ The manifest `.agent-skills/skills.json` is authoritative. Edit metadata there, 
 | **Catalog grows to 474 skills** | Adds `fast-anything`, `opencompass`, `vespa`, `mobile-agent-testers`, `langfuse`, `artex`, `vercel-agent-ui` and `mroffice`, and the 15 game, 3D and creative AI skills that took the catalog to 466. Three README inventories, `skills.json` and `SKILL.toon` are regenerated from the manifest (`validate-catalog-projections.py` reports 474 skills, 10 categories). |
 | **Jev hybrid skill routing v3** | Adds `bge-m3` embedding plus `bge-reranker-v2-m3` reranking as launchd-managed local backends (`jev/com.jeo-skills.bge-m3-embed.plist`, `jev/com.jeo-skills.bge-reranker-v2-m3.plist`), `scripts/build-skill-routing-index.mjs`, a golden prompt set with recorded baselines under `jev/routing-eval/`, setup automation in `jev-setup.sh`, and an abstention-aware prompt hook: with no confident catalog match the hook says so instead of forcing a skill. |
 | **Installer: ctx projection and knowledge wiring** | `jeo-skill install` wires host context projection, the `ctx` lifecycle CLI and portable hooks; second-brain and ontology CRUD, search, embeddings and MCP registration are wired on install; the pinned `install.sh` sha256 matches the committed installer again. |
-
-## 🆕 What's New in v2026-11-19
-
-| Change | Details |
-|--------|---------|
-| **`jev-gateway` & client serving hardening (zero-leak single-flight, DRR fast-forward, keep-alive pooling & deadline alignment)** | Hardens bottleneck-free Jev serving across the gateway, harness, plugin, controllers, and setup scripts: fixes `jev/jev-gateway.mjs` `inFlight` leak/deadlock on `abortedBeforeDispatch`, zombie `AbortController` poisoning on waiter disconnect, DRR `guard` livelock on `>32 KiB` (`costBytes <= 36000`) payloads via O(sessions) deficit fast-forward, swallowed `upstreamErrors`, overwritten `avgWaitMs` on aging, P0 lane promotion on single-flight coalesce + P0 queue reserve (`--p0-reserve`), byte-bounded LRU (`32 MiB`, `cacheBytes`), `http.Agent` keep-alive pooling with 1 safe loopback reset retry, 500ms `/health` single-flight cache, IPv6 `[::1]` URL formatting, and deterministic `/v1/chat/completions` + `stream: true` coalescing guards. Adds transient `503 Retry-After` jittered retry, `JEV_DEADLINE_MS`/`X-Jev-Agent`/`X-Jev-No-Cache` headers, concurrent `loadCatalog`+`fetchOpenspacePrior`, and bounded parallel `pruneContext` batches in `jev-harness.mjs`; deduplicates `saveSessionTask` writes + stamp-throttled GC, parallelizes `hook()` calls, forwards `JEV_SESSION_ID` on direct `PreToolUse` paths, and extends `jev-controller.mjs` `JEV_DEADLINE_MS` + `jev-only` `context` memoization across all 7 controller bundles. Fixes standalone `com.jeo-skills.qev-server.plist` download and safe macOS launchd `--stop` in `jev-setup.sh`, `jev-plugin.mjs status` in `setup-all-skills-prompt.md`, and full asset sync in `scripts/skills-upgrade.sh`. |
-| **`jev-gateway` multi-session localhost queue & coalescing proxy (`:8017` → `:18017`)** | Adds `jev/jev-gateway.mjs` + `jev/com.jeo-skills.qev-gateway.plist` and wires `jev-setup.sh` (`launchd` + `--stop`), `scripts/skills-upgrade.sh`, `jev-harness.mjs`, and `jev-plugin.mjs` so concurrent multi-session Jev requests share a bounded `llama-server` backend cleanly: 3-lane priority scheduling (`P0` `PreToolUse` > `P1` turn-start > `P2` background + aging), per-session Deficit Round Robin (DRR) fairness (`X-Jev-Session-Id`), cross-session single-flight coalescing + RAM LRU cache, deadline/disconnect cancellation before dispatch, `P2` backpressure shedding (`503 Retry-After`), and `GET /jev/queue-metrics` (`jev/gateway.test.mjs`). |
-| **Five AI UI, CPU OCR & term-intelligence operator skills (449 total)** | Adds `affectui` (`flohoeller/affectui` @ `60308e4e`), `open-intelligent-ui` (`thesysdev/open-intelligent-ui` @ `dd45370b`), `solid-glass` (`deeplethe/solid-glass` @ `6e8903e4`), `indra` (`datalab-to/indra` @ `ca81e18f`), and `new-term-radar` (`zhuyansen/new-term-radar` @ `6ae52fc0`), each with `SKILL.md`, compact `SKILL.toon`, curated `references/` + `sources.md`, behavioral `evals/evals.json`, offline stdlib `scripts/preflight.py` helpers, and regression tests (`scripts/test_five_new_skills_preflight.py`). The 449-skill catalog, three README inventories, and `setup-all-skills-prompt.md` are synchronized. |
-| **Jev hook deduplication, benign prefiltering & `qev-0.8b` 32K context tuning** | Cuts redundant local/API Jev backend calls across high-frequency loops without weakening enforcement: `jev-plugin.mjs` adds TTL caches in `~/.agents/jev/cache/` for prompt routing (`route-v1`, 10m default via `JEV_PROMPT_CACHE_TTL_MS`), `jeo-preprompt`, and `advisory` `PreToolUse` (`pretool-v1`, 60s default via `JEV_PRETOOL_CACHE_TTL_MS`, disabled in `enforce`), plus benign prefiltering in `PostToolUse`/`jeo-posttool` (skipping short/non-suspicious outputs unless `JEV_UNTRUSTED_MODERATION=strict`). Extension controllers (`jev-controller.mjs` across `jeopi`, `omp`, `pi`, `gjc`) skip `tool_call` subprocesses when `reviewMode === 'off'` and deduplicate `tool_call`/`before_tool_call` by `toolCallId` and unchanged `context` blocks. `jev-harness.mjs` expands Korean verb-ending/prompt-writing BM25 bridging (`jev-index-v4`), raises the `qev` `local` `maxStateChars` cap from `12,000` to `36,000` (`JEV_QEV_MAX_STATE_CHARS`), and aligns `com.jeo-skills.qev-server.plist` and `jev-setup.sh` to `-c 32768` (`JEV_QEV_CTX`). |
-| **`setup-all-skills-prompt.md` `jeo` hook & MCP parity** | Consolidates `setup.md` into `setup-all-skills-prompt.md`, adds `jeo` (`hooks-install --agent jeo`, `jev/plugins/`, `jev-setup.sh`, `com.jeo-skills.qev-server.plist`, and `setup-mcp-hosts.py` host coverage), and documents the new Jev tuning variables in `jev/README.md`. |
 
 > 📜 Older entries: [`changelog/en/`](changelog/en/) (monthly files, newest first).
 

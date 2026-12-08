@@ -1,7 +1,7 @@
 {
   "version": "2.1.0",
   "generated": "2026-10-21",
-  "skill_count": 540,
+  "skill_count": 542,
   "taxonomy": {
     "web": {
       "subcategories": [
@@ -355,7 +355,9 @@
       "video-watermark-remover",
       "ai-nsfw-art-generator",
       "ai-youtube-shorts-generator",
-      "comfyui"
+      "comfyui",
+      "sculta",
+      "rust-blender-mcp"
     ],
     "cli-tools": [
       "context7",
@@ -988,7 +990,9 @@
         "blender-mcp",
         "higgsfield-brandkit",
         "artcraft",
-        "3dviz-pro-max"
+        "3dviz-pro-max",
+        "sculta",
+        "rust-blender-mcp"
       ],
       "capture": [],
       "storytelling": [
@@ -18596,6 +18600,45 @@
         "cbh",
         "triage",
         "authorized-security"
+      ]
+    },
+    {
+      "name": "sculta",
+      "category": "creative-media",
+      "subcategory": "design",
+      "description": "Operate wrong-nebula/sculta, a ~1.7 MB native / ~0.8 MB WASM pure-Rust headless 3D polyhedral and B-rep CAD modeling engine, CLI (sculta / sculta-3d), and 4-tool MCP server (sculta-mcp: eval, inspect, tx, export) built for AI agents. Use when generating watertight 3D meshes via declarative Sculta-Pipe scripts with semantic selectors, running manifold CSG booleans, exporting GLB/STEP/3MF/STL/OBJ, rendering zero-GPU 4-view studio PNGs or SVG blueprints (sculta draw), or linting assembly contacts (sculta lint) without desktop Blender. Do not use when driving a live Blender GUI/Cycles/Eevee session (route to rust-blender-mcp or blender-mcp). Triggers on: sculta, sculta-3d, sculta-mcp, Sculta-Pipe, headless rust blender, pure rust 3d cad mcp, step glb 3mf export.",
+      "interface": "mcp",
+      "path": "sculta/SKILL.md",
+      "tags": [
+        "sculta",
+        "sculta-3d",
+        "rust",
+        "3d-modeling",
+        "cad",
+        "brep",
+        "step",
+        "gltf",
+        "wasm",
+        "mcp"
+      ]
+    },
+    {
+      "name": "rust-blender-mcp",
+      "category": "creative-media",
+      "subcategory": "design",
+      "description": "Operate EL4CTEO/rust-blender-mcp, an Apache-2.0 Rust/PyO3 MCP server and Blender 4.2+ extension delivering 21 typed scene/modeling/material/UV/bake/render/export tools, transactional batch undo/rollback (up to 200 ops), and guarded Python execution (--exec off|guarded|full, --read-only). Use when installing @el4cteo/rust-blender-mcp or cargo rust-blender-mcp, running rust-blender-mcp install/doctor, registering the MCP server with Claude/Codex clients, or tunneling remote Blender bridges over SSH. Do not use for zero-Blender headless CAD modeling (route to sculta) or unofficial zero-code Windows binary lures (e.g., liebridunin1973/meshmuse). Triggers on: rust-blender-mcp, @el4cteo/rust-blender-mcp, fast blender mcp rust, blender 21 typed mcp tools, BMCP_EXEC, BMCP_READ_ONLY.",
+      "interface": "mcp",
+      "path": "rust-blender-mcp/SKILL.md",
+      "tags": [
+        "rust-blender-mcp",
+        "blender",
+        "mcp",
+        "rust",
+        "pyo3",
+        "3d-modeling",
+        "rendering",
+        "blender-addon",
+        "transactional"
       ]
     }
   ],

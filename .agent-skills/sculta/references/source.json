@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "skill": "sculta",
+  "repository": "wrong-nebula/sculta",
+  "commit": "c2d1aa94b5be42c4445678d0114efd30eaaed51a",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "b9f8c1ed38569608534af031e78a540bb500aa9ef0a4c9c149ab6859344436ae",
+      "size": 20767,
+      "url": "https://github.com/wrong-nebula/sculta/blob/c2d1aa94b5be42c4445678d0114efd30eaaed51a/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "size": 35149,
+      "url": "https://github.com/wrong-nebula/sculta/blob/c2d1aa94b5be42c4445678d0114efd30eaaed51a/LICENSE"
+    },
+    {
+      "path": "Cargo.toml",
+      "sha256": "ca5db6fb5eeeb2cb1cd094517318e7c377b6e173490ea51953712d3f3f373229",
+      "size": 1456,
+      "url": "https://github.com/wrong-nebula/sculta/blob/c2d1aa94b5be42c4445678d0114efd30eaaed51a/Cargo.toml"
+    },
+    {
+      "path": "SKILL.md",
+      "sha256": "906a6b87e6e1a4014a2b830030138823d9a5bbb0fd7c63512170600256738cd7",
+      "size": 13514,
+      "url": "https://github.com/wrong-nebula/sculta/blob/c2d1aa94b5be42c4445678d0114efd30eaaed51a/SKILL.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "node"
+    },
+    {
+      "name": "npx"
+    },
+    {
+      "name": "cargo"
+    }
+  ]
+}
