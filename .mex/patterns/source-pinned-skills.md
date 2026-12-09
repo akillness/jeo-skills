@@ -1,7 +1,13 @@
 ---
 name: source-pinned-skills
 description: Package a named upstream operator without overstating offline evidence.
-last_updated: 2026-11-13
+last_updated: 2026-12-09
+mex:
+  id: mx_01M9DPYHB1KHEVGJX3FX8MEJDX
+  type: pattern
+  status: promoted
+  revision: 1
+  title: source-pinned-skills
 ---
 
 # Source-pinned operator packages

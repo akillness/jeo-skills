@@ -15,7 +15,20 @@ edges:
 # Decisions usually ground sparsely; add only symbols that implement the decision.
 # Entry shape: { node: "function:<tier-1-id>", fingerprint: "mh2:64:<base64url>" }
 grounds_to: []
-last_updated: 2026-11-13
+last_updated: 2026-12-09
+mex:
+  id: mx_01M9DPYGNXQNYNZ6ZYWQ8ZE40W
+  type: architecture
+  status: promoted
+  revision: 3
+  title: decisions
+  relations:
+    - type: related_to
+      target: mx_01M9DPYG6CWJ4XP3ZH0JVJ3CT8
+      note: when a decision relates to system structure
+    - type: related_to
+      target: mx_01M9DPYH3KVWHMHDBKXD60YZ82
+      note: when a decision relates to technology choice
 ---
 
 # Decisions
@@ -35,6 +48,12 @@ last_updated: 2026-11-13
 
 ## Decision Log
 
+<!-- mex:entity
+id: mx_01M9DPYGM30VCC4FQW0GF60RTR
+type: decision
+status: promoted
+revision: 1
+-->
 ### One named-project operator instead of importing 78 coupled workflows
 **Date:** 2026-11-13
 **Status:** Accepted for package structure; behavioral improvement unmeasured
@@ -43,6 +62,12 @@ last_updated: 2026-11-13
 **Alternatives considered:** Importing all 78 folders loses project dependencies and adds competing routes; inflating the three wrappers duplicates canonical instructions. Neither is justified by the static scores.
 **Consequences:** Offline preflight and package tests establish only selected-file/package properties. Keep publication incomplete and defer paid/security/paired behavioral evaluation to separately approved runs. Evidence and limits are in [the research report](../../.agent-skills/donchitos-game-studios/references/research.md) and [triage runbook](../patterns/skill-quality-triage.md).
 
+<!-- mex:entity
+id: mx_01M9DPYGJ65TXP3Q52NQ5XYH18
+type: decision
+status: promoted
+revision: 1
+-->
 ### Shared-root-only refresh + per-host symlinks (no per-host copy installs)
 **Date:** 2026-11-06
 **Status:** Accepted

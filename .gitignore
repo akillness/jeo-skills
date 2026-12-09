@@ -95,8 +95,8 @@ venv.bak/
 *.mp3
 *.wav
 *.gif
-# Regenerable context layers (managed by `ctx`; rebuilt at checkpoint). The mex scaffold
-# (.mex/) is local-only: the root allowlist above leaves it untracked.
+# Regenerable context layers (managed by `ctx`; rebuilt at checkpoint).
+# `.mex/` is local-only and remains untracked by the root allowlist above.
 .graphify/
 graphify-out/
 .zvec-grep/

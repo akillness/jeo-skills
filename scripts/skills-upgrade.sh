@@ -12,7 +12,8 @@
 #   6. verify: doctor exit code + broken-link scan across host roots
 #
 # Usage:
-#   scripts/skills-upgrade.sh                 # full refresh (shared root + hosts)
+#   scripts/skills-upgrade.sh                 # incremental local sync (shared root + hosts)
+#   scripts/skills-upgrade.sh --force         # full `jeo-skill install --all` re-copy
 #   scripts/skills-upgrade.sh --dry-run       # plan only, no writes
 #   scripts/skills-upgrade.sh --skip-pull     # skip git pull (offline/CI)
 #   scripts/skills-upgrade.sh --replace-copies # also convert stale host copies
@@ -25,6 +26,7 @@ REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DRY_RUN=0
 SKIP_PULL=0
 REPLACE_COPIES=0
+FORCE_FULL=0
 HOSTS="${SKILLS_UPGRADE_HOSTS:-claude,pi,gjc,antigravity,aside-user}"
 
 while [[ $# -gt 0 ]]; do
@@ -32,9 +34,10 @@ while [[ $# -gt 0 ]]; do
     --dry-run) DRY_RUN=1 ;;
     --skip-pull) SKIP_PULL=1 ;;
     --replace-copies) REPLACE_COPIES=1 ;;
+    --force) FORCE_FULL=1 ;;
     --hosts) HOSTS="$2"; shift ;;
     --hosts=*) HOSTS="${1#*=}" ;;
-    -h|--help) sed -n '2,22p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,23p' "$0"; exit 0 ;;
     *) echo "unknown option: $1" >&2; exit 2 ;;
   esac
   shift
@@ -75,40 +78,114 @@ step "2/6 catalog doctor"
 "$JEO_SKILL_CMD" doctor || true
 
 step "3/6 shared-root refresh (never per-host copy targets)"
-SOURCE_FLAG=(); [[ -f "$REPO_DIR/.agent-skills/skills.json" ]] && SOURCE_FLAG=(--source "$REPO_DIR")
-"$JEO_SKILL_CMD" install --all --global "${SOURCE_FLAG[@]+"${SOURCE_FLAG[@]}"}" --yes "${DRY_FLAG[@]+"${DRY_FLAG[@]}"}"
-if [[ "$DRY_RUN" -eq 0 ]] && [[ -d "$REPO_DIR/.agent-skills" ]] && [[ -d "$HOME/.agents/skills" ]]; then
-  python3 - "$REPO_DIR/.agent-skills" "$HOME/.agents/skills" <<'PY'
-import pathlib, shutil, sys
-src_root, dst_root = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
-for sdir in src_root.iterdir():
-    if not sdir.is_dir() or not (sdir / "SKILL.md").is_file():
+if [[ "$FORCE_FULL" -eq 0 ]] && [[ -f "$REPO_DIR/.agent-skills/skills.json" ]] && [[ -f "$REPO_DIR/.agent-skills/jeo-skill/scripts/install_support.py" ]]; then
+  PYTHONDONTWRITEBYTECODE=1 python3 - "$REPO_DIR/.agent-skills" "$HOME/.agents/skills" "$DRY_RUN" <<'PY'
+import importlib.util, json, os, pathlib, sys
+
+src_root = pathlib.Path(sys.argv[1])
+dst_root = pathlib.Path(sys.argv[2])
+dry_run = sys.argv[3] == "1"
+
+spec = importlib.util.spec_from_file_location("install_support", src_root / "jeo-skill/scripts/install_support.py")
+install_support = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(install_support)
+
+catalog = json.loads((src_root / "skills.json").read_text(encoding="utf-8"))
+skills = [s["name"] for s in catalog.get("skills", []) if isinstance(s, dict) and s.get("name")]
+
+def tree_differs(src_dir: pathlib.Path, dst_dir: pathlib.Path) -> bool:
+    if not dst_dir.is_dir() or dst_dir.is_symlink():
+        return True
+    src_files = {}
+    stack = [(src_dir, "")]
+    while stack:
+        cur, rel = stack.pop()
+        with os.scandir(cur) as it:
+            for entry in it:
+                name = entry.name
+                if name in {".DS_Store", "__pycache__"} or name.endswith(".pyc"):
+                    continue
+                r = f"{rel}/{name}" if rel else name
+                if entry.is_dir(follow_symlinks=False):
+                    stack.append((pathlib.Path(entry.path), r))
+                elif entry.is_file(follow_symlinks=False):
+                    st = entry.stat(follow_symlinks=False)
+                    src_files[r] = (st.st_size, st.st_mtime_ns)
+    for r, (sz, mtime_ns) in src_files.items():
+        target = dst_dir / r
+        try:
+            st = os.lstat(target)
+        except FileNotFoundError:
+            return True
+        if not target.is_file() or os.path.islink(target) or st.st_size != sz:
+            return True
+        if st.st_mtime_ns != mtime_ns:
+            src_f = src_dir / r
+            if install_support._sha256_file(src_f) != install_support._sha256_file(target):
+                return True
+    return False
+
+if not dry_run:
+    dst_root.mkdir(parents=True, exist_ok=True)
+
+changed = []
+for name in skills:
+    sdir = src_root / name
+    if not (sdir / "SKILL.md").is_file():
         continue
-    td = dst_root / sdir.name
-    if not td.is_dir() or td.is_symlink():
-        continue
-    for fname in ("SKILL.md", "SKILL.toon"):
-        sf = sdir / fname
-        if sf.is_file():
-            df = td / fname
-            if not df.exists() or df.read_bytes() != sf.read_bytes():
-                shutil.copy2(sf, df)
+    ddir = dst_root / name
+    if tree_differs(sdir, ddir):
+        changed.append(name)
+        if not dry_run:
+            install_support.copy_tree(sdir, ddir)
+
+if dry_run:
+    print(f"incremental sync plan: {len(changed)}/{len(skills)} catalog skill(s) differ")
+    for n in changed[:20]:
+        print(f"would sync: {dst_root / n}")
+    if len(changed) > 20:
+        print(f"  ... and {len(changed) - 20} more")
+else:
+    print(f"incremental sync: updated {len(changed)}/{len(skills)} catalog skill(s)")
 PY
+  if [[ "$DRY_RUN" -eq 0 ]] && [[ ! -d "$HOME/.agents/skills/context7" ]]; then
+    "$JEO_SKILL_CMD" install context7 --global --source "$REPO_DIR" --yes >/dev/null || true
+  fi
+else
+  SOURCE_FLAG=(); [[ -f "$REPO_DIR/.agent-skills/skills.json" ]] && SOURCE_FLAG=(--source "$REPO_DIR")
+  "$JEO_SKILL_CMD" install --all --global "${SOURCE_FLAG[@]+"${SOURCE_FLAG[@]}"}" --yes "${DRY_FLAG[@]+"${DRY_FLAG[@]}"}"
 fi
-if [[ -f "$REPO_DIR/.agent-skills/skills.json" ]] && [[ -f "$HOME/.agents/jev/skills.json" ]] && [[ ! -L "$HOME/.agents/jev/skills.json" ]]; then
-  if [[ "$DRY_RUN" -eq 1 ]]; then
-    echo "would refresh: $HOME/.agents/jev/skills.json"
-  else
-    cp "$REPO_DIR/.agent-skills/skills.json" "$HOME/.agents/jev/skills.json"
-    for JEV_ASSET in jev-harness.mjs routing-engine.mjs jev-plugin.mjs jev-gateway.mjs jev-setup.sh jev_local_server.py jev-control-plane.rule.md openspace-routing-bridge.mjs README.md com.jeo-skills.qev-server.plist com.jeo-skills.qev-gateway.plist; do
-      if [[ -f "$REPO_DIR/jev/$JEV_ASSET" ]] && [[ ! -L "$HOME/.agents/jev/$JEV_ASSET" ]]; then
-        cp -f "$REPO_DIR/jev/$JEV_ASSET" "$HOME/.agents/jev/$JEV_ASSET"
+
+sync_file_if_changed() {
+  local src="$1" dst="$2"
+  if [[ -f "$src" ]] && [[ ! -L "$dst" ]]; then
+    if [[ ! -f "$dst" ]] || ! cmp -s "$src" "$dst"; then
+      if [[ "$DRY_RUN" -eq 1 ]]; then
+        echo "would refresh: $dst"
+      else
+        cp -p "$src" "$dst"
       fi
-    done
-    if [[ -d "$REPO_DIR/jev/plugins" ]] && [[ ! -L "$HOME/.agents/jev/plugins" ]]; then
-      mkdir -p "$HOME/.agents/jev/plugins"
-      cp -Rf "$REPO_DIR/jev/plugins/." "$HOME/.agents/jev/plugins/"
     fi
+  fi
+}
+
+if [[ -f "$REPO_DIR/.agent-skills/skills.json" ]] && [[ -f "$HOME/.agents/jev/skills.json" ]] && [[ ! -L "$HOME/.agents/jev/skills.json" ]]; then
+  sync_file_if_changed "$REPO_DIR/.agent-skills/skills.json" "$HOME/.agents/jev/skills.json"
+  for JEV_ASSET in jev-harness.mjs routing-engine.mjs jev-plugin.mjs jev-gateway.mjs jev-setup.sh jev_local_server.py jev-control-plane.rule.md openspace-routing-bridge.mjs README.md com.jeo-skills.qev-server.plist com.jeo-skills.qev-gateway.plist com.jeo-skills.bge-m3-embed.plist com.jeo-skills.bge-reranker-v2-m3.plist; do
+    sync_file_if_changed "$REPO_DIR/jev/$JEV_ASSET" "$HOME/.agents/jev/$JEV_ASSET"
+  done
+  if [[ -d "$REPO_DIR/jev/plugins" ]] && [[ ! -L "$HOME/.agents/jev/plugins" ]]; then
+    if [[ "$DRY_RUN" -eq 0 ]]; then
+      mkdir -p "$HOME/.agents/jev/plugins"
+    fi
+    while IFS= read -r -d '' SRC_PF; do
+      REL_PF="${SRC_PF#"$REPO_DIR/jev/plugins/"}"
+      DST_PF="$HOME/.agents/jev/plugins/$REL_PF"
+      if [[ "$DRY_RUN" -eq 0 ]]; then
+        mkdir -p "$(dirname "$DST_PF")"
+      fi
+      sync_file_if_changed "$SRC_PF" "$DST_PF"
+    done < <(find "$REPO_DIR/jev/plugins" -type f ! -name '.DS_Store' -print0)
   fi
 fi
 # Installed rule files are copies, not links: re-copy them from the checkout so a template change
@@ -116,12 +193,8 @@ fi
 # Only refresh rules a prior install already wrote; never create them on an upgrade.
 JEV_RULE_SRC="$REPO_DIR/jev/jev-control-plane.rule.md"
 JEV_RULE_DST="$HOME/.agents/rules/jev-control-plane.md"
-if [[ -f "$JEV_RULE_SRC" ]] && [[ -f "$JEV_RULE_DST" ]] && [[ ! -L "$JEV_RULE_DST" ]]; then
-  if [[ "$DRY_RUN" -eq 1 ]]; then
-    echo "would refresh: $JEV_RULE_DST"
-  else
-    cp -f "$JEV_RULE_SRC" "$JEV_RULE_DST"
-  fi
+if [[ -f "$JEV_RULE_DST" ]]; then
+  sync_file_if_changed "$JEV_RULE_SRC" "$JEV_RULE_DST"
 fi
 WORKFLOW_RULE_DST="$HOME/.agents/rules/jeo-workflows.md"
 if [[ "${JEO_SKILLS_WORKSPACE:-}" != skip ]] && [[ -f "$REPO_DIR/scripts/setup-workspace.py" ]] \
@@ -143,12 +216,70 @@ step "5/6 reconcile host symlinks"
 # refresh-host-links.py has no --dry-run; it is read-only without --apply.
 # In dry-run mode, do NOT pass --apply (the old code passed both, which
 # would have written links while claiming to be a plan).
-REFRESH_ARGS=(--prune-shared-links --materialize-expanded)
+REFRESH_ARGS=(--prune-shared-links --materialize-expanded --quarantine-keep 1)
 [[ "$DRY_RUN" -eq 0 ]] && REFRESH_ARGS+=(--apply)
 [[ "$REPLACE_COPIES" -eq 1 ]] && REFRESH_ARGS+=(--replace-copies)
 [[ -n "$HOSTS" ]] && REFRESH_ARGS+=(--hosts "$HOSTS")
 python3 "$REPO_DIR/scripts/refresh-host-links.py" \
   "${REFRESH_ARGS[@]+"${REFRESH_ARGS[@]}"}"
+
+JEV_DIR="$HOME/.agents/jev"
+JEV_IDX="$JEV_DIR/routing-index.v1.json"
+JEV_BIN="$JEV_DIR/routing-index.v1.f32"
+if [[ "${JEO_SKILLS_ROUTING_INDEX:-}" != skip ]] && [[ -d "$JEV_DIR" ]] && [[ ! -L "$JEV_IDX" ]] && [[ -f "$REPO_DIR/scripts/build-skill-routing-index.mjs" ]] && [[ -f "$REPO_DIR/.agent-skills/skills.json" ]]; then
+  IDX_STATE=$(PYTHONDONTWRITEBYTECODE=1 python3 - "$REPO_DIR/.agent-skills/skills.json" "$JEV_IDX" "$HOME/.agents/skills" <<'PY'
+import hashlib, json, pathlib, sys
+cat_path = pathlib.Path(sys.argv[1])
+idx_path = pathlib.Path(sys.argv[2])
+shared_root = pathlib.Path(sys.argv[3])
+raw = cat_path.read_bytes()
+cat_sha = hashlib.sha256(raw).hexdigest()
+cat = json.loads(raw.decode("utf-8"))
+seen = {s["name"] for s in cat.get("skills", []) if isinstance(s, dict) and s.get("name")}
+expected_count = len(seen)
+for exp in cat.get("expanded_skills", []):
+    if isinstance(exp, dict) and isinstance(exp.get("name"), str) and exp["name"] not in seen:
+        if (shared_root / exp["name"] / "SKILL.md").is_file():
+            seen.add(exp["name"])
+            expected_count += 1
+if not idx_path.is_file():
+    print("stale:missing_index")
+else:
+    try:
+        idx = json.loads(idx_path.read_text(encoding="utf-8"))
+        if idx.get("catalogSha256") != cat_sha:
+            print("stale:catalog_changed")
+        elif idx.get("skillCount") != expected_count:
+            print(f"stale:count_mismatch({idx.get('skillCount')}!={expected_count})")
+        else:
+            print("fresh")
+    except Exception:
+        print("stale:corrupt_index")
+PY
+  )
+  if [[ "$IDX_STATE" == fresh ]]; then
+    echo "routing-index.v1.json: up to date"
+  elif [[ "$DRY_RUN" -eq 1 ]]; then
+    echo "would rebuild: $JEV_IDX ($IDX_STATE)"
+  else
+    EMBED_PORT="${JEV_EMBED_PORT:-18018}"
+    EMBED_BASE="http://127.0.0.1:$EMBED_PORT"
+    if curl -fsS --noproxy '*' --max-time 1 "$EMBED_BASE/health" >/dev/null 2>&1; then
+      if command -v node >/dev/null 2>&1; then
+        JEV_EMBED_ENDPOINT="$EMBED_BASE/v1/embeddings" node "$REPO_DIR/scripts/build-skill-routing-index.mjs" \
+          --catalog "$REPO_DIR/.agent-skills/skills.json" --out-dir "$JEV_DIR"
+      else
+        echo "skills-upgrade: WARNING: node not found; skipping routing-index rebuild ($IDX_STATE)" >&2
+      fi
+    elif [[ -f "$JEV_BIN" ]] && [[ -f "$JEV_IDX" ]]; then
+      echo "skills-upgrade: WARNING: embed server at $EMBED_BASE unreachable; preserving existing .f32 routing index ($IDX_STATE)" >&2
+    elif command -v node >/dev/null 2>&1; then
+      echo "skills-upgrade: embed server unreachable and no existing .f32 index; building lexical routing index (--skip-embed)"
+      node "$REPO_DIR/scripts/build-skill-routing-index.mjs" \
+        --catalog "$REPO_DIR/.agent-skills/skills.json" --out-dir "$JEV_DIR" --skip-embed
+    fi
+  fi
+fi
 
 step "6/6 verification"
 FAIL=0
@@ -160,6 +291,7 @@ if [[ "$DRY_RUN" -eq 0 ]]; then
       gjc) ROOT="$HOME/.gjc/agent/skills" ;;
       antigravity) ROOT="$HOME/.gemini/antigravity-cli/skills" ;;
       cursor) ROOT="$HOME/.cursor/skills" ;;
+      jeo) ROOT="$HOME/.jeo/skills" ;;
       aside-user) ROOT="$HOME/.aside/u/0/skills/user" ;;
       opencode-config) ROOT="$HOME/.config/opencode/skills" ;;
       *) continue ;;

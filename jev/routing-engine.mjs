@@ -1,15 +1,12 @@
 /**
- * Jev Unified Skill Routing Engine (v2)
+ * Jev Unified Skill Routing Engine (v3 — Data-Driven, Zero-Hardcoding)
  *
  * Single source of truth for skill routing across Jev harness, host plugins, and jeo-code:
- *  - Stage 0: Conversational / choice-reply abstention pre-gate (<1ms)
- *  - Stage 1: Multi-intent clause decomposition + boundary-aware hybrid retrieval
- *             (clean BM25 + local BGE-M3 dense + internal OpenSpace prior + RRF)
- *             + semantic/explicit Negative-Trigger Veto + semantic density floor
- *  - Stage 2: Calibrated qev-0.8b independent `fits` verification (no `which` softmax
- *             collapse, full positive + explicit `not_for` context)
- *  - Stage 3: Dynamic score-cliff cutoff (0 abstain / 2-5 single / 5-10 multi-intent)
- *             + relationship_groups companion promotion + 2-stage deferred metadata
+ *  - Stage 0: Conversational / choice-reply abstention pre-gate (<1ms) using auto-derived catalog anchors
+ *  - Stage 1: Multi-intent clause decomposition + IDF BM25 + CSLS hubness-corrected BGE-M3 dense +
+ *             batched negated-phrase embedding veto + uniform all-category centroid isolation
+ *  - Stage 2: Multilingual bge-reranker-v2-m3 (2A) or calibrated Stage-2B qev-0.8b verification
+ *  - Stage 3: Honest calibrated abstention + score-cliff cutoff + complementary companion promotion
  */
 
 import { existsSync, readFileSync, statSync } from 'node:fs';
@@ -26,9 +23,17 @@ export const DEFAULT_RERANK_ENDPOINT = process.env.JEV_RERANK_ENDPOINT
 export const DEFAULT_RERANK_MODEL = process.env.JEV_RERANK_MODEL || 'bge-reranker-v2-m3';
 
 const SINGLE_CHAR_KO_TECH = new Set(['웹', '앱', '깃', '봇', '맵', '뷰', '툴']);
-// Expanded EN + KO stopwords — critically includes short confirmation words like "ok"
+const COMPLEMENTARY_REL_MODES = new Set(['layered', 'companion', 'pipeline', 'requires', 'complementary']);
+const GENERIC_STRUCT_STOP = new Set([
+  'the', 'and', 'for', 'with', 'from', 'into', 'that', 'this', 'use', 'using', 'used',
+  'system', 'setup', 'best', 'practices', 'design', 'web', 'game', 'development',
+  'analysis', 'automation', 'performance', 'optimization', 'testing', 'code', 'review',
+  'agent', 'skills', 'skill', 'pack', 'fundamentals', 'tools', 'tool', 'file', 'files',
+  'mode', 'general', 'project', 'support', 'based', 'data', 'build', 'create', 'run',
+]);
+
+// Expanded EN + KO conversational stopwords — critically excludes confirmation tokens like "ok"
 const STOPWORDS = new Set([
-  // English function + conversational words
   'the', 'and', 'for', 'with', 'from', 'into', 'that', 'this', 'have', 'has', 'had',
   'what', 'when', 'where', 'which', 'how', 'why', 'who', 'whom', 'does', 'did', 'not',
   'but', 'all', 'any', 'can', 'could', 'would', 'should', 'will', 'shall', 'may', 'might',
@@ -49,133 +54,90 @@ const STOPWORDS = new Set([
   '그렇게', '이거', '그거', '저거', '말고', '아니', '맞아', '맞아요', '가자', '하자', '할게',
   '뭐야', '뭔가요', '무엇', '차이', '차이점', '개념', '간단하게', '간단히', '어떨까', '어때',
   '오늘', '내일', '어제', '현재', '우리', '에서', '으로', '이랑', '하고', '그리고', '다음',
-  '까지', '통해', '대한', '위한', '관련', '방법', '체크', '하는', '거같아', '엉뚱한걸',
+  '까지', '통해', '대한', '위한', '관련', '방법', '하는',
 ]);
 
-// Lightweight KO -> EN query expansion for lexical stage (supplements BGE-M3 dense search)
-const KO_QUERY_EXPANSIONS = {
-  블렌더: ['blender'],
-  리깅: ['rigging', 'rig'],
-  웨이트: ['weight', 'skinning'],
-  믹사모: ['mixamo'],
-  모션: ['motion'],
-  한글: ['hwp', 'hwpx'],
-  파싱: ['parse', 'parsing', 'extract'],
-  치환: ['replace', 'edit'],
-  리액트: ['react'],
-  넥스트: ['nextjs'],
-  성능: ['performance', 'optimization'],
-  최적화: ['optimization', 'performance'],
-  코드리뷰: ['code-review', 'review'],
-  리뷰: ['review'],
-  스키마: ['schema', 'database'],
-  데이터베이스: ['database', 'schema', 'sql'],
-  마이그레이션: ['migration', 'schema'],
-  쇼츠: ['shorts', 'video'],
-  유튜브: ['youtube'],
-  영상: ['video'],
-  크롬: ['chrome', 'browser'],
-  브라우저: ['browser', 'chrome'],
-  헤드리스: ['headless', 'browser', 'cdp'],
-  로그인: ['login', 'session', 'authentication'],
-  세션: ['session'],
-  로그: ['log', 'logs'],
-  스택트레이스: ['stacktrace', 'log', 'debugging'],
-  장애: ['outage', 'incident', 'log'],
-  머지: ['merge', 'conflict'],
-  충돌: ['conflict', 'merge'],
-  기획서: ['prd', 'spec'],
-  보안: ['security'],
-  취약점: ['security', 'vulnerability'],
-  인증: ['authentication', 'auth'],
-  특허: ['patent', 'kipris'],
-  옵시디언: ['obsidian'],
-  세컨드: ['second-brain'],
-  브레인: ['second-brain'],
-  볼트: ['vault', 'obsidian'],
-  위키: ['wiki'],
-  조명: ['lighting'],
-  셰이더: ['shaders', 'shader'],
-  경쟁사: ['competitor', 'competitive'],
-  배틀카드: ['battlecard', 'competitor'],
-  포지셔닝: ['positioning'],
-  리팩토링: ['refactoring', 'refactor'],
-  아키텍처: ['architecture'],
-  테스트: ['testing', 'test'],
-  배포: ['deploy', 'deployment'],
-  모니터링: ['monitoring', 'observability'],
-  알림: ['alerting', 'monitoring'],
-  접근성: ['accessibility', 'wcag', 'aria'],
-  반응형: ['responsive'],
-  디자인: ['design'],
-  대시보드: ['dashboard'],
-  도커: ['docker'],
-  환경변수: ['env', 'environment'],
-  인터뷰: ['interview', 'grill'],
-  요구사항: ['requirements', 'spec'],
-  리서치: ['research'],
-  딥리서치: ['deep-research', 'research'],
-  깃: ['git'],
-  깃푸시: ['git', 'push', 'git-workflow'],
-  깃허브: ['github', 'git'],
-  커밋: ['commit', 'git'],
-  푸시: ['push', 'git'],
-  브랜치: ['branch', 'git'],
-  서브에이전트: ['subagent', 'multi-agent', 'team'],
-  에이전트: ['agent'],
-  실측: ['benchmark', 'measure', 'eval'],
-  검증: ['verification', 'verify', 'testing'],
-  실동작검증: ['verification', 'verify', 'testing'],
-  설치: ['install', 'setup'],
-  개선: ['improve', 'optimize'],
-  숏폼: ['shorts', 'video'],
-  썸네일: ['thumbnail', 'youtube'],
-  편집: ['edit', 'editing'],
-  수정: ['edit', 'modify'],
-  세컨브레인: ['second-brain', 'wiki'],
-  지식: ['knowledge', 'wiki'],
-  리렌더링: ['rerender', 'render', 'performance'],
-  렌더링: ['rendering', 'render'],
-  자동화: ['automation'],
-  워크플로우: ['workflow'],
-  프롬프트: ['prompt'],
-  음성: ['tts', 'voice', 'audio'],
-  나레이션: ['tts', 'voice'],
-  사운드: ['sound', 'audio'],
-  이펙트: ['vfx'],
-  시장: ['market'],
-  가격: ['pricing'],
-  그래프: ['graph'],
-  시맨틱: ['semantic', 'search'],
-  온톨로지: ['ontology', 'rdf', 'owl'],
-  벤치마크: ['benchmark', 'hyperfine'],
-  프로파일링: ['profiling', 'profiler'],
-  유니티: ['unity'],
-  고도: ['godot'],
-  언리얼: ['unreal'],
-  쓰리제이에스: ['threejs', '3d'],
-  스킬: ['skill'],
-  웹: ['web'],
-  앱: ['app'],
-  봇: ['bot'],
-  맵: ['map'],
-  뷰: ['view'],
-  툴: ['tool'],
-};
-
-// Conversational / non-skill pre-gate regexes
+// Conversational / non-skill pre-gate regexes (strictly language/discourse patterns, zero tool/skill names)
 const CHOICE_ENUM_RE = /(?:^|[\s,])\d+\s*[.)]\s*[a-e](?=$|[\s,.)])/i;
 const CHOICE_OPTION_KO_EN_RE = /\b(?:option\s*[a-e1-9]|choice\s*[a-e1-9])\b|(?:[1-9]\s*번\s*(?:옵션|으로|로|선택|가자)?|첫\s*번째|두\s*번째|세\s*번째)/i;
 const META_FOLLOWUP_KO_RE = /(?:방금\s*(?:말한|설명한|보여준)|다시\s*설명|그거\s*말고|그렇게\s*(?:진행|해줘|하자)|계속\s*진행)/i;
-
-// Concrete workflow/domain anchors that prevent Stage 0 from accidentally blocking real tasks
-const DOMAIN_ANCHOR_RE = /\b(?:react|next\.?js|vue|svelte|angular|three\.?js|webgl|blender|unity|unreal|godot|mixamo|hwp|hwpx|kordoc|rhwp|sql|postgres|postgresql|mysql|bigquery|looker|supabase|firebase|genkit|vercel|docker|kubernetes|k8s|terraform|playwright|puppeteer|cdp|chrome|browser|mcp|fastmcp|langgraph|langsmith|langfuse|pydantic|dspy|a2a|rdf|owl|shacl|ontology|git|github|pr|ci\/cd|tdd|e2e|wcag|aria|a11y|csrf|xss|oauth|jwt|api|rest|graphql|prd|okr|gtm|kpi|tts|vfx|glb|gltf|fbx|smpl|obsidian|zvec|semble|graphify|mex|jev|openspace|harness|hyperfine|skill\.md|kipris|subagent|push|commit|review)\b|(?:블렌더|리깅|한글|리액트|넥스트|코드\s*리뷰|리뷰|스키마|마이그레이션|유튜브|쇼츠|숏폼|크롬|브라우저|로그\s*분석|스택트레이스|머지\s*충돌|기획서|보안|취약점|특허|옵시디언|세컨드?\s*브레인|쓰리제이에스|셰이더|경쟁사|배틀카드|리팩토링|아키텍처|배포|모니터링|접근성|반응형|디자인\s*시스템|대시보드|도커|환경변수|인터뷰|딥리서치|리서치|나레이션|이펙트|사운드|프로파일링|벤치마크|온톨로지|시맨틱\s*검색|지식\s*위키|코드\s*그래프|서브에이전트|깃푸시|깃허브|커밋|브랜치|실동작\s*검증)/i;
-// Pure general-knowledge trivia/definition detector (only applied when NO domain anchor AND low dense score)
-const PURE_CONCEPT_QA_RE = /(?:차이점?이?\s*뭐야|개념\s*(?:간단|쉽게)?\s*설명|무슨\s*뜻이야|날씨\s*(?:어떨까|어때)|what\s+is\s+the\s+difference\s+between|what\s+does\s+[^?]+\s+mean\b|explain\s+[^?]+\s+in\s+simple\s+terms)/i;
+const PURE_CONCEPT_QA_RE = /(?:차이점?이?\s*뭐야|개념\s*(?:간단|쉽게)?\s*설명|무슨\s*뜻이야|what\s+is\s+the\s+difference\s+between|what\s+does\s+[^?]+\s+mean\b|explain\s+[^?]+\s+in\s+simple\s+terms)/i;
 
 let cachedIndex = null;
 let cachedIndexPath = null;
 let cachedIndexMtimeMs = 0;
+
+function rawWordsForIndex(text) {
+  const lower = String(text || '').toLowerCase();
+  const raw = lower.match(/[a-z0-9][a-z0-9.+#/-]*|[가-힣]+/g) || [];
+  const out = [];
+  for (const tok of raw) {
+    if (/^\d+$/.test(tok)) continue;
+    if (/^[가-힣]+$/.test(tok)) {
+      if (tok.length >= 2) out.push(tok);
+      if (tok.length >= 3) {
+        const stem = tok.replace(/(?:에서|으로|이랑|까지|부터|하고|해서|처럼|보다|은|는|이|가|을|를|도|만|와|과|랑|로|에|의)$/, '');
+        if (stem.length >= 2 && stem !== tok) out.push(stem);
+      }
+      continue;
+    }
+    if (tok.length >= 2) out.push(tok);
+    if (/[/-]/.test(tok)) {
+      for (const part of tok.split(/[/-]+/)) {
+        if (part.length >= 2) out.push(part);
+      }
+    }
+  }
+  return out;
+}
+
+export function buildRuntimeCorpusMeta(entries = []) {
+  const docCount = entries.length || 1;
+  const df = new Map();
+  let totalLen = 0;
+  for (const e of entries) {
+    const posStr = [
+      e.name || '',
+      e.category || '',
+      e.subcategory || '',
+      ...(Array.isArray(e.tags) ? e.tags : []),
+      ...(Array.isArray(e.triggers) ? e.triggers : []),
+      e.positiveText || e.description || '',
+      e.toonHint || '',
+    ].join(' ');
+    const toks = rawWordsForIndex(posStr);
+    totalLen += toks.length;
+    for (const t of new Set(toks)) {
+      df.set(t, (df.get(t) || 0) + 1);
+    }
+  }
+  const idf = {};
+  for (const [term, count] of df.entries()) {
+    idf[term] = Number(Math.log(1 + (docCount - count + 0.5) / (count + 0.5)).toFixed(4));
+  }
+  const medianIdf = Number(
+    Math.min(3.8, Math.max(1.8, Math.log(1 + docCount / Math.max(2, docCount * 0.03)))).toFixed(4),
+  );
+  const maxAnchorDf = Math.max(8, Math.floor(0.10 * docCount));
+  const anchorTerms = new Set();
+  for (const e of entries) {
+    const structStr = [
+      e.name || '',
+      e.category || '',
+      e.subcategory || '',
+      ...(Array.isArray(e.tags) ? e.tags : []),
+      ...(Array.isArray(e.triggers) ? e.triggers : []),
+    ].join(' ');
+    for (const tok of rawWordsForIndex(structStr)) {
+      if (GENERIC_STRUCT_STOP.has(tok) || STOPWORDS.has(tok)) continue;
+      if ((df.get(tok) || 0) <= maxAnchorDf) anchorTerms.add(tok);
+    }
+  }
+  return {
+    bm25: { docCount, avgDocLen: (totalLen / docCount) || 1, medianIdf, idf },
+    anchorTerms,
+  };
+}
 
 export function loadOfflineRoutingIndex(indexPath = DEFAULT_ROUTING_INDEX_PATH) {
   try {
@@ -195,14 +157,19 @@ export function loadOfflineRoutingIndex(indexPath = DEFAULT_ROUTING_INDEX_PATH) 
     }
     const byName = new Map();
     const skillNames = new Set();
-    for (let i = 0; i < (meta.skills || []).length; i++) {
-      const s = meta.skills[i];
+    const rawSkills = meta.skills || [];
+    for (let i = 0; i < rawSkills.length; i++) {
+      const s = rawSkills[i];
       byName.set(s.name, { ...s, _idx: i });
       skillNames.add(s.name);
     }
-    // Build member -> companion group members map from relationshipGroups
+
+    // Build member -> complementary sibling set from relationshipGroups (excluding adjacent/alternative modes)
     const companionsBySkill = new Map();
-    for (const [groupId, group] of Object.entries(meta.relationshipGroups || {})) {
+    for (const group of Object.values(meta.relationshipGroups || {})) {
+      const isTypedObj = group && typeof group === 'object' && !Array.isArray(group);
+      const mode = isTypedObj ? String(group.mode || '').toLowerCase() : '';
+      if (isTypedObj && mode && !COMPLEMENTARY_REL_MODES.has(mode)) continue;
       const members = Array.isArray(group?.members) ? group.members : (Array.isArray(group) ? group : []);
       for (const m of members) {
         if (!companionsBySkill.has(m)) companionsBySkill.set(m, new Set());
@@ -212,7 +179,20 @@ export function loadOfflineRoutingIndex(indexPath = DEFAULT_ROUTING_INDEX_PATH) 
       }
     }
 
-    cachedIndex = { meta, vectors, byName, skillNames, companionsBySkill, indexPath };
+    const fallbackMeta = (!meta.bm25 || !Array.isArray(meta.anchorTerms)) ? buildRuntimeCorpusMeta(rawSkills) : null;
+    const bm25 = meta.bm25 || fallbackMeta.bm25;
+    const anchorTerms = Array.isArray(meta.anchorTerms) ? new Set(meta.anchorTerms) : fallbackMeta.anchorTerms;
+
+    const categoryCentroids = new Map();
+    if (meta.categoryCentroids && typeof meta.categoryCentroids === 'object') {
+      for (const [cat, arr] of Object.entries(meta.categoryCentroids)) {
+        if (Array.isArray(arr) && arr.length > 0) {
+          categoryCentroids.set(cat, Float32Array.from(arr));
+        }
+      }
+    }
+
+    cachedIndex = { meta, vectors, byName, skillNames, companionsBySkill, bm25, anchorTerms, categoryCentroids, indexPath };
     cachedIndexPath = indexPath;
     cachedIndexMtimeMs = st.mtimeMs;
     return cachedIndex;
@@ -228,7 +208,6 @@ export function tokenizeClean(text) {
   const seen = new Set();
   const add = t => {
     if (!t || STOPWORDS.has(t) || seen.has(t)) return;
-    // Skip pure numbers, single-char Latin tokens, or non-tech single-char Hangul
     if (/^\d+$/.test(t) || (/^[a-z0-9]+$/.test(t) && t.length < 2)) return;
     if (/^[가-힣]$/.test(t) && !SINGLE_CHAR_KO_TECH.has(t)) return;
     seen.add(t);
@@ -237,41 +216,37 @@ export function tokenizeClean(text) {
 
   for (const tok of raw) {
     if (/^[가-힣]$/.test(tok) && !SINGLE_CHAR_KO_TECH.has(tok)) continue;
-    // Strip common trailing Korean postpositions/connectives for better matching
     let clean = tok;
-    if (/^[가-힣]{3,}$/.test(tok)) {
-      clean = tok.replace(/(?:에서|으로|이랑|까지|부터|하고|해서|처럼|보다|은|는|이|가|을|를|도|만|와|과|랑|로|에|의)$/, '');
-      if (clean.length < 2) clean = tok;
+    if (/^[가-힣]{2,}$/.test(tok)) {
+      const stripped = tok.replace(/(?:에서|으로|이랑|까지|부터|하고|해서|처럼|보다|은|는|이|가|을|를|도|만|와|과|랑|로|에|의)$/, '');
+      if (stripped.length >= 2 || SINGLE_CHAR_KO_TECH.has(stripped)) clean = stripped;
     }
     add(clean);
     if (clean !== tok) add(tok);
-    // Split hyphenated/slashed compounds while preserving the full token too
     if (/[/-]/.test(tok)) {
       for (const part of tok.split(/[/-]+/)) {
         if (part.length >= 2) add(part);
-      }
-    }
-    // Expand known Korean technical stems to English equivalents (prefix or >=3-char compound match)
-    for (const [koStem, enTerms] of Object.entries(KO_QUERY_EXPANSIONS)) {
-      if (
-        clean === koStem
-        || (koStem.length >= 2 && tok.startsWith(koStem))
-        || (koStem.length >= 3 && tok.includes(koStem))
-      ) {
-        for (const en of enTerms) add(en);
       }
     }
   }
   return out;
 }
 
-export function detectConversationalAbstention(task, knownSkillNames = null) {
+function hasAnchorSignal(text, anchorTerms) {
+  if (!anchorTerms || anchorTerms.size === 0) return false;
+  for (const tok of tokenizeClean(text)) {
+    if (anchorTerms.has(tok)) return true;
+  }
+  return false;
+}
+
+export function detectConversationalAbstention(task, knownSkillNames = null, anchorTerms = null) {
   const trimmed = String(task || '').trim();
   if (!trimmed || trimmed.length < 2) {
     return { abstain: true, reason: 'abstention-empty' };
   }
 
-  // If the prompt explicitly mentions a real catalog skill name (kebab-case >= 4 chars), never Stage-0 abstain
+  const effectiveAnchors = anchorTerms || cachedIndex?.anchorTerms || null;
   const lower = trimmed.toLowerCase();
   if (knownSkillNames) {
     for (const m of lower.matchAll(/\b[a-z0-9]+(?:-[a-z0-9]+)+\b/g)) {
@@ -279,33 +254,25 @@ export function detectConversationalAbstention(task, knownSkillNames = null) {
     }
   }
 
-  // If the prompt contains concrete technical/workflow domain anchors, do not Stage-0 abstain
-  if (DOMAIN_ANCHOR_RE.test(trimmed)) {
+  if (hasAnchorSignal(trimmed, effectiveAnchors)) {
     return { abstain: false, reason: null };
   }
 
-  // 1. Numbered multiple-choice replies ("1.c, 2.a, 3. 2~3초 ok...", "1. c, 2. a, 3. a")
   if (CHOICE_ENUM_RE.test(trimmed) && trimmed.length <= 160) {
     return { abstain: true, reason: 'abstention-choice-reply' };
   }
-
-  // 2. Short option picks ("좋아, 2번 옵션으로 가자", "Sounds great, let's do option B", "아니 그거 말고 첫 번째 걸로 해줘")
   if (CHOICE_OPTION_KO_EN_RE.test(trimmed) && trimmed.length <= 90) {
     return { abstain: true, reason: 'abstention-option-selection' };
   }
-
-  // 3. Short meta-conversation follow-ups ("잠깐만, 방금 말한 거 다시 설명해줄래?", "응 그렇게 진행해줘")
   if (META_FOLLOWUP_KO_RE.test(trimmed) && trimmed.length <= 80) {
     return { abstain: true, reason: 'abstention-meta-followup' };
   }
 
-  // 4. Pure acknowledgments / greetings / confirmations: zero substantive tokens left after clean tokenization
   const tokens = tokenizeClean(trimmed);
   if (tokens.length === 0) {
     return { abstain: true, reason: 'abstention-acknowledgment' };
   }
 
-  // Very short 1-token chat utterances without any technical signal (e.g. "ok", "hello there")
   if (trimmed.length <= 24 && tokens.length <= 1 && !/[/-]/.test(trimmed)) {
     const single = tokens[0];
     if (single.length <= 4 || /^(?:hello|thanks|great|sounds|looks|good|nice|cool|awesome|perfect|alright|gotcha|understood|ready|wait|stop|cancel)$/.test(single)) {
@@ -316,16 +283,15 @@ export function detectConversationalAbstention(task, knownSkillNames = null) {
   return { abstain: false, reason: null };
 }
 
-export function decomposeIntents(task) {
+export function decomposeIntents(task, anchorTerms = null) {
   const full = String(task || '').trim();
   if (!full) return [];
-  // Split compound prompts on Korean & English multi-task delimiters (including sentence periods and 해서/하고)
+  const effectiveAnchors = anchorTerms || cachedIndex?.anchorTerms || null;
   const rawParts = full
     .split(/(?:(?:\.|!|\?)\s+|\s+(?:그리고|및|그다음|다음으로|and then|and also|and|then)\s+|(?:하고|해서|한\s*뒤|한\s*다음|한\s*후|으면서|며)(?=[,\s])|[,;+\n]+)/i)
     .map(p => p.trim().replace(/[.!?]+$/, '').trim())
     .filter(p => p.length >= 3);
 
-  // Deduplicate and cap to at most 5 meaningful atomic positive clauses (skip negation-only tails like "not Unity")
   const unique = [];
   const seen = new Set();
   for (const p of rawParts) {
@@ -333,7 +299,7 @@ export function decomposeIntents(task) {
     if (k === full.toLowerCase() || seen.has(k)) continue;
     if (/^(?:not|never|without|instead\s+of|rather\s+than|말고|없이|제외)\b/i.test(p)) continue;
     const toks = tokenizeClean(p);
-    const hasAnchor = DOMAIN_ANCHOR_RE.test(p);
+    const hasAnchor = hasAnchorSignal(p, effectiveAnchors);
     if (toks.length < 2 && !(hasAnchor && p.length >= 3 && toks.length >= 1)) continue;
     if (!hasAnchor && p.length < 10) continue;
     seen.add(k);
@@ -351,6 +317,9 @@ export function decomposeIntents(task) {
 export function extractExplicitNegations(task) {
   const lower = String(task || '').toLowerCase();
   const negatedPhrases = [];
+  const trimPositiveTail = s => s
+    .replace(/\s+\b(?:using|via|with|by|for|and|then)\b[\s\S]*$/i, '')
+    .trim();
   const patterns = [
     /\(\s*not\s+([^)]{2,50})\)/gi,
     /\b(?:not|never)\s+(?:using\s+|for\s+|a\s+|an\s+|the\s+)?([a-z0-9][a-z0-9._-]*(?:\s+[a-z0-9][a-z0-9._-]*){0,3})/gi,
@@ -359,97 +328,126 @@ export function extractExplicitNegations(task) {
   ];
   for (const re of patterns) {
     for (const m of lower.matchAll(re)) {
-      const phrase = (m[1] || '').trim();
+      const phrase = trimPositiveTail(m[1] || '');
       if (phrase.length >= 2) negatedPhrases.push(phrase);
     }
   }
   return negatedPhrases;
 }
 
-function matchesExplicitNegation(skillName, positiveText, negatedPhrases) {
-  if (!negatedPhrases.length) return false;
+function matchesExplicitNegation(entryOrName, positiveText, negatedPhrases, opts = {}) {
+  if (!negatedPhrases || !negatedPhrases.length) return false;
+  const skillName = typeof entryOrName === 'string' ? entryOrName : (entryOrName?.name || '');
+  if (!skillName) return false;
   const nameLower = skillName.toLowerCase();
-  const nameParts = nameLower.split('-').filter(p => p.length >= 3 && !STOPWORDS.has(p));
+  const idfMap = opts.bm25?.idf || null;
+  const distinctiveIdfFloor = Math.min(3.8, opts.bm25?.medianIdf ?? 2.2);
+  const nameParts = nameLower.split(/[-_]+/).filter(p => p.length >= 3 && !STOPWORDS.has(p));
+  const distinctiveParts = nameParts.filter(p => {
+    if (idfMap && Object.hasOwn(idfMap, p)) return idfMap[p] >= distinctiveIdfFloor;
+    return !GENERIC_STRUCT_STOP.has(p);
+  });
 
   for (const phrase of negatedPhrases) {
-    // 1. Direct skill name or distinctive brand/tool token negated ("not Vercel" -> vercel-deploy, "not Unity" -> unity-gamedev-skill-pack, "rather than Looker" -> looker-studio-bigquery)
     if (phrase.includes(nameLower)) return true;
-    const brandTokens = nameParts.filter(p => !['system', 'setup', 'best', 'practices', 'design', 'web', 'game', 'development', 'analysis', 'automation', 'performance', 'optimization', 'testing', 'code', 'review', 'agent', 'skills', 'skill', 'pack', 'fundamentals'].includes(p));
-    for (const bt of brandTokens) {
-      if (new RegExp(`\\b${bt.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(phrase)) {
+    // Any single high-IDF distinctive part of the skill's name mentioned in negation phrase
+    for (const part of distinctiveParts) {
+      if (new RegExp(`\\b${part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(phrase)) {
         return true;
       }
     }
-    // 2. Semantic phrase matches core identity of a sibling skill
-    if (skillName === 'system-environment-setup' && /\b(?:docker|devcontainer|local\s+machine|toolchain)\b/i.test(phrase)) return true;
-    if (skillName === 'playwriter' && /\b(?:reus(?:e|ing)\b.*(?:chrome|tab|session|login|logged-in)|already[- ]open\s+tab)\b/i.test(phrase)) return true;
-    if (skillName === 'design-system' && /\b(?:design\s+token|design\s+system)\b/i.test(phrase)) return true;
-    if (skillName === 'looker-studio-bigquery' && /\b(?:looker|dashboard)\b/i.test(phrase)) return true;
-    if (skillName === 'vercel-deploy' && /\bvercel\b/i.test(phrase)) return true;
-    if (skillName === 'unity-gamedev-skill-pack' && /\bunity\b/i.test(phrase)) return true;
+    // Multi-word conjunction of non-stop name parts (e.g. "design system" matching "design-system")
+    if (nameParts.length >= 2) {
+      let partHits = 0;
+      for (const part of nameParts) {
+        if (new RegExp(`\\b${part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(phrase)) partHits++;
+      }
+      if (partHits >= Math.min(2, nameParts.length)) return true;
+    }
+  }
+
+  // Dense semantic negation check (tight threshold + strict positive margin so shared domain nouns don't false-negate)
+  if (opts.negVecs?.length && opts.flatVecs && opts.dim > 0 && opts.posVecIndex >= 0) {
+    const posScore = opts.posQueryScore || 0;
+    for (const nv of opts.negVecs) {
+      const negMatch = dotAt(nv, opts.flatVecs, opts.posVecIndex, opts.dim);
+      if (negMatch >= 0.68 && negMatch > posScore + 0.09) {
+        return true;
+      }
+    }
   }
   return false;
 }
 
 /**
- * Clean, boundary-aware lexical scorer (fixes the unanchored `includes("ok")` bug and
- * scores strictly against positiveText + structured metadata + koAliases — NEVER negativeText).
+ * Corpus-IDF boundary-aware BM25 lexical scorer.
+ * Scores strictly against positive fields (name, category, subcategory, tags, triggers,
+ * positiveText, toonHint) — NEVER negativeText or hardcoded alias tables.
  */
-export function scoreLexicalBoundaryAware(queryTokens, entry) {
+export function scoreLexicalBoundaryAware(queryTokens, entry, corpusMeta = null) {
   if (!queryTokens.length) return 0;
-  const nameLower = entry.name.toLowerCase();
+  const nameLower = String(entry.name || '').toLowerCase();
   const nameTokens = new Set(nameLower.split(/[-_]+/));
-  const tagTokens = new Set((entry.tags || []).flatMap(t => String(t).toLowerCase().split(/[-_\s]+/)));
-  const posLower = (entry.positiveText || entry.description || '').toLowerCase();
-  const koLower = (entry.koAliases || '').toLowerCase();
-  const koTokens = new Set(koLower.split(/\s+/).filter(Boolean));
+  const tagTokens = new Set([
+    ...(entry.tags || []),
+    ...(entry.triggers || []),
+  ].flatMap(t => String(t).toLowerCase().split(/[-_\s]+/)));
+  const posLower = `${entry.positiveText || entry.description || ''} ${entry.toonHint || ''}`.toLowerCase();
   const catLower = `${entry.category || ''} ${entry.subcategory || ''}`.toLowerCase();
+
+  const idfMap = corpusMeta?.idf || null;
+  const avgDocLen = corpusMeta?.avgDocLen || 28;
+  const docLen = Math.max(4, rawWordsForIndex(`${nameLower} ${catLower} ${posLower}`).length);
+  const lengthNorm = 1 - 0.55 + 0.55 * (docLen / avgDocLen);
 
   let score = 0;
   let hits = 0;
+  let highIdfHits = 0;
+  const medianIdf = corpusMeta?.medianIdf ?? 2.0;
 
   for (const term of queryTokens) {
+    const idf = idfMap && Object.hasOwn(idfMap, term) ? idfMap[term] : 1.0;
+    const idfFactor = idfMap ? Math.max(0.35, Math.min(2.4, idf / Math.max(1.0, medianIdf))) : 1.0;
     let termScore = 0;
     const isHangul = /^[가-힣]+$/.test(term);
 
     if (term === nameLower) {
       termScore = Math.max(termScore, 5.0);
     } else if (nameTokens.has(term)) {
-      termScore = Math.max(termScore, 2.8);
+      termScore = Math.max(termScore, 2.8 * idfFactor);
     }
 
     if (tagTokens.has(term)) {
-      termScore = Math.max(termScore, 1.8);
+      termScore = Math.max(termScore, 1.8 * idfFactor);
     }
 
     if (isHangul) {
-      if (koTokens.has(term)) {
-        termScore = Math.max(termScore, 2.1);
-      } else if (term.length >= 2 && koLower.includes(term)) {
-        termScore = Math.max(termScore, 1.4);
-      } else if (term.length >= 2 && posLower.includes(term)) {
-        termScore = Math.max(termScore, 1.5);
+      if (term.length >= 2 && posLower.includes(term)) {
+        termScore = Math.max(termScore, 1.5 * idfFactor);
       }
     } else if (term.length >= 3) {
-      // Strict word-boundary match in positive description / category (NO unanchored substring hits!)
       const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       const re = new RegExp(`(?:^|[^a-z0-9])${escaped}(?:$|[^a-z0-9])`, 'i');
-      if (re.test(posLower)) termScore = Math.max(termScore, 1.2);
-      else if (re.test(catLower)) termScore = Math.max(termScore, 0.8);
+      if (re.test(posLower)) termScore = Math.max(termScore, (1.25 * idfFactor) / Math.sqrt(lengthNorm));
+      else if (re.test(catLower)) termScore = Math.max(termScore, 0.85 * idfFactor);
     }
 
     if (termScore > 0) {
       score += termScore;
       hits++;
+      if (!idfMap || idf >= medianIdf) highIdfHits++;
     }
   }
 
-  // Coverage bonus rewards matching multiple distinct query tokens
-  if (hits >= 2) score += Math.min(2.5, (hits / queryTokens.length) * 2.0);
+  if (hits >= 2) {
+    const bonusBase = Math.min(2.5, (hits / queryTokens.length) * 2.0);
+    const idfScale = highIdfHits > 0 ? 1.0 : 0.45;
+    score += bonusBase * idfScale;
+  }
   return score;
 }
 
-export async function embedTexts(texts, { endpoint = DEFAULT_EMBED_ENDPOINT, model = DEFAULT_EMBED_MODEL, timeoutMs = 1500 } = {}) {
+export async function embedTexts(texts, { endpoint = DEFAULT_EMBED_ENDPOINT, model = DEFAULT_EMBED_MODEL, timeoutMs = 2500 } = {}) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -486,46 +484,51 @@ function dotAt(qVec, flatVectors, vecIdx, dim) {
   return Number.isFinite(sum) ? sum : 0;
 }
 
+function dotPair(a, b) {
+  if (!a || !b || a.length !== b.length) return 0;
+  let sum = 0;
+  for (let i = 0; i < a.length; i++) sum += a[i] * b[i];
+  return Number.isFinite(sum) ? sum : 0;
+}
+
 const EDIT_MUTATE_INTENT_RE = /(?:편집|수정|치환|바꿔|바꾸|변경|덮어쓰|작성\s*저장|\bedit(?:ing)?\b|\bmodif(?:y|ying)\b|\breplace\b|\bmutate\b|\bwrite\s+back\b)/i;
-const READ_ONLY_SKILL_RE = /\b(?:read[-\s]?only|read\/convert\s+only|parse[-\s]?only|do not use for (?:binary )?editing|for (?:binary )?editing[^.;]{0,50}\buse\b)/i;
+const READ_ONLY_SKILL_RE = /\b(?:read[-\s]?only|read\/convert\s+only|read\/diff\/convert\s+only|parse[-\s]?only|do not use for (?:binary )?editing|for (?:binary )?editing[^.;]{0,50}\buse\b)/i;
 const LOCAL_OSS_INTENT_RE = /(?:로컬|오픈소스|무료\s*로컬|\blocal\b|\bopen[- ]?source\b|\bself[- ]?hosted\b)/i;
-const PAID_CLOUD_ONLY_RE = /\b(?:higgsfield|paid\s+cloud|commercial\s+api|hosted\s+saas|subscription\s+required)\b/i;
-const GAME_INTENT_RE = /\b(?:game|games|gaming|unity|unreal|godot|shader|shaders|vfx|fps|rpg|npc|mixamo|rigging|voxel|sprite|gameplay|player|level\s+design|boss|ability|three\.?js|webgl|blender|3d\s+(?:model|scene|character|asset|game|animation))\b|(?:게임|유니티|언리얼|고도\s*엔진|셰이더|보스|캐릭터\s*리깅|스킬\s*이펙트|블렌더|쓰리제이에스|복셀|이펙트|사운드|게임\s*개발|게임\s*엔진|게임\s*빌드)/i;
-const SUPPORT_INTENT_RE = /\b(?:customer|support|saas|refund|cancellation|cancel|renewal|billing|ticket|trustpilot|account[- ]access)\b|(?:고객|환불|취소|구독|결제|고객지원|티켓)/i;
+const PAID_CLOUD_ONLY_RE = /\b(?:paid\s+cloud|commercial\s+api|hosted\s+saas|subscription\s+required|requires?\s+a?\s*paid\s+(?:account|api|subscription))\b/i;
 
 /**
- * General functional & domain polarity veto (zero skill-name hardcoding):
+ * General capability & uniform vertical domain polarity veto (zero skill-name hardcoding):
  *  - Prevents read-only/parse-only skills from leaking onto binary edit/mutate prompts
- *  - Prevents game-development and customer-support vertical skills from leaking onto unrelated engineering prompts
- *  - Nudges cloud-only paid skills down when the prompt explicitly asks for local/open-source tools
+ *  - Suppresses paid-cloud-only tools when the prompt explicitly requests local/open-source tools
+ *  - Applies uniform category-centroid isolation across ALL taxonomy verticals when a skill's
+ *    category trails the prompt's winning category centroid without direct lexical overlap
  */
-export function matchesFunctionalPolarityVeto(task, entry) {
+export function matchesFunctionalPolarityVeto(task, entry, opts = {}) {
   const prompt = String(task || '');
   const desc = `${entry?.positiveText || ''} ${entry?.negativeText || ''}`;
   let penalty = 0;
   let hardVeto = false;
-  if (EDIT_MUTATE_INTENT_RE.test(prompt) && READ_ONLY_SKILL_RE.test(desc)) {
+
+  const isReadOnly = Boolean(entry?.capabilities?.readOnly) || READ_ONLY_SKILL_RE.test(desc);
+  if (EDIT_MUTATE_INTENT_RE.test(prompt) && isReadOnly) {
     penalty += 0.65;
     hardVeto = true;
   }
-  const skillName = String(entry?.name || '');
-  const isGameSkill = entry?.category === 'game-development' || entry?.category === 'game' || /^game-|playable-web-games?$/i.test(skillName);
-  if (isGameSkill && !GAME_INTENT_RE.test(prompt)) {
-    penalty += 0.40;
-    hardVeto = true;
-  }
-  const isSupportSkill = (entry?.category === 'business' && entry?.subcategory === 'support') || /^(?:customer-support|handle-saas|trustpilot)/i.test(skillName);
-  if (isSupportSkill && !SUPPORT_INTENT_RE.test(prompt)) {
-    penalty += 0.55;
-    hardVeto = true;
-  }
-  if (
-    LOCAL_OSS_INTENT_RE.test(prompt)
-    && PAID_CLOUD_ONLY_RE.test(desc)
-    && !/\b(?:open[- ]?source|self[- ]?hosted|local)\b/i.test(entry?.positiveText || '')
-  ) {
+
+  const isPaidCloud = Boolean(entry?.capabilities?.paidCloud)
+    || (PAID_CLOUD_ONLY_RE.test(desc) && !/\b(?:open[- ]?source|self[- ]?hosted|local)\b/i.test(entry?.positiveText || ''));
+  if (LOCAL_OSS_INTENT_RE.test(prompt) && isPaidCloud) {
     penalty += 0.35;
   }
+
+  const categoryGap = Number(opts?.categoryGap || 0);
+  const hasStrongLexical = Boolean(opts?.hasStrongLexical);
+  if (categoryGap > 0.08 && !hasStrongLexical) {
+    const isolation = Math.min(0.45, (categoryGap - 0.08) * 2.5);
+    penalty += isolation;
+    if (categoryGap >= 0.16) hardVeto = true;
+  }
+
   return { penalty, hardVeto };
 }
 
@@ -542,10 +545,13 @@ export async function retrieveHybridShortlist(task, catalogSkills, {
 } = {}) {
   const t0 = performance.now();
   const offline = loadOfflineRoutingIndex(indexPath);
+  const runtimeMeta = offline ? null : buildRuntimeCorpusMeta(catalogSkills);
+  const bm25Meta = offline?.bm25 || runtimeMeta.bm25;
+  const anchorTerms = offline?.anchorTerms || runtimeMeta.anchorTerms;
   const knownSkillNames = offline?.skillNames || new Set(catalogSkills.map(s => s.name));
 
   // Stage 0: Deterministic conversational / choice-reply abstention pre-gate
-  const preAbstain = detectConversationalAbstention(task, knownSkillNames);
+  const preAbstain = detectConversationalAbstention(task, knownSkillNames, anchorTerms);
   if (preAbstain.abstain) {
     return {
       abstained: true,
@@ -557,7 +563,7 @@ export async function retrieveHybridShortlist(task, catalogSkills, {
     };
   }
 
-  const subQueries = decomposeIntents(task);
+  const subQueries = decomposeIntents(task, anchorTerms);
   const isMultiIntent = subQueries.length >= 2;
   const negatedPhrases = extractExplicitNegations(task);
   const fullTokens = tokenizeClean(task);
@@ -574,10 +580,10 @@ export async function retrieveHybridShortlist(task, catalogSkills, {
         subcategory: skill.subcategory || '',
         path: skill.path || `${skill.name}/SKILL.md`,
         tags: skill.tags || [],
+        triggers: skill.triggers || [],
         positiveText: skill.description || '',
         negativeText: '',
         redirects: [],
-        koAliases: '',
         toonHint: '',
         posVecIndex: -1,
         negVecIndex: -1,
@@ -585,23 +591,49 @@ export async function retrieveHybridShortlist(task, catalogSkills, {
     };
   });
 
-  // Batch embed [fullPrompt, ...subQueries] in ONE HTTP round-trip (~20-35ms on M2 Pro Metal)
-  let qVecs = null;
+  // Batch embed [fullPrompt, ...subQueries, ...negatedPhrases] in ONE HTTP round-trip
+  let allQueryVecs = null;
   const dim = offline?.meta.dim || 0;
   const canDense = !disableDense && Boolean(offline?.vectors && dim > 0);
   if (canDense) {
-    qVecs = await embedTexts([task, ...subQueries], { endpoint: embedEndpoint, model: embedModel });
+    const textsToEmbed = [task, ...subQueries, ...negatedPhrases];
+    allQueryVecs = await embedTexts(textsToEmbed, { endpoint: embedEndpoint, model: embedModel });
   }
+  const subQueryEnd = 1 + subQueries.length;
+  const qVecs = allQueryVecs ? allQueryVecs.slice(0, subQueryEnd) : null;
+  const negVecs = allQueryVecs && negatedPhrases.length ? allQueryVecs.slice(subQueryEnd) : null;
   const denseActive = Boolean(qVecs && qVecs.length >= 1 && qVecs[0]?.length === dim);
   const flatVecs = offline?.vectors || null;
   const negOffset = offline?.meta.negOffset || 0;
+  const globalMeanHub = Number(offline?.meta.globalMeanHub || 0);
 
-  // Score every skill across dense + lexical + negative boundary
+  // Precompute category-centroid similarities per active query vector (uniform across all categories)
+  const catCentroids = offline?.categoryCentroids || null;
+  const bestCatGapByCategory = new Map();
+  if (denseActive && catCentroids && catCentroids.size > 0) {
+    const queryVecsForCat = isMultiIntent ? qVecs : [qVecs[0]];
+    const maxSimByCat = new Map();
+    let globalBestCatSim = -1;
+    for (const [cat, centroid] of catCentroids.entries()) {
+      let bestForCat = -1;
+      for (const qv of queryVecsForCat) {
+        const s = dotPair(qv, centroid);
+        if (s > bestForCat) bestForCat = s;
+      }
+      maxSimByCat.set(cat, bestForCat);
+      if (bestForCat > globalBestCatSim) globalBestCatSim = bestForCat;
+    }
+    for (const [cat, sim] of maxSimByCat.entries()) {
+      bestCatGapByCategory.set(cat, Math.max(0, globalBestCatSim - sim));
+    }
+  }
+
+  // Score every skill across hubness-corrected dense + IDF BM25 + negative boundary
   const scored = items.map(({ skill, entry }) => {
-    const lexFull = scoreLexicalBoundaryAware(fullTokens, entry);
+    const lexFull = scoreLexicalBoundaryAware(fullTokens, entry, bm25Meta);
     let lexSubMax = 0;
     const lexBySub = subTokenLists.map(toks => {
-      const s = scoreLexicalBoundaryAware(toks, entry);
+      const s = scoreLexicalBoundaryAware(toks, entry, bm25Meta);
       if (s > lexSubMax) lexSubMax = s;
       return s;
     });
@@ -611,11 +643,12 @@ export async function retrieveHybridShortlist(task, catalogSkills, {
     let denseSubMax = 0;
     let denseBySub = [];
     let negSim = 0;
+    const hubBias = typeof entry.hubScore === 'number' ? 0.5 * (entry.hubScore - globalMeanHub) : 0;
 
     if (denseActive && entry.posVecIndex >= 0) {
-      denseFull = dotAt(qVecs[0], flatVecs, entry.posVecIndex, dim);
+      denseFull = dotAt(qVecs[0], flatVecs, entry.posVecIndex, dim) - hubBias;
       if (isMultiIntent) {
-        denseBySub = qVecs.slice(1).map(sv => dotAt(sv, flatVecs, entry.posVecIndex, dim));
+        denseBySub = qVecs.slice(1).map(sv => dotAt(sv, flatVecs, entry.posVecIndex, dim) - hubBias);
         denseSubMax = Math.max(...denseBySub);
       }
       if (entry.negVecIndex >= 0) {
@@ -633,11 +666,20 @@ export async function retrieveHybridShortlist(task, catalogSkills, {
       ? Math.max(denseFull, 0.30 * denseFull + 0.70 * denseSubMax)
       : denseFull;
 
-    const explicitNegated = matchesExplicitNegation(entry.name, entry.positiveText, negatedPhrases);
-    const polarityVeto = matchesFunctionalPolarityVeto(task, entry);
-    // Semantic negative boundary veto: only fires when negative clause strictly beats positive cosine
-    // (subtle sibling boundaries like playwriter <-> browser-harness are resolved in Stage 3 via Redirect-Sibling Dominance).
-    const negMargin = denseActive && entry.negVecIndex >= 0 ? (negSim - denseScore) : -1;
+    const explicitNegated = matchesExplicitNegation(entry, entry.positiveText, negatedPhrases, {
+      bm25: bm25Meta,
+      negVecs,
+      flatVecs,
+      dim,
+      posVecIndex: entry.posVecIndex,
+      posQueryScore: denseFull + hubBias,
+    });
+    const catGap = bestCatGapByCategory.get(entry.category || '') || 0;
+    const polarityVeto = matchesFunctionalPolarityVeto(task, entry, {
+      categoryGap: catGap,
+      hasStrongLexical: lexScore >= 2.2,
+    });
+    const negMargin = denseActive && entry.negVecIndex >= 0 ? (negSim - (denseScore + hubBias)) : -1;
     const semanticNegVeto = negSim >= 0.56 && negMargin >= 0.01;
     let vetoPenalty = polarityVeto.penalty;
     if (explicitNegated) vetoPenalty += 0.55;
@@ -674,18 +716,17 @@ export async function retrieveHybridShortlist(task, catalogSkills, {
     if (s.lexScore > maxLex) maxLex = s.lexScore;
   }
   if (denseActive) {
-    const denseSorted = scored.map(s => s.denseFull).sort((a, b) => b - a);
-    maxDense = denseSorted[0] || 0;
-    const top20 = denseSorted[Math.min(19, denseSorted.length - 1)] || 0;
-    denseGap = maxDense - top20;
+    const byDenseDesc = [...scored].sort((a, b) => b.denseFull - a.denseFull);
+    const topItem = byDenseDesc[0];
+    maxDense = topItem?.denseFull || 0;
+    const topSubcat = `${topItem?.entry.category || ''}/${topItem?.entry.subcategory || ''}`;
+    const outsideSubcat = byDenseDesc.filter(s => `${s.entry.category || ''}/${s.entry.subcategory || ''}` !== topSubcat);
+    const refIdx = Math.min(10, Math.max(0, outsideSubcat.length - 1));
+    const refDense = outsideSubcat[refIdx]?.denseFull ?? byDenseDesc[Math.min(19, byDenseDesc.length - 1)]?.denseFull ?? 0;
+    denseGap = maxDense - refDense;
     const maxEffectiveDense = Math.max(maxDense, ...scored.map(s => s.denseScore));
 
-    // Pre-Stage-2 Semantic Density Floor:
-    // Empirical distribution over 471 skills:
-    //  - General Q&A / trivia / chat ("TCP vs UDP", "HTTP 429", "서울 날씨", "list vs tuple"):
-    //    maxDense = 0.396..0.487, gap = 0.024..0.062
-    //  - Valid technical skill prompts: maxDense = 0.545..0.811, gap = 0.064..0.301
-    const isPureConceptQa = PURE_CONCEPT_QA_RE.test(task) && !DOMAIN_ANCHOR_RE.test(task);
+    const isPureConceptQa = PURE_CONCEPT_QA_RE.test(task) && !hasAnchorSignal(task, anchorTerms);
     if (isPureConceptQa && maxEffectiveDense < 0.57) {
       return {
         abstained: true,
@@ -696,7 +737,7 @@ export async function retrieveHybridShortlist(task, catalogSkills, {
         stats: { maxDense, maxEffectiveDense, denseGap, maxLex, stage1Ms: performance.now() - t0 },
       };
     }
-    if (maxEffectiveDense < 0.515 && maxLex < 2.5) {
+    if (maxEffectiveDense < 0.495 && maxLex < 2.5) {
       return {
         abstained: true,
         abstainReason: 'abstention-semantic-floor',
@@ -706,7 +747,7 @@ export async function retrieveHybridShortlist(task, catalogSkills, {
         stats: { maxDense, maxEffectiveDense, denseGap, maxLex, stage1Ms: performance.now() - t0 },
       };
     }
-    if (maxEffectiveDense < 0.54 && denseGap < 0.055 && maxLex < 2.2) {
+    if (maxEffectiveDense < 0.522 && denseGap < 0.025 && maxLex < 2.0) {
       return {
         abstained: true,
         abstainReason: 'abstention-flat-distribution',
@@ -727,7 +768,7 @@ export async function retrieveHybridShortlist(task, catalogSkills, {
     };
   }
 
-  // Reciprocal Rank Fusion (k = 60) across full dense, full lexical, sub-clause dense/lexical, and OpenSpace prior
+  // Reciprocal Rank Fusion (k = 60) across full dense, full lexical, sub-clause dense/lexical, and bounded OpenSpace prior
   const RRF_K = 60;
   const addRankList = (list, weight, limit = 60) => {
     for (let i = 0; i < Math.min(list.length, limit); i++) {
@@ -752,11 +793,10 @@ export async function retrieveHybridShortlist(task, catalogSkills, {
           ((b.denseBySub[ci] || 0) - b.vetoPenalty * 0.4) - ((a.denseBySub[ci] || 0) - a.vetoPenalty * 0.4)
         );
         addRankList(bySubDense, clauseWeight * 1.3, 40);
-        // Reserve top-3 non-negated winners from each intent clause
         let picked = 0;
         for (const cand of bySubDense) {
           if (cand.explicitNegated || cand.functionalVeto) continue;
-          if ((cand.denseBySub[ci] || 0) >= 0.48) {
+          if ((cand.denseBySub[ci] || 0) >= 0.47) {
             if (cand.clauseOwner === -1) cand.clauseOwner = ci;
             clauseTopWinners.push({ cand, ci });
             if (++picked >= 3) break;
@@ -765,7 +805,6 @@ export async function retrieveHybridShortlist(task, catalogSkills, {
       }
       const bySubLex = scored.filter(s => (s.lexBySub[ci] || 0) > 0).sort((a, b) => (b.lexBySub[ci] || 0) - (a.lexBySub[ci] || 0));
       addRankList(bySubLex, clauseWeight * 0.95, 30);
-      // Always reserve top-2 strong lexical clause winners (e.g. exact KO/EN terms like 딥리서치, 깃푸시)
       for (const cand of bySubLex.slice(0, 2)) {
         if (!cand.explicitNegated && !cand.functionalVeto && (!denseActive || (cand.lexBySub[ci] || 0) >= 2.2)) {
           if (cand.clauseOwner === -1) cand.clauseOwner = ci;
@@ -775,11 +814,12 @@ export async function retrieveHybridShortlist(task, catalogSkills, {
     }
   }
 
-  // Internal OpenSpace prior boost
+  // Bounded internal OpenSpace prior boost (strictly capped at 0.004 RRF so weak lexical priors never override semantic retrieval)
   if (openspacePriorMap && openspacePriorMap.size > 0) {
     for (const s of scored) {
       if (s.openspacePrior > 0 && !s.explicitNegated && !s.functionalVeto) {
-        s.rrf += 0.008 * s.openspacePrior;
+        const clampedPrior = Math.min(1, Math.max(0, s.openspacePrior));
+        s.rrf += 0.004 * clampedPrior;
       }
     }
   }
@@ -878,7 +918,6 @@ export async function retrieveHybridShortlist(task, catalogSkills, {
  *  - Improved `gate::prose_suffices` wording
  */
 export function buildCalibratedStage2Questions(task, stage1Candidates, { includeGate = true } = {}) {
-  const hasKorean = /[가-힣]/.test(task);
   const questions = {};
   if (includeGate) {
     questions['gate::prose_suffices'] = {
@@ -896,9 +935,6 @@ export function buildCalibratedStage2Questions(task, stage1Candidates, { include
       category: `${c.entry.category}/${c.entry.subcategory}`,
       purpose: (c.entry.positiveText || c.skill.description || '').slice(0, 400),
     };
-    if (hasKorean && c.entry.koAliases) {
-      candidateState.ko_hints = c.entry.koAliases.slice(0, 140);
-    }
     if (c.entry.negativeText) {
       candidateState.not_for_exclusions = c.entry.negativeText.slice(0, 240);
     }
@@ -919,19 +955,21 @@ export function buildCalibratedStage2Questions(task, stage1Candidates, { include
 
 export function rerankLogitToProb(logit) {
   if (!Number.isFinite(logit)) return 0;
-  // Smooth calibration across bge-reranker-v2-m3 raw logit range [-11, +6]:
-  //   +4.0 -> 0.916, 0.0 -> 0.700, -1.5 -> 0.567, -3.5 -> 0.378, -6.5 -> 0.161, -9.5 -> 0.057
-  return 1 / (1 + Math.exp(-(logit + 2.2) / 2.6));
+  // Centered calibration across bge-reranker-v2-m3 raw logit range [-11, +6]:
+  //   +4.0 -> 0.924, 0.0 -> 0.569, -1.5 -> 0.365, -3.5 -> 0.159, -5.0 -> 0.076, -8.0 -> 0.015
+  return 1 / (1 + Math.exp(-(logit + 0.5) / 1.8));
 }
 
-function buildRerankDoc(c, hasKorean) {
+function buildRerankDoc(c) {
   // NEVER inject `negativeText` ("NOT FOR: ...") into the cross-encoder doc — cross-encoders
   // attend to mentioned keywords rather than logically negating them. Negative boundary vetoes
   // are handled by Stage-1's dedicated `negVecIndex` + explicit/polarity veto filters.
-  const pos = (c.entry.positiveText || c.skill.description || '').replace(/\s+/g, ' ').trim().slice(0, 220);
+  const pos = (c.entry.positiveText || c.skill.description || '').replace(/\s+/g, ' ').trim().slice(0, 240);
+  const trigs = Array.isArray(c.entry.triggers) && c.entry.triggers.length
+    ? ` | ${c.entry.triggers.slice(0, 4).join(', ')}`
+    : '';
   const tags = (c.entry.tags || []).slice(0, 6).join(', ');
-  const ko = hasKorean && c.entry.koAliases ? ` | ${c.entry.koAliases.slice(0, 110)}` : '';
-  return `${c.entry.name} (${c.entry.category}/${c.entry.subcategory}): ${pos}${tags ? ` [${tags}]` : ''}${ko}`;
+  return `${c.entry.name} (${c.entry.category}/${c.entry.subcategory}): ${pos}${tags ? ` [${tags}]` : ''}${trigs}`;
 }
 
 async function fetchRerankBatch(query, documents, { endpoint, model, timeoutMs }) {
@@ -979,8 +1017,7 @@ export async function rerankWithCrossEncoder(task, stage1, {
   const candidates = stage1?.candidates || [];
   if (!candidates.length) return null;
   const t0 = performance.now();
-  const hasKorean = Boolean(stage1.hasKorean);
-  const docs = candidates.map(c => buildRerankDoc(c, hasKorean));
+  const docs = candidates.map(c => buildRerankDoc(c));
   const useClauseRerank = Boolean(stage1.isMultiIntent && String(task || '').trim().length >= 50);
   const subQueries = useClauseRerank ? (stage1.subQueries || []).slice(0, 5) : [];
   const perClauseDocs = 5;
@@ -1203,8 +1240,8 @@ export function finalizeDynamicSelection({
   if (rerankActive) {
     if (
       top1.vetoed
-      || top1.score < 0.22
-      || ((top1.rerankLogit ?? -10) < -6.2 && (!denseActive || top1.dense < 0.54) && top1.lexical < 2.0)
+      || top1.score < 0.28
+      || ((top1.rerankLogit ?? -10) < -4.8 && (!denseActive || top1.dense < 0.56) && top1.lexical < 2.5)
     ) {
       return {
         topK: [],
@@ -1229,16 +1266,16 @@ export function finalizeDynamicSelection({
   }
 
   // Dynamic Score-Cliff Cutoff:
-  // - Single-intent: focused 2-6 skills (or up to topK if smaller)
-  // - Multi-intent: broader 5-10 skills ensuring every detected clause keeps its top verified winner
+  // - Single-intent: focused 1-6 skills (or up to topK if smaller)
+  // - Multi-intent: broader 4-10 skills ensuring every detected clause keeps its top verified winner
   const targetMax = isMultiIntent ? Math.min(Math.max(topK, 6), 10) : Math.min(topK, 6);
   const kept = [];
   const keptNames = new Set();
 
   if (rerankActive) {
-    const absFloor = isMultiIntent ? 0.39 : 0.34;
-    const relRatio = isMultiIntent ? 0.47 : 0.44;
-    const logitFloor = isMultiIntent ? -3.8 : -4.6;
+    const absFloor = isMultiIntent ? 0.34 : 0.32;
+    const relRatio = isMultiIntent ? 0.48 : 0.45;
+    const logitFloor = isMultiIntent ? -3.4 : -3.8;
     const scoreCut = Math.max(absFloor, top1.score * relRatio);
     const top1Sibs = companionsBySkill?.get(top1.name) || null;
     const top1Logit = top1.rerankLogit ?? -10;
@@ -1259,15 +1296,9 @@ export function finalizeDynamicSelection({
         && candLogit < -1.8;
       if (logitCliffFail) continue;
       const logitOk = candLogit >= logitFloor
-        || (hasStrongClause && candLogit >= -4.8)
-        || (denseActive && cand.dense >= 0.60 && candLogit >= -5.4);
-      const runnerUpOk = kept.length === 1 && targetMax >= 2
-        && cand.score >= 0.34
-        && (
-          candLogit >= -4.6
-          || (candLogit >= -5.5 && (!denseActive || cand.dense >= 0.54))
-        );
-      if ((cand.score >= scoreCut && logitOk) || runnerUpOk) {
+        || (hasStrongClause && candLogit >= -4.2)
+        || (denseActive && cand.dense >= 0.62 && candLogit >= -4.8);
+      if (cand.score >= scoreCut && logitOk) {
         kept.push(cand);
         keptNames.add(cand.name);
       }
@@ -1284,8 +1315,8 @@ export function finalizeDynamicSelection({
         if (alreadyCovered) continue;
         const clauseBest = ranked
           .filter(r => !keptNames.has(r.name) && !r.vetoed && (
-            ((r.subLogits?.[ci] ?? -10) >= -2.8 && (r.rerankLogit ?? -10) >= -5.2)
-            || (r.clauseOwner === ci && (r.denseBySub?.[ci] || 0) >= 0.57 && (r.rerankLogit ?? -10) >= -4.5)
+            ((r.subLogits?.[ci] ?? -10) >= -2.8 && (r.rerankLogit ?? -10) >= -4.6)
+            || (r.clauseOwner === ci && (r.denseBySub?.[ci] || 0) >= 0.58 && (r.rerankLogit ?? -10) >= -4.2)
           ))
           .sort((a, b) => (b.subLogits?.[ci] ?? b.rerankLogit ?? -10) - (a.subLogits?.[ci] ?? a.rerankLogit ?? -10))[0];
         if (clauseBest) {
@@ -1296,7 +1327,7 @@ export function finalizeDynamicSelection({
       }
     }
 
-    // Companion promotion for verified high-affinity siblings
+    // Companion promotion ONLY for complementary relationship modes
     if (kept.length > 0 && kept.length < targetMax && companionsBySkill?.size) {
       const primaries = kept.slice(0, isMultiIntent ? 3 : 2);
       for (const p of primaries) {
@@ -1305,7 +1336,7 @@ export function finalizeDynamicSelection({
         for (const cand of ranked) {
           if (kept.length >= targetMax) break;
           if (keptNames.has(cand.name) || cand.vetoed || !sibs.has(cand.name)) continue;
-          if ((cand.rerankLogit ?? -10) >= -4.2 && (!denseActive || cand.dense >= 0.50)) {
+          if ((cand.rerankLogit ?? -10) >= -3.8 && (!denseActive || cand.dense >= 0.52)) {
             kept.push({ ...cand, companionOf: p.name });
             keptNames.add(cand.name);
           }
@@ -1318,7 +1349,6 @@ export function finalizeDynamicSelection({
     const fitsFloor = isMultiIntent ? 0.25 : 0.36;
     const scoreCut = Math.max(absFloor, top1.score * relRatio);
 
-    // First pass: keep skills clearing the score-cliff cutoff (never keep vetoed skills unless extraordinarily verified)
     for (const cand of ranked) {
       if (kept.length >= targetMax) break;
       if (cand.vetoed && (cand.fits === null || cand.fits < 0.88)) continue;
@@ -1330,7 +1360,6 @@ export function finalizeDynamicSelection({
       }
     }
 
-    // Second pass (Multi-Intent Coverage guarantee): ensure each clause's best verified skill is included
     if (isMultiIntent && kept.length < targetMax) {
       for (let ci = 0; ci < subQueries.length; ci++) {
         const alreadyCovered = kept.some(k => k.clauseOwner === ci || ((k.denseBySub?.[ci] || 0) >= 0.58));
@@ -1346,7 +1375,6 @@ export function finalizeDynamicSelection({
       }
     }
 
-    // Third pass: relationship_groups companion promotion (only from already-evaluated high-affinity siblings)
     if (kept.length > 0 && kept.length < targetMax && companionsBySkill?.size) {
       const primaries = kept.slice(0, isMultiIntent ? 3 : 2);
       for (const p of primaries) {
@@ -1367,12 +1395,7 @@ export function finalizeDynamicSelection({
     }
   }
 
-  // Always return at least top1 if we cleared abstention
-  if (kept.length === 0 && !top1.vetoed) {
-    kept.push(top1);
-  }
-
-  // Strip internal per-clause arrays from final output payload
+  // Honest abstention: NEVER force top1 when no candidate clears calibrated cutoffs!
   const cleanTopK = kept.map(({ denseBySub, subLogits, redirects, hasNegativeText, ...rest }) => rest);
 
   return {

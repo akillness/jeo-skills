@@ -45,7 +45,7 @@ def _ctx_block() -> str:
         "# CTX_DRY_RUN=1 in the pushing shell is inherited and forces an inventory-only run.\n"
         'mkdir -p "$HOME/.agents/hooks/ctx/logs" 2>/dev/null\n'
         '_ctx_repo="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"\n'
-        '[ -x "$HOME"/.local/bin/ctx ] && "$HOME"/.local/bin/ctx checkpoint --scope all --repo "$_ctx_repo" >> "%s" 2>&1 || true\n'
+        '[ -x "$HOME"/.local/bin/ctx ] && "$HOME"/.local/bin/ctx checkpoint --scope mex --repo "$_ctx_repo" >> "%s" 2>&1 || true\n'
         "%s\n"
     ) % (MARKER_BEGIN, log, MARKER_END)
 

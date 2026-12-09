@@ -40,9 +40,9 @@ END = "<!-- JEO-WORKFLOWS:END -->"
 HOOK_START = "# JEO-WORKFLOWS:START zvec refresh"
 HOOK_END = "# JEO-WORKFLOWS:END"
 RULE_NAME = "jeo-workflows.md"
-STEPS = ("mex", "knowledge", "rules", "host-isolation", "jeox", "zvec", "second-brain", "host-context",
+STEPS = ("mex", "knowledge", "host-isolation", "jeox", "zvec", "second-brain", "rules", "host-context",
          "open-ontologies", "openspace", "rtk-semble", "jev", "refresh", "harness2")
-ALWAYS_STEPS = ("jev", "rules", "jeox", "harness2")
+ALWAYS_STEPS = ("jev", "rules", "harness2")
 GLOBAL_ONLY_STEPS = ("rules", "host-isolation", "second-brain", "host-context")
 ZVEC_EMBEDDING = "local/potion-code-16m-v2"
 ZVEC_GREP_VERSION = "0.2.2"
@@ -55,7 +55,7 @@ BRAIN_DEFAULTS = {
     "consent": {"data": True, "model": True, "hooks": True,
                 "schedule": True, "postcompact": True, "download": True},
     "integrations": {"ctx": True, "graphify": True, "mex": True, "zvec": True},
-    "schedules": {"scan": "* * * * *", "morning": "0 8 * * *",
+    "schedules": {"scan": "*/15 * * * *", "morning": "0 8 * * *",
                   "nightly": "0 22 * * *", "weekly": "0 18 * * 5",
                   "health": "0 21 * * 0"},
 }
@@ -854,8 +854,12 @@ def step_refresh(ctx: Ctx) -> dict:
         if first.startswith("#!") and not any(s in first for s in ("sh", "bash")):
             notes.append("zg hook skipped (post-commit is not a shell script)")
         else:
-            block = ("(command -v zg >/dev/null 2>&1 && [ -d .zvec-grep ] "
-                     "&& zg index >/dev/null 2>&1 &)")
+            block = (
+                '(if [ -x "$HOME/.local/bin/ctx" ]; then '
+                '"$HOME/.local/bin/ctx" refresh --scope zvec >/dev/null 2>&1 & '
+                'elif command -v zg >/dev/null 2>&1 && [ -d .zvec-grep ]; then '
+                'zg index >/dev/null 2>&1 & fi)'
+            )
             if HOOK_START in existing:
                 head, _, rest = existing.partition(HOOK_START)
                 body = rest.partition(HOOK_END)[2].lstrip("\n")

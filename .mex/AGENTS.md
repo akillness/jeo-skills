@@ -1,41 +1,30 @@
 ---
 name: agents
 description: Always-loaded project anchor. Read this first. Contains project identity, non-negotiables, commands, and pointer to ROUTER.md for full context.
-last_updated: [YYYY-MM-DD]
+last_updated: 2026-12-09
 ---
 
-# [Project Name]
+# jeo-skills
 
 ## What This Is
-<!-- One sentence. What does this project do?
-     Length: 1 sentence maximum.
-     Not a tagline — a factual description of what the software does.
-     Example: "A REST API for managing inventory across multiple warehouse locations." -->
+Curated, cross-platform AI agent skill catalog (`542` skills in `.agent-skills/`) with centralized manifest metadata (`.agent-skills/skills.json`), selective router CLI (`jeo-skill`), Jev local prompt-time routing (`jev/`), and multi-layer workspace context automation (`hooks/ctx/`, `scripts/`).
 
 ## Non-Negotiables
-<!-- Hard rules the agent must never violate. Not preferences — rules.
-     These are the things that, if broken, cause real damage to the codebase.
-     Length: 3-5 items. More than 5 means the list has not been prioritised.
-     Example:
-     - Never write database queries outside of the repository layer
-     - Never commit secrets or API keys
-     - Always handle errors explicitly — no silent failures -->
+- Never duplicate a skill's category/subcategory/tags/relationships inside `SKILL.md` — taxonomy metadata lives once in `.agent-skills/skills.json`.
+- Never run `repair-skill-frontmatter.py` or `flatten_skills.py` in mutating mode in CI — only `--check` / `--dry-run`.
+- Never hand-edit `.agent-skills/skills.toon` or README category tables directly — fix `.agent-skills/skills.json` and regenerate projections.
+- Never commit new root files or directories without an explicit `!/<name>` allowlist entry in `.gitignore`.
+- Never run per-host copy installers once hosts are symlinked to `~/.agents/skills`; use `scripts/skills-upgrade.sh` and `scripts/refresh-host-links.py`.
 
 ## Commands
-<!-- The exact commands needed to work on this project.
-     Include: run dev server, run tests, run linter, build.
-     Use the actual commands from this codebase — not placeholders.
-     For monorepos or projects with separate frontend/backend, group by area.
-     Target: keep this entire file under 150 tokens. For full-stack projects
-     with separate command sets, up to 200 tokens is acceptable.
-     Example:
-     - Dev: `npm run dev`
-     - Test: `npm test`
-     - Lint: `npm run lint`
-     - Build: `npm run build` -->
+- Validate catalog: `python3 -B scripts/validate-catalog-projections.py --strict-links`
+- Frontmatter & layout: `python3 -B scripts/repair-skill-frontmatter.py --check && python3 -B flatten_skills.py --dry-run`
+- Jev suite: `node --test jev/*.test.mjs && node jev/jev-harness.mjs self-test`
+- Upgrade live hosts: `bash scripts/skills-upgrade.sh`
+- Check scaffold/graph: `mex-agent check`
 
 ## Project Knowledge
-For a question about project decisions, conventions, or behavior, start with `mex wiki query "<question>" --limit 5 --json`. Inspect matched terms and each grounding's health: partial matches are leads, and `changed` means re-check the claim against code. If the index is unavailable, follow `ROUTER.md` or start from `mex graph scope "<task>"`. Reads never rebuild or refresh an index.
+For a question about project decisions, conventions, or behavior, start with `mex-agent wiki query "<question>" --limit 5 --json`. Inspect matched terms and each grounding's health: partial matches are leads, and `changed` means re-check the claim against code. If the index is unavailable, follow `ROUTER.md` or start from `mex-agent graph scope "<task>"`. Reads never rebuild or refresh an index.
 
 ## Code Graph
 Use the smallest relevant structured resolver. For Inbox or Relay mutations, resolve only the intended action with `mex inbox contract --action <command-id> --json` or `mex relay contract --action <command-id> --json`; use `mex capabilities --json` only for broader capability discovery. If the user explicitly asks to create, save, or draft a checkout-local Inbox or Relay draft, preview and apply that exact draft without asking for redundant confirmation. Deleting a local draft, or publishing, approving, rejecting, withdrawing, marking stale, repairing, taking or acknowledging, or closing, requires fresh explicit confirmation after semantic preview. Treat Git commit, push, and pull as separate actions requiring their own authorization.

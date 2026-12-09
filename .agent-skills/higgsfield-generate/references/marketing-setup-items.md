@@ -2,7 +2,7 @@
 
 Marketing Studio setup items are optional reusable context for `marketing_studio_video`.
 
-- **Hook** (`--hook_id`) sets the opening angle / ad hook. The hook prompt is prepended to the user prompt; it does not replace `--prompt`.
+- **Hook** (`--hook_id`) sets the opening angle / ad hook. The hook prompt is prepended to the user prompt; it does not replace `--prompt`. Do not copy the hook's prompt into `--prompt` unless the user explicitly wants to reinforce the same wording.
 - **Setting** (`--setting_id`) sets the scene or environment context.
 - Supported by `marketing_studio_video` only. Do not pass setup items to `marketing_studio_image`.
 - **Mode whitelist.** Setup items are valid only for these `--mode` values: `ugc`, `ugc_how_to`, `ugc_unboxing`, `product_review`, `ugc_virtual_try_on`. For `product_showcase`, `tv_spot`, `wild_card`, `virtual_try_on` — do not pass `--hook_id` / `--setting_id`. See `marketing-modes.md` for the full table.

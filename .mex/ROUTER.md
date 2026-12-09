@@ -16,7 +16,7 @@ edges:
     condition: when checking code-to-knowledge pairings, query history links, or active work memory
   - target: patterns/INDEX.md
     condition: when starting a task — check the pattern index for a matching pattern file
-last_updated: 2026-11-18
+last_updated: 2026-12-09
 ---
 
 # Session Bootstrap
@@ -28,6 +28,11 @@ Then read this file fully before doing anything else in this session.
 ## Current Project State
 
 **Working:**
+  - 2026-12-09 P0–P2 최적화 및 542 스킬 카탈로그 정렬:
+    - P0-1 (`scripts/refresh-host-links.py`, `scripts/test_refresh_host_links.py`): run 단위 단일 quarantine 루트(`0o700`), `--prune-quarantine --quarantine-keep 1` 보존 정책, fail-closed 격리, `os.path.realpath` symlink 경계 검증 추가 및 기존 `5.3 GB -> 879 MB` 정리 완료.
+    - P0-2 (`scripts/build-skill-routing-index.mjs`, `jev/{routing-engine,jev-harness,jev-plugin}.mjs`): 하드코딩된 스킬 분기·도메인 글로서리 제거, corpus-IDF BM25·CSLS hubness·부정절 임베딩·5턴 연속 추천 억제(`cache/streak-*.json`)·래퍼 에코 제거 적용, Jev LaunchAgent 4종(`:18017/:8017/:18018/:18019`) 복구 및 `986` 스킬 벡터 인덱스 재빌드 완료.
+    - P1-3/4/5 (`.github/workflows/ci.yml`, `scripts/skills-upgrade.sh`, `docs/on-demand-runtimes.md`): 누락 CI 테스트 스위트 편입, `skills-upgrade.sh` `(size, mtime_ns, sha256)` 증분 동기화 및 `--force`·`--quarantine-keep 1`·조건부 라우팅 인덱스 갱신(`scripts/test_skills_upgrade.py`), `setup-all-skills-prompt.md` ↔ `docs/on-demand-runtimes.md` 분리 및 대형 `SKILL.md`(`game-perf`, `threejs-ability-casting`, `deep-dive`, `higgsfield-generate`, `last30days`) 슬리밍 완료.
+    - P2-6 (`hooks/ctx/`, `scripts/setup-{host-context,workspace}.py`): `ctx refresh` 600초 글로벌 쿨다운·중복 `refresh` 스킵·`graphify` 대량 퇴출 가드, `pre-push` 및 `TaskCompleted` `--scope mex` 축소, `setup-workspace.py` `ALWAYS_STEPS`/`*/15` 주기·락 기반 `ctx refresh --scope zvec` 정렬, `.mex/` 드리프트 복구.
   - 2026-11-18 `.jeo/db/jeo.db` `../jeo-code` 단일 소유권 전환 + `second-brain` 기본 설치 + GitHub 스타 강제 기본 활성화:
     - `.jeo/db/jeo.db` 관리를 `../jeo-code`(`packages/jeo-mem`, `src/commands/jeox.ts` `jeo jeox`)로 단일화: `jeo-code/packages/jeo-mem`에 `--repo`/`--json`/`-g` glob 필터, `.py`/`.rs` 추출+import 해석, 멀티레포 LRU·`$HOME` 가드 MCP, 레거시 Python 테이블 자동 정리(`pruneLegacyForeignTables`)를 추가하고 `scripts/jeox.py`를 SQLite 의존 없는 얇은 `../jeo-code` 위임 심(shim)으로 전환했으며 `scripts/setup-workspace.py`·`scripts/setup-mcp-hosts.py`도 `jeo-code`만 직접 호출하도록 개편.
     - `.agent-skills/skills.json` `starter`/`cli-core` 번들에 `obsidian-second-brain` 추가, `jeo-skill.py` (`--setup`/`--with-hooks`) 및 `setup-all-skills-prompt.md`가 `JEO_SECOND_BRAIN_CONFIG` 미설정 시 `~/.jeo/second-brain-config.json`(`0600`, `~/vaults/jeo-second-brain`, 기존 `~/vaults/llm-wiki/` 비침해)을 기본 생성·설정하도록 변경.
@@ -37,7 +42,7 @@ Then read this file fully before doing anything else in this session.
     - `.github/workflows/ci.yml`에 `jev/enhancements.test.mjs`, `test_workflow_log.py`, `test_setup_workspace.py`, `test_jeox_regressions.py`, `test_mcp_hosts.py`, `test_context7_preflight.py`, `test_rust_anything_preflight.py` 추가 및 `scripts/jeox.py` CLI docstring 보완.
   - 2026-11-18 `jev` + `harness2` 글로벌/프로젝트 워크플로우 격리 + 통합 플로우 로그(`flow-log`) + `setup.md` / `Context7` 다중 호스트 MCP 프로비저닝·검증 & 성능 최적화:
     - 글로벌 기본(`~/.agents/harness/workspace.json`, `~/.agents/rules/jeo-workflows.md`) vs 프로젝트별 격리(`.harness2/workspace.json` `workflow.custom: true` / `customWorkflow: true` / `--custom-workflow`, `--workflow-order`, `--jev-profile`, `--reset-project-workflow`) 구현(`scripts/setup-workspace.py`, `jev/jev-plugin.mjs`, `.agent-skills/openspace/scripts/route_prompt.py`) + 통합 플로우 텔레메트리(`.agent-skills/jeo-skill/scripts/workflow_log_cli.py` `jeo-skill flow-log`, `scripts/workflow-log.py` / `~/.local/bin/jeo-flow-log`, `~/.local/state/jeo-skill/workflow-events.jsonl`).
-    - `scripts/setup-mcp-hosts.py` 및 [setup.md](../setup.md) (`!/setup.md` in `.gitignore`, `setup-all-skills-prompt.md` Step 5C) 추가: `@upstash/context7-mcp` 비대화형 로컬 설치(`~/.local/share/jeo-skill/context7-mcp`), 깨진 `ouroboros`/`scrapling`/상대경로 바이너리 및 Gemini `toolTimeout` 복구, Claude/Codex(Orca 프로필 포함)/Gemini/Antigravity(심볼릭링크 보존)/Cursor/OpenCode/Pi(`exposure: direct`)/GJC/JeoPi 등록(Aside 읽기 전용 감사) 및 라이브 JSON-RPC 핸드셰이크/Context7 검증.
+    - `scripts/setup-mcp-hosts.py` 및 [setup-all-skills-prompt.md](../setup-all-skills-prompt.md) Step 5C 추가: `@upstash/context7-mcp` 비대화형 로컬 설치(`~/.local/share/jeo-skill/context7-mcp`), 깨진 `ouroboros`/`scrapling`/상대경로 바이너리 및 Gemini `toolTimeout` 복구, Claude/Codex(Orca 프로필 포함)/Gemini/Antigravity(심볼릭링크 보존)/Cursor/OpenCode/Pi(`exposure: direct`)/GJC/JeoPi 등록(Aside 읽기 전용 감사) 및 라이브 JSON-RPC 핸드셰이크/Context7 검증.
     - 성능·링크·버그 수정: `scripts/jeox.py` FTS5 이중 삭제 손상(`database disk image is malformed`) 근본 수정(`SCHEMA_VERSION=2` rebuild + `edges.src_path` + `O(lines)` monotonic caller + `executemany` + `deque` + `mcp --repo` / `$HOME` 가드), `jev/jev-harness.mjs` v3 컴팩트 인덱스 캐시 + 중복 `tokenizeText` 제거 + `getCachedCatalogMeta` 공유 + `calibrateJudge` 4-way 병렬화, `route_prompt.py` `bisect_left` 이진 탐색, `.agent-skills/agent-substrate/SKILL.md` 데모 링크 5개 GitHub URL로 복구.
   - 2026-11-17 성능·메모리 최적화 (`jev/jev-harness.mjs`, `jev/com.jeo-skills.qev-server.plist`, `jev/jev-setup.sh`, `jev/plugins/*/shared/jev-controller.mjs`, `scripts/jeox.py`): `loadCatalog` aux 헤더 `tmpdir` 영속 캐시(`JEV_NO_CATALOG_CACHE=1` 우회), `qev` `-c 4096 --cache-reuse 256` KV 메모리 절감, `tool_result` 정규식 프리필터로 정상 출력 서브프로세스 생략, `jeox.py` WAL/mmap + `mtime` 스킵 고속 증분 빌드 반영.
 - 2026-11-17 JEO Trinity (`jeo-code` × `jeopi` × `jeo-skills`) `qev:8017` + 그래프 DB + OAuth/런타임 통합:
@@ -64,7 +69,9 @@ Then read this file fully before doing anything else in this session.
 - CRITICAL: after symlink conversion, never re-run per-host copy targets (`jeo-skill install -a claude-code` / gjc / antigravity) — installer rmtree can follow symlink slots and delete shared-root originals. Shared-root refresh + `refresh-host-links.py` only.
 - Stale-opencode and stale-cursor copy cleanup matters: catalog-matched stale copies reappear if someone re-runs per-host copy installs (see `refresh-host-links.py --replace-copies` to quarantine + convert)
 - `opencode-config` host intentionally not in default link set (openspace already serves shared root; adding links would double-list skills)
-- Version numbers and statuses are point-in-time claims; re-verify before relying on them. Details belong in `context/` files.## Routing Table
+- Version numbers and statuses are point-in-time claims; re-verify before relying on them. Details belong in `context/` files.
+
+## Routing Table
 
 Load the relevant file based on the current task. Always load `context/architecture.md` first if not already in context this session.
 
@@ -75,6 +82,9 @@ Load the relevant file based on the current task. Always load `context/architect
 | Writing or reviewing code | `context/conventions.md` |
 | Making a design decision | `context/decisions.md` |
 | Setting up or running the project | `context/setup.md` |
+| Refreshing/upgrading symlinked host skills | [skills-upgrade-refresh.md](patterns/skills-upgrade-refresh.md) |
+| Adding source-pinned operator skills | [source-pinned-skills.md](patterns/source-pinned-skills.md) |
+| Evaluating skill quality findings | [skill-quality-triage.md](patterns/skill-quality-triage.md) |
 | Any specific task | Check `patterns/INDEX.md` for a matching pattern |
 
 ## Behavioural Contract
@@ -87,7 +97,7 @@ For every task, follow this loop:
 4. **DEBUG** — If verification fails or something breaks, check `patterns/INDEX.md` for a debug pattern. Follow it. Fix the issue and re-run VERIFY.
 5. **GROW** — After meaningful work, run this binary checklist:
    - **Ground:** What changed in reality? Name the changed behavior, system, command, dependency, or workflow.
-   - **Record:** If project state changed, update the "Current Project State" section above. If documented facts changed, update the relevant `context/` file surgically. Record a new behavioral claim about specific code as its own entity (`mex wiki apply` with a `create-entry` operation), grounded to every symbol whose change could make it false and naming the identifiers and literals it depends on.
-   - **Connect:** Link section entities to their enclosing knowledge with `refines` using existing ids. Preview missing structural links with `mex wiki link-sections`, then apply explicitly. Review semantic relationships from evidence; do not connect records just because they share keywords or code groundings.
+   - **Record:** If project state changed, update the "Current Project State" section above. If documented facts changed, update the relevant `context/` file surgically. Record a new behavioral claim about specific code as its own entity (`mex-agent wiki apply` with a `create-entry` operation), grounded to every symbol whose change could make it false and naming the identifiers and literals it depends on.
+   - **Connect:** Link section entities to their enclosing knowledge with `refines` using existing ids. Preview missing structural links with `mex-agent wiki link-sections`, then apply explicitly. Review semantic relationships from evidence; do not connect records just because they share keywords or code groundings.
    - **Orient:** If this task can recur and no pattern exists, create one in `patterns/` using `patterns/README.md`, then add it to `patterns/INDEX.md`. If a pattern exists but you learned a gotcha, update it.
-   - **Write:** Bump `last_updated` in every scaffold file you changed. Read `mex logging --json` before optional `mex log` notes: `significant` records material rationale, `checkpoints` batches useful notes at task/session boundaries, and `manual` avoids unsolicited notes. Honor explicit user log requests in every mode; mandatory workflow Activity and recovery audits remain required.
+   - **Write:** Bump `last_updated` in every scaffold file you changed. Read `mex-agent logging --json` before optional `mex-agent log` notes: `significant` records material rationale, `checkpoints` batches useful notes at task/session boundaries, and `manual` avoids unsolicited notes. Honor explicit user log requests in every mode; mandatory workflow Activity and recovery audits remain required.

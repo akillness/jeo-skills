@@ -1,16 +1,16 @@
 N:last30days
-D:Research what people actually say about any topic in the last 30 days using mvanhorn/last30days-skill (v4.4.0). Pulls posts, threads, and engagement from Reddit, X, YouTube, TikTok, Hacker News, Polymarket, GitHub, and t
+D:Research what people say about any topic in the last 30 days (v4.4.0) across Reddit, X, YouTube, TikTok, Hacker News, Polymarket, GitHub, and the web, with doctor diagnostics.
 G:last30days research web-research deep-research reddit x twitter youtube tiktok hackernews polymarket trends
 U[4]:
-  When host web search is available, use it for applicable pre-research and supplements. Export LAST30DAYS_NATIV
-  When no host web search is available, leave that signal unset. For local engine research, skip Steps 0.55 and 
+  When host web search is available, use it for pre-research/supplements and export LAST30DAYS_NATIVE_SEARCH=1
+  When no host web search is available, leave it unset, skip Steps 0.55/0.75, and add --auto-resolve
   1: setup is complete; continue to the original requested route
   REDDIT_OFFER: setup is complete; take the Reddit session offer route, then the original route
 S[5]{n,action}:
-  1,last30days v4.4.0: Research Any Topic from the Last 30 Days
-  2,Skill contract
-  3,Bootstrap and file reads
-  4,Reference routing
-  5,Dispatch before research
+  1,Skill contract and Bootstrap and file reads
+  2,Reference routing
+  3,Dispatch before research and FIRST-RUN GATE
+  4,Output contract (LAW 1-11) and PRE-PRESENT SELF-CHECK
+  5,HTML and follow-up handoff
 R[1]:
-  Follow repository conventions and verify changes
+  Follow LAW 1-11, host/tool contracts, and verify changes before emission

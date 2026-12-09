@@ -5,17 +5,18 @@
  * Strictly read-only against `.agent-skills/skills.json` and `SKILL.md`/`SKILL.toon`.
  * Outputs derived artifacts to `~/.agents/jev/routing-index.v1.json` + `.f32` (or --out-dir).
  *
- * Features:
+ * Features (100% data-driven, zero hardcoded skill names or glossaries):
  *  - Boundary-aware split: separates positive triggers from negative/route-out clauses
  *    ("Do not use...", "Not for...", "Route X to `skill`...", "use `skill` instead").
- *  - Extracts validated redirect edges from negative clauses.
- *  - Generates deterministic bilingual KO/EN domain aliases from category/subcategory/tags/tokens.
- *  - Computes unit-normalized 1024-dim BGE-M3 embeddings for positive documents and
- *    negative boundary clauses via local llama-server (--embedding --pooling cls).
+ *  - Extracts validated redirect edges from negative clauses and preserves typed relationship modes.
+ *  - Computes uniform positive docs (name + taxonomy + positiveText + tags + triggers + toonHint)
+ *    for ALL canonical and materialized expanded skills.
+ *  - Computes corpus-level IDF, avgDocLen, auto-derived `anchorTerms`, CSLS `hubScore`,
+ *    taxonomy `categoryCentroids`, and generic structural `capabilities`.
  */
 
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, realpathSync, renameSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -27,129 +28,15 @@ const DEFAULT_OUT_DIR = join(homedir(), '.agents', 'jev');
 const DEFAULT_EMBED_URL = process.env.JEV_EMBED_ENDPOINT || 'http://127.0.0.1:18018/v1/embeddings';
 const DEFAULT_EMBED_MODEL = process.env.JEV_EMBED_MODEL || 'bge-m3-Q8_0';
 
-// General domain-level bilingual glossary (EN concept -> KO domain terms)
-// Applied systematically to skill category, subcategory, tags, name tokens, and positive descriptions.
-const EN_TO_KO_DOMAIN_GLOSSARY = {
-  // 3D, Blender, Game, VFX
-  blender: '블렌더 3D 모델링 스컬핑 셰이딩',
-  rigging: '리깅 뼈대 웨이트 페인팅 스키닝',
-  rig: '리깅 캐릭터 리그 관절',
-  mixamo: '믹사모 모션 리타겟팅 애니메이션',
-  motion: '모션 움직임 애니메이션 추적',
-  threejs: '쓰리제이에스 웹3D 씬 렌더링 GLB',
-  webgl: '웹GL 3D 그래픽 셰이더',
-  shader: '셰이더 재질 조명 렌더링',
-  lighting: '조명 라이팅 그림자',
-  loaders: '로더 GLB GLTF 3D 모델 불러오기',
-  unity: '유니티 C# 게임 엔진',
-  unreal: '언리얼 게임 엔진',
-  godot: '고도 엔진 게임 개발',
-  vfx: '이펙트 시각효과 파티클 VFX',
-  audio: '오디오 사운드 효과음 음성',
-  sound: '사운드 효과음 음향',
-  tts: '음성합성 나레이션 더빙 TTS',
-  voice: '음성 목소리 나레이션',
-  game: '게임 개발 플레이',
-  voxel: '복셀 3D 블록',
-  sprite: '스프라이트 픽셀아트 2D',
-  // Web, Frontend, UI, Browser
-  react: '리액트 컴포넌트 리렌더링 훅',
-  nextjs: '넥스트JS SSR 번들 최적화',
-  frontend: '프론트엔드 웹 UI 화면',
-  'design-system': '디자인 시스템 토큰 컴포넌트 UI 규칙',
-  responsive: '반응형 레이아웃 모바일 브레이크포인트',
-  accessibility: '접근성 a11y WCAG 키보드 스크린리더 ARIA',
-  css: 'CSS 스타일 레이아웃',
-  animation: '애니메이션 모션 트랜지션',
-  browser: '브라우저 크롬 웹 자동화',
-  chrome: '크롬 브라우저 탭 세션',
-  cdp: '크롬 CDP 헤드리스 브라우저 자동화',
-  playwright: '플레이라이트 E2E 브라우저 테스트',
-  scrape: '웹 스크래핑 크롤링 수집',
-  scraping: '웹 스크래핑 크롤링 데이터 수집',
-  // Backend, Data, DB, Infra, Security
-  api: 'API REST 엔드포인트 계약 스펙',
-  database: '데이터베이스 DB 스키마 테이블 마이그레이션',
-  schema: '스키마 데이터 모델 마이그레이션 인덱스',
-  sql: 'SQL 쿼리 집계 데이터베이스',
-  postgresql: '포스트그레스 PostgreSQL DB',
-  supabase: '수파베이스 Supabase DB 인증',
-  firebase: '파이어베이스 Firebase 호스팅 에뮬레이터',
-  bigquery: '빅쿼리 BigQuery 데이터 웨어하우스',
-  looker: '루커 스튜디오 BI 대시보드 리포트',
-  authentication: '인증 로그인 JWT OAuth 세션 쿠키',
-  security: '보안 취약점 CSRF XSS 하드닝 점검',
-  deploy: '배포 릴리즈 스테이징 프로덕션 롤백',
-  deployment: '배포 파이프라인 롤아웃 롤백 전략',
-  vercel: '버셀 Vercel 프리뷰 도메인 배포',
-  docker: '도커 컨테이너 로컬 개발환경',
-  environment: '환경변수 .env 설정 로컬 툴체인',
-  logging: '로그 분석 에러 스택트레이스 장애 원인',
-  logs: '로그 에러 스택트레이스 장애 분석',
-  observability: '옵저버빌리티 모니터링 알림 대시보드 트레이싱',
-  monitoring: '모니터링 메트릭 알림 대시보드 관측성',
-  tracing: '트레이싱 OpenTelemetry 추적',
-  // Engineering, Code quality, Git, Testing
-  review: '코드 리뷰 PR 검토 변경사항 점검',
-  refactor: '리팩토링 코드 구조 개선 중복 제거',
-  refactoring: '리팩토링 코드 정리 구조 개선',
-  architecture: '아키텍처 구조 설계 모듈화',
-  debug: '디버깅 버그 원인 추적 수정',
-  debugging: '디버깅 오류 진단 근본 원인',
-  performance: '성능 최적화 속도 프로파일링 병목',
-  profiling: '프로파일링 CPU 메모리 프레임 병목 측정',
-  benchmark: '벤치마크 성능 비교 측정',
-  test: '테스트 단위테스트 통합테스트 E2E',
-  testing: '테스트 전략 자동화 검증',
-  tdd: 'TDD 테스트 주도 개발 단위 테스트',
-  git: '깃 깃푸시 깃허브 Git 브랜치 커밋 푸시 PR',
-  merge: '머지 병합 충돌 해결 conflict',
-  conflict: '충돌 해결 merge conflict',
-  guardrails: '가드레일 안전장치 보호 규칙',
-  // AI Agents, Skills, Memory, Search, MCP, Ontology
-  agent: '에이전트 AI 워크플로우 자동화',
-  subagent: '서브에이전트 멀티에이전트 병렬 위임 에이전트',
-  'multi-agent': '서브에이전트 멀티에이전트 팀 조율 병렬',
-  verification: '검증 실동작검증 확인 테스트',
-  routing: '라우팅 스킬 선택 도구 매칭',
-  skill: '스킬 SKILL.md 작성 표준화',
-  mcp: 'MCP 서버 도구 연동 프로토콜',
-  a2a: '에이전트 간 통신 A2A 프로토콜 메시징',
-  langgraph: '랭그래프 상태 그래프 인간 승인 인터럽트',
-  langsmith: '랭스미스 LLM 트레이싱 평가',
-  langfuse: '랭퓨즈 LLM 관측성 트레이싱 프롬프트 평가',
-  pydantic: '파이단틱 타입 구조화 출력 검증',
-  memory: '메모리 장기 기억 지식 저장',
-  wiki: '위키 지식 베이스 문서 정리',
-  obsidian: '옵시디언 세컨드 브레인 볼트 노트 정리',
-  graph: '지식 그래프 코드 그래프 의존성',
-  search: '검색 시맨틱 검색 코드 탐색 인덱스',
-  ontology: '온톨로지 RDF OWL SHACL 지식 모델',
-  eval: '평가 벤치마크 테스트 하네스',
-  interview: '인터뷰 요구사항 정리 질문 명세',
-  spec: '명세서 스펙 요구사항 정리',
-  // Research, Documents, Korean utilities, Media, Business
-  research: '딥리서치 리서치 조사 심층 분석 웹 검색 보고서',
-  patent: '특허 선행기술 KIPRIS 침해 분석',
-  hwp: '한글 HWP HWPX 공문서 문서',
-  video: '영상 비디오 편집 제작',
-  shorts: '쇼츠 숏폼 유튜브 짧은 영상',
-  youtube: '유튜브 채널 쇼츠 썸네일 성장 전략',
-  thumbnail: '썸네일 이미지 디자인',
-  presentation: '발표자료 프레젠테이션 슬라이드',
-  diagram: '다이어그램 아키텍처 도식 플로우차트',
-  prd: 'PRD 기획서 제품 요구사항 정의서',
-  roadmap: '로드맵 일정 마일스톤',
-  competitor: '경쟁사 비교 분석 배틀카드',
-  pricing: '가격 정책 수익화 요금제',
-  market: '시장 규모 분석 세그먼트 조사',
-  gtm: 'GTM 출시 전략 마케팅 성장',
-  cohort: '코호트 리텐션 잔존율 퍼널 분석',
-  analytics: '데이터 분석 지표 KPI 통계',
-  meeting: '회의록 요약 정리',
-  resume: '이력서 검토 피드백',
-  okr: 'OKR 목표 핵심결과',
-};
+const GENERIC_NON_ANCHOR_TOKENS = new Set([
+  'the', 'and', 'for', 'with', 'from', 'into', 'that', 'this', 'use', 'using', 'used',
+  'when', 'where', 'what', 'which', 'how', 'why', 'not', 'but', 'all', 'any', 'can',
+  'will', 'are', 'was', 'were', 'your', 'our', 'their', 'its', 'just', 'like', 'also',
+  'only', 'very', 'more', 'most', 'some', 'such', 'about', 'after', 'before', 'over',
+  'under', 'help', 'work', 'task', 'skill', 'skills', 'tool', 'tools', 'system', 'file',
+  'files', 'code', 'data', 'make', 'build', 'create', 'run', 'check', 'mode', 'best',
+  'other', 'general', 'project', 'projects', 'support', 'based',
+]);
 
 const NEGATIVE_SENTENCE_RE = new RegExp(
   [
@@ -249,55 +136,177 @@ export function splitBoundaryDescription(description, selfName, validSkillSet) {
   return { positiveText, negativeText, redirects };
 }
 
-function buildKoAliases(skill) {
-  const bag = new Set();
-  // Match domain glossary strictly against structured identity fields (name, category, subcategory, tags)
-  // to prevent spurious cross-domain alias leakage from incidental prose words.
-  const structuredHay = `${skill.name} ${skill.category || ''} ${skill.subcategory || ''} ${(skill.tags || []).join(' ')}`.toLowerCase();
-  const nameTokens = new Set(skill.name.toLowerCase().split(/[-_]+/));
-  const tagSet = new Set((skill.tags || []).map(t => String(t).toLowerCase()));
+const READ_ONLY_CAPABILITY_RE = /\b(?:read[-\s]?only|read\/convert\s+only|read\/diff\/convert\s+only|parse[-\s]?only|do not use for (?:binary )?editing|for (?:binary )?editing[^.;]{0,50}\buse\b)/i;
+const PAID_CLOUD_CAPABILITY_RE = /\b(?:paid\s+cloud|commercial\s+api|hosted\s+saas|subscription\s+required|requires?\s+a?\s*paid\s+(?:account|api|subscription)|api\s+key\s+required\s+to\s+bill)\b/i;
 
-  for (const [enKey, koPhrase] of Object.entries(EN_TO_KO_DOMAIN_GLOSSARY)) {
-    if (enKey === 'skill' && skill.subcategory !== 'skill-authoring' && !nameTokens.has('skill')) continue;
-    if (enKey === 'agent' && skill.category !== 'ai-agents' && !nameTokens.has('agent')) continue;
-    if (enKey === 'game' && skill.category !== 'game' && !nameTokens.has('game')) continue;
-    if (enKey === 'review' && !nameTokens.has('review') && !tagSet.has('code-review')) continue;
-    const matched = enKey.includes('-')
-      ? structuredHay.includes(enKey)
-      : (nameTokens.has(enKey) || tagSet.has(enKey) || new RegExp(`\\b${enKey}\\b`, 'i').test(structuredHay));
-    if (matched) {
-      for (const w of koPhrase.split(/\s+/)) bag.add(w);
+function deriveCapabilities(description, positiveText) {
+  const fullDesc = String(description || '');
+  const posText = String(positiveText || '');
+  const readOnly = READ_ONLY_CAPABILITY_RE.test(fullDesc);
+  const paidCloud = PAID_CLOUD_CAPABILITY_RE.test(fullDesc)
+    && !/\b(?:open[- ]?source|self[- ]?hosted|local)\b/i.test(posText);
+  return { readOnly, paidCloud };
+}
+
+export function tokenizeIndexText(text) {
+  const lower = String(text || '').toLowerCase();
+  const raw = lower.match(/[a-z0-9][a-z0-9.+#/-]*|[가-힣]+/g) || [];
+  const out = [];
+  for (const tok of raw) {
+    if (/^\d+$/.test(tok)) continue;
+    if (/^[가-힣]+$/.test(tok)) {
+      if (tok.length >= 2) {
+        out.push(tok);
+        if (tok.length >= 3) {
+          const stem = tok.replace(/(?:에서|으로|이랑|까지|부터|하고|해서|처럼|보다|은|는|이|가|을|를|도|만|와|과|랑|로|에|의)$/, '');
+          if (stem.length >= 2 && stem !== tok) out.push(stem);
+        }
+      }
+      continue;
+    }
+    if (tok.length >= 2) out.push(tok);
+    if (/[/-]/.test(tok)) {
+      for (const part of tok.split(/[/-]+/)) {
+        if (part.length >= 2) out.push(part);
+      }
+    }
+  }
+  return out;
+}
+
+export function computeCorpusStatsAndAnchors(entries) {
+  const docCount = entries.length || 1;
+  const df = new Map();
+  let totalDocLen = 0;
+
+  for (const e of entries) {
+    const posFields = [
+      e.name || '',
+      e.category || '',
+      e.subcategory || '',
+      ...(Array.isArray(e.tags) ? e.tags : []),
+      ...(Array.isArray(e.triggers) ? e.triggers : []),
+      e.positiveText || '',
+      e.toonHint || '',
+    ].join(' ');
+    const toks = tokenizeIndexText(posFields);
+    totalDocLen += toks.length;
+    const seen = new Set(toks);
+    for (const t of seen) {
+      df.set(t, (df.get(t) || 0) + 1);
     }
   }
 
-  // Disambiguating Korean cues for common sibling pairs based strictly on each skill's own role
-  if (skill.name === 'hwp') bag.add('파싱').add('읽기').add('추출').add('변환').add('JSON').add('마크다운');
-  if (skill.name === 'rhwp-edit') bag.add('편집').add('수정').add('치환').add('표').add('셀');
-  if (skill.name === 'playwriter') bag.add('열려있는').add('기존').add('로그인').add('세션').add('탭');
-  if (skill.name === 'browser-harness') bag.add('새로운').add('깨끗한').add('헤드리스').add('반복').add('CI');
-  if (skill.name === 'environment-setup') bag.add('환경변수').add('.env').add('설정');
-  if (skill.name === 'system-environment-setup') bag.add('도커').add('컨테이너').add('로컬').add('툴체인').add('온보딩');
-  if (skill.name === 'obsidian-second-brain') bag.add('옵시디언').add('세컨드').add('브레인').add('볼트').add('회의록').add('지식노트');
-  if (skill.name === 'grill-me') bag.add('인터뷰').add('요구사항').add('질문').add('정리');
+  const avgDocLen = Number((totalDocLen / docCount).toFixed(2)) || 1;
+  const idf = {};
+  for (const [term, count] of df.entries()) {
+    idf[term] = Number(Math.log(1 + (docCount - count + 0.5) / (count + 0.5)).toFixed(4));
+  }
 
-  return [...bag].slice(0, 24).join(' ');
+  const maxAnchorDf = Math.max(8, Math.floor(0.10 * docCount));
+  const anchorSet = new Set();
+  for (const e of entries) {
+    const structStr = [
+      e.name || '',
+      e.category || '',
+      e.subcategory || '',
+      ...(Array.isArray(e.tags) ? e.tags : []),
+      ...(Array.isArray(e.triggers) ? e.triggers : []),
+    ].join(' ');
+    for (const tok of tokenizeIndexText(structStr)) {
+      if (GENERIC_NON_ANCHOR_TOKENS.has(tok)) continue;
+      if ((df.get(tok) || 0) <= maxAnchorDf) anchorSet.add(tok);
+    }
+  }
+
+  const medianIdf = Number(
+    Math.min(3.8, Math.max(1.8, Math.log(1 + docCount / Math.max(2, docCount * 0.03)))).toFixed(4),
+  );
+
+  return {
+    bm25: { docCount, avgDocLen, medianIdf, idf },
+    anchorTerms: [...anchorSet].sort(),
+  };
 }
 
-function readToonTriggers(skillPath, sourcePath = null) {
+function readToonTriggers(skillPath, sourcePath = null, catalogDir = join(REPO_ROOT, '.agent-skills'), sharedSkillsRoot = join(homedir(), '.agents', 'skills')) {
   for (const rel of [skillPath, sourcePath]) {
     if (!rel) continue;
-    try {
-      const toonPath = join(REPO_ROOT, '.agent-skills', rel.replace(/\/SKILL\.md$/, '/SKILL.toon'));
-      if (!existsSync(toonPath)) continue;
-      const txt = readFileSync(toonPath, 'utf8');
-      // Extract concise trigger / heading lines (max 240 chars)
-      const lines = txt.split('\n').filter(l => /^(?:D:|T:|W:|U:|triggers?:|when:)/i.test(l.trim())).slice(0, 4);
-      return lines.join(' ').replace(/\s+/g, ' ').slice(0, 240);
-    } catch {
-      /* continue */
+    const toonRel = String(rel).replace(/\/SKILL\.md$/, '/SKILL.toon');
+    for (const baseDir of [catalogDir, sharedSkillsRoot]) {
+      try {
+        const toonPath = join(baseDir, toonRel);
+        if (!existsSync(toonPath)) continue;
+        const txt = readFileSync(toonPath, 'utf8');
+        const lines = txt.split('\n').filter(l => /^(?:D:|T:|W:|U:|triggers?:|when:)/i.test(l.trim())).slice(0, 4);
+        const cleaned = lines.join(' ').replace(/\s+/g, ' ').slice(0, 240);
+        if (cleaned) return cleaned;
+      } catch {
+        /* continue */
+      }
     }
   }
   return '';
+}
+
+function computeHubScoresAndCentroids(entries, posVecs, dim) {
+  const n = entries.length;
+  if (!n || dim <= 0 || posVecs.length !== n) {
+    return { globalMeanHub: 0, categoryCentroids: {} };
+  }
+  const k = Math.min(15, Math.max(1, n - 1));
+  let hubSum = 0;
+  const catSums = new Map();
+  const catCounts = new Map();
+
+  for (let i = 0; i < n; i++) {
+    const vi = posVecs[i];
+    const cat = entries[i].category || '';
+    if (cat) {
+      let acc = catSums.get(cat);
+      if (!acc) {
+        acc = new Float64Array(dim);
+        catSums.set(cat, acc);
+        catCounts.set(cat, 0);
+      }
+      for (let d = 0; d < dim; d++) acc[d] += vi[d];
+      catCounts.set(cat, catCounts.get(cat) + 1);
+    }
+
+    if (n <= 1) {
+      entries[i].hubScore = 0;
+      continue;
+    }
+    const sims = [];
+    for (let j = 0; j < n; j++) {
+      if (i === j) continue;
+      const vj = posVecs[j];
+      let dot = 0;
+      for (let d = 0; d < dim; d++) dot += vi[d] * vj[d];
+      sims.push(dot);
+    }
+    sims.sort((a, b) => b - a);
+    let topSum = 0;
+    for (let m = 0; m < k; m++) topSum += sims[m];
+    const hub = Number((topSum / k).toFixed(5));
+    entries[i].hubScore = hub;
+    hubSum += hub;
+  }
+
+  const categoryCentroids = {};
+  for (const [cat, acc] of catSums.entries()) {
+    let norm = 0;
+    for (let d = 0; d < dim; d++) norm += acc[d] * acc[d];
+    norm = Math.sqrt(norm) || 1;
+    const centroid = new Array(dim);
+    for (let d = 0; d < dim; d++) centroid[d] = Number((acc[d] / norm).toFixed(5));
+    categoryCentroids[cat] = centroid;
+  }
+
+  return {
+    globalMeanHub: Number((hubSum / n).toFixed(5)),
+    categoryCentroids,
+  };
 }
 
 async function embedBatch(endpoint, model, texts) {
@@ -371,19 +380,22 @@ async function main() {
   const posDocs = [];
   const negJobs = [];
 
+  const catalogDir = dirname(opts.catalog);
   for (let i = 0; i < skills.length; i++) {
     const s = skills[i];
     const { positiveText, negativeText, redirects } = splitBoundaryDescription(s.description || '', s.name, validSkillSet);
-    const koAliases = buildKoAliases(s, positiveText);
-    const toonHint = readToonTriggers(s.path || `${s.name}/SKILL.md`, s.source_path || null);
+    const toonHint = readToonTriggers(s.path || `${s.name}/SKILL.md`, s.source_path || null, catalogDir, sharedSkillsRoot);
     const tags = Array.isArray(s.tags) ? s.tags : [];
+    const triggers = Array.isArray(s.triggers) ? s.triggers : [];
+    const capabilities = deriveCapabilities(s.description || '', positiveText);
 
-    // Positive document for dense embedding: clean name + taxonomy + positive description + tags + KO aliases
+    // Uniform positive document for dense embedding across ALL canonical + expanded skills
     const posDoc = [
       `${s.name} (${s.category || ''}/${s.subcategory || ''})`,
       positiveText,
+      triggers.length ? `Triggers: ${triggers.join(', ')}` : '',
       tags.length ? `Tags: ${tags.join(', ')}` : '',
-      koAliases ? `KO: ${koAliases}` : '',
+      toonHint,
     ].filter(Boolean).join('. ');
 
     posDocs.push(posDoc);
@@ -401,15 +413,18 @@ async function main() {
       path: String(s.path || `${s.name}/SKILL.md`).replace(/\\/g, '/'),
       ...(s.source_path ? { sourcePath: String(s.source_path).replace(/\\/g, '/') } : {}),
       tags,
+      triggers,
       positiveText,
       negativeText,
       redirects,
-      koAliases,
+      capabilities,
       toonHint,
       posVecIndex: i,
       negVecIndex,
     });
   }
+
+  const { bm25, anchorTerms } = computeCorpusStatsAndAnchors(entries);
 
   let dim = 0;
   let posVecs = [];
@@ -437,6 +452,8 @@ async function main() {
     dim = posVecs[0]?.length || 0;
   }
 
+  const { globalMeanHub, categoryCentroids } = computeHubScoresAndCentroids(entries, posVecs, dim);
+
   // Pack float32 binary: [all posVecs..., all negVecs...]
   mkdirSync(opts.outDir, { recursive: true });
   const binFile = 'routing-index.v1.f32';
@@ -456,7 +473,7 @@ async function main() {
   }
 
   const indexMeta = {
-    version: 1,
+    version: 2,
     builtAt: new Date().toISOString(),
     catalogPath: opts.catalog,
     catalogSha256,
@@ -469,6 +486,10 @@ async function main() {
     posOffset: 0,
     negOffset: posVecs.length,
     vectorsFile: dim > 0 ? binFile : null,
+    globalMeanHub,
+    categoryCentroids,
+    bm25,
+    anchorTerms,
     relationshipGroups: catalog.relationship_groups || {},
     skills: entries,
   };
@@ -483,7 +504,7 @@ async function main() {
   if (dim > 0) console.log(`  BIN:  ${binPath} (${posVecs.length + negVecs.length} x ${dim} float32)`);
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (process.argv[1] && realpathSync(resolve(process.argv[1])) === realpathSync(fileURLToPath(import.meta.url))) {
   main().catch(err => {
     console.error(err);
     process.exit(1);

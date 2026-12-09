@@ -29,6 +29,8 @@ import json
 import os
 import shutil
 import sys
+import tempfile
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -108,25 +110,31 @@ def _copy_expanded_dir(src_dir: Path, dst_dir: Path, shared: Path) -> None:
     resolved_shared = shared.resolve()
     if not src_dir.resolve().is_relative_to(resolved_shared):
         raise ValueError(f"Expansion source escapes shared root: {src_dir}")
-    dst_dir.mkdir(parents=True, exist_ok=True)
-    for cur, dirs, files in os.walk(src_dir, followlinks=False):
-        cur_path = Path(cur)
-        dirs[:] = [d for d in dirs if d != "__pycache__" and not os.path.islink(cur_path / d)]
-        rel = cur_path.relative_to(src_dir)
-        out_dir = dst_dir / rel
-        out_dir.mkdir(parents=True, exist_ok=True)
-        for fn in files:
-            if fn == ".DS_Store" or fn.endswith(".pyc"):
-                continue
-            src_file = cur_path / fn
-            if os.path.islink(src_file):
-                continue
-            shutil.copy2(src_file, out_dir / fn)
+    stage_dir = Path(tempfile.mkdtemp(prefix=f".tmp-{dst_dir.name}-", dir=str(dst_dir.parent)))
+    try:
+        for cur, dirs, files in os.walk(src_dir, followlinks=False):
+            cur_path = Path(cur)
+            dirs[:] = [d for d in dirs if d != "__pycache__" and not os.path.islink(cur_path / d)]
+            rel = cur_path.relative_to(src_dir)
+            out_dir = stage_dir / rel
+            out_dir.mkdir(parents=True, exist_ok=True)
+            for fn in files:
+                if fn == ".DS_Store" or fn.endswith(".pyc"):
+                    continue
+                src_file = cur_path / fn
+                if os.path.islink(src_file):
+                    continue
+                shutil.copy2(src_file, out_dir / fn)
+        os.replace(stage_dir, dst_dir)
+    except Exception:
+        shutil.rmtree(stage_dir, ignore_errors=True)
+        raise
 
 
-def materialize_expanded(shared: Path, expanded: list[dict], *, apply: bool) -> list[dict]:
-    """Ensure bundled `expanded_skills` from installed parents exist at `shared/<name>`."""
+def plan_expanded(shared: Path, expanded: list[dict]) -> tuple[list[dict], dict[str, Path]]:
+    """Plan materialization of bundled `expanded_skills` from installed parents (read-only)."""
     actions: list[dict] = []
+    planned_slots: dict[str, Path] = {}
     resolved_shared = shared.resolve()
     for entry in expanded:
         name = entry.get("name")
@@ -142,15 +150,38 @@ def materialize_expanded(shared: Path, expanded: list[dict], *, apply: bool) -> 
         src_md = shared / source_path
         if not src_md.is_file() or os.path.islink(src_md) or not src_md.resolve().is_relative_to(resolved_shared):
             continue
-        actions.append(_action("shared", name, "materialize-expanded", dst, detail=f"from={source_path}"))
-        if apply:
-            _copy_expanded_dir(src_md.parent, dst, shared)
+        actions.append(_action("shared", name, "materialize-expanded", dst, detail=f"from={source_path}", extra={"source": str(src_md.parent)}))
+        planned_slots[name] = dst
+    return actions, planned_slots
+
+
+def materialize_expanded(shared: Path, expanded: list[dict], *, apply: bool) -> list[dict]:
+    """Ensure bundled `expanded_skills` from installed parents exist at `shared/<name>`."""
+    actions, _ = plan_expanded(shared, expanded)
+    if apply:
+        for item in actions:
+            _copy_expanded_dir(Path(item["source"]), Path(item["target"]), shared)
     return actions
 
 
+def _resolve_link_target(root: Path, raw: Path) -> Path:
+    joined = raw if raw.is_absolute() else (root / raw)
+    return Path(os.path.normpath(str(joined)))
+
+
 def is_inside_shared(candidate: Path, shared: Path) -> bool:
+    norm_cand = Path(os.path.normpath(str(candidate.absolute())))
+    norm_shared = Path(os.path.normpath(str(shared.absolute())))
     try:
-        candidate.absolute().relative_to(shared)
+        norm_cand.relative_to(norm_shared)
+        return True
+    except ValueError:
+        pass
+    try:
+        real_parent = Path(os.path.realpath(norm_cand.parent))
+        real_cand = real_parent / norm_cand.name
+        real_shared = Path(os.path.realpath(norm_shared))
+        real_cand.relative_to(real_shared)
         return True
     except ValueError:
         return False
@@ -158,8 +189,7 @@ def is_inside_shared(candidate: Path, shared: Path) -> bool:
 
 def _host_is_symlinked_or_missing(root: Path, shared: Path) -> str | None:
     """Return a skip action name when the host root must not be touched."""
-    real_root = str(os.path.realpath(root))
-    if real_root == str(shared):
+    if os.path.realpath(root) == os.path.realpath(shared):
         return "skip-symlinked-root"
     if os.path.islink(root):
         return "skip-symlinked-root"
@@ -168,14 +198,25 @@ def _host_is_symlinked_or_missing(root: Path, shared: Path) -> str | None:
     return None
 
 
-def plan_host(host: str, root: Path, shared: Path, catalog: set[str], replace_copies: bool) -> list[dict]:
+def plan_host(
+    host: str,
+    root: Path,
+    shared: Path,
+    catalog: set[str],
+    replace_copies: bool,
+    extra_slots: dict[str, Path] | None = None,
+) -> list[dict]:
     """Compute reconciliation actions for one host root (read-only)."""
     skip = _host_is_symlinked_or_missing(root, shared)
     if skip:
         return [{"host": host, "name": "<root>", "action": skip, "detail": str(root)}]
 
     shared_slots = {n: (shared / n) for n in catalog if (shared / n).is_dir()}
-    expected = [n for n in catalog if n in shared_slots]
+    if extra_slots:
+        for n, path in extra_slots.items():
+            if n in catalog and n not in shared_slots:
+                shared_slots[n] = path
+    expected = [n for n in sorted(catalog) if n in shared_slots]
 
     entries: dict[str, Path] = {}
     for entry in sorted(root.iterdir()):
@@ -191,8 +232,8 @@ def plan_host(host: str, root: Path, shared: Path, catalog: set[str], replace_co
             continue
         if os.path.islink(entry):
             raw = Path(os.readlink(entry))
-            resolved = raw if raw.is_absolute() else (root / raw).absolute()
-            if resolved.exists() and resolved.samefile(target):
+            resolved = _resolve_link_target(root, raw)
+            if resolved.exists() and target.exists() and resolved.samefile(target):
                 continue  # healthy link, nothing to do
             if not resolved.exists() or is_inside_shared(resolved, shared):
                 actions.append(_action(host, name, "relink", target, detail=f"current={resolved}"))
@@ -208,7 +249,7 @@ def plan_host(host: str, root: Path, shared: Path, catalog: set[str], replace_co
         if name in shared_slots or not os.path.islink(entry):
             continue
         raw = Path(os.readlink(entry))
-        resolved = raw if raw.is_absolute() else (root / raw).absolute()
+        resolved = _resolve_link_target(root, raw)
         if not resolved.exists() or is_inside_shared(resolved, shared):
             actions.append(_action(host, name, "remove-stale-link", detail=f"target={resolved}"))
 
@@ -233,20 +274,125 @@ def plan_shared_link_prune(shared: Path, roots: dict[str, Path] | None = None) -
             if not os.path.islink(entry):
                 continue
             raw = Path(os.readlink(entry))
-            resolved = raw if raw.is_absolute() else (root / raw).absolute()
+            resolved = _resolve_link_target(root, raw)
             if is_inside_shared(resolved, shared):
                 actions.append(_action(host, entry.name, "prune-shared-link", detail=f"target={resolved}"))
     return actions
 
-def _quarantine_root() -> Path:
+def _state_dir() -> Path:
+    configured = os.environ.get("JEO_SKILLS_STATE_DIR") or os.environ.get("JEO_SKILL_STATE_DIR")
+    if configured:
+        return Path(configured).expanduser()
+    xdg = os.environ.get("XDG_STATE_HOME", "~/.local/state")
+    return Path(xdg).expanduser() / "jeo-skill"
+
+
+def _quarantine_base_dir() -> Path:
+    return _state_dir() / "quarantine"
+
+
+def _allocate_quarantine_root() -> Path:
+    base = _quarantine_base_dir()
     ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    configured = os.environ.get("JEO_SKILLS_STATE_DIR", "~/.local/state/jeo-skill")
-    return Path(configured).expanduser() / "quarantine" / f"upgrade-{ts}"
+    candidate = base / f"upgrade-{ts}"
+    if candidate.exists():
+        candidate = base / f"upgrade-{ts}-{os.getpid()}"
+    suffix = 1
+    while candidate.exists():
+        candidate = base / f"upgrade-{ts}-{os.getpid()}-{suffix}"
+        suffix += 1
+    return candidate
 
 
-def apply_action(item: dict, host_roots: dict[str, Path]) -> str:
+def _quarantine_root() -> Path:
+    return _allocate_quarantine_root()
+
+
+def plan_quarantine_prune(
+    keep_count: int | None = 1,
+    max_age_days: float | None = None,
+    *,
+    quarantine_base: Path | None = None,
+    now: float | None = None,
+) -> list[dict]:
+    """Plan retention pruning of stale backup subdirectories under the quarantine root."""
+    base = _quarantine_base_dir() if quarantine_base is None else quarantine_base
+    if not base.is_dir() or os.path.islink(base):
+        return []
+    keep_n = None if (keep_count is None or keep_count < 0) else int(keep_count)
+    if keep_n is None and max_age_days is None:
+        return []
+    current_time = time.time() if now is None else float(now)
+    cutoff = None if max_age_days is None else current_time - (max(0.0, float(max_age_days)) * 86400.0)
+
+    dirs: list[tuple[float, str, Path]] = []
+    for entry in base.iterdir():
+        if os.path.islink(entry) or not entry.is_dir():
+            continue
+        try:
+            mtime = entry.stat().st_mtime
+        except OSError:
+            mtime = 0.0
+        dirs.append((mtime, entry.name, entry))
+    dirs.sort(key=lambda item: (item[0], item[1]), reverse=True)
+
+    actions: list[dict] = []
+    for idx, (mtime, name, path) in enumerate(dirs):
+        prune_for_count = keep_n is not None and idx >= keep_n
+        prune_for_age = cutoff is not None and mtime < cutoff and (keep_n is None or idx >= keep_n)
+        if prune_for_count or prune_for_age:
+            reasons: list[str] = []
+            if prune_for_count:
+                reasons.append(f"beyond keep={keep_n}")
+            if prune_for_age:
+                reasons.append(f"older than {max_age_days}d")
+            actions.append(
+                _action(
+                    "quarantine",
+                    name,
+                    "prune-quarantine",
+                    target=path,
+                    detail=", ".join(reasons),
+                )
+            )
+    return actions
+
+
+def _move_to_quarantine(entry: Path, host: str, name: str, quarantine_root: Path) -> Path:
+    quarantined = quarantine_root / f"{host}__{name}"
+    if quarantined.exists() or os.path.islink(quarantined):
+        idx = 1
+        while (quarantine_root / f"{host}__{name}__{idx}").exists():
+            idx += 1
+        quarantined = quarantine_root / f"{host}__{name}__{idx}"
+    quarantined.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+    try:
+        os.chmod(quarantined.parent, 0o700)
+    except OSError:
+        pass
+    shutil.move(str(entry), str(quarantined))
+    return quarantined
+
+
+def apply_action(
+    item: dict,
+    host_roots: dict[str, Path],
+    shared: Path | None = None,
+    quarantine_root: Path | None = None,
+) -> str:
     action = item["action"]
     if action in ("skip-symlinked-root", "skip-missing-root", "keep-copy", "keep-external-link"):
+        return "noop"
+    if action == "materialize-expanded":
+        if shared is None:
+            raise ValueError("shared path is required to materialize-expanded")
+        _copy_expanded_dir(Path(item["source"]), Path(item["target"]), shared)
+        return "materialized"
+    if action == "prune-quarantine":
+        q_dir = Path(item["target"])
+        if q_dir.is_dir() and not os.path.islink(q_dir):
+            shutil.rmtree(q_dir)
+            return "pruned-quarantine"
         return "noop"
     root = host_roots[item["host"]]
     entry = root / item["name"]
@@ -254,30 +400,34 @@ def apply_action(item: dict, host_roots: dict[str, Path]) -> str:
         entry.unlink()
         return {"remove-stale-link": "removed-stale-link", "prune-shared-link": "pruned-shared-link"}[action]
     if action in ("create-link", "relink", "replace-copy"):
+        q_root = quarantine_root if quarantine_root is not None else _allocate_quarantine_root()
         if action == "replace-copy":
-            quarantined = _quarantine_root() / f"{item['host']}__{item['name']}"
-            quarantined.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
-            try:
-                os.chmod(quarantined.parent, 0o700)
-            except OSError:
-                pass
-            shutil.move(str(entry), str(quarantined))
+            _move_to_quarantine(entry, item["host"], item["name"], q_root)
         elif entry.exists() or os.path.islink(entry):
-            if not os.path.islink(entry):
-                shutil.rmtree(entry)
-            else:
+            if os.path.islink(entry):
                 entry.unlink()
+            else:
+                _move_to_quarantine(entry, item["host"], item["name"], q_root)
         os.symlink(item["target"], entry)
         return {"create-link": "created", "relink": "relinked", "replace-copy": "replaced"}[action]
     return "noop"
 
 
-def _action(host: str, name: str, action: str, target: Path | None = None, detail: str | None = None) -> dict:
+def _action(
+    host: str,
+    name: str,
+    action: str,
+    target: Path | None = None,
+    detail: str | None = None,
+    extra: dict | None = None,
+) -> dict:
     item = {"host": host, "name": name, "action": action}
     if target is not None:
         item["target"] = str(target)
     if detail:
         item["detail"] = detail
+    if extra:
+        item.update(extra)
     return item
 
 
@@ -304,44 +454,80 @@ def main() -> int:
         action="store_true",
         help="copy missing bundled expanded_skills from installed parent packs into ~/.agents/skills",
     )
+    parser.add_argument(
+        "--prune-quarantine",
+        action="store_true",
+        help="prune only stale quarantine backup directories without modifying host symlinks",
+    )
+    parser.add_argument(
+        "--quarantine-keep",
+        type=int,
+        default=1,
+        help="newest quarantine directories to retain when pruning (default: 1; set <0 to disable)",
+    )
+    parser.add_argument(
+        "--quarantine-max-age-days",
+        type=float,
+        default=None,
+        help="also prune quarantine directories older than this many days (beyond --quarantine-keep)",
+    )
     args = parser.parse_args()
 
-    host_ids = [h.strip() for h in args.hosts.split(",") if h.strip()]
-    unknown = [h for h in host_ids if h not in SUPPORTED_HOSTS]
-    if unknown:
-        print("unknown hosts: %s (supported: %s)" % (", ".join(unknown), ", ".join(SUPPORTED_HOSTS)), file=sys.stderr)
-        return 2
-
-    shared = shared_root()
-    if not shared.is_dir():
-        print(f"shared root missing: {shared}", file=sys.stderr)
-        return 3
-    catalog = catalog_names()
-    host_roots = {h: SUPPORTED_HOSTS[h].expanduser() for h in host_ids}
-    if args.prune_shared_links:
-        for h, p in SHARED_ROOT_HOSTS.items():
-            host_roots.setdefault(h, p.expanduser())
-
     plan: list[dict] = []
-    if args.materialize_expanded:
-        plan.extend(materialize_expanded(shared, expanded_entries(), apply=args.apply))
-    for host, root in host_roots.items():
-        if host in host_ids:
-            plan.extend(plan_host(host, root, shared, catalog, args.replace_copies))
-    if args.prune_shared_links:
-        plan.extend(plan_shared_link_prune(shared, {h: SUPPORTED_HOSTS[h] for h in SHARED_ROOT_HOSTS}))
+    shared: Path | None = None
+    host_roots: dict[str, Path] = {}
+
+    if not args.prune_quarantine:
+        host_ids = [h.strip() for h in args.hosts.split(",") if h.strip()]
+        unknown = [h for h in host_ids if h not in SUPPORTED_HOSTS]
+        if unknown:
+            print("unknown hosts: %s (supported: %s)" % (", ".join(unknown), ", ".join(SUPPORTED_HOSTS)), file=sys.stderr)
+            return 2
+
+        shared = shared_root()
+        if not shared.is_dir():
+            print(f"shared root missing: {shared}", file=sys.stderr)
+            return 3
+        catalog = catalog_names()
+        host_roots = {h: SUPPORTED_HOSTS[h].expanduser() for h in host_ids}
+        if args.prune_shared_links:
+            for h, p in SHARED_ROOT_HOSTS.items():
+                host_roots.setdefault(h, p.expanduser())
+
+        extra_slots: dict[str, Path] = {}
+        if args.materialize_expanded:
+            exp_actions, extra_slots = plan_expanded(shared, expanded_entries())
+            plan.extend(exp_actions)
+        for host, root in host_roots.items():
+            if host in host_ids:
+                plan.extend(plan_host(host, root, shared, catalog, args.replace_copies, extra_slots=extra_slots))
+        if args.prune_shared_links:
+            plan.extend(plan_shared_link_prune(shared, {h: SUPPORTED_HOSTS[h] for h in SHARED_ROOT_HOSTS}))
+
+    quarantine_actions = plan_quarantine_prune(args.quarantine_keep, args.quarantine_max_age_days)
+    if not args.apply:
+        plan.extend(quarantine_actions)
+
+    quarantine_root = _allocate_quarantine_root() if args.apply else None
+    results = []
+    if args.apply:
+        for item in plan:
+            outcome = apply_action(item, host_roots, shared=shared, quarantine_root=quarantine_root)
+            results.append({"host": item["host"], "name": item["name"], "action": item["action"], "outcome": outcome})
+        # Recompute quarantine pruning after any replace-copy actions so the current run's backup is kept.
+        post_quarantine_actions = plan_quarantine_prune(args.quarantine_keep, args.quarantine_max_age_days)
+        for item in post_quarantine_actions:
+            outcome = apply_action(item, host_roots, shared=shared, quarantine_root=quarantine_root)
+            plan.append(item)
+            results.append({"host": item["host"], "name": item["name"], "action": item["action"], "outcome": outcome})
+
     tally: dict[str, int] = {}
     for item in plan:
         tally[item["action"]] = tally.get(item["action"], 0) + 1
-    report = {"shared_root": str(shared), "dry_run": not args.apply, "tally": tally, "actions": plan}
+    report: dict = {"dry_run": not args.apply, "tally": tally, "actions": plan}
+    if shared is not None:
+        report["shared_root"] = str(shared)
     if args.apply:
-        results = []
-        for item in plan:
-            if item["action"] == "materialize-expanded":
-                outcome = "materialized"
-            else:
-                outcome = apply_action(item, host_roots)
-            results.append({"host": item["host"], "name": item["name"], "action": item["action"], "outcome": outcome})
         report["results"] = results
     print(json.dumps(report, indent=2, ensure_ascii=False))
     return 0

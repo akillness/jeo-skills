@@ -276,8 +276,9 @@ function projectCatalogOverride(override) {
 }
 function homes() {
   const home = homedir();
-  const jev = join(home, '.agents', 'jev');
-  return { home, jev, profiles: join(jev, 'profiles'), legacy: join(jev, '.env'), mapping: join(jev, 'agents.json') };
+  const agents = join(home, '.agents');
+  const jev = join(agents, 'jev');
+  return { home, agents, jev, profiles: join(jev, 'profiles'), legacy: join(jev, '.env'), mapping: join(jev, 'agents.json') };
 }
 
 function parseEnv(text) {
@@ -1270,6 +1271,68 @@ function extractAssistSections(body, maxChars = 2400) {
   return combined.length >= 80 ? combined.slice(0, maxChars) : clean.slice(0, Math.min(1800, maxChars)).trim();
 }
 
+export function stripWrapperEchoes(promptText) {
+  if (typeof promptText !== 'string' || !promptText) return '';
+  let text = promptText;
+  // Remove echoed Jev advisory/assist wrapper blocks and host expansion banners before routing
+  text = text.replace(/\[IMPORTANT:\s*The user has invoked the "[a-z0-9][a-z0-9._-]*" skill[^\]]*\]/gi, ' ');
+  text = text.replace(/^Jev selected skill instructions\.[^\n]*$/gim, ' ');
+  text = text.replace(/^\[Jev route-(?:skills|model)\][^\n]*$/gim, ' ');
+  text = text.replace(/(?:^|\n)Deferred skill candidates \([^\n]*\):(?:\n-\s+[^\n]*)+/gi, '\n');
+  text = text.replace(/(?:^|\n)Load SKILL\.toon\/SKILL\.md on demand:(?:\n-\s+[^\n]*)+/gi, '\n');
+  text = text.replace(/(?:^|\n)### Skill:\s*[a-z0-9][a-z0-9._-]*[\s\S]*?(?=\n#{1,2}\s|\n\n[^\n#]|(?![\s\S]))/gi, '\n');
+  text = text.replace(/(?:^|\n)OpenSpace skill routing:[\s\S]*?(?:otherwise ignore this note\.(?:\n|$)|(?![\s\S]))/gi, '\n');
+  return text.replace(/\s+/g, ' ').trim();
+}
+
+function sessionRouteHistoryPath(profile, agent, sessionScope) {
+  const key = createHash('sha256').update(JSON.stringify(['route-history', profile, agent, sessionScope || `default-${agent}`])).digest('hex');
+  return join(homes().jev, 'cache', `streak-${key}.json`);
+}
+
+function checkSessionRouteStreak(profile, agent, sessionScope, prompt, routedTopK) {
+  try {
+    const path = sessionRouteHistoryPath(profile, agent, sessionScope);
+    const promptHash = createHash('sha256').update(String(prompt || '').trim()).digest('hex').slice(0, 16);
+    let history = [];
+    if (existsSync(path)) {
+      try {
+        const parsed = JSON.parse(readFileSync(path, 'utf8'));
+        if (Array.isArray(parsed)) history = parsed.slice(-5);
+      } catch {}
+    }
+    const lowerPrompt = String(prompt || '').toLowerCase();
+    const routedNames = (Array.isArray(routedTopK) ? routedTopK : []).map(x => x?.name).filter(Boolean);
+    const suppressed = new Set();
+    let maxStreak = 0;
+
+    for (const item of Array.isArray(routedTopK) ? routedTopK : []) {
+      const name = item?.name;
+      if (!name) continue;
+      let streak = 0;
+      for (let i = history.length - 1; i >= 0; i--) {
+        const prev = history[i];
+        if (prev.promptHash === promptHash) continue; // exact repeated prompt does not count as loop across unrelated turns
+        if (Array.isArray(prev.routed) && prev.routed.includes(name)) streak++;
+        else break;
+      }
+      if (streak > maxStreak) maxStreak = streak;
+      const explicitlyNamed = lowerPrompt.includes(name.toLowerCase());
+      const score = typeof item?.score === 'number' ? item.score : 1;
+      if (streak >= 3 && !explicitlyNamed && score < 0.78) {
+        suppressed.add(name.toLowerCase());
+      }
+    }
+
+    const updated = [...history, { promptHash, routed: routedNames, at: Date.now() }].slice(-5);
+    ensureParent(path);
+    atomicWrite(path, JSON.stringify(updated));
+    return { suppressed, repeatedSkillStreak: maxStreak };
+  } catch {
+    return { suppressed: new Set(), repeatedSkillStreak: 0 };
+  }
+}
+
 function extractHostInvokedSkills(promptText) {
   const names = new Set();
   if (typeof promptText !== 'string' || !promptText) return names;
@@ -1305,9 +1368,11 @@ function selectedSkillContext(routed, preloaded = null, skipNames = null, opts =
       const item = preloaded.meta.byName[name];
       if (item) skillsByName.set(name, item);
     }
-  } else if (Array.isArray(catalog.skills)) {
-    for (let i = 0; i < catalog.skills.length; i++) {
-      const item = catalog.skills[i];
+  }
+  for (const list of [catalog.skills, catalog.expanded_skills]) {
+    if (!Array.isArray(list)) continue;
+    for (let i = 0; i < list.length; i++) {
+      const item = list[i];
       if (item && wanted.has(item.name) && !skillsByName.has(item.name)) {
         skillsByName.set(item.name, item);
         if (skillsByName.size === wanted.size) break;
@@ -1322,11 +1387,15 @@ function selectedSkillContext(routed, preloaded = null, skipNames = null, opts =
   for (let idx = 0; idx < picks.length; idx++) {
     const selected = picks[idx];
     const skill = skillsByName.get(selected?.name);
-    if (!skill || skill.path !== `${skill.name}/SKILL.md`) continue;
+    if (!skill) continue;
+    const relSkillPath = String(skill.path || `${skill.name}/SKILL.md`).replace(/\\/g, '/');
+    const relSourcePath = typeof skill.source_path === 'string' ? skill.source_path.replace(/\\/g, '/') : null;
+    const candidateRel = existsSync(join(root, relSkillPath)) ? relSkillPath : (relSourcePath || relSkillPath);
+    if (!candidateRel || candidateRel.startsWith('..') || isAbsolute(candidateRel)) continue;
     try {
-      const path = realpathSync(join(root, skill.path));
+      const path = realpathSync(join(root, candidateRel));
       const info = lstatSync(path);
-      if (!within(root, path) || !info.isFile() || info.size > 65_536) continue;
+      if (!within(root, path) || basename(path) !== 'SKILL.md' || !info.isFile() || info.size > 65_536) continue;
       let toonPath = null;
       let toonBody = null;
       try {
@@ -1867,6 +1936,7 @@ async function hook(flags, suppliedEvent, options = {}) {
       : typeof event.lastUserInput === 'string'
         ? event.lastUserInput
         : '';
+  const cleanPrompt = stripWrapperEchoes(prompt);
 
   if (!options.skipSaveTask && revMode !== 'off' && prompt) {
     const exactPath = sessionTaskPath(event, ctx.profile);
@@ -1878,9 +1948,10 @@ async function hook(flags, suppliedEvent, options = {}) {
   let advice = 'Jev advisory context unavailable.';
   let runtime;
   const preferredCatalog = explicitEnvCatalog || projectCatalogOverride(ctx.projectOverride) || join(homes().jev, 'skills.json');
+  const routingIndexPath = process.env.JEV_ROUTING_INDEX_PATH || join(homes().jev, 'routing-index.v1.json');
   const promptCacheTtlMs = ttlMsSetting(ctx.state.values.JEV_PROMPT_CACHE_TTL_MS, DEFAULT_PROMPT_CACHE_TTL_MS);
   const promptSessionScope = sessionScopeFor(event, ctx.agent);
-  const promptCacheFile = prompt && promptCacheTtlMs > 0 && promptSessionScope !== null
+  const promptCacheFile = cleanPrompt && promptCacheTtlMs > 0 && promptSessionScope !== null
     ? ttlCachePath('route-v1', [
         ctx.profile,
         ctx.agent,
@@ -1896,9 +1967,26 @@ async function hook(flags, suppliedEvent, options = {}) {
         fileMtimeMs(preferredCatalog),
         fileMtimeMs(profilePath(ctx.profile)),
         fileMtimeMs(join(HERE, 'jev-harness.mjs')),
-        prompt,
+        fileMtimeMs(join(HERE, 'routing-engine.mjs')),
+        fileMtimeMs(routingIndexPath),
+        cleanPrompt,
       ])
     : null;
+  if (!cleanPrompt) {
+    advice = `Jev advisory only (profile ${ctx.profile}): empty or non-actionable prompt; skill routing skipped.`;
+    recordWorkflowEvent('jev-route', {
+      agent: ctx.agent,
+      profile: ctx.profile,
+      customProject: Boolean(ctx.projectOverride?.custom),
+      workflow_order: ctx.projectOverride?.order || null,
+      project: ctx.projectOverride?.projectRoot || null,
+      routed: [],
+      injected: [],
+      strategy: null,
+      outcome: 'abstained',
+      duration_ms: Date.now() - hookStart,
+    });
+  } else {
   const cachedRoute = readTtlCache(promptCacheFile, promptCacheTtlMs);
   if (cachedRoute) {
     advice = cachedRoute.advice;
@@ -1924,16 +2012,20 @@ async function hook(flags, suppliedEvent, options = {}) {
       typeof harness.getCachedCatalogMeta === 'function'
         ? harness.getCachedCatalogMeta(preferredCatalog).catch(() => null)
         : null,
-      harness.routeSkills(prompt || 'Review the current task', { topK: 10 }),
-      ctx.state.values.JEV_MODEL_ROUTING === 'auto' && prompt && typeof harness.routeModel === 'function'
-        ? harness.routeModel(prompt).catch(() => null)
+      harness.routeSkills(cleanPrompt, { topK: 10 }),
+      ctx.state.values.JEV_MODEL_ROUTING === 'auto' && cleanPrompt && typeof harness.routeModel === 'function'
+        ? harness.routeModel(cleanPrompt).catch(() => null)
         : null,
     ]);
     const hostInvokedSkills = extractHostInvokedSkills(prompt);
+    const streakInfo = mode === 'assist'
+      ? checkSessionRouteStreak(ctx.profile, ctx.agent, promptSessionScope, cleanPrompt, routed?.topK)
+      : { suppressed: new Set(), repeatedSkillStreak: 0 };
+    const skipNames = new Set([...hostInvokedSkills, ...streakInfo.suppressed]);
     let selected = { context: '', injected: [] };
     let routedNames = [];
     try {
-      if (mode === 'assist') selected = selectedSkillContext(routed, preloadedCatalog, hostInvokedSkills);
+      if (mode === 'assist') selected = selectedSkillContext(routed, preloadedCatalog, skipNames);
     } finally {
       routedNames = (routed?.topK || []).map(item => item?.name);
       recordSkillUsage({
@@ -1952,6 +2044,7 @@ async function hook(flags, suppliedEvent, options = {}) {
         routed: routedNames.slice(0, 10),
         injected: selected.injected,
         strategy: routed?.selection?.strategy || null,
+        ...(streakInfo.repeatedSkillStreak >= 2 ? { repeated_skill_streak: streakInfo.repeatedSkillStreak } : {}),
         duration_ms: Date.now() - hookStart,
       });
     }
@@ -2023,6 +2116,7 @@ async function hook(flags, suppliedEvent, options = {}) {
       }
     } catch { /* best-effort openspace fallback */ }
     advice = `Jev advisory only (profile ${ctx.profile}): routing unavailable (${classifyRoutingError(error)}).${osFallbackText} This does not change host permissions or the host model.`;
+  }
   }
   const combinedContext = [advice, runtime?.skillContext].filter(Boolean).join('\n\n');
   if (ctx.agent === 'claude') {
@@ -2441,6 +2535,7 @@ function extractPrePromptText(event) {
 }
 
 async function jeoPrePrompt(flags, { localOnly = false } = {}) {
+  const hookStart = Date.now();
   try {
     const explicitEnvCatalog = process.env.JEV_CATALOG_PATH;
     let ctx = resolveHookContext(flags);
@@ -2458,10 +2553,11 @@ async function jeoPrePrompt(flags, { localOnly = false } = {}) {
       if (!ctx.profile || !ctx.state.present || !ctx.state.enabled || ctx.state.invalidEnabled) return { exitCode: 0 };
     }
     const targetAgent = ctx.agent || 'jeo';
-    const prompt = extractPrePromptText(event);
-    if (prompt) {
+    const rawPrompt = extractPrePromptText(event);
+    const prompt = stripWrapperEchoes(rawPrompt);
+    if (rawPrompt) {
       const fallbackPath = fallbackSessionTaskPath(event, ctx.profile, targetAgent);
-      if (fallbackPath) saveSessionTask(fallbackPath, prompt);
+      if (fallbackPath) saveSessionTask(fallbackPath, rawPrompt);
     }
     let mode = 'off';
     try { mode = runtimeMode(ctx); } catch { /* unsupported runtime mode disables skill routing only */ }
@@ -2470,6 +2566,7 @@ async function jeoPrePrompt(flags, { localOnly = false } = {}) {
     const wantModelRoute = !localOnly && ctx.state.values.JEV_MODEL_ROUTING === 'auto';
     if (prompt && (wantSkillRoute || wantModelRoute)) {
       const preferredCatalog = explicitEnvCatalog || projectCatalogOverride(ctx.projectOverride) || join(homes().jev, 'skills.json');
+      const routingIndexPath = process.env.JEV_ROUTING_INDEX_PATH || join(homes().jev, 'routing-index.v1.json');
       const promptCacheTtlMs = ttlMsSetting(ctx.state.values.JEV_PROMPT_CACHE_TTL_MS, DEFAULT_PROMPT_CACHE_TTL_MS);
       const cacheFile = promptCacheTtlMs > 0
         ? ttlCachePath(`${targetAgent}-preprompt-v4`, [
@@ -2483,7 +2580,7 @@ async function jeoPrePrompt(flags, { localOnly = false } = {}) {
             fileMtimeMs(profilePath(ctx.profile)),
             fileMtimeMs(join(HERE, 'jev-harness.mjs')),
             fileMtimeMs(join(HERE, 'routing-engine.mjs')),
-            fileMtimeMs(join(HERE, 'routing-index.v1.json')),
+            fileMtimeMs(routingIndexPath),
             prompt,
           ])
         : null;
@@ -2495,7 +2592,8 @@ async function jeoPrePrompt(flags, { localOnly = false } = {}) {
         return { exitCode: 0 };
       }
       process.env.JEV_PROFILE = ctx.profile;
-      process.env.JEV_SESSION_ID = String(sessionScopeFor(event, targetAgent) || ctx.profile || targetAgent).slice(0, 128);
+      const scopeId = sessionScopeFor(event, targetAgent);
+      process.env.JEV_SESSION_ID = String(scopeId || ctx.profile || targetAgent).slice(0, 128);
       if (!explicitEnvCatalog) process.env.JEV_CATALOG_PATH = preferredCatalog;
       const harness = await import('./jev-harness.mjs');
       const [preloadedCatalog, routed, mr] = await Promise.all([
@@ -2506,9 +2604,12 @@ async function jeoPrePrompt(flags, { localOnly = false } = {}) {
         wantModelRoute && typeof harness.routeModel === 'function' ? harness.routeModel(prompt).catch(() => null) : null,
       ]);
       const lines = [];
+      let routedNames = [];
+      let injectedNames = [];
+      let streakInfo = { suppressed: new Set(), repeatedSkillStreak: 0 };
       if (routed?.topK?.length) {
         const validPicks = routed.topK.filter(item => SKILL_ID.test(item?.name || ''));
-        const routedNames = validPicks.map(item => item.name);
+        routedNames = validPicks.map(item => item.name);
         if (routedNames.length) {
           lines.push(`[Jev route-skills] (${mode}) suggested skills: ${routedNames.join(', ')}`);
           const hasDeferredMeta = validPicks.some(item => item.reason || item.toonPath || item.score !== undefined);
@@ -2516,19 +2617,44 @@ async function jeoPrePrompt(flags, { localOnly = false } = {}) {
             lines.push(harness.formatDeferredAdvisoryContext(validPicks, { header: 'Load SKILL.toon/SKILL.md on demand:' }));
           }
         }
+        streakInfo = mode === 'assist'
+          ? checkSessionRouteStreak(ctx.profile, targetAgent, scopeId, prompt, validPicks)
+          : { suppressed: new Set(), repeatedSkillStreak: 0 };
+        const skipNames = new Set([...extractHostInvokedSkills(rawPrompt), ...streakInfo.suppressed]);
         let selected = { context: '', injected: [] };
         try {
-          if (mode === 'assist') selected = selectedSkillContext(routed, preloadedCatalog, extractHostInvokedSkills(prompt), { maxSkills: 2, maxBytes: 16_384 });
+          if (mode === 'assist') selected = selectedSkillContext(routed, preloadedCatalog, skipNames, { maxSkills: 2, maxBytes: 16_384 });
         } catch {}
+        injectedNames = selected.injected;
         if (selected.context) lines.push(selected.context);
         try {
           recordSkillUsage({ agent: targetAgent, profile: ctx.profile, routed: routedNames, injected: selected.injected, backend: routed?.backend });
         } catch {}
       }
+      if (wantSkillRoute && routed) {
+        try {
+          recordWorkflowEvent('jev-route', {
+            agent: targetAgent,
+            profile: ctx.profile,
+            customProject: Boolean(ctx.projectOverride?.custom),
+            workflow_order: ctx.projectOverride?.order || null,
+            project: ctx.projectOverride?.projectRoot || null,
+            routed: routedNames.slice(0, 10),
+            injected: injectedNames,
+            strategy: routed?.selection?.strategy || null,
+            outcome: routed.topK?.length ? 'ok' : (routed.abstained ? 'abstained' : 'empty'),
+            ...(streakInfo.repeatedSkillStreak >= 2 ? { repeated_skill_streak: streakInfo.repeatedSkillStreak } : {}),
+            duration_ms: Date.now() - hookStart,
+          });
+        } catch {}
+      }
       if (mr?.chosen) lines.push(`[Jev route-model] suggested tier: ${mr.chosen}`);
       const message = lines.join('\n');
       const abstained = Boolean(wantSkillRoute && routed && !routed.topK?.length && routed.abstained);
-      writeTtlCache(cacheFile, { message, abstained });
+      const routeErrored = Boolean(wantSkillRoute && routed === null);
+      if (!routeErrored) {
+        writeTtlCache(cacheFile, { message, abstained });
+      }
       if (message) return { exitCode: 0, message };
       if (emitAbstain && abstained) return { exitCode: 0, message: '__JEV_ABSTAINED__' };
       return { exitCode: 0 };

@@ -698,11 +698,11 @@ def _render_tool_flow_rule(paths: dict[str, Path]) -> str:
         '- Discovery: `semble search "<query>" <path>` FIRST; expand with `semble find-related <file> <line> <path>`. No grep+read of whole files for discovery.\n'
         "- Exact match / all other shell: normal commands; the rtk shell hook compresses output (`rtk git status`, `rtk grep`, `rtk read`, `rtk test`, `rtk lint`).\n\n"
         "## Durable Structure (graphify)\n"
-        "- Read `graphify-out/GRAPH_REPORT.md` (then `graph.html`, `graph.json`) BEFORE rebuilding; refresh via `ctx refresh` or `graphify update .`.\n\n"
+        "- Global vault only (`<wikiVault>/graphify-out/GRAPH_REPORT.md`): read `GRAPH_REPORT.md` (then `graph.html`, `graph.json`) BEFORE rebuilding; refresh via `ctx refresh` or `graphify update <wikiVault>`. Do not build per-repo `graphify-out/` unless explicitly requested.\n\n"
         "## Knowledge Pipeline (llm-wiki — Config-Driven Global Vault)\n"
         f"- Context config SSOT: `{paths['context_config']}` (canonical wiki vault: `{wiki_vault}`, override via `$LLM_WIKI_VAULT` / `$CTX_VAULT`).\n"
         "- On follow-up or knowledge queries, read `<wikiVault>/index.md` FIRST, then `<wikiVault>/wiki/` pages; file durable findings into `<wikiVault>/wiki/queries/` or `<wikiVault>/wiki/reports/`. `<wikiVault>/raw/` is immutable source-of-truth.\n"
-        f"- Lifecycle tool: `{paths['ctx_shim']}` (`ctx status`, `ctx refresh`, `ctx doctor`).\n\n"
+        f"- Lifecycle tool: `{paths['ctx_shim']}` (`ctx status --check-wiring`, `ctx refresh`).\n\n"
         "## Desktop Persistence (obsidian)\n"
         '- Persist/hand off via the official obsidian CLI/URI (`obsidian vault="<Vault>" read path="..."`), deterministic `vault=` + `path=`.\n'
         f"{TOOL_FLOW_END}\n"
@@ -1369,7 +1369,7 @@ def _sync_claude(
             hooks = dict(hooks)
             ingest_cmd = f'python3 {shlex.quote(str(paths["hooks_dir"] / "ingest-prompt.py"))}'
             ctx_shim_q = shlex.quote(str(paths["ctx_shim"]))
-            ctx_refresh_cmd = f'{ctx_shim_q} refresh --scope all || true'
+            ctx_refresh_cmd = f'{ctx_shim_q} refresh --scope mex || true'
             ctx_refresh_bg = f'nohup {ctx_shim_q} refresh --scope all >/dev/null 2>&1 &'
             sb_compact_cmd = f'/bin/sh {shlex.quote(str(paths["hooks_dir"] / "ctx-hook.sh"))} second-brain-compact'
 

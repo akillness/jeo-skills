@@ -15,49 +15,43 @@ edges:
 # Broad inventory: ground only claims embodied by a small number of symbols.
 # Entry shape: { node: "function:<tier-1-id>", fingerprint: "mh2:64:<base64url>" }
 grounds_to: []
-last_updated: [YYYY-MM-DD]
+last_updated: 2026-12-09
+mex:
+  id: mx_01M9DPYH3KVWHMHDBKXD60YZ82
+  type: architecture
+  status: promoted
+  revision: 3
+  title: stack
+  relations:
+    - type: related_to
+      target: mx_01M9DPYGNXQNYNZ6ZYWQ8ZE40W
+      note: when the reasoning behind a tech choice is needed
+    - type: related_to
+      target: mx_01M9DPYGG9K4JSZ0SSC285F7V7
+      note: when understanding how to use a technology in this codebase
 ---
 
 # Stack
 
-<!-- Keep grounding sparse here. For a concrete wrapper or adapter mention, use:
-```markdown
-[`someFunction()`](mex://function:<tier-1-id>)
-```
--->
-
 ## Core Technologies
-<!-- List the primary language, framework, and runtime.
-     For each: version if it matters, any important configuration.
-     Minimum 3 items. If you cannot find 3, write "[TO DETERMINE]".
-     Length: 3-7 items.
-     Example:
-     - **Python 3.11** — primary language
-     - **FastAPI** — web framework, async by default
-     - **PostgreSQL 15** — primary database -->
+- Python 3.11+ drives catalog validators, the router CLI, workspace setup automation, the `ctx` lifecycle package, and unittest harnesses.
+- Node.js 22.13+ runs Jev prompt-time skill routing modules, routing-index generation, and `node --test` suites.
+- POSIX shell scripts and macOS launchd agents manage incremental host synchronization and local inference daemon supervision.
 
-## Key Libraries
-<!-- Libraries that are central to how this project works.
-     Only include libraries where the agent needs to know: we use THIS, not the alternative.
-     Include the reason over alternatives where it matters.
-     Minimum 3 items. If you cannot find 3, write "[TO DETERMINE]".
-     Length: 3-10 items.
-     Example:
-     - **SQLAlchemy** (not raw psycopg2) — ORM for all database access
-     - **Pydantic v2** — data validation and serialisation, used everywhere
-     - **pytest** (not unittest) — all tests use pytest style -->
+## Key Libraries & Tools
+No external package manifest is required at the repo root; runtime dependencies come from the Python standard library, Node built-ins, and globally provisioned user tools:
+- Deterministic code graph and living Markdown wiki managed locally under `.mex/` via the installed mex CLI (`0.8.5+`).
+- Workspace vector/lexical code search managed under `.zvec-grep/` with the local potion-code embedding model.
+- Global wiki vault community graph maintained under the user's shared wiki vault via Graphify.
+- Local loopback inference servers (`:18017`, `:8017`, `:18018`, `:18019`) backing Jev classification, BGE-M3 embeddings, and cross-encoder reranking.
+- Shared symbol index (`.jeo/db/jeo.db`) delegated by `scripts/jeox.py` to the sibling `jeo-code` toolchain.
 
 ## What We Deliberately Do NOT Use
-<!-- Technologies or patterns explicitly avoided in this project, and why.
-     This prevents the agent from introducing unwanted dependencies.
-     Minimum 2 items. If you cannot find 2, write "[TO DETERMINE]".
-     Length: 2-5 items.
-     Example:
-     - No ORM for raw analytics queries — use psycopg2 directly for performance
-     - No Redux — state management is local, context API only
-     - No class components — hooks only -->
+- Hardcoded per-skill routing branches or manual domain glossaries: Jev routing uses corpus-IDF BM25, CSLS embeddings, reranker logits, OpenSpace priors, and 5-turn anti-repetition penalties.
+- Per-host copied skill trees once symlinked: host directories symlink individual skill folders into `~/.agents/skills` cleanly without duplicating packages.
+- Unbounded global vault rebuilds on repo pushes: git pre-push checkpoints scope to `mex`, while global vault/graphify refreshes honor a 600s cooldown.
 
 ## Version Constraints
-<!-- Only fill this if there are important version-specific things to know.
-     Leave empty if there are no meaningful version constraints.
-     Example: "We are on React 17, not 18 — concurrent features are not available." -->
+- Python >= 3.11 (`tomllib` stdlib required by host MCP setup and regression suites).
+- Node.js >= 22.5 (required by ESM `jev/*.mjs` and mex graph tooling).
+- Local `zvec-grep` (`0.2.2`) pinned to the `local/potion-code-16m-v2` embedding model.

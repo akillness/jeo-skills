@@ -1,14 +1,20 @@
 ---
 name: skills-upgrade-refresh
 description: Reinstall/refresh installed jeo-skills catalog safely on hosts that are symlinked to the shared root.
-last_updated: 2026-11-06
+last_updated: 2026-12-09
+mex:
+  id: mx_01M9DPYH8R6TAK7FN8B1P3V8YR
+  type: pattern
+  status: promoted
+  revision: 1
+  title: skills-upgrade-refresh
 ---
 
 # Skills upgrade / refresh (symlinked hosts)
 
 ## Reinstall/refresh installed jeo-skills catalog safely on hosts that are symlinked to the shared root.
 
-Default host set (2026-11): `claude,pi,gjc,antigravity,cursor,aside-user` — overridable via `--hosts` or `SKILLS_UPGRADE_HOSTS`. `opencode-config` stays opt-in: opencode already serves the shared root via `OPENSPACE_HOST_SKILL_DIRS`, so default links there would double-list skills.
+Default host set: `claude,pi,gjc,antigravity,cursor,aside-user` — overridable via `--hosts` or `SKILLS_UPGRADE_HOSTS`. `opencode-config` stays opt-in: opencode already serves the shared root via `OPENSPACE_HOST_SKILL_DIRS`, so default links there would double-list skills.
 
 Scheduling: launchd job `com.jeo-skills.skills-upgrade` (`~/Library/LaunchAgents/`, from `scripts/com.jeo-skills.skills-upgrade.plist`) runs the script weekly Monday 09:30; logs in `~/.local/state/jeo-skill/upgrade.log[.err]`. The script self-adds the newest nvm node bin to PATH so cron/headless runs can still find `npx`.
 
@@ -17,7 +23,8 @@ When: user asks to 최신화/refresh/update installed skills, or after committin
 ## Do
 
 ```sh
-bash scripts/skills-upgrade.sh          # full: pull → doctor → refresh → prune → reconcile → verify
+bash scripts/skills-upgrade.sh          # incremental: pull → doctor → sync → prune → link → verify
+bash scripts/skills-upgrade.sh --force    # full reinstall overwrite into shared root
 bash scripts/skills-upgrade.sh --dry-run
 python3 scripts/refresh-host-links.py   # examine link plan without touching
 ```
@@ -25,10 +32,10 @@ python3 scripts/refresh-host-links.py   # examine link plan without touching
 ## Steps
 1. `git pull --ff-only` the trusted checkout; stop if it fails.
 2. `jeo-skill doctor` — verify the refreshed local catalog.
-3. Refresh the shared root only: `jeo-skill install --all --global --yes`. This overwrites `~/.agents/skills` wholesale with the latest.
-4. `jeo-skill prune-retired --global` — remove retired catalog copies; exactly the legacy-dedupe cleanup that has been user-approved.
-5. `scripts/refresh-host-links.py --apply` — create per-skill links for newly added skills, relink/reconcile hosts, back up any inverted stale links to quaternary quarantine.
-6. Verify: jeo-skill doctor exit 0 + broken-link count 0 across claude/pi/gjc/antigravity host roots.
+3. Incremental shared-root sync (`--force` for full overwrite): copy only changed skill packages by `(size, mtime_ns, sha256)` via `install_support.copy_tree` into `~/.agents/skills`, update `skills.json`/`skills.toon`, and sync `jev/` + BGE/qev plists via `cmp -s` so unchanged timestamps stay intact. Conditionally rebuild `~/.agents/jev/routing-index.v1.json` (preserving `.f32` when `:18018` is offline).
+4. `jeo-skill prune-retired --global` — remove retired catalog copies cleanly via quarantine.
+5. `scripts/refresh-host-links.py --apply --prune-quarantine --quarantine-keep 1` — create/reconcile per-skill host symlinks using one quarantine root per run and retain only the latest quarantine snapshot.
+6. Verify: `jeo-skill doctor`, `jeo` CLI check (when present), and `broken_links=0` across all managed host roots.
 
 ## Steps (NEVER do)
 - **Never re-run per-host copy installers** (`--agent claude-code`, `-a gjc`, `-a antigravity`, pi copy) once hosts are symlinked: the installer deletes destinations (`rmtree`) and deletes through symlink slots, which can delete WHOLE SHARED-ROOT originals. This breaks every other host simultaneously.

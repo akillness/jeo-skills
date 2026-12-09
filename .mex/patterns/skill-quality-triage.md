@@ -9,7 +9,13 @@ edges:
   - target: ../context/decisions.md
     condition: when choosing an operator package versus upstream workflow imports
 grounds_to: []
-last_updated: 2026-11-13
+last_updated: 2026-12-09
+mex:
+  id: mx_01M9DPYH5SYDM5C4PZY2FHJFQP
+  type: pattern
+  status: promoted
+  revision: 1
+  title: skill-quality-triage
 ---
 
 # Static quality review without score chasing

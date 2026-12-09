@@ -446,8 +446,24 @@ class HostContextUnitAndIntegrationTests(unittest.TestCase):
             # Pre-seed stale hook to verify upgrade (not just copy-if-missing)
             (home / ".agents" / "hooks").mkdir(parents=True)
             (home / ".agents" / "hooks" / "ingest-prompt.py").write_text("# stale\n", encoding="utf-8")
+            bin_dir = home / ".stub-bin"
+            bin_dir.mkdir()
+            npx_stub = bin_dir / "npx"
+            npx_stub.write_text(
+                f'#!/bin/sh\n'
+                f'mkdir -p "{home}/.agents/skills"\n'
+                f'rm -rf "{home}/.agents/skills/llm-wiki"\n'
+                f'cp -R "{ROOT}/.agent-skills/llm-wiki" "{home}/.agents/skills/llm-wiki"\n'
+                f'exit 0\n',
+                encoding="utf-8",
+            )
+            npx_stub.chmod(0o755)
+            node_stub = bin_dir / "node"
+            node_stub.write_text('#!/bin/sh\nif [ "$1" = "--version" ]; then echo "v22.20.0"; exit 0; fi\nexec /usr/bin/env node "$@"\n', encoding="utf-8")
+            node_stub.chmod(0o755)
             env = clean_env(
                 home,
+                PATH=f"{bin_dir}:{os.environ.get('PATH', '/usr/bin:/bin')}",
                 LLM_WIKI_VAULT=str(home / "vaults" / "wiki"),
             )
             proc = subprocess.run(

@@ -129,3 +129,9 @@ jobs:
         run: python3 -B scripts/test_coding_agent_ecosystem_skills.py -v
       - name: Rete RDF archive operator offline contracts
         run: python3 -B scripts/test_rete_skill.py -v
+      - name: Additional skill operator and bundle offline contracts
+        run: python3 -B -m unittest scripts/test_100x_engineer_skill.py scripts/test_agentic_attack_detections_skill.py scripts/test_browser_use_skill.py scripts/test_claude_bughunter_skill.py scripts/test_claude_security_and_cost_skills.py scripts/test_codekb_skill.py scripts/test_community_ai_tools_skills.py scripts/test_connectonion_skill.py scripts/test_craft_anything_skill.py scripts/test_emerging_ai_skills.py scripts/test_ephyra_skill.py scripts/test_likec4_skill.py scripts/test_rust_3d_and_blender_skills.py scripts/test_trending_ai_and_infra_operators.py scripts/test_trending_github_ai_skills.py -v
+      - name: Isolated skill preflight contract regressions
+        run: python3 -B -m unittest scripts/test_arnis_preflight.py scripts/test_canyonos_preflight.py scripts/test_elephant_goldfish_preflight.py scripts/test_fastmcp_preflight.py scripts/test_flide_preflight.py scripts/test_gamefactory_3a.py scripts/test_kagent_preflight.py scripts/test_minimind_preflight.py scripts/test_nvidia_skill_evaluator.py scripts/test_pmtiles_preflight.py scripts/test_trulens_preflight.py -v
+      - name: Host context, symlink reconciliation, upgrade script, and zvec event regressions
+        run: python3 -B -m unittest scripts/test_host_context.py scripts/test_refresh_host_links.py scripts/test_skills_upgrade.py scripts/test_zvec_grep_helper.py scripts/test_zvec_host_events.py -v

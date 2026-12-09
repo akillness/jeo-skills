@@ -2,7 +2,7 @@
 name: knowledge-pairings
 description: Bridge entities pairing root knowledge/ documents (queries, work
   checks, concepts) with grounded code symbols.
-last_updated: 2026-11-15
+last_updated: 2026-12-09
 mex:
   id: mx_01M7FQPHNHA86HP5NTVGWB8VDC
   type: component
@@ -17,7 +17,7 @@ mex:
 id: mx_01M7FQPHNFWW3ZREB81TX1Z8T2
 type: fact
 status: promoted
-revision: 1
+revision: 2
 relations:
   - type: refines
     target: mx_01M7FQPHNHA86HP5NTVGWB8VDC
@@ -38,8 +38,8 @@ grounds_to:
     bodyHash: 8ed71491884ee8c1a5028be3f1f2e077eaf41ef4ceb0d3439c3856533b221755
   - file: scripts/setup-workspace.py
     node: function:93d95456cf0d75f38b60320bdd8720a2
-    fingerprint: mh2:64:1QEBFNvHAQgvFgHPYCkANhf9Bo9uyASVSLAAZUJaADeWhQNljRkA82y_AMb_igCr5c4Anhx5ARtj7wBJZz0CKOogBhshzACACPgJhxdSB9st9wRoM5IAy2Z9ABuabAgAH0kAp2fqAvGWwwlkoRgA_X64ABMbaAAZISIA8GJxA9M-pQBDbkcCNcNeAcDhLQd9FIECZrisAKXajQNlL5kI-1eHA-eVegMWoBcFXY9xAVn1TABViK0HszpeA3ZsFwZMA9oIi7egBr1qWgHPVwcC-3IpAnv-dwF4dbwByOq2BC9MDgM68x0CCFq8AMpWpQRfXC8AH2ByAcm9CQAtEfoAsvBNAQhmdW5jdGlvbgQADRPjipE71P3YvEdRX1mnQABEVxCbvCtYqpZItZ96iJWMAGABfPb5xIiekn10bO6w5nMAuicazk4q2gEgC0LncUckpA
-    bodyHash: 9ea87940735c999806e0dfc6d40b1c1614c0f98c189b768710e13c46ae0d39de
+    fingerprint: mh2:64:wQMAiTAnAj3lhQHPYCkANhf9BRD5BwHL0vAAXJC8ADeWhQNljRkA82y_AMb_igCr5c4Anhx5AI6e6QBJZz0Aw7yxAuGmtwBzStIGXfQFANIwLgRoM5IAy2Z9ABuabADEBEEAp2fqAa9qcwLwxawA_X64ABMbaAAZISIAK97ABGmgnQBDbkcAKe9tARTBawcLhdQCZrisAKXajQNlL5kAV0JzAcS_ugB73HoD2mITANiBIQBViK0A8LR8AYMFwgD9iq8A3avkAV4XVQDq91IEYmHlApwALQF4dbwBgi1cBC9MDgL0NyEB_LAGAMpWpQMGFEgBCgpqBAMCmAAtEfoAsvBNAQhmdW5jdGlvbgcADRPjipE71P3YvEdRX1mnQABgAXz2-cSInpJ9dGzusOZzAGUDCTo-4x50hQkBR1bSkl4AahULXGSZXKUz06GEO-ECnwCr3oLezIHfVujh0N6at9TxALonGs5OKtoBIAtC53FHJKQA-wRmMpZXoBl5fDEjNncfjA
+    bodyHash: 2ddde3b3dc7c46c896279007f55bcda4e147deb771a99b5ab98d4f421bef4dcf
 -->
 ## Knowledge Pairing: 2026-11-15 Mex & Zvec Unified Knowledge Architecture
 
@@ -51,7 +51,7 @@ grounds_to:
 id: mx_01M7FQPHP68KX829DND8KAPPC7
 type: fact
 status: promoted
-revision: 1
+revision: 2
 relations:
   - type: refines
     target: mx_01M7FQPHNHA86HP5NTVGWB8VDC
@@ -68,8 +68,8 @@ grounds_to:
     bodyHash: 8ed71491884ee8c1a5028be3f1f2e077eaf41ef4ceb0d3439c3856533b221755
   - file: scripts/setup-workspace.py
     node: function:93d95456cf0d75f38b60320bdd8720a2
-    fingerprint: mh2:64:1QEBFNvHAQgvFgHPYCkANhf9Bo9uyASVSLAAZUJaADeWhQNljRkA82y_AMb_igCr5c4Anhx5ARtj7wBJZz0CKOogBhshzACACPgJhxdSB9st9wRoM5IAy2Z9ABuabAgAH0kAp2fqAvGWwwlkoRgA_X64ABMbaAAZISIA8GJxA9M-pQBDbkcCNcNeAcDhLQd9FIECZrisAKXajQNlL5kI-1eHA-eVegMWoBcFXY9xAVn1TABViK0HszpeA3ZsFwZMA9oIi7egBr1qWgHPVwcC-3IpAnv-dwF4dbwByOq2BC9MDgM68x0CCFq8AMpWpQRfXC8AH2ByAcm9CQAtEfoAsvBNAQhmdW5jdGlvbgQADRPjipE71P3YvEdRX1mnQABEVxCbvCtYqpZItZ96iJWMAGABfPb5xIiekn10bO6w5nMAuicazk4q2gEgC0LncUckpA
-    bodyHash: 9ea87940735c999806e0dfc6d40b1c1614c0f98c189b768710e13c46ae0d39de
+    fingerprint: mh2:64:wQMAiTAnAj3lhQHPYCkANhf9BRD5BwHL0vAAXJC8ADeWhQNljRkA82y_AMb_igCr5c4Anhx5AI6e6QBJZz0Aw7yxAuGmtwBzStIGXfQFANIwLgRoM5IAy2Z9ABuabADEBEEAp2fqAa9qcwLwxawA_X64ABMbaAAZISIAK97ABGmgnQBDbkcAKe9tARTBawcLhdQCZrisAKXajQNlL5kAV0JzAcS_ugB73HoD2mITANiBIQBViK0A8LR8AYMFwgD9iq8A3avkAV4XVQDq91IEYmHlApwALQF4dbwBgi1cBC9MDgL0NyEB_LAGAMpWpQMGFEgBCgpqBAMCmAAtEfoAsvBNAQhmdW5jdGlvbgcADRPjipE71P3YvEdRX1mnQABgAXz2-cSInpJ9dGzusOZzAGUDCTo-4x50hQkBR1bSkl4AahULXGSZXKUz06GEO-ECnwCr3oLezIHfVujh0N6at9TxALonGs5OKtoBIAtC53FHJKQA-wRmMpZXoBl5fDEjNncfjA
+    bodyHash: 2ddde3b3dc7c46c896279007f55bcda4e147deb771a99b5ab98d4f421bef4dcf
 -->
 ## Knowledge Pairing: Repo Knowledge Wiki Rollout (Active Work)
 

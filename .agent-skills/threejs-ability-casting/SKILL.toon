@@ -2,15 +2,15 @@ N:threejs-ability-casting
 D:League of Legends style linear skillshot ability casting VFX sandbox implemented with pure GLSL shaders in Three.js without external textures.
 G:threejs-ability-casting game motion-vfx threejs glsl shaders skillshot vfx ability-casting
 U[4]:
-  Thickness tint — a facet seen head-on has the longest path through the crystal, so it
-  Internal fracture — ridged noise sampled in world space, so the crack planes stay a fixed
-  Feather frost and rime — fbm sampled in local space (0..1 up the crystal), so the milky
-  Glint — a hard-thresholded high-frequency field scrolling in world space, biased toward
+  Pure-GLSL Three.js skillshot VFX sandbox with 6 abilities (line casts Q/E/R/F, far casts V/X)
+  Live-edit 938 parameters via src/config/settings.js even while simulation is paused (P)
+  Build procedural SDF aim indicators, instanced crystals/ribbons/tubes, and GPU ring-buffer particles
+  Extend with new line or CastShape.ZONE far-cast abilities using the Ability base class
 S[5]{n,action}:
-  1,Elemental Sandbox
-  2,Quick start
-  3,Assets
-  4,Controls
-  5,Project layout
+  1,Inspect src/config/settings.js and ELEMENTS/ELEMENT_META for ability parameters
+  2,Run npm install && npm run dev to preview casts (Q/E/R/F/V/X) and open editor (G)
+  3,Subclass Ability (createShaders; createParticles; onTravel; onImpact; onFade)
+  4,Register in AbilityManager.js; ui/Editor.js; ui/glyphs.js; input/InputManager.js
+  5,Resolve all dimensions live from settings in update() without caching units at spawn
 R[1]:
-  Follow repository conventions and verify changes
+  Store only unitless fractions; seeds; and timestamps in spawn records so edit-while-paused stays live

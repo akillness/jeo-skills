@@ -45,9 +45,34 @@ For `marketing_studio_video`, the API accepts:
 
 ## URL-driven Click-to-Ad shortcut
 
-For `marketing_studio_video` driven by a product URL (no manual product create / fetch), the MCP-side flow is:
+For `marketing_studio_video` driven by a product URL (no manual product create / fetch):
 
-1. Call `higgsfield marketing-studio products fetch --url <url> --wait` (or use `show_marketing_studio` widget action `fetch`).
-2. Call `higgsfield generate create marketing_studio_video --url <same url>` — the backend looks up / reuses the entity and submits.
+```bash
+# 1. Trigger fetch (returns the product id; polls until import done)
+higgsfield marketing-studio products fetch --url https://shop.example.com/sneakers --wait
+
+# 2. Generate the marketing video against the same URL — backend reuses the entity
+higgsfield generate create marketing_studio_video \
+  --url https://shop.example.com/sneakers \
+  --mode ugc \
+  --duration 15 \
+  --aspect_ratio 9:16 \
+  --wait
+```
 
 Repeated fetches for the same URL dedupe — the backend reuses any existing non-failed entity.
+
+## Agent UX & CLI notes
+
+- **One question per phase.** Do not ask product, avatar, and mode upfront in a single batch.
+- **JSON array flags:** `product_ids` and `avatars` are JSON arrays; pass them via `@/path/to/file.json` (never pass a bare UUID to `--product_ids`).
+- **Audio & timeout:** `--generate-audio true` is supported on `marketing_studio_video` (unlike `seedance_2_0`). Bump `--wait-timeout 30m` for longer ad runs.
+- **Marketing image generation:** Use `marketing_studio_image` with `--prompt`, `--aspect_ratio`, `--resolution`, and `--wait` (do not pass `--hook_id` or `--setting_id`, which are video-only).
+
+```bash
+higgsfield generate create marketing_studio_image \
+  --prompt "..." \
+  --aspect_ratio 1:1 \
+  --resolution 2k \
+  --wait
+```

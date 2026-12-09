@@ -454,12 +454,12 @@ def run_graphify(args: List[str], vault: Path, ctx: Optional[Context] = None) ->
     return cp
 
 
-def scan_manifest_paths(out: Path, fresh_after: Optional[float] = None) -> Optional[Set[Path]]:
+def scan_manifest_paths(out: Path, fresh_after: Optional[float] = None, vault: Optional[Path] = None) -> Optional[Set[Path]]:
     """Absolute paths graphify detected in its last scan (graphify-out/manifest.json keys).
 
-    `save_manifest` (detect.py) writes abs-path -> {mtime, ast_hash, semantic_hash} after every
-    update and prunes entries whose file vanished. Returns None when the manifest is missing,
-    unreadable, or older than `fresh_after` (epoch) — callers must then skip the scan-set test.
+    `save_manifest` (detect.py) writes vault-relative or abs-path -> {mtime, ast_hash, semantic_hash}
+    after every update and prunes entries whose file vanished. Returns None when the manifest is
+    missing, unreadable, or older than `fresh_after` (epoch) — callers must then skip the scan-set test.
     """
     mp = out / "manifest.json"
     try:
@@ -470,12 +470,16 @@ def scan_manifest_paths(out: Path, fresh_after: Optional[float] = None) -> Optio
         return None
     if not isinstance(data, dict) or not data:
         return None
+    base = vault if vault is not None else out.parent
     paths: Set[Path] = set()
     for k in data:
+        p = Path(k)
+        if not p.is_absolute():
+            p = base / p
         try:
-            paths.add(Path(k).resolve())
+            paths.add(p.resolve())
         except OSError:
-            paths.add(Path(k))
+            paths.add(p)
     return paths
 
 
@@ -568,11 +572,27 @@ def reconcile(ctx: Context, *, cluster: bool = True) -> dict:
     gp = graph_path(ctx)
     pre_nodes = None
     pre_protected: Set[str] = set()
+    pre_protected_nodes: List[dict] = []
+    pre_protected_edges: List[dict] = []
+    before_dead_ids: Set[str] = set()
+    before_live_nodes: List[dict] = []
     if gp.is_file():
         try:
             before_graph = load_graph(gp)
             pre_nodes = len(before_graph.get("nodes", []))
             pre_protected = protected_ids_in(before_graph, out)
+            before_split = classify_nodes(before_graph, vault, extra_protected=pre_protected)
+            before_dead_ids = {str(n["id"]) for n in before_split["dead"]}
+            before_live_nodes = before_split["live"]
+            if pre_protected:
+                pre_protected_nodes = [
+                    n for n in before_graph.get("nodes", []) if str(n.get("id")) in pre_protected
+                ]
+                pre_protected_edges = [
+                    e
+                    for e in before_graph.get(edge_key(before_graph), [])
+                    if str(e.get("source")) in pre_protected or str(e.get("target")) in pre_protected
+                ]
         except (OSError, ValueError):
             pre_nodes = None
     t0 = time.time()
@@ -580,8 +600,79 @@ def reconcile(ctx: Context, *, cluster: bool = True) -> dict:
     t_update = time.time() - t0
 
     graph = load_graph(gp)
-    scanned = scan_manifest_paths(out, fresh_after=t0 - 1)
-    new_graph, counts = evict_dead_sources(graph, vault, out, scanned)
+    if pre_protected_nodes:
+        cur_nodes = list(graph.get("nodes", []))
+        cur_ids = {str(n.get("id")) for n in cur_nodes}
+        restored = False
+        for n in pre_protected_nodes:
+            nid = str(n.get("id"))
+            if nid not in cur_ids:
+                cur_nodes.append(n)
+                cur_ids.add(nid)
+                restored = True
+        if restored:
+            graph["nodes"] = cur_nodes
+            ek = edge_key(graph)
+            cur_edges = list(graph.get(ek, []))
+            seen_pairs = {(str(e.get("source")), str(e.get("target")), str(e.get("relation") or "")) for e in cur_edges}
+            for e in pre_protected_edges:
+                s, t = str(e.get("source")), str(e.get("target"))
+                key = (s, t, str(e.get("relation") or ""))
+                if s in cur_ids and t in cur_ids and key not in seen_pairs:
+                    cur_edges.append(e)
+                    seen_pairs.add(key)
+            graph[ek] = cur_edges
+    scanned = scan_manifest_paths(out, fresh_after=t0 - 1, vault=vault)
+    # Guard against accidental mass eviction (e.g. an empty or truncated scan manifest).
+    if pre_nodes is not None and pre_nodes >= 100:
+        min_scanned = max(5, int(pre_nodes * 0.05))
+        if (scanned is None or len(scanned) < min_scanned) and any(vault.rglob("*.md")):
+            ctx.log(
+                "graphify reconcile: suspiciously small scan set (%s vs pre_nodes=%d); skipping dead-source eviction"
+                % ("none" if scanned is None else len(scanned), pre_nodes)
+            )
+            new_graph = graph
+            counts = {
+                "nodes_before": len(graph.get("nodes", [])),
+                "nodes_after": len(graph.get("nodes", [])),
+                "evicted": 0,
+                "evicted_missing_source": 0,
+                "evicted_unscanned_source": 0,
+                "scan_manifest_used": False,
+                "eviction_skipped_guard": True,
+                "edges_before": len(graph.get(edge_key(graph), [])),
+                "edges_after": len(graph.get(edge_key(graph), [])),
+                "protected_preserved": len(pre_protected),
+                "semantic_ids": sorted(pre_protected),
+                "evicted_ids": [],
+                "source_attr": SOURCE_ATTR,
+                "type_attr": TYPE_ATTR,
+            }
+        else:
+            new_graph, counts = evict_dead_sources(graph, vault, out, scanned)
+    else:
+        new_graph, counts = evict_dead_sources(graph, vault, out, scanned)
+    if not counts.get("eviction_skipped_guard"):
+        new_ids = {str(n.get("id")) for n in new_graph.get("nodes", [])}
+        recorded_evicted = set(counts.get("evicted_ids", []))
+        upstream_missing = {i for i in before_dead_ids if i not in new_ids and i not in recorded_evicted}
+        upstream_unscanned = (
+            {
+                str(n["id"])
+                for n in before_live_nodes
+                if str(n["id"]) not in new_ids
+                and str(n["id"]) not in recorded_evicted
+                and _resolved_source(vault, str(n[SOURCE_ATTR])) not in scanned
+            }
+            if scanned
+            else set()
+        )
+        if upstream_missing or upstream_unscanned:
+            all_evicted = recorded_evicted | upstream_missing | upstream_unscanned
+            counts["evicted_missing_source"] += len(upstream_missing)
+            counts["evicted_unscanned_source"] += len(upstream_unscanned)
+            counts["evicted"] = len(all_evicted)
+            counts["evicted_ids"] = sorted(all_evicted)
     core.atomic_write_text(gp, json.dumps(new_graph, indent=2, ensure_ascii=False) + "\n")
 
     t1 = time.time()

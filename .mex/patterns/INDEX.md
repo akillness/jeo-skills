@@ -1,5 +1,5 @@
 # Pattern Index
-<!-- last_updated: 2026-11-13 -->
+<!-- last_updated: 2026-12-09 -->
 
 
 Lookup table for all pattern files in this directory. Check here before starting any task — if a pattern exists, follow it.

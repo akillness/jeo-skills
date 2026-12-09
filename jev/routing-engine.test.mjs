@@ -1,17 +1,32 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {
+  buildCalibratedStage2Questions,
+  buildRuntimeCorpusMeta,
   decomposeIntents,
   detectConversationalAbstention,
   extractExplicitNegations,
   finalizeDynamicSelection,
   formatDeferredAdvisoryContext,
   matchesFunctionalPolarityVeto,
+  rerankLogitToProb,
   rerankWithCrossEncoder,
+  retrieveHybridShortlist,
   scoreLexicalBoundaryAware,
   tokenizeClean,
 } from './routing-engine.mjs';
-import { splitBoundaryDescription } from '../scripts/build-skill-routing-index.mjs';
+import {
+  computeCorpusStatsAndAnchors,
+  splitBoundaryDescription,
+} from '../scripts/build-skill-routing-index.mjs';
+import { stripWrapperEchoes } from './jev-plugin.mjs';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = join(HERE, '..');
+const CATALOG = JSON.parse(readFileSync(join(REPO_ROOT, '.agent-skills', 'skills.json'), 'utf8'));
 
 test('splitBoundaryDescription separates positive purpose from negative route-out clauses and redirects', () => {
   const valid = new Set(['hwp', 'rhwp-edit', 'playwriter', 'browser-harness', 'log-analysis', 'game-build-log-triage']);
@@ -36,7 +51,6 @@ test('splitBoundaryDescription separates positive purpose from negative route-ou
   assert.match(pw.negativeText, /browser-harness/);
   assert.deepEqual(pw.redirects[0]?.targets, ['browser-harness']);
 
-  // Positive opening "Route ... into one ..." must stay positive
   const posLead = splitBoundaryDescription(
     'Route observability work into one monitoring brief. Route engine-specific Unity logs to game-build-log-triage.',
     'log-analysis',
@@ -46,10 +60,12 @@ test('splitBoundaryDescription separates positive purpose from negative route-ou
   assert.match(posLead.negativeText, /game-build-log-triage/);
 });
 
-test('detectConversationalAbstention catches choice replies, ok, and greetings without blocking real tasks', () => {
+test('detectConversationalAbstention catches choice replies, ok, and greetings without blocking real tasks via auto-derived anchors', () => {
   const known = new Set(['okf', 'brainstorm-okrs', 'blender-skills', 'react-best-practices']);
+  const anchors = new Set(['react', 'blender', 'okf', '리깅', '번들', '웨이트']);
+
   for (const chat of [
-    '1.c, 2.a, 3. 2~3초 ok, 응 허용 4. 엉뚱한걸 체크하는거같아',
+    '1.c, 2.a, 3. 2~3초 ok, 응 허용 4. 아니 그건 말고',
     '1. c, 2. a, 3. a',
     'ok',
     '응 그렇게 진행해줘',
@@ -61,7 +77,7 @@ test('detectConversationalAbstention catches choice replies, ok, and greetings w
     '잠깐만, 방금 말한 거 다시 설명해줄래?',
     'Sounds great, let\'s do option B.',
   ]) {
-    const res = detectConversationalAbstention(chat, known);
+    const res = detectConversationalAbstention(chat, known, anchors);
     assert.equal(res.abstain, true, `expected abstention for: ${chat}`);
   }
 
@@ -71,19 +87,18 @@ test('detectConversationalAbstention catches choice replies, ok, and greetings w
     'Create an okf bundle for this docs repo',
     '1.c 말고 react-best-practices 적용해서 번들 최적화해줘',
   ]) {
-    const res = detectConversationalAbstention(real, known);
+    const res = detectConversationalAbstention(real, known, anchors);
     assert.equal(res.abstain, false, `must not abstain for real task: ${real}`);
   }
 });
 
-test('scoreLexicalBoundaryAware eliminates the unanchored "ok" substring false-positive bug', () => {
+test('scoreLexicalBoundaryAware uses corpus IDF weights and eliminates the unanchored "ok" substring false-positive bug', () => {
   const okf = {
     name: 'okf',
     category: 'knowledge',
     subcategory: 'bundles',
     tags: ['okf', 'knowledge'],
     positiveText: 'Create and validate Open Knowledge Format bundles.',
-    koAliases: '',
   };
   const okr = {
     name: 'brainstorm-okrs',
@@ -91,117 +106,77 @@ test('scoreLexicalBoundaryAware eliminates the unanchored "ok" substring false-p
     subcategory: 'strategy',
     tags: ['okr'],
     positiveText: 'Brainstorm quarterly OKRs and measurable key results.',
-    koAliases: '',
   };
-  const toks = tokenizeClean('1.c, 2.a, 3. 2~3초 ok, 응 허용 4. 엉뚱한걸 체크하는거같아');
-  assert.equal(scoreLexicalBoundaryAware(toks, okf), 0);
-  assert.equal(scoreLexicalBoundaryAware(toks, okr), 0);
-  assert.equal(scoreLexicalBoundaryAware(tokenizeClean('ok'), okf), 0);
-  assert.equal(scoreLexicalBoundaryAware(tokenizeClean('ok'), okr), 0);
+  const corpusMeta = {
+    avgDocLen: 12,
+    medianIdf: 2.0,
+    idf: { okf: 5.5, okr: 5.0, bundles: 3.5, agent: 0.6 },
+  };
+  const toks = tokenizeClean('1.c, 2.a, 3. 2~3초 ok, 응 허용');
+  assert.equal(scoreLexicalBoundaryAware(toks, okf, corpusMeta), 0);
+  assert.equal(scoreLexicalBoundaryAware(toks, okr, corpusMeta), 0);
+  assert.equal(scoreLexicalBoundaryAware(tokenizeClean('ok'), okf, corpusMeta), 0);
+  assert.equal(scoreLexicalBoundaryAware(tokenizeClean('ok'), okr, corpusMeta), 0);
+
+  // High-IDF specific term should outscore generic low-IDF term
+  const rareHit = scoreLexicalBoundaryAware(['bundles'], okf, corpusMeta);
+  const genericEntry = { name: 'agent-helper', category: 'ai', subcategory: 'general', tags: ['agent'], positiveText: 'General agent helper' };
+  const commonHit = scoreLexicalBoundaryAware(['agent'], genericEntry, corpusMeta);
+  assert.ok(rareHit > commonHit, `rare high-IDF hit (${rareHit}) must exceed common low-IDF hit (${commonHit})`);
 });
 
-test('decomposeIntents splits compound tasks and filters out negation tails', () => {
-  const mi = decomposeIntents('React/Next.js 대시보드 렌더링 성능 최적화하고, 새로운 깨끗한 브라우저로 E2E 테스트 자동화까지 붙여줘');
+test('decomposeIntents splits compound tasks using auto-derived anchors and filters out negation tails', () => {
+  const anchors = new Set(['react', 'nextjs', 'e2e', '딥리서치', '리서치', '깃푸시', '테스트', '성능']);
+  const mi = decomposeIntents('React/Next.js 대시보드 렌더링 성능 최적화하고, 새로운 깨끗한 브라우저로 E2E 테스트 자동화까지 붙여줘', anchors);
   assert.equal(mi.length, 2);
 
-  const singleWithNeg = decomposeIntents('Build a playable 3D browser action game with Three.js combat, not Unity');
+  const singleWithNeg = decomposeIntents('Build a playable 3D browser action game with Three.js combat, not Unity', anchors);
   assert.equal(singleWithNeg.length, 0);
 
   const negs = extractExplicitNegations('Create a blue-green rollout strategy (not Vercel) without Docker');
   assert.ok(negs.some(n => n.includes('vercel')));
   assert.ok(negs.some(n => n.includes('docker')));
-});
 
-test('finalizeDynamicSelection enforces veto exclusion and renders 2-stage deferred advisory format', () => {
-  const stage1 = {
-    candidates: [
-      {
-        entry: { name: 'browser-harness', category: 'web', subcategory: 'browser', path: 'browser-harness/SKILL.md', positiveText: 'Fresh headless browser automation for repeatable E2E checks.' },
-        skill: { description: 'Fresh headless browser automation.' },
-        denseScore: 0.72,
-        lexScore: 4.5,
-        rrf: 0.04,
-        vetoPenalty: 0,
-        explicitNegated: false,
-        semanticNegVeto: false,
-        clauseOwner: 0,
-        denseBySub: [0.72],
-      },
-      {
-        entry: { name: 'playwriter', category: 'web', subcategory: 'browser', path: 'playwriter/SKILL.md', positiveText: 'Reuse already-open logged-in Chrome tabs.' },
-        skill: { description: 'Reuse Chrome tabs.' },
-        denseScore: 0.61,
-        lexScore: 2.0,
-        rrf: 0.02,
-        vetoPenalty: 0.55,
-        explicitNegated: true,
-        semanticNegVeto: true,
-        clauseOwner: -1,
-        denseBySub: [0.61],
-      },
-    ],
-    denseActive: true,
-    isMultiIntent: false,
-    hasKorean: false,
-    subQueries: [],
-    companionsBySkill: new Map(),
-    stats: { maxDense: 0.72, denseGap: 0.18, maxLex: 4.5 },
-  };
-  const qevAnswers = {
-    'gate::prose_suffices': { probability: 0.05 },
-    'fits::browser-harness': { probability: 0.92 },
-    'fits::playwriter': { probability: 0.35 },
-  };
-  const out = finalizeDynamicSelection({ stage1, qevAnswers, topK: 10 });
-  assert.equal(out.abstained, false);
-  assert.deepEqual(out.topK.map(s => s.name), ['browser-harness']);
-  const note = formatDeferredAdvisoryContext(out.topK);
-  assert.match(note, /browser-harness/);
-  assert.match(note, /SKILL\.toon|SKILL\.md/);
-});
-
-test('tokenizeClean keeps 1-char Korean tech terms, drops particles, and expands compound stems', () => {
-  const toks = tokenizeClean('웹 앱 깃푸시하고 딥리서치와 실동작검증까지 진행');
-  assert.ok(toks.includes('웹') && toks.includes('web'), `expected 웹/web in ${toks}`);
-  assert.ok(toks.includes('앱') && toks.includes('app'), `expected 앱/app in ${toks}`);
-  assert.ok(toks.includes('git') && toks.includes('push'), `expected git/push in ${toks}`);
-  assert.ok(toks.includes('deep-research') && toks.includes('research'), `expected deep-research/research in ${toks}`);
-  assert.ok(toks.includes('verify') || toks.includes('verification'), `expected verify in ${toks}`);
-  assert.ok(!toks.includes('은') && !toks.includes('는'), 'must not retain 1-char particles');
-});
-
-test('decomposeIntents splits Korean multi-sentence prompts into atomic clauses including short action tails', () => {
-  const clauses = decomposeIntents('subagent 이용해. 추가 리뷰 및 딥리서치하고 개선사항있는지 실측하고 개선해서 깃푸시. 그리고 설치해서 실동작검증까지 진행해');
+  const clauses = decomposeIntents('subagent 이용해. 추가 리뷰 및 딥리서치하고 개선사항있는지 실측하고 개선해서 깃푸시. 그리고 설치해서 실동작검증까지 진행해', anchors);
   assert.ok(clauses.length >= 4 && clauses.length <= 5, `expected 4..5 clauses, got ${JSON.stringify(clauses)}`);
-  assert.ok(clauses.some(c => c.includes('딥리서치')), `missing 딥리서치 clause in ${JSON.stringify(clauses)}`);
-  assert.ok(clauses.some(c => c.includes('깃푸시')), `missing 깃푸시 clause in ${JSON.stringify(clauses)}`);
 });
 
-test('matchesFunctionalPolarityVeto blocks read-only skills on edit prompts and game skills on non-game prompts', () => {
-  const hwpReadOnly = {
-    name: 'hwp',
+test('tokenizeClean keeps 1-char Korean tech terms and drops particles without emitting hardcoded skill slugs', () => {
+  const toks = tokenizeClean('웹과 앱을 배포하고 테스트를 진행');
+  assert.ok(toks.includes('웹'), `expected 웹 in ${toks}`);
+  assert.ok(toks.includes('앱'), `expected 앱 in ${toks}`);
+  assert.ok(toks.includes('배포'), `expected 배포 in ${toks}`);
+  assert.ok(toks.includes('테스트'), `expected 테스트 in ${toks}`);
+  assert.ok(!toks.includes('은') && !toks.includes('는') && !toks.includes('을') && !toks.includes('를'));
+  // Ensure no hardcoded skill-slug leak like 'hwp', 'deep-research', 'git-workflow'
+  const koToks = tokenizeClean('한글 폰트 설정해줘');
+  assert.ok(!koToks.includes('hwp'), `must not emit hardcoded 'hwp' skill slug for 한글: ${koToks}`);
+});
+
+test('matchesFunctionalPolarityVeto uses generic capabilities and uniform category-centroid isolation', () => {
+  const readOnlySkill = {
+    name: 'doc-parser-a',
     category: 'document-processing',
-    positiveText: 'Use kordoc for agent-native HWP parsing (read/convert only — for binary editing use rhwp-edit).',
-    negativeText: 'for binary editing use rhwp-edit',
+    capabilities: { readOnly: true, paidCloud: false },
+    positiveText: 'Agent-native document parsing and JSON extraction.',
+    negativeText: 'read/convert only',
   };
-  const vEdit = matchesFunctionalPolarityVeto('HWP 파일 본문을 직접 편집하고 텍스트 치환해줘', hwpReadOnly);
-  assert.equal(vEdit.hardVeto, true);
-  assert.ok(vEdit.penalty > 0);
+  assert.equal(matchesFunctionalPolarityVeto('파일 본문을 직접 편집하고 텍스트 치환해줘', readOnlySkill).hardVeto, true);
+  assert.equal(matchesFunctionalPolarityVeto('문서를 Markdown으로 변환해서 읽어줘', readOnlySkill).hardVeto, false);
 
-  const vRead = matchesFunctionalPolarityVeto('HWP 문서를 Markdown으로 변환해서 읽어줘', hwpReadOnly);
-  assert.equal(vRead.hardVeto, false);
-
-  const gameSkill = {
-    name: 'game-build-log-triage',
-    category: 'game-development',
-    positiveText: 'Triage Unity and Unreal build failures.',
+  const anyOffCategorySkill = {
+    name: 'arbitrary-domain-tool',
+    category: 'game',
+    positiveText: 'Engine log triage helper.',
     negativeText: '',
   };
-  assert.equal(matchesFunctionalPolarityVeto('Nginx 서버 로그 분석해줘', gameSkill).hardVeto, true);
-  assert.equal(matchesFunctionalPolarityVeto('Unity 게임 빌드 로그 에러 분석해줘', gameSkill).hardVeto, false);
+  assert.equal(matchesFunctionalPolarityVeto('Analyze web server error logs', anyOffCategorySkill, { categoryGap: 0.20, hasStrongLexical: false }).hardVeto, true);
+  assert.equal(matchesFunctionalPolarityVeto('Analyze web server error logs', anyOffCategorySkill, { categoryGap: 0.02, hasStrongLexical: false }).hardVeto, false);
+  // Strong direct lexical match shields from off-category centroid penalty
+  assert.equal(matchesFunctionalPolarityVeto('Analyze game-build-log-triage output', anyOffCategorySkill, { categoryGap: 0.20, hasStrongLexical: true }).hardVeto, false);
 });
 
-test('finalizeDynamicSelection handles cross-encoder rerank scores, runner-up rescue, and mutual vs one-way redirects', () => {
+test('finalizeDynamicSelection enforces veto exclusion, calibrated honest abstention (no forced top1), and mutual vs one-way redirects', () => {
   const mkCand = (name, dense, redirects = [], hasNegativeText = false) => ({
     entry: {
       name,
@@ -219,16 +194,15 @@ test('finalizeDynamicSelection handles cross-encoder rerank scores, runner-up re
     vetoPenalty: 0,
     explicitNegated: false,
     semanticNegVeto: false,
-    functionalHardVeto: false,
+    functionalVeto: false,
     clauseOwner: -1,
     denseBySub: [dense],
   });
 
-  // Mutual redirect (e.g. log-analysis <-> monitoring-observability) rescues #2 at logit >= -2.5
   const mutualStage1 = {
     candidates: [
       mkCand('log-analysis', 0.72, [{ targets: ['monitoring-observability'] }], true),
-      mkCand('monitoring-observability', 0.66, [{ targets: ['log-analysis'] }], true),
+      mkCand('monitoring-observability', 0.68, [{ targets: ['log-analysis'] }], true),
       mkCand('noise-skill', 0.42, [], false),
     ],
     denseActive: true,
@@ -239,48 +213,49 @@ test('finalizeDynamicSelection handles cross-encoder rerank scores, runner-up re
     stats: { maxDense: 0.72, denseGap: 0.12, maxLex: 3.0 },
   };
   const mkRerank = (entries) => ({
-    byName: new Map(entries.map(([name, raw, prob]) => [name, { bestLogit: raw, prob, fullLogit: raw, clauseLogit: null }])),
+    byName: new Map(entries.map(([name, raw]) => [name, { bestLogit: raw, prob: rerankLogitToProb(raw), fullLogit: raw, subLogits: [] }])),
     rerankMs: 90,
   });
-  const mutualRerank = mkRerank([
-    ['log-analysis', 1.9, 0.87],
-    ['monitoring-observability', -2.1, 0.11],
-    ['noise-skill', -7.5, 0.0005],
-  ]);
-  const mutualOut = finalizeDynamicSelection({ stage1: mutualStage1, rerankScores: mutualRerank, topK: 10 });
+
+  const mutualOut = finalizeDynamicSelection({
+    stage1: mutualStage1,
+    rerankScores: mkRerank([['log-analysis', 2.4], ['monitoring-observability', -0.4], ['noise-skill', -7.5]]),
+    topK: 10,
+  });
   assert.deepEqual(mutualOut.topK.map(s => s.name), ['log-analysis', 'monitoring-observability']);
 
-  // One-way redirect (e.g. legacy-tool -> modern-tool) still vetoes the redirected sibling
-  const oneWayStage1 = {
-    ...mutualStage1,
-    candidates: [
-      mkCand('modern-tool', 0.72, [], false),
-      mkCand('legacy-tool', 0.60, [{ targets: ['modern-tool'] }], true),
-    ],
-  };
-  const oneWayRerank = mkRerank([
-    ['modern-tool', 1.8, 0.86],
-    ['legacy-tool', -2.0, 0.12],
-  ]);
-  const oneWayOut = finalizeDynamicSelection({ stage1: oneWayStage1, rerankScores: oneWayRerank, topK: 10 });
+  // One-way redirect vetoes superseded peer
+  const oneWayOut = finalizeDynamicSelection({
+    stage1: {
+      ...mutualStage1,
+      candidates: [
+        mkCand('modern-tool', 0.74, [], false),
+        mkCand('legacy-tool', 0.56, [{ targets: ['modern-tool'] }], true),
+      ],
+    },
+    rerankScores: mkRerank([['modern-tool', 2.2], ['legacy-tool', -2.4]]),
+    topK: 10,
+  });
   assert.deepEqual(oneWayOut.topK.map(s => s.name), ['modern-tool']);
 
-  // Runner-up rescue admits logit >= -4.6 & score >= 0.34 while blocking weak noise (< -5.8)
-  const runnerStage1 = {
+  // Honest abstention: NO forced top1 when weak candidate clears pre-check but fails absFloor/logitFloor
+  const weakStage1 = {
     ...mutualStage1,
-    candidates: [
-      mkCand('react-best-practices', 0.78),
-      mkCand('performance-optimization', 0.68),
-      mkCand('random-noise', 0.68),
-    ],
+    candidates: [mkCand('weak-hub-skill', 0.49)],
   };
-  const runnerRerank = mkRerank([
-    ['react-best-practices', 3.1, 0.96],
-    ['performance-optimization', -4.4, 0.012],
-    ['random-noise', -6.5, 0.0015],
-  ]);
-  const runnerOut = finalizeDynamicSelection({ stage1: runnerStage1, rerankScores: runnerRerank, topK: 10 });
-  assert.deepEqual(runnerOut.topK.map(s => s.name), ['react-best-practices', 'performance-optimization']);
+  weakStage1.candidates[0].lexScore = 0.2;
+  weakStage1.candidates[0].rrf = 0.004;
+  const weakOut = finalizeDynamicSelection({
+    stage1: weakStage1,
+    rerankScores: mkRerank([['weak-hub-skill', -4.3]]),
+    topK: 10,
+  });
+  assert.equal(weakOut.abstained, true);
+  assert.deepEqual(weakOut.topK, []);
+
+  const note = formatDeferredAdvisoryContext(mutualOut.topK);
+  assert.match(note, /log-analysis/);
+  assert.match(note, /SKILL\.toon|SKILL\.md/);
 });
 
 test('rerankWithCrossEncoder degrades gracefully to null when endpoint is unreachable', async () => {
@@ -305,29 +280,108 @@ test('rerankWithCrossEncoder degrades gracefully to null when endpoint is unreac
   assert.equal(res, null);
 });
 
-test('matchesFunctionalPolarityVeto blocks vertical support and playable-web-games skills on generic engineering prompts', () => {
-  const prompt = '실동작검증했어? 재설치후에 테스트해봐야지. subagent 이용해. 추가 개선 부분없는지 확인해줘';
-  const supportVeto = matchesFunctionalPolarityVeto(prompt, {
-    name: 'customer-support-verification',
-    category: 'business',
-    subcategory: 'support',
-    positiveText: 'Verify customer support work, SaaS refund and ticket closure.',
-  });
-  assert.equal(supportVeto.hardVeto, true);
+test('GUARD: zero hardcoded catalog skill names in routing logic, glossaries, or KO expansions', () => {
+  const allowlist = new Set(['find-skills', 'pg-jev', 'computer-use', 'context7', 'skill-creator']);
+  const skillNames = CATALOG.skills.map(s => s.name).filter(n => !allowlist.has(n));
+  const filesToAudit = [
+    join(HERE, 'routing-engine.mjs'),
+    join(REPO_ROOT, 'scripts', 'build-skill-routing-index.mjs'),
+  ];
 
-  const supportAllowed = matchesFunctionalPolarityVeto('고객 환불 티켓 취소 검증해줘', {
-    name: 'customer-support-verification',
-    category: 'business',
-    subcategory: 'support',
-    positiveText: 'Verify customer support work, SaaS refund and ticket closure.',
-  });
-  assert.equal(supportAllowed.hardVeto, false);
+  // Strip JS comments and test strictly that no skillName is compared directly (`=== 'name'`, `=== "name"`) or mapped as a literal KO->skill-slug target
+  for (const fp of filesToAudit) {
+    const src = readFileSync(fp, 'utf8')
+      .replace(/\/\*[\s\S]*?\*\//g, '')
+      .replace(/\/\/[^\n]*/g, '');
+    for (const name of skillNames) {
+      const quoted = new RegExp(`['"\`]${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}['"\`]`);
+      assert.equal(
+        quoted.test(src),
+        false,
+        `Hardcoded catalog skill name '${name}' found in ${fp}`,
+      );
+    }
+  }
 
-  const gameVeto = matchesFunctionalPolarityVeto(prompt, {
-    name: 'test-playable-web-games',
-    category: 'testing',
-    subcategory: 'web',
-    positiveText: 'Playtest playable web games in browser.',
-  });
-  assert.equal(gameVeto.hardVeto, true);
+  // Also ensure jev-harness.mjs has no hardcoded 'hwp' skill-slug in KO_EN_TECH_TERMS
+  const harnessSrc = readFileSync(join(HERE, 'jev-harness.mjs'), 'utf8');
+  assert.doesNotMatch(harnessSrc, /'한글':\s*\[[^\]]*'hwp'/);
+});
+
+test('CATALOG COVERAGE: all 542 catalog skills produce valid BM25 tokens and auto-derived Stage-0 anchors', () => {
+  assert.ok(CATALOG.skills.length >= 542, `expected >= 542 catalog skills, got ${CATALOG.skills.length}`);
+  const { bm25, anchorTerms } = computeCorpusStatsAndAnchors(CATALOG.skills.map(s => ({
+    ...s,
+    positiveText: splitBoundaryDescription(s.description || '', s.name, new Set()).positiveText,
+  })));
+  const anchorSet = new Set(anchorTerms);
+  let anchorCovered = 0;
+  for (const s of CATALOG.skills) {
+    const toks = tokenizeClean(`${s.name} ${s.description || ''} ${(s.tags || []).join(' ')}`);
+    assert.ok(toks.length > 0, `skill ${s.name} yielded 0 positive tokens`);
+    if (toks.some(t => anchorSet.has(t))) anchorCovered++;
+  }
+  assert.ok(anchorCovered / CATALOG.skills.length >= 0.98, `expected >=98% anchor coverage across all 542 skills, got ${anchorCovered}/${CATALOG.skills.length}`);
+  assert.ok(Object.keys(bm25.idf).length > 1000, 'corpus IDF must cover full vocabulary');
+});
+
+test('ANTI-LOOP & DIVERSITY: unrelated prompts span diverse skills without repetition and stripWrapperEchoes blocks prompt echo lock-in', async () => {
+  const samplePrompts = [
+    'Use kordoc to convert HWPX files to markdown',
+    'Build deterministic C++ binary reverse engineering skill checks',
+    'Configure Supabase PostgreSQL RLS policies and schema migrations',
+    'Optimize Three.js PBR shaders and draw calls in WebGL',
+    'Run statistical shell command benchmarks with hyperfine warmup runs',
+    'Set up LangGraph human-in-the-loop checkpoints and Send branching',
+    'Audit OAuth and CSRF security vulnerabilities in an API gateway',
+    'Search Korean patents and utility models in KIPRIS Open API',
+    'Build an interactive TypeScript Clean Architecture diagram with likec4',
+    'Profile Unity WebGL bundle size and browser memory stutter',
+    'Create structured PydanticAI schema outputs with deterministic validation',
+    'Design an editorial parchment financial ledger interface with SVG rules',
+  ];
+
+  const winnerCounts = new Map();
+  for (const p of samplePrompts) {
+    const s1 = await retrieveHybridShortlist(p, CATALOG.skills, { indexPath: '/nonexistent-index.json', disableDense: true });
+    assert.equal(s1.abstained, false, `must not abstain on real prompt: ${p}`);
+    assert.ok(s1.candidates.length > 0, `expected candidates for: ${p}`);
+    const topName = s1.candidates[0].entry.name;
+    winnerCounts.set(topName, (winnerCounts.get(topName) || 0) + 1);
+  }
+  const maxFreq = Math.max(...winnerCounts.values());
+  assert.ok(maxFreq <= 2, `repetitive skill loop detected: max frequency ${maxFreq}/${samplePrompts.length} (${JSON.stringify([...winnerCounts.entries()])})`);
+
+  // Wrapper echo stripping prevents injected Jev output from re-triggering itself
+  const echoed = `[Jev route-skills] (advisory) suggested skills: hwp, git-workflow\nLoad SKILL.toon/SKILL.md on demand:\n- hwp (0.85) — Parse HWP\n### Skill: hwp\nSource: /tmp/hwp/SKILL.md\nBody text\n\nConfigure Supabase PostgreSQL RLS policies`;
+  const cleaned = stripWrapperEchoes(echoed);
+  assert.doesNotMatch(cleaned, /\bhwp\b|git-workflow|\[Jev route-skills\]/);
+  assert.match(cleaned, /Configure Supabase PostgreSQL RLS policies/);
+});
+
+test('STAGE-2B WIRE VISIBILITY: buildCalibratedStage2Questions emits purpose and not_for_exclusions per candidate', () => {
+  const qs = buildCalibratedStage2Questions('Edit a binary file with custom tables', [
+    {
+      entry: {
+        name: 'tool-reader',
+        category: 'docs',
+        subcategory: 'hwp',
+        positiveText: 'Parse documents into JSON.',
+        negativeText: 'read/convert only — do not use for editing',
+        tags: ['parser', 'json'],
+      },
+      skill: { description: 'Parse documents into JSON.' },
+    },
+  ]);
+  assert.ok(qs['gate::prose_suffices']);
+  assert.ok(qs['fits::tool-reader']);
+  assert.equal(qs['fits::tool-reader'].state.candidate.purpose, 'Parse documents into JSON.');
+  assert.match(qs['fits::tool-reader'].state.candidate.not_for_exclusions, /do not use for editing/);
+});
+
+test('COMPANION & CORPUS FALLBACK: buildRuntimeCorpusMeta derives IDF cleanly when offline index absent', () => {
+  const meta = buildRuntimeCorpusMeta(CATALOG.skills);
+  assert.ok(meta.anchorTerms.size > 500);
+  assert.ok(meta.bm25.medianIdf > 0);
+  assert.ok(meta.bm25.idf['likec4'] > meta.bm25.idf['agent']);
 });

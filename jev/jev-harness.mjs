@@ -1033,7 +1033,7 @@ const KO_EN_TECH_TERMS = {
   '유니티': ['unity'],
   '게임': ['game'],
   '특허': ['patent'],
-  '한글': ['korean', 'hwp'],
+  '한글': ['korean'],
   '설치': ['install', 'setup'],
   '설정': ['config', 'setup'],
   '스크래핑': ['scraping'],
@@ -2110,20 +2110,24 @@ async function selectSharded(catalog, task, backend, kind, shards, topK) {
   return { gate, finalists: ranked, ranked: rankCandidates(ranked), reason: null, envelope: second, requests: (first.requests ?? 1) + (second.requests ?? 1) };
 }
 
-const OPENSPACE_PRIOR_WEIGHT = 3.0;
+const OPENSPACE_PRIOR_WEIGHT = 1.5;
+const OPENSPACE_PRIOR_BM25_FLOOR = 1.0;
 
 function normalizeOpenspacePriors(raw) {
   const list = Array.isArray(raw) ? raw : [];
   const items = list
-    .filter(item => item && typeof item.name === 'string' && Number.isFinite(Number(item.score)) && Number(item.score) > 0)
+    .filter(item => item && typeof item.name === 'string' && Number.isFinite(Number(item.score)) && Number(item.score) >= OPENSPACE_PRIOR_BM25_FLOOR)
     .map(item => ({ name: item.name, score: Number(item.score) }));
-  if (!items.length) return { items: [], boostByName: Object.create(null) };
-  const maxScore = Math.max(...items.map(i => i.score)) || 1;
+  if (!items.length) return { items: [], unitByName: Object.create(null), boostByName: Object.create(null) };
+  const scaleDenom = Math.max(5.0, ...items.map(i => i.score));
+  const unitByName = Object.create(null);
   const boostByName = Object.create(null);
   for (const item of items) {
-    boostByName[item.name] = round(OPENSPACE_PRIOR_WEIGHT * (item.score / maxScore));
+    const unit = Math.min(1, item.score / scaleDenom);
+    unitByName[item.name] = round(unit);
+    boostByName[item.name] = round(OPENSPACE_PRIOR_WEIGHT * unit);
   }
-  return { items, boostByName };
+  return { items, unitByName, boostByName };
 }
 
 async function fetchOpenspacePrior(task, { openspaceHints = null, useOpenspacePrior = true, timeoutMs = 1500 } = {}) {
@@ -2208,7 +2212,7 @@ async function selectShortlist(catalog, task, backend, kind, topK, { limit = SHO
 }
 
 function rankCandidates(items) {
-  const combinedScore = i => (i.probability ?? i.fits) + 0.15 * (i.openspacePrior ?? 0);
+  const combinedScore = i => (i.probability ?? i.fits);
   return items.filter(i => i.fits >= FITS_THRESHOLD)
     .sort((a, b) => (combinedScore(b) - combinedScore(a)) || (b.fits - a.fits) || a.name.localeCompare(b.name));
 }
@@ -2238,6 +2242,37 @@ async function selectMock(catalog, task, topK, priorBoosts = null) {
 
 function registryFallback(task, note) {
   return { skill: 'find-skills', command: `npx skills find '${task.replace(/'/g, "'\\''")}'`, note };
+}
+
+function buildBudgetedStage2State(task, stage1Candidates, maxStateChars) {
+  const limit = Number.isFinite(maxStateChars) ? maxStateChars : 36000;
+  const pack = (cands, purposeLen, negLen, includeTags) => {
+    const candidates = {};
+    for (const c of cands) {
+      const item = {
+        category: `${c.entry.category || ''}/${c.entry.subcategory || ''}`,
+        purpose: (c.entry.positiveText || c.skill?.description || '').slice(0, purposeLen),
+      };
+      if (negLen > 0 && c.entry.negativeText) {
+        item.not_for_exclusions = c.entry.negativeText.slice(0, negLen);
+      }
+      if (includeTags && c.entry.tags?.length) {
+        item.tags = c.entry.tags.slice(0, 6);
+      }
+      candidates[c.entry.name] = item;
+    }
+    return { request: task, candidates };
+  };
+  const passes = [
+    [stage1Candidates.length, 320, 200, true],
+    [stage1Candidates.length, 180, 120, false],
+    [Math.min(10, stage1Candidates.length), 140, 100, false],
+  ];
+  for (const [count, pLen, nLen, tags] of passes) {
+    const state = pack(stage1Candidates.slice(0, count), pLen, nLen, tags);
+    if (JSON.stringify(state).length <= limit) return state;
+  }
+  return { request: task.slice(0, Math.max(200, limit - 128)), candidates: {} };
 }
 
 async function selectHybridUnified(catalog, task, backend, kind, topK, { priorBoosts = null, fast = false, denseOnly = false, qevOnly = false, allowReranker = true } = {}) {
@@ -2280,10 +2315,11 @@ async function selectHybridUnified(catalog, task, backend, kind, topK, { priorBo
     // Stage 2B: Seamless automatic fallback to qev-0.8b if cross-encoder reranker is offline or skipped.
     if (!rerankScores) {
       const questions = ROUTING_ENGINE.buildCalibratedStage2Questions(task, stage1.candidates, { includeGate: true });
+      const sharedState = buildBudgetedStage2State(task, stage1.candidates, backend.maxStateChars);
       envelope = await requestJev(
-        { request: task },
+        sharedState,
         questions,
-        { op: 'route-skills', kinds: [kind], model: backend.modelOverride || null },
+        { op: 'route-skills', kinds: [kind], model: backend.modelOverride || null, localOnly: backend.localOnly },
       );
       requests = 1;
       if (envelope.error || !envelope.answers) {
@@ -2396,10 +2432,14 @@ export async function routeSkills(task, { mock = false, topK = null, override = 
       }
       const baseStrat = selectionStrategy(catalog.skills.length, backend.choiceCap);
       const offlineIdx = ROUTING_ENGINE?.loadOfflineRoutingIndex?.() || null;
+      const coveredCount = offlineIdx?.byName
+        ? catalog.skills.reduce((acc, s) => acc + (offlineIdx.byName.has(s.name) ? 1 : 0), 0)
+        : 0;
       const offlineMatchesCatalog = Boolean(
         offlineIdx
         && offlineIdx.meta?.skillCount >= 20
-        && Math.abs(offlineIdx.meta.skillCount - catalog.skills.length) <= 30,
+        && catalog.skills.length > 0
+        && (coveredCount / catalog.skills.length) >= 0.85,
       );
       const canHybrid = Boolean(ROUTING_ENGINE) && !legacy && (denseOnly || effectivePrefilter === 'hybrid' || offlineMatchesCatalog);
       let strategy;
@@ -2415,7 +2455,7 @@ export async function routeSkills(task, { mock = false, topK = null, override = 
           result = await selectSharded(catalog, task, backend, kind, shards, effectiveTopK);
         } else if (strategy === 'hybrid-v2' || strategy === 'hybrid-dense') {
           result = await selectHybridUnified(catalog, task, backend, kind, effectiveTopK, {
-            priorBoosts: prior.boostByName,
+            priorBoosts: prior.unitByName,
             fast: fastRoute,
             denseOnly,
             qevOnly,

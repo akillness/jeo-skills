@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 from datetime import datetime
@@ -90,6 +91,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("refresh", help="light incremental refresh of each layer in scope (hook-safe)")
     p.add_argument("--scope", required=True, choices=SCOPES)
+    p.add_argument("--force", action="store_true", help="bypass cooldown for vault/graphify refreshes")
     _add_common(p)
 
     p = sub.add_parser("checkpoint", help="full regeneration + GC of each layer in scope (pre-push)")
@@ -260,20 +262,25 @@ def _run_mutating(ctx: Context, layers: List[str], mode: str) -> List[LayerRun]:
 
 
 def _process_layer(mod, name: str, ctx: Context, run: LayerRun, mode: str, kinds_filter) -> None:
-    # 1. refresh (checkpoint only; real mode only — never mutate during dry-run)
-    if mode == "checkpoint":
-        desc = _refresh_description(mod, ctx)
-        if ctx.dry_run:
-            _out("DRY-RUN REFRESH %s %s" % (name, desc))
+    # 1/2. In dry-run, preserve the DRY-RUN REFRESH preview; in live checkpoint mode,
+    # plan first and skip redundant refresh() when a full regenerate is already queued.
+    if mode == "checkpoint" and ctx.dry_run:
+        _out("DRY-RUN REFRESH %s %s" % (name, _refresh_description(mod, ctx)))
+    actions = list(mod.plan(ctx))
+    if mode == "checkpoint" and not ctx.dry_run:
+        if any(a.kind == "regenerate" for a in actions):
+            ctx.log("%s: skipping refresh — regenerate already planned" % name)
+            run.refresh_result = {"skipped": "planned regenerate"}
         else:
+            desc = _refresh_description(mod, ctx)
             ctx.log("%s: refresh — %s" % (name, desc))
             try:
                 run.refresh_result = mod.refresh(ctx)
             except Exception as exc:
                 run.refresh_result = {"error": str(exc)}
                 ctx.log("%s: refresh failed: %s" % (name, exc))
-    # 2. plan (pure)
-    actions = list(mod.plan(ctx))
+            else:
+                actions = list(mod.plan(ctx))
     if kinds_filter is not None:
         actions = [a for a in actions if a.kind in kinds_filter or a.kind == "note"]
     for a in actions:
@@ -444,10 +451,15 @@ def _evidence_markdown(ctx: Context, scope: str, before: dict, after: dict, runs
 # --------------------------------------------------------------------------- #
 
 
+_REFRESH_COOLDOWN_LAYERS = ("vault", "graphify")
+_REFRESH_COOLDOWN_SECONDS = 600
+
+
 def cmd_refresh(args) -> int:
     log = _make_logger("refresh")
     ctx = build_context(args, log)
     layers = resolve_scope(args.scope)
+    force_refresh = bool(getattr(args, "force", False)) or os.environ.get("CTX_REFRESH_FORCE") == "1"
     rc = 0
     for name in layers:
         mod = _get_layer(name, ctx)
@@ -458,7 +470,23 @@ def cmd_refresh(args) -> int:
                 if ctx.dry_run:
                     _out("DRY-RUN REFRESH %s %s" % (name, _refresh_description(mod, ctx)))
                     continue
+                stamp = LOG_DIR / (".last-refresh-%s" % name)
+                if name in _REFRESH_COOLDOWN_LAYERS and not force_refresh and stamp.is_file():
+                    try:
+                        age = time.time() - stamp.stat().st_mtime
+                    except OSError:
+                        age = _REFRESH_COOLDOWN_SECONDS
+                    if age < _REFRESH_COOLDOWN_SECONDS:
+                        rem = int(_REFRESH_COOLDOWN_SECONDS - age)
+                        log("skip %s layer: cooldown (%ds remaining)" % (name, rem))
+                        _out("SKIP %s: cooldown (%ds remaining)" % (name, rem))
+                        continue
                 result = mod.refresh(ctx)
+                if name in _REFRESH_COOLDOWN_LAYERS:
+                    try:
+                        stamp.write_text(now_iso() + "\n", encoding="utf-8")
+                    except OSError:
+                        pass
                 log("%s: refreshed %s" % (name, json.dumps(result, default=str, sort_keys=True)[:300]))
                 _out("REFRESH %s %s" % (name, json.dumps(result, default=str, sort_keys=True)))
         except Locked as exc:
@@ -590,7 +618,7 @@ def cmd_install(args) -> int:
         return 2
     path = install.pre_push(repo)
     _out("installed pre-push hook: %s" % path)
-    _out("  runs: ctx checkpoint --scope all --repo %s (best-effort, then the original `git lfs pre-push`)" % repo)
+    _out("  runs: ctx checkpoint --scope mex --repo %s (best-effort, then the original `git lfs pre-push`)" % repo)
     _out("  env passthrough: set CTX_DRY_RUN=1 in the pushing shell to force an inventory-only (dry-run) checkpoint")
     return 0
 
