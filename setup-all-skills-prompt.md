@@ -3190,10 +3190,18 @@ python3 "$SKILLS_ROOT/rust-blender-mcp/scripts/preflight.py" --json
 The `agent-creative-and-re-operators` bundle adds 8 source-pinned operator skills — [`sleepytoken`](.agent-skills/sleepytoken/SKILL.md) (`erkamyaman/sleepytoken`, MIT), [`langcore-live2d-studio`](.agent-skills/langcore-live2d-studio/SKILL.md) (`Misakago/langcore-live2d-studio`, MIT code/skill; LangCore mascot TM LangCore Tech), [`gembridge`](.agent-skills/gembridge/SKILL.md) (`mingzi206-gh/GemBridge`, MIT), [`threejs-cinematic-scenes`](.agent-skills/threejs-cinematic-scenes/SKILL.md) (`michaelheina/threejs-cinematic-skill-for-agents`, MIT), [`machinas-ugc-studio`](.agent-skills/machinas-ugc-studio/SKILL.md) (`machina-exm/machinas-ugc-studio`, MIT), [`gggateway`](.agent-skills/gggateway/SKILL.md) (`GoldenglowMeow/GGGateway`, AGPL-3.0), [`pixelcore`](.agent-skills/pixelcore/SKILL.md) (`xikhar/pixelcore`, MIT), and [`zword`](.agent-skills/zword/SKILL.md) (`sai2fast/zword`, Apache-2.0) — alongside the refreshed [`game-anything`](.agent-skills/game-anything/SKILL.md) (`HKUDS/Game-Anything`, MIT, pinned at `b426224c`):
 
 ```bash
-jeo-skill install --bundle agent-creative-and-re-operators --global --dry-run
-for s in sleepytoken langcore-live2d-studio gembridge threejs-cinematic-scenes machinas-ugc-studio gggateway pixelcore zword game-anything; do
-  python3 "$SKILLS_ROOT/$s/scripts/preflight.py" --json
-done
+python3 "$SKILLS_ROOT/jeo-skill/scripts/jeo-skill.py" install \
+  --bundle agent-creative-and-re-operators --global --dry-run
+
+python3 "$SKILLS_ROOT/sleepytoken/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/langcore-live2d-studio/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/gembridge/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/threejs-cinematic-scenes/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/machinas-ugc-studio/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/gggateway/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/pixelcore/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/zword/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/game-anything/scripts/preflight.py" --json
 ```
 
 - Installing this bundle copies only `SKILL.md`, `SKILL.toon`, `references/upstream.md`, `references/source.json`, `evals/evals.json`, and the offline `scripts/preflight.py` checker — upstream CLIs, Rust/Bun/Node/Python builds, iOS/Android packages, headless Chrome/ffmpeg renders, and MCP registrations remain on demand.

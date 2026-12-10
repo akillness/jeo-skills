@@ -537,7 +537,7 @@ class CatalogTests(unittest.TestCase):
     def test_documented_helper_flags_exist_in_help(self):
         help_text = subprocess.run([sys.executable, "-B", str(HELPER), "--help"], capture_output=True, text=True).stdout
         guide = (ROOT / "setup-all-skills-prompt.md").read_text(encoding="utf-8")
-        section = guide.split("### AI-DLC workflows operator")[1].split("\n---\n")[0]
+        section = re.split(r"\n### |\n---\n", guide.split("### AI-DLC workflows operator")[1], maxsplit=1)[0]
         for label, text in (("SKILL.md", self.skill_md), ("setup guide", section)):
             blocks = re.findall(r"```bash\n(.*?)```", text, re.S)
             commands = " ".join(" ".join(b.replace("\\\n", " ").split()) for b in blocks)
