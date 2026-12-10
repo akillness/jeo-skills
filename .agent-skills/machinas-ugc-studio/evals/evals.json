@@ -1,0 +1,33 @@
+{
+  "skill_name": "machinas-ugc-studio",
+  "evals": [
+    {
+      "id": "machinas-ugc-studio-setup-and-secrets",
+      "prompt": "Set up Machina's UGC Studio locally from scratch and help me configure my VidLab and Apify API keys.",
+      "expected_outcome": "Runs `python3 scripts/preflight.py --json` first, checks Bun 1.2+ / ffmpeg / ffprobe / Python 3.9+, explains `cp .env.example .env` without printing secrets, and gates `bun run setup` and `bun run dev` with user confirmation.",
+      "assertions": [
+        "runs offline preflight scripts/preflight.py --json first",
+        "instructs keeping VIDLAB_API_KEY and APIFY_TOKEN in .env without echoing secrets",
+        "gates bun run setup and paid API generations with user confirmation"
+      ]
+    },
+    {
+      "id": "machinas-ugc-pipeline-skills",
+      "prompt": "How do the 4 UGC skills in machinas-ugc-studio turn competitor TikTok ads into a mastered 9:16 video?",
+      "expected_outcome": "Maps `ugc-teardown` -> `ugc-ref-prompt` (original personas without copying real faces) -> `ugc-scriptwriter` (`3 Hooks x 1 Body x 2 CTAs`) -> `ugc-montage` (`<= 0.35s` trims, `-14 LUFS`, native captions).",
+      "assertions": [
+        "covers all four upstream skills ugc-teardown, ugc-ref-prompt, ugc-scriptwriter, ugc-montage",
+        "notes original creator synthesis without copying real faces and -14 LUFS mastering"
+      ]
+    },
+    {
+      "id": "machinas-ugc-higgsfield-route-out",
+      "prompt": "Generate standalone studio fashion product shots using the Higgsfield CLI.",
+      "expected_outcome": "Recognizes this is a standalone Higgsfield CLI task rather than Machina's local Bun/VidLab UGC pipeline and routes to `higgsfield-generate`.",
+      "assertions": [
+        "routes Higgsfield CLI generation to higgsfield-generate",
+        "does not force machinas-ugc-studio for standalone Higgsfield jobs"
+      ]
+    }
+  ]
+}

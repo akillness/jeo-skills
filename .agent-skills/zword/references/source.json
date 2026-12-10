@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "skill": "zword",
+  "repository": "sai2fast/zword",
+  "commit": "a83dfd13db6481f69c0da2ee870b9228f9350122",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "f3f6c754fbc5a2ee70c3dbdc43c1295041f0ba2abd297f76b0a789cc43244026",
+      "size": 15288,
+      "url": "https://github.com/sai2fast/zword/blob/a83dfd13db6481f69c0da2ee870b9228f9350122/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "size": 11358,
+      "url": "https://github.com/sai2fast/zword/blob/a83dfd13db6481f69c0da2ee870b9228f9350122/LICENSE"
+    },
+    {
+      "path": "Cargo.toml",
+      "sha256": "00e896b8b78bba87f3d441223519a63ba0233c31562cef82fbd6e3d59cebe4c5",
+      "size": 5597,
+      "url": "https://github.com/sai2fast/zword/blob/a83dfd13db6481f69c0da2ee870b9228f9350122/Cargo.toml"
+    },
+    {
+      "path": "SECURITY.md",
+      "sha256": "f6addad1fdc1e7d82733be51f867fd5adb176faaa723cc26f06b28a1bbb9b981",
+      "size": 30666,
+      "url": "https://github.com/sai2fast/zword/blob/a83dfd13db6481f69c0da2ee870b9228f9350122/SECURITY.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "cargo"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "skill": "pixelcore",
+  "repository": "xikhar/pixelcore",
+  "commit": "d6ed15e496217985402e6ef0f6c37bb6d35d7b42",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "001562c36776f23ab5a40a0dcfc663821f6b59041de11e0aa307ed42a3d1ad12",
+      "size": 11775,
+      "url": "https://github.com/xikhar/pixelcore/blob/d6ed15e496217985402e6ef0f6c37bb6d35d7b42/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "af6de1c2f8b64543f158327a80eb008c195825b4400331296b51e1f9f686506c",
+      "size": 1064,
+      "url": "https://github.com/xikhar/pixelcore/blob/d6ed15e496217985402e6ef0f6c37bb6d35d7b42/LICENSE"
+    },
+    {
+      "path": "skills/pixelcore/SKILL.md",
+      "sha256": "2509b5c6746ea0b6f718fc4b59973891e115a043d24494c13f885f7cebacabc5",
+      "size": 24499,
+      "url": "https://github.com/xikhar/pixelcore/blob/d6ed15e496217985402e6ef0f6c37bb6d35d7b42/skills/pixelcore/SKILL.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "node"
+    },
+    {
+      "name": "npm"
+    },
+    {
+      "name": "npx"
+    },
+    {
+      "name": "ffmpeg"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

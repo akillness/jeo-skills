@@ -371,11 +371,11 @@ node ~/.agents/jev/jev-harness.mjs \
 
 ## 📚 스킬 목록
 
-> `.agent-skills/skills.json`에서 생성 · 542개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
+> `.agent-skills/skills.json`에서 생성 · 550개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
 
-### 🌐 웹 (78개)
+### 🌐 웹 (79개)
 
-하위 분류: `frontend` (16), `backend` (3), `design` (17), `api` (2), `auth` (1), `data` (13), `testing` (5), `accessibility` (1), `performance` (1), `graphics` (12), `capture` (7)
+하위 분류: `frontend` (16), `backend` (3), `design` (17), `api` (2), `auth` (1), `data` (13), `testing` (5), `accessibility` (1), `performance` (1), `graphics` (13), `capture` (7)
 
 <details>
 <summary>스킬 보기</summary>
@@ -460,12 +460,13 @@ node ~/.agents/jev/jev-harness.mjs \
 | `solid-glass` |
 | `vercel-agent-ui` |
 | `chrome-devtools-mcp` |
+| `threejs-cinematic-scenes` |
 
 </details>
 
-### 🏗 인프라 (34개)
+### 🏗 인프라 (36개)
 
-하위 분류: `deployment` (3), `environment` (2), `observability` (4), `security` (11), `cloud-data` (9), `automation` (0), `tooling` (5)
+하위 분류: `deployment` (3), `environment` (2), `observability` (4), `security` (11), `cloud-data` (9), `automation` (0), `tooling` (7)
 
 <details>
 <summary>스킬 보기</summary>
@@ -506,12 +507,14 @@ node ~/.agents/jev/jev-harness.mjs \
 | `kiri` |
 | `agentic-attack-detections` |
 | `claude-bughunter` |
+| `gembridge` |
+| `gggateway` |
 
 </details>
 
-### 🎮 게임 (58개)
+### 🎮 게임 (59개)
 
-하위 분류: `client` (10), `web` (5), `server` (1), `design-ui` (7), `audio` (1), `animation` (5), `motion-vfx` (4), `sprite-image` (3), `art-resources` (5), `storytelling` (0), `tooling` (10), `qa-performance` (5), `release` (2)
+하위 분류: `client` (10), `web` (5), `server` (1), `design-ui` (7), `audio` (1), `animation` (5), `motion-vfx` (4), `sprite-image` (4), `art-resources` (5), `storytelling` (0), `tooling` (10), `qa-performance` (5), `release` (2)
 
 <details>
 <summary>스킬 보기</summary>
@@ -576,12 +579,13 @@ node ~/.agents/jev/jev-harness.mjs \
 | `opengame` |
 | `3ds-max-modeling-suite` |
 | `game-anything` |
+| `pixelcore` |
 
 </details>
 
-### 🎬 크리에이티브 미디어 (53개)
+### 🎬 크리에이티브 미디어 (55개)
 
-하위 분류: `image` (13), `video` (23), `motion` (2), `audio` (2), `presentation` (1), `diagram` (3), `design` (7), `capture` (0), `storytelling` (2)
+하위 분류: `image` (13), `video` (24), `motion` (3), `audio` (2), `presentation` (1), `diagram` (3), `design` (7), `capture` (0), `storytelling` (2)
 
 <details>
 <summary>스킬 보기</summary>
@@ -641,12 +645,14 @@ node ~/.agents/jev/jev-harness.mjs \
 | `comfyui` |
 | `sculta` |
 | `rust-blender-mcp` |
+| `langcore-live2d-studio` |
+| `machinas-ugc-studio` |
 
 </details>
 
-### ⌨️ CLI 도구 (52개)
+### ⌨️ CLI 도구 (53개)
 
-하위 분류: `developer-cli` (12), `ai-cli` (22), `media-cli` (1), `automation-cli` (8), `search-cli` (8), `benchmark-cli` (1)
+하위 분류: `developer-cli` (13), `ai-cli` (22), `media-cli` (1), `automation-cli` (8), `search-cli` (8), `benchmark-cli` (1)
 
 <details>
 <summary>스킬 보기</summary>
@@ -705,12 +711,13 @@ node ~/.agents/jev/jev-harness.mjs \
 | `jarrodwatts-hud` |
 | `ccusage` |
 | `walle` |
+| `zword` |
 
 </details>
 
-### 🤖 AI 및 에이전트 (100개)
+### 🤖 AI 및 에이전트 (101개)
 
-하위 분류: `orchestration` (31), `agent-frameworks` (26), `skill-authoring` (6), `evaluation` (10), `memory` (9), `planning-review` (13), `discovery` (3), `prompting` (2)
+하위 분류: `orchestration` (32), `agent-frameworks` (26), `skill-authoring` (6), `evaluation` (10), `memory` (9), `planning-review` (13), `discovery` (3), `prompting` (2)
 
 <details>
 <summary>스킬 보기</summary>
@@ -817,6 +824,7 @@ node ~/.agents/jev/jev-harness.mjs \
 | `token-optimizer` |
 | `gora` |
 | `how-agentic` |
+| `sleepytoken` |
 
 </details>
 
@@ -1074,6 +1082,12 @@ PYTHONDONTWRITEBYTECODE=1 python3 scripts/changelog.py check
 
 <!-- WHATS-NEW:START -->
 
+## 🆕 v2026-12-10 업데이트
+
+| 변경 사항 | 상세 내용 |
+|--------|---------|
+| **에이전트·크리에이티브·게이트웨이·리버스 엔지니어링 오퍼레이터 번들 (`agent-creative-and-re-operators`, 총 550개 스킬)** | 소스 고정 오퍼레이터 스킬 8종을 추가하고 [`game-anything`](.agent-skills/game-anything/SKILL.md)([`HKUDS/Game-Anything`](https://github.com/HKUDS/Game-Anything) `b426224c`, MIT) 핀을 갱신했습니다: [`sleepytoken`](.agent-skills/sleepytoken/SKILL.md)(`erkamyaman/sleepytoken`, MIT — 야간 유휴 토큰 오케스트레이터), [`langcore-live2d-studio`](.agent-skills/langcore-live2d-studio/SKILL.md)(`Misakago/langcore-live2d-studio`, MIT — 제로 SDK WebGL2 47파츠 Live2D·로컬 ARKit 52), [`gembridge`](.agent-skills/gembridge/SKILL.md)(`mingzi206-gh/GemBridge`, MIT — Gemini/Claude Web용 Remote MCP `/mcp` OAuth 2.1 브리지), [`threejs-cinematic-scenes`](.agent-skills/threejs-cinematic-scenes/SKILL.md)(`michaelheina/threejs-cinematic-skill-for-agents`, MIT — 시네마틱 Three.js r187 룩뎁·4K 파이프라인), [`machinas-ugc-studio`](.agent-skills/machinas-ugc-studio/SKILL.md)(`machina-exm/machinas-ugc-studio`, MIT — 로컬 Bun/FFmpeg UGC 스튜디오 + 4종 스킬), [`gggateway`](.agent-skills/gggateway/SKILL.md)(`GoldenglowMeow/GGGateway`, AGPL-3.0 무벤더링 오퍼레이터 — iOS/Android Google AI Studio 로컬 게이트웨이), [`pixelcore`](.agent-skills/pixelcore/SKILL.md)(`xikhar/pixelcore`, MIT — 절차적 WebGL2 픽셀 아트·조명 엔진), [`zword`](.agent-skills/zword/SKILL.md)(`sai2fast/zword`, Apache-2.0 — 순수 Rust 바이너리 디컴파일러 CLI·`zword-mcp`, `reverse-engineering-tools` 연동). 각 스킬은 `<=1536B` 정규 `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, 오프라인 `scripts/preflight.py`, 동기화된 `docs/attribution.md`/`setup-all-skills-prompt.md`/`docs/on-demand-runtimes.md`, 회귀 테스트 `scripts/test_agent_creative_and_re_operators.py`를 포함합니다. |
+
 ## 🆕 v2026-12-08 업데이트
 
 | 변경 사항 | 상세 내용 |
@@ -1107,15 +1121,6 @@ PYTHONDONTWRITEBYTECODE=1 python3 scripts/changelog.py check
 |--------|---------|
 | **`rete` 단일 파일 RDF 아카이브·SPARQL 운영 스킬 추가 (총 488개 스킬)** | [`caviri/rete`](https://github.com/caviri/rete) `0.7.8`(`c38b7ffb304dfaeb9c8ad3a37dd6416678e198e0`, Apache-2.0)을 고정 참조하는 `.agent-skills/rete` (`infrastructure` / `cloud-data`)를 추가했습니다. 단일 파일 `.rete` 빌드(`0x08` 포맷, `0x05`–`0x08` 읽기 호환), HTTP Range 기반 SPARQL/openCypher/SHACL/OWL 2 QL 질의, `rete-graph` 라이브러리와 네이티브 `rete-cli` 구분, 오프라인 JSON-LD `@context` 매핑, S3/R2 CORS 요구사항 및 비공개 그래프의 로컬 `rete.mcpb` vs 호스트 MCP 격리를 다룹니다. `SKILL.toon`, `references/upstream.md`, `references/source.json`(SHA-256 10건 검증), 오프라인 `scripts/preflight.py`, `evals/evals.json`, `scripts/test_rete_skill.py`를 포함합니다. |
 | **코딩 에이전트 생태계 번들 추가 (`coding-agent-ecosystem`, 총 487개 스킬)** | 코딩 에이전트 깃허브 20선 링크에서 `oh-my-claudecode`를 제외한 19개 프로젝트 중 미등록 13종(`thedotmack-mem`, `beads`, `serena`, `chrome-devtools-mcp`, `superpowers`, `gstack`, `official-agent-skills`, `orca`, `wshobson-agents`, `happy`, `cc-switch`, `jarrodwatts-hud`, `ccusage`)을 source-pinned 스킬로 추가하고 기존 6종(`rtk`, `context-mode`, `graphify`, `context7`, `spec-kit`, `ruflo`)과 함께 번들로 묶었습니다. 각 신규 스킬은 `SKILL.md`, `SKILL.toon`, `references/upstream.md`, 검증된 SHA-256 다이제스트가 담긴 `references/source.json`, 오프라인 `scripts/preflight.py`, `evals/evals.json`을 포함하며 3개 언어 README, `setup-all-skills-prompt.md`, `docs/attribution.md`를 함께 동기화했습니다. |
-
-## 🆕 v2026-11-24 업데이트
-
-| 변경 사항 | 상세 내용 |
-|--------|---------|
-| **Gemini 앱으로 README 시각 자료 전면 교체** | 표지와 다이어그램 3종을 같은 짙은 남색·시안·바이올렛 팔레트의 16:9 Gemini(이미지 모드) 작품으로 교체했습니다. `jeo-code`와 `jeopi`의 히어로 이미지를 캐릭터 참고 이미지로 썼으며, `assets/readme-cover.webp`와 `assets/how-it-works.webp`, `assets/catalog-map.webp`, `assets/skill-lifecycle.webp`가 새 파일입니다(직접 작성한 `.svg`는 제거). 글자는 `README.md`, `skills.json` 카테고리, `jeo-skill` 명령과 대조해 눈으로 확인했고, 출처는 `assets/readme-visuals.json`에 기록했습니다. 문서 전용 변경입니다. |
-| **카탈로그 474개로 확대** | `fast-anything`, `opencompass`, `vespa`, `mobile-agent-testers`, `langfuse`, `artex`, `vercel-agent-ui`, `mroffice`와 카탈로그를 466개로 만든 게임·3D·크리에이티브 AI 스킬 15종을 추가했습니다. README 3개 언어 목록, `skills.json`, `SKILL.toon`은 매니페스트에서 재생성했고 `validate-catalog-projections.py`가 474개 스킬·10개 카테고리를 확인합니다. |
-| **Jev 하이브리드 스킬 라우팅 v3** | `bge-m3` 임베딩과 `bge-reranker-v2-m3` 리랭커를 launchd 관리 로컬 백엔드로 추가했습니다(`jev/com.jeo-skills.bge-m3-embed.plist`, `jev/com.jeo-skills.bge-reranker-v2-m3.plist`). `scripts/build-skill-routing-index.mjs`, `jev/routing-eval/`의 골든 프롬프트 세트와 기준선 결과, `jev-setup.sh` 설정 자동화, 확실한 카탈로그 일치가 없으면 스킬을 억지로 고르지 않고 그렇다고 알리는 기권 인식 프롬프트 훅도 포함합니다. |
-| **설치 시 ctx 투영·지식 연결** | `jeo-skill install`이 호스트 컨텍스트 투영, `ctx` 수명 주기 CLI, 이식 가능한 훅을 연결합니다. second-brain과 온톨로지의 CRUD·검색·임베딩·MCP 등록도 설치 시 연결되고, 고정된 `install.sh` sha256이 커밋된 설치 스크립트와 다시 일치합니다. |
 
 > 📜 이전 기록: [`changelog/ko/`](changelog/ko/) (월별 파일, 최신순).
 

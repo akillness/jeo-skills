@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "skill": "gggateway",
+  "repository": "GoldenglowMeow/GGGateway",
+  "commit": "b059548713a580670d6f0e64241d4364d598c784",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "cddc433796c81bb67bfb8ad21b703c37ce4ac40cd54d7bbee1d3614f3375684a",
+      "size": 8744,
+      "url": "https://github.com/GoldenglowMeow/GGGateway/blob/b059548713a580670d6f0e64241d4364d598c784/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "8d56b405468aad11f87ab5763f901e276e08d9646ff5c8481b1762b6b789e9ed",
+      "size": 34524,
+      "url": "https://github.com/GoldenglowMeow/GGGateway/blob/b059548713a580670d6f0e64241d4364d598c784/LICENSE"
+    },
+    {
+      "path": "iOS/project.yml",
+      "sha256": "9b662a10b7e81ba81160370cfe96959fe951fd3dac91ad1795f50a43369cb0d8",
+      "size": 2919,
+      "url": "https://github.com/GoldenglowMeow/GGGateway/blob/b059548713a580670d6f0e64241d4364d598c784/iOS/project.yml"
+    },
+    {
+      "path": "Android/settings.gradle.kts",
+      "sha256": "a51d3dd4bc19d211559da87c008f731356c12c301fcde30bf887431ea000dfdc",
+      "size": 349,
+      "url": "https://github.com/GoldenglowMeow/GGGateway/blob/b059548713a580670d6f0e64241d4364d598c784/Android/settings.gradle.kts"
+    }
+  ],
+  "tools": [
+    {
+      "name": "git"
+    },
+    {
+      "name": "xcodegen"
+    },
+    {
+      "name": "xcodebuild"
+    },
+    {
+      "name": "java"
+    }
+  ]
+}

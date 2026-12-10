@@ -1,0 +1,15 @@
+N:sleepytoken
+D:Operate erkamyaman/sleepytoken, a Rust CLI that mines unfinished ideas from local Claude, Codex, Gemini, and other coding-agent sessions, Markdown/Obsidian notes, TODO comments, GitHub issues, and optional Notion/Linear/
+G:sleepytoken ai-agents orchestration overnight-agents token-budget claude-code codex gemini rust automation
+U[2]:
+  Operate erkamyaman/sleepytoken, a Rust CLI that mines unfinished ideas from local Claude, Codex, Gemini, and o
+  Boundary: Confirm paid overage billing is disabled on all agent subscriptions before unattended runs; inspect 
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Verify installation channel and Rust/Node/Homebrew availability before installing
+  3,Homebrew: brew install erkamyaman/tap/sleepytoken
+  4,npm or Cargo (Rust 1.97+): npm install -g sleepytoken or cargo install sleepytoken
+  5,Inspect local agent availability and remaining quota windows before queuing work: sleepytoken status
+  6,Preview mined and ranked task candidates from local sessions; Markdown/Obsidian notes; TODOs; and gh issues: s
+R[1]:
+  Pinned upstream commit 463727717270cefed666bf1b0ca329c565f80bf7

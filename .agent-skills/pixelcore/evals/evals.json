@@ -1,0 +1,33 @@
+{
+  "skill_name": "pixelcore",
+  "evals": [
+    {
+      "id": "pixelcore-scaffold-game-and-single-html",
+      "prompt": "Build a 480x270 lit pixel-art side-scrolling platformer in a single shareable HTML file using pixelcore.",
+      "expected_outcome": "Runs `python3 scripts/preflight.py --json` first, scaffolds with `scripts/new-project --kind game --size 480x270`, uses procedural depth planes, `paintSurface`, and deferred 2D lighting, verifies via `shot --strict` / `node-run`, and packages with `build-single`.",
+      "assertions": [
+        "runs offline preflight scripts/preflight.py --json first",
+        "uses new-project --kind game --size 480x270 and procedural paintSurface/deferred lighting",
+        "verifies via shot or node-run before build-single"
+      ]
+    },
+    {
+      "id": "pixelcore-seamless-loop-recording",
+      "prompt": "Create a 6-second seamless pixel-art loop of a dusk station and export an MP4 and GIF.",
+      "expected_outcome": "Uses `--kind loop`, validates seam and motion checks with `round` / `record --pix-fmt yuv444p`, and gates headless Chrome/`ffmpeg` execution with user confirmation.",
+      "assertions": [
+        "uses loop deliverable and record --pix-fmt yuv444p",
+        "gates headless Chrome captures and ffmpeg recording with user confirmation"
+      ]
+    },
+    {
+      "id": "pixelcore-raster-snap-route-out",
+      "prompt": "Take this blurry AI-generated PNG sprite sheet and quantize/snap it to a clean discrete pixel grid.",
+      "expected_outcome": "Recognizes this is raster post-processing of an existing PNG rather than procedural WebGL2 scene/game authoring and routes to `mono-pix` or `sprite-gen`.",
+      "assertions": [
+        "routes blurry AI PNG quantization to mono-pix or sprite-gen",
+        "does not force pixelcore for discrete raster sprite-sheet snapping"
+      ]
+    }
+  ]
+}

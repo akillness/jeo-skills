@@ -366,11 +366,11 @@ node ~/.agents/jev/jev-harness.mjs --profile "${JEV_PROFILE:?Select the current 
 
 ## 📚 Skills List
 
-> Generated from `.agent-skills/skills.json` · 542 skills · expand a category to see its skills.
+> Generated from `.agent-skills/skills.json` · 550 skills · expand a category to see its skills.
 
-### 🌐 Web (78)
+### 🌐 Web (79)
 
-Subcategories: `frontend` (16), `backend` (3), `design` (17), `api` (2), `auth` (1), `data` (13), `testing` (5), `accessibility` (1), `performance` (1), `graphics` (12), `capture` (7)
+Subcategories: `frontend` (16), `backend` (3), `design` (17), `api` (2), `auth` (1), `data` (13), `testing` (5), `accessibility` (1), `performance` (1), `graphics` (13), `capture` (7)
 
 <details>
 <summary>Show Web skills</summary>
@@ -455,12 +455,13 @@ Subcategories: `frontend` (16), `backend` (3), `design` (17), `api` (2), `auth` 
 | `solid-glass` |
 | `vercel-agent-ui` |
 | `chrome-devtools-mcp` |
+| `threejs-cinematic-scenes` |
 
 </details>
 
-### 🏗 Infrastructure (34)
+### 🏗 Infrastructure (36)
 
-Subcategories: `deployment` (3), `environment` (2), `observability` (4), `security` (11), `cloud-data` (9), `automation` (0), `tooling` (5)
+Subcategories: `deployment` (3), `environment` (2), `observability` (4), `security` (11), `cloud-data` (9), `automation` (0), `tooling` (7)
 
 <details>
 <summary>Show Infrastructure skills</summary>
@@ -501,12 +502,14 @@ Subcategories: `deployment` (3), `environment` (2), `observability` (4), `securi
 | `kiri` |
 | `agentic-attack-detections` |
 | `claude-bughunter` |
+| `gembridge` |
+| `gggateway` |
 
 </details>
 
-### 🎮 Game (58)
+### 🎮 Game (59)
 
-Subcategories: `client` (10), `web` (5), `server` (1), `design-ui` (7), `audio` (1), `animation` (5), `motion-vfx` (4), `sprite-image` (3), `art-resources` (5), `storytelling` (0), `tooling` (10), `qa-performance` (5), `release` (2)
+Subcategories: `client` (10), `web` (5), `server` (1), `design-ui` (7), `audio` (1), `animation` (5), `motion-vfx` (4), `sprite-image` (4), `art-resources` (5), `storytelling` (0), `tooling` (10), `qa-performance` (5), `release` (2)
 
 <details>
 <summary>Show Game skills</summary>
@@ -571,12 +574,13 @@ Subcategories: `client` (10), `web` (5), `server` (1), `design-ui` (7), `audio` 
 | `opengame` |
 | `3ds-max-modeling-suite` |
 | `game-anything` |
+| `pixelcore` |
 
 </details>
 
-### 🎬 Creative Media (53)
+### 🎬 Creative Media (55)
 
-Subcategories: `image` (13), `video` (23), `motion` (2), `audio` (2), `presentation` (1), `diagram` (3), `design` (7), `capture` (0), `storytelling` (2)
+Subcategories: `image` (13), `video` (24), `motion` (3), `audio` (2), `presentation` (1), `diagram` (3), `design` (7), `capture` (0), `storytelling` (2)
 
 <details>
 <summary>Show Creative Media skills</summary>
@@ -636,12 +640,14 @@ Subcategories: `image` (13), `video` (23), `motion` (2), `audio` (2), `presentat
 | `comfyui` |
 | `sculta` |
 | `rust-blender-mcp` |
+| `langcore-live2d-studio` |
+| `machinas-ugc-studio` |
 
 </details>
 
-### ⌨️ CLI Tools (52)
+### ⌨️ CLI Tools (53)
 
-Subcategories: `developer-cli` (12), `ai-cli` (22), `media-cli` (1), `automation-cli` (8), `search-cli` (8), `benchmark-cli` (1)
+Subcategories: `developer-cli` (13), `ai-cli` (22), `media-cli` (1), `automation-cli` (8), `search-cli` (8), `benchmark-cli` (1)
 
 <details>
 <summary>Show CLI Tools skills</summary>
@@ -700,12 +706,13 @@ Subcategories: `developer-cli` (12), `ai-cli` (22), `media-cli` (1), `automation
 | `jarrodwatts-hud` |
 | `ccusage` |
 | `walle` |
+| `zword` |
 
 </details>
 
-### 🤖 AI & Agents (100)
+### 🤖 AI & Agents (101)
 
-Subcategories: `orchestration` (31), `agent-frameworks` (26), `skill-authoring` (6), `evaluation` (10), `memory` (9), `planning-review` (13), `discovery` (3), `prompting` (2)
+Subcategories: `orchestration` (32), `agent-frameworks` (26), `skill-authoring` (6), `evaluation` (10), `memory` (9), `planning-review` (13), `discovery` (3), `prompting` (2)
 
 <details>
 <summary>Show AI &amp; Agents skills</summary>
@@ -812,6 +819,7 @@ Subcategories: `orchestration` (31), `agent-frameworks` (26), `skill-authoring` 
 | `token-optimizer` |
 | `gora` |
 | `how-agentic` |
+| `sleepytoken` |
 
 </details>
 
@@ -1066,6 +1074,12 @@ The manifest `.agent-skills/skills.json` is authoritative. Edit metadata there, 
 
 <!-- WHATS-NEW:START -->
 
+## 🆕 What's New in v2026-12-10
+
+| Change | Details |
+|--------|---------|
+| **Agent, creative media, gateway & reverse-engineering operators (`agent-creative-and-re-operators`, `550 skills total`)** | Adds 8 source-pinned operator skills and refreshes [`game-anything`](.agent-skills/game-anything/SKILL.md) ([`HKUDS/Game-Anything`](https://github.com/HKUDS/Game-Anything) `b426224c`, MIT): [`sleepytoken`](.agent-skills/sleepytoken/SKILL.md) (`erkamyaman/sleepytoken`, MIT — overnight agent quota runner), [`langcore-live2d-studio`](.agent-skills/langcore-live2d-studio/SKILL.md) (`Misakago/langcore-live2d-studio`, MIT code/skill — zero-SDK WebGL2 47-part Live2D + local ARKit 52), [`gembridge`](.agent-skills/gembridge/SKILL.md) (`mingzi206-gh/GemBridge`, MIT — Remote MCP `/mcp` OAuth 2.1 bridge for Gemini/Claude Web), [`threejs-cinematic-scenes`](.agent-skills/threejs-cinematic-scenes/SKILL.md) (`michaelheina/threejs-cinematic-skill-for-agents`, MIT — film-lens Three.js r187 scene/trailer pipeline), [`machinas-ugc-studio`](.agent-skills/machinas-ugc-studio/SKILL.md) (`machina-exm/machinas-ugc-studio`, MIT — local Bun/FFmpeg UGC studio + 4 skills), [`gggateway`](.agent-skills/gggateway/SKILL.md) (`GoldenglowMeow/GGGateway`, AGPL-3.0 operator-only — iOS/Android Google AI Studio local gateway), [`pixelcore`](.agent-skills/pixelcore/SKILL.md) (`xikhar/pixelcore`, MIT — procedural WebGL2 lit pixel art), and [`zword`](.agent-skills/zword/SKILL.md) (`sai2fast/zword`, Apache-2.0 — pure-Rust binary decompiler CLI + `zword-mcp`, wired into `reverse-engineering-tools`). Includes canonical `<=1536B` `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, offline `scripts/preflight.py`, synchronized `docs/attribution.md`/`setup-all-skills-prompt.md`/`docs/on-demand-runtimes.md`, and regression suite `scripts/test_agent_creative_and_re_operators.py`. |
+
 ## 🆕 What's New in v2026-12-08
 
 | Change | Details |
@@ -1099,15 +1113,6 @@ The manifest `.agent-skills/skills.json` is authoritative. Edit metadata there, 
 |--------|---------|
 | **`rete` single-file RDF archive & SPARQL operator (`488 skills total`)** | Adds `.agent-skills/rete` (`infrastructure` / `cloud-data`), source-pinned to [`caviri/rete`](https://github.com/caviri/rete) `0.7.8` (`c38b7ffb304dfaeb9c8ad3a37dd6416678e198e0`, Apache-2.0), covering single-file `.rete` RDF builds (`0x08` format, `0x05`–`0x08` read compatibility), HTTP Range SPARQL/openCypher/SHACL/OWL 2 QL querying, Python/JS-WASM `rete-graph` libraries vs native `rete-cli`, offline JSON-LD `@context` mapping, S3/R2 CORS boundaries, and local `rete.mcpb` vs public hosted MCP isolation. Includes `SKILL.toon`, `references/upstream.md`, `references/source.json` (10 verified SHA-256 digests), offline `scripts/preflight.py`, `evals/evals.json`, and `scripts/test_rete_skill.py`. |
 | **Coding agent ecosystem bundle (`coding-agent-ecosystem`, 487 skills total)** | Adds 13 source-pinned operator skills from the curated coding-agent GitHub roundup (`thedotmack-mem`, `beads`, `serena`, `chrome-devtools-mcp`, `superpowers`, `gstack`, `official-agent-skills`, `orca`, `wshobson-agents`, `happy`, `cc-switch`, `jarrodwatts-hud`, `ccusage`) alongside six existing catalog siblings (`rtk`, `context-mode`, `graphify`, `context7`, `spec-kit`, `ruflo`), excluding `oh-my-claudecode` as requested. Each new skill includes `SKILL.md`, `SKILL.toon`, `references/upstream.md`, `references/source.json` with verified SHA-256 digests, offline `scripts/preflight.py`, and `evals/evals.json`, with synchronized READMEs, `setup-all-skills-prompt.md`, and `docs/attribution.md`. |
-
-## 🆕 What's New in v2026-11-24
-
-| Change | Details |
-|--------|---------|
-| **README visuals regenerated with the Gemini app** | Replaced the cover and the three diagrams with 16:9 Gemini (Image mode) artwork in the same deep-indigo/cyan/violet palette, using `jeo-code` and `jeopi` hero art as character references: `assets/readme-cover.webp`, plus `assets/how-it-works.webp`, `assets/catalog-map.webp` and `assets/skill-lifecycle.webp` (the hand-authored `.svg` versions were removed). Labels were checked against `README.md`, `skills.json` categories and `jeo-skill` commands; provenance is recorded in `assets/readme-visuals.json`. Documentation only. |
-| **Catalog grows to 474 skills** | Adds `fast-anything`, `opencompass`, `vespa`, `mobile-agent-testers`, `langfuse`, `artex`, `vercel-agent-ui` and `mroffice`, and the 15 game, 3D and creative AI skills that took the catalog to 466. Three README inventories, `skills.json` and `SKILL.toon` are regenerated from the manifest (`validate-catalog-projections.py` reports 474 skills, 10 categories). |
-| **Jev hybrid skill routing v3** | Adds `bge-m3` embedding plus `bge-reranker-v2-m3` reranking as launchd-managed local backends (`jev/com.jeo-skills.bge-m3-embed.plist`, `jev/com.jeo-skills.bge-reranker-v2-m3.plist`), `scripts/build-skill-routing-index.mjs`, a golden prompt set with recorded baselines under `jev/routing-eval/`, setup automation in `jev-setup.sh`, and an abstention-aware prompt hook: with no confident catalog match the hook says so instead of forcing a skill. |
-| **Installer: ctx projection and knowledge wiring** | `jeo-skill install` wires host context projection, the `ctx` lifecycle CLI and portable hooks; second-brain and ontology CRUD, search, embeddings and MCP registration are wired on install; the pinned `install.sh` sha256 matches the committed installer again. |
 
 > 📜 Older entries: [`changelog/en/`](changelog/en/) (monthly files, newest first).
 

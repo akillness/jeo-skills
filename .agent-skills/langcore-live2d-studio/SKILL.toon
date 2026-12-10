@@ -1,0 +1,15 @@
+N:langcore-live2d-studio
+D:Operate Misakago/langcore-live2d-studio, a zero-SDK browser-native WebGL2 Live2D Studio and nb3-live2d-studio Agent Skill (47-part Nano Banana 3 RGBA decomposition, 4x4 Cubic Bezier FFD, WebGL2 hardware stencil masking, 
+G:langcore-live2d-studio creative-media motion live2d webgl2 arkit-52 mediapipe physics3 bezier-ffd character-rigging avatar
+U[2]:
+  Operate Misakago/langcore-live2d-studio, a zero-SDK browser-native WebGL2 Live2D Studio and nb3-live2d-studio 
+  Boundary: Replace the bundled LangCore (语核酱) mascot character textures with original character artwork before 
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Inspect Node.js/npm availability and clone Misakago/langcore-live2d-studio before installing dependencies (npm
+  3,Follow the 6-phase .agents/skills/nb3-live2d-studio/SKILL.md workflow and its 4 reference guides when adapting
+  4,Extract 47 pixel-aligned RGBA layers (scripts/process_rig.mjs + pngjs) into public/model/
+  5,Configure Body -> Neck -> Head forward kinematics; 4x4 Cubic Bezier FFD; Hardware Stencil eye clipping; and tr
+  6,Tune 10-chain Physics3 coupled pendulums (src/engine/physics.ts) and local MediaPipe ARKit 52 + One-Euro filte
+R[1]:
+  Pinned upstream commit 5ea6521652015f29146110d086e4366d7b9bbce7

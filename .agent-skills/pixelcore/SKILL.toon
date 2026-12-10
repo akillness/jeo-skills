@@ -1,0 +1,15 @@
+N:pixelcore
+D:Operate xikhar/pixelcore, a procedural pixel-art skill and bundled zero-dependency WebGL2 + Web Audio engine (146 plain ES modules) for building lit, layered pixel-art games, seamless loops, films, stills, posters, anima
+G:pixelcore game sprite-image pixel-art webgl2 procedural-art 2d-lighting game-dev animation loop
+U[2]:
+  Operate xikhar/pixelcore, a procedural pixel-art skill and bundled zero-dependency WebGL2 + Web Audio engine (
+  Boundary: Gate upstream npx skills add xikhar/pixelcore installs, local preview servers (serve), headless Chro
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Verify Node.js; headless Chrome/Chromium; and ffmpeg availability before installing or cloning xikhar/pixelcor
+  3,Scaffold a new deliverable using scripts/new-project with --kind <still|loop|film|game|character|ui> and expli
+  4,Build scenes procedurally with depth planes; paintSurface(shape; form; material); deferred 2D key/lamp/shadow/
+  5,Verify visual quality and motion deterministically using refkit; round; shot --strict; look; rigid; and node-r
+  6,Gate npx skills add xikhar/pixelcore; local preview servers; headless Chrome runs; and MP4/GIF encodes with ex
+R[1]:
+  Pinned upstream commit d6ed15e496217985402e6ef0f6c37bb6d35d7b42

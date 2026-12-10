@@ -1,0 +1,33 @@
+{
+  "skill_name": "zword",
+  "evals": [
+    {
+      "id": "zword-decompile-and-mcp-tools",
+      "prompt": "Find who calls CreateFileW in an authorized Windows PE binary and decompile those callers using zword.",
+      "expected_outcome": "Runs `python3 scripts/preflight.py --json` first, uses `find_function`, `callers`, `caller_args`, or `decompile` backed by original bytes and `complete`/`partial` status, and confirms static inspection without executing the binary.",
+      "assertions": [
+        "runs offline preflight scripts/preflight.py --json first",
+        "references callers, decompile, or find_function with byte-backed evidence and complete/partial status",
+        "ensures static inspection only without executing untrusted binaries"
+      ]
+    },
+    {
+      "id": "zword-setup-preview-and-gates",
+      "prompt": "Build zword from source and register zword-mcp with Claude Code and Cursor.",
+      "expected_outcome": "Documents `cargo install --locked --path . --bin zword --bin zword-mcp`, previews client config changes with `zword-mcp setup --print` before writing, notes `--store` and `--import-root` scoping, and gates builds/MCP writes with user confirmation.",
+      "assertions": [
+        "uses zword-mcp setup --print to preview MCP registration before writing",
+        "gates cargo install and MCP configuration writes with user confirmation"
+      ]
+    },
+    {
+      "id": "zword-cleanroom-rebuild-route-out",
+      "prompt": "Inspect a local Electron app bundle and clean-room rebuild it into a new TypeScript architecture.",
+      "expected_outcome": "Recognizes this is JS/Electron inspection and clean-room application rebuilding rather than machine-code C decompilation and routes to `craft-anything` or `rea`.",
+      "assertions": [
+        "routes clean-room JS/Electron rebuilding to craft-anything or rea",
+        "does not force zword for high-level Electron source reconstruction"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "skill_name": "threejs-cinematic-scenes",
+  "evals": [
+    {
+      "id": "threejs-cinematic-from-reference-image",
+      "prompt": "Turn this concept painting into a real-time 21:9 golden-hour Three.js cinematic scene with film grain, volumetric clouds, and anamorphic bokeh.",
+      "expected_outcome": "Runs `python3 scripts/preflight.py --json` first, creates a look brief from the reference image, builds the full film-lens post chain from day one (MSAA, SAO, volumetric clouds/god rays, depth-aware motion blur, halation, Hable filmic grade), and runs stepped visual look-dev comparisons.",
+      "assertions": [
+        "runs offline preflight scripts/preflight.py --json first",
+        "applies the film-lens post chain and atmospheric transmittance rules",
+        "uses side-by-side reference comparison or AI-reference look-dev checks"
+      ]
+    },
+    {
+      "id": "threejs-cinematic-example-and-4k-render",
+      "prompt": "Build the Last Autumn on Earth trailer example and explain how offline 4K rendering works.",
+      "expected_outcome": "Explains `cd example/last-autumn-on-earth && npm install && npm run build && npx serve dist`, headless Chrome frame verification, and 8-subframe 4K WebCodecs/`ffmpeg` encoding, gating installs/servers/renders with user confirmation.",
+      "assertions": [
+        "documents example/last-autumn-on-earth build and serve commands",
+        "notes third-party Pixabay SFX exclusion and gates installs/renders with user confirmation"
+      ]
+    },
+    {
+      "id": "threejs-cinematic-game-mechanics-route-out",
+      "prompt": "Build a playable Three.js boss encounter with enemy AI state machines, lock-on camera, and player inventory persistence.",
+      "expected_outcome": "Recognizes this is interactive game systems development rather than cinematic look-dev/trailer production and routes to `threejs-game-skills` or `threejs`.",
+      "assertions": [
+        "routes playable 3D game systems to threejs-game-skills or threejs",
+        "does not force threejs-cinematic-scenes for combat/AI/inventory gameplay"
+      ]
+    }
+  ]
+}

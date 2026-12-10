@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "skill": "threejs-cinematic-scenes",
+  "repository": "michaelheina/threejs-cinematic-skill-for-agents",
+  "commit": "036ee2a878f27991a8a3116c3a365f62e2813811",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "bd2d1d182a925421aee951ede4fbc121d13eb57f80826ce3adabaa14659db193",
+      "size": 7654,
+      "url": "https://github.com/michaelheina/threejs-cinematic-skill-for-agents/blob/036ee2a878f27991a8a3116c3a365f62e2813811/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "209b8d06ebc0af4883b6a0a88960571434e445061a3face6d835707c530d149e",
+      "size": 1070,
+      "url": "https://github.com/michaelheina/threejs-cinematic-skill-for-agents/blob/036ee2a878f27991a8a3116c3a365f62e2813811/LICENSE"
+    },
+    {
+      "path": "skills/threejs-cinematic-scenes/SKILL.md",
+      "sha256": "a1011438b3d8e1426e74156967f5e16648b257189bf6a657fddba08abf2283f8",
+      "size": 13191,
+      "url": "https://github.com/michaelheina/threejs-cinematic-skill-for-agents/blob/036ee2a878f27991a8a3116c3a365f62e2813811/skills/threejs-cinematic-scenes/SKILL.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "node"
+    },
+    {
+      "name": "npm"
+    },
+    {
+      "name": "ffmpeg"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

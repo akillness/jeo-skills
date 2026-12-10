@@ -12,4 +12,4 @@ S[6]{n,action}:
   5,Attach to an isolated coding-agent workspace on demand with bash scripts/install.sh <workspace> --claude (or -
   6,Validate deterministic gameplay rules; seeds; and six-check quality criteria before opening a GameHub PR
 R[1]:
-  Pinned upstream commit 61b25df648cae1029d3f5d449dd5be3c3eee578e
+  Pinned upstream commit b426224c327e9452aed548ae1702b8efd164b75f

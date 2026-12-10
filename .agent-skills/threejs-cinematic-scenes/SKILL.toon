@@ -1,0 +1,15 @@
+N:threejs-cinematic-scenes
+D:Operate michaelheina/threejs-cinematic-skill-for-agents, a director-tuned Three.js (r187 + GLSL) cinematic scene and trailer skill plus 64-second 12-shot reference production (example/last-autumn-on-earth). Use when turn
+G:threejs-cinematic-scenes web graphics threejs cinematic glsl postprocessing volumetric-clouds film-lens trailer 4k-render
+U[2]:
+  Operate michaelheina/threejs-cinematic-skill-for-agents, a director-tuned Three.js (r187 + GLSL) cinematic sce
+  Boundary: Third-party Pixabay audio assets are not bundled upstream; gate npm install, local preview servers, 
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Inspect Node.js; npm; Chrome/Chromium; and ffmpeg availability before cloning michaelheina/threejs-cinematic-s
+  3,Read the reference image for lens focal length; sun elevation; atmospheric transmittance; palette; and scale c
+  4,Scaffold the full film-lens post chain from day one (MSAA; fixed-noise SAO; volumetric shadowed in-scattering;
+  5,Block the hero camera; terrain; atmospheric sky/volumetric clouds; hero weathering shaders; and life/particles
+  6,To inspect or build the 12-shot trailer example on demand: cd example/last-autumn-on-earth && npm install && n
+R[1]:
+  Pinned upstream commit 036ee2a878f27991a8a3116c3a365f62e2813811

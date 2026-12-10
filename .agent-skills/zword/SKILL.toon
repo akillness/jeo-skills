@@ -1,0 +1,15 @@
+N:zword
+D:Operate sai2fast/zword, a pure-Rust (Apache-2.0, Rust 1.98+, ~60 MB memory, no JVM/Python) binary reverse engineering engine shipping the zword CLI and multi-agent zword-mcp server. Decompiles ELF, PE, Mach-O, firmware, 
+G:zword cli-tools developer-cli reverse-engineering decompiler binary-analysis mcp rust elf mach-o
+U[2]:
+  Operate sai2fast/zword, a pure-Rust (Apache-2.0, Rust 1.98+, ~60 MB memory, no JVM/Python) binary reverse engi
+  Boundary: Inspect only authorized/owned binaries or samples inside an isolated workspace; never execute untrus
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Choose an approved installation channel and verify Rust 1.98+ if building from source
+  3,Prebuilt package: download and verify archive checksum from sai2fast/zword releases (docs/install.md#prebuilt-
+  4,Source build: cargo install --locked --path . --bin zword --bin zword-mcp
+  5,Preview MCP client registration dry-run first (zword-mcp setup --print) before running zword-mcp setup or manu
+  6,Start with unfamiliar-file triage (docs/quickstart.md#start-with-an-unfamiliar-file) and keep untrusted sample
+R[1]:
+  Pinned upstream commit a83dfd13db6481f69c0da2ee870b9228f9350122

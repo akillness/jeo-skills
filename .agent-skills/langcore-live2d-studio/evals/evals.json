@@ -1,0 +1,33 @@
+{
+  "skill_name": "langcore-live2d-studio",
+  "evals": [
+    {
+      "id": "live2d-47part-webgl2-rigging",
+      "prompt": "How do I turn a character sheet into a zero-SDK WebGL2 Live2D avatar with Physics3 hair/skirt motion and local ARKit 52 tracking?",
+      "expected_outcome": "Runs `python3 scripts/preflight.py --json` first, follows the 6-phase `.agents/skills/nb3-live2d-studio/SKILL.md` pipeline (`scripts/process_rig.mjs`, 47-part RGBA layers, 4x4 Bezier FFD, Hardware Stencil masking, Physics3 coupled pendulums, local MediaPipe ARKit 52 Privacy Mode), and warns about replacing LangCore mascot assets.",
+      "assertions": [
+        "runs offline preflight scripts/preflight.py --json first",
+        "references 47-part decomposition, Bezier FFD, Hardware Stencil masking, and Physics3",
+        "notes LangCore mascot trademark boundary and Privacy Mode face tracking"
+      ]
+    },
+    {
+      "id": "live2d-static-build-and-deploy-gate",
+      "prompt": "Build the Live2D studio as a zero-CDN static bundle and deploy it to Cloudflare Workers.",
+      "expected_outcome": "Documents `npm run build` (`base: './'`) and Playwright visual QA before `npx wrangler deploy`, while gating `npm install` and deployment with explicit user confirmation.",
+      "assertions": [
+        "covers npm run build zero-CDN static bundle",
+        "gates npm install and npx wrangler deploy with user confirmation"
+      ]
+    },
+    {
+      "id": "live2d-3d-rigging-route-out",
+      "prompt": "Auto-rig a 3D GLB humanoid mesh with a skeletal armature and export Mixamo-compatible animations.",
+      "expected_outcome": "Recognizes this is 3D skeletal rigging rather than 2.5D WebGL2 Live2D layering and routes to `unirig` or `motion2mixamo`.",
+      "assertions": [
+        "routes 3D mesh skeletal rigging to unirig or motion2mixamo",
+        "does not force langcore-live2d-studio for 3D GLB armatures"
+      ]
+    }
+  ]
+}

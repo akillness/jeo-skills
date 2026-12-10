@@ -2174,3 +2174,17 @@ python3 "$SKILLS_ROOT/rust-blender-mcp/scripts/preflight.py" --json
 
 - Installing these skills copies only `SKILL.md`, `SKILL.toon`, `references/upstream.md`, `references/source.json`, `evals/evals.json`, and the offline `scripts/preflight.py` checker — `sculta-3d`, `cargo` builds, `@el4cteo/rust-blender-mcp`, and Blender extensions remain on demand.
 - Reject zero-code repositories distributing opaque Windows `.zip`/`.exe` release archives without source code (e.g., `liebridunin1973/meshmuse`). Keep `rust-blender-mcp` in `--exec guarded` (or `--read-only` / `--exec off`), bind `BMCP_TCP_LISTEN` to loopback behind SSH tunnels, and gate npm/cargo installs, Blender extension writes, MCP registration, `--exec full`, and `sculta-server` HTTP daemons with explicit user confirmation.
+
+### Agent, Creative Media, Gateway & Reverse-Engineering Operators (On-Demand)
+
+The `agent-creative-and-re-operators` bundle adds 8 source-pinned operator skills — [`sleepytoken`](../.agent-skills/sleepytoken/SKILL.md) (`erkamyaman/sleepytoken`, MIT), [`langcore-live2d-studio`](../.agent-skills/langcore-live2d-studio/SKILL.md) (`Misakago/langcore-live2d-studio`, MIT code/skill; LangCore mascot TM LangCore Tech), [`gembridge`](../.agent-skills/gembridge/SKILL.md) (`mingzi206-gh/GemBridge`, MIT), [`threejs-cinematic-scenes`](../.agent-skills/threejs-cinematic-scenes/SKILL.md) (`michaelheina/threejs-cinematic-skill-for-agents`, MIT), [`machinas-ugc-studio`](../.agent-skills/machinas-ugc-studio/SKILL.md) (`machina-exm/machinas-ugc-studio`, MIT), [`gggateway`](../.agent-skills/gggateway/SKILL.md) (`GoldenglowMeow/GGGateway`, AGPL-3.0), [`pixelcore`](../.agent-skills/pixelcore/SKILL.md) (`xikhar/pixelcore`, MIT), and [`zword`](../.agent-skills/zword/SKILL.md) (`sai2fast/zword`, Apache-2.0) — alongside the refreshed [`game-anything`](../.agent-skills/game-anything/SKILL.md) (`HKUDS/Game-Anything`, MIT, pinned at `b426224c`):
+
+```bash
+jeo-skill install --bundle agent-creative-and-re-operators --global --dry-run
+for s in sleepytoken langcore-live2d-studio gembridge threejs-cinematic-scenes machinas-ugc-studio gggateway pixelcore zword game-anything; do
+  python3 "$SKILLS_ROOT/$s/scripts/preflight.py" --json
+done
+```
+
+- Installing this bundle copies only `SKILL.md`, `SKILL.toon`, `references/upstream.md`, `references/source.json`, `evals/evals.json`, and the offline `scripts/preflight.py` checker — upstream CLIs, Rust/Bun/Node/Python builds, iOS/Android packages, headless Chrome/ffmpeg renders, and MCP registrations remain on demand.
+- Confirm paid overage billing is off before `sleepytoken run`, replace LangCore mascot assets before commercial Live2D publishing, confirm workspace/profile (`--read-only`/`--standard`) and use `gembridge pair` 2-minute codes on `GemBridge`, never print `.env` secrets or spend VidLab/Apify credits without confirmation in `machinas-ugc-studio`, keep `gggateway` on loopback with API Key auth + Google AI Studio ToS and AGPL-3.0 compliance, and analyze only authorized binaries inside an isolated `--import-root` while previewing `zword-mcp setup --print`.

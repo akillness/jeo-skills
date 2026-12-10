@@ -1,0 +1,33 @@
+{
+  "skill_name": "gggateway",
+  "evals": [
+    {
+      "id": "gggateway-local-build-and-endpoints",
+      "prompt": "How do I build GGGateway from source for Android or iOS and connect an OpenAI-compatible client to it?",
+      "expected_outcome": "Runs `python3 scripts/preflight.py --json` first, documents `xcodegen`/`xcodebuild` (iOS 17+) and `./gradlew :gateway:test :app:assembleDebug` (Android 10+, JDK 17), provides `/v1` and `/v1beta` loopback endpoints on `127.0.0.1:18080` with `pg-` model IDs, and gates builds/tunneling with user confirmation.",
+      "assertions": [
+        "runs offline preflight scripts/preflight.py --json first",
+        "documents Android Gradle and iOS XcodeGen build commands plus loopback 18080 endpoints",
+        "notes AGPL-3.0 license, Google AI Studio ToS warning, and API Key gating for LAN/tunnel"
+      ]
+    },
+    {
+      "id": "gggateway-android-webview-and-security",
+      "prompt": "GG Gateway fails on an older Android WebView and I want to expose it over Cloudflare Tunnel.",
+      "expected_outcome": "Explains `MULTI_PROFILE` / `GET_COOKIE_INFO` / lightweight WAA fallback and `adb shell dumpsys webviewupdate`, requires mandatory API Key auth before enabling Cloudflare Named Tunnel, and keeps cookies/keys private.",
+      "assertions": [
+        "explains Android WebView fallback modes and adb dumpsys webviewupdate",
+        "requires API Key authentication before enabling Cloudflare Tunnel"
+      ]
+    },
+    {
+      "id": "gggateway-local-repo-mcp-route-out",
+      "prompt": "Connect Claude Web and Gemini Web directly to my local Git repository with file snapshots over Remote MCP.",
+      "expected_outcome": "Recognizes this is local repository Remote MCP bridging rather than a mobile Google AI Studio gateway and routes to `gembridge`.",
+      "assertions": [
+        "routes local-repo Remote MCP bridging to gembridge",
+        "does not force gggateway for local repository MCP editing"
+      ]
+    }
+  ]
+}

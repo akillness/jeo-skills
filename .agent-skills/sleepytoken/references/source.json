@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "skill": "sleepytoken",
+  "repository": "erkamyaman/sleepytoken",
+  "commit": "463727717270cefed666bf1b0ca329c565f80bf7",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "75362a1eb7ac7ab03960c0fa4ae43c5bf7fc71f9a68ee8ee7c44e6d8f97112e1",
+      "size": 15112,
+      "url": "https://github.com/erkamyaman/sleepytoken/blob/463727717270cefed666bf1b0ca329c565f80bf7/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "f7c6d76768cf5bdcd8fbc9f4df6b040789ed9802707e49987dd8357a6bd92759",
+      "size": 1081,
+      "url": "https://github.com/erkamyaman/sleepytoken/blob/463727717270cefed666bf1b0ca329c565f80bf7/LICENSE"
+    },
+    {
+      "path": "Cargo.toml",
+      "sha256": "af1cee3abc47574737dff96606ae070b7cc1213fbb8aea8efe5a220f6dd102c4",
+      "size": 954,
+      "url": "https://github.com/erkamyaman/sleepytoken/blob/463727717270cefed666bf1b0ca329c565f80bf7/Cargo.toml"
+    }
+  ],
+  "tools": [
+    {
+      "name": "cargo"
+    },
+    {
+      "name": "npm"
+    },
+    {
+      "name": "brew"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

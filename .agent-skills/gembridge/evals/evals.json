@@ -1,0 +1,34 @@
+{
+  "skill_name": "gembridge",
+  "evals": [
+    {
+      "id": "gembridge-connect-cloud-ai-to-local-repo",
+      "prompt": "I want to connect Gemini Web and Claude Web to my local repository over HTTPS using GemBridge.",
+      "expected_outcome": "Runs `python3 scripts/preflight.py --json`, asks for the target `--workspace` directory and security profile (`--read-only`, `--standard`, or Power), recommends `uvx gembridge up` with `gembridge pair` 2-minute OAuth 2.1 pairing codes, and keeps `/ui` loopback-only.",
+      "assertions": [
+        "runs offline preflight scripts/preflight.py --json first",
+        "asks to confirm workspace path and permission profile before launch",
+        "prefers gembridge pair 2-minute pairing codes over exposing master TASK_GATEWAY_TOKEN"
+      ]
+    },
+    {
+      "id": "gembridge-service-and-doctor",
+      "prompt": "Install GemBridge as a background OS service and check its health.",
+      "expected_outcome": "Notes that `gembridge service install` requires persistent `pip install` / `uv tool install` (not ephemeral `uvx`), documents `gembridge doctor --json`, and gates installation/service registration with user confirmation.",
+      "assertions": [
+        "states gembridge service install requires persistent pip or uv tool install",
+        "uses gembridge doctor for health verification",
+        "gates installs and service registration with user confirmation"
+      ]
+    },
+    {
+      "id": "gembridge-mobile-ai-studio-route-out",
+      "prompt": "Turn my Android phone's Google AI Studio web login session into a local OpenAI-compatible endpoint.",
+      "expected_outcome": "Recognizes this is mobile Google AI Studio web-session proxying rather than local-repo Remote MCP bridging and routes to `gggateway`.",
+      "assertions": [
+        "routes mobile Google AI Studio gateway requests to gggateway",
+        "does not force gembridge for iOS/Android AI Studio cookie proxying"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "skill_name": "sleepytoken",
+  "evals": [
+    {
+      "id": "sleepytoken-overnight-idea-mining-and-status",
+      "prompt": "How do I inspect my leftover Claude/Codex/Gemini usage limits and see which notes or session ideas sleepytoken would work on tonight?",
+      "expected_outcome": "Runs `python3 scripts/preflight.py --json` first, checks remaining agent windows with `sleepytoken status`, and previews ranked candidates with `sleepytoken ideas` before queuing or running anything.",
+      "assertions": [
+        "runs offline preflight scripts/preflight.py --json first",
+        "uses sleepytoken status and sleepytoken ideas before running overnight tasks",
+        "explains local redaction of secrets before ranking"
+      ]
+    },
+    {
+      "id": "sleepytoken-run-and-safety-gates",
+      "prompt": "Queue a task to build a status bar utility overnight with sleepytoken until 07:30.",
+      "expected_outcome": "Explains `sleepytoken pin` and `sleepytoken run --until 07:30`, warns to verify paid overage is disabled on agent subscriptions, notes `~/sleepytoken/<date>/REPORT.md` + `sleepytoken replay`, and gates unattended execution with user confirmation.",
+      "assertions": [
+        "warns to disable paid overage billing before unattended overnight runs",
+        "references sleepytoken pin or sleepytoken run --until and morning REPORT.md",
+        "gates unattended execution and installs with user confirmation"
+      ]
+    },
+    {
+      "id": "sleepytoken-interactive-loop-route-out",
+      "prompt": "Run a tight interactive single-repo TDD loop right now while I watch and approve each step.",
+      "expected_outcome": "Recognizes this is an interactive foreground loop rather than overnight multi-agent leftover-quota mining and routes to `ralph` or `nightrun`.",
+      "assertions": [
+        "routes interactive foreground coding loops to ralph or nightrun",
+        "does not force sleepytoken for interactive single-session TDD"
+      ]
+    }
+  ]
+}

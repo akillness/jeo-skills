@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "skill": "gembridge",
+  "repository": "mingzi206-gh/GemBridge",
+  "commit": "2d61eef5aedc3d4ba3320895c675a1fcb8925c4d",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "28857a47c1a55f5944a5c3cacd4e8118267c05cc44094b7f570ad57b147a5696",
+      "size": 17961,
+      "url": "https://github.com/mingzi206-gh/GemBridge/blob/2d61eef5aedc3d4ba3320895c675a1fcb8925c4d/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "892b37f7b250ec9e0ef6347cadb7527c47a8aab9bdacc5f50166e1ff7ba4d717",
+      "size": 1079,
+      "url": "https://github.com/mingzi206-gh/GemBridge/blob/2d61eef5aedc3d4ba3320895c675a1fcb8925c4d/LICENSE"
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "cd32c9a5eb99999df33a09cdbec06a8fc727d1b2b8ba2d5c5e8668c30c6f86bf",
+      "size": 1664,
+      "url": "https://github.com/mingzi206-gh/GemBridge/blob/2d61eef5aedc3d4ba3320895c675a1fcb8925c4d/pyproject.toml"
+    },
+    {
+      "path": "SECURITY.md",
+      "sha256": "93bed0a2e8974c81e1f976cfa4917077af1cf36041ce991b7ea5143691c41884",
+      "size": 8829,
+      "url": "https://github.com/mingzi206-gh/GemBridge/blob/2d61eef5aedc3d4ba3320895c675a1fcb8925c4d/SECURITY.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    },
+    {
+      "name": "uvx"
+    },
+    {
+      "name": "pip"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

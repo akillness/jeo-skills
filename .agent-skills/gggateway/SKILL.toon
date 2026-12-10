@@ -1,0 +1,15 @@
+N:gggateway
+D:Operate GoldenglowMeow/GGGateway (AGPL-3.0), a native iOS 17+ (SwiftUI + XcodeGen) and Android 10+ (Kotlin + Jetpack Compose) local Google AI Studio API gateway converting on-device Google AI Studio web sessions into Ope
+G:gggateway infrastructure tooling google-ai-studio api-gateway openai-compatible gemini ios android agpl-3.0
+U[2]:
+  Operate GoldenglowMeow/GGGateway (AGPL-3.0), a native iOS 17+ (SwiftUI + XcodeGen) and Android 10+ (Kotlin + J
+  Boundary: Intended strictly for personal research and local dev testing — confirm compliance with Google AI St
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Verify platform build prerequisites before cloning GoldenglowMeow/GGGateway
+  3,iOS 17+: macOS; Xcode 16+; and xcodegen (cd iOS && xcodegen generate --spec project.yml; then xcodebuild ... w
+  4,Android 10+: JDK 17; Android SDK 36; Build Tools 35.0.0 (cd Android && ./gradlew :gateway:test :app:assembleDe
+  5,Configure clients against the local loopback listener (http://127.0.0.1:18080) using API Key auth (Authorizati
+  6,OpenAI-compatible Base URL: http://<host>:18080/v1 (GET /v1/models; POST /v1/chat/completions)
+R[1]:
+  Pinned upstream commit b059548713a580670d6f0e64241d4364d598c784

@@ -369,11 +369,11 @@ Consulta la [guía de instalación](setup-all-skills-prompt.md#jev-control-plane
 
 ## 📚 Lista de Habilidades
 
-> Generado desde `.agent-skills/skills.json` · 542 habilidades · despliega una categoría para ver sus habilidades.
+> Generado desde `.agent-skills/skills.json` · 550 habilidades · despliega una categoría para ver sus habilidades.
 
-### 🌐 Web (78)
+### 🌐 Web (79)
 
-Subcategorías: `frontend` (16), `backend` (3), `design` (17), `api` (2), `auth` (1), `data` (13), `testing` (5), `accessibility` (1), `performance` (1), `graphics` (12), `capture` (7)
+Subcategorías: `frontend` (16), `backend` (3), `design` (17), `api` (2), `auth` (1), `data` (13), `testing` (5), `accessibility` (1), `performance` (1), `graphics` (13), `capture` (7)
 
 <details>
 <summary>Ver habilidades</summary>
@@ -458,12 +458,13 @@ Subcategorías: `frontend` (16), `backend` (3), `design` (17), `api` (2), `auth`
 | `solid-glass` |
 | `vercel-agent-ui` |
 | `chrome-devtools-mcp` |
+| `threejs-cinematic-scenes` |
 
 </details>
 
-### 🏗 Infraestructura (34)
+### 🏗 Infraestructura (36)
 
-Subcategorías: `deployment` (3), `environment` (2), `observability` (4), `security` (11), `cloud-data` (9), `automation` (0), `tooling` (5)
+Subcategorías: `deployment` (3), `environment` (2), `observability` (4), `security` (11), `cloud-data` (9), `automation` (0), `tooling` (7)
 
 <details>
 <summary>Ver habilidades</summary>
@@ -504,12 +505,14 @@ Subcategorías: `deployment` (3), `environment` (2), `observability` (4), `secur
 | `kiri` |
 | `agentic-attack-detections` |
 | `claude-bughunter` |
+| `gembridge` |
+| `gggateway` |
 
 </details>
 
-### 🎮 Juego (58)
+### 🎮 Juego (59)
 
-Subcategorías: `client` (10), `web` (5), `server` (1), `design-ui` (7), `audio` (1), `animation` (5), `motion-vfx` (4), `sprite-image` (3), `art-resources` (5), `storytelling` (0), `tooling` (10), `qa-performance` (5), `release` (2)
+Subcategorías: `client` (10), `web` (5), `server` (1), `design-ui` (7), `audio` (1), `animation` (5), `motion-vfx` (4), `sprite-image` (4), `art-resources` (5), `storytelling` (0), `tooling` (10), `qa-performance` (5), `release` (2)
 
 <details>
 <summary>Ver habilidades</summary>
@@ -574,12 +577,13 @@ Subcategorías: `client` (10), `web` (5), `server` (1), `design-ui` (7), `audio`
 | `opengame` |
 | `3ds-max-modeling-suite` |
 | `game-anything` |
+| `pixelcore` |
 
 </details>
 
-### 🎬 Medios Creativos (53)
+### 🎬 Medios Creativos (55)
 
-Subcategorías: `image` (13), `video` (23), `motion` (2), `audio` (2), `presentation` (1), `diagram` (3), `design` (7), `capture` (0), `storytelling` (2)
+Subcategorías: `image` (13), `video` (24), `motion` (3), `audio` (2), `presentation` (1), `diagram` (3), `design` (7), `capture` (0), `storytelling` (2)
 
 <details>
 <summary>Ver habilidades</summary>
@@ -639,12 +643,14 @@ Subcategorías: `image` (13), `video` (23), `motion` (2), `audio` (2), `presenta
 | `comfyui` |
 | `sculta` |
 | `rust-blender-mcp` |
+| `langcore-live2d-studio` |
+| `machinas-ugc-studio` |
 
 </details>
 
-### ⌨️ Herramientas CLI (52)
+### ⌨️ Herramientas CLI (53)
 
-Subcategorías: `developer-cli` (12), `ai-cli` (22), `media-cli` (1), `automation-cli` (8), `search-cli` (8), `benchmark-cli` (1)
+Subcategorías: `developer-cli` (13), `ai-cli` (22), `media-cli` (1), `automation-cli` (8), `search-cli` (8), `benchmark-cli` (1)
 
 <details>
 <summary>Ver habilidades</summary>
@@ -703,12 +709,13 @@ Subcategorías: `developer-cli` (12), `ai-cli` (22), `media-cli` (1), `automatio
 | `jarrodwatts-hud` |
 | `ccusage` |
 | `walle` |
+| `zword` |
 
 </details>
 
-### 🤖 IA y Agentes (100)
+### 🤖 IA y Agentes (101)
 
-Subcategorías: `orchestration` (31), `agent-frameworks` (26), `skill-authoring` (6), `evaluation` (10), `memory` (9), `planning-review` (13), `discovery` (3), `prompting` (2)
+Subcategorías: `orchestration` (32), `agent-frameworks` (26), `skill-authoring` (6), `evaluation` (10), `memory` (9), `planning-review` (13), `discovery` (3), `prompting` (2)
 
 <details>
 <summary>Ver habilidades</summary>
@@ -815,6 +822,7 @@ Subcategorías: `orchestration` (31), `agent-frameworks` (26), `skill-authoring`
 | `token-optimizer` |
 | `gora` |
 | `how-agentic` |
+| `sleepytoken` |
 
 </details>
 

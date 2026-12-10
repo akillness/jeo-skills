@@ -1,7 +1,7 @@
 # Upstream Provenance: `HKUDS/Game-Anything`
 
 - **Repository**: <https://github.com/HKUDS/Game-Anything>
-- **Pinned Commit**: `61b25df648cae1029d3f5d449dd5be3c3eee578e` (`2026-12-07`)
+- **Pinned Commit**: `b426224c327e9452aed548ae1702b8efd164b75f` (`2026-12-10`)
 - **License**: `MIT`
 - **Primary Interface**: `cli`
 

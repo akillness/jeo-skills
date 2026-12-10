@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "skill": "machinas-ugc-studio",
+  "repository": "machina-exm/machinas-ugc-studio",
+  "commit": "833432c482de050abb2893d619319767e9c3bbab",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "50ebe2725e292ace2ff5375ab37664cc16631b1133d4d3ce410679caee4d04d1",
+      "size": 9120,
+      "url": "https://github.com/machina-exm/machinas-ugc-studio/blob/833432c482de050abb2893d619319767e9c3bbab/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "5b62ac707aec2650f9d135b96851d8b82066169c0a3032af736012c6a618f489",
+      "size": 1064,
+      "url": "https://github.com/machina-exm/machinas-ugc-studio/blob/833432c482de050abb2893d619319767e9c3bbab/LICENSE"
+    },
+    {
+      "path": "package.json",
+      "sha256": "ff0c5d3dfd927cf9028f7413d7efeaf0b51c59f8cf622bf3de7e5c5aaa0ea362",
+      "size": 697,
+      "url": "https://github.com/machina-exm/machinas-ugc-studio/blob/833432c482de050abb2893d619319767e9c3bbab/package.json"
+    },
+    {
+      "path": "skills/ugc-teardown/SKILL.md",
+      "sha256": "ba20dd67f54f6898cb8cf76c7ec2107890812d231616025034c641b6151548e3",
+      "size": 6156,
+      "url": "https://github.com/machina-exm/machinas-ugc-studio/blob/833432c482de050abb2893d619319767e9c3bbab/skills/ugc-teardown/SKILL.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "bun"
+    },
+    {
+      "name": "ffmpeg"
+    },
+    {
+      "name": "ffprobe"
+    },
+    {
+      "name": "python3"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

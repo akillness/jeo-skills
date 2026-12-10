@@ -1,0 +1,15 @@
+N:gembridge
+D:Operate mingzi206-gh/GemBridge, a Python 3.11+ local Remote MCP server (/mcp, Streamable HTTP 2025-11-25, OAuth 2.1 PKCE + 2-minute pairing codes + Bearer) and async task gateway (/v1/*, /jobs) that bridges cloud AI web 
+G:gembridge infrastructure tooling mcp oauth2 gemini-web claude-web remote-mcp local-gateway python
+U[2]:
+  Operate mingzi206-gh/GemBridge, a Python 3.11+ local Remote MCP server (/mcp, Streamable HTTP 2025-11-25, OAut
+  Boundary: Confirm the target workspace folder and security profile (--read-only, --standard, or Power mode) be
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Confirm Python 3.11+; uvx/pip; and an HTTPS tunnel (tailscale Funnel or cloudflared); and explicitly confirm t
+  3,Launch or check GemBridge using scoped non-destructive flags
+  4,Ephemeral quickstart: uvx gembridge up --workspace /path/to/repo --read-only (or --standard)
+  5,Persistent install: pip install gembridge followed by gembridge doctor --json and gembridge status
+  6,Authenticate OAuth 2.1 web clients using gembridge pair --json (2-minute single-use XXXX-XXXX code) or gembrid
+R[1]:
+  Pinned upstream commit 2d61eef5aedc3d4ba3320895c675a1fcb8925c4d

@@ -231,7 +231,7 @@ The `likec4` skill is original source-pinned operator documentation for LikeC4's
 
 | Component | Source | License |
 |-----------|--------|---------|
-| `game-anything` | [HKUDS/Game-Anything @ 61b25df](https://github.com/HKUDS/Game-Anything/tree/61b25df648cae1029d3f5d449dd5be3c3eee578e) | MIT |
+| `game-anything` | [HKUDS/Game-Anything @ b426224](https://github.com/HKUDS/Game-Anything/tree/b426224c327e9452aed548ae1702b8efd164b75f) | MIT |
 | `gora` | [coytx/gora @ cb4a6e6](https://github.com/coytx/gora/tree/cb4a6e6109555dd7529862aa3d73e0b1dfa1c996) | AGPL-3.0 |
 | `walle` | [sidharthrajaram/walle @ d712daf](https://github.com/sidharthrajaram/walle/tree/d712dafd46adfdeaf2d13bc8d9a8c9a54b332339) | MIT |
 | `how-agentic` | [datawhalechina/how-agentic @ 22d3680](https://github.com/datawhalechina/how-agentic/tree/22d3680cde11e9d17d7d85e227eba915f2798b6b) | NOASSERTION |
@@ -266,3 +266,18 @@ The `claude-bughunter` skill is original source-pinned operator documentation fo
 | `rust-blender-mcp` | [EL4CTEO/rust-blender-mcp @ 9feab48](https://github.com/EL4CTEO/rust-blender-mcp/tree/9feab48b0562fda7ccab701a8498ae91c248ac11) | Apache-2.0 |
 
 These two source-pinned operator skills cover pure-Rust headless B-rep/polyhedral CAD modeling (`sculta`) and Rust/PyO3 Blender 4.2+ MCP orchestration (`rust-blender-mcp`), recording audited commit/file hashes in their `references/source.json` manifests with no upstream binaries or external codebases vendored. Zero-code binary-only repositories distributing opaque Windows archives without source (e.g., `liebridunin1973/meshmuse`) are explicitly excluded on security grounds.
+
+## Agent, creative media, gateway, and reverse-engineering operators
+
+| Component | Source | License |
+|-----------|--------|---------|
+| `sleepytoken` | [erkamyaman/sleepytoken @ 4637277](https://github.com/erkamyaman/sleepytoken/tree/463727717270cefed666bf1b0ca329c565f80bf7) | MIT |
+| `langcore-live2d-studio` | [Misakago/langcore-live2d-studio @ 5ea6521](https://github.com/Misakago/langcore-live2d-studio/tree/5ea6521652015f29146110d086e4366d7b9bbce7) | MIT (code/skill; LangCore mascot assets TM LangCore Tech) |
+| `gembridge` | [mingzi206-gh/GemBridge @ 2d61eef](https://github.com/mingzi206-gh/GemBridge/tree/2d61eef5aedc3d4ba3320895c675a1fcb8925c4d) | MIT |
+| `threejs-cinematic-scenes` | [michaelheina/threejs-cinematic-skill-for-agents @ 036ee2a](https://github.com/michaelheina/threejs-cinematic-skill-for-agents/tree/036ee2a878f27991a8a3116c3a365f62e2813811) | MIT |
+| `machinas-ugc-studio` | [machina-exm/machinas-ugc-studio @ 833432c](https://github.com/machina-exm/machinas-ugc-studio/tree/833432c482de050abb2893d619319767e9c3bbab) | MIT |
+| `gggateway` | [GoldenglowMeow/GGGateway @ b059548](https://github.com/GoldenglowMeow/GGGateway/tree/b059548713a580670d6f0e64241d4364d598c784) | AGPL-3.0 |
+| `pixelcore` | [xikhar/pixelcore @ d6ed15e](https://github.com/xikhar/pixelcore/tree/d6ed15e496217985402e6ef0f6c37bb6d35d7b42) | MIT |
+| `zword` | [sai2fast/zword @ a83dfd1](https://github.com/sai2fast/zword/tree/a83dfd13db6481f69c0da2ee870b9228f9350122) | Apache-2.0 |
+
+These eight source-pinned operator skills form the `agent-creative-and-re-operators` bundle alongside the refreshed `HKUDS/Game-Anything` pin (`b426224c327e9452aed548ae1702b8efd164b75f`, MIT), recording audited commit/file hashes in their `references/source.json` manifests with zero upstream code, payloads, or binaries vendored (preserving clean separation for `AGPL-3.0` `gggateway` and LangCore Tech mascot trademarks on `langcore-live2d-studio`).

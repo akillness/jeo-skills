@@ -1,7 +1,7 @@
 {
   "version": "2.1.0",
   "generated": "2026-10-21",
-  "skill_count": 542,
+  "skill_count": 550,
   "taxonomy": {
     "web": {
       "subcategories": [
@@ -206,7 +206,8 @@
       "open-intelligent-ui",
       "solid-glass",
       "vercel-agent-ui",
-      "chrome-devtools-mcp"
+      "chrome-devtools-mcp",
+      "threejs-cinematic-scenes"
     ],
     "infrastructure": [
       "deployment-automation",
@@ -242,7 +243,9 @@
       "basinkv",
       "kiri",
       "agentic-attack-detections",
-      "claude-bughunter"
+      "claude-bughunter",
+      "gembridge",
+      "gggateway"
     ],
     "game": [
       "implement-fog-of-war",
@@ -302,7 +305,8 @@
       "3d-vibe-coding",
       "opengame",
       "3ds-max-modeling-suite",
-      "game-anything"
+      "game-anything",
+      "pixelcore"
     ],
     "creative-media": [
       "aura-asset-images",
@@ -357,7 +361,9 @@
       "ai-youtube-shorts-generator",
       "comfyui",
       "sculta",
-      "rust-blender-mcp"
+      "rust-blender-mcp",
+      "langcore-live2d-studio",
+      "machinas-ugc-studio"
     ],
     "cli-tools": [
       "context7",
@@ -411,7 +417,8 @@
       "happy",
       "jarrodwatts-hud",
       "ccusage",
-      "walle"
+      "walle",
+      "zword"
     ],
     "ai-agents": [
       "bmad",
@@ -513,7 +520,8 @@
       "memochka-telegram-bot",
       "token-optimizer",
       "gora",
-      "how-agentic"
+      "how-agentic",
+      "sleepytoken"
     ],
     "engineering": [
       "audit-reference-originality",
@@ -782,7 +790,8 @@
         "threejs-shaders",
         "threejs-textures",
         "canvas-ui",
-        "paper-shaders"
+        "paper-shaders",
+        "threejs-cinematic-scenes"
       ],
       "capture": [
         "agentation",
@@ -840,7 +849,9 @@
         "skills-janitor",
         "claude-code-router",
         "claude-squeeze",
-        "basinkv"
+        "basinkv",
+        "gembridge",
+        "gggateway"
       ]
     },
     "game": {
@@ -894,7 +905,8 @@
       "sprite-image": [
         "perfectpixel",
         "sprite-gen",
-        "mono-pix"
+        "mono-pix",
+        "pixelcore"
       ],
       "art-resources": [
         "material-maker",
@@ -967,11 +979,13 @@
         "captae",
         "agentnative-v2",
         "video-watermark-remover",
-        "ai-youtube-shorts-generator"
+        "ai-youtube-shorts-generator",
+        "machinas-ugc-studio"
       ],
       "motion": [
         "video-motion-previs",
-        "motionmaxxing"
+        "motionmaxxing",
+        "langcore-live2d-studio"
       ],
       "audio": [
         "elevenlabs-tts",
@@ -1013,7 +1027,8 @@
         "k-skill-setup",
         "rea",
         "gitingest",
-        "craft-anything"
+        "craft-anything",
+        "zword"
       ],
       "ai-cli": [
         "context7",
@@ -1098,7 +1113,8 @@
         "ai-api-proxy",
         "signal-ai-chatbot",
         "token-optimizer",
-        "gora"
+        "gora",
+        "sleepytoken"
       ],
       "agent-frameworks": [
         "microsoft-agent-framework",
@@ -1637,6 +1653,16 @@
       "basinkv",
       "kiri",
       "comfyui"
+    ],
+    "agent-creative-and-re-operators": [
+      "sleepytoken",
+      "langcore-live2d-studio",
+      "gembridge",
+      "threejs-cinematic-scenes",
+      "machinas-ugc-studio",
+      "gggateway",
+      "pixelcore",
+      "zword"
     ]
   },
   "retired_skills": {
@@ -2358,9 +2384,10 @@
       "mode": "adjacent",
       "members": [
         "rea",
-        "craft-anything"
+        "craft-anything",
+        "zword"
       ],
-      "note": "rea (morluto/rea) focuses on local evidence-backed inspection of binaries, JS/Electron, and saved captures; craft-anything (storytold/craft-anything, MIT OR Apache-2.0) is a pure-Rust clean-room/deep inspection and AI rebuilding engine with 320 tools, desktop app, CLI, and MCP server."
+      "note": "rea (morluto/rea) focuses on local evidence-backed inspection of binaries, JS/Electron, and saved captures; craft-anything (storytold/craft-anything, MIT OR Apache-2.0) is a pure-Rust clean-room/deep inspection and AI rebuilding engine with 320 tools, desktop app, CLI, and MCP server. zword (sai2fast/zword, Apache-2.0) is a fast pure-Rust whole-binary decompiler CLI and multi-agent MCP server for ELF, PE, Mach-O, firmware, and mobile packages backed by original bytes."
     },
     "coding-agent-methodologies": {
       "mode": "adjacent",
@@ -18639,6 +18666,150 @@
         "rendering",
         "blender-addon",
         "transactional"
+      ]
+    },
+    {
+      "name": "sleepytoken",
+      "category": "ai-agents",
+      "subcategory": "orchestration",
+      "description": "Operate erkamyaman/sleepytoken, a Rust CLI that mines unfinished ideas from local Claude, Codex, Gemini, and other coding-agent sessions, Markdown/Obsidian notes, TODO comments, GitHub issues, and optional Notion/Linear/Jira feeds, grills each into a SPEC.md, and runs installed coding agents overnight until quota limits reset. Use when checking remaining agent budgets (sleepytoken status), ranking mined ideas (sleepytoken ideas), queuing tasks (sleepytoken pin), running overnight builds (sleepytoken run --until HH:MM), or reviewing morning reports (sleepytoken report / replay). Do not use for interactive single-repo TDD loops (route to ralph or nightrun). Triggers on: sleepytoken, leftover ai tokens, overnight coding agents, token reset runner, sleepytoken run.",
+      "interface": "cli",
+      "path": "sleepytoken/SKILL.md",
+      "tags": [
+        "sleepytoken",
+        "overnight-agents",
+        "token-budget",
+        "claude-code",
+        "codex",
+        "gemini",
+        "rust",
+        "automation"
+      ]
+    },
+    {
+      "name": "langcore-live2d-studio",
+      "category": "creative-media",
+      "subcategory": "motion",
+      "description": "Operate Misakago/langcore-live2d-studio, a zero-SDK browser-native WebGL2 Live2D Studio and nb3-live2d-studio Agent Skill (47-part Nano Banana 3 RGBA decomposition, 4x4 Cubic Bezier FFD, WebGL2 hardware stencil masking, Physics3 10-chain coupled pendulums, local MediaPipe ARKit 52 privacy face tracking, and 5-language MD3/Apple HIG desktop+mobile UI). Use when rigging a 2D character sheet into a WebGL2 Live2D avatar, running scripts/process_rig.mjs, building a zero-CDN static Live2D bundle, running Playwright WebGL QA, or deploying to Cloudflare Workers Static Assets. Do not use for 3D skeletal rigging (route to unirig or motion2mixamo). Triggers on: langcore-live2d-studio, nb3-live2d-studio, zero-sdk live2d, webgl2 live2d, 47-part rig, arkit 52 live2d.",
+      "interface": "hybrid",
+      "path": "langcore-live2d-studio/SKILL.md",
+      "tags": [
+        "live2d",
+        "webgl2",
+        "arkit-52",
+        "mediapipe",
+        "physics3",
+        "bezier-ffd",
+        "character-rigging",
+        "avatar"
+      ]
+    },
+    {
+      "name": "gembridge",
+      "category": "infrastructure",
+      "subcategory": "tooling",
+      "description": "Operate mingzi206-gh/GemBridge, a Python 3.11+ local Remote MCP server (/mcp, Streamable HTTP 2025-11-25, OAuth 2.1 PKCE + 2-minute pairing codes + Bearer) and async task gateway (/v1/*, /jobs) that bridges cloud AI web clients (Gemini Web, Claude Web) and desktop IDEs to local repositories over HTTPS (Tailscale Funnel or cloudflared) with a loopback-only /ui Control Center, Local MCP Hub, SQLite WAL+FTS5 shared memory, and automatic pre-mutation file snapshots. Use when running uvx gembridge up, pairing cloud web clients, switching permission profiles (--read-only / --standard / Power), or inspecting gembridge doctor/service. Do not use for mobile Google AI Studio cookie proxying (route to gggateway) or multi-provider LLM API routing (route to amrouter). Triggers on: gembridge, uvx gembridge, cloud ai local repo mcp, gemini web mcp, claude web mcp, remote mcp bridge.",
+      "interface": "cli",
+      "path": "gembridge/SKILL.md",
+      "tags": [
+        "gembridge",
+        "mcp",
+        "oauth2",
+        "gemini-web",
+        "claude-web",
+        "remote-mcp",
+        "local-gateway",
+        "python"
+      ]
+    },
+    {
+      "name": "threejs-cinematic-scenes",
+      "category": "web",
+      "subcategory": "graphics",
+      "description": "Operate michaelheina/threejs-cinematic-skill-for-agents, a director-tuned Three.js (r187 + GLSL) cinematic scene and trailer skill plus 64-second 12-shot reference production (example/last-autumn-on-earth). Use when turning a reference image or concept frame into a filmed-look real-time Three.js scene or trailer cut to music, implementing a film-lens post chain (MSAA, fixed-noise SAO, volumetric clouds and god rays, oval anamorphic bokeh, depth-aware motion blur, halation, Hable filmic grade), running the AI-reference repaint look-dev loop, or executing headless Chrome verification and frame-by-frame 4K offline ffmpeg rendering. Do not use for interactive playable 3D game mechanics, combat, or inventory systems (route to threejs-game-skills or threejs). Triggers on: threejs-cinematic-scenes, cinematic threejs, film lens post chain threejs, last-autumn-on-earth, threejs trailer 4k render.",
+      "interface": "hybrid",
+      "path": "threejs-cinematic-scenes/SKILL.md",
+      "tags": [
+        "threejs",
+        "cinematic",
+        "glsl",
+        "postprocessing",
+        "volumetric-clouds",
+        "film-lens",
+        "trailer",
+        "4k-render"
+      ]
+    },
+    {
+      "name": "machinas-ugc-studio",
+      "category": "creative-media",
+      "subcategory": "video",
+      "description": "Operate machina-exm/machinas-ugc-studio, a local-first AI UGC production studio (React 19, Bun 1.2+, SQLite, FFmpeg on http://127.0.0.1:7777) and 4 bundled agent skills (ugc-teardown, ugc-ref-prompt, ugc-scriptwriter, ugc-montage) spanning Research, Script, Images, @Audio1-locked Clips, Audio, and -14 LUFS 9:16 Montage. Use when running bun run setup / dev / start, tearing down winning TikTok/Reels ads, generating text-only creator prompts, writing 3x1x2 UGC script matrices, or mastering 9:16 captions. Do not use for standalone Higgsfield CLI shoots (route to higgsfield-generate). Triggers on: machinas-ugc-studio, ugc-teardown, ugc-ref-prompt, ugc-scriptwriter, ugc-montage, local ugc studio.",
+      "interface": "hybrid",
+      "path": "machinas-ugc-studio/SKILL.md",
+      "tags": [
+        "ugc",
+        "video-production",
+        "bun",
+        "ffmpeg",
+        "ad-teardown",
+        "scriptwriting",
+        "montage",
+        "vidlab"
+      ]
+    },
+    {
+      "name": "gggateway",
+      "category": "infrastructure",
+      "subcategory": "tooling",
+      "description": "Operate GoldenglowMeow/GGGateway (AGPL-3.0), a native iOS 17+ (SwiftUI + XcodeGen) and Android 10+ (Kotlin + Jetpack Compose) local Google AI Studio API gateway converting on-device Google AI Studio web sessions into OpenAI (/v1/models, /v1/chat/completions) and Gemini (/v1beta/models/{model}:generateContent) endpoints on http://127.0.0.1:18080 with pg- model prefixes, multi-account scheduling, daily quota tracking, and optional Cloudflare Tunnel. Use when building iOS/Android packages (xcodegen/xcodebuild or ./gradlew :gateway:test :app:assembleDebug), configuring local client Base URLs, or troubleshooting WAA/Android WebView compatibility. Do not use for bridging local code repos over MCP (route to gembridge) or official multi-provider LLM API gateways (route to amrouter). Triggers on: gggateway, gg gateway, google ai studio mobile gateway, android ios gemini gateway, pg- model prefix.",
+      "interface": "hybrid",
+      "path": "gggateway/SKILL.md",
+      "tags": [
+        "gggateway",
+        "google-ai-studio",
+        "api-gateway",
+        "openai-compatible",
+        "gemini",
+        "ios",
+        "android",
+        "agpl-3.0"
+      ]
+    },
+    {
+      "name": "pixelcore",
+      "category": "game",
+      "subcategory": "sprite-image",
+      "description": "Operate xikhar/pixelcore, a procedural pixel-art skill and bundled zero-dependency WebGL2 + Web Audio engine (146 plain ES modules) for building lit, layered pixel-art games, seamless loops, films, stills, posters, animated characters, and UI screens without sprite sheets. Use when generating a project via scripts/new-project (--kind still|loop|film|game|character|ui --size WxH), planning from references with refkit, tuning deferred 2D lighting/materials via paintSurface(shape, form, material), running clocked look rounds (round / shot / rigid / look / node-run), or exporting single-file HTML and MP4/GIF loops. Do not use for snapping blurry AI raster images into discrete pixel grids (route to mono-pix or sprite-gen). Triggers on: pixelcore, procedural pixel art webgl2, lit pixel art game, pixel art loop gif, paintSurface pixelcore.",
+      "interface": "hybrid",
+      "path": "pixelcore/SKILL.md",
+      "tags": [
+        "pixelcore",
+        "pixel-art",
+        "webgl2",
+        "procedural-art",
+        "2d-lighting",
+        "game-dev",
+        "animation",
+        "loop"
+      ]
+    },
+    {
+      "name": "zword",
+      "category": "cli-tools",
+      "subcategory": "developer-cli",
+      "description": "Operate sai2fast/zword, a pure-Rust (Apache-2.0, Rust 1.98+, ~60 MB memory, no JVM/Python) binary reverse engineering engine shipping the zword CLI and multi-agent zword-mcp server. Decompiles ELF, PE, Mach-O, firmware, IPSW, kernelcache, dyld shared cache, APK, and IPA targets into typed C pseudocode backed by original bytes and confidence status (complete/partial). Use when inspecting binaries via zword, registering zword-mcp (previewing with zword-mcp setup --print), or calling find_function, function_at, decompile, callers, caller_args, find_string, or metadata. Do not use for clean-room JS/Electron/app rebuilding (route to craft-anything or rea) or external web bug-bounty recon (route to claude-bughunter). Triggers on: zword, zword-mcp, rust decompiler mcp, decompile binary elf pe mach-o, firmware reverse engineering mcp.",
+      "interface": "cli",
+      "path": "zword/SKILL.md",
+      "tags": [
+        "zword",
+        "reverse-engineering",
+        "decompiler",
+        "binary-analysis",
+        "mcp",
+        "rust",
+        "elf",
+        "mach-o"
       ]
     }
   ],

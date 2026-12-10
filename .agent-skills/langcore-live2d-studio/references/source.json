@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "skill": "langcore-live2d-studio",
+  "repository": "Misakago/langcore-live2d-studio",
+  "commit": "5ea6521652015f29146110d086e4366d7b9bbce7",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "cc353ce7f341fab4a47e713d5dbd0dc6c45908b4a7a60286567a4f5a79536ba0",
+      "size": 8570,
+      "url": "https://github.com/Misakago/langcore-live2d-studio/blob/5ea6521652015f29146110d086e4366d7b9bbce7/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "8d3b2ce7f3922f407a10f99c8f3cafa153e077dde1d2d1be84459be5d9379fe9",
+      "size": 1369,
+      "url": "https://github.com/Misakago/langcore-live2d-studio/blob/5ea6521652015f29146110d086e4366d7b9bbce7/LICENSE"
+    },
+    {
+      "path": "package.json",
+      "sha256": "e2f8dd74c7bcfc5e1f47403f7de58db56bfef57a3d6e3526a76eeb7d9ab8b8de",
+      "size": 637,
+      "url": "https://github.com/Misakago/langcore-live2d-studio/blob/5ea6521652015f29146110d086e4366d7b9bbce7/package.json"
+    },
+    {
+      "path": ".agents/skills/nb3-live2d-studio/SKILL.md",
+      "sha256": "7ad113f59e92704264e31e1934788fb84fada8495b8e9b889f72262ca4c32590",
+      "size": 7188,
+      "url": "https://github.com/Misakago/langcore-live2d-studio/blob/5ea6521652015f29146110d086e4366d7b9bbce7/.agents/skills/nb3-live2d-studio/SKILL.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "node"
+    },
+    {
+      "name": "npm"
+    },
+    {
+      "name": "npx"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

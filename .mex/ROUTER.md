@@ -16,7 +16,7 @@ edges:
     condition: when checking code-to-knowledge pairings, query history links, or active work memory
   - target: patterns/INDEX.md
     condition: when starting a task — check the pattern index for a matching pattern file
-last_updated: 2026-12-09
+last_updated: 2026-12-10
 ---
 
 # Session Bootstrap
@@ -28,6 +28,9 @@ Then read this file fully before doing anything else in this session.
 ## Current Project State
 
 **Working:**
+  - 2026-12-10 `agent-creative-and-re-operators` 번들 8종 추가 및 `game-anything` 핀 갱신 (550 스킬 카탈로그):
+    - 신규 8종(`sleepytoken`, `langcore-live2d-studio`, `gembridge`, `threejs-cinematic-scenes`, `machinas-ugc-studio`, `gggateway`, `pixelcore`, `zword`)을 `.agent-skills/skills.json` SSOT + `reverse-engineering-tools` 관계 그룹(`zword`) + `agent-creative-and-re-operators` 번들에 추가하고 `game-anything`(`HKUDS/Game-Anything`) 커밋 핀을 `b426224c`로 갱신 완료.
+    - 각 스킬(`SKILL.md`, `<=1536B` `SKILL.toon`, SHA-256 `references/source.json`, `references/upstream.md`, `evals/evals.json`, 동일 바이트 `scripts/preflight.py`), 카탈로그 프로젝션(`skills.toon`, `README*.md`), `docs/attribution.md`, `setup-all-skills-prompt.md`, `docs/on-demand-runtimes.md`, `CHANGELOG.md`·`changelog/{en,ko}/2026-12.md`, CI 회귀 테스트(`scripts/test_agent_creative_and_re_operators.py`) 동기화 및 격리 `HOME` 스모크 설치 검증 완료.
   - 2026-12-09 P0–P2 최적화 및 542 스킬 카탈로그 정렬:
     - P0-1 (`scripts/refresh-host-links.py`, `scripts/test_refresh_host_links.py`): run 단위 단일 quarantine 루트(`0o700`), `--prune-quarantine --quarantine-keep 1` 보존 정책, fail-closed 격리, `os.path.realpath` symlink 경계 검증 추가 및 기존 `5.3 GB -> 879 MB` 정리 완료.
     - P0-2 (`scripts/build-skill-routing-index.mjs`, `jev/{routing-engine,jev-harness,jev-plugin}.mjs`): 하드코딩된 스킬 분기·도메인 글로서리 제거, corpus-IDF BM25·CSLS hubness·부정절 임베딩·5턴 연속 추천 억제(`cache/streak-*.json`)·래퍼 에코 제거 적용, Jev LaunchAgent 4종(`:18017/:8017/:18018/:18019`) 복구 및 `986` 스킬 벡터 인덱스 재빌드 완료.
