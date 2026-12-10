@@ -371,11 +371,11 @@ node ~/.agents/jev/jev-harness.mjs \
 
 ## 📚 스킬 목록
 
-> `.agent-skills/skills.json`에서 생성 · 550개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
+> `.agent-skills/skills.json`에서 생성 · 563개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
 
-### 🌐 웹 (79개)
+### 🌐 웹 (80개)
 
-하위 분류: `frontend` (16), `backend` (3), `design` (17), `api` (2), `auth` (1), `data` (13), `testing` (5), `accessibility` (1), `performance` (1), `graphics` (13), `capture` (7)
+하위 분류: `frontend` (16), `backend` (3), `design` (17), `api` (2), `auth` (1), `data` (13), `testing` (6), `accessibility` (1), `performance` (1), `graphics` (13), `capture` (7)
 
 <details>
 <summary>스킬 보기</summary>
@@ -461,6 +461,7 @@ node ~/.agents/jev/jev-harness.mjs \
 | `vercel-agent-ui` |
 | `chrome-devtools-mcp` |
 | `threejs-cinematic-scenes` |
+| `playwright` |
 
 </details>
 
@@ -512,9 +513,9 @@ node ~/.agents/jev/jev-harness.mjs \
 
 </details>
 
-### 🎮 게임 (59개)
+### 🎮 게임 (70개)
 
-하위 분류: `client` (10), `web` (5), `server` (1), `design-ui` (7), `audio` (1), `animation` (5), `motion-vfx` (4), `sprite-image` (4), `art-resources` (5), `storytelling` (0), `tooling` (10), `qa-performance` (5), `release` (2)
+하위 분류: `client` (13), `web` (7), `server` (1), `design-ui` (7), `audio` (1), `animation` (5), `motion-vfx` (5), `sprite-image` (4), `art-resources` (6), `storytelling` (0), `tooling` (14), `qa-performance` (5), `release` (2)
 
 <details>
 <summary>스킬 보기</summary>
@@ -580,12 +581,23 @@ node ~/.agents/jev/jev-harness.mjs \
 | `3ds-max-modeling-suite` |
 | `game-anything` |
 | `pixelcore` |
+| `godot` |
+| `unity-mcp` |
+| `godot-ai` |
+| `unreal-engine-skills` |
+| `pixelfx` |
+| `blender-gamedev-skills` |
+| `phaser` |
+| `rapier` |
+| `universal-modder` |
+| `ohmygame` |
+| `dsh-game-studio` |
 
 </details>
 
-### 🎬 크리에이티브 미디어 (55개)
+### 🎬 크리에이티브 미디어 (56개)
 
-하위 분류: `image` (13), `video` (24), `motion` (3), `audio` (2), `presentation` (1), `diagram` (3), `design` (7), `capture` (0), `storytelling` (2)
+하위 분류: `image` (13), `video` (24), `motion` (3), `audio` (3), `presentation` (1), `diagram` (3), `design` (7), `capture` (0), `storytelling` (2)
 
 <details>
 <summary>스킬 보기</summary>
@@ -647,6 +659,7 @@ node ~/.agents/jev/jev-harness.mjs \
 | `rust-blender-mcp` |
 | `langcore-live2d-studio` |
 | `machinas-ugc-studio` |
+| `ace-step` |
 
 </details>
 
@@ -1086,6 +1099,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 scripts/changelog.py check
 
 | 변경 사항 | 상세 내용 |
 |--------|---------|
+| **1인 AI 게임 스튜디오 오퍼레이터 번들 (`solo-ai-game-studio`, 총 563개 스킬)** | 게임 엔진, 에디터 MCP 브리지, 픽셀 VFX, 로컬 음악 생성, Blender 게임 아트, 브라우저 플레이테스트, Rust 물리, 합법 단일 플레이 모딩, AI 게임 스튜디오를 아우르는 소스 고정 오퍼레이터 스킬 13종을 추가했습니다(기존 카탈로그에 이미 있는 6종 저장소는 중복 생성 없이 유지): [`godot`](.agent-skills/godot/SKILL.md)(`godotengine/godot`, MIT), [`unity-mcp`](.agent-skills/unity-mcp/SKILL.md)(`CoplayDev/unity-mcp`, MIT), [`godot-ai`](.agent-skills/godot-ai/SKILL.md)(`hi-godot/godot-ai`, MIT), [`unreal-engine-skills`](.agent-skills/unreal-engine-skills/SKILL.md)(`EpicGames/unreal-engine-skills-for-claude-code-plugin`, MIT), [`pixelfx`](.agent-skills/pixelfx/SKILL.md)(`patch-gg/pixelfx`, MIT), [`ace-step`](.agent-skills/ace-step/SKILL.md)(`ACE-Music/ACE-Step-1.5`, MIT), [`blender-gamedev-skills`](.agent-skills/blender-gamedev-skills/SKILL.md)(`arjun988/blender-skills`, MIT), [`playwright`](.agent-skills/playwright/SKILL.md)(`microsoft/playwright`, Apache-2.0), [`phaser`](.agent-skills/phaser/SKILL.md)(`phaserjs/phaser`, MIT), [`rapier`](.agent-skills/rapier/SKILL.md)(`dimforge/rapier`, Apache-2.0), [`universal-modder`](.agent-skills/universal-modder/SKILL.md)(`rehan-remade/universal-modder`, MIT), [`ohmygame`](.agent-skills/ohmygame/SKILL.md)(`WhiteTowerAI/ohmygame`, Apache-2.0), [`dsh-game-studio`](.agent-skills/dsh-game-studio/SKILL.md)(`ZSeven-W/dsh-game-studio`, MIT). 각 스킬은 `<=1536B` 정규 `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, 오프라인 `scripts/preflight.py`, 동기화된 `docs/attribution.md`/`setup-all-skills-prompt.md`/`docs/on-demand-runtimes.md`, 회귀 테스트 `scripts/test_solo_ai_game_studio_skills.py`를 포함합니다. |
 | **에이전트·크리에이티브·게이트웨이·리버스 엔지니어링 오퍼레이터 번들 (`agent-creative-and-re-operators`, 총 550개 스킬)** | 소스 고정 오퍼레이터 스킬 8종을 추가하고 [`game-anything`](.agent-skills/game-anything/SKILL.md)([`HKUDS/Game-Anything`](https://github.com/HKUDS/Game-Anything) `b426224c`, MIT) 핀을 갱신했습니다: [`sleepytoken`](.agent-skills/sleepytoken/SKILL.md)(`erkamyaman/sleepytoken`, MIT — 야간 유휴 토큰 오케스트레이터), [`langcore-live2d-studio`](.agent-skills/langcore-live2d-studio/SKILL.md)(`Misakago/langcore-live2d-studio`, MIT — 제로 SDK WebGL2 47파츠 Live2D·로컬 ARKit 52), [`gembridge`](.agent-skills/gembridge/SKILL.md)(`mingzi206-gh/GemBridge`, MIT — Gemini/Claude Web용 Remote MCP `/mcp` OAuth 2.1 브리지), [`threejs-cinematic-scenes`](.agent-skills/threejs-cinematic-scenes/SKILL.md)(`michaelheina/threejs-cinematic-skill-for-agents`, MIT — 시네마틱 Three.js r187 룩뎁·4K 파이프라인), [`machinas-ugc-studio`](.agent-skills/machinas-ugc-studio/SKILL.md)(`machina-exm/machinas-ugc-studio`, MIT — 로컬 Bun/FFmpeg UGC 스튜디오 + 4종 스킬), [`gggateway`](.agent-skills/gggateway/SKILL.md)(`GoldenglowMeow/GGGateway`, AGPL-3.0 무벤더링 오퍼레이터 — iOS/Android Google AI Studio 로컬 게이트웨이), [`pixelcore`](.agent-skills/pixelcore/SKILL.md)(`xikhar/pixelcore`, MIT — 절차적 WebGL2 픽셀 아트·조명 엔진), [`zword`](.agent-skills/zword/SKILL.md)(`sai2fast/zword`, Apache-2.0 — 순수 Rust 바이너리 디컴파일러 CLI·`zword-mcp`, `reverse-engineering-tools` 연동). 각 스킬은 `<=1536B` 정규 `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, 오프라인 `scripts/preflight.py`, 동기화된 `docs/attribution.md`/`setup-all-skills-prompt.md`/`docs/on-demand-runtimes.md`, 회귀 테스트 `scripts/test_agent_creative_and_re_operators.py`를 포함합니다. |
 
 ## 🆕 v2026-12-08 업데이트

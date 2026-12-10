@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "skill": "unity-mcp",
+  "repository": "CoplayDev/unity-mcp",
+  "commit": "19b66ecef4ac3a9be22a7a62ea21accb975c39e7",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "e5a29d2fb5d7ba524029b880d269ea1264968965c5973e5eacaffd8578bbab7e",
+      "size": 5280,
+      "url": "https://github.com/CoplayDev/unity-mcp/blob/19b66ecef4ac3a9be22a7a62ea21accb975c39e7/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "6efe650c965012ac418238dcd6b9116e4130a5220717ef0dfb539dd159c4245c",
+      "size": 1066,
+      "url": "https://github.com/CoplayDev/unity-mcp/blob/19b66ecef4ac3a9be22a7a62ea21accb975c39e7/LICENSE"
+    },
+    {
+      "path": "manifest.json",
+      "sha256": "a597873cf5eaffe5f73b21015edf45f1fab7570840a9a0406a39e5dc827e7065",
+      "size": 7306,
+      "url": "https://github.com/CoplayDev/unity-mcp/blob/19b66ecef4ac3a9be22a7a62ea21accb975c39e7/manifest.json"
+    },
+    {
+      "path": "SECURITY.md",
+      "sha256": "2a42d82b90026302380c7cfd81e44e7820226a613dbd111145e62e253936bb5e",
+      "size": 2271,
+      "url": "https://github.com/CoplayDev/unity-mcp/blob/19b66ecef4ac3a9be22a7a62ea21accb975c39e7/SECURITY.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "uv"
+    },
+    {
+      "name": "python3"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

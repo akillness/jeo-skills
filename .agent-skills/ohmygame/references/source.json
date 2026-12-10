@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "skill": "ohmygame",
+  "repository": "WhiteTowerAI/ohmygame",
+  "commit": "12f7e671c7db48ec2e55f2d1d1e81435d21e82ed",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "644fffda2108675197a67201b8a5e116e914d52c041519992e9cad4f9fb3b73b",
+      "size": 8175,
+      "url": "https://github.com/WhiteTowerAI/ohmygame/blob/12f7e671c7db48ec2e55f2d1d1e81435d21e82ed/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "size": 11357,
+      "url": "https://github.com/WhiteTowerAI/ohmygame/blob/12f7e671c7db48ec2e55f2d1d1e81435d21e82ed/LICENSE"
+    },
+    {
+      "path": "package.json",
+      "sha256": "bf1707cb95cc860598e5936ab78a20cded1f14f8ae9f2718487e6cf441ab3b7d",
+      "size": 9999,
+      "url": "https://github.com/WhiteTowerAI/ohmygame/blob/12f7e671c7db48ec2e55f2d1d1e81435d21e82ed/package.json"
+    },
+    {
+      "path": "SECURITY.md",
+      "sha256": "bc29d0df725fc3294caec6443d1ad64578efd11df37d8dffd73ffe7aed3c45b1",
+      "size": 1078,
+      "url": "https://github.com/WhiteTowerAI/ohmygame/blob/12f7e671c7db48ec2e55f2d1d1e81435d21e82ed/SECURITY.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "bun"
+    },
+    {
+      "name": "node"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

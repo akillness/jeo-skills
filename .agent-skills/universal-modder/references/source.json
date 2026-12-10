@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "skill": "universal-modder",
+  "repository": "rehan-remade/universal-modder",
+  "commit": "a34eae75732d7fd5e7810abde188063e72829525",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "94cbc1b6c21621c9cd3bc4876eb30206c5a31dddd7ca5ca3cfe5f4deb852e07a",
+      "size": 24239,
+      "url": "https://github.com/rehan-remade/universal-modder/blob/a34eae75732d7fd5e7810abde188063e72829525/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "db6cfa2ad2c44f73080440c866c4a3a078749d84ba40b4dfa27d50f18a525543",
+      "size": 1096,
+      "url": "https://github.com/rehan-remade/universal-modder/blob/a34eae75732d7fd5e7810abde188063e72829525/LICENSE"
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "9e04f50a34b238a42bbf1e5979ba2fa4be2720f9913f9bccb5261e5ce9bbcb1b",
+      "size": 583,
+      "url": "https://github.com/rehan-remade/universal-modder/blob/a34eae75732d7fd5e7810abde188063e72829525/pyproject.toml"
+    },
+    {
+      "path": "SECURITY.md",
+      "sha256": "4a63375da2e70dc3170d4f93878a32d5187d3134c187b72b460ff5285540cd61",
+      "size": 1733,
+      "url": "https://github.com/rehan-remade/universal-modder/blob/a34eae75732d7fd5e7810abde188063e72829525/SECURITY.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "uv"
+    },
+    {
+      "name": "python3"
+    },
+    {
+      "name": "ffmpeg"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

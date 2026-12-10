@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "skill": "phaser",
+  "repository": "phaserjs/phaser",
+  "commit": "6ec1b74c19b97045f2df23f7a3658fcd15d81ace",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "9b9f3c66391386709a296e8cf8d96161f8828a314819d66329c135f6bc653ab0",
+      "size": 16550,
+      "url": "https://github.com/phaserjs/phaser/blob/6ec1b74c19b97045f2df23f7a3658fcd15d81ace/README.md"
+    },
+    {
+      "path": "LICENSE.md",
+      "sha256": "c3a9ba7e38d4ef33dccf5fdd1046655c63df06714f84776118fe406f43db5cf2",
+      "size": 1100,
+      "url": "https://github.com/phaserjs/phaser/blob/6ec1b74c19b97045f2df23f7a3658fcd15d81ace/LICENSE.md"
+    },
+    {
+      "path": "package.json",
+      "sha256": "847a9d237fc88d212dcd10711db5416eb4d6cc0dde5cd218f2bcf02372e47228",
+      "size": 2938,
+      "url": "https://github.com/phaserjs/phaser/blob/6ec1b74c19b97045f2df23f7a3658fcd15d81ace/package.json"
+    }
+  ],
+  "tools": [
+    {
+      "name": "node"
+    },
+    {
+      "name": "npm"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+N:dsh-game-studio
+D:Operate ZSeven-W/dsh-game-studio (@zseven-w/dsh-game-studio, MIT), a 16-tool MCP game studio plugin for DeepSeek Harness, Codex Desktop, Claude Desktop/Code, and Antigravity featuring 2D top-down and 3D Three.js voxel te
+G:dsh-game-studio game web mcp voxel wechat-minigame github-pages playtest threejs
+U[2]:
+  Operate ZSeven-W/dsh-game-studio (@zseven-w/dsh-game-studio, MIT), a 16-tool MCP game studio plugin for DeepSe
+  Boundary: Require approval before game_studio_generate_asset OpenAI/Codex art spend; gate package installs, Cl
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Verify Node.js; npm; Chrome/Edge (for game_studio_playtest); and optional gh / cloudflared availability before
+  3,Install @zseven-w/dsh-game-studio or follow INSTALL.md for DeepSeek Harness; Codex Desktop; Claude Desktop/Cod
+  4,Start from the 2D top-down or 3D Three.js voxel template; defining window.__autoplay for non-arrow-key games s
+  5,Require explicit cost-approval review before game_studio_generate_asset; and use game_studio_restore_version i
+  6,Export offline HTML (game_studio_export) or <4 MB WeChat Mini Games (game_studio_export_wechat); and gate inst
+R[1]:
+  Pinned upstream commit 0b830dd81cfede23b9299e732d1f7e525ab8f94e

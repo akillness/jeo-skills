@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "skill": "rapier",
+  "repository": "dimforge/rapier",
+  "commit": "475caa3ff4646fd9a796b67d14116256f4962bc7",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "12bf0a2d20fdf7c43a0f999d9f6aaa569f616c1bcba624fd289cd29792291e81",
+      "size": 6545,
+      "url": "https://github.com/dimforge/rapier/blob/475caa3ff4646fd9a796b67d14116256f4962bc7/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "ceacfa4d7fa67df64ab09a56fe248c50a3bfc9bc00374d69bd74ad763b14b89c",
+      "size": 11347,
+      "url": "https://github.com/dimforge/rapier/blob/475caa3ff4646fd9a796b67d14116256f4962bc7/LICENSE"
+    },
+    {
+      "path": "Cargo.toml",
+      "sha256": "73769c4956e32c9d23b52c73ac099af147d6049ff6d73962fffbd78a39848323",
+      "size": 6999,
+      "url": "https://github.com/dimforge/rapier/blob/475caa3ff4646fd9a796b67d14116256f4962bc7/Cargo.toml"
+    }
+  ],
+  "tools": [
+    {
+      "name": "cargo"
+    },
+    {
+      "name": "rustc"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

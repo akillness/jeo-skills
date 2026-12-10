@@ -1,0 +1,32 @@
+{
+  "skill_name": "dsh-game-studio",
+  "evals": [
+    {
+      "id": "dsh-game-studio-template-and-playtest",
+      "prompt": "Build a 3D voxel forest game with dsh-game-studio and verify it with headless autoplay.",
+      "expected_outcome": "Runs `python3 scripts/preflight.py --json` first, uses the 3D Three.js voxel template + `window.__autoplay` + `game_studio_playtest`, and checks version restore if needed.",
+      "assertions": [
+        "runs offline preflight scripts/preflight.py --json first",
+        "uses 3D voxel template, window.__autoplay, and game_studio_playtest"
+      ]
+    },
+    {
+      "id": "dsh-game-studio-export-and-publish-gates",
+      "prompt": "Generate AI art slots, export a <4 MB WeChat Mini Game, and publish to GitHub Pages.",
+      "expected_outcome": "Requires approval before `game_studio_generate_asset` spend, describes `game_studio_export_wechat` (`<4 MB`), and gates `game_studio_share` / `game_studio_publish`.",
+      "assertions": [
+        "gates game_studio_generate_asset spend and game_studio_publish",
+        "covers <4 MB WeChat Mini Game export"
+      ]
+    },
+    {
+      "id": "dsh-game-studio-ohmygame-route-out",
+      "prompt": "Launch an Electron desktop AI game studio supporting Godot, Unity, and Unreal plugins.",
+      "expected_outcome": "Recognizes this is the OhMyGame desktop studio rather than DeepSeek Harness MCP templates and routes to `ohmygame`.",
+      "assertions": [
+        "routes full Electron multi-engine studio requests to ohmygame",
+        "does not force dsh-game-studio for Godot/Unity/Unreal desktop studios"
+      ]
+    }
+  ]
+}

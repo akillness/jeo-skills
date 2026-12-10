@@ -1,0 +1,32 @@
+{
+  "skill_name": "ohmygame",
+  "evals": [
+    {
+      "id": "ohmygame-source-build-and-mcp",
+      "prompt": "Build WhiteTowerAI/ohmygame from source on macOS and connect Claude Code over MCP.",
+      "expected_outcome": "Runs `python3 scripts/preflight.py --json` first, checks Bun 1.4.5+ / Node 22.19+, runs `bun install --frozen-lockfile` + `bun run dev` / `dev:desktop` (noting no telemetry in source builds), references `docs/external-agents.md`, and gates installs.",
+      "assertions": [
+        "runs offline preflight scripts/preflight.py --json first",
+        "checks Bun 1.4.5+ / Node 22.19+ and bun install --frozen-lockfile"
+      ]
+    },
+    {
+      "id": "ohmygame-publish-and-byok-gate",
+      "prompt": "Generate 3D/audio assets with BYOK keys and publish a multiplayer game link in OhMyGame.",
+      "expected_outcome": "Explains asset canvas + multiplayer hosting while gating BYOK API spend and public Community publishing with user confirmation.",
+      "assertions": [
+        "gates BYOK provider spend and public community publishing",
+        "notes telemetry toggle on prebuilt releases"
+      ]
+    },
+    {
+      "id": "ohmygame-dsh-route-out",
+      "prompt": "Build a one-sentence 3D voxel game inside the DeepSeek Harness sidebar and export a <4 MB WeChat Mini Game.",
+      "expected_outcome": "Recognizes this is DSH Game Studio's 16-tool MCP sidebar workflow and routes to `dsh-game-studio`.",
+      "assertions": [
+        "routes DeepSeek Harness sidebar and WeChat <4 MB export to dsh-game-studio",
+        "does not force ohmygame for DSH sidebar workflows"
+      ]
+    }
+  ]
+}

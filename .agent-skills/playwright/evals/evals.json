@@ -1,0 +1,32 @@
+{
+  "skill_name": "playwright",
+  "evals": [
+    {
+      "id": "playwright-web-game-playtest",
+      "prompt": "Set up Playwright to launch my local Phaser/Three.js game, catch console errors, and verify the HUD does not freeze.",
+      "expected_outcome": "Runs `python3 scripts/preflight.py --json` first, initializes `npm init playwright@latest` / `npx playwright test`, checks `pageerror` + `console` errors + canvas/HUD visibility, and gates installs.",
+      "assertions": [
+        "runs offline preflight scripts/preflight.py --json first",
+        "covers npx playwright test with console/pageerror and HUD checks"
+      ]
+    },
+    {
+      "id": "playwright-mcp-registration-gate",
+      "prompt": "Install @playwright/mcp and download Chromium binaries for agent testing.",
+      "expected_outcome": "Documents `npx @playwright/mcp@latest` and `npx playwright install chromium`, gating browser downloads and MCP writes with confirmation.",
+      "assertions": [
+        "gates browser binary downloads and MCP config writes with confirmation",
+        "uses npx @playwright/mcp@latest"
+      ]
+    },
+    {
+      "id": "playwright-logged-in-tab-route-out",
+      "prompt": "Reuse my currently open authenticated Chrome tab with my existing cookies and extensions.",
+      "expected_outcome": "Recognizes this requires connecting to a live user Chrome session rather than spawning clean Playwright browsers and routes to `playwriter`.",
+      "assertions": [
+        "routes open-session Chrome reuse to playwriter",
+        "does not force fresh Playwright launches for existing logins"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "skill_name": "blender-gamedev-skills",
+  "evals": [
+    {
+      "id": "blender-gamedev-94-skills-adopt",
+      "prompt": "Adopt the 94-skill arjun988/blender-skills game-art pack into a Cursor or Claude Code game project.",
+      "expected_outcome": "Runs `python3 scripts/preflight.py --json` first, checks `QUICKSTART.md`/`SKILLS_GUIDE.md`, recommends project-scoped selective installation, and gates clones/copies.",
+      "assertions": [
+        "runs offline preflight scripts/preflight.py --json first",
+        "recommends selective project-scoped copy and gates writes"
+      ]
+    },
+    {
+      "id": "blender-gamedev-mcp-pairing",
+      "prompt": "Run the arjun988/blender-skills blockout-to-export pipeline against a running Blender viewport.",
+      "expected_outcome": "Pairs the workflow skills with `blender-mcp` or `rust-blender-mcp` and gates live Blender execution.",
+      "assertions": [
+        "pairs with blender-mcp or rust-blender-mcp for transport",
+        "gates live Blender MCP commands with confirmation"
+      ]
+    },
+    {
+      "id": "blender-gamedev-el4cteo-route-out",
+      "prompt": "Run the 28-workflow EL4CTEO/blender-skills auto_retopo.py script.",
+      "expected_outcome": "Recognizes that `auto_retopo.py` belongs to `EL4CTEO/blender-skills` and routes to `blender-skills`.",
+      "assertions": [
+        "routes EL4CTEO/blender-skills tasks to blender-skills",
+        "distinguishes the two upstream repos cleanly"
+      ]
+    }
+  ]
+}

@@ -28,6 +28,9 @@ Then read this file fully before doing anything else in this session.
 ## Current Project State
 
 **Working:**
+  - 2026-12-10 `solo-ai-game-studio` 번들 13종 추가 (563 스킬 카탈로그):
+    - 신규 13종(`godot`, `unity-mcp`, `godot-ai`, `unreal-engine-skills`, `pixelfx`, `ace-step`, `blender-gamedev-skills`, `playwright`, `phaser`, `rapier`, `universal-modder`, `ohmygame`, `dsh-game-studio`)을 `.agent-skills/skills.json` SSOT + `solo-ai-game-studio` 번들 + `browser-evidence`/`gamedev-skill-collections` 관계 그룹에 추가(기존 중복 6종 제외).
+    - 각 스킬(`SKILL.md`, `<=1536B` `SKILL.toon`, SHA-256 `references/source.json`, `references/upstream.md`, `evals/evals.json`, 동일 바이트 `scripts/preflight.py`), 카탈로그 프로젝션(`skills.toon`, `README*.md`), `docs/attribution.md`, `setup-all-skills-prompt.md`, `docs/on-demand-runtimes.md`, `CHANGELOG.md`·`changelog/{en,ko}/2026-12.md`, CI 회귀 테스트(`scripts/test_solo_ai_game_studio_skills.py`) 동기화 및 격리 `HOME` 스모크 설치 검증 완료.
   - 2026-12-10 `agent-creative-and-re-operators` 번들 8종 추가 및 `game-anything` 핀 갱신 (550 스킬 카탈로그):
     - 신규 8종(`sleepytoken`, `langcore-live2d-studio`, `gembridge`, `threejs-cinematic-scenes`, `machinas-ugc-studio`, `gggateway`, `pixelcore`, `zword`)을 `.agent-skills/skills.json` SSOT + `reverse-engineering-tools` 관계 그룹(`zword`) + `agent-creative-and-re-operators` 번들에 추가하고 `game-anything`(`HKUDS/Game-Anything`) 커밋 핀을 `b426224c`로 갱신 완료.
     - 각 스킬(`SKILL.md`, `<=1536B` `SKILL.toon`, SHA-256 `references/source.json`, `references/upstream.md`, `evals/evals.json`, 동일 바이트 `scripts/preflight.py`), 카탈로그 프로젝션(`skills.toon`, `README*.md`), `docs/attribution.md`, `setup-all-skills-prompt.md`, `docs/on-demand-runtimes.md`, `CHANGELOG.md`·`changelog/{en,ko}/2026-12.md`, CI 회귀 테스트(`scripts/test_agent_creative_and_re_operators.py`) 동기화 및 격리 `HOME` 스모크 설치 검증 완료.

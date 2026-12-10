@@ -1,0 +1,15 @@
+N:universal-modder
+D:Operate rehan-remade/universal-modder, an MIT suite of agent skills, shared knowledge/ field notes, fal MCP integration, and the um CLI for creating and testing mods on PC games you legally own (recon, reverse engineerin
+G:universal-modder game tooling game-modding um-cli fal-mcp pc-game-mods claude-plugin
+U[2]:
+  Operate rehan-remade/universal-modder, an MIT suite of agent skills, shared knowledge/ field notes, fal MCP in
+  Boundary: Mod only legally owned local/offline/private-server games (never multiplayer cheats or anti-cheat/DR
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Confirm ownership and strictly offline/single-player/authorized scope before inspecting or modding any game di
+  3,Verify Git; Python 3.10+; uv; ffmpeg; and optional Blender before installing the um CLI (uv tool install git+h
+  4,Store API credentials securely via um fal key set (desktop keyring / 0600 ~/.secrets/fal-key) instead of print
+  5,Consult knowledge/INDEX.md field notes first; keep backups of original game files before patching; and verify 
+  6,Gate plugin/um installs; game-directory file modifications; and paid fal/Sprixen/Voidless asset calls with exp
+R[1]:
+  Pinned upstream commit a34eae75732d7fd5e7810abde188063e72829525

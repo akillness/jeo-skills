@@ -1,0 +1,15 @@
+N:ace-step
+D:Operate ACE-Music/ACE-Step-1.5, an MIT open-source local music generation model supporting 1000+ styles, 50+ languages, BPM/key/scale control, stem separation, Vocal2BGM, and LoRA training while running 2B turbo under <=
+G:ace-step creative-media audio music-generation game-music audio-loops lora uv gradio
+U[2]:
+  Operate ACE-Music/ACE-Step-1.5, an MIT open-source local music generation model supporting 1000+ styles, 50+ l
+  Boundary: Gate uv sync installs, multi-GB Hugging Face/ModelScope weight downloads, Gradio/API server launches
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Check uv; Python 3.11-3.12 (3.12 for Windows ROCm); and available GPU/MPS VRAM before cloning ACE-Music/ACE-St
+  3,Select a VRAM-safe model tier: 2B turbo + INT8/CPU offload for <=6 GB VRAM (or acestep-5Hz-lm-0.6B for 6-8 GB)
+  4,Install dependencies (uv sync) and launch either Gradio (uv run acestep on :7860) or REST API (uv run acestep-
+  5,Use BPM; key/scale; time signature; reference audio; repaint; or stem separation controls when producing game 
+  6,Gate uv sync; multi-GB checkpoint downloads; server launches (:7860/:8001); and Gradio LoRA training with expl
+R[1]:
+  Pinned upstream commit ca1e85fe9430179831e6bc6be790c332190a3866

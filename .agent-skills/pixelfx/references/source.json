@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "skill": "pixelfx",
+  "repository": "patch-gg/pixelfx",
+  "commit": "5294518ce7c72e48b6100a744596e0acf57f2826",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "3efaa774a326170d2d0bca4e769a840d38650591f673e037172bb05143873b2d",
+      "size": 12139,
+      "url": "https://github.com/patch-gg/pixelfx/blob/5294518ce7c72e48b6100a744596e0acf57f2826/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "0a77565a50c3462831244452f129c38d2adc4fd07897cbeba8adc943f958604e",
+      "size": 1093,
+      "url": "https://github.com/patch-gg/pixelfx/blob/5294518ce7c72e48b6100a744596e0acf57f2826/LICENSE"
+    },
+    {
+      "path": "package.json",
+      "sha256": "a0663052563c9e8cf1c5aceee3f57efd9d3031fd6ea51db4d4816705c1f00264",
+      "size": 538,
+      "url": "https://github.com/patch-gg/pixelfx/blob/5294518ce7c72e48b6100a744596e0acf57f2826/package.json"
+    }
+  ],
+  "tools": [
+    {
+      "name": "node"
+    },
+    {
+      "name": "npm"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

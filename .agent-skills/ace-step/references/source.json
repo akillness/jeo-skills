@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "skill": "ace-step",
+  "repository": "ACE-Music/ACE-Step-1.5",
+  "commit": "ca1e85fe9430179831e6bc6be790c332190a3866",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "650c6ef98b70289886669895c4fd68aab3cc45bba74b3525d728a45a85cbcd66",
+      "size": 20439,
+      "url": "https://github.com/ACE-Music/ACE-Step-1.5/blob/ca1e85fe9430179831e6bc6be790c332190a3866/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "05a6bce42a62636d2cfb24139cc008b6b899754e244175814bb5dd2f4a485357",
+      "size": 1064,
+      "url": "https://github.com/ACE-Music/ACE-Step-1.5/blob/ca1e85fe9430179831e6bc6be790c332190a3866/LICENSE"
+    },
+    {
+      "path": "SECURITY.md",
+      "sha256": "7fbf2d2149c02bc7286e26b66fa65494b9041652e93756bcbb02a93594b44915",
+      "size": 964,
+      "url": "https://github.com/ACE-Music/ACE-Step-1.5/blob/ca1e85fe9430179831e6bc6be790c332190a3866/SECURITY.md"
+    },
+    {
+      "path": "package.json",
+      "sha256": "67a7e58d3ad12986e842d99e6d1d00eef96f6c307ad1faf76a422a673471d762",
+      "size": 317,
+      "url": "https://github.com/ACE-Music/ACE-Step-1.5/blob/ca1e85fe9430179831e6bc6be790c332190a3866/package.json"
+    }
+  ],
+  "tools": [
+    {
+      "name": "uv"
+    },
+    {
+      "name": "python3"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

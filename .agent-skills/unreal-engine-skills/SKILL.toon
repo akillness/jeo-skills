@@ -1,0 +1,15 @@
+N:unreal-engine-skills
+D:Operate EpicGames/unreal-engine-skills-for-claude-code-plugin, Epic's MIT-licensed Claude Code plugin (unreal-mcp, create-toolset, unreal-skill, and SessionStart hook) exposing 30+ Unreal Editor ToolsetRegistry domains (
+G:unreal-engine-skills game client unreal-engine epic-games unreal-mcp claude-plugin blueprints niagara gas
+U[2]:
+  Operate EpicGames/unreal-engine-skills-for-claude-code-plugin, Epic's MIT-licensed Claude Code plugin (unreal-
+  Boundary: Treat live Unreal MCP access as arbitrary local code execution; localhost port 8000 (/mcp) is not a 
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Check bash availability (PATH; Git Bash/WSL on Windows) and verify Unreal Editor has ModelContextProtocol and 
+  3,Install the official Claude Code plugin on demand: /plugin install unreal-engine-skills-for-claude-code@claude
+  4,Start the in-editor server (ModelContextProtocol.StartServer on default port 8000 /mcp) and generate .mcp.json
+  5,Discover and invoke toolsets lazily via list_toolsets; describe_toolset; and call_tool (keep bEnableToolSearch
+  6,Gate plugin installs; .claude/settings.json / .mcp.json writes; proxy launches; and live Unreal Editor mutatio
+R[1]:
+  Pinned upstream commit 0e27bde2b55c5d3f6948532f4296aaa3654d8f4b

@@ -1,0 +1,32 @@
+{
+  "skill_name": "phaser",
+  "evals": [
+    {
+      "id": "phaser-2d-game-bootstrap",
+      "prompt": "Scaffold a 2D TypeScript platformer in Phaser with Arcade physics and sprite animations.",
+      "expected_outcome": "Runs `python3 scripts/preflight.py --json` first, guides `npm install phaser`, Scene lifecycle (`preload`/`create`/`update`), Arcade physics config, and gates installs/servers.",
+      "assertions": [
+        "runs offline preflight scripts/preflight.py --json first",
+        "covers npm install phaser, Scene lifecycle, and Arcade physics"
+      ]
+    },
+    {
+      "id": "phaser-playtest-and-perf",
+      "prompt": "Test a Phaser game for resize bugs and GC frame drops.",
+      "expected_outcome": "Combines Phaser scene hygiene with `playwright` E2E playtesting or `game-perf` frame-drop profiling, gating server runs.",
+      "assertions": [
+        "recommends playwright or game-perf for verification",
+        "gates dev server launches with confirmation"
+      ]
+    },
+    {
+      "id": "phaser-3d-threejs-route-out",
+      "prompt": "Build a 3D third-person action game in Three.js with GLTF characters and combat shaders.",
+      "expected_outcome": "Recognizes this is 3D Three.js game development rather than 2D Phaser and routes to `threejs-game-skills`.",
+      "assertions": [
+        "routes 3D Three.js game tasks to threejs-game-skills",
+        "does not force phaser for 3D Three.js engines"
+      ]
+    }
+  ]
+}

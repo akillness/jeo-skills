@@ -1,0 +1,15 @@
+N:unity-mcp
+D:Operate CoplayDev/unity-mcp, the MIT-licensed MCP bridge connecting AI assistants to a live Unity Editor (2021.3 LTS to 6.x) with 50 tool entrypoints for scenes, GameObjects, C# scripts, Roslyn validation, assets, tests,
+G:unity-mcp game tooling unity mcp csharp roslyn gameobject editor-automation
+U[2]:
+  Operate CoplayDev/unity-mcp, the MIT-licensed MCP bridge connecting AI assistants to a live Unity Editor (2021
+  Boundary: Gate UPM package installs, client MCP config overwrites, remote server auth exposure, and live Unity
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Check Python 3.10+ (uv) and Unity (2021.3 LTS-6.x) availability before modifying project packages
+  3,Install MCPForUnity via Unity Package Manager Git URL (https://github.com/CoplayDev/unity-mcp.git?path=/MCPFor
+  4,Open Window -> MCP for Unity -> Configure All Detected Clients and select only the tool groups needed (vfx; an
+  5,Enable Roslyn script validation and verify multi-instance routing when multiple Unity Editors are open
+  6,Gate UPM installs; MCP client config writes; remote server auth setup; and destructive scene/script edits with
+R[1]:
+  Pinned upstream commit 19b66ecef4ac3a9be22a7a62ea21accb975c39e7

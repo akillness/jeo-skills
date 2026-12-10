@@ -1,0 +1,32 @@
+{
+  "skill_name": "ace-step",
+  "evals": [
+    {
+      "id": "ace-step-vram-and-launch",
+      "prompt": "Run ACE-Step 1.5 locally on a 6 GB VRAM laptop to generate a looping 120 BPM game soundtrack.",
+      "expected_outcome": "Runs `python3 scripts/preflight.py --json` first, selects the `2B turbo` INT8/CPU-offload tier (`<=6 GB`), explains `uv sync` + `uv run acestep` / `acestep-api`, and gates downloads/servers.",
+      "assertions": [
+        "runs offline preflight scripts/preflight.py --json first",
+        "picks 2B turbo tier with offload for <=6 GB VRAM and uv run acestep"
+      ]
+    },
+    {
+      "id": "ace-step-stems-and-lora-gate",
+      "prompt": "Separate stems and fine-tune a LoRA on 8 soundtrack clips with ACE-Step 1.5.",
+      "expected_outcome": "Explains stem separation and Gradio LoRA annotation/training while gating multi-GB weights and GPU training runs with confirmation.",
+      "assertions": [
+        "covers stem separation or LoRA workflow",
+        "gates model downloads and GPU training with user confirmation"
+      ]
+    },
+    {
+      "id": "ace-step-sfx-route-out",
+      "prompt": "Generate crisp procedural retro laser, jump, and coin-pickup WAV sound effects in the terminal.",
+      "expected_outcome": "Recognizes this is procedural game SFX synthesis rather than AI music generation and routes to `rfxgen`.",
+      "assertions": [
+        "routes procedural chiptune SFX to rfxgen",
+        "does not force ace-step for simple retro SFX"
+      ]
+    }
+  ]
+}

@@ -2196,3 +2196,29 @@ python3 "$SKILLS_ROOT/game-anything/scripts/preflight.py" --json
 
 - Installing this bundle copies only `SKILL.md`, `SKILL.toon`, `references/upstream.md`, `references/source.json`, `evals/evals.json`, and the offline `scripts/preflight.py` checker — upstream CLIs, Rust/Bun/Node/Python builds, iOS/Android packages, headless Chrome/ffmpeg renders, and MCP registrations remain on demand.
 - Confirm paid overage billing is off before `sleepytoken run`, replace LangCore mascot assets before commercial Live2D publishing, confirm workspace/profile (`--read-only`/`--standard`) and use `gembridge pair` 2-minute codes on `GemBridge`, never print `.env` secrets or spend VidLab/Apify credits without confirmation in `machinas-ugc-studio`, keep `gggateway` on loopback with API Key auth + Google AI Studio ToS and AGPL-3.0 compliance, and analyze only authorized binaries inside an isolated `--import-root` while previewing `zword-mcp setup --print`.
+
+### Solo AI Game Studio Operators (On-Demand, 13 Curated Repositories)
+
+The `solo-ai-game-studio` bundle adds 13 source-pinned operator skills for solo AI game development across engines, live editor MCP bridges, pixel VFX, local music generation, Blender game-art packs, browser playtesting, Rust physics, single-player modding, and studio apps — [`godot`](../.agent-skills/godot/SKILL.md) (`godotengine/godot`, MIT), [`unity-mcp`](../.agent-skills/unity-mcp/SKILL.md) (`CoplayDev/unity-mcp`, MIT), [`godot-ai`](../.agent-skills/godot-ai/SKILL.md) (`hi-godot/godot-ai`, MIT), [`unreal-engine-skills`](../.agent-skills/unreal-engine-skills/SKILL.md) (`EpicGames/unreal-engine-skills-for-claude-code-plugin`, MIT), [`pixelfx`](../.agent-skills/pixelfx/SKILL.md) (`patch-gg/pixelfx`, MIT), [`ace-step`](../.agent-skills/ace-step/SKILL.md) (`ACE-Music/ACE-Step-1.5`, MIT), [`blender-gamedev-skills`](../.agent-skills/blender-gamedev-skills/SKILL.md) (`arjun988/blender-skills`, MIT), [`playwright`](../.agent-skills/playwright/SKILL.md) (`microsoft/playwright`, Apache-2.0), [`phaser`](../.agent-skills/phaser/SKILL.md) (`phaserjs/phaser`, MIT), [`rapier`](../.agent-skills/rapier/SKILL.md) (`dimforge/rapier`, Apache-2.0), [`universal-modder`](../.agent-skills/universal-modder/SKILL.md) (`rehan-remade/universal-modder`, MIT), [`ohmygame`](../.agent-skills/ohmygame/SKILL.md) (`WhiteTowerAI/ohmygame`, Apache-2.0), and [`dsh-game-studio`](../.agent-skills/dsh-game-studio/SKILL.md) (`ZSeven-W/dsh-game-studio`, MIT):
+
+```bash
+python3 "$SKILLS_ROOT/jeo-skill/scripts/jeo-skill.py" install \
+  --bundle solo-ai-game-studio --global --dry-run
+
+python3 "$SKILLS_ROOT/godot/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/unity-mcp/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/godot-ai/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/unreal-engine-skills/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/pixelfx/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/ace-step/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/blender-gamedev-skills/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/playwright/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/phaser/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/rapier/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/universal-modder/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/ohmygame/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/dsh-game-studio/scripts/preflight.py" --json
+```
+
+- Installing this bundle copies only `SKILL.md`, `SKILL.toon`, `references/upstream.md`, `references/source.json`, `evals/evals.json`, and the offline `scripts/preflight.py` checker — upstream game engines, editor MCP plugins, browser binaries, multi-GB `ACE-Step-1.5` checkpoints, Rust/Bun builds, and studio desktop apps remain on demand.
+- Treat live editor MCP access (`unity-mcp`, `godot-ai`, `unreal-engine-skills`) as local code execution; never extract `godot-ai` updates over existing `addons/godot_ai/`; distinguish `blender-gamedev-skills` (`arjun988/blender-skills`) from `blender-skills` (`EL4CTEO/blender-skills`); enforce owned single-player scope and `um fal key set` secret hygiene on `universal-modder`; and gate downloads, `game_studio_generate_asset` / BYOK API spend, tunnels, and public publishes with explicit user confirmation.

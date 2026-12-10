@@ -1,0 +1,15 @@
+N:ohmygame
+D:Operate WhiteTowerAI/ohmygame, an Apache-2.0 open-source AI game studio app (macOS/Windows Electron or Bun/Node web renderer) uniting design docs, 2D/3D/video/audio canvas, live preview, self-playtesting, engine plugins 
+G:ohmygame game tooling game-studio ai-game-dev electron bun mcp multiplayer
+U[2]:
+  Operate WhiteTowerAI/ohmygame, an Apache-2.0 open-source AI game studio app (macOS/Windows Electron or Bun/Nod
+  Boundary: Gate desktop binary downloads, bun install --frozen-lockfile, BYOK provider API spend, telemetry set
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Verify Bun (1.4.5+) and Node.js (22.19+) availability before building from source
+  3,Clone WhiteTowerAI/ohmygame and bootstrap on demand (bun install --frozen-lockfile; then bun run dev or bun ru
+  4,Connect your own model keys (40+ providers) or wire Claude Code / Codex / OpenCode via docs/external-agents.md
+  5,Enable only needed engine/platform plugins (Godot; Unity; Unreal; Blender; Aseprite; Tiled; WeChat/Douyin) and
+  6,Gate binary downloads; dependency installs; BYOK paid generation; and public ohmygame.ai publishing with expli
+R[1]:
+  Pinned upstream commit 12f7e671c7db48ec2e55f2d1d1e81435d21e82ed

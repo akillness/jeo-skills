@@ -1,0 +1,32 @@
+{
+  "skill_name": "unreal-engine-skills",
+  "evals": [
+    {
+      "id": "unreal-skills-plugin-and-server",
+      "prompt": "Set up Epic's official Unreal Engine MCP plugin with Claude Code and start the Unreal server.",
+      "expected_outcome": "Runs `python3 scripts/preflight.py --json` first, checks `ModelContextProtocol` + `AllToolsets` plugins and `bash`, documents `ModelContextProtocol.StartServer` + `GenerateClientConfig ClaudeCode`, and gates writes.",
+      "assertions": [
+        "runs offline preflight scripts/preflight.py --json first",
+        "checks ModelContextProtocol + AllToolsets and GenerateClientConfig ClaudeCode"
+      ]
+    },
+    {
+      "id": "unreal-skills-tool-search-and-security",
+      "prompt": "Why does unreal-mcp expose only list_toolsets, describe_toolset, and call_tool, and what are its security boundaries?",
+      "expected_outcome": "Explains `bEnableToolSearch` prompt-cache protection, `unreal_mcp_proxy` cached-catalog caveats, and the localhost arbitrary-code-execution boundary.",
+      "assertions": [
+        "explains bEnableToolSearch meta-tools and proxy caveats",
+        "states localhost MCP is not a trust boundary"
+      ]
+    },
+    {
+      "id": "unreal-skills-unity-route-out",
+      "prompt": "Connect my coding agent to a live Unity Editor scene and validate C# scripts with Roslyn.",
+      "expected_outcome": "Recognizes this is Unity Editor MCP rather than Unreal Engine and routes to `unity-mcp`.",
+      "assertions": [
+        "routes Unity Editor MCP requests to unity-mcp",
+        "does not force unreal-engine-skills for Unity projects"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "skill_name": "godot-ai",
+  "evals": [
+    {
+      "id": "godot-ai-setup-and-attach",
+      "prompt": "Connect Claude Code or Codex to my Godot 4.7 project using hi-godot/godot-ai.",
+      "expected_outcome": "Runs `python3 scripts/preflight.py --json` first, checks `uv` + `addons/godot_ai/` setup, explains `godot-ai attach` and `godot_ai/mcp_client_scope`, and gates writes with confirmation.",
+      "assertions": [
+        "runs offline preflight scripts/preflight.py --json first",
+        "explains godot-ai attach, rotating auth, and mcp_client_scope"
+      ]
+    },
+    {
+      "id": "godot-ai-upgrade-and-csharp-limits",
+      "prompt": "Update an existing godot-ai v3 addon and edit C# scripts in Godot.",
+      "expected_outcome": "Warns never to extract over existing `addons/godot_ai/` (use dock `Update`), notes C# is text-only without .NET build checks, and gates updates.",
+      "assertions": [
+        "warns against overwriting addons/godot_ai/ manually and uses dock Update",
+        "states C# is text-only without compiler error checks"
+      ]
+    },
+    {
+      "id": "godot-ai-headless-route-out",
+      "prompt": "Run godot --headless --export-release in CI and compile Godot engine C++ modules with SCons.",
+      "expected_outcome": "Recognizes this is headless engine CLI/SCons work rather than live editor MCP and routes to `godot`.",
+      "assertions": [
+        "routes headless Godot CLI and SCons builds to godot",
+        "does not force godot-ai for headless non-editor CI tasks"
+      ]
+    }
+  ]
+}

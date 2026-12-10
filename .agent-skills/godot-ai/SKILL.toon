@@ -1,0 +1,15 @@
+N:godot-ai
+D:Operate hi-godot/godot-ai, an MIT MCP server and Godot 4.7+ AssetLib addon (addons/godot_ai/) exposing 46 tools and 120+ operations for scene construction, node/script editing, parse-validated GDScript, signals, UI, mate
+G:godot-ai game tooling godot mcp gdscript addon uv game-editor
+U[2]:
+  Operate hi-godot/godot-ai, an MIT MCP server and Godot 4.7+ AssetLib addon (addons/godot_ai/) exposing 46 tool
+  Boundary: Never extract a new archive over an existing addons/godot_ai/ directory (use in-editor Update); note
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Verify uv; python3; and Godot 4.7+ availability before installing the addon
+  3,Install addons/godot_ai/ from Godot AssetLib or a GitHub release; enable Project -> Project Settings -> Plugin
+  4,Configure clients from the Godot AI dock (Configure / Configure all) using godot-ai attach stdio transport; se
+  5,Use GDScript for parse-validated hot reloads; treat C# edits (script_create/script_patch) as text-only without
+  6,Gate uv installs; plugin updates; .mcp.json / global client config edits; and live scene mutations with explic
+R[1]:
+  Pinned upstream commit 24e776c39681bd0643a8182e8281b8b1bbd0abd1

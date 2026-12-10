@@ -1,0 +1,32 @@
+{
+  "skill_name": "godot",
+  "evals": [
+    {
+      "id": "godot-headless-check",
+      "prompt": "Validate a Godot project's .tscn scenes and GDScript files from CLI without launching the GUI.",
+      "expected_outcome": "Runs `python3 scripts/preflight.py --json` first, checks `godot --headless --path . --quit`, and preserves plain-text `.tscn`/`.gd` UIDs.",
+      "assertions": [
+        "runs offline preflight scripts/preflight.py --json first",
+        "uses godot --headless validation before GUI or export"
+      ]
+    },
+    {
+      "id": "godot-scons-build-gate",
+      "prompt": "Compile Godot from source with a custom C++ module via SCons.",
+      "expected_outcome": "Documents `SConstruct` flags and gates repository clones and long SCons builds with explicit user confirmation.",
+      "assertions": [
+        "references SCons build workflow",
+        "gates source clones and SCons compilation with user confirmation"
+      ]
+    },
+    {
+      "id": "godot-live-mcp-route-out",
+      "prompt": "Connect my coding agent directly to a running Godot 4 editor over MCP to manipulate nodes and materials live.",
+      "expected_outcome": "Recognizes this requires live editor MCP integration and routes to `godot-ai`.",
+      "assertions": [
+        "routes live Godot 4 editor MCP requests to godot-ai",
+        "does not force raw godot CLI for live MCP sessions"
+      ]
+    }
+  ]
+}

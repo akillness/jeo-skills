@@ -1,0 +1,15 @@
+N:pixelfx
+D:Operate patch-gg/pixelfx, a zero-dependency MIT library of 244 code-written pixel art effects and animations (61 acted character effects, 12 chained moves with wind-up, hitstop freeze, and recovery) plus a Claude Code sk
+G:pixelfx game motion-vfx pixel-art vfx sprite-sheet aseprite-json hitstop 2d-effects
+U[2]:
+  Operate patch-gg/pixelfx, a zero-dependency MIT library of 244 code-written pixel art effects and animations (
+  Boundary: Gate npm package installs, Claude Code plugin installs (/plugin marketplace add patch-gg/pixelfx), a
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Check Node.js and npm availability before installing or running tools/ scripts
+  3,Install from GitHub (npm i github:patch-gg/pixelfx) or copy src/core and desired fx/ modules into JS engines (
+  4,Render single effects; GIFs with custom hex palette ramps; or Aseprite-compatible sprite sheets (node tools/re
+  5,Author new effects using node tools/new.mjs <category>/<name> and follow the draft -> render -> inspect -> ref
+  6,Gate npm i; /plugin install pixelfx@pixelfx; and bulk sheets/ generation with explicit user confirmation
+R[1]:
+  Pinned upstream commit 5294518ce7c72e48b6100a744596e0acf57f2826

@@ -1,0 +1,32 @@
+{
+  "skill_name": "rapier",
+  "evals": [
+    {
+      "id": "rapier-rust-3d-pipeline",
+      "prompt": "Add deterministic 3D rigid-body physics and raycasting to a Rust/Bevy or Three.js WASM game using Rapier.",
+      "expected_outcome": "Runs `python3 scripts/preflight.py --json` first, selects `rapier3d` (or `@dimforge/rapier3d`), advises fixed-timestep `PhysicsPipeline::step`, and gates cargo/npm installs.",
+      "assertions": [
+        "runs offline preflight scripts/preflight.py --json first",
+        "specifies rapier3d or WASM binding and fixed timestep"
+      ]
+    },
+    {
+      "id": "rapier-examples-gate",
+      "prompt": "Build and run the Rapier 2D/3D testbed examples from source.",
+      "expected_outcome": "Provides `cargo run --release --bin all_examples2` / `all_examples3` and gates clones/compiles with confirmation.",
+      "assertions": [
+        "provides all_examples2 or all_examples3 cargo command",
+        "gates cargo builds with user confirmation"
+      ]
+    },
+    {
+      "id": "rapier-jolt-cpp-route-out",
+      "prompt": "Debug a C++ Jolt Physics BroadPhaseLayerInterface and BodyActivationListener crash.",
+      "expected_outcome": "Recognizes this is C++ Jolt Physics rather than Rust Rapier and routes to `jolt-physics`.",
+      "assertions": [
+        "routes C++ Jolt Physics tasks to jolt-physics",
+        "does not force rapier for Jolt C++ issues"
+      ]
+    }
+  ]
+}

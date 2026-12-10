@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "skill": "unreal-engine-skills",
+  "repository": "EpicGames/unreal-engine-skills-for-claude-code-plugin",
+  "commit": "0e27bde2b55c5d3f6948532f4296aaa3654d8f4b",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "483693ad0e14d027525d25c3d3eb4883e774b2f8150013181f9625e2dd46b40e",
+      "size": 8398,
+      "url": "https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin/blob/0e27bde2b55c5d3f6948532f4296aaa3654d8f4b/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "5b337be051359edcdec510103aee15f5f870efb38b6d42eecd685dc3582314a6",
+      "size": 1073,
+      "url": "https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin/blob/0e27bde2b55c5d3f6948532f4296aaa3654d8f4b/LICENSE"
+    },
+    {
+      "path": ".claude-plugin/plugin.json",
+      "sha256": "216fdf58bf80c0dcd440f1eec5238c8cbd699b7f5cc16bb3b16068d905ab7466",
+      "size": 487,
+      "url": "https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin/blob/0e27bde2b55c5d3f6948532f4296aaa3654d8f4b/.claude-plugin/plugin.json"
+    }
+  ],
+  "tools": [
+    {
+      "name": "bash"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

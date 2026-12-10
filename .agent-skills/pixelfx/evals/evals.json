@@ -1,0 +1,32 @@
+{
+  "skill_name": "pixelfx",
+  "evals": [
+    {
+      "id": "pixelfx-export-spritesheet",
+      "prompt": "Export a blue-tinted frost-nova pixel effect as a transparent sprite sheet and Aseprite JSON for Godot.",
+      "expected_outcome": "Runs `python3 scripts/preflight.py --json` first, runs `node tools/render.mjs ice/frost-nova --sheet` (with `--opts '{\"palette\": [...]}'`), and notes Aseprite JSON compatibility for Godot/Unity/Phaser.",
+      "assertions": [
+        "runs offline preflight scripts/preflight.py --json first",
+        "uses node tools/render.mjs --sheet and custom hex palette opts"
+      ]
+    },
+    {
+      "id": "pixelfx-acted-hitstop-runtime",
+      "prompt": "Integrate a sword-slash effect with wind-up and 0.14s hitstop into a 2D JS game loop.",
+      "expected_outcome": "Explains `createAct`, `act.shake`, and `meta.pixelfx.act` timing data while gating `npm i github:patch-gg/pixelfx` with confirmation.",
+      "assertions": [
+        "explains createAct or act timing and screen shake",
+        "gates npm installs and plugin setup with confirmation"
+      ]
+    },
+    {
+      "id": "pixelfx-webgl2-scene-route-out",
+      "prompt": "Build a complete 480x270 lit pixel-art platformer with deferred 2D key/lamp shadows and depth planes in WebGL2.",
+      "expected_outcome": "Recognizes this requires a full procedural WebGL2 pixel-art engine rather than modular sprite VFX and routes to `pixelcore`.",
+      "assertions": [
+        "routes full WebGL2 procedural pixel-art scenes to pixelcore",
+        "does not force pixelfx for deferred WebGL2 scene engines"
+      ]
+    }
+  ]
+}

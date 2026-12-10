@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "skill": "playwright",
+  "repository": "microsoft/playwright",
+  "commit": "1ae6ed1bd1fd83d54a8b39f1b9a37447871f91a2",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "a3a8301c44a6a67064ad0b99ca36d2134f0b69de74f423f0bbba57f892060731",
+      "size": 11282,
+      "url": "https://github.com/microsoft/playwright/blob/1ae6ed1bd1fd83d54a8b39f1b9a37447871f91a2/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "45873d00a0dd243596deb4aa23b2493b3d1f0671921bf2538ea431d7380220eb",
+      "size": 11601,
+      "url": "https://github.com/microsoft/playwright/blob/1ae6ed1bd1fd83d54a8b39f1b9a37447871f91a2/LICENSE"
+    },
+    {
+      "path": "package.json",
+      "sha256": "bee5673da8c1206e4f0ed22e7405cca7ff4f9192743345816b8fc581535c5107",
+      "size": 7462,
+      "url": "https://github.com/microsoft/playwright/blob/1ae6ed1bd1fd83d54a8b39f1b9a37447871f91a2/package.json"
+    },
+    {
+      "path": "SECURITY.md",
+      "sha256": "891c6326bdd8ea026af23af20fd7dd7167b666f4bd4f63cf22dfdef09d5e78b2",
+      "size": 2697,
+      "url": "https://github.com/microsoft/playwright/blob/1ae6ed1bd1fd83d54a8b39f1b9a37447871f91a2/SECURITY.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "node"
+    },
+    {
+      "name": "npm"
+    },
+    {
+      "name": "npx"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

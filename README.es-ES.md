@@ -369,11 +369,11 @@ Consulta la [guía de instalación](setup-all-skills-prompt.md#jev-control-plane
 
 ## 📚 Lista de Habilidades
 
-> Generado desde `.agent-skills/skills.json` · 550 habilidades · despliega una categoría para ver sus habilidades.
+> Generado desde `.agent-skills/skills.json` · 563 habilidades · despliega una categoría para ver sus habilidades.
 
-### 🌐 Web (79)
+### 🌐 Web (80)
 
-Subcategorías: `frontend` (16), `backend` (3), `design` (17), `api` (2), `auth` (1), `data` (13), `testing` (5), `accessibility` (1), `performance` (1), `graphics` (13), `capture` (7)
+Subcategorías: `frontend` (16), `backend` (3), `design` (17), `api` (2), `auth` (1), `data` (13), `testing` (6), `accessibility` (1), `performance` (1), `graphics` (13), `capture` (7)
 
 <details>
 <summary>Ver habilidades</summary>
@@ -459,6 +459,7 @@ Subcategorías: `frontend` (16), `backend` (3), `design` (17), `api` (2), `auth`
 | `vercel-agent-ui` |
 | `chrome-devtools-mcp` |
 | `threejs-cinematic-scenes` |
+| `playwright` |
 
 </details>
 
@@ -510,9 +511,9 @@ Subcategorías: `deployment` (3), `environment` (2), `observability` (4), `secur
 
 </details>
 
-### 🎮 Juego (59)
+### 🎮 Juego (70)
 
-Subcategorías: `client` (10), `web` (5), `server` (1), `design-ui` (7), `audio` (1), `animation` (5), `motion-vfx` (4), `sprite-image` (4), `art-resources` (5), `storytelling` (0), `tooling` (10), `qa-performance` (5), `release` (2)
+Subcategorías: `client` (13), `web` (7), `server` (1), `design-ui` (7), `audio` (1), `animation` (5), `motion-vfx` (5), `sprite-image` (4), `art-resources` (6), `storytelling` (0), `tooling` (14), `qa-performance` (5), `release` (2)
 
 <details>
 <summary>Ver habilidades</summary>
@@ -578,12 +579,23 @@ Subcategorías: `client` (10), `web` (5), `server` (1), `design-ui` (7), `audio`
 | `3ds-max-modeling-suite` |
 | `game-anything` |
 | `pixelcore` |
+| `godot` |
+| `unity-mcp` |
+| `godot-ai` |
+| `unreal-engine-skills` |
+| `pixelfx` |
+| `blender-gamedev-skills` |
+| `phaser` |
+| `rapier` |
+| `universal-modder` |
+| `ohmygame` |
+| `dsh-game-studio` |
 
 </details>
 
-### 🎬 Medios Creativos (55)
+### 🎬 Medios Creativos (56)
 
-Subcategorías: `image` (13), `video` (24), `motion` (3), `audio` (2), `presentation` (1), `diagram` (3), `design` (7), `capture` (0), `storytelling` (2)
+Subcategorías: `image` (13), `video` (24), `motion` (3), `audio` (3), `presentation` (1), `diagram` (3), `design` (7), `capture` (0), `storytelling` (2)
 
 <details>
 <summary>Ver habilidades</summary>
@@ -645,6 +657,7 @@ Subcategorías: `image` (13), `video` (24), `motion` (3), `audio` (2), `presenta
 | `rust-blender-mcp` |
 | `langcore-live2d-studio` |
 | `machinas-ugc-studio` |
+| `ace-step` |
 
 </details>
 

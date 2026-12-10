@@ -281,3 +281,23 @@ These two source-pinned operator skills cover pure-Rust headless B-rep/polyhedra
 | `zword` | [sai2fast/zword @ a83dfd1](https://github.com/sai2fast/zword/tree/a83dfd13db6481f69c0da2ee870b9228f9350122) | Apache-2.0 |
 
 These eight source-pinned operator skills form the `agent-creative-and-re-operators` bundle alongside the refreshed `HKUDS/Game-Anything` pin (`b426224c327e9452aed548ae1702b8efd164b75f`, MIT), recording audited commit/file hashes in their `references/source.json` manifests with zero upstream code, payloads, or binaries vendored (preserving clean separation for `AGPL-3.0` `gggateway` and LangCore Tech mascot trademarks on `langcore-live2d-studio`).
+
+## Solo AI game studio operators
+
+| Component | Source | License |
+|-----------|--------|---------|
+| `godot` | [godotengine/godot @ 300b860](https://github.com/godotengine/godot/tree/300b860be5d5fed0432169c1e11aad66e3b73500) | MIT |
+| `unity-mcp` | [CoplayDev/unity-mcp @ 19b66ec](https://github.com/CoplayDev/unity-mcp/tree/19b66ecef4ac3a9be22a7a62ea21accb975c39e7) | MIT |
+| `godot-ai` | [hi-godot/godot-ai @ 24e776c](https://github.com/hi-godot/godot-ai/tree/24e776c39681bd0643a8182e8281b8b1bbd0abd1) | MIT |
+| `unreal-engine-skills` | [EpicGames/unreal-engine-skills-for-claude-code-plugin @ 0e27bde](https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin/tree/0e27bde2b55c5d3f6948532f4296aaa3654d8f4b) | MIT |
+| `pixelfx` | [patch-gg/pixelfx @ 5294518](https://github.com/patch-gg/pixelfx/tree/5294518ce7c72e48b6100a744596e0acf57f2826) | MIT |
+| `ace-step` | [ACE-Music/ACE-Step-1.5 @ ca1e85f](https://github.com/ACE-Music/ACE-Step-1.5/tree/ca1e85fe9430179831e6bc6be790c332190a3866) | MIT |
+| `blender-gamedev-skills` | [arjun988/blender-skills @ 904f095](https://github.com/arjun988/blender-skills/tree/904f095d8f36a6e72adaebb08d07f884a074743d) | MIT |
+| `playwright` | [microsoft/playwright @ 1ae6ed1](https://github.com/microsoft/playwright/tree/1ae6ed1bd1fd83d54a8b39f1b9a37447871f91a2) | Apache-2.0 |
+| `phaser` | [phaserjs/phaser @ 6ec1b74](https://github.com/phaserjs/phaser/tree/6ec1b74c19b97045f2df23f7a3658fcd15d81ace) | MIT |
+| `rapier` | [dimforge/rapier @ 475caa3](https://github.com/dimforge/rapier/tree/475caa3ff4646fd9a796b67d14116256f4962bc7) | Apache-2.0 |
+| `universal-modder` | [rehan-remade/universal-modder @ a34eae7](https://github.com/rehan-remade/universal-modder/tree/a34eae75732d7fd5e7810abde188063e72829525) | MIT |
+| `ohmygame` | [WhiteTowerAI/ohmygame @ 12f7e67](https://github.com/WhiteTowerAI/ohmygame/tree/12f7e671c7db48ec2e55f2d1d1e81435d21e82ed) | Apache-2.0 |
+| `dsh-game-studio` | [ZSeven-W/dsh-game-studio @ 0b830dd](https://github.com/ZSeven-W/dsh-game-studio/tree/0b830dd81cfede23b9299e732d1f7e525ab8f94e) | MIT |
+
+These thirteen source-pinned operator skills form the `solo-ai-game-studio` bundle covering engines, MCP editor bridges, pixel VFX, local music generation, Blender game-art workflows, browser playtesting, Rust physics, authorized single-player modding, and AI game studios (complementing six catalog skills already covering `mrdoob/three.js`, `ahujasid/mcp-for-blender`, `majidmanzarpour/threejs-game-skills`, `Donchitos/Claude-Code-Game-Studios`, `gamedev-skills/awesome-gamedev-agent-skills`, and `htdt/godogen`), with audited commit/file digests in `references/source.json` and zero upstream codebases or binaries vendored.

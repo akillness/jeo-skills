@@ -1,0 +1,32 @@
+{
+  "skill_name": "unity-mcp",
+  "evals": [
+    {
+      "id": "unity-mcp-upm-and-setup",
+      "prompt": "How do I connect Claude Code or Cursor to a running Unity 6 editor using CoplayDev/unity-mcp?",
+      "expected_outcome": "Runs `python3 scripts/preflight.py --json` first, installs `MCPForUnity` via UPM Git URL or `openupm add com.coplaydev.unity-mcp`, runs `Window -> MCP for Unity -> Configure All Detected Clients`, and gates writes with confirmation.",
+      "assertions": [
+        "runs offline preflight scripts/preflight.py --json first",
+        "provides UPM git URL or openupm install plus Configure All Detected Clients"
+      ]
+    },
+    {
+      "id": "unity-mcp-roslyn-and-groups",
+      "prompt": "Configure unity-mcp with Roslyn validation and narrow tool groups across two open Unity Editor windows.",
+      "expected_outcome": "Explains Multi-Instance Routing, Tool Groups scoping, and Roslyn script validation while gating live C# mutations and remote auth.",
+      "assertions": [
+        "covers Roslyn validation and multi-instance or tool-group scoping",
+        "gates live mutations and remote server auth with confirmation"
+      ]
+    },
+    {
+      "id": "unity-mcp-headless-cli-route-out",
+      "prompt": "Run a headless Unity batchmode CI build and update Packages/manifest.json without opening an MCP editor bridge.",
+      "expected_outcome": "Recognizes this is headless CLI/UPM automation rather than live Unity Editor MCP and routes to `unity-cli` or `unity-skills`.",
+      "assertions": [
+        "routes headless Unity CLI or UPM manifest work to unity-cli or unity-skills",
+        "does not force unity-mcp for headless non-MCP tasks"
+      ]
+    }
+  ]
+}

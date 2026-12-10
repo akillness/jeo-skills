@@ -1,7 +1,7 @@
 {
   "version": "2.1.0",
   "generated": "2026-10-21",
-  "skill_count": 550,
+  "skill_count": 563,
   "taxonomy": {
     "web": {
       "subcategories": [
@@ -207,7 +207,8 @@
       "solid-glass",
       "vercel-agent-ui",
       "chrome-devtools-mcp",
-      "threejs-cinematic-scenes"
+      "threejs-cinematic-scenes",
+      "playwright"
     ],
     "infrastructure": [
       "deployment-automation",
@@ -306,7 +307,18 @@
       "opengame",
       "3ds-max-modeling-suite",
       "game-anything",
-      "pixelcore"
+      "pixelcore",
+      "godot",
+      "unity-mcp",
+      "godot-ai",
+      "unreal-engine-skills",
+      "pixelfx",
+      "blender-gamedev-skills",
+      "phaser",
+      "rapier",
+      "universal-modder",
+      "ohmygame",
+      "dsh-game-studio"
     ],
     "creative-media": [
       "aura-asset-images",
@@ -363,7 +375,8 @@
       "sculta",
       "rust-blender-mcp",
       "langcore-live2d-studio",
-      "machinas-ugc-studio"
+      "machinas-ugc-studio",
+      "ace-step"
     ],
     "cli-tools": [
       "context7",
@@ -770,7 +783,8 @@
         "browser-harness",
         "playwriter",
         "stagehand",
-        "chrome-devtools-mcp"
+        "chrome-devtools-mcp",
+        "playwright"
       ],
       "accessibility": [
         "web-accessibility"
@@ -865,14 +879,19 @@
         "godot-voxel-tools",
         "recast-navigation",
         "the-forge",
-        "mengto-game-skills"
+        "mengto-game-skills",
+        "godot",
+        "unreal-engine-skills",
+        "rapier"
       ],
       "web": [
         "agentic-gamedev-skills",
         "web-game-development",
         "threejs-game-skills",
         "video-to-game",
-        "isometric-voxel-builder"
+        "isometric-voxel-builder",
+        "phaser",
+        "dsh-game-studio"
       ],
       "server": [
         "multiplayer-game-architecture"
@@ -900,7 +919,8 @@
         "dalamud-vfx-editor",
         "game-vfx",
         "effekseer",
-        "threejs-ability-casting"
+        "threejs-ability-casting",
+        "pixelfx"
       ],
       "sprite-image": [
         "perfectpixel",
@@ -913,7 +933,8 @@
         "blender-skills",
         "scenario-skills",
         "3d-vibe-coding",
-        "3ds-max-modeling-suite"
+        "3ds-max-modeling-suite",
+        "blender-gamedev-skills"
       ],
       "storytelling": [],
       "tooling": [
@@ -926,7 +947,11 @@
         "arnis",
         "unity-skills",
         "opengame",
-        "game-anything"
+        "game-anything",
+        "unity-mcp",
+        "godot-ai",
+        "universal-modder",
+        "ohmygame"
       ],
       "qa-performance": [
         "game-build-log-triage",
@@ -989,7 +1014,8 @@
       ],
       "audio": [
         "elevenlabs-tts",
-        "voicestudio"
+        "voicestudio",
+        "ace-step"
       ],
       "presentation": [
         "presentation-builder"
@@ -1663,6 +1689,21 @@
       "gggateway",
       "pixelcore",
       "zword"
+    ],
+    "solo-ai-game-studio": [
+      "godot",
+      "unity-mcp",
+      "godot-ai",
+      "unreal-engine-skills",
+      "pixelfx",
+      "ace-step",
+      "blender-gamedev-skills",
+      "playwright",
+      "phaser",
+      "rapier",
+      "universal-modder",
+      "ohmygame",
+      "dsh-game-studio"
     ]
   },
   "retired_skills": {
@@ -1914,7 +1955,8 @@
         "browser-video-recording",
         "stagehand",
         "lightpanda",
-        "browser-use"
+        "browser-use",
+        "playwright"
       ]
     },
     "firebase-ai-stack": {
@@ -2319,7 +2361,9 @@
         "awesome-gamedev-agent-skills",
         "unity-gamedev-skill-pack",
         "unity-technologies-skills",
-        "agentic-gamedev-skills"
+        "agentic-gamedev-skills",
+        "blender-gamedev-skills",
+        "unreal-engine-skills"
       ],
       "note": "Distinct sources, not interchangeable or a blanket install: gamedev-skills/awesome-gamedev-agent-skills at 7eb1b53305fab881f4758e2eff2e371cd7869221 is a cross-engine collection and router; Unity pack curation, Unity's official collection and abagames/agentic-gamedev-skills retain their own contracts. Inspect the selected source and engine version, compare destination collisions, and approve each installation separately. Installing these guides does not install their upstream packs or engines."
     },
@@ -18810,6 +18854,226 @@
         "rust",
         "elf",
         "mach-o"
+      ]
+    },
+    {
+      "name": "godot",
+      "category": "game",
+      "subcategory": "client",
+      "description": "Operate godotengine/godot, the MIT cross-platform 2D and 3D game engine whose plain-text .tscn/.tres scenes and GDScript files are directly inspectable and editable by AI coding agents. Use when checking project scenes/scripts, running headless Godot CLI validation or export commands (godot --headless --path . --quit, --export-release), or planning SCons engine builds. Do not use for live Godot 4 editor MCP control (route to godot-ai), voxel terrain modules (route to godot-voxel-tools), or autonomous agent-built C# games (route to godogen). Triggers on: godot, godotengine, gdscript, tscn, godot headless, godot scons.",
+      "interface": "cli",
+      "path": "godot/SKILL.md",
+      "tags": [
+        "godot",
+        "game-engine",
+        "gdscript",
+        "tscn",
+        "2d-3d",
+        "scons",
+        "headless-export"
+      ]
+    },
+    {
+      "name": "unity-mcp",
+      "category": "game",
+      "subcategory": "tooling",
+      "description": "Operate CoplayDev/unity-mcp, the MIT-licensed MCP bridge connecting AI assistants to a live Unity Editor (2021.3 LTS to 6.x) with 50 tool entrypoints for scenes, GameObjects, C# scripts, Roslyn validation, assets, tests, profiling, and multi-instance routing. Use when installing the Unity Package Manager MCP package, configuring MCP clients from Window -> MCP for Unity, or automating live Unity Editor workflows. Do not use for headless Unity CLI builds or UPM manifest management without the Editor MCP bridge (route to unity-cli or unity-skills). Triggers on: unity-mcp, CoplayDev unity-mcp, MCPForUnity, unity editor mcp, unity roslyn mcp.",
+      "interface": "mcp",
+      "path": "unity-mcp/SKILL.md",
+      "tags": [
+        "unity-mcp",
+        "unity",
+        "mcp",
+        "csharp",
+        "roslyn",
+        "gameobject",
+        "editor-automation"
+      ]
+    },
+    {
+      "name": "godot-ai",
+      "category": "game",
+      "subcategory": "tooling",
+      "description": "Operate hi-godot/godot-ai, an MIT MCP server and Godot 4.7+ AssetLib addon (addons/godot_ai/) exposing 46 tools and 120+ operations for scene construction, node/script editing, parse-validated GDScript, signals, UI, materials, animation, particles, and cameras across 26 MCP clients via godot-ai attach. Use when installing or updating the Godot AI addon, configuring project vs global MCP client scope, or driving a live Godot 4 editor over MCP. Do not use for plain headless Godot CLI checks or SCons builds (route to godot). Triggers on: godot-ai, hi-godot, godot_ai, godot 4 mcp, godot-ai attach.",
+      "interface": "mcp",
+      "path": "godot-ai/SKILL.md",
+      "tags": [
+        "godot-ai",
+        "godot",
+        "mcp",
+        "gdscript",
+        "addon",
+        "uv",
+        "game-editor"
+      ]
+    },
+    {
+      "name": "unreal-engine-skills",
+      "category": "game",
+      "subcategory": "client",
+      "description": "Operate EpicGames/unreal-engine-skills-for-claude-code-plugin, Epic's MIT-licensed Claude Code plugin (unreal-mcp, create-toolset, unreal-skill, and SessionStart hook) exposing 30+ Unreal Editor ToolsetRegistry domains (Blueprints, materials, Niagara, Control Rigs, Sequencer, State Trees, GAS, automation tests) via on-demand MCP tool search. Use when installing the plugin, starting ModelContextProtocol.StartServer, generating client configs, or bridging Unreal Editor via unreal_mcp_proxy. Do not use for Unity or Godot editor MCP (route to unity-mcp or godot-ai). Triggers on: unreal-engine-skills, unreal-mcp, EpicGames unreal plugin, ModelContextProtocol.StartServer, unreal_mcp_proxy.",
+      "interface": "mcp",
+      "path": "unreal-engine-skills/SKILL.md",
+      "tags": [
+        "unreal-engine",
+        "epic-games",
+        "unreal-mcp",
+        "claude-plugin",
+        "blueprints",
+        "niagara",
+        "gas"
+      ]
+    },
+    {
+      "name": "pixelfx",
+      "category": "game",
+      "subcategory": "motion-vfx",
+      "description": "Operate patch-gg/pixelfx, a zero-dependency MIT library of 244 code-written pixel art effects and animations (61 acted character effects, 12 chained moves with wind-up, hitstop freeze, and recovery) plus a Claude Code skill for authoring and exporting effects. Use when installing pixelfx, calling createFrame/createFx/createAct/composite in JS games, swapping hex palette ramps, or exporting transparent PNG sprite sheets + Aseprite JSON via node tools/render.mjs / sheets.mjs / act.mjs. Do not use for full procedural WebGL2 pixel scenes (route to pixelcore) or snapping AI PNGs to pixel grids (route to mono-pix). Triggers on: pixelfx, pixel art vfx library, pixel sprite sheet effects, tools/render.mjs, createAct pixelfx.",
+      "interface": "hybrid",
+      "path": "pixelfx/SKILL.md",
+      "tags": [
+        "pixelfx",
+        "pixel-art",
+        "vfx",
+        "sprite-sheet",
+        "aseprite-json",
+        "hitstop",
+        "2d-effects"
+      ]
+    },
+    {
+      "name": "ace-step",
+      "category": "creative-media",
+      "subcategory": "audio",
+      "description": "Operate ACE-Music/ACE-Step-1.5, an MIT open-source local music generation model supporting 1000+ styles, 50+ languages, BPM/key/scale control, stem separation, Vocal2BGM, and LoRA training while running 2B turbo under <=4-6 GB VRAM with INT8/CPU offload (or 4B XL models on >=12-20 GB VRAM) across CUDA, Apple MPS, ROCm, Intel XPU, and CPU. Use when installing via uv sync, choosing a VRAM-appropriate model tier, launching uv run acestep (Gradio) or acestep-api, or generating seamless game music and loops. Do not use for retro chiptune SFX (route to rfxgen) or TTS voiceovers (route to elevenlabs-tts). Triggers on: ace-step, ACE-Step-1.5, local game music generation, uv run acestep, acestep-api.",
+      "interface": "cli",
+      "path": "ace-step/SKILL.md",
+      "tags": [
+        "ace-step",
+        "music-generation",
+        "game-music",
+        "audio-loops",
+        "lora",
+        "uv",
+        "gradio"
+      ]
+    },
+    {
+      "name": "blender-gamedev-skills",
+      "category": "game",
+      "subcategory": "art-resources",
+      "description": "Operate arjun988/blender-skills (v1.3.0, MIT), a pack of 94 specialist Blender game-art skills covering blockout, modeling, topology, UV unwrapping, texture baking, rigging, and game-engine export pipelines for Cursor, Claude Code, Kiro, and Codex via Blender MCP. Use when adopting or inspecting arjun988/blender-skills (.claude/skills/, .cursor/skills/, QUICKSTART.md) for end-to-end Blender game asset pipelines. Do not use for the 28-workflow EL4CTEO/blender-skills suite (route to blender-skills) or live Blender MCP server setup (route to blender-mcp or rust-blender-mcp). Triggers on: arjun988/blender-skills, 94 blender skills, blender-gamedev-skills, blender game art pipeline.",
+      "interface": "hybrid",
+      "path": "blender-gamedev-skills/SKILL.md",
+      "tags": [
+        "blender-gamedev-skills",
+        "blender",
+        "game-art",
+        "94-skills",
+        "mcp-pipeline",
+        "rigging",
+        "engine-export"
+      ]
+    },
+    {
+      "name": "playwright",
+      "category": "web",
+      "subcategory": "testing",
+      "description": "Operate microsoft/playwright (Apache-2.0) for cross-browser Chromium, Firefox, and WebKit automation, web-game playtesting (detecting canvas hangs, console/pageerror failures, and broken HUDs), Playwright Test, @playwright/cli, and Playwright MCP (@playwright/mcp). Use when initializing npm init playwright@latest, running npx playwright test, wiring npx @playwright/mcp@latest, or scripting headless game playtests. Do not use for reusing an already-open logged-in Chrome tab (route to playwriter) or clean CDP-harness recipes (route to browser-harness). Triggers on: playwright, microsoft/playwright, @playwright/mcp, @playwright/cli, playwright test, browser game playtest.",
+      "interface": "cli",
+      "path": "playwright/SKILL.md",
+      "tags": [
+        "playwright",
+        "e2e-testing",
+        "game-playtest",
+        "chromium",
+        "playwright-mcp",
+        "playwright-cli"
+      ]
+    },
+    {
+      "name": "phaser",
+      "category": "game",
+      "subcategory": "web",
+      "description": "Operate phaserjs/phaser, the MIT-licensed HTML5 2D game framework supporting Canvas and WebGL rendering, Arcade and Matter physics, scenes, sprites, tilemaps, input, audio, and React/Vue/TypeScript integrations. Use when building 2D browser games, YouTube Playables, or Discord Activities with npm install phaser and upstream skills/. Do not use for 3D Three.js games (route to threejs-game-skills), procedural WebGL2 lit pixel scenes (route to pixelcore), or frame-drop profiling audits (route to game-perf). Triggers on: phaser, phaserjs, phaser 2d game, arcade physics phaser, phaser scene.",
+      "interface": "hybrid",
+      "path": "phaser/SKILL.md",
+      "tags": [
+        "phaser",
+        "html5-game",
+        "2d-game",
+        "webgl",
+        "canvas",
+        "arcade-physics",
+        "typescript"
+      ]
+    },
+    {
+      "name": "rapier",
+      "category": "game",
+      "subcategory": "client",
+      "description": "Operate dimforge/rapier, Dimforge's Apache-2.0 2D and 3D Rust physics engines (rapier2d, rapier3d, rapier2d-f64, rapier3d-f64) with deterministic simulation, SIMD/parallelism, and integrations for Bevy, Godot, and Web/WASM games. Use when integrating Rapier crates or JS/WASM bindings, tuning fixed-timestep rigid-body/collider/joint pipelines, or running dimforge/rapier examples (cargo run --release --bin all_examples2|all_examples3). Do not use for C++ AAA Jolt physics (route to jolt-physics), Unity physics (route to create-2d-physics or fix-3d-physics-collisions), or lightweight JS-only 2D physics (route to matterjs). Triggers on: rapier, rapier2d, rapier3d, dimforge rapier, rust physics engine, rapier wasm.",
+      "interface": "cli",
+      "path": "rapier/SKILL.md",
+      "tags": [
+        "rapier",
+        "physics-engine",
+        "rust",
+        "wasm",
+        "rapier2d",
+        "rapier3d",
+        "bevy",
+        "dimforge"
+      ]
+    },
+    {
+      "name": "universal-modder",
+      "category": "game",
+      "subcategory": "tooling",
+      "description": "Operate rehan-remade/universal-modder, an MIT suite of agent skills, shared knowledge/ field notes, fal MCP integration, and the um CLI for creating and testing mods on PC games you legally own (recon, reverse engineering, fal/ComfyUI 2D/3D/audio generation, in-game verification, and showcase clips). Use when installing universal-modder plugins or um CLI, storing asset keys with um fal key set, or structuring a single-player/local game mod workflow. Do not use for online multiplayer cheating, anti-cheat bypass, or standalone machine-code decompilation (route binary RE to zword). Triggers on: universal-modder, rehan-remade universal-modder, um CLI, mod PC game AI, um fal key set.",
+      "interface": "cli",
+      "path": "universal-modder/SKILL.md",
+      "tags": [
+        "universal-modder",
+        "game-modding",
+        "um-cli",
+        "fal-mcp",
+        "pc-game-mods",
+        "claude-plugin"
+      ]
+    },
+    {
+      "name": "ohmygame",
+      "category": "game",
+      "subcategory": "tooling",
+      "description": "Operate WhiteTowerAI/ohmygame, an Apache-2.0 open-source AI game studio app (macOS/Windows Electron or Bun/Node web renderer) uniting design docs, 2D/3D/video/audio canvas, live preview, self-playtesting, engine plugins (Godot, Unity, Unreal, Blender, Aseprite, Tiled), and multiplayer web publishing with BYOK across 40+ providers or Claude Code/Codex/OpenCode over MCP. Use when building OhMyGame from source (bun install --frozen-lockfile && bun run dev|dev:desktop), connecting external MCP agents, or configuring studio plugins. Do not use for DeepSeek Harness sidebar one-sentence games (route to dsh-game-studio) or autonomous Godot/Bevy/Babylon repo generation (route to godogen). Triggers on: ohmygame, WhiteTowerAI ohmygame, one-person game studio app, bun run dev:desktop ohmygame.",
+      "interface": "hybrid",
+      "path": "ohmygame/SKILL.md",
+      "tags": [
+        "ohmygame",
+        "game-studio",
+        "ai-game-dev",
+        "electron",
+        "bun",
+        "mcp",
+        "multiplayer"
+      ]
+    },
+    {
+      "name": "dsh-game-studio",
+      "category": "game",
+      "subcategory": "web",
+      "description": "Operate ZSeven-W/dsh-game-studio (@zseven-w/dsh-game-studio, MIT), a 16-tool MCP game studio plugin for DeepSeek Harness, Codex Desktop, Claude Desktop/Code, and Antigravity featuring 2D top-down and 3D Three.js voxel templates, cost-approved AI art (game_studio_generate_asset), headless Chrome/Edge autoplay testing (game_studio_playtest), version rollback (game_studio_restore_version), single-file HTML and <4 MB WeChat Mini Game export, Cloudflare Quick Tunnel sharing, and GitHub Pages publishing. Use when installing or running DSH Game Studio tools. Do not use for full Electron multi-engine studio apps (route to ohmygame) or AGX learning-game harnesses (route to game-anything). Triggers on: dsh-game-studio, @zseven-w/dsh-game-studio, game_studio_playtest, game_studio_export_wechat, DeepSeek Harness game studio.",
+      "interface": "mcp",
+      "path": "dsh-game-studio/SKILL.md",
+      "tags": [
+        "dsh-game-studio",
+        "mcp",
+        "voxel",
+        "wechat-minigame",
+        "github-pages",
+        "playtest",
+        "threejs"
       ]
     }
   ],

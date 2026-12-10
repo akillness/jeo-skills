@@ -1,0 +1,15 @@
+N:blender-gamedev-skills
+D:Operate arjun988/blender-skills (v1.3.0, MIT), a pack of 94 specialist Blender game-art skills covering blockout, modeling, topology, UV unwrapping, texture baking, rigging, and game-engine export pipelines for Cursor, C
+G:blender-gamedev-skills game art-resources blender game-art 94-skills mcp-pipeline rigging engine-export
+U[2]:
+  Operate arjun988/blender-skills (v1.3.0, MIT), a pack of 94 specialist Blender game-art skills covering blocko
+  Boundary: Keep distinct from existing blender-skills (EL4CTEO/blender-skills); gate repository clones, global 
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Confirm whether the user wants arjun988/blender-skills (this 94-skill game-art pack) rather than EL4CTEO/blend
+  3,Inspect QUICKSTART.md; version.json; and SKILLS_GUIDE.md in arjun988/blender-skills before copying skill folde
+  4,Selectively install into .claude/skills/ or .cursor/skills/ per project instead of overwriting unrelated local
+  5,Pair with blender-mcp or rust-blender-mcp when executing blockout -> rig -> export steps inside a live Blender
+  6,Gate clones; skill-directory copies; and live Blender MCP commands with explicit user confirmation
+R[1]:
+  Pinned upstream commit 904f095d8f36a6e72adaebb08d07f884a074743d

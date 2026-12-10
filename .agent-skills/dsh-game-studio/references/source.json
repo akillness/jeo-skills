@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "skill": "dsh-game-studio",
+  "repository": "ZSeven-W/dsh-game-studio",
+  "commit": "0b830dd81cfede23b9299e732d1f7e525ab8f94e",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "f185b823af38edc746fde4050955c6b4688018d564a4b864714e960867ba8a1d",
+      "size": 19385,
+      "url": "https://github.com/ZSeven-W/dsh-game-studio/blob/0b830dd81cfede23b9299e732d1f7e525ab8f94e/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "07810262dcd2df061e16ae24c3a9a7a3cd265ddfc2bfb073544cd11af22d7812",
+      "size": 1067,
+      "url": "https://github.com/ZSeven-W/dsh-game-studio/blob/0b830dd81cfede23b9299e732d1f7e525ab8f94e/LICENSE"
+    },
+    {
+      "path": "package.json",
+      "sha256": "d2f1d3e3709b46c2fd3bd4d716f56bb6d68ea638853d0940d0560764695b3892",
+      "size": 3536,
+      "url": "https://github.com/ZSeven-W/dsh-game-studio/blob/0b830dd81cfede23b9299e732d1f7e525ab8f94e/package.json"
+    },
+    {
+      "path": "INSTALL.md",
+      "sha256": "b9d78346a124b542b4b9add330da370d879075626d5199c94c1e83ca8e580347",
+      "size": 3908,
+      "url": "https://github.com/ZSeven-W/dsh-game-studio/blob/0b830dd81cfede23b9299e732d1f7e525ab8f94e/INSTALL.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "node"
+    },
+    {
+      "name": "npm"
+    },
+    {
+      "name": "gh"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

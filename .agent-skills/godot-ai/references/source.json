@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "skill": "godot-ai",
+  "repository": "hi-godot/godot-ai",
+  "commit": "24e776c39681bd0643a8182e8281b8b1bbd0abd1",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "4e69d7c18829d562b7e401770b90a7dff4400b03e787c4294290661a6d94a3ff",
+      "size": 8345,
+      "url": "https://github.com/hi-godot/godot-ai/blob/24e776c39681bd0643a8182e8281b8b1bbd0abd1/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "f2afe4af4ec80c453ca34704bc61d5d24a9bd948d365ca22699cabb8b4a18308",
+      "size": 1078,
+      "url": "https://github.com/hi-godot/godot-ai/blob/24e776c39681bd0643a8182e8281b8b1bbd0abd1/LICENSE"
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "11905cca87e21bb51fdac15a1d7af385c9accb6e829d17b03b5447e64d1a84d4",
+      "size": 4240,
+      "url": "https://github.com/hi-godot/godot-ai/blob/24e776c39681bd0643a8182e8281b8b1bbd0abd1/pyproject.toml"
+    }
+  ],
+  "tools": [
+    {
+      "name": "uv"
+    },
+    {
+      "name": "python3"
+    },
+    {
+      "name": "godot"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

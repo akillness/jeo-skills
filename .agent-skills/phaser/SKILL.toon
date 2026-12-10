@@ -1,0 +1,15 @@
+N:phaser
+D:Operate phaserjs/phaser, the MIT-licensed HTML5 2D game framework supporting Canvas and WebGL rendering, Arcade and Matter physics, scenes, sprites, tilemaps, input, audio, and React/Vue/TypeScript integrations. Use when
+G:phaser game web html5-game 2d-game webgl canvas arcade-physics typescript
+U[2]:
+  Operate phaserjs/phaser, the MIT-licensed HTML5 2D game framework supporting Canvas and WebGL rendering, Arcad
+  Boundary: Gate npm install phaser, template downloads, and local dev server launches with explicit user confir
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Verify Node.js and npm availability before scaffolding a Phaser TypeScript/JavaScript project
+  3,Install Phaser (npm install phaser) and structure scenes cleanly (preload; create; update; Phaser.Scene) with 
+  4,Choose Arcade Physics for fast AABB platformers/top-down games or Matter.js when rigid-body polygons/constrain
+  5,Verify game loops in a real browser (playwright or game-perf checks) for asset preloading errors; resize scali
+  6,Gate npm install; template clones; and local preview servers with explicit user confirmation
+R[1]:
+  Pinned upstream commit 6ec1b74c19b97045f2df23f7a3658fcd15d81ace

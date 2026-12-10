@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "skill": "blender-gamedev-skills",
+  "repository": "arjun988/blender-skills",
+  "commit": "904f095d8f36a6e72adaebb08d07f884a074743d",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "204b4251e8b42945851337f45c92855db383323b553a85676aa2ca85c4de0773",
+      "size": 10285,
+      "url": "https://github.com/arjun988/blender-skills/blob/904f095d8f36a6e72adaebb08d07f884a074743d/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "693a17a74eacc8ad849d248356fba7fab357b0bef5c94f783029033ab2d950d7",
+      "size": 1084,
+      "url": "https://github.com/arjun988/blender-skills/blob/904f095d8f36a6e72adaebb08d07f884a074743d/LICENSE"
+    },
+    {
+      "path": "version.json",
+      "sha256": "da371b4c01cc172a437509a743e457a1d6158842af6556bc0550d27ff02e0367",
+      "size": 117,
+      "url": "https://github.com/arjun988/blender-skills/blob/904f095d8f36a6e72adaebb08d07f884a074743d/version.json"
+    },
+    {
+      "path": "QUICKSTART.md",
+      "sha256": "a791e2eb43f3ee3c4140362b9fcb8753d0fe15aedb8eb2f7cd66aa3eec2c2fa7",
+      "size": 3040,
+      "url": "https://github.com/arjun988/blender-skills/blob/904f095d8f36a6e72adaebb08d07f884a074743d/QUICKSTART.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "git"
+    },
+    {
+      "name": "python3"
+    }
+  ]
+}

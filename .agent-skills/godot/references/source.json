@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "skill": "godot",
+  "repository": "godotengine/godot",
+  "commit": "300b860be5d5fed0432169c1e11aad66e3b73500",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "999955511e1d54b0abe323ad899633a5a22c14c4899d46e31d06de2175bd19f0",
+      "size": 3722,
+      "url": "https://github.com/godotengine/godot/blob/300b860be5d5fed0432169c1e11aad66e3b73500/README.md"
+    },
+    {
+      "path": "LICENSE.txt",
+      "sha256": "b0435e3b3e4e55238f05f4b306f30524a1b2e20147810d436eaa554fa6855c80",
+      "size": 1149,
+      "url": "https://github.com/godotengine/godot/blob/300b860be5d5fed0432169c1e11aad66e3b73500/LICENSE.txt"
+    },
+    {
+      "path": "version.py",
+      "sha256": "465603e202ee097d37fd9228779e93a562c51bda99130a842093dce11bcdbf69",
+      "size": 158,
+      "url": "https://github.com/godotengine/godot/blob/300b860be5d5fed0432169c1e11aad66e3b73500/version.py"
+    }
+  ],
+  "tools": [
+    {
+      "name": "godot"
+    },
+    {
+      "name": "scons"
+    },
+    {
+      "name": "python3"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+N:rapier
+D:Operate dimforge/rapier, Dimforge's Apache-2.0 2D and 3D Rust physics engines (rapier2d, rapier3d, rapier2d-f64, rapier3d-f64) with deterministic simulation, SIMD/parallelism, and integrations for Bevy, Godot, and Web/WA
+G:rapier game client physics-engine rust wasm rapier2d rapier3d bevy dimforge
+U[2]:
+  Operate dimforge/rapier, Dimforge's Apache-2.0 2D and 3D Rust physics engines (rapier2d, rapier3d, rapier2d-f6
+  Boundary: Gate cargo add / cargo build / cargo run commands and npm WASM package installs with explicit user c
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Check cargo; rustc; and git availability before cloning dimforge/rapier or adding rapier2d/rapier3d crates
+  3,Pick the exact dimensionality and precision crate (rapier2d; rapier3d; rapier2d-f64; rapier3d-f64) or official
+  4,Run PhysicsPipeline::step at a fixed deterministic timestep with explicit collision/contact event collectors a
+  5,Inspect upstream examples on demand: cargo run --release --bin all_examples2 or all_examples3
+  6,Gate cargo builds; crate dependency edits; and npm WASM installs with explicit user confirmation
+R[1]:
+  Pinned upstream commit 475caa3ff4646fd9a796b67d14116256f4962bc7
