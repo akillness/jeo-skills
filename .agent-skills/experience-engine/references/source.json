@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "skill": "experience-engine",
+  "repository": "Justin-sky/experience-engine-skill",
+  "commit": "9bf1a6a90fc91aa44d1be35c13c038010c860675",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "05e8ce2137b0592b9c3788b8f2fc056c59b8442550534d53d133cf7c797cb82d",
+      "size": 12090,
+      "url": "https://github.com/Justin-sky/experience-engine-skill/blob/9bf1a6a90fc91aa44d1be35c13c038010c860675/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "8861e2b14c023a80854c52695674281f9e1b1ac07e2ac68bc0fa64d22ef21f45",
+      "size": 1067,
+      "url": "https://github.com/Justin-sky/experience-engine-skill/blob/9bf1a6a90fc91aa44d1be35c13c038010c860675/LICENSE"
+    },
+    {
+      "path": "plugin.json",
+      "sha256": "aa24d30ebf61afde34614abc354cb24283ed32ca999eecfad9fb410d16cb3d54",
+      "size": 266,
+      "url": "https://github.com/Justin-sky/experience-engine-skill/blob/9bf1a6a90fc91aa44d1be35c13c038010c860675/plugin.json"
+    },
+    {
+      "path": "skills/experience-engine/SKILL.md",
+      "sha256": "38e8fd4040e26020962f47d8e30007f64c9aa76b7439c420d9bff2e9fd6fffba",
+      "size": 14694,
+      "url": "https://github.com/Justin-sky/experience-engine-skill/blob/9bf1a6a90fc91aa44d1be35c13c038010c860675/skills/experience-engine/SKILL.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    },
+    {
+      "name": "npx"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

@@ -3232,6 +3232,38 @@ python3 "$SKILLS_ROOT/dsh-game-studio/scripts/preflight.py" --json
 
 - Installing this bundle copies only `SKILL.md`, `SKILL.toon`, `references/upstream.md`, `references/source.json`, `evals/evals.json`, and the offline `scripts/preflight.py` checker — upstream game engines, editor MCP plugins, browser binaries, multi-GB `ACE-Step-1.5` checkpoints, Rust/Bun builds, and studio desktop apps remain on demand.
 - Treat live editor MCP access (`unity-mcp`, `godot-ai`, `unreal-engine-skills`) as local code execution; never extract `godot-ai` updates over existing `addons/godot_ai/`; distinguish `blender-gamedev-skills` (`arjun988/blender-skills`) from `blender-skills` (`EL4CTEO/blender-skills`); enforce owned single-player scope and `um fal key set` secret hygiene on `universal-modder`; and gate downloads, `game_studio_generate_asset` / BYOK API spend, tunnels, and public publishes with explicit user confirmation.
+
+### Multimodal AI & Creative Operators (On-Demand, 8 Curated Repositories)
+
+The `multimodal-ai-and-creative-operators` bundle adds 8 source-pinned operator skills covering hardware-matched local uncensored Ollama setups, Nano Banana 3 2.5D RGBA parallax reels, in-browser YOLO-World ONNX vision, preregistered recursive AI governance, game-design experience auditing, free LLM API discovery, System One MoR multimodal agent decisions, and photo-to-Blender Cycles procedural synthesis (explicitly excluding zero-code Windows executable lures `Onyxoacolander/ai-image-upscaler` and `Oiltheexemplify/ai-crypto-signals`) — [`all-uncensored-ai`](.agent-skills/all-uncensored-ai/SKILL.md) (`51bodila/all-uncensored-ai`, MIT), [`banana3-25d-parallax`](.agent-skills/banana3-25d-parallax/SKILL.md) (`maobao-ai/banana3-25d-parallax`, MIT), [`ai-vision-lab`](.agent-skills/ai-vision-lab/SKILL.md) (`borealisalastor-byte/ai-vision-lab`, AGPL-3.0), [`open-recursion`](.agent-skills/open-recursion/SKILL.md) (`DeepNeuron/open-recursion`, Apache-2.0), [`experience-engine`](.agent-skills/experience-engine/SKILL.md) (`Justin-sky/experience-engine-skill`, MIT), [`awesome-free-ai-apis`](.agent-skills/awesome-free-ai-apis/SKILL.md) (`RitOnchain/awesome-free-ai-apis`, `MIT AND CC-BY-4.0`), [`vlx-decide`](.agent-skills/vlx-decide/SKILL.md) (`om-ai-lab/VLX-Decide`, `OmAI Model License v1.0`), and [`unrender`](.agent-skills/unrender/SKILL.md) (`chingswy/unrender`, MIT):
+
+```bash
+python3 "$SKILLS_ROOT/jeo-skill/scripts/jeo-skill.py" install \
+  --bundle multimodal-ai-and-creative-operators --global --dry-run
+
+python3 "$SKILLS_ROOT/all-uncensored-ai/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/banana3-25d-parallax/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/ai-vision-lab/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/open-recursion/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/experience-engine/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/awesome-free-ai-apis/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/vlx-decide/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/unrender/scripts/preflight.py" --json
+```
+
+- Installing this bundle copies only `SKILL.md`, `SKILL.toon`, `references/upstream.md`, `references/source.json`, `evals/evals.json`, and the offline `scripts/preflight.py` checker — Ollama model pulls, Nano Banana 3/FFmpeg renders, ONNX weights (`omni191.onnx`/`coco.onnx`), `VLX-Decide-1.0-2B` weights/servers, and Blender Cycles renders remain on demand.
+- Keep `AGPL-3.0` (`ai-vision-lab`), `OmAI Model License v1.0` (`vlx-decide`), and `MIT AND CC-BY-4.0` (`awesome-free-ai-apis`) upstream code/weights unvendored; never print API keys or run `install.sh` / live server binds / model downloads without explicit user confirmation.
+
+### Build World / Thrixel 3D World Operator (On-Demand)
+
+The [`build-world`](.agent-skills/build-world/SKILL.md) (`thrixel/build-world`, Apache-2.0) skill packages multi-engine 3D world-building workflows across Three.js, Roblox, Unity, and Unreal Engine powered by Thrixel `.glb`/`.fbx` assets, Three.js visual QA harnesses (`smoke.mjs`, `capture.mjs`, `imagediff.mjs`, `mobilecheck.mjs`, `profile.mjs`), and `thrixel.world` publishing:
+
+```bash
+python3 "$SKILLS_ROOT/build-world/scripts/preflight.py" --json
+```
+
+- Installing `build-world` copies only `SKILL.md`, `SKILL.toon`, `references/upstream.md`, `references/source.json`, `evals/evals.json`, and the offline `scripts/preflight.py` checker — `uv` Thrixel MCP configuration (`.mcp.json`), Three.js/Vite starter dependencies, `.glb`/`.fbx` generation, and engine plugins remain on demand.
+- Enforce `HARD STOP 1` cube-budget confirmation before generating Thrixel assets, and gate `uv` MCP setup, paid top-ups/cube spend, dependency installs, and public `thrixel.world` publishing with explicit user confirmation.
 ---
 
 ## Guard Boundaries

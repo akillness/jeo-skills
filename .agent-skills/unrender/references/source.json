@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "skill": "unrender",
+  "repository": "chingswy/unrender",
+  "commit": "0f1eb8f4f62c10314caad7530e7ba924daabaa54",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "e853a7315debaf6d8beba4b75321c23c46e0d0d82d1d9dd09e6a14426caeb662",
+      "size": 6288,
+      "url": "https://github.com/chingswy/unrender/blob/0f1eb8f4f62c10314caad7530e7ba924daabaa54/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "11f358c32e1522c1f20914745947177efad8e99e7e2235a4466bcfe4c0d522ee",
+      "size": 1065,
+      "url": "https://github.com/chingswy/unrender/blob/0f1eb8f4f62c10314caad7530e7ba924daabaa54/LICENSE"
+    },
+    {
+      "path": "SKILL.md",
+      "sha256": "3fef817fb3b499b61b6bd1bd4c52f03db2b05df0a8fe577d68d8f22a97a67110",
+      "size": 4403,
+      "url": "https://github.com/chingswy/unrender/blob/0f1eb8f4f62c10314caad7530e7ba924daabaa54/SKILL.md"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "efcdaf352e438f0a97df789c30391c2601de0eb18066846caa7220a9a41ee0c7",
+      "size": 151,
+      "url": "https://github.com/chingswy/unrender/blob/0f1eb8f4f62c10314caad7530e7ba924daabaa54/requirements.txt"
+    },
+    {
+      "path": "CITATION.cff",
+      "sha256": "bdbc35280be7943aee552592796a755f3331cfed16e710c770cd741b1d83dc5d",
+      "size": 332,
+      "url": "https://github.com/chingswy/unrender/blob/0f1eb8f4f62c10314caad7530e7ba924daabaa54/CITATION.cff"
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    },
+    {
+      "name": "blender"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

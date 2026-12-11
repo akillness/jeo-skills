@@ -1,0 +1,15 @@
+N:awesome-free-ai-apis
+D:Navigate RitOnchain/awesome-free-ai-apis (MIT code + CC-BY-4.0 data), a curated directory and verification toolkit covering 89 verified free AI API providers, 458 free models, zero-card tiers, rate limits, and Claude Cod
+G:awesome-free-ai-apis ai-agents discovery free-llm-api openai-compatible claude-code providers zero-cost-ai api-catalog
+U[2]:
+  Navigate RitOnchain/awesome-free-ai-apis (MIT code + CC-BY-4.0 data), a curated directory and verification too
+  License & Secret Hygiene: Dual-licensed (MIT code / CC-BY-4.0 docs & data); never echo or commit API keys, and
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Inspect providers/; providers/no-card.md; models/; data/; and guides/ to filter verified providers by card req
+  3,Verify recent quota status in changelog/ and read DISCLAIMER.md + LICENSE (MIT code + CC-BY-4.0 content attrib
+  4,Route runtime multi-provider failover/proxy routing to freellm-router or amrouter; and local offline models to
+  5,Keep API keys strictly in environment variables or untracked local secret stores; never print plaintext keys
+  6,Gate account registrations; live endpoint probe scripts in scripts/; and Claude Code/client base-URL edits wit
+R[1]:
+  Pinned upstream commit be44c5d654178be46d5e28854ef7d224fa5e30d1

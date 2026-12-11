@@ -1,0 +1,15 @@
+N:experience-engine
+D:Apply Justin-sky/experience-engine-skill, the MIT Game Design Constitution distilled from Tynan Sylvester's Designing Games (《体验引擎》) across 10 structured design and diagnostic references: experience engine, elegance/skil
+G:experience-engine game design-ui experience-engine-skill game-design tynan-sylvester yomi playtesting balance gdd
+U[2]:
+  Apply Justin-sky/experience-engine-skill, the MIT Game Design Constitution distilled from Tynan Sylvester's De
+  Boundary: Gate upstream plugin installations (plugin.json / npx skills add) and external file writes with expl
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Identify which of the 10 skills/experience-engine/references/ lenses apply (experience trigger; elegance; agen
+  3,Diagnose emotional triggers; atomic skill atoms; trade-off decisions; and flow/pacing bottlenecks before sugge
+  4,Apply explicit diagnostic checklists (10-diagnostic-checklists.md) during GDD reviews; greybox playtests; and 
+  5,Cross-route engine implementation tasks to godot; unity-mcp; unreal-engine-skills; or phaser; and combat frami
+  6,Gate upstream npx skills add / plugin.json installs and project doc overwrites with explicit user confirmation
+R[1]:
+  Pinned upstream commit 9bf1a6a90fc91aa44d1be35c13c038010c860675

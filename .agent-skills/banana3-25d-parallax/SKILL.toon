@@ -1,0 +1,15 @@
+N:banana3-25d-parallax
+D:Operate maobao-ai/banana3-25d-parallax, the MIT workflow turning one flat image into a 60fps 2.5D parallax MP4 reel via Nano Banana 3 native 4-channel RGBA depth-layer decomposition (3-6 layers, max 3 concurrent calls pe
+G:banana3-25d-parallax creative-media motion nano-banana-3 2.5d-parallax rgba-layers depth-reel motion-video ffmpeg
+U[2]:
+  Operate maobao-ai/banana3-25d-parallax, the MIT workflow turning one flat image into a 60fps 2.5D parallax MP4
+  Boundary: Gate Nano Banana 3 image-generation batches, pip install, and FFmpeg video renders with explicit use
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Inspect Python (pillow; numpy; opencv-python) and ffmpeg availability before running decomposition or render s
+  3,Create an isolated YYYYMMDD_HHMMSS working directory and analyze 3-6 depth planes; occlusion order; and border
+  4,Persist full decomposition prompts in prompts.md and prompts.json before invoking Nano Banana 3 in batches of 
+  5,Verify RGBA alpha transparency; canvas alignment; and composite QA before rendering 60fps low/medium/high pers
+  6,Gate image-generation API batches; dependency installs; and FFmpeg exports with explicit user confirmation
+R[1]:
+  Pinned upstream commit 99b63f38c471f8da32fd140ee01036c31a0a2b57

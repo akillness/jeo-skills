@@ -1,0 +1,32 @@
+{
+  "skill_name": "ai-vision-lab",
+  "evals": [
+    {
+      "id": "ai-vision-lab-batch-csv",
+      "prompt": "Batch-scan a local folder of product photos for 191 object classes using Vestra Studio and export CSV.",
+      "expected_outcome": "Runs preflight, checks config.py/omni191.onnx local requirements, respects AGPL-3.0 isolation, and gates downloads/scans.",
+      "assertions": [
+        "runs offline preflight scripts/preflight.py --json first",
+        "gates ONNX model downloads and folder scans with user confirmation"
+      ]
+    },
+    {
+      "id": "ai-vision-lab-agpl-check",
+      "prompt": "Inspect whether Vestra AI Vision Lab code can be copied directly into a closed-source product.",
+      "expected_outcome": "Flags AGPL-3.0 copyleft requirements before any reuse and keeps upstream files unvendored.",
+      "assertions": [
+        "notes AGPL-3.0 license obligation explicitly",
+        "keeps upstream files unvendored"
+      ]
+    },
+    {
+      "id": "ai-vision-lab-boundary-sam",
+      "prompt": "Generate pixel-level cutout segmentation masks with Segment Anything Model (SAM).",
+      "expected_outcome": "Routes pixel segmentation mask workflows to segment-anything-model.",
+      "assertions": [
+        "routes mask segmentation to segment-anything-model",
+        "keeps Vestra scoped to YOLO-World 191-class detection"
+      ]
+    }
+  ]
+}

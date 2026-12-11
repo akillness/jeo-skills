@@ -1,0 +1,15 @@
+N:ai-vision-lab
+D:Operate borealisalastor-byte/ai-vision-lab (Vestra Studio, AGPL-3.0), a local 191-class YOLO-World + ONNX Runtime Web vision workspace supporting single-photo detection, live camera object tracking with persistent IDs, a
+G:ai-vision-lab creative-media image vestra yolo-world onnx-runtime-web object-detection browser-vision wasm
+U[2]:
+  Operate borealisalastor-byte/ai-vision-lab (Vestra Studio, AGPL-3.0), a local 191-class YOLO-World + ONNX Runt
+  License & Boundary: Upstream is AGPL-3.0; keep zero upstream code vendored here and gate ONNX model downloads 
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Review AGPL-3.0 licensing terms and confirm zero upstream code is vendored into target proprietary repos witho
+  3,Inspect config.py; run_all.py; run_advanced.py; and release ONNX assets (omni191.onnx; coco.onnx) before execu
+  4,Choose image detection; live camera persistent-ID tracking; or batch CSV folder scan according to browser WASM
+  5,Keep inference local (zero external image uploads) and verify CSV/JSON output schema paths cleanly
+  6,Gate release binary/model downloads; pip install -r requirements.txt; webcam access; and batch scans with expl
+R[1]:
+  Pinned upstream commit 65ebe5151e52434eff8ff0d94fa6ede379f5b4a6

@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "skill": "ai-vision-lab",
+  "repository": "borealisalastor-byte/ai-vision-lab",
+  "commit": "65ebe5151e52434eff8ff0d94fa6ede379f5b4a6",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "1dea0df1338a2b7f41c048c4aedac0668f8fe9ef96e7c894b6ea79740f9cd895",
+      "size": 13333,
+      "url": "https://github.com/borealisalastor-byte/ai-vision-lab/blob/65ebe5151e52434eff8ff0d94fa6ede379f5b4a6/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
+      "size": 34523,
+      "url": "https://github.com/borealisalastor-byte/ai-vision-lab/blob/65ebe5151e52434eff8ff0d94fa6ede379f5b4a6/LICENSE"
+    },
+    {
+      "path": "config.py",
+      "sha256": "90a50e5194d8430c37592e90e7084525c32b19d509f45d388eb793165ebd03d5",
+      "size": 1093,
+      "url": "https://github.com/borealisalastor-byte/ai-vision-lab/blob/65ebe5151e52434eff8ff0d94fa6ede379f5b4a6/config.py"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "319f9387a8826e7cf0d8f21f7c661febe7a7574019c1a0d138599364cc18273e",
+      "size": 68,
+      "url": "https://github.com/borealisalastor-byte/ai-vision-lab/blob/65ebe5151e52434eff8ff0d94fa6ede379f5b4a6/requirements.txt"
+    },
+    {
+      "path": "run_all.py",
+      "sha256": "139223a085da70410bd0fe1caf704db834ee36d2f21bbe700db0bd3f49a62cf8",
+      "size": 1143,
+      "url": "https://github.com/borealisalastor-byte/ai-vision-lab/blob/65ebe5151e52434eff8ff0d94fa6ede379f5b4a6/run_all.py"
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    },
+    {
+      "name": "node"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

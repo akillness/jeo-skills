@@ -301,3 +301,26 @@ These eight source-pinned operator skills form the `agent-creative-and-re-operat
 | `dsh-game-studio` | [ZSeven-W/dsh-game-studio @ 0b830dd](https://github.com/ZSeven-W/dsh-game-studio/tree/0b830dd81cfede23b9299e732d1f7e525ab8f94e) | MIT |
 
 These thirteen source-pinned operator skills form the `solo-ai-game-studio` bundle covering engines, MCP editor bridges, pixel VFX, local music generation, Blender game-art workflows, browser playtesting, Rust physics, authorized single-player modding, and AI game studios (complementing six catalog skills already covering `mrdoob/three.js`, `ahujasid/mcp-for-blender`, `majidmanzarpour/threejs-game-skills`, `Donchitos/Claude-Code-Game-Studios`, `gamedev-skills/awesome-gamedev-agent-skills`, and `htdt/godogen`), with audited commit/file digests in `references/source.json` and zero upstream codebases or binaries vendored.
+
+## Multimodal AI and creative operators
+
+| Component | Source | License |
+|-----------|--------|---------|
+| `all-uncensored-ai` | [51bodila/all-uncensored-ai @ 0d7c795](https://github.com/51bodila/all-uncensored-ai/tree/0d7c7959d86e98bacabc4623c743ae481bc9a73b) | MIT |
+| `banana3-25d-parallax` | [maobao-ai/banana3-25d-parallax @ 99b63f3](https://github.com/maobao-ai/banana3-25d-parallax/tree/99b63f38c471f8da32fd140ee01036c31a0a2b57) | MIT |
+| `ai-vision-lab` | [borealisalastor-byte/ai-vision-lab @ 65ebe51](https://github.com/borealisalastor-byte/ai-vision-lab/tree/65ebe5151e52434eff8ff0d94fa6ede379f5b4a6) | AGPL-3.0 |
+| `open-recursion` | [DeepNeuron/open-recursion @ e56f8d0](https://github.com/DeepNeuron/open-recursion/tree/e56f8d0f83c64dba4873ff17d21f33e6db989b3d) | Apache-2.0 |
+| `experience-engine` | [Justin-sky/experience-engine-skill @ 9bf1a6a](https://github.com/Justin-sky/experience-engine-skill/tree/9bf1a6a90fc91aa44d1be35c13c038010c860675) | MIT |
+| `awesome-free-ai-apis` | [RitOnchain/awesome-free-ai-apis @ be44c5d](https://github.com/RitOnchain/awesome-free-ai-apis/tree/be44c5d654178be46d5e28854ef7d224fa5e30d1) | MIT (code) AND CC-BY-4.0 (content/data) |
+| `vlx-decide` | [om-ai-lab/VLX-Decide @ 4c1dfe9](https://github.com/om-ai-lab/VLX-Decide/tree/4c1dfe98794f8bc91d0b7f3f506260cb1db863d6) | OmAI Model License v1.0 |
+| `unrender` | [chingswy/unrender @ 0f1eb8f](https://github.com/chingswy/unrender/tree/0f1eb8f4f62c10314caad7530e7ba924daabaa54) | MIT |
+
+These eight source-pinned operator skills form the `multimodal-ai-and-creative-operators` bundle with audited commit/file SHA-256 digests in `references/source.json` and zero upstream codebases, weights, or binaries vendored (preserving clean separation for `AGPL-3.0` `ai-vision-lab`, dual `MIT AND CC-BY-4.0` `awesome-free-ai-apis`, and custom `OmAI Model License v1.0` `vlx-decide`). Zero-code Windows binary lures (`Onyxoacolander/ai-image-upscaler` and `Oiltheexemplify/ai-crypto-signals`) were explicitly rejected on security grounds.
+
+## Build World (Thrixel) 3D world-building operator
+
+| Component | Source | License |
+|-----------|--------|---------|
+| `build-world` | [thrixel/build-world @ 0561cf2](https://github.com/thrixel/build-world/tree/0561cf209bd63c8476e57df69cd7a7260e6a46e7) | Apache-2.0 |
+
+The `build-world` skill is original source-pinned operator documentation for Thrixel's multi-engine 3D world-building workflow across Three.js, Roblox, Unity, and Unreal Engine; it records audited commit/file SHA-256 digests in `.agent-skills/build-world/references/source.json` with zero upstream code, meshes, or binaries vendored.

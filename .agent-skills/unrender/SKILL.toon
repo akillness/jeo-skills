@@ -1,0 +1,15 @@
+N:unrender
+D:Operate chingswy/unrender, the MIT agent skill that converts one or more reference photographs into pure procedural Blender Python (bpy) code (every mesh, material, and light is code — zero 3D reconstruction or imported 
+G:unrender creative-media design blender cycles photo-to-bpy procedural-3d render-compare-loop photorealistic
+U[2]:
+  Operate chingswy/unrender, the MIT agent skill that converts one or more reference photographs into pure proce
+  Boundary: Gate Blender Cycles renders, sub-session/tmux team spawns, and Python dependency installs with expli
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Check local Blender binary (BLENDER= / /Applications/Blender.app); Python environment; and optional tmux-agent
+  3,Progress strictly layer-by-layer (L0 camera solve -> L1 layout boxes -> L2 white-model geometry -> L3-L4 proce
+  4,Ensure all geometry; materials; and lighting are authored as clean procedural bpy Python modules with zero imp
+  5,Render reference-camera views in Cycles; compare visually against source photos; and refine code deterministic
+  6,Gate Cycles renders; tmux-agent-team sub-session spawns; and pip install -r requirements.txt with explicit use
+R[1]:
+  Pinned upstream commit 0f1eb8f4f62c10314caad7530e7ba924daabaa54

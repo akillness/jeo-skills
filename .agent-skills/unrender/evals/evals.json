@@ -1,0 +1,32 @@
+{
+  "skill_name": "unrender",
+  "evals": [
+    {
+      "id": "unrender-layered-rebuild",
+      "prompt": "Convert a reference photograph of a kitchen scene into procedural Blender Python code and Cycles renders.",
+      "expected_outcome": "Runs preflight, checks Blender binary, follows L0->L1->L2->L3-L4 stages in pure bpy code, and gates heavy renders.",
+      "assertions": [
+        "runs offline preflight scripts/preflight.py --json first",
+        "enforces pure bpy code reconstruction across L0-L4 stages"
+      ]
+    },
+    {
+      "id": "unrender-turntable-video",
+      "prompt": "Render a turntable pass of material, normal, and wireframe after rebuilding cake.png.",
+      "expected_outcome": "Verifies reference camera fidelity first and gates Cycles video render execution with user confirmation.",
+      "assertions": [
+        "checks reference-camera match before novel-view video",
+        "gates Cycles render execution with user confirmation"
+      ]
+    },
+    {
+      "id": "unrender-boundary-threejs",
+      "prompt": "Turn one reference photo into an interactive real-time WebGL Three.js web scene.",
+      "expected_outcome": "Routes interactive WebGL single-photo scenes to threejs-cinematic-scenes.",
+      "assertions": [
+        "routes interactive browser WebGL scene rebuilds to threejs-cinematic-scenes",
+        "keeps unrender scoped to procedural Blender Cycles bpy code"
+      ]
+    }
+  ]
+}

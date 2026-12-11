@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "skill": "open-recursion",
+  "repository": "DeepNeuron/open-recursion",
+  "commit": "e56f8d0f83c64dba4873ff17d21f33e6db989b3d",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "957000967dca782ca83f9e0743e7d2ca27c2d436ab6335cb914a0a1492bfce76",
+      "size": 5267,
+      "url": "https://github.com/DeepNeuron/open-recursion/blob/e56f8d0f83c64dba4873ff17d21f33e6db989b3d/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "size": 11357,
+      "url": "https://github.com/DeepNeuron/open-recursion/blob/e56f8d0f83c64dba4873ff17d21f33e6db989b3d/LICENSE"
+    },
+    {
+      "path": "CONSTITUTION.md",
+      "sha256": "0115716e841a4384e6b46ef7e8103c982a4af2e637c8b45086bac0b03ff2f3ed",
+      "size": 9161,
+      "url": "https://github.com/DeepNeuron/open-recursion/blob/e56f8d0f83c64dba4873ff17d21f33e6db989b3d/CONSTITUTION.md"
+    },
+    {
+      "path": "GOVERNANCE.md",
+      "sha256": "41e371d389fba0da28ca1a44cbebbe0ed37bcf022a81478a697384d85b12e598",
+      "size": 8133,
+      "url": "https://github.com/DeepNeuron/open-recursion/blob/e56f8d0f83c64dba4873ff17d21f33e6db989b3d/GOVERNANCE.md"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "9adcfa61969ff8ebdc27fce7954a05faf9205ecd93970a24db55a7e72f88fd34",
+      "size": 2538,
+      "url": "https://github.com/DeepNeuron/open-recursion/blob/e56f8d0f83c64dba4873ff17d21f33e6db989b3d/AGENTS.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

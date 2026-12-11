@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "skill": "vlx-decide",
+  "repository": "om-ai-lab/VLX-Decide",
+  "commit": "4c1dfe98794f8bc91d0b7f3f506260cb1db863d6",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "ce462839152668e291380e8fb972e12a961ab1cbeef7d979f1d00e6ef8343fe8",
+      "size": 15108,
+      "url": "https://github.com/om-ai-lab/VLX-Decide/blob/4c1dfe98794f8bc91d0b7f3f506260cb1db863d6/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "0d2b6317f81bc2cb01b334f1445fea152a8a85b4e7cebba141d6aed81a17d5e7",
+      "size": 12909,
+      "url": "https://github.com/om-ai-lab/VLX-Decide/blob/4c1dfe98794f8bc91d0b7f3f506260cb1db863d6/LICENSE"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "c2b6e9447c94ae7e61c2b56aba84f36820e87b8cc2d88d8c650a48d7fe4e52f7",
+      "size": 340,
+      "url": "https://github.com/om-ai-lab/VLX-Decide/blob/4c1dfe98794f8bc91d0b7f3f506260cb1db863d6/requirements.txt"
+    },
+    {
+      "path": "vlx_decide_runtime.py",
+      "sha256": "b9f634616526002ab15e759f61d5e080a569b7370f2cab39599a96d2706a741d",
+      "size": 107,
+      "url": "https://github.com/om-ai-lab/VLX-Decide/blob/4c1dfe98794f8bc91d0b7f3f506260cb1db863d6/vlx_decide_runtime.py"
+    },
+    {
+      "path": "vlx_decide_server.py",
+      "sha256": "7121f6b82153db5b3fb3e67af8c3215d630b365dd778dea2e64db3a668d6f2bd",
+      "size": 1378,
+      "url": "https://github.com/om-ai-lab/VLX-Decide/blob/4c1dfe98794f8bc91d0b7f3f506260cb1db863d6/vlx_decide_server.py"
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+N:open-recursion
+D:Operate DeepNeuron/open-recursion, the Apache-2.0 open framework for recursive self-improvement, preregistered hypotheses, calibration, and epistemic-sovereignty governance ('Nobody gets root'). Use when structuring prer
+G:open-recursion research experimentation recursive-self-improvement preregistration epistemic-governance verifiable-evolution autonomous-research
+U[2]:
+  Operate DeepNeuron/open-recursion, the Apache-2.0 open framework for recursive self-improvement, preregistered
+  Boundary: Gate governance/constitution edits, authorization mutations (authorizations/), and autonomous verifi
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Read CONSTITUTION.md; GOVERNANCE.md; GOVERNANCE_LIMITATIONS.md; and AGENTS.md before modifying experiment or g
+  3,Validate schemas in schemas/ and preregister hypotheses (prereg/; hypotheses/) prior to running verification o
+  4,Record dissent; constraint checks; and empirical outcomes across objections/; constraints/; calibration/; and 
+  5,Preserve non-coercion; human-AI coevolution invariants; and explicit authorization scopes (authorizations/; pa
+  6,Gate authorization changes; governance updates; and autonomous self-improvement runs with explicit user confir
+R[1]:
+  Pinned upstream commit e56f8d0f83c64dba4873ff17d21f33e6db989b3d

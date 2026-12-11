@@ -1,0 +1,32 @@
+{
+  "skill_name": "build-world",
+  "evals": [
+    {
+      "id": "build-world-threejs-gauntlet",
+      "prompt": "Build a playable Three.js 3D world prototype using Thrixel assets and run smoke/mobile visual checks.",
+      "expected_outcome": "Runs preflight.py --json first, checks uv/node readiness, follows engines/threejs PROCESS.md + smoke.mjs/capture.mjs/mobilecheck.mjs QA, and gates cube spend.",
+      "assertions": [
+        "runs offline preflight scripts/preflight.py --json first",
+        "uses Three.js QA harness checks and gates Thrixel cube spend"
+      ]
+    },
+    {
+      "id": "build-world-budget-and-publish-gate",
+      "prompt": "Generate 20 custom .glb props with Thrixel and publish the finished Unity world to a public thrixel.world link.",
+      "expected_outcome": "Triggers HARD STOP 1 cube-budget check before generation spend and gates public thrixel.world publishing with explicit user confirmation.",
+      "assertions": [
+        "enforces HARD STOP 1 budget check before generation spend",
+        "gates thrixel.world public publishing with user confirmation"
+      ]
+    },
+    {
+      "id": "build-world-boundary-route-out",
+      "prompt": "Create a continuous scroll-scrubbed Three.js WebGL camera narrative with no Thrixel API assets.",
+      "expected_outcome": "Routes scroll-choreographed Three.js narratives to build-threejs-scroll-worlds and keeps unrender/standalone engine skills separate.",
+      "assertions": [
+        "routes scroll-driven Three.js narratives to build-threejs-scroll-worlds",
+        "preserves build-world scope around Thrixel multi-engine world generation"
+      ]
+    }
+  ]
+}

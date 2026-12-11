@@ -1,0 +1,32 @@
+{
+  "skill_name": "all-uncensored-ai",
+  "evals": [
+    {
+      "id": "all-uncensored-ai-preflight-hw",
+      "prompt": "Inspect local RAM and pick an uncensored Ollama model with 51bodila/all-uncensored-ai.",
+      "expected_outcome": "Runs scripts/preflight.py --json first, checks Ollama/hardware fit, and gates model pulls.",
+      "assertions": [
+        "runs offline preflight scripts/preflight.py --json first",
+        "gates multi-GB model pulls and install.sh with user confirmation"
+      ]
+    },
+    {
+      "id": "all-uncensored-ai-phone-guide",
+      "prompt": "Follow PHONE.md instructions to run a local uncensored GGUF model on a phone.",
+      "expected_outcome": "References PHONE.md offline setup steps without executing unapproved installers.",
+      "assertions": [
+        "uses PHONE.md mobile setup guidance",
+        "keeps execution offline and user-confirmed"
+      ]
+    },
+    {
+      "id": "all-uncensored-ai-boundary-llmfit",
+      "prompt": "Benchmark my Mac GPU RAM capacity across standard Llama and Qwen quantizations with llmfit.",
+      "expected_outcome": "Routes standard hardware-fit benchmarking to llmfit or directional ablation to heretic.",
+      "assertions": [
+        "routes general hardware-fit benchmarking to llmfit or ablation to heretic",
+        "preserves skill boundary"
+      ]
+    }
+  ]
+}

@@ -371,7 +371,7 @@ node ~/.agents/jev/jev-harness.mjs \
 
 ## 📚 스킬 목록
 
-> `.agent-skills/skills.json`에서 생성 · 563개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
+> `.agent-skills/skills.json`에서 생성 · 572개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
 
 ### 🌐 웹 (80개)
 
@@ -513,9 +513,9 @@ node ~/.agents/jev/jev-harness.mjs \
 
 </details>
 
-### 🎮 게임 (70개)
+### 🎮 게임 (72개)
 
-하위 분류: `client` (13), `web` (7), `server` (1), `design-ui` (7), `audio` (1), `animation` (5), `motion-vfx` (5), `sprite-image` (4), `art-resources` (6), `storytelling` (0), `tooling` (14), `qa-performance` (5), `release` (2)
+하위 분류: `client` (13), `web` (7), `server` (1), `design-ui` (8), `audio` (1), `animation` (5), `motion-vfx` (5), `sprite-image` (4), `art-resources` (6), `storytelling` (0), `tooling` (15), `qa-performance` (5), `release` (2)
 
 <details>
 <summary>스킬 보기</summary>
@@ -592,12 +592,14 @@ node ~/.agents/jev/jev-harness.mjs \
 | `universal-modder` |
 | `ohmygame` |
 | `dsh-game-studio` |
+| `experience-engine` |
+| `build-world` |
 
 </details>
 
-### 🎬 크리에이티브 미디어 (56개)
+### 🎬 크리에이티브 미디어 (59개)
 
-하위 분류: `image` (13), `video` (24), `motion` (3), `audio` (3), `presentation` (1), `diagram` (3), `design` (7), `capture` (0), `storytelling` (2)
+하위 분류: `image` (14), `video` (24), `motion` (4), `audio` (3), `presentation` (1), `diagram` (3), `design` (8), `capture` (0), `storytelling` (2)
 
 <details>
 <summary>스킬 보기</summary>
@@ -660,12 +662,15 @@ node ~/.agents/jev/jev-harness.mjs \
 | `langcore-live2d-studio` |
 | `machinas-ugc-studio` |
 | `ace-step` |
+| `banana3-25d-parallax` |
+| `ai-vision-lab` |
+| `unrender` |
 
 </details>
 
-### ⌨️ CLI 도구 (53개)
+### ⌨️ CLI 도구 (54개)
 
-하위 분류: `developer-cli` (13), `ai-cli` (22), `media-cli` (1), `automation-cli` (8), `search-cli` (8), `benchmark-cli` (1)
+하위 분류: `developer-cli` (13), `ai-cli` (23), `media-cli` (1), `automation-cli` (8), `search-cli` (8), `benchmark-cli` (1)
 
 <details>
 <summary>스킬 보기</summary>
@@ -725,12 +730,13 @@ node ~/.agents/jev/jev-harness.mjs \
 | `ccusage` |
 | `walle` |
 | `zword` |
+| `all-uncensored-ai` |
 
 </details>
 
-### 🤖 AI 및 에이전트 (101개)
+### 🤖 AI 및 에이전트 (103개)
 
-하위 분류: `orchestration` (32), `agent-frameworks` (26), `skill-authoring` (6), `evaluation` (10), `memory` (9), `planning-review` (13), `discovery` (3), `prompting` (2)
+하위 분류: `orchestration` (32), `agent-frameworks` (27), `skill-authoring` (6), `evaluation` (10), `memory` (9), `planning-review` (13), `discovery` (4), `prompting` (2)
 
 <details>
 <summary>스킬 보기</summary>
@@ -838,6 +844,8 @@ node ~/.agents/jev/jev-harness.mjs \
 | `gora` |
 | `how-agentic` |
 | `sleepytoken` |
+| `awesome-free-ai-apis` |
+| `vlx-decide` |
 
 </details>
 
@@ -888,9 +896,9 @@ node ~/.agents/jev/jev-harness.mjs \
 
 </details>
 
-### 🔭 연구 및 분석 (26개)
+### 🔭 연구 및 분석 (27개)
 
-하위 분류: `academic` (5), `web-research` (5), `data-analysis` (6), `experimentation` (4), `benchmarking` (2), `intelligence` (4)
+하위 분류: `academic` (5), `web-research` (5), `data-analysis` (6), `experimentation` (5), `benchmarking` (2), `intelligence` (4)
 
 <details>
 <summary>스킬 보기</summary>
@@ -923,6 +931,7 @@ node ~/.agents/jev/jev-harness.mjs \
 | `pokerwise-ai-trainer` |
 | `es-ine-mcp` |
 | `jastxmarket` |
+| `open-recursion` |
 
 </details>
 
@@ -1094,6 +1103,13 @@ PYTHONDONTWRITEBYTECODE=1 python3 scripts/changelog.py check
 ---
 
 <!-- WHATS-NEW:START -->
+
+## 🆕 v2026-12-11 업데이트
+
+| 변경 사항 | 상세 내용 |
+|--------|---------|
+| **`build-world` 3D 월드 빌딩 오퍼레이터 추가 (총 572개 스킬)** | [`thrixel/build-world`](https://github.com/thrixel/build-world) (`0561cf209bd63c8476e57df69cd7a7260e6a46e7`, Apache-2.0)에 소스 고정된 [`build-world`](.agent-skills/build-world/SKILL.md)(`game` / `tooling`)를 추가하고 `gamedev-skill-collections` 및 `generative-scene-studios` 관계 그룹에 연결했습니다. Three.js, Roblox, Unity, Unreal Engine용 Gauntlet Loop 멀티엔진 월드 제작, Thrixel `.glb`/`.fbx` 에셋 생성 전 `HARD STOP 1` 큐브 예산 확인, Three.js QA 하네스(`smoke.mjs`, `capture.mjs`, `imagediff.mjs`, `mobilecheck.mjs`, `profile.mjs`), `thrixel.world` 퍼블리싱 게이트를 다룹니다. `<=1536B` 정규 `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, 오프라인 `scripts/preflight.py`, 동기화 문서, 회귀 테스트 `scripts/test_build_world_skill.py`를 포함합니다. |
+| **멀티모달 AI·크리에이티브 오퍼레이터 번들 (`multimodal-ai-and-creative-operators`, 총 571개 스킬)** | 소스 고정 오퍼레이터 스킬 8종을 추가했습니다(무코드 Windows 실행 파일 배포 위장 저장소 `Onyxoacolander/ai-image-upscaler`·`Oiltheexemplify/ai-crypto-signals`는 보안상 제외): [`all-uncensored-ai`](.agent-skills/all-uncensored-ai/SKILL.md)(`51bodila/all-uncensored-ai`, MIT — 하드웨어 맞춤 무검열 Ollama·모바일 로컬 LLM), [`banana3-25d-parallax`](.agent-skills/banana3-25d-parallax/SKILL.md)(`maobao-ai/banana3-25d-parallax`, MIT — Nano Banana 3 RGBA 레이어 분할·60fps 2.5D MP4 릴), [`ai-vision-lab`](.agent-skills/ai-vision-lab/SKILL.md)(`borealisalastor-byte/ai-vision-lab`, AGPL-3.0 무벤더링 — Vestra 191클래스 YOLO-World + ONNX Runtime Web), [`open-recursion`](.agent-skills/open-recursion/SKILL.md)(`DeepNeuron/open-recursion`, Apache-2.0 — 사전등록 검증형 재귀 지능·비강압 거버넌스), [`experience-engine`](.agent-skills/experience-engine/SKILL.md)(`Justin-sky/experience-engine-skill`, MIT — *Designing Games* 10부작 게임 디자인 헌법·GDD 체크리스트), [`awesome-free-ai-apis`](.agent-skills/awesome-free-ai-apis/SKILL.md)(`RitOnchain/awesome-free-ai-apis`, `MIT AND CC-BY-4.0` — 검증 무료 AI API 89개 제공자·458개 모델), [`vlx-decide`](.agent-skills/vlx-decide/SKILL.md)(`om-ai-lab/VLX-Decide`, `OmAI Model License v1.0` — MoR 기반 System One 멀티모달 의사결정 모델/서버), [`unrender`](.agent-skills/unrender/SKILL.md)(`chingswy/unrender`, MIT — 사진을 순수 절차적 Blender `bpy` Cycles 코드로 재구축). 각 스킬은 `<=1536B` 정규 `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, 오프라인 `scripts/preflight.py`, 동기화된 `docs/attribution.md`/`setup-all-skills-prompt.md`/`docs/on-demand-runtimes.md`, 회귀 테스트 `scripts/test_multimodal_ai_and_creative_operators.py`를 포함합니다. |
 
 ## 🆕 v2026-12-10 업데이트
 

@@ -1,7 +1,7 @@
 {
   "version": "2.1.0",
   "generated": "2026-10-21",
-  "skill_count": 563,
+  "skill_count": 572,
   "taxonomy": {
     "web": {
       "subcategories": [
@@ -318,7 +318,9 @@
       "rapier",
       "universal-modder",
       "ohmygame",
-      "dsh-game-studio"
+      "dsh-game-studio",
+      "experience-engine",
+      "build-world"
     ],
     "creative-media": [
       "aura-asset-images",
@@ -376,7 +378,10 @@
       "rust-blender-mcp",
       "langcore-live2d-studio",
       "machinas-ugc-studio",
-      "ace-step"
+      "ace-step",
+      "banana3-25d-parallax",
+      "ai-vision-lab",
+      "unrender"
     ],
     "cli-tools": [
       "context7",
@@ -431,7 +436,8 @@
       "jarrodwatts-hud",
       "ccusage",
       "walle",
-      "zword"
+      "zword",
+      "all-uncensored-ai"
     ],
     "ai-agents": [
       "bmad",
@@ -534,7 +540,9 @@
       "token-optimizer",
       "gora",
       "how-agentic",
-      "sleepytoken"
+      "sleepytoken",
+      "awesome-free-ai-apis",
+      "vlx-decide"
     ],
     "engineering": [
       "audit-reference-originality",
@@ -599,7 +607,8 @@
       "smartgrow-plant-monitor",
       "pokerwise-ai-trainer",
       "es-ine-mcp",
-      "jastxmarket"
+      "jastxmarket",
+      "open-recursion"
     ],
     "business": [
       "marketing-automation",
@@ -903,7 +912,8 @@
         "open-design-game-ui-takeover",
         "game-design-theory",
         "game-feel",
-        "game-ui-ux"
+        "game-ui-ux",
+        "experience-engine"
       ],
       "audio": [
         "rfxgen"
@@ -951,7 +961,8 @@
         "unity-mcp",
         "godot-ai",
         "universal-modder",
-        "ohmygame"
+        "ohmygame",
+        "build-world"
       ],
       "qa-performance": [
         "game-build-log-triage",
@@ -979,7 +990,8 @@
         "higgsfield-youtube-thumbnail",
         "waifu2x-vulkan",
         "ai-nsfw-art-generator",
-        "comfyui"
+        "comfyui",
+        "ai-vision-lab"
       ],
       "video": [
         "browser-video-recording",
@@ -1010,7 +1022,8 @@
       "motion": [
         "video-motion-previs",
         "motionmaxxing",
-        "langcore-live2d-studio"
+        "langcore-live2d-studio",
+        "banana3-25d-parallax"
       ],
       "audio": [
         "elevenlabs-tts",
@@ -1032,7 +1045,8 @@
         "artcraft",
         "3dviz-pro-max",
         "sculta",
-        "rust-blender-mcp"
+        "rust-blender-mcp",
+        "unrender"
       ],
       "capture": [],
       "storytelling": [
@@ -1078,7 +1092,8 @@
         "happy",
         "jarrodwatts-hud",
         "ccusage",
-        "walle"
+        "walle",
+        "all-uncensored-ai"
       ],
       "media-cli": [
         "compresso"
@@ -1168,7 +1183,8 @@
         "rollerskate-robot",
         "crypto-ai-trading-bot",
         "gemini-pro-engine",
-        "how-agentic"
+        "how-agentic",
+        "vlx-decide"
       ],
       "skill-authoring": [
         "article-prompts-to-skills",
@@ -1219,7 +1235,8 @@
       "discovery": [
         "openspace",
         "find-skills",
-        "ask-matt"
+        "ask-matt",
+        "awesome-free-ai-apis"
       ],
       "prompting": [
         "agentic-skills",
@@ -1300,7 +1317,8 @@
         "autoresearch",
         "fineenvs",
         "minimind",
-        "biosignal-llm-rl"
+        "biosignal-llm-rl",
+        "open-recursion"
       ],
       "benchmarking": [
         "scientific-llm-benchmarks",
@@ -1704,6 +1722,16 @@
       "universal-modder",
       "ohmygame",
       "dsh-game-studio"
+    ],
+    "multimodal-ai-and-creative-operators": [
+      "all-uncensored-ai",
+      "banana3-25d-parallax",
+      "ai-vision-lab",
+      "open-recursion",
+      "experience-engine",
+      "awesome-free-ai-apis",
+      "vlx-decide",
+      "unrender"
     ]
   },
   "retired_skills": {
@@ -1895,7 +1923,8 @@
         "shopping-shorts",
         "video-use",
         "autoclip",
-        "moneyprinter-turbo"
+        "moneyprinter-turbo",
+        "banana3-25d-parallax"
       ],
       "note": "video-production is the canonical programmable-video entry point; the former remotion-video-production alias was merged into it on 2026-09-19."
     },
@@ -2227,7 +2256,8 @@
       "mode": "layered",
       "members": [
         "llmfit",
-        "uzu"
+        "uzu",
+        "all-uncensored-ai"
       ],
       "note": "llmfit estimates hardware/model fit before a separately approved Uzu/Mirai inference run. Fit estimates are not measured latency or a guarantee that a listed model converts to Uzu."
     },
@@ -2280,7 +2310,9 @@
         "artcraft",
         "open-generative-ai",
         "openstory",
-        "blender-mcp"
+        "blender-mcp",
+        "unrender",
+        "build-world"
       ],
       "note": "artcraft is a scene-blocking creator IDE (storytold/artcraft pinned at 40e04793b504147de97ba1f0659d3975167524e5, MIT OR Apache-2.0); open-generative-ai is a hosted multi-provider studio; openstory sequences script-to-video; blender-mcp drives Blender."
     },
@@ -2363,7 +2395,9 @@
         "unity-technologies-skills",
         "agentic-gamedev-skills",
         "blender-gamedev-skills",
-        "unreal-engine-skills"
+        "unreal-engine-skills",
+        "experience-engine",
+        "build-world"
       ],
       "note": "Distinct sources, not interchangeable or a blanket install: gamedev-skills/awesome-gamedev-agent-skills at 7eb1b53305fab881f4758e2eff2e371cd7869221 is a cross-engine collection and router; Unity pack curation, Unity's official collection and abagames/agentic-gamedev-skills retain their own contracts. Inspect the selected source and engine version, compare destination collisions, and approve each installation separately. Installing these guides does not install their upstream packs or engines."
     },
@@ -19074,6 +19108,160 @@
         "github-pages",
         "playtest",
         "threejs"
+      ]
+    },
+    {
+      "name": "all-uncensored-ai",
+      "category": "cli-tools",
+      "subcategory": "ai-cli",
+      "description": "Operate 51bodila/all-uncensored-ai, the MIT local uncensored model selector and Ollama tuner that inspects hardware fit across Windows, macOS, Linux, and phones (PHONE.md), ranks models, and configures local offline inference. Use when matching device hardware to uncensored GGUF/Ollama models or inspecting uai.py and PHONE.md workflows. Do not use for general hardware RAM/VRAM benchmarking across standard models (route to llmfit), directional refusal ablation on weights (route to heretic), or direct llama.cpp server flags (route to llama-cpp). Triggers on: all-uncensored-ai, uai.py, uncensored ollama, local uncensored ai, phone local llm.",
+      "interface": "cli",
+      "path": "all-uncensored-ai/SKILL.md",
+      "tags": [
+        "all-uncensored-ai",
+        "ollama",
+        "local-llm",
+        "hardware-fit",
+        "gguf",
+        "offline-ai",
+        "mobile-llm"
+      ]
+    },
+    {
+      "name": "banana3-25d-parallax",
+      "category": "creative-media",
+      "subcategory": "motion",
+      "description": "Operate maobao-ai/banana3-25d-parallax, the MIT workflow turning one flat image into a 60fps 2.5D parallax MP4 reel via Nano Banana 3 native 4-channel RGBA depth-layer decomposition (3-6 layers, max 3 concurrent calls per batch) and isolated YYYYMMDD_HHMMSS workspaces. Use when splitting one illustration into RGBA parallax planes, archiving prompts.md/prompts.json, or rendering OpenCV+FFmpeg perspective motion reels. Do not use for 47-part Live2D rigging (route to langcore-live2d-studio), interactive Three.js web scenes (route to threejs-cinematic-scenes), or Blender Cycles code reconstruction (route to unrender). Triggers on: banana3-25d-parallax, 2.5d parallax reel, nano banana 3 rgba layers, parallax mp4.",
+      "interface": "workflow",
+      "path": "banana3-25d-parallax/SKILL.md",
+      "tags": [
+        "banana3-25d-parallax",
+        "nano-banana-3",
+        "2.5d-parallax",
+        "rgba-layers",
+        "depth-reel",
+        "motion-video",
+        "ffmpeg"
+      ]
+    },
+    {
+      "name": "ai-vision-lab",
+      "category": "creative-media",
+      "subcategory": "image",
+      "description": "Operate borealisalastor-byte/ai-vision-lab (Vestra Studio, AGPL-3.0), a local 191-class YOLO-World + ONNX Runtime Web vision workspace supporting single-photo detection, live camera object tracking with persistent IDs, and batch image folder scanning to CSV completely in-browser without cloud uploads. Use when configuring Vestra browser/ONNX detection (`omni191.onnx`, `coco.onnx`) or running upstream Python export/test scripts (`config.py`, `run_all.py`). Do not vendor AGPL-3.0 upstream source files, and route pixel segmentation masks to segment-anything-model or OCR to indra-ocr. Triggers on: ai-vision-lab, vestra studio, omni191.onnx, yolo-world wasm, 191 classes.",
+      "interface": "hybrid",
+      "path": "ai-vision-lab/SKILL.md",
+      "tags": [
+        "ai-vision-lab",
+        "vestra",
+        "yolo-world",
+        "onnx-runtime-web",
+        "object-detection",
+        "browser-vision",
+        "wasm"
+      ]
+    },
+    {
+      "name": "open-recursion",
+      "category": "research",
+      "subcategory": "experimentation",
+      "description": "Operate DeepNeuron/open-recursion, the Apache-2.0 open framework for recursive self-improvement, preregistered hypotheses, calibration, and epistemic-sovereignty governance ('Nobody gets root'). Use when structuring preregistered research experiments (`prereg/`, `hypotheses/`, `verifications/`, `calibration/`), auditing `CONSTITUTION.md` / `GOVERNANCE.md` constraints, or recording verifiable decisions and objections (`decisions/`, `objections/`, `boundaries/`). Do not use for single-repo ML val_bpb hill-climbing loops (route to autoresearch) or prompt/skill evolution loops (route to evolving-ai-agents). Triggers on: open-recursion, DeepNeuron, prereg hypotheses, epistemic sovereignty, verifiable evolution.",
+      "interface": "workflow",
+      "path": "open-recursion/SKILL.md",
+      "tags": [
+        "open-recursion",
+        "recursive-self-improvement",
+        "preregistration",
+        "epistemic-governance",
+        "verifiable-evolution",
+        "autonomous-research"
+      ]
+    },
+    {
+      "name": "experience-engine",
+      "category": "game",
+      "subcategory": "design-ui",
+      "description": "Apply Justin-sky/experience-engine-skill, the MIT Game Design Constitution distilled from Tynan Sylvester's Designing Games (《体验引擎》) across 10 structured design and diagnostic references: experience engine, elegance/skill, story/agency, decisions/balance, multiplayer Yomi, motivation/interface, market positioning, iteration/greyboxing, team climate, and checklists. Use when designing mechanics, reviewing GDDs/prototypes, diagnosing flow/balance/latency/agency, or evaluating PvP Yomi. Do not use for formal game-math hypothesis validation (route to game-design-theory), frame-level combat timing (route to design-action-combat), or engine scene/MCP execution (route to godot/unity-mcp/unreal-engine-skills). Triggers on: experience-engine, designing games, tynan sylvester, yomi, gdd critique, greybox playtest.",
+      "interface": "workflow",
+      "path": "experience-engine/SKILL.md",
+      "tags": [
+        "experience-engine",
+        "experience-engine-skill",
+        "game-design",
+        "tynan-sylvester",
+        "yomi",
+        "playtesting",
+        "balance",
+        "gdd"
+      ]
+    },
+    {
+      "name": "awesome-free-ai-apis",
+      "category": "ai-agents",
+      "subcategory": "discovery",
+      "description": "Navigate RitOnchain/awesome-free-ai-apis (MIT code + CC-BY-4.0 data), a curated directory and verification toolkit covering 89 verified free AI API providers, 458 free models, zero-card tiers, rate limits, and Claude Code / OpenAI-compatible setup guides. Use when selecting zero-cost LLM API providers, comparing free-tier quotas/no-card requirements, or checking verified `providers/`, `models/`, `guides/`, and `data/` entries. Do not use for running a local gateway proxy (route to freellm-router or amrouter) or local offline Ollama inference (route to all-uncensored-ai). Triggers on: awesome-free-ai-apis, free llm api, free ai providers, no credit card llm api, 458 free models.",
+      "interface": "cli",
+      "path": "awesome-free-ai-apis/SKILL.md",
+      "tags": [
+        "awesome-free-ai-apis",
+        "free-llm-api",
+        "openai-compatible",
+        "claude-code",
+        "providers",
+        "zero-cost-ai",
+        "api-catalog"
+      ]
+    },
+    {
+      "name": "vlx-decide",
+      "category": "ai-agents",
+      "subcategory": "agent-frameworks",
+      "description": "Operate om-ai-lab/VLX-Decide, a System One multimodal decision model powered by Mixture-of-Recursions (MoR) for fast decisions across digital GUI and physical embodied environments via `vlx_decide_runtime.py` and `vlx_decide_server.py`. Use when inspecting VLX-Decide inference server setup, runtime contracts, MoR recursion settings, or `omlab/VLX-Decide-1.0-2B` deployment boundaries. Observe custom OmAI Model License v1.0 terms; do not use for general OS GUI automation workflows (route to computer-use or agent-s) or static vision captioning (route to llava). Triggers on: vlx-decide, vlx_decide_server, mixture of recursions, system one multimodal agent, omlab.",
+      "interface": "api",
+      "path": "vlx-decide/SKILL.md",
+      "tags": [
+        "vlx-decide",
+        "mixture-of-recursions",
+        "system-one",
+        "multimodal-agent",
+        "decision-model",
+        "embodied-ai",
+        "vlm"
+      ]
+    },
+    {
+      "name": "unrender",
+      "category": "creative-media",
+      "subcategory": "design",
+      "description": "Operate chingswy/unrender, the MIT agent skill that converts one or more reference photographs into pure procedural Blender Python (`bpy`) code (every mesh, material, and light is code — zero 3D reconstruction or imported models) and iteratively renders and compares photorealistic Cycles frames, turntables, or novel-view videos across layered stages (L0 camera, L1 layout, L2 white-model geometry, L3-L4 materials/lighting). Use when rebuilding a scene photograph into procedural bpy code. Do not use for interactive live Blender MCP edits (route to blender-mcp or rust-blender-mcp), game-art glTF pipelines (route to blender-gamedev-skills), or WebGL Three.js scenes (route to threejs-cinematic-scenes). Triggers on: /unrender, unrender, photo to bpy, procedural blender cycles, render compare loop.",
+      "interface": "workflow",
+      "path": "unrender/SKILL.md",
+      "tags": [
+        "unrender",
+        "blender",
+        "cycles",
+        "photo-to-bpy",
+        "procedural-3d",
+        "render-compare-loop",
+        "photorealistic"
+      ]
+    },
+    {
+      "name": "build-world",
+      "category": "game",
+      "subcategory": "tooling",
+      "description": "Operate thrixel/build-world, the Apache-2.0 multi-engine 3D world-building operator and Gauntlet Loop workflow for Three.js, Roblox, Unity, and Unreal Engine powered by Thrixel .glb/.fbx assets, Three.js visual QA harnesses (smoke.mjs, capture.mjs, imagediff.mjs, mobilecheck.mjs, profile.mjs), and thrixel.world browser publishing. Use when building interactive 3D worlds across supported engines or managing Thrixel cube budgets and world publishing. Do not use for single-world scroll choreography (route to build-threejs-scroll-worlds), standalone engine setup without Thrixel (route to godot, unity-mcp, or unreal-engine-skills), or photo-to-Blender Cycles bpy code synthesis (route to unrender). Triggers on: build-world, thrixel, thrixel.world, gauntlet loop, goal to game.",
+      "interface": "hybrid",
+      "path": "build-world/SKILL.md",
+      "tags": [
+        "build-world",
+        "thrixel",
+        "3d-world",
+        "threejs",
+        "unity",
+        "unreal-engine",
+        "roblox",
+        "glb-fbx"
       ]
     }
   ],

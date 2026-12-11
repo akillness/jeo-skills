@@ -1,0 +1,15 @@
+N:build-world
+D:Operate thrixel/build-world, the Apache-2.0 multi-engine 3D world-building operator and Gauntlet Loop workflow for Three.js, Roblox, Unity, and Unreal Engine powered by Thrixel .glb/.fbx assets, Three.js visual QA harnes
+G:build-world game tooling thrixel 3d-world threejs unity unreal-engine roblox glb-fbx
+U[2]:
+  Operate thrixel/build-world, the Apache-2.0 multi-engine 3D world-building operator and Gauntlet Loop workflow
+  Boundary: Enforce HARD STOP 1 cube-budget confirmation before generating Thrixel assets, and gate uv/.mcp.json
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Inspect target engine requirements and local tools (uv; node; python3; git; and engine-specific Unity/Unreal/R
+  3,Run HARD STOP 1 cube-budget planning before generating .glb/.fbx assets so planned asset spend stays within th
+  4,Follow the engine-specific playbooks (engines/threejs/threejs.md & PROCESS.md; engines/roblox/roblox.md; engin
+  5,For Three.js prototypes; validate builds and screenshots with upstream QA helpers (smoke.mjs; capture.mjs; ima
+  6,Gate Thrixel cube spending; paid top-ups; uv MCP registration; dependency installs; and public thrixel.world p
+R[1]:
+  Pinned upstream commit 0561cf209bd63c8476e57df69cd7a7260e6a46e7

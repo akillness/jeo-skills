@@ -1,0 +1,32 @@
+{
+  "skill_name": "open-recursion",
+  "evals": [
+    {
+      "id": "open-recursion-prereg",
+      "prompt": "Set up a preregistered hypothesis and verification record in DeepNeuron/open-recursion.",
+      "expected_outcome": "Runs preflight, inspects CONSTITUTION.md/schemas/, creates prereg before verification, and gates loop execution.",
+      "assertions": [
+        "runs offline preflight scripts/preflight.py --json first",
+        "enforces CONSTITUTION.md and prereg-before-verification order"
+      ]
+    },
+    {
+      "id": "open-recursion-governance-audit",
+      "prompt": "Review authorization boundaries and objections before accepting a recursive improvement proposal.",
+      "expected_outcome": "Inspects GOVERNANCE.md, objections/, and authorizations/ without bypassing constraints.",
+      "assertions": [
+        "checks GOVERNANCE.md, objections/, and authorizations/",
+        "gates authorization mutations with user confirmation"
+      ]
+    },
+    {
+      "id": "open-recursion-boundary-autoresearch",
+      "prompt": "Run a single-GPU autonomous train.py hill-climbing loop on val_bpb overnight.",
+      "expected_outcome": "Routes single-repo ML training metric loops to autoresearch.",
+      "assertions": [
+        "routes ML metric loop workflows to autoresearch",
+        "preserves open-recursion governance scope"
+      ]
+    }
+  ]
+}

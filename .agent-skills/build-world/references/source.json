@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "skill": "build-world",
+  "repository": "thrixel/build-world",
+  "commit": "0561cf209bd63c8476e57df69cd7a7260e6a46e7",
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha256": "e2db5d03d1701e9d7867b16f56a9d76b11242a68ba2eb9cb35769319bd4b6a6f",
+      "size": 11337,
+      "url": "https://github.com/thrixel/build-world/blob/0561cf209bd63c8476e57df69cd7a7260e6a46e7/LICENSE"
+    },
+    {
+      "path": "README.md",
+      "sha256": "362efbb0b7422766026291325c6d30a1a98f23c52f36e0a3cd73e66f6749cdba",
+      "size": 9865,
+      "url": "https://github.com/thrixel/build-world/blob/0561cf209bd63c8476e57df69cd7a7260e6a46e7/README.md"
+    },
+    {
+      "path": "skills/build-world/SKILL.md",
+      "sha256": "c045c23d6ed802b9edc322c8782649d2372f7b04be5c8459ddf15bf92f86c329",
+      "size": 104462,
+      "url": "https://github.com/thrixel/build-world/blob/0561cf209bd63c8476e57df69cd7a7260e6a46e7/skills/build-world/SKILL.md"
+    },
+    {
+      "path": "skills/build-world/engines/unreal/EpicGames-UnrealMCP-skills/skills/unreal-mcp/SKILL.md",
+      "sha256": "f7ac084281c23f1672d10c0259aa07067d564d763f1e95ada8bf76aa03dd34a6",
+      "size": 6890,
+      "url": "https://github.com/thrixel/build-world/blob/0561cf209bd63c8476e57df69cd7a7260e6a46e7/skills/build-world/engines/unreal/EpicGames-UnrealMCP-skills/skills/unreal-mcp/SKILL.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "uv"
+    },
+    {
+      "name": "node"
+    },
+    {
+      "name": "python3"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

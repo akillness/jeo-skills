@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "skill": "all-uncensored-ai",
+  "repository": "51bodila/all-uncensored-ai",
+  "commit": "0d7c7959d86e98bacabc4623c743ae481bc9a73b",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "e61b2c66af1d05232a9b5c13292afc027912c7fa2a62fec0ee83faaf8e2810ce",
+      "size": 21927,
+      "url": "https://github.com/51bodila/all-uncensored-ai/blob/0d7c7959d86e98bacabc4623c743ae481bc9a73b/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "30aab7948c5d5acf1620e244a697cfc430bec7a345da6476338726232873c4b2",
+      "size": 1065,
+      "url": "https://github.com/51bodila/all-uncensored-ai/blob/0d7c7959d86e98bacabc4623c743ae481bc9a73b/LICENSE"
+    },
+    {
+      "path": "uai.py",
+      "sha256": "e557d3fc5ab95224b4e4b3aae15123ae766d965741508d7693550020e5646f49",
+      "size": 520,
+      "url": "https://github.com/51bodila/all-uncensored-ai/blob/0d7c7959d86e98bacabc4623c743ae481bc9a73b/uai.py"
+    },
+    {
+      "path": "install.sh",
+      "sha256": "d3fe958fd4d22dcc8f159ecadbeecea2ca49bf21e0c4b75ff330252d9c8f56b8",
+      "size": 15904,
+      "url": "https://github.com/51bodila/all-uncensored-ai/blob/0d7c7959d86e98bacabc4623c743ae481bc9a73b/install.sh"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "4cb1c58b19f5fb9dae11c2436832b739346cacdbe5d3aea23d0b1ef154af0583",
+      "size": 8632,
+      "url": "https://github.com/51bodila/all-uncensored-ai/blob/0d7c7959d86e98bacabc4623c743ae481bc9a73b/AGENTS.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    },
+    {
+      "name": "ollama"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

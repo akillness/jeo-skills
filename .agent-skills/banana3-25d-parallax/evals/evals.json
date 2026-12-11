@@ -1,0 +1,32 @@
+{
+  "skill_name": "banana3-25d-parallax",
+  "evals": [
+    {
+      "id": "banana3-25d-parallax-layers",
+      "prompt": "Split a single character illustration into 4 RGBA depth layers and render a 60fps 2.5D parallax reel.",
+      "expected_outcome": "Runs preflight, plans 4 depth planes in YYYYMMDD_HHMMSS, batches <= 3 calls, and gates generation/FFmpeg renders.",
+      "assertions": [
+        "runs offline preflight scripts/preflight.py --json first",
+        "caps concurrent generation calls to 3 and archives prompts"
+      ]
+    },
+    {
+      "id": "banana3-25d-parallax-qa",
+      "prompt": "Check why foreground occlusion edges show halos before encoding the parallax MP4.",
+      "expected_outcome": "Verifies 4-channel RGBA alpha masks and occlusion layer order prior to OpenCV+FFmpeg rendering.",
+      "assertions": [
+        "checks RGBA alpha channel alignment and occlusion order",
+        "gates FFmpeg encode with user confirmation"
+      ]
+    },
+    {
+      "id": "banana3-25d-parallax-boundary-live2d",
+      "prompt": "Build a 47-part Live2D WebGL2 character rig with mouse eye tracking.",
+      "expected_outcome": "Routes Live2D rigging requests to langcore-live2d-studio.",
+      "assertions": [
+        "routes 47-part Live2D rigging to langcore-live2d-studio",
+        "does not force 2.5D parallax MP4 pipeline"
+      ]
+    }
+  ]
+}

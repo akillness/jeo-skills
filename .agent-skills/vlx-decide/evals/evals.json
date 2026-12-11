@@ -1,0 +1,32 @@
+{
+  "skill_name": "vlx-decide",
+  "evals": [
+    {
+      "id": "vlx-decide-server-setup",
+      "prompt": "Inspect how to launch vlx_decide_server.py for VLX-Decide-1.0-2B System One inference.",
+      "expected_outcome": "Runs preflight, checks OmAI Model License v1.0 + requirements.txt + GPU readiness, and gates weight downloads/port binding.",
+      "assertions": [
+        "runs offline preflight scripts/preflight.py --json first",
+        "checks OmAI Model License v1.0 and gates weight download/server bind"
+      ]
+    },
+    {
+      "id": "vlx-decide-runtime-api",
+      "prompt": "Check how vlx_decide_runtime.py integrates MoR decision calls into an embodied agent loop.",
+      "expected_outcome": "Reads vlx_decide_runtime.py/vlx_decide_server.py contracts cleanly without executing unapproved downloads.",
+      "assertions": [
+        "inspects vlx_decide_runtime.py and vlx_decide/ interfaces",
+        "gates GPU dependency installation"
+      ]
+    },
+    {
+      "id": "vlx-decide-boundary-gui",
+      "prompt": "Automate desktop browser/OS clicks across local macOS windows using a general GUI agent.",
+      "expected_outcome": "Routes full desktop GUI automation to computer-use or agent-s.",
+      "assertions": [
+        "routes general desktop GUI automation to computer-use or agent-s",
+        "keeps VLX-Decide scoped to MoR decision serving"
+      ]
+    }
+  ]
+}

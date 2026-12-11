@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "skill": "awesome-free-ai-apis",
+  "repository": "RitOnchain/awesome-free-ai-apis",
+  "commit": "be44c5d654178be46d5e28854ef7d224fa5e30d1",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "4eab7b0a4ee308def8e6362a7c703d7d5520dad357f4c02dabb76683cc738608",
+      "size": 34261,
+      "url": "https://github.com/RitOnchain/awesome-free-ai-apis/blob/be44c5d654178be46d5e28854ef7d224fa5e30d1/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "520a9a972d9d653788f06570b0dba8ef2245582f346b1100dbfb0e732397e311",
+      "size": 1628,
+      "url": "https://github.com/RitOnchain/awesome-free-ai-apis/blob/be44c5d654178be46d5e28854ef7d224fa5e30d1/LICENSE"
+    },
+    {
+      "path": "DISCLAIMER.md",
+      "sha256": "051e2043df450560e208255c0d3c3242d4d93d3c4ff6afe24089085d87c17de5",
+      "size": 1185,
+      "url": "https://github.com/RitOnchain/awesome-free-ai-apis/blob/be44c5d654178be46d5e28854ef7d224fa5e30d1/DISCLAIMER.md"
+    },
+    {
+      "path": "CLAUDE.md",
+      "sha256": "549198388f57f0dc87e8aea31dd01118c8d29e2ceaabf5e4988d9ea5846d3699",
+      "size": 1430,
+      "url": "https://github.com/RitOnchain/awesome-free-ai-apis/blob/be44c5d654178be46d5e28854ef7d224fa5e30d1/CLAUDE.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    },
+    {
+      "name": "curl"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

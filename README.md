@@ -366,7 +366,7 @@ node ~/.agents/jev/jev-harness.mjs --profile "${JEV_PROFILE:?Select the current 
 
 ## 📚 Skills List
 
-> Generated from `.agent-skills/skills.json` · 563 skills · expand a category to see its skills.
+> Generated from `.agent-skills/skills.json` · 572 skills · expand a category to see its skills.
 
 ### 🌐 Web (80)
 
@@ -508,9 +508,9 @@ Subcategories: `deployment` (3), `environment` (2), `observability` (4), `securi
 
 </details>
 
-### 🎮 Game (70)
+### 🎮 Game (72)
 
-Subcategories: `client` (13), `web` (7), `server` (1), `design-ui` (7), `audio` (1), `animation` (5), `motion-vfx` (5), `sprite-image` (4), `art-resources` (6), `storytelling` (0), `tooling` (14), `qa-performance` (5), `release` (2)
+Subcategories: `client` (13), `web` (7), `server` (1), `design-ui` (8), `audio` (1), `animation` (5), `motion-vfx` (5), `sprite-image` (4), `art-resources` (6), `storytelling` (0), `tooling` (15), `qa-performance` (5), `release` (2)
 
 <details>
 <summary>Show Game skills</summary>
@@ -587,12 +587,14 @@ Subcategories: `client` (13), `web` (7), `server` (1), `design-ui` (7), `audio` 
 | `universal-modder` |
 | `ohmygame` |
 | `dsh-game-studio` |
+| `experience-engine` |
+| `build-world` |
 
 </details>
 
-### 🎬 Creative Media (56)
+### 🎬 Creative Media (59)
 
-Subcategories: `image` (13), `video` (24), `motion` (3), `audio` (3), `presentation` (1), `diagram` (3), `design` (7), `capture` (0), `storytelling` (2)
+Subcategories: `image` (14), `video` (24), `motion` (4), `audio` (3), `presentation` (1), `diagram` (3), `design` (8), `capture` (0), `storytelling` (2)
 
 <details>
 <summary>Show Creative Media skills</summary>
@@ -655,12 +657,15 @@ Subcategories: `image` (13), `video` (24), `motion` (3), `audio` (3), `presentat
 | `langcore-live2d-studio` |
 | `machinas-ugc-studio` |
 | `ace-step` |
+| `banana3-25d-parallax` |
+| `ai-vision-lab` |
+| `unrender` |
 
 </details>
 
-### ⌨️ CLI Tools (53)
+### ⌨️ CLI Tools (54)
 
-Subcategories: `developer-cli` (13), `ai-cli` (22), `media-cli` (1), `automation-cli` (8), `search-cli` (8), `benchmark-cli` (1)
+Subcategories: `developer-cli` (13), `ai-cli` (23), `media-cli` (1), `automation-cli` (8), `search-cli` (8), `benchmark-cli` (1)
 
 <details>
 <summary>Show CLI Tools skills</summary>
@@ -720,12 +725,13 @@ Subcategories: `developer-cli` (13), `ai-cli` (22), `media-cli` (1), `automation
 | `ccusage` |
 | `walle` |
 | `zword` |
+| `all-uncensored-ai` |
 
 </details>
 
-### 🤖 AI & Agents (101)
+### 🤖 AI & Agents (103)
 
-Subcategories: `orchestration` (32), `agent-frameworks` (26), `skill-authoring` (6), `evaluation` (10), `memory` (9), `planning-review` (13), `discovery` (3), `prompting` (2)
+Subcategories: `orchestration` (32), `agent-frameworks` (27), `skill-authoring` (6), `evaluation` (10), `memory` (9), `planning-review` (13), `discovery` (4), `prompting` (2)
 
 <details>
 <summary>Show AI &amp; Agents skills</summary>
@@ -833,6 +839,8 @@ Subcategories: `orchestration` (32), `agent-frameworks` (26), `skill-authoring` 
 | `gora` |
 | `how-agentic` |
 | `sleepytoken` |
+| `awesome-free-ai-apis` |
+| `vlx-decide` |
 
 </details>
 
@@ -883,9 +891,9 @@ Subcategories: `code-quality` (15), `testing` (6), `architecture` (8), `document
 
 </details>
 
-### 🔭 Research & Analysis (26)
+### 🔭 Research & Analysis (27)
 
-Subcategories: `academic` (5), `web-research` (5), `data-analysis` (6), `experimentation` (4), `benchmarking` (2), `intelligence` (4)
+Subcategories: `academic` (5), `web-research` (5), `data-analysis` (6), `experimentation` (5), `benchmarking` (2), `intelligence` (4)
 
 <details>
 <summary>Show Research &amp; Analysis skills</summary>
@@ -918,6 +926,7 @@ Subcategories: `academic` (5), `web-research` (5), `data-analysis` (6), `experim
 | `pokerwise-ai-trainer` |
 | `es-ine-mcp` |
 | `jastxmarket` |
+| `open-recursion` |
 
 </details>
 
@@ -1086,6 +1095,13 @@ The manifest `.agent-skills/skills.json` is authoritative. Edit metadata there, 
 ---
 
 <!-- WHATS-NEW:START -->
+
+## 🆕 What's New in v2026-12-11
+
+| Change | Details |
+|--------|---------|
+| **`build-world` 3D world-building operator (`572 skills total`)** | Adds [`build-world`](.agent-skills/build-world/SKILL.md) (`game` / `tooling`), source-pinned to [`thrixel/build-world`](https://github.com/thrixel/build-world) (`0561cf209bd63c8476e57df69cd7a7260e6a46e7`, Apache-2.0), covering Thrixel's multi-engine Gauntlet Loop across Three.js, Roblox, Unity, and Unreal Engine with `.glb`/`.fbx` asset generation, Three.js QA harnesses (`smoke.mjs`, `capture.mjs`, `imagediff.mjs`, `mobilecheck.mjs`, `profile.mjs`), `HARD STOP 1` cube-budget confirmation, and `thrixel.world` publishing boundaries (`gamedev-skill-collections` and `generative-scene-studios`). Includes `<=1536B` `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, offline `scripts/preflight.py`, synchronized docs, and `scripts/test_build_world_skill.py`. |
+| **Multimodal AI & creative operators (`multimodal-ai-and-creative-operators`, `571 skills total`)** | Adds 8 source-pinned operator skills (explicitly excluding zero-code Windows executable lures `Onyxoacolander/ai-image-upscaler` and `Oiltheexemplify/ai-crypto-signals`): [`all-uncensored-ai`](.agent-skills/all-uncensored-ai/SKILL.md) (`51bodila/all-uncensored-ai`, MIT — hardware-matched local uncensored Ollama selector + mobile setup), [`banana3-25d-parallax`](.agent-skills/banana3-25d-parallax/SKILL.md) (`maobao-ai/banana3-25d-parallax`, MIT — Nano Banana 3 3–6 RGBA depth planes + 60fps 2.5D MP4 reel), [`ai-vision-lab`](.agent-skills/ai-vision-lab/SKILL.md) (`borealisalastor-byte/ai-vision-lab`, AGPL-3.0 unvendored — Vestra Studio 191-class YOLO-World + ONNX Runtime Web), [`open-recursion`](.agent-skills/open-recursion/SKILL.md) (`DeepNeuron/open-recursion`, Apache-2.0 — preregistered recursive AI evolution & constitutional governance), [`experience-engine`](.agent-skills/experience-engine/SKILL.md) (`Justin-sky/experience-engine-skill`, MIT — *Designing Games* 10-part constitution & GDD diagnostic checklists), [`awesome-free-ai-apis`](.agent-skills/awesome-free-ai-apis/SKILL.md) (`RitOnchain/awesome-free-ai-apis`, `MIT AND CC-BY-4.0` — 89 verified free AI API providers / 458 models), [`vlx-decide`](.agent-skills/vlx-decide/SKILL.md) (`om-ai-lab/VLX-Decide`, `OmAI Model License v1.0` — System One MoR multimodal decision model/server), and [`unrender`](.agent-skills/unrender/SKILL.md) (`chingswy/unrender`, MIT — photo-to-procedural Blender `bpy` Cycles layered rebuild). Each includes canonical `<=1536B` `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, offline `scripts/preflight.py`, synchronized `docs/attribution.md`/`setup-all-skills-prompt.md`/`docs/on-demand-runtimes.md`, and regression suite `scripts/test_multimodal_ai_and_creative_operators.py`. |
 
 ## 🆕 What's New in v2026-12-10
 

@@ -1,0 +1,15 @@
+N:vlx-decide
+D:Operate om-ai-lab/VLX-Decide, a System One multimodal decision model powered by Mixture-of-Recursions (MoR) for fast decisions across digital GUI and physical embodied environments via vlx_decide_runtime.py and vlx_decid
+G:vlx-decide ai-agents agent-frameworks mixture-of-recursions system-one multimodal-agent decision-model embodied-ai vlm
+U[2]:
+  Operate om-ai-lab/VLX-Decide, a System One multimodal decision model powered by Mixture-of-Recursions (MoR) fo
+  License & Boundary: Subject to OmAI Model License v1.0 (LICENSE); gate pip/GPU installs, multi-GB Hugging Face
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Review LICENSE (OmAI Model License v1.0); README.md; and requirements.txt for usage restrictions and CUDA/GPU 
+  3,Inspect vlx_decide_runtime.py; vlx_decide_server.py; and vlx_decide/ module APIs before starting inference ser
+  4,Distinguish System One fast decision serving (vlx_decide_server.py) from full OS action harnesses (computer-us
+  5,Check local port bindings and GPU VRAM budget before launching vlx_decide_server.py or pulling weights
+  6,Gate pip install; Hugging Face model downloads; and server startup/port binding with explicit user confirmatio
+R[1]:
+  Pinned upstream commit 4c1dfe98794f8bc91d0b7f3f506260cb1db863d6

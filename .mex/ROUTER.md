@@ -16,7 +16,7 @@ edges:
     condition: when checking code-to-knowledge pairings, query history links, or active work memory
   - target: patterns/INDEX.md
     condition: when starting a task — check the pattern index for a matching pattern file
-last_updated: 2026-12-10
+last_updated: 2026-12-11
 ---
 
 # Session Bootstrap
@@ -28,6 +28,11 @@ Then read this file fully before doing anything else in this session.
 ## Current Project State
 
 **Working:**
+  - 2026-12-11 `build-world` 3D 월드 빌딩 오퍼레이터 추가 (572 스킬 카탈로그):
+    - 신규 [`build-world`](../.agent-skills/build-world/SKILL.md)(`thrixel/build-world` `0561cf20`, Apache-2.0)를 `.agent-skills/skills.json` SSOT + `gamedev-skill-collections`/`generative-scene-studios` 관계 그룹에 추가하고 회귀 테스트 `scripts/test_build_world_skill.py` 및 CI/문서 동기화 완료.
+  - 2026-12-11 `multimodal-ai-and-creative-operators` 번들 8종 추가 (571 스킬 카탈로그):
+    - 신규 8종(`all-uncensored-ai`, `banana3-25d-parallax`, `ai-vision-lab`, `open-recursion`, `experience-engine`, `awesome-free-ai-apis`, `vlx-decide`, `unrender`)을 `.agent-skills/skills.json` SSOT + `multimodal-ai-and-creative-operators` 번들 + 관계 그룹(`local-model-fit`, `video-production`, `gamedev-skill-collections`, `generative-scene-studios`)에 추가(무코드 Windows 바이너리 위장 저장소 `Onyxoacolander/ai-image-upscaler`, `Oiltheexemplify/ai-crypto-signals` 보안 차단 제외).
+    - 각 스킬(`SKILL.md`, `<=1536B` `SKILL.toon`, SHA-256 `references/source.json`, `references/upstream.md`, `evals/evals.json`, 동일 바이트 `scripts/preflight.py`), 카탈로그 프로젝션(`skills.toon`, `README*.md`), `docs/attribution.md`, `setup-all-skills-prompt.md`, `docs/on-demand-runtimes.md`, `CHANGELOG.md`·`changelog/{en,ko}/2026-12.md`, CI 회귀 테스트(`scripts/test_multimodal_ai_and_creative_operators.py`) 동기화 완료.
   - 2026-12-10 `solo-ai-game-studio` 번들 13종 추가 (563 스킬 카탈로그):
     - 신규 13종(`godot`, `unity-mcp`, `godot-ai`, `unreal-engine-skills`, `pixelfx`, `ace-step`, `blender-gamedev-skills`, `playwright`, `phaser`, `rapier`, `universal-modder`, `ohmygame`, `dsh-game-studio`)을 `.agent-skills/skills.json` SSOT + `solo-ai-game-studio` 번들 + `browser-evidence`/`gamedev-skill-collections` 관계 그룹에 추가(기존 중복 6종 제외).
     - 각 스킬(`SKILL.md`, `<=1536B` `SKILL.toon`, SHA-256 `references/source.json`, `references/upstream.md`, `evals/evals.json`, 동일 바이트 `scripts/preflight.py`), 카탈로그 프로젝션(`skills.toon`, `README*.md`), `docs/attribution.md`, `setup-all-skills-prompt.md`, `docs/on-demand-runtimes.md`, `CHANGELOG.md`·`changelog/{en,ko}/2026-12.md`, CI 회귀 테스트(`scripts/test_solo_ai_game_studio_skills.py`) 동기화 및 격리 `HOME` 스모크 설치 검증 완료.

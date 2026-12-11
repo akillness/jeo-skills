@@ -1,0 +1,32 @@
+{
+  "skill_name": "experience-engine",
+  "evals": [
+    {
+      "id": "experience-engine-gdd-critique",
+      "prompt": "Audit our roguelike GDD for mechanic elegance, decision depth, and emotional pacing using Experience Engine.",
+      "expected_outcome": "Runs preflight, applies references 01/02/04/10 checklists, and diagnoses trade-offs cleanly.",
+      "assertions": [
+        "runs offline preflight scripts/preflight.py --json first",
+        "applies Designing Games diagnostic lenses and checklists"
+      ]
+    },
+    {
+      "id": "experience-engine-pvp-yomi",
+      "prompt": "Diagnose why 1v1 PvP matches feel rock-paper-scissors rather than deep Yomi mind-games.",
+      "expected_outcome": "Uses 05-multiplayer-and-yomi.md concepts to analyze readable counterplay and incomplete-information timing.",
+      "assertions": [
+        "applies multiplayer Yomi analysis framework",
+        "keeps guidance engine-agnostic unless user asks for code"
+      ]
+    },
+    {
+      "id": "experience-engine-boundary-engine",
+      "prompt": "Implement the character controller and TileMap scene inside Godot 4.7.",
+      "expected_outcome": "Routes engine implementation to godot while keeping Experience Engine focused on design critique.",
+      "assertions": [
+        "routes engine-level implementation to godot or design-action-combat",
+        "does not force GDD checklist prose over code requests"
+      ]
+    }
+  ]
+}

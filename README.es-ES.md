@@ -369,7 +369,7 @@ Consulta la [guía de instalación](setup-all-skills-prompt.md#jev-control-plane
 
 ## 📚 Lista de Habilidades
 
-> Generado desde `.agent-skills/skills.json` · 563 habilidades · despliega una categoría para ver sus habilidades.
+> Generado desde `.agent-skills/skills.json` · 572 habilidades · despliega una categoría para ver sus habilidades.
 
 ### 🌐 Web (80)
 
@@ -511,9 +511,9 @@ Subcategorías: `deployment` (3), `environment` (2), `observability` (4), `secur
 
 </details>
 
-### 🎮 Juego (70)
+### 🎮 Juego (72)
 
-Subcategorías: `client` (13), `web` (7), `server` (1), `design-ui` (7), `audio` (1), `animation` (5), `motion-vfx` (5), `sprite-image` (4), `art-resources` (6), `storytelling` (0), `tooling` (14), `qa-performance` (5), `release` (2)
+Subcategorías: `client` (13), `web` (7), `server` (1), `design-ui` (8), `audio` (1), `animation` (5), `motion-vfx` (5), `sprite-image` (4), `art-resources` (6), `storytelling` (0), `tooling` (15), `qa-performance` (5), `release` (2)
 
 <details>
 <summary>Ver habilidades</summary>
@@ -590,12 +590,14 @@ Subcategorías: `client` (13), `web` (7), `server` (1), `design-ui` (7), `audio`
 | `universal-modder` |
 | `ohmygame` |
 | `dsh-game-studio` |
+| `experience-engine` |
+| `build-world` |
 
 </details>
 
-### 🎬 Medios Creativos (56)
+### 🎬 Medios Creativos (59)
 
-Subcategorías: `image` (13), `video` (24), `motion` (3), `audio` (3), `presentation` (1), `diagram` (3), `design` (7), `capture` (0), `storytelling` (2)
+Subcategorías: `image` (14), `video` (24), `motion` (4), `audio` (3), `presentation` (1), `diagram` (3), `design` (8), `capture` (0), `storytelling` (2)
 
 <details>
 <summary>Ver habilidades</summary>
@@ -658,12 +660,15 @@ Subcategorías: `image` (13), `video` (24), `motion` (3), `audio` (3), `presenta
 | `langcore-live2d-studio` |
 | `machinas-ugc-studio` |
 | `ace-step` |
+| `banana3-25d-parallax` |
+| `ai-vision-lab` |
+| `unrender` |
 
 </details>
 
-### ⌨️ Herramientas CLI (53)
+### ⌨️ Herramientas CLI (54)
 
-Subcategorías: `developer-cli` (13), `ai-cli` (22), `media-cli` (1), `automation-cli` (8), `search-cli` (8), `benchmark-cli` (1)
+Subcategorías: `developer-cli` (13), `ai-cli` (23), `media-cli` (1), `automation-cli` (8), `search-cli` (8), `benchmark-cli` (1)
 
 <details>
 <summary>Ver habilidades</summary>
@@ -723,12 +728,13 @@ Subcategorías: `developer-cli` (13), `ai-cli` (22), `media-cli` (1), `automatio
 | `ccusage` |
 | `walle` |
 | `zword` |
+| `all-uncensored-ai` |
 
 </details>
 
-### 🤖 IA y Agentes (101)
+### 🤖 IA y Agentes (103)
 
-Subcategorías: `orchestration` (32), `agent-frameworks` (26), `skill-authoring` (6), `evaluation` (10), `memory` (9), `planning-review` (13), `discovery` (3), `prompting` (2)
+Subcategorías: `orchestration` (32), `agent-frameworks` (27), `skill-authoring` (6), `evaluation` (10), `memory` (9), `planning-review` (13), `discovery` (4), `prompting` (2)
 
 <details>
 <summary>Ver habilidades</summary>
@@ -836,6 +842,8 @@ Subcategorías: `orchestration` (32), `agent-frameworks` (26), `skill-authoring`
 | `gora` |
 | `how-agentic` |
 | `sleepytoken` |
+| `awesome-free-ai-apis` |
+| `vlx-decide` |
 
 </details>
 
@@ -886,9 +894,9 @@ Subcategorías: `code-quality` (15), `testing` (6), `architecture` (8), `documen
 
 </details>
 
-### 🔭 Investigación y Análisis (26)
+### 🔭 Investigación y Análisis (27)
 
-Subcategorías: `academic` (5), `web-research` (5), `data-analysis` (6), `experimentation` (4), `benchmarking` (2), `intelligence` (4)
+Subcategorías: `academic` (5), `web-research` (5), `data-analysis` (6), `experimentation` (5), `benchmarking` (2), `intelligence` (4)
 
 <details>
 <summary>Ver habilidades</summary>
@@ -921,6 +929,7 @@ Subcategorías: `academic` (5), `web-research` (5), `data-analysis` (6), `experi
 | `pokerwise-ai-trainer` |
 | `es-ine-mcp` |
 | `jastxmarket` |
+| `open-recursion` |
 
 </details>
 

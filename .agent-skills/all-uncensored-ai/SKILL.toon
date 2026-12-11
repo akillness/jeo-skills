@@ -1,0 +1,15 @@
+N:all-uncensored-ai
+D:Operate 51bodila/all-uncensored-ai, the MIT local uncensored model selector and Ollama tuner that inspects hardware fit across Windows, macOS, Linux, and phones (PHONE.md), ranks models, and configures local offline infe
+G:all-uncensored-ai cli-tools ai-cli ollama local-llm hardware-fit gguf offline-ai mobile-llm
+U[2]:
+  Operate 51bodila/all-uncensored-ai, the MIT local uncensored model selector and Ollama tuner that inspects har
+  Boundary: Gate install.sh / install.ps1, Ollama installation, and multi-GB model pulls with explicit user conf
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Inspect hardware specs; Python; and Ollama availability (ollama --version; RAM/VRAM) before pulling models
+  3,Review uai.py; uai/; and PHONE.md (or AGENTS.md) for desktop vs mobile model selection and quantization sizing
+  4,Compare ranked model recommendations against available RAM/VRAM before running any installer or ollama pull
+  5,Keep inference offline/local and verify custom Ollama Modelfile/system-prompt settings before committing confi
+  6,Gate install.sh / install.ps1; Ollama daemon installs; and multi-GB model downloads with explicit user confirm
+R[1]:
+  Pinned upstream commit 0d7c7959d86e98bacabc4623c743ae481bc9a73b

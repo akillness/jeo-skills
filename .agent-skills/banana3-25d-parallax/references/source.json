@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "skill": "banana3-25d-parallax",
+  "repository": "maobao-ai/banana3-25d-parallax",
+  "commit": "99b63f38c471f8da32fd140ee01036c31a0a2b57",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "b6fcc0430a60885bc716f74459462b1eacc9791ed8c52df23576de4750483896",
+      "size": 4335,
+      "url": "https://github.com/maobao-ai/banana3-25d-parallax/blob/99b63f38c471f8da32fd140ee01036c31a0a2b57/README.md"
+    },
+    {
+      "path": "README_en.md",
+      "sha256": "eb0cab4b77c806aa436e37510e98c9df1552f293db7afcdd3b7b477bac9f07ac",
+      "size": 4458,
+      "url": "https://github.com/maobao-ai/banana3-25d-parallax/blob/99b63f38c471f8da32fd140ee01036c31a0a2b57/README_en.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "0dafcd0d7896f6f903f73367d34f2209bc957e0110fdc76aba55fc4080db9f0a",
+      "size": 1079,
+      "url": "https://github.com/maobao-ai/banana3-25d-parallax/blob/99b63f38c471f8da32fd140ee01036c31a0a2b57/LICENSE"
+    },
+    {
+      "path": "SKILL.md",
+      "sha256": "95565035213a793dfa3f09767e9a6d835c6e7c8a0e1d8d3c61e117916dce2bc8",
+      "size": 9089,
+      "url": "https://github.com/maobao-ai/banana3-25d-parallax/blob/99b63f38c471f8da32fd140ee01036c31a0a2b57/SKILL.md"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "b80385d1d90542ae947f5a321f624004cba68e28168c0edc1850a450f88c0f56",
+      "size": 50,
+      "url": "https://github.com/maobao-ai/banana3-25d-parallax/blob/99b63f38c471f8da32fd140ee01036c31a0a2b57/requirements.txt"
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    },
+    {
+      "name": "ffmpeg"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}
