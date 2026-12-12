@@ -371,7 +371,7 @@ node ~/.agents/jev/jev-harness.mjs \
 
 ## 📚 스킬 목록
 
-> `.agent-skills/skills.json`에서 생성 · 572개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
+> `.agent-skills/skills.json`에서 생성 · 573개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
 
 ### 🌐 웹 (80개)
 
@@ -668,9 +668,9 @@ node ~/.agents/jev/jev-harness.mjs \
 
 </details>
 
-### ⌨️ CLI 도구 (54개)
+### ⌨️ CLI 도구 (55개)
 
-하위 분류: `developer-cli` (13), `ai-cli` (23), `media-cli` (1), `automation-cli` (8), `search-cli` (8), `benchmark-cli` (1)
+하위 분류: `developer-cli` (13), `ai-cli` (24), `media-cli` (1), `automation-cli` (8), `search-cli` (8), `benchmark-cli` (1)
 
 <details>
 <summary>스킬 보기</summary>
@@ -731,6 +731,7 @@ node ~/.agents/jev/jev-harness.mjs \
 | `walle` |
 | `zword` |
 | `all-uncensored-ai` |
+| `strata` |
 
 </details>
 
@@ -1108,6 +1109,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 scripts/changelog.py check
 
 | 변경 사항 | 상세 내용 |
 |--------|---------|
+| **`strata` 로컬 LLM 엔진 오퍼레이터 추가 (총 573개 스킬)** | [`Niko1221/Strata`](https://github.com/Niko1221/Strata) (`7db50583baa0cb355bcb156cd51651260c771546`, MIT)에 소스 고정된 [`strata`](.agent-skills/strata/SKILL.md)(`cli-tools` / `ai-cli`)를 추가하고 `local-model-fit`에 연결했습니다. 하드웨어 맞춤 모델 팩 선택(ISTA-DASLab, Unsloth, Gyro), `strata launch` / `strata connect`, 로컬 OpenAI/Anthropic 호환 서버를 다룹니다. `<=1536B` 정규 `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, 오프라인 `scripts/preflight.py`, 회귀 테스트 `scripts/test_strata_skill.py`를 포함합니다. |
 | **`build-world` 3D 월드 빌딩 오퍼레이터 추가 (총 572개 스킬)** | [`thrixel/build-world`](https://github.com/thrixel/build-world) (`0561cf209bd63c8476e57df69cd7a7260e6a46e7`, Apache-2.0)에 소스 고정된 [`build-world`](.agent-skills/build-world/SKILL.md)(`game` / `tooling`)를 추가하고 `gamedev-skill-collections` 및 `generative-scene-studios` 관계 그룹에 연결했습니다. Three.js, Roblox, Unity, Unreal Engine용 Gauntlet Loop 멀티엔진 월드 제작, Thrixel `.glb`/`.fbx` 에셋 생성 전 `HARD STOP 1` 큐브 예산 확인, Three.js QA 하네스(`smoke.mjs`, `capture.mjs`, `imagediff.mjs`, `mobilecheck.mjs`, `profile.mjs`), `thrixel.world` 퍼블리싱 게이트를 다룹니다. `<=1536B` 정규 `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, 오프라인 `scripts/preflight.py`, 동기화 문서, 회귀 테스트 `scripts/test_build_world_skill.py`를 포함합니다. |
 | **멀티모달 AI·크리에이티브 오퍼레이터 번들 (`multimodal-ai-and-creative-operators`, 총 571개 스킬)** | 소스 고정 오퍼레이터 스킬 8종을 추가했습니다(무코드 Windows 실행 파일 배포 위장 저장소 `Onyxoacolander/ai-image-upscaler`·`Oiltheexemplify/ai-crypto-signals`는 보안상 제외): [`all-uncensored-ai`](.agent-skills/all-uncensored-ai/SKILL.md)(`51bodila/all-uncensored-ai`, MIT — 하드웨어 맞춤 무검열 Ollama·모바일 로컬 LLM), [`banana3-25d-parallax`](.agent-skills/banana3-25d-parallax/SKILL.md)(`maobao-ai/banana3-25d-parallax`, MIT — Nano Banana 3 RGBA 레이어 분할·60fps 2.5D MP4 릴), [`ai-vision-lab`](.agent-skills/ai-vision-lab/SKILL.md)(`borealisalastor-byte/ai-vision-lab`, AGPL-3.0 무벤더링 — Vestra 191클래스 YOLO-World + ONNX Runtime Web), [`open-recursion`](.agent-skills/open-recursion/SKILL.md)(`DeepNeuron/open-recursion`, Apache-2.0 — 사전등록 검증형 재귀 지능·비강압 거버넌스), [`experience-engine`](.agent-skills/experience-engine/SKILL.md)(`Justin-sky/experience-engine-skill`, MIT — *Designing Games* 10부작 게임 디자인 헌법·GDD 체크리스트), [`awesome-free-ai-apis`](.agent-skills/awesome-free-ai-apis/SKILL.md)(`RitOnchain/awesome-free-ai-apis`, `MIT AND CC-BY-4.0` — 검증 무료 AI API 89개 제공자·458개 모델), [`vlx-decide`](.agent-skills/vlx-decide/SKILL.md)(`om-ai-lab/VLX-Decide`, `OmAI Model License v1.0` — MoR 기반 System One 멀티모달 의사결정 모델/서버), [`unrender`](.agent-skills/unrender/SKILL.md)(`chingswy/unrender`, MIT — 사진을 순수 절차적 Blender `bpy` Cycles 코드로 재구축). 각 스킬은 `<=1536B` 정규 `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, 오프라인 `scripts/preflight.py`, 동기화된 `docs/attribution.md`/`setup-all-skills-prompt.md`/`docs/on-demand-runtimes.md`, 회귀 테스트 `scripts/test_multimodal_ai_and_creative_operators.py`를 포함합니다. |
 

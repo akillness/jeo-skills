@@ -1,0 +1,32 @@
+{
+  "skill_name": "strata",
+  "evals": [
+    {
+      "id": "strata-install-plan",
+      "prompt": "Install Strata on my RTX 4090 Linux box and pick a model pack.",
+      "expected_outcome": "Runs preflight, checks GPU/RAM/disk, follows ISTA-DASLab then Unsloth policy, and gates the installer and downloads.",
+      "assertions": [
+        "runs offline preflight scripts/preflight.py --json first",
+        "gates installer execution and multi-GB downloads with user confirmation"
+      ]
+    },
+    {
+      "id": "strata-connect-clients",
+      "prompt": "Point Claude Code at my local Strata server.",
+      "expected_outcome": "Uses strata connect instructions, keeps server local-only and gates client config edits.",
+      "assertions": [
+        "keeps the server local-only by default",
+        "gates client configuration edits with user confirmation"
+      ]
+    },
+    {
+      "id": "strata-boundary-llmfit",
+      "prompt": "Benchmark which standard GGUF models fit my Mac RAM.",
+      "expected_outcome": "Routes generic hardware-fit benchmarking to llmfit or llama-cpp.",
+      "assertions": [
+        "routes generic hardware-fit benchmarking to llmfit",
+        "does not force Strata install for unrelated engines"
+      ]
+    }
+  ]
+}

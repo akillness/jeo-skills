@@ -1,7 +1,7 @@
 {
   "version": "2.1.0",
   "generated": "2026-10-21",
-  "skill_count": 572,
+  "skill_count": 573,
   "taxonomy": {
     "web": {
       "subcategories": [
@@ -437,7 +437,8 @@
       "ccusage",
       "walle",
       "zword",
-      "all-uncensored-ai"
+      "all-uncensored-ai",
+      "strata"
     ],
     "ai-agents": [
       "bmad",
@@ -1093,7 +1094,8 @@
         "jarrodwatts-hud",
         "ccusage",
         "walle",
-        "all-uncensored-ai"
+        "all-uncensored-ai",
+        "strata"
       ],
       "media-cli": [
         "compresso"
@@ -2257,7 +2259,8 @@
       "members": [
         "llmfit",
         "uzu",
-        "all-uncensored-ai"
+        "all-uncensored-ai",
+        "strata"
       ],
       "note": "llmfit estimates hardware/model fit before a separately approved Uzu/Mirai inference run. Fit estimates are not measured latency or a guarantee that a listed model converts to Uzu."
     },
@@ -19262,6 +19265,24 @@
         "unreal-engine",
         "roblox",
         "glb-fbx"
+      ]
+    },
+    {
+      "name": "strata",
+      "category": "cli-tools",
+      "subcategory": "ai-cli",
+      "description": "Operate Niko1221/Strata, the MIT local LLM inference engine and desktop app/Terminal (`strata launch`, `strata connect`) that runs large MoE models such as Qwen3.8-Flash-Next and Qwen3.6-35B-A3B on consumer NVIDIA, AMD, Intel Arc and Apple Silicon hardware with an OpenAI- and Anthropic-compatible local server. Use when planning a Strata install, picking a model pack (ISTA-DASLab, Unsloth, Gyro) that fits RAM/VRAM, or wiring Claude Code, Codex CLI or OpenCode to a local Strata endpoint. Do not use for generic hardware-fit benchmarking (route to llmfit), Ollama-based uncensored model setup (route to all-uncensored-ai), or raw llama.cpp server tuning (route to llama-cpp). Triggers on: strata, strata launch, strata connect, Niko1221/Strata, local moe inference, qwen3.8-flash-next.",
+      "interface": "cli",
+      "path": "strata/SKILL.md",
+      "tags": [
+        "strata",
+        "local-llm",
+        "moe-inference",
+        "consumer-gpu",
+        "openai-compatible",
+        "anthropic-compatible",
+        "apple-silicon",
+        "model-packs"
       ]
     }
   ],

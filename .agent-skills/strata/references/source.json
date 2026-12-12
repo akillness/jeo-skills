@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "skill": "strata",
+  "repository": "Niko1221/Strata",
+  "commit": "7db50583baa0cb355bcb156cd51651260c771546",
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha256": "949b9b0aada7476006469e58ee4ffb0e0f68c2d9137e90a356757b61a09d37f0",
+      "size": 1093,
+      "url": "https://github.com/Niko1221/Strata/blob/7db50583baa0cb355bcb156cd51651260c771546/LICENSE"
+    },
+    {
+      "path": "README.md",
+      "sha256": "18663fae4107aabda341ed05952408d2c392d745373746963f0c82fd2846500f",
+      "size": 14884,
+      "url": "https://github.com/Niko1221/Strata/blob/7db50583baa0cb355bcb156cd51651260c771546/README.md"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "1cc0b50f918f705f3a12ca39e4f651e7c5630ff62086a1b6c9c0ad729838551c",
+      "size": 7817,
+      "url": "https://github.com/Niko1221/Strata/blob/7db50583baa0cb355bcb156cd51651260c771546/AGENTS.md"
+    },
+    {
+      "path": "docs/AI_SETUP.md",
+      "sha256": "ee41cc1f86cff360751f85fda551d9f909462f245329038920b1d9b862fb83fa",
+      "size": 8864,
+      "url": "https://github.com/Niko1221/Strata/blob/7db50583baa0cb355bcb156cd51651260c771546/docs/AI_SETUP.md"
+    },
+    {
+      "path": "docs/AI_REFERENCE.md",
+      "sha256": "0edab39f8c74f1db019adf331a5c7d303ba6441e6bdcb88ea34f437ae276e993",
+      "size": 9141,
+      "url": "https://github.com/Niko1221/Strata/blob/7db50583baa0cb355bcb156cd51651260c771546/docs/AI_REFERENCE.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    },
+    {
+      "name": "curl"
+    },
+    {
+      "name": "git"
+    },
+    {
+      "name": "strata"
+    }
+  ]
+}

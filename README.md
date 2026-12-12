@@ -366,7 +366,7 @@ node ~/.agents/jev/jev-harness.mjs --profile "${JEV_PROFILE:?Select the current 
 
 ## 📚 Skills List
 
-> Generated from `.agent-skills/skills.json` · 572 skills · expand a category to see its skills.
+> Generated from `.agent-skills/skills.json` · 573 skills · expand a category to see its skills.
 
 ### 🌐 Web (80)
 
@@ -663,9 +663,9 @@ Subcategories: `image` (14), `video` (24), `motion` (4), `audio` (3), `presentat
 
 </details>
 
-### ⌨️ CLI Tools (54)
+### ⌨️ CLI Tools (55)
 
-Subcategories: `developer-cli` (13), `ai-cli` (23), `media-cli` (1), `automation-cli` (8), `search-cli` (8), `benchmark-cli` (1)
+Subcategories: `developer-cli` (13), `ai-cli` (24), `media-cli` (1), `automation-cli` (8), `search-cli` (8), `benchmark-cli` (1)
 
 <details>
 <summary>Show CLI Tools skills</summary>
@@ -726,6 +726,7 @@ Subcategories: `developer-cli` (13), `ai-cli` (23), `media-cli` (1), `automation
 | `walle` |
 | `zword` |
 | `all-uncensored-ai` |
+| `strata` |
 
 </details>
 
@@ -1100,6 +1101,7 @@ The manifest `.agent-skills/skills.json` is authoritative. Edit metadata there, 
 
 | Change | Details |
 |--------|---------|
+| **`strata` local LLM engine operator (`573 skills total`)** | Adds [`strata`](.agent-skills/strata/SKILL.md) (`cli-tools` / `ai-cli`), source-pinned to [`Niko1221/Strata`](https://github.com/Niko1221/Strata) (`7db50583baa0cb355bcb156cd51651260c771546`, MIT), covering hardware-matched model pack selection (ISTA-DASLab, Unsloth, Gyro), `strata launch` / `strata connect`, and the local OpenAI/Anthropic-compatible server, wired into `local-model-fit`. Includes `<=1536B` `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, offline `scripts/preflight.py`, and `scripts/test_strata_skill.py`. |
 | **`build-world` 3D world-building operator (`572 skills total`)** | Adds [`build-world`](.agent-skills/build-world/SKILL.md) (`game` / `tooling`), source-pinned to [`thrixel/build-world`](https://github.com/thrixel/build-world) (`0561cf209bd63c8476e57df69cd7a7260e6a46e7`, Apache-2.0), covering Thrixel's multi-engine Gauntlet Loop across Three.js, Roblox, Unity, and Unreal Engine with `.glb`/`.fbx` asset generation, Three.js QA harnesses (`smoke.mjs`, `capture.mjs`, `imagediff.mjs`, `mobilecheck.mjs`, `profile.mjs`), `HARD STOP 1` cube-budget confirmation, and `thrixel.world` publishing boundaries (`gamedev-skill-collections` and `generative-scene-studios`). Includes `<=1536B` `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, offline `scripts/preflight.py`, synchronized docs, and `scripts/test_build_world_skill.py`. |
 | **Multimodal AI & creative operators (`multimodal-ai-and-creative-operators`, `571 skills total`)** | Adds 8 source-pinned operator skills (explicitly excluding zero-code Windows executable lures `Onyxoacolander/ai-image-upscaler` and `Oiltheexemplify/ai-crypto-signals`): [`all-uncensored-ai`](.agent-skills/all-uncensored-ai/SKILL.md) (`51bodila/all-uncensored-ai`, MIT — hardware-matched local uncensored Ollama selector + mobile setup), [`banana3-25d-parallax`](.agent-skills/banana3-25d-parallax/SKILL.md) (`maobao-ai/banana3-25d-parallax`, MIT — Nano Banana 3 3–6 RGBA depth planes + 60fps 2.5D MP4 reel), [`ai-vision-lab`](.agent-skills/ai-vision-lab/SKILL.md) (`borealisalastor-byte/ai-vision-lab`, AGPL-3.0 unvendored — Vestra Studio 191-class YOLO-World + ONNX Runtime Web), [`open-recursion`](.agent-skills/open-recursion/SKILL.md) (`DeepNeuron/open-recursion`, Apache-2.0 — preregistered recursive AI evolution & constitutional governance), [`experience-engine`](.agent-skills/experience-engine/SKILL.md) (`Justin-sky/experience-engine-skill`, MIT — *Designing Games* 10-part constitution & GDD diagnostic checklists), [`awesome-free-ai-apis`](.agent-skills/awesome-free-ai-apis/SKILL.md) (`RitOnchain/awesome-free-ai-apis`, `MIT AND CC-BY-4.0` — 89 verified free AI API providers / 458 models), [`vlx-decide`](.agent-skills/vlx-decide/SKILL.md) (`om-ai-lab/VLX-Decide`, `OmAI Model License v1.0` — System One MoR multimodal decision model/server), and [`unrender`](.agent-skills/unrender/SKILL.md) (`chingswy/unrender`, MIT — photo-to-procedural Blender `bpy` Cycles layered rebuild). Each includes canonical `<=1536B` `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, offline `scripts/preflight.py`, synchronized `docs/attribution.md`/`setup-all-skills-prompt.md`/`docs/on-demand-runtimes.md`, and regression suite `scripts/test_multimodal_ai_and_creative_operators.py`. |
 

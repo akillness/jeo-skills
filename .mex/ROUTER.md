@@ -28,6 +28,7 @@ Then read this file fully before doing anything else in this session.
 ## Current Project State
 
 **Working:**
+  - 2026-12-12 `strata` 로컬 LLM 엔진 오퍼레이터 추가 (573 스킬 카탈로그): `Niko1221/Strata` `7db50583`(MIT)를 `cli-tools/ai-cli` + `local-model-fit` 관계 그룹에 추가, 회귀 테스트 `scripts/test_strata_skill.py`·CI·문서 동기화.
   - 2026-12-11 `build-world` 3D 월드 빌딩 오퍼레이터 추가 (572 스킬 카탈로그):
     - 신규 [`build-world`](../.agent-skills/build-world/SKILL.md)(`thrixel/build-world` `0561cf20`, Apache-2.0)를 `.agent-skills/skills.json` SSOT + `gamedev-skill-collections`/`generative-scene-studios` 관계 그룹에 추가하고 회귀 테스트 `scripts/test_build_world_skill.py` 및 CI/문서 동기화 완료.
   - 2026-12-11 `multimodal-ai-and-creative-operators` 번들 8종 추가 (571 스킬 카탈로그):

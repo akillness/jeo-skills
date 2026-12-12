@@ -369,7 +369,7 @@ Consulta la [guía de instalación](setup-all-skills-prompt.md#jev-control-plane
 
 ## 📚 Lista de Habilidades
 
-> Generado desde `.agent-skills/skills.json` · 572 habilidades · despliega una categoría para ver sus habilidades.
+> Generado desde `.agent-skills/skills.json` · 573 habilidades · despliega una categoría para ver sus habilidades.
 
 ### 🌐 Web (80)
 
@@ -666,9 +666,9 @@ Subcategorías: `image` (14), `video` (24), `motion` (4), `audio` (3), `presenta
 
 </details>
 
-### ⌨️ Herramientas CLI (54)
+### ⌨️ Herramientas CLI (55)
 
-Subcategorías: `developer-cli` (13), `ai-cli` (23), `media-cli` (1), `automation-cli` (8), `search-cli` (8), `benchmark-cli` (1)
+Subcategorías: `developer-cli` (13), `ai-cli` (24), `media-cli` (1), `automation-cli` (8), `search-cli` (8), `benchmark-cli` (1)
 
 <details>
 <summary>Ver habilidades</summary>
@@ -729,6 +729,7 @@ Subcategorías: `developer-cli` (13), `ai-cli` (23), `media-cli` (1), `automatio
 | `walle` |
 | `zword` |
 | `all-uncensored-ai` |
+| `strata` |
 
 </details>
 

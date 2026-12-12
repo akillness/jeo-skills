@@ -1,0 +1,15 @@
+N:strata
+D:Operate Niko1221/Strata, the MIT local LLM inference engine and desktop app/Terminal (strata launch, strata connect) that runs large MoE models such as Qwen3.8-Flash-Next and Qwen3.6-35B-A3B on consumer NVIDIA, AMD, Inte
+G:strata cli-tools ai-cli local-llm moe-inference consumer-gpu openai-compatible anthropic-compatible apple-silicon model-packs
+U[2]:
+  Operate Niko1221/Strata, the MIT local LLM inference engine and desktop app/Terminal (strata launch, strata co
+  Boundary: Gate installer scripts, large model downloads and any network exposure with explicit user confirmati
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Check OS; CPU architecture; GPU/driver; RAM/VRAM and free disk before choosing a model pack; unified memory on
+  3,Prefer the user's explicit model/provider; otherwise follow the maintainer policy ISTA-DASLab; then Unsloth; t
+  4,Install through the release path (install.sh / install.ps1 then strata launch); never from a source checkout; 
+  5,Keep the server local-only by default; require an API key beyond localhost and explain any --no-api-key use
+  6,Gate installer execution; multi-GB model/engine downloads; driver changes; network exposure; and strata connec
+R[1]:
+  Pinned upstream commit 7db50583baa0cb355bcb156cd51651260c771546

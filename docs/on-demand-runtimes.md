@@ -2254,3 +2254,14 @@ python3 "$SKILLS_ROOT/build-world/scripts/preflight.py" --json
 
 - Installing `build-world` copies only `SKILL.md`, `SKILL.toon`, `references/upstream.md`, `references/source.json`, `evals/evals.json`, and the offline `scripts/preflight.py` checker — `uv` Thrixel MCP configuration (`.mcp.json`), Three.js/Vite starter dependencies, `.glb`/`.fbx` generation, and engine plugins remain on demand.
 - Enforce `HARD STOP 1` cube-budget confirmation before generating Thrixel assets, and gate `uv` MCP setup, paid top-ups/cube spend, dependency installs, and public `thrixel.world` publishing with explicit user confirmation.
+
+### Strata Local LLM Engine Operator (On-Demand)
+
+The [`strata`](../.agent-skills/strata/SKILL.md) (`Niko1221/Strata`, MIT) skill packages install-planning and model-pack selection workflows for the Strata local inference engine (desktop app, `strata launch` / `strata connect` Terminal, OpenAI- and Anthropic-compatible local server) on consumer NVIDIA, AMD, Intel Arc and Apple Silicon hardware:
+
+```bash
+python3 "$SKILLS_ROOT/strata/scripts/preflight.py" --json
+```
+
+- Installing `strata` copies only `SKILL.md`, `SKILL.toon`, `references/upstream.md`, `references/source.json`, `evals/evals.json`, and the offline `scripts/preflight.py` checker — release installers, engine packages and multi-GB model packs remain on demand.
+- Keep the server local-only (API key beyond localhost), prefer ISTA-DASLab then Unsloth then Gyro only when a pack fits the hardware, and gate installer execution, model/engine downloads, driver changes and `strata connect` client config edits with explicit user confirmation.

@@ -324,3 +324,11 @@ These eight source-pinned operator skills form the `multimodal-ai-and-creative-o
 | `build-world` | [thrixel/build-world @ 0561cf2](https://github.com/thrixel/build-world/tree/0561cf209bd63c8476e57df69cd7a7260e6a46e7) | Apache-2.0 |
 
 The `build-world` skill is original source-pinned operator documentation for Thrixel's multi-engine 3D world-building workflow across Three.js, Roblox, Unity, and Unreal Engine; it records audited commit/file SHA-256 digests in `.agent-skills/build-world/references/source.json` with zero upstream code, meshes, or binaries vendored.
+
+## Strata local LLM engine operator
+
+| Component | Source | License |
+|-----------|--------|---------|
+| `strata` | [Niko1221/Strata @ 7db5058](https://github.com/Niko1221/Strata/tree/7db50583baa0cb355bcb156cd51651260c771546) | MIT |
+
+The `strata` skill is original source-pinned operator documentation for the Strata consumer-hardware local inference engine; it records audited commit/file SHA-256 digests in `.agent-skills/strata/references/source.json` with zero upstream engine code, installers, model packs, or release binaries vendored.
