@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "skill": "banana3-3d-poster",
+  "repository": "maobao-ai/banana3-3d-poster",
+  "commit": "1985cb27f5a306351f27be22b8b3b25a1000e083",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "78673c8252a19d67adb24cded88b832f91331ccf84793f9e29b2dd2981b3d41b",
+      "size": 4878,
+      "url": "https://github.com/maobao-ai/banana3-3d-poster/blob/1985cb27f5a306351f27be22b8b3b25a1000e083/README.md"
+    },
+    {
+      "path": "README_en.md",
+      "sha256": "7b093ee4a5908eb54e8d3f6cb000f37eebd53678735e07ede5903f84caf3002a",
+      "size": 4146,
+      "url": "https://github.com/maobao-ai/banana3-3d-poster/blob/1985cb27f5a306351f27be22b8b3b25a1000e083/README_en.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "07505ca52cb1a5224b619ce62efc8ce001c4975dfd2e574d1c403b0a5ad9f8e5",
+      "size": 1079,
+      "url": "https://github.com/maobao-ai/banana3-3d-poster/blob/1985cb27f5a306351f27be22b8b3b25a1000e083/LICENSE"
+    },
+    {
+      "path": "SKILL.md",
+      "sha256": "c170c24f317ca4deed539a22f7f67a6d9696c7fc9d58c1a031a573508e3cb4cf",
+      "size": 9117,
+      "url": "https://github.com/maobao-ai/banana3-3d-poster/blob/1985cb27f5a306351f27be22b8b3b25a1000e083/SKILL.md"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "b173d16d366a486f8bb801b18ab045762d17f370b675a0bb6dad2c23dcf09d3f",
+      "size": 29,
+      "url": "https://github.com/maobao-ai/banana3-3d-poster/blob/1985cb27f5a306351f27be22b8b3b25a1000e083/requirements.txt"
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    },
+    {
+      "name": "ffmpeg"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

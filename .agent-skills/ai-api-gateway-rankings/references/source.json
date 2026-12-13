@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "skill": "ai-api-gateway-rankings",
+  "repository": "lmdk321321/AI-API-Gateway-Rankings",
+  "commit": "717b8ac07755a51dad290ba0da94e99db5f73aa2",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "834d21dc68ce2cf897b8c9ef35544a7ff2d6e6ca87520b348ca1a65c317206c9",
+      "size": 109504,
+      "url": "https://github.com/lmdk321321/AI-API-Gateway-Rankings/blob/717b8ac07755a51dad290ba0da94e99db5f73aa2/README.md"
+    },
+    {
+      "path": "METHODOLOGY.md",
+      "sha256": "5089943444bf699db4af56c5f23987cbd9893d6dc91d9a9a9a0796e88bccded2",
+      "size": 3857,
+      "url": "https://github.com/lmdk321321/AI-API-Gateway-Rankings/blob/717b8ac07755a51dad290ba0da94e99db5f73aa2/METHODOLOGY.md"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "sha256": "a87ff22595bf3b9eb05fa9368e8caa2e3dcc2cbda5687d53100237b8a7e18126",
+      "size": 879,
+      "url": "https://github.com/lmdk321321/AI-API-Gateway-Rankings/blob/717b8ac07755a51dad290ba0da94e99db5f73aa2/CONTRIBUTING.md"
+    },
+    {
+      "path": "index.html",
+      "sha256": "8782084690acd3c761beee63b26c660f4f4bb64d911b5823d16a3d6071d56909",
+      "size": 99744,
+      "url": "https://github.com/lmdk321321/AI-API-Gateway-Rankings/blob/717b8ac07755a51dad290ba0da94e99db5f73aa2/index.html"
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

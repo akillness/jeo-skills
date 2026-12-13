@@ -1,7 +1,7 @@
 {
   "version": "2.1.0",
   "generated": "2026-10-21",
-  "skill_count": 573,
+  "skill_count": 579,
   "taxonomy": {
     "web": {
       "subcategories": [
@@ -381,7 +381,9 @@
       "ace-step",
       "banana3-25d-parallax",
       "ai-vision-lab",
-      "unrender"
+      "unrender",
+      "baku",
+      "banana3-3d-poster"
     ],
     "cli-tools": [
       "context7",
@@ -543,7 +545,10 @@
       "how-agentic",
       "sleepytoken",
       "awesome-free-ai-apis",
-      "vlx-decide"
+      "vlx-decide",
+      "awesome-chatgpt-trading",
+      "ai-api-gateway-rankings",
+      "mirabase"
     ],
     "engineering": [
       "audit-reference-originality",
@@ -609,7 +614,8 @@
       "pokerwise-ai-trainer",
       "es-ine-mcp",
       "jastxmarket",
-      "open-recursion"
+      "open-recursion",
+      "worldaakit"
     ],
     "business": [
       "marketing-automation",
@@ -1024,7 +1030,8 @@
         "video-motion-previs",
         "motionmaxxing",
         "langcore-live2d-studio",
-        "banana3-25d-parallax"
+        "banana3-25d-parallax",
+        "banana3-3d-poster"
       ],
       "audio": [
         "elevenlabs-tts",
@@ -1047,7 +1054,8 @@
         "3dviz-pro-max",
         "sculta",
         "rust-blender-mcp",
-        "unrender"
+        "unrender",
+        "baku"
       ],
       "capture": [],
       "storytelling": [
@@ -1157,7 +1165,8 @@
         "signal-ai-chatbot",
         "token-optimizer",
         "gora",
-        "sleepytoken"
+        "sleepytoken",
+        "awesome-chatgpt-trading"
       ],
       "agent-frameworks": [
         "microsoft-agent-framework",
@@ -1217,7 +1226,8 @@
         "memsearch",
         "agent-beacon",
         "thedotmack-mem",
-        "memochka-telegram-bot"
+        "memochka-telegram-bot",
+        "mirabase"
       ],
       "planning-review": [
         "bmad-idea",
@@ -1238,7 +1248,8 @@
         "openspace",
         "find-skills",
         "ask-matt",
-        "awesome-free-ai-apis"
+        "awesome-free-ai-apis",
+        "ai-api-gateway-rankings"
       ],
       "prompting": [
         "agentic-skills",
@@ -1324,7 +1335,8 @@
       ],
       "benchmarking": [
         "scientific-llm-benchmarks",
-        "opencompass"
+        "opencompass",
+        "worldaakit"
       ],
       "intelligence": [
         "agent-pulse",
@@ -1734,6 +1746,14 @@
       "awesome-free-ai-apis",
       "vlx-decide",
       "unrender"
+    ],
+    "trending-ai-agents-and-3d-operators": [
+      "awesome-chatgpt-trading",
+      "ai-api-gateway-rankings",
+      "baku",
+      "worldaakit",
+      "banana3-3d-poster",
+      "mirabase"
     ]
   },
   "retired_skills": {
@@ -1926,7 +1946,8 @@
         "video-use",
         "autoclip",
         "moneyprinter-turbo",
-        "banana3-25d-parallax"
+        "banana3-25d-parallax",
+        "banana3-3d-poster"
       ],
       "note": "video-production is the canonical programmable-video entry point; the former remotion-video-production alias was merged into it on 2026-09-19."
     },
@@ -2315,7 +2336,8 @@
         "openstory",
         "blender-mcp",
         "unrender",
-        "build-world"
+        "build-world",
+        "baku"
       ],
       "note": "artcraft is a scene-blocking creator IDE (storytold/artcraft pinned at 40e04793b504147de97ba1f0659d3975167524e5, MIT OR Apache-2.0); open-generative-ai is a hosted multi-provider studio; openstory sequences script-to-video; blender-mcp drives Blender."
     },
@@ -2353,7 +2375,8 @@
         "rowboat",
         "ai-knowledge-management-platform",
         "knowledge-catalog",
-        "agent-beacon"
+        "agent-beacon",
+        "mirabase"
       ],
       "note": "Distinct knowledge and memory contracts: agent-memory servers/SDKs, Markdown-backed recall, OKF v0.2 project memory, an Obsidian vault, a desktop work app, AWS document/SQL samples and Google Cloud catalog samples. Agent Beacon adds cross-harness session capture and curated memory (Asymptote-Labs/agent-beacon at cfbd7b1d721664e3b1b5ca2fca5eac4327532c07). They are not interchangeable backends; use agent-memory-architecture for product-neutral selection."
     },
@@ -19283,6 +19306,108 @@
         "anthropic-compatible",
         "apple-silicon",
         "model-packs"
+      ]
+    },
+    {
+      "name": "awesome-chatgpt-trading",
+      "category": "ai-agents",
+      "subcategory": "orchestration",
+      "description": "Operate 51bodila/awesome-chatgpt-trading (MIT code AND CC-BY-4.0 content), a two-path quant trading curriculum and AI trading agent team workflow (Vibe-Trading, TradingAgents, OpenAI Agents SDK, bull vs bear committee, 44 strategies, 13 backtests, paper/Alpaca adapters). Use when exploring quant lessons, reviewing strategy/backtest scripts, or testing paper-trading agent setups. Do not use for Gemini-driven multi-agent trading (route to gemini-trading-agents), crypto signal bots (route to crypto-ai-trading-bot), or pure quant backtest pipelines (route to jastxmarket). Triggers on: awesome-chatgpt-trading, chatgpt trading, vibe-trading, bull vs bear trading agents, alpaca agents sdk.",
+      "interface": "workflow",
+      "path": "awesome-chatgpt-trading/SKILL.md",
+      "tags": [
+        "awesome-chatgpt-trading",
+        "quant-trading",
+        "trading-agents",
+        "backtesting",
+        "alpaca",
+        "openai-agents-sdk",
+        "paper-trading"
+      ]
+    },
+    {
+      "name": "ai-api-gateway-rankings",
+      "category": "ai-agents",
+      "subcategory": "discovery",
+      "description": "Navigate lmdk321321/AI-API-Gateway-Rankings, a reference index comparing 84 AI API gateways and relays worldwide across 6 value tiers with USD/1M token pricing tables, METHODOLOGY.md, data/, and index.html. Use when comparing commercial/relay AI API gateway pricing or checking relay tier rankings and methodology. Do not use for verified free official LLM API tiers (route to awesome-free-ai-apis), running a local failover proxy (route to amrouter or freellm-router), or offline local inference (route to all-uncensored-ai or strata). Note NOASSERTION license (zero upstream data vendored). Triggers on: ai-api-gateway-rankings, api relay ranking, api gateway pricing, llm relay tiers.",
+      "interface": "workflow",
+      "path": "ai-api-gateway-rankings/SKILL.md",
+      "tags": [
+        "ai-api-gateway-rankings",
+        "api-gateway",
+        "llm-pricing",
+        "api-relay",
+        "cost-comparison",
+        "openai-proxy",
+        "claude-relay"
+      ]
+    },
+    {
+      "name": "baku",
+      "category": "creative-media",
+      "subcategory": "design",
+      "description": "Operate anomalyco/baku (GPL-3.0-or-later), an agent-first headless Blender 5.3 warm daemon, `ba` CLI, and MCP server exposing the bpy API in confined JavaScript (Psychoscript) with exact rollback and snapshots on macOS Apple Silicon and Linux x86_64. Use when running headless Blender scenes via `ba` or `baku` MCP, setting `BAKU_RUNTIME_DIR` in sandboxes, or verifying signed releases (`SHA256SUMS`/`.sshsig`). Do not use for live GUI Blender MCP control (route to blender-mcp or rust-blender-mcp), procedural photo to bpy reconstruction (route to unrender), or Rust B-rep CAD (route to sculta). Triggers on: baku, psychoscript, ba cli, headless blender daemon, libbaku.",
+      "interface": "hybrid",
+      "path": "baku/SKILL.md",
+      "tags": [
+        "baku",
+        "psychoscript",
+        "headless-blender",
+        "blender-mcp",
+        "3d-daemon",
+        "rollback-snapshots",
+        "rust"
+      ]
+    },
+    {
+      "name": "worldaakit",
+      "category": "research",
+      "subcategory": "benchmarking",
+      "description": "Operate MassLab-SII/WorldAAKit, the Apache-2.0 unified evaluation toolkit implementing WorldAA (arXiv:2612.13258) for world models across 4 task categories (T1-T4), 8 capability dimensions (C1-C8), and 5 model tracks spanning visual understanding, video generation, interactive world response, and robotic control. Use when inspecting WorldAAKit benchmark configs, tracks, or evaluation protocols. Do not use for text-LLM benchmarks (route to evaluating-llms-harness or opencompass) or NVIDIA Cosmos policy robotics evals (route to evaluating-cosmos-policy). Triggers on: worldaakit, worldaa, world model benchmark, arxiv 2612.13258, world modeling evaluation.",
+      "interface": "cli",
+      "path": "worldaakit/SKILL.md",
+      "tags": [
+        "worldaakit",
+        "worldaa",
+        "world-models",
+        "benchmark",
+        "video-generation",
+        "embodied-ai",
+        "evaluation"
+      ]
+    },
+    {
+      "name": "banana3-3d-poster",
+      "category": "creative-media",
+      "subcategory": "motion",
+      "description": "Operate maobao-ai/banana3-3d-poster, the MIT workflow turning one flat portrait or product photo into a 60fps commercial 3D spatial typography motion poster via Nano Banana 3 native RGBA layer decomposition (max 3 concurrent calls) and HyperFrames 3D multi-plate rendering with selling-point 5-dimension copy/art direction and 50 curated commercial fonts. Use when building 3D magazine covers, text-behind-subject posters, or luxury e-commerce motion ads from a single image. Do not use for general 2.5D depth reels without typography plates (route to banana3-25d-parallax), 47-part Live2D rigging (route to langcore-live2d-studio), or photo-to-Blender synthesis (route to unrender). Triggers on: banana3-3d-poster, 3d spatial typography, text behind subject poster, hyperframes poster, 3d motion poster.",
+      "interface": "workflow",
+      "path": "banana3-3d-poster/SKILL.md",
+      "tags": [
+        "banana3-3d-poster",
+        "nano-banana-3",
+        "3d-poster",
+        "spatial-typography",
+        "hyperframes",
+        "rgba-layers",
+        "motion-ad"
+      ]
+    },
+    {
+      "name": "mirabase",
+      "category": "ai-agents",
+      "subcategory": "memory",
+      "description": "Operate mirabase/mirabase, the Apache-2.0 Agentic Dropbox platform ('Files in, memory out') where people and AI agents share files, knowledge, and scoped memory via `@mirabase/sdk`, Python wheels, Go/multi-arch binaries, MCP server integration, and Docker Compose (`compose.quickstart.yml`, `compose.gpu.yml`). Use when planning a Mirabase deployment, inspecting `architecture.modules.json` / `AGENTS.md` / `SECURITY.md`, or wiring scoped agent memory/file sharing. Do not use for local Obsidian/Markdown vaults (route to obsidian-second-brain or llm-wiki) or pure local file vector search (route to memsearch or zvec-grep). Triggers on: mirabase, @mirabase/sdk, agentic dropbox, files in memory out, mirabase mcp.",
+      "interface": "hybrid",
+      "path": "mirabase/SKILL.md",
+      "tags": [
+        "mirabase",
+        "agentic-dropbox",
+        "shared-memory",
+        "mcp",
+        "knowledge-base",
+        "context-engine",
+        "files-to-memory"
       ]
     }
   ],

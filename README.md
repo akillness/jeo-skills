@@ -366,7 +366,7 @@ node ~/.agents/jev/jev-harness.mjs --profile "${JEV_PROFILE:?Select the current 
 
 ## 📚 Skills List
 
-> Generated from `.agent-skills/skills.json` · 573 skills · expand a category to see its skills.
+> Generated from `.agent-skills/skills.json` · 579 skills · expand a category to see its skills.
 
 ### 🌐 Web (80)
 
@@ -592,9 +592,9 @@ Subcategories: `client` (13), `web` (7), `server` (1), `design-ui` (8), `audio` 
 
 </details>
 
-### 🎬 Creative Media (59)
+### 🎬 Creative Media (61)
 
-Subcategories: `image` (14), `video` (24), `motion` (4), `audio` (3), `presentation` (1), `diagram` (3), `design` (8), `capture` (0), `storytelling` (2)
+Subcategories: `image` (14), `video` (24), `motion` (5), `audio` (3), `presentation` (1), `diagram` (3), `design` (9), `capture` (0), `storytelling` (2)
 
 <details>
 <summary>Show Creative Media skills</summary>
@@ -660,6 +660,8 @@ Subcategories: `image` (14), `video` (24), `motion` (4), `audio` (3), `presentat
 | `banana3-25d-parallax` |
 | `ai-vision-lab` |
 | `unrender` |
+| `baku` |
+| `banana3-3d-poster` |
 
 </details>
 
@@ -730,9 +732,9 @@ Subcategories: `developer-cli` (13), `ai-cli` (24), `media-cli` (1), `automation
 
 </details>
 
-### 🤖 AI & Agents (103)
+### 🤖 AI & Agents (106)
 
-Subcategories: `orchestration` (32), `agent-frameworks` (27), `skill-authoring` (6), `evaluation` (10), `memory` (9), `planning-review` (13), `discovery` (4), `prompting` (2)
+Subcategories: `orchestration` (33), `agent-frameworks` (27), `skill-authoring` (6), `evaluation` (10), `memory` (10), `planning-review` (13), `discovery` (5), `prompting` (2)
 
 <details>
 <summary>Show AI &amp; Agents skills</summary>
@@ -842,6 +844,9 @@ Subcategories: `orchestration` (32), `agent-frameworks` (27), `skill-authoring` 
 | `sleepytoken` |
 | `awesome-free-ai-apis` |
 | `vlx-decide` |
+| `awesome-chatgpt-trading` |
+| `ai-api-gateway-rankings` |
+| `mirabase` |
 
 </details>
 
@@ -892,9 +897,9 @@ Subcategories: `code-quality` (15), `testing` (6), `architecture` (8), `document
 
 </details>
 
-### 🔭 Research & Analysis (27)
+### 🔭 Research & Analysis (28)
 
-Subcategories: `academic` (5), `web-research` (5), `data-analysis` (6), `experimentation` (5), `benchmarking` (2), `intelligence` (4)
+Subcategories: `academic` (5), `web-research` (5), `data-analysis` (6), `experimentation` (5), `benchmarking` (3), `intelligence` (4)
 
 <details>
 <summary>Show Research &amp; Analysis skills</summary>
@@ -928,6 +933,7 @@ Subcategories: `academic` (5), `web-research` (5), `data-analysis` (6), `experim
 | `es-ine-mcp` |
 | `jastxmarket` |
 | `open-recursion` |
+| `worldaakit` |
 
 </details>
 
@@ -1096,6 +1102,12 @@ The manifest `.agent-skills/skills.json` is authoritative. Edit metadata there, 
 ---
 
 <!-- WHATS-NEW:START -->
+
+## 🆕 What's New in v2026-12-13
+
+| Change | Details |
+|--------|---------|
+| **Trending AI agents & 3D operators (`trending-ai-agents-and-3d-operators`, `579 skills total`)** | Adds 6 source-pinned operator skills alongside existing [`all-uncensored-ai`](.agent-skills/all-uncensored-ai/SKILL.md) (`51bodila/all-uncensored-ai` @ `0d7c7959`, MIT) while excluding `LightningTruss/Uncensored-AI-Generation`, `AbjurerGlide/canva-AI-2026-for-windows`, and `51bodila/jailbreak-ai`: [`awesome-chatgpt-trading`](.agent-skills/awesome-chatgpt-trading/SKILL.md) (`51bodila/awesome-chatgpt-trading`, `MIT AND CC-BY-4.0` — two-path quant lessons + TradingAgents/Alpaca paper workflows), [`ai-api-gateway-rankings`](.agent-skills/ai-api-gateway-rankings/SKILL.md) (`lmdk321321/AI-API-Gateway-Rankings`, `NOASSERTION` — 84 AI API relays / 6 pricing tiers reference), [`baku`](.agent-skills/baku/SKILL.md) (`anomalyco/baku`, `GPL-3.0-or-later` unvendored — agent-first headless Blender 5.3 Psychoscript daemon + MCP), [`worldaakit`](.agent-skills/worldaakit/SKILL.md) (`MassLab-SII/WorldAAKit`, Apache-2.0 — WorldAA T1–T4 / C1–C8 world-model evaluation toolkit), [`banana3-3d-poster`](.agent-skills/banana3-3d-poster/SKILL.md) (`maobao-ai/banana3-3d-poster`, MIT — Nano Banana 3 RGBA layers + HyperFrames 3D spatial typography 60fps poster), and [`mirabase`](.agent-skills/mirabase/SKILL.md) (`mirabase/mirabase`, Apache-2.0 — Agentic Dropbox shared files & scoped agent memory/MCP). Includes `<=1536B` `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, offline `scripts/preflight.py`, synchronized docs, and `scripts/test_trending_ai_agents_and_3d_operators.py`. |
 
 ## 🆕 What's New in v2026-12-11
 

@@ -332,3 +332,16 @@ The `build-world` skill is original source-pinned operator documentation for Thr
 | `strata` | [Niko1221/Strata @ 7db5058](https://github.com/Niko1221/Strata/tree/7db50583baa0cb355bcb156cd51651260c771546) | MIT |
 
 The `strata` skill is original source-pinned operator documentation for the Strata consumer-hardware local inference engine; it records audited commit/file SHA-256 digests in `.agent-skills/strata/references/source.json` with zero upstream engine code, installers, model packs, or release binaries vendored.
+
+## Trending AI agents and 3D operators
+
+| Component | Source | License |
+|-----------|--------|---------|
+| `awesome-chatgpt-trading` | [51bodila/awesome-chatgpt-trading @ 7e7beae](https://github.com/51bodila/awesome-chatgpt-trading/tree/7e7beaeffc283f8b3f93e5bc888138cc217ea233) | MIT (code) AND CC-BY-4.0 (content) |
+| `ai-api-gateway-rankings` | [lmdk321321/AI-API-Gateway-Rankings @ 717b8ac](https://github.com/lmdk321321/AI-API-Gateway-Rankings/tree/717b8ac07755a51dad290ba0da94e99db5f73aa2) | NOASSERTION |
+| `baku` | [anomalyco/baku @ d067d14](https://github.com/anomalyco/baku/tree/d067d1429c4ec4672171aa7a386afae710a8c881) | GPL-3.0-or-later |
+| `worldaakit` | [MassLab-SII/WorldAAKit @ 10a3b5f](https://github.com/MassLab-SII/WorldAAKit/tree/10a3b5f45d8fcc955a9add8e0132e6e624a69048) | Apache-2.0 |
+| `banana3-3d-poster` | [maobao-ai/banana3-3d-poster @ 1985cb2](https://github.com/maobao-ai/banana3-3d-poster/tree/1985cb27f5a306351f27be22b8b3b25a1000e083) | MIT |
+| `mirabase` | [mirabase/mirabase @ a51800d](https://github.com/mirabase/mirabase/tree/a51800d11944ee7afeca0238a9fc394b196a8b82) | Apache-2.0 |
+
+These six source-pinned operator skills form the `trending-ai-agents-and-3d-operators` bundle alongside existing `all-uncensored-ai` (`51bodila/all-uncensored-ai @ 0d7c795`, MIT, already cataloged), with audited commit/file SHA-256 digests in `references/source.json` and zero upstream codebases, binaries, datasets, or HTML assets vendored (maintaining strict separation for `GPL-3.0-or-later` `baku`, `NOASSERTION` `ai-api-gateway-rankings`, and dual `MIT AND CC-BY-4.0` `awesome-chatgpt-trading`). Three unsuitable repositories from the Dec 2026 roundup were explicitly excluded: `LightningTruss/Uncensored-AI-Generation` (zero-code external redirect spam), `AbjurerGlide/canva-AI-2026-for-windows` (placeholder Windows download SEO lure), and `51bodila/jailbreak-ai` (closed-model refusal-bypass prompt archive; legitimate local open-weight directional ablation is already covered by `heretic`).

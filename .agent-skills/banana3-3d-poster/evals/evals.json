@@ -1,0 +1,32 @@
+{
+  "skill_name": "banana3-3d-poster",
+  "evals": [
+    {
+      "id": "banana3-3d-poster-ad",
+      "prompt": "Turn a sneaker product shot into a 60fps vertical 3D text-behind-subject commercial poster.",
+      "expected_outcome": "Runs preflight, applies 5-dimension art direction + Z-plate typography layout, caps RGBA calls <= 3, and gates renders.",
+      "assertions": [
+        "runs offline preflight scripts/preflight.py --json first",
+        "caps concurrent generation calls to 3 and gates HyperFrames/FFmpeg render"
+      ]
+    },
+    {
+      "id": "banana3-3d-poster-stage-qa",
+      "prompt": "Check silhouette collision and font contrast before rendering a luxury portrait magazine cover.",
+      "expected_outcome": "Reviews Z-layer front/back placement and typography legibility prior to encoding 60fps MP4.",
+      "assertions": [
+        "checks subject silhouette Z-layer ordering and typography legibility",
+        "gates FFmpeg render execution with user confirmation"
+      ]
+    },
+    {
+      "id": "banana3-3d-poster-boundary-parallax",
+      "prompt": "Animate a fantasy landscape illustration into a 2.5D depth parallax reel without commercial typography.",
+      "expected_outcome": "Routes scenic 2.5D parallax depth reels without spatial typography to banana3-25d-parallax.",
+      "assertions": [
+        "routes non-typography 2.5D parallax reels to banana3-25d-parallax",
+        "preserves banana3-3d-poster scope"
+      ]
+    }
+  ]
+}

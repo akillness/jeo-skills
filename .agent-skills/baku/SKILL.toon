@@ -1,0 +1,15 @@
+N:baku
+D:Operate anomalyco/baku (GPL-3.0-or-later), an agent-first headless Blender 5.3 warm daemon, ba CLI, and MCP server exposing the bpy API in confined JavaScript (Psychoscript) with exact rollback and snapshots on macOS App
+G:baku creative-media design psychoscript headless-blender blender-mcp 3d-daemon rollback-snapshots rust
+U[2]:
+  Operate anomalyco/baku (GPL-3.0-or-later), an agent-first headless Blender 5.3 warm daemon, ba CLI, and MCP se
+  License & Boundary: GPL-3.0-or-later (libbaku.so links in-process against Blender 5.3); keep zero upstream cod
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Check ba CLI availability; OS/arch (darwin-arm64 / linux-x64); and GPL-3.0-or-later isolation before installin
+  3,In restricted sandboxes where ~/.baku is read-only; set BAKU_RUNTIME_DIR=/tmp/baku when invoking ba
+  4,Author scene mutations in confined Psychoscript (anomalyco/psychoscript) and use Baku snapshots for determinis
+  5,Verify downloaded release archives against SHA256SUMS and .sig/.sshsig signatures before execution
+  6,Gate curl -fsSL https://anoma.ly/release/baku/cli/stable/install | sh; warm daemon startup; MCP registration; 
+R[1]:
+  Pinned upstream commit d067d1429c4ec4672171aa7a386afae710a8c881

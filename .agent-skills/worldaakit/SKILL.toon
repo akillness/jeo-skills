@@ -1,0 +1,15 @@
+N:worldaakit
+D:Operate MassLab-SII/WorldAAKit, the Apache-2.0 unified evaluation toolkit implementing WorldAA (arXiv:2612.13258) for world models across 4 task categories (T1-T4), 8 capability dimensions (C1-C8), and 5 model tracks spa
+G:worldaakit research benchmarking worldaa world-models benchmark video-generation embodied-ai evaluation
+U[2]:
+  Operate MassLab-SII/WorldAAKit, the Apache-2.0 unified evaluation toolkit implementing WorldAA (arXiv:2612.132
+  Boundary: Gate Python environment/dependency installs (pyproject.toml), multi-GB benchmark dataset or model ch
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Inspect pyproject.toml; docs/; environments/; worldaakit_data/; and worldaakit_models/ before installing packa
+  3,Map your candidate model to the appropriate WorldAA task category (T1–T4); capability dimension (C1–C8); and t
+  4,Verify CUDA/GPU VRAM; simulation environment deps; and THIRD-PARTY-NOTICES.md before executing evaluation scri
+  5,Keep benchmark credentials in .env (never committed) per .env.example and log reproducible evaluation seeds
+  6,Gate pip install; benchmark dataset/weight pulls; long GPU runs; and external judge API calls with explicit us
+R[1]:
+  Pinned upstream commit 10a3b5f45d8fcc955a9add8e0132e6e624a69048

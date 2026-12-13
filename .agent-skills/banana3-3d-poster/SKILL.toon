@@ -1,0 +1,15 @@
+N:banana3-3d-poster
+D:Operate maobao-ai/banana3-3d-poster, the MIT workflow turning one flat portrait or product photo into a 60fps commercial 3D spatial typography motion poster via Nano Banana 3 native RGBA layer decomposition (max 3 concur
+G:banana3-3d-poster creative-media motion nano-banana-3 3d-poster spatial-typography hyperframes rgba-layers motion-ad
+U[2]:
+  Operate maobao-ai/banana3-3d-poster, the MIT workflow turning one flat portrait or product photo into a 60fps 
+  Boundary: Gate Nano Banana 3 RGBA generation batches (max 3 concurrent), pip install, font/asset downloads, an
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Inspect Python (requirements.txt); ffmpeg; and commercial font/HyperFrames prerequisites before running script
+  3,Analyze subject silhouette and selling-point 5-dimension copy & art direction (content; font selection; silhou
+  4,Decompose depth plates via Nano Banana 3 in batches capped at <= 3 concurrent calls while preserving zero face
+  5,Configure front/mid/back Z-layers (text-behind-subject and multi-plate camera parallax) across widescreen/vert
+  6,Gate Nano Banana 3 image-generation batches; pip install; and 60fps HyperFrames/FFmpeg MP4 renders with explic
+R[1]:
+  Pinned upstream commit 1985cb27f5a306351f27be22b8b3b25a1000e083

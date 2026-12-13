@@ -2265,3 +2265,22 @@ python3 "$SKILLS_ROOT/strata/scripts/preflight.py" --json
 
 - Installing `strata` copies only `SKILL.md`, `SKILL.toon`, `references/upstream.md`, `references/source.json`, `evals/evals.json`, and the offline `scripts/preflight.py` checker — release installers, engine packages and multi-GB model packs remain on demand.
 - Keep the server local-only (API key beyond localhost), prefer ISTA-DASLab then Unsloth then Gyro only when a pack fits the hardware, and gate installer execution, model/engine downloads, driver changes and `strata connect` client config edits with explicit user confirmation.
+
+### Trending AI Agents & 3D Operators (On-Demand, 6 Curated Repositories)
+
+The `trending-ai-agents-and-3d-operators` bundle adds 6 source-pinned operator skills (preserving existing [`all-uncensored-ai`](../.agent-skills/all-uncensored-ai/SKILL.md) at `0d7c7959` and explicitly excluding `LightningTruss/Uncensored-AI-Generation`, `AbjurerGlide/canva-AI-2026-for-windows`, and `51bodila/jailbreak-ai`) — [`awesome-chatgpt-trading`](../.agent-skills/awesome-chatgpt-trading/SKILL.md) (`51bodila/awesome-chatgpt-trading`, `MIT AND CC-BY-4.0`), [`ai-api-gateway-rankings`](../.agent-skills/ai-api-gateway-rankings/SKILL.md) (`lmdk321321/AI-API-Gateway-Rankings`, `NOASSERTION`), [`baku`](../.agent-skills/baku/SKILL.md) (`anomalyco/baku`, `GPL-3.0-or-later`), [`worldaakit`](../.agent-skills/worldaakit/SKILL.md) (`MassLab-SII/WorldAAKit`, `Apache-2.0`), [`banana3-3d-poster`](../.agent-skills/banana3-3d-poster/SKILL.md) (`maobao-ai/banana3-3d-poster`, `MIT`), and [`mirabase`](../.agent-skills/mirabase/SKILL.md) (`mirabase/mirabase`, `Apache-2.0`):
+
+```bash
+python3 "$SKILLS_ROOT/jeo-skill/scripts/jeo-skill.py" install \
+  --bundle trending-ai-agents-and-3d-operators --global --dry-run
+
+python3 "$SKILLS_ROOT/awesome-chatgpt-trading/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/ai-api-gateway-rankings/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/baku/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/worldaakit/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/banana3-3d-poster/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/mirabase/scripts/preflight.py" --json
+```
+
+- Installing this bundle copies only `SKILL.md`, `SKILL.toon`, `references/upstream.md`, `references/source.json`, `evals/evals.json`, and the offline `scripts/preflight.py` checker — Alpaca brokerage adapters, Baku `ba` CLI/Blender daemon builds (`GPL-3.0-or-later`), WorldAA benchmark datasets, Nano Banana 3/HyperFrames/FFmpeg renders, and Mirabase Docker Compose/MCP/SDK stacks remain on demand.
+- Keep `MIT AND CC-BY-4.0` (`awesome-chatgpt-trading`), `NOASSERTION` (`ai-api-gateway-rankings`), and `GPL-3.0-or-later` (`baku`) unvendored; default to paper-trading/backtests, avoid routing secrets to unvetted third-party relays, set `BAKU_RUNTIME_DIR=/tmp/baku` in sandboxes, and gate installers, dataset/weight pulls, daemon/Docker launches, MCP writes, and live capital execution with explicit user confirmation.

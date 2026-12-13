@@ -1,0 +1,15 @@
+N:awesome-chatgpt-trading
+D:Operate 51bodila/awesome-chatgpt-trading (MIT code AND CC-BY-4.0 content), a two-path quant trading curriculum and AI trading agent team workflow (Vibe-Trading, TradingAgents, OpenAI Agents SDK, bull vs bear committee, 4
+G:awesome-chatgpt-trading ai-agents orchestration quant-trading trading-agents backtesting alpaca openai-agents-sdk paper-trading
+U[2]:
+  Operate 51bodila/awesome-chatgpt-trading (MIT code AND CC-BY-4.0 content), a two-path quant trading curriculum
+  Boundary: Enforce DISCLAIMER.md educational/paper-trading scope, keep MIT/CC-BY-4.0 separation unvendored, nev
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Read DISCLAIMER.md; LICENSE (MIT code / CC-BY-4.0 docs); and AGENTS.md before running strategy or desk workflo
+  3,Inspect foundations/; learn/; strategies/; backtesting/; and risk/ offline before configuring brokerage adapte
+  4,Default strictly to offline backtesting (backtesting/) or paper-trading simulation with explicit risk controls
+  5,Keep OpenAI/Alpaca/on-chain API keys in untracked environment variables; never echo credentials in logs or pro
+  6,Gate pip install; data downloads; .codex/.agents syncs; and any live capital/Alpaca trade execution with expli
+R[1]:
+  Pinned upstream commit 7e7beaeffc283f8b3f93e5bc888138cc217ea233

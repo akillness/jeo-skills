@@ -371,7 +371,7 @@ node ~/.agents/jev/jev-harness.mjs \
 
 ## 📚 스킬 목록
 
-> `.agent-skills/skills.json`에서 생성 · 573개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
+> `.agent-skills/skills.json`에서 생성 · 579개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
 
 ### 🌐 웹 (80개)
 
@@ -597,9 +597,9 @@ node ~/.agents/jev/jev-harness.mjs \
 
 </details>
 
-### 🎬 크리에이티브 미디어 (59개)
+### 🎬 크리에이티브 미디어 (61개)
 
-하위 분류: `image` (14), `video` (24), `motion` (4), `audio` (3), `presentation` (1), `diagram` (3), `design` (8), `capture` (0), `storytelling` (2)
+하위 분류: `image` (14), `video` (24), `motion` (5), `audio` (3), `presentation` (1), `diagram` (3), `design` (9), `capture` (0), `storytelling` (2)
 
 <details>
 <summary>스킬 보기</summary>
@@ -665,6 +665,8 @@ node ~/.agents/jev/jev-harness.mjs \
 | `banana3-25d-parallax` |
 | `ai-vision-lab` |
 | `unrender` |
+| `baku` |
+| `banana3-3d-poster` |
 
 </details>
 
@@ -735,9 +737,9 @@ node ~/.agents/jev/jev-harness.mjs \
 
 </details>
 
-### 🤖 AI 및 에이전트 (103개)
+### 🤖 AI 및 에이전트 (106개)
 
-하위 분류: `orchestration` (32), `agent-frameworks` (27), `skill-authoring` (6), `evaluation` (10), `memory` (9), `planning-review` (13), `discovery` (4), `prompting` (2)
+하위 분류: `orchestration` (33), `agent-frameworks` (27), `skill-authoring` (6), `evaluation` (10), `memory` (10), `planning-review` (13), `discovery` (5), `prompting` (2)
 
 <details>
 <summary>스킬 보기</summary>
@@ -847,6 +849,9 @@ node ~/.agents/jev/jev-harness.mjs \
 | `sleepytoken` |
 | `awesome-free-ai-apis` |
 | `vlx-decide` |
+| `awesome-chatgpt-trading` |
+| `ai-api-gateway-rankings` |
+| `mirabase` |
 
 </details>
 
@@ -897,9 +902,9 @@ node ~/.agents/jev/jev-harness.mjs \
 
 </details>
 
-### 🔭 연구 및 분석 (27개)
+### 🔭 연구 및 분석 (28개)
 
-하위 분류: `academic` (5), `web-research` (5), `data-analysis` (6), `experimentation` (5), `benchmarking` (2), `intelligence` (4)
+하위 분류: `academic` (5), `web-research` (5), `data-analysis` (6), `experimentation` (5), `benchmarking` (3), `intelligence` (4)
 
 <details>
 <summary>스킬 보기</summary>
@@ -933,6 +938,7 @@ node ~/.agents/jev/jev-harness.mjs \
 | `es-ine-mcp` |
 | `jastxmarket` |
 | `open-recursion` |
+| `worldaakit` |
 
 </details>
 
@@ -1104,6 +1110,12 @@ PYTHONDONTWRITEBYTECODE=1 python3 scripts/changelog.py check
 ---
 
 <!-- WHATS-NEW:START -->
+
+## 🆕 v2026-12-13 업데이트
+
+| 변경 사항 | 상세 내용 |
+|--------|---------|
+| **트렌딩 AI 에이전트·3D 오퍼레이터 번들 (`trending-ai-agents-and-3d-operators`, 총 579개 스킬)** | 기존 [`all-uncensored-ai`](.agent-skills/all-uncensored-ai/SKILL.md)(`51bodila/all-uncensored-ai` @ `0d7c7959`, MIT)는 유지하고 `LightningTruss/Uncensored-AI-Generation`, `AbjurerGlide/canva-AI-2026-for-windows`, `51bodila/jailbreak-ai`는 보안·정책 기준으로 제외한 뒤, 소스 고정 오퍼레이터 스킬 6종을 추가했습니다: [`awesome-chatgpt-trading`](.agent-skills/awesome-chatgpt-trading/SKILL.md)(`51bodila/awesome-chatgpt-trading`, `MIT AND CC-BY-4.0` — 퀀트 학습·TradingAgents/Alpaca 페이퍼 트레이딩), [`ai-api-gateway-rankings`](.agent-skills/ai-api-gateway-rankings/SKILL.md)(`lmdk321321/AI-API-Gateway-Rankings`, `NOASSERTION` — 전 세계 AI API 릴레이 84개·6단계 가격 비교), [`baku`](.agent-skills/baku/SKILL.md)(`anomalyco/baku`, `GPL-3.0-or-later` 무벤더링 — 헤드리스 Blender 5.3 Psychoscript 데몬·`ba` CLI/MCP), [`worldaakit`](.agent-skills/worldaakit/SKILL.md)(`MassLab-SII/WorldAAKit`, Apache-2.0 — WorldAA T1–T4 / C1–C8 월드 모델 통합 평가 툴킷), [`banana3-3d-poster`](.agent-skills/banana3-3d-poster/SKILL.md)(`maobao-ai/banana3-3d-poster`, MIT — Nano Banana 3 RGBA 분할 + HyperFrames 60fps 3D 공간 타이포그래피 포스터), [`mirabase`](.agent-skills/mirabase/SKILL.md)(`mirabase/mirabase`, Apache-2.0 — 인간·AI 에이전트 공유 파일·메모리 Agentic Dropbox/MCP). 각 스킬은 `<=1536B` 정규 `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, 오프라인 `scripts/preflight.py`, 동기화 문서, 회귀 테스트 `scripts/test_trending_ai_agents_and_3d_operators.py`를 포함합니다. |
 
 ## 🆕 v2026-12-11 업데이트
 

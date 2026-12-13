@@ -1,0 +1,15 @@
+N:ai-api-gateway-rankings
+D:Navigate lmdk321321/AI-API-Gateway-Rankings, a reference index comparing 84 AI API gateways and relays worldwide across 6 value tiers with USD/1M token pricing tables, METHODOLOGY.md, data/, and index.html. Use when comp
+G:ai-api-gateway-rankings ai-agents discovery api-gateway llm-pricing api-relay cost-comparison openai-proxy claude-relay
+U[2]:
+  Navigate lmdk321321/AI-API-Gateway-Rankings, a reference index comparing 84 AI API gateways and relays worldwi
+  License & Trust Boundary: Upstream has no SPDX LICENSE (NOASSERTION); keep zero upstream data vendored, warn a
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Inspect METHODOLOGY.md; README.md; and data/ offline to understand how the 6 tiers and USD/1M token rates are 
+  3,Cross-check security; privacy; and ToS risks before trusting any third-party relay with sensitive prompts; cod
+  4,Route zero-cost official provider lookups to awesome-free-ai-apis and self-hosted gateway routing to amrouter 
+  5,Verify current live pricing on the provider's official endpoint since static Markdown/HTML rankings lag price 
+  6,Gate external relay signups; billing actions; and host base-URL edits (OPENAI_BASE_URL / ANTHROPIC_BASE_URL) w
+R[1]:
+  Pinned upstream commit 717b8ac07755a51dad290ba0da94e99db5f73aa2

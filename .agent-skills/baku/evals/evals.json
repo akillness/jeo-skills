@@ -1,0 +1,32 @@
+{
+  "skill_name": "baku",
+  "evals": [
+    {
+      "id": "baku-headless-sandbox",
+      "prompt": "Run headless Blender scene snapshots with anomalyco/baku inside a sandboxed environment.",
+      "expected_outcome": "Runs preflight, configures BAKU_RUNTIME_DIR=/tmp/baku cleanly, uses Psychoscript snapshots, and gates daemon launch.",
+      "assertions": [
+        "runs offline preflight scripts/preflight.py --json first",
+        "uses BAKU_RUNTIME_DIR for sandboxed ba runs and gates daemon/install"
+      ]
+    },
+    {
+      "id": "baku-install-verify",
+      "prompt": "Install Baku v0.5.1 and register its MCP server on Apple Silicon macOS.",
+      "expected_outcome": "Checks release checksums/signatures (SHA256SUMS/.sshsig), notes GPL-3.0-or-later, and gates curl|sh + MCP config writes.",
+      "assertions": [
+        "verifies release checksums/signatures before install",
+        "gates curl installer and MCP registration with user confirmation"
+      ]
+    },
+    {
+      "id": "baku-boundary-unrender",
+      "prompt": "Convert a kitchen photograph into pure procedural Blender Python bpy code and render in Cycles.",
+      "expected_outcome": "Routes photo-to-bpy Cycles reconstruction to unrender or GUI MCP edits to rust-blender-mcp.",
+      "assertions": [
+        "routes photo-to-bpy Cycles workflows to unrender",
+        "keeps baku scoped to headless Psychoscript daemon control"
+      ]
+    }
+  ]
+}

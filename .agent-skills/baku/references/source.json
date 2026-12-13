@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "skill": "baku",
+  "repository": "anomalyco/baku",
+  "commit": "d067d1429c4ec4672171aa7a386afae710a8c881",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "e494780c72e0d8f9233906183a1a80fec4ebc83ebb0619b24a8557dee39e30db",
+      "size": 4429,
+      "url": "https://github.com/anomalyco/baku/blob/d067d1429c4ec4672171aa7a386afae710a8c881/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "11430d7f7d61f53e1b9a67ffe19ac006f07e95ffe7ea5853138809eb38a5d3ea",
+      "size": 920,
+      "url": "https://github.com/anomalyco/baku/blob/d067d1429c4ec4672171aa7a386afae710a8c881/LICENSE"
+    },
+    {
+      "path": "Cargo.toml",
+      "sha256": "a3437af513ef4c26b27b47e95ae3fe0c2f79275cf28649aaca765633c2776536",
+      "size": 711,
+      "url": "https://github.com/anomalyco/baku/blob/d067d1429c4ec4672171aa7a386afae710a8c881/Cargo.toml"
+    }
+  ],
+  "tools": [
+    {
+      "name": "ba"
+    },
+    {
+      "name": "curl"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

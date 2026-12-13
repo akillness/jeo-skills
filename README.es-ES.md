@@ -369,7 +369,7 @@ Consulta la [guía de instalación](setup-all-skills-prompt.md#jev-control-plane
 
 ## 📚 Lista de Habilidades
 
-> Generado desde `.agent-skills/skills.json` · 573 habilidades · despliega una categoría para ver sus habilidades.
+> Generado desde `.agent-skills/skills.json` · 579 habilidades · despliega una categoría para ver sus habilidades.
 
 ### 🌐 Web (80)
 
@@ -595,9 +595,9 @@ Subcategorías: `client` (13), `web` (7), `server` (1), `design-ui` (8), `audio`
 
 </details>
 
-### 🎬 Medios Creativos (59)
+### 🎬 Medios Creativos (61)
 
-Subcategorías: `image` (14), `video` (24), `motion` (4), `audio` (3), `presentation` (1), `diagram` (3), `design` (8), `capture` (0), `storytelling` (2)
+Subcategorías: `image` (14), `video` (24), `motion` (5), `audio` (3), `presentation` (1), `diagram` (3), `design` (9), `capture` (0), `storytelling` (2)
 
 <details>
 <summary>Ver habilidades</summary>
@@ -663,6 +663,8 @@ Subcategorías: `image` (14), `video` (24), `motion` (4), `audio` (3), `presenta
 | `banana3-25d-parallax` |
 | `ai-vision-lab` |
 | `unrender` |
+| `baku` |
+| `banana3-3d-poster` |
 
 </details>
 
@@ -733,9 +735,9 @@ Subcategorías: `developer-cli` (13), `ai-cli` (24), `media-cli` (1), `automatio
 
 </details>
 
-### 🤖 IA y Agentes (103)
+### 🤖 IA y Agentes (106)
 
-Subcategorías: `orchestration` (32), `agent-frameworks` (27), `skill-authoring` (6), `evaluation` (10), `memory` (9), `planning-review` (13), `discovery` (4), `prompting` (2)
+Subcategorías: `orchestration` (33), `agent-frameworks` (27), `skill-authoring` (6), `evaluation` (10), `memory` (10), `planning-review` (13), `discovery` (5), `prompting` (2)
 
 <details>
 <summary>Ver habilidades</summary>
@@ -845,6 +847,9 @@ Subcategorías: `orchestration` (32), `agent-frameworks` (27), `skill-authoring`
 | `sleepytoken` |
 | `awesome-free-ai-apis` |
 | `vlx-decide` |
+| `awesome-chatgpt-trading` |
+| `ai-api-gateway-rankings` |
+| `mirabase` |
 
 </details>
 
@@ -895,9 +900,9 @@ Subcategorías: `code-quality` (15), `testing` (6), `architecture` (8), `documen
 
 </details>
 
-### 🔭 Investigación y Análisis (27)
+### 🔭 Investigación y Análisis (28)
 
-Subcategorías: `academic` (5), `web-research` (5), `data-analysis` (6), `experimentation` (5), `benchmarking` (2), `intelligence` (4)
+Subcategorías: `academic` (5), `web-research` (5), `data-analysis` (6), `experimentation` (5), `benchmarking` (3), `intelligence` (4)
 
 <details>
 <summary>Ver habilidades</summary>
@@ -931,6 +936,7 @@ Subcategorías: `academic` (5), `web-research` (5), `data-analysis` (6), `experi
 | `es-ine-mcp` |
 | `jastxmarket` |
 | `open-recursion` |
+| `worldaakit` |
 
 </details>
 

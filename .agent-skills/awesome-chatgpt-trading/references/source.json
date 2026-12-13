@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "skill": "awesome-chatgpt-trading",
+  "repository": "51bodila/awesome-chatgpt-trading",
+  "commit": "7e7beaeffc283f8b3f93e5bc888138cc217ea233",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "799a826a4205ccafcc18adc50454935d534bdc33f09842512be7f0f1c7f282f0",
+      "size": 16078,
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "513ed1bf55fefa582e687633589ceea9d5fd15601bd76425f65c39e6e4ee489e",
+      "size": 2118,
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/LICENSE"
+    },
+    {
+      "path": "DISCLAIMER.md",
+      "sha256": "214fc2ab232a6f5ef7a68c862d31dc3e32afa10ca03d60013f537facafc83bb3",
+      "size": 1929,
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/DISCLAIMER.md"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "dcd2b5d8e067443887f8c2b0236f56ec135dfbc5347fd0880073c0caa2c332b8",
+      "size": 6044,
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/AGENTS.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

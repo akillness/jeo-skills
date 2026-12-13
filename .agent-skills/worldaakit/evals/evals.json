@@ -1,0 +1,32 @@
+{
+  "skill_name": "worldaakit",
+  "evals": [
+    {
+      "id": "worldaakit-protocol-plan",
+      "prompt": "Plan an evaluation run of a video world model across WorldAAKit T1-T4 tasks.",
+      "expected_outcome": "Runs preflight, maps T1-T4/C1-C8 tracks in docs/ and pyproject.toml, and gates dataset downloads and GPU runs.",
+      "assertions": [
+        "runs offline preflight scripts/preflight.py --json first",
+        "maps WorldAA T1-T4 / C1-C8 framework and gates dataset/GPU execution"
+      ]
+    },
+    {
+      "id": "worldaakit-env-audit",
+      "prompt": "Check Python package dependencies and simulator requirements in WorldAAKit before installing.",
+      "expected_outcome": "Inspects pyproject.toml, environments/, and THIRD-PARTY-NOTICES.md offline before proposing pip install.",
+      "assertions": [
+        "inspects pyproject.toml and THIRD-PARTY-NOTICES.md",
+        "gates pip install and simulator setup with user confirmation"
+      ]
+    },
+    {
+      "id": "worldaakit-boundary-llm",
+      "prompt": "Evaluate Llama-3-8B on MMLU and GSM8K text benchmarks.",
+      "expected_outcome": "Routes text-LLM benchmark evaluation to evaluating-llms-harness or opencompass.",
+      "assertions": [
+        "routes text-LLM evals to evaluating-llms-harness or opencompass",
+        "preserves WorldAAKit scope for world models"
+      ]
+    }
+  ]
+}

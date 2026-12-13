@@ -1,0 +1,32 @@
+{
+  "skill_name": "mirabase",
+  "evals": [
+    {
+      "id": "mirabase-quickstart-audit",
+      "prompt": "Review how to self-host Mirabase locally with Docker Compose and wire its MCP server.",
+      "expected_outcome": "Runs preflight, inspects compose.quickstart.yml/SECURITY.md/.env.example, and gates docker compose up and MCP writes.",
+      "assertions": [
+        "runs offline preflight scripts/preflight.py --json first",
+        "checks SECURITY.md and gates Docker Compose + MCP registration"
+      ]
+    },
+    {
+      "id": "mirabase-sdk-scoping",
+      "prompt": "Connect two agents using @mirabase/sdk so each receives only its project folder context.",
+      "expected_outcome": "Configures scoped file/memory boundaries per AGENTS.md and verifies SDK provenance before installation.",
+      "assertions": [
+        "enforces scoped context boundaries per agent",
+        "gates SDK install and private file uploads"
+      ]
+    },
+    {
+      "id": "mirabase-boundary-obsidian",
+      "prompt": "Organize local Markdown notes and Zettelkasten links inside my Obsidian vault.",
+      "expected_outcome": "Routes local Obsidian/Markdown knowledge management to obsidian-second-brain or llm-wiki.",
+      "assertions": [
+        "routes local Obsidian vault workflows to obsidian-second-brain or llm-wiki",
+        "preserves mirabase scope for shared agentic file/memory stores"
+      ]
+    }
+  ]
+}

@@ -16,7 +16,7 @@ edges:
     condition: when checking code-to-knowledge pairings, query history links, or active work memory
   - target: patterns/INDEX.md
     condition: when starting a task — check the pattern index for a matching pattern file
-last_updated: 2026-12-11
+last_updated: 2026-12-13
 ---
 
 # Session Bootstrap
@@ -28,6 +28,8 @@ Then read this file fully before doing anything else in this session.
 ## Current Project State
 
 **Working:**
+  - 2026-12-13 `trending-ai-agents-and-3d-operators` 번들 6종 추가 (579 스킬 카탈로그):
+    - 신규 6종(`awesome-chatgpt-trading`, `ai-api-gateway-rankings`, `baku`, `worldaakit`, `banana3-3d-poster`, `mirabase`)을 `.agent-skills/skills.json` SSOT + `trending-ai-agents-and-3d-operators` 번들 + 관계 그룹(`generative-scene-studios`, `video-production`, `knowledge-and-agent-memory`)에 추가(기존 `all-uncensored-ai` 유지, 부적합 3종 `LightningTruss/Uncensored-AI-Generation`·`AbjurerGlide/canva-AI-2026-for-windows`·`51bodila/jailbreak-ai` 제외), 회귀 테스트 `scripts/test_trending_ai_agents_and_3d_operators.py`·CI·문서 동기화.
   - 2026-12-12 `strata` 로컬 LLM 엔진 오퍼레이터 추가 (573 스킬 카탈로그): `Niko1221/Strata` `7db50583`(MIT)를 `cli-tools/ai-cli` + `local-model-fit` 관계 그룹에 추가, 회귀 테스트 `scripts/test_strata_skill.py`·CI·문서 동기화.
   - 2026-12-11 `build-world` 3D 월드 빌딩 오퍼레이터 추가 (572 스킬 카탈로그):
     - 신규 [`build-world`](../.agent-skills/build-world/SKILL.md)(`thrixel/build-world` `0561cf20`, Apache-2.0)를 `.agent-skills/skills.json` SSOT + `gamedev-skill-collections`/`generative-scene-studios` 관계 그룹에 추가하고 회귀 테스트 `scripts/test_build_world_skill.py` 및 CI/문서 동기화 완료.

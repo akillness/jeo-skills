@@ -1,0 +1,15 @@
+N:mirabase
+D:Operate mirabase/mirabase, the Apache-2.0 Agentic Dropbox platform ('Files in, memory out') where people and AI agents share files, knowledge, and scoped memory via @mirabase/sdk, Python wheels, Go/multi-arch binaries, M
+G:mirabase ai-agents memory agentic-dropbox shared-memory mcp knowledge-base context-engine files-to-memory
+U[2]:
+  Operate mirabase/mirabase, the Apache-2.0 Agentic Dropbox platform ('Files in, memory out') where people and A
+  Boundary: Review SECURITY.md access controls first, verify release SHA256SUMS, and gate Docker Compose stack l
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Read SECURITY.md; AGENTS.md; .env.example; and architecture.modules.json before configuring workspaces or agen
+  3,Inspect compose.quickstart.yml vs compose.gpu.yml and local Docker/Node/Python prerequisites
+  4,Configure least-privilege workspace/context scopes so each agent receives only authorized files and memory
+  5,*Verify release binary/SDK artifacts against mirabase__SHA256SUMS or npm/PyPI provenance before installing**
+  6,Gate docker compose up; @mirabase/sdk / pip installs; MCP server registration; and sensitive file ingestion wi
+R[1]:
+  Pinned upstream commit a51800d11944ee7afeca0238a9fc394b196a8b82

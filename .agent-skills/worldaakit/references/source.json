@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "skill": "worldaakit",
+  "repository": "MassLab-SII/WorldAAKit",
+  "commit": "10a3b5f45d8fcc955a9add8e0132e6e624a69048",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "25d21dc306e5ffacf06f45f074aade35eed69a0bd5a7e3bef6623438490c20a9",
+      "size": 15618,
+      "url": "https://github.com/MassLab-SII/WorldAAKit/blob/10a3b5f45d8fcc955a9add8e0132e6e624a69048/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "size": 11357,
+      "url": "https://github.com/MassLab-SII/WorldAAKit/blob/10a3b5f45d8fcc955a9add8e0132e6e624a69048/LICENSE"
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "e9a569560b8976e1a105ebd43bbd9f74b1ca15adc267fee0be2d85d05c245375",
+      "size": 3407,
+      "url": "https://github.com/MassLab-SII/WorldAAKit/blob/10a3b5f45d8fcc955a9add8e0132e6e624a69048/pyproject.toml"
+    },
+    {
+      "path": "THIRD-PARTY-NOTICES.md",
+      "sha256": "576e549e4a2b74275100f87ca20a0c1600a9b2d8cae33e558c11a2df6589c9b7",
+      "size": 11622,
+      "url": "https://github.com/MassLab-SII/WorldAAKit/blob/10a3b5f45d8fcc955a9add8e0132e6e624a69048/THIRD-PARTY-NOTICES.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

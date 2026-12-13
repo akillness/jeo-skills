@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "skill": "mirabase",
+  "repository": "mirabase/mirabase",
+  "commit": "a51800d11944ee7afeca0238a9fc394b196a8b82",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "668e6724adfbad115d571fceebb1a4349661b5588b525283f9c6a623edc39ccd",
+      "size": 57379,
+      "url": "https://github.com/mirabase/mirabase/blob/a51800d11944ee7afeca0238a9fc394b196a8b82/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "7382b1cf711e7a7c7af9816e0e07b49b91e7149b7c6d347225f98800fcb1f1c2",
+      "size": 11356,
+      "url": "https://github.com/mirabase/mirabase/blob/a51800d11944ee7afeca0238a9fc394b196a8b82/LICENSE"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "3892ac6e6260b6097596c25636ccdb4073eaed9ff68a9f91220f7b83e2514621",
+      "size": 27094,
+      "url": "https://github.com/mirabase/mirabase/blob/a51800d11944ee7afeca0238a9fc394b196a8b82/AGENTS.md"
+    },
+    {
+      "path": "SECURITY.md",
+      "sha256": "2ff183b9c737850ae766a0f3572cdd3323065f83b1288a7d5458726c40951e9c",
+      "size": 5535,
+      "url": "https://github.com/mirabase/mirabase/blob/a51800d11944ee7afeca0238a9fc394b196a8b82/SECURITY.md"
+    },
+    {
+      "path": "architecture.modules.json",
+      "sha256": "6156d6896c71655665ed5fb3aec9b1b4761a326f3642869618112a56f7ba8fac",
+      "size": 4996,
+      "url": "https://github.com/mirabase/mirabase/blob/a51800d11944ee7afeca0238a9fc394b196a8b82/architecture.modules.json"
+    }
+  ],
+  "tools": [
+    {
+      "name": "node"
+    },
+    {
+      "name": "python3"
+    },
+    {
+      "name": "docker"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}
