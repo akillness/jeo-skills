@@ -109,7 +109,7 @@ The `aidlc-workflows` guide is original operator documentation. It bundles no up
 | `thedotmack-mem` | [thedotmack/claude-mem @ 9b3b78d (v17.0.0)](https://github.com/thedotmack/claude-mem/tree/9b3b78dfa53f80e7c9c447b9269ceda255ee99d9) | Apache-2.0 |
 | `beads` | [gastownhall/beads @ 7862410](https://github.com/gastownhall/beads/tree/78624109904655d7a4609f27d34eb0982cd8963f) | MIT |
 | `serena` | [oraios/serena @ 23c06ff](https://github.com/oraios/serena/tree/23c06ff715409b2e9dc9be7ca26b7b2fbf356b7c) | MIT (`src/solidlsp`) AND GPL-3.0-or-later (`src/serena`) |
-| `chrome-devtools-mcp` | [ChromeDevTools/chrome-devtools-mcp @ faa6c87 (v0.21.0)](https://github.com/ChromeDevTools/chrome-devtools-mcp/tree/faa6c871208279c485a1fd926f92f5363435af4a) | Apache-2.0 |
+| `chrome-devtools-mcp` | [ChromeDevTools/chrome-devtools-mcp @ 57eb74e (v1.16.0)](https://github.com/ChromeDevTools/chrome-devtools-mcp/tree/57eb74e3c917bbd9965a556230a962f35d92e49a) | BSD-3-Clause |
 | `superpowers` | [obra/superpowers @ 22f0b46 (v5.0.7)](https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7) | MIT |
 | `gstack` | [garrytan/gstack @ 0febbce](https://github.com/garrytan/gstack/tree/0febbce1e4382b140a930f6a17c53234de2b05e7) | MIT |
 | `official-agent-skills` | [anthropics/skills @ e4bb5d9](https://github.com/anthropics/skills/tree/e4bb5d960d878493121417d9d88adfb2f4722854) | Apache-2.0 (`LICENSE.txt` per skill; see `THIRD_PARTY_NOTICES.md`) |

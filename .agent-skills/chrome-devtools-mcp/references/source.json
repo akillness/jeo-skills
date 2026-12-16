@@ -2,37 +2,55 @@
   "schema_version": 1,
   "skill": "chrome-devtools-mcp",
   "repository": "ChromeDevTools/chrome-devtools-mcp",
-  "commit": "faa6c871208279c485a1fd926f92f5363435af4a",
+  "commit": "57eb74e3c917bbd9965a556230a962f35d92e49a",
   "files": [
     {
       "path": "README.md",
-      "sha256": "58254ecb025ed2c83d161887ade1c53b4912393a588762c0229de1408784c656",
-      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/faa6c871208279c485a1fd926f92f5363435af4a/README.md"
+      "sha256": "aff576ced5b626e0521e02ec906095e36ac23600920b43ff39fa8cffa6d274d7",
+      "size": 10537,
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/57eb74e3c917bbd9965a556230a962f35d92e49a/README.md"
     },
     {
       "path": "package.json",
-      "sha256": "c109aea71a95d51dc39460b1b0f86c2e9b3c2db62fa123bc3d13258cfe7072f3",
-      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/faa6c871208279c485a1fd926f92f5363435af4a/package.json"
+      "sha256": "a3ac8186f7dc688666a8aa1fae4564b547512145eb5a4f42c17a4572cf9c350d",
+      "size": 3890,
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/57eb74e3c917bbd9965a556230a962f35d92e49a/package.json"
     },
     {
       "path": "docs/cli.md",
-      "sha256": "c74b608139b86a21ebaff7921553b4a4a967d13379da1ef73f1dfd4a80501ade",
-      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/faa6c871208279c485a1fd926f92f5363435af4a/docs/cli.md"
+      "sha256": "777ef596fd6ad7615aa6705d0921a72da832e63963d2dd95fc2f466be7cff9e7",
+      "size": 7588,
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/57eb74e3c917bbd9965a556230a962f35d92e49a/docs/cli.md"
     },
     {
       "path": "docs/configuration.md",
-      "sha256": "64b5b5fe522fd5d754fd53729eeb1023ff3dbe216d72c1841bf774ddfe3ce289",
-      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/faa6c871208279c485a1fd926f92f5363435af4a/docs/configuration.md"
+      "sha256": "728d888a587114a617bb335c9ac418fd26d6e2086c8adca221adf6aac44b0717",
+      "size": 19671,
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/57eb74e3c917bbd9965a556230a962f35d92e49a/docs/configuration.md"
     },
     {
       "path": "docs/tool-reference.md",
-      "sha256": "9b0a04467a19809394f1f8e4b17974f7836e2514aa924d560a29e7751ddfd295",
-      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/faa6c871208279c485a1fd926f92f5363435af4a/docs/tool-reference.md"
+      "sha256": "60ecf31f4f06f544e8ec99889b0f69c9b4cd2bc6403c116b493fc2d105d1a6ff",
+      "size": 57720,
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/57eb74e3c917bbd9965a556230a962f35d92e49a/docs/tool-reference.md"
+    },
+    {
+      "path": "docs/slim-tool-reference.md",
+      "sha256": "5660992016937677fee558ee5e9b0413132b542e7f6935bb305e521d4f18fe6b",
+      "size": 926,
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/57eb74e3c917bbd9965a556230a962f35d92e49a/docs/slim-tool-reference.md"
+    },
+    {
+      "path": "docs/debugging-android.md",
+      "sha256": "656563f9713c5e146806021595ac605d944405f95ea2ef22b6af979a5d132509",
+      "size": 1318,
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/57eb74e3c917bbd9965a556230a962f35d92e49a/docs/debugging-android.md"
     },
     {
       "path": "LICENSE",
-      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/faa6c871208279c485a1fd926f92f5363435af4a/LICENSE"
+      "sha256": "3db25b4895d2b28abf2f32d2bdc20575ba122c8908a2c5aba786a94ffc6e7ab5",
+      "size": 1537,
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/57eb74e3c917bbd9965a556230a962f35d92e49a/LICENSE"
     }
   ],
   "tools": [

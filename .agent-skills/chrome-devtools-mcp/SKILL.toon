@@ -1,6 +1,17 @@
 N:chrome-devtools-mcp
-D:Operate ChromeDevTools/chrome-devtools-mcp MCP server and standalone CLI for live Chrome DOM, console, network, Lighthouse, and performance traces.
-G:web testing mcp chrome-devtools-mcp cdp
-U[5]:mcp-setup,cli-automation,perf-trace-audit,privacy-isolation,failure-triage
-S[4]:scripts/preflight.py,references/source.json,references/upstream.md,evals/evals.json
-R[4]:aside-browser,playwright-cli,browser-harness,lightpanda
+D:Operate ChromeDevTools/chrome-devtools-mcp (v1.16.0, BSD-3-Clause), the official Chrome DevTools MCP server, standalone chrome-devtools CLI, multi-client plugin, and 8 bundled debugging skills (chrome-devtools, chrome-de
+G:chrome-devtools-mcp web testing chrome-devtools cdp mcp performance-trace lighthouse debugging
+U[5]:
+  Wiring npx -y chrome-devtools-mcp@latest into an agent host (Antigravity, Claude Code, Codex, Cursor, VS Code/
+  Running standalone chrome-devtools CLI sessions (chrome-devtools navigate_page, take_screenshot, stop) without
+  Installing or updating the 8 official upstream skills (chrome-devtools, chrome-devtools-cli, a11y-debugging, c
+  Capturing live Chrome console logs, network waterfalls, accessibility snapshots (take_snapshot), cookie/auth d
+  Routing out: follow local browser priority (aside-browser first on macOS, then moli, browser-use, browser-harn
+S[5]{n,action}:
+  1,Run offline preflight first to inspect node; npx; and installed Chrome DevTools binaries
+  2,Choose MCP server; standalone CLI; or official plugin mode deliberately
+  3,MCP server: npx -y chrome-devtools-mcp@latest (use --slim per docs/slim-tool-reference.md for a minimal tool s
+  4,Standalone CLI: install globally (npm i chrome-devtools-mcp@latest -g with user confirmation) and run chrome-d
+  5,Official plugin & 8 bundled skills: use host-native plugin install (ChromeDevTools/chrome-devtools-mcp) or kee
+R[1]:
+  Pinned upstream commit 57eb74e3c917bbd9965a556230a962f35d92e49a
