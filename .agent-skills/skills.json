@@ -14433,7 +14433,7 @@
     },
     {
       "name": "llmfit",
-      "description": "Operate AlexsJones/llmfit to inspect detected hardware, rank model fit, estimate plans and storage, run the local REST API, and separate formula-based estimates from measured inference. Use when a user asks what LLMs fit a machine, how much RAM/VRAM a model needs, which runtime is plausible, or whether a result is measured versus estimated. Do not use this skill to install binaries, pull models, benchmark a provider, or submit community results without explicit approval.",
+      "description": "Operate AlexsJones/llmfit (v1.1.26, MIT) to inspect detected hardware, rank model fit, estimate single-node plans and storage, plan multi-node GPU cluster placement (Kubernetes/Ray/cluster.toml for vLLM), run the local REST API or web dashboard, and separate formula-based estimates from measured benchmarks. Use when a user asks what LLMs fit a machine or GPU cluster, how much RAM/VRAM a model needs, which runtime is plausible, or whether a result is measured versus estimated. Do not use this skill to install binaries, pull models, benchmark a provider, or submit community results without explicit approval.",
       "category": "cli-tools",
       "subcategory": "ai-cli",
       "interface": "cli",

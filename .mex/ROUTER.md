@@ -16,7 +16,7 @@ edges:
     condition: when checking code-to-knowledge pairings, query history links, or active work memory
   - target: patterns/INDEX.md
     condition: when starting a task — check the pattern index for a matching pattern file
-last_updated: 2026-12-16
+last_updated: 2026-12-17
 ---
 
 # Session Bootstrap
@@ -28,6 +28,7 @@ Then read this file fully before doing anything else in this session.
 ## Current Project State
 
 **Working:**
+  - 2026-12-17 `llmfit` 스킬 `v1.1.26` 갱신 (`AlexsJones/llmfit` `acf19986`, MIT, 멀티노드 GPU 클러스터 계획·`docs/cluster.md`·`llmfit-web`/`llmfit-desktop`/`llmfit-python`·커뮤니티 벤치마크 반영).
   - 2026-12-16 `chrome-devtools-mcp` 스킬 `v1.16.0` 갱신 (`ChromeDevTools/chrome-devtools-mcp` `57eb74e3`, `BSD-3-Clause`, 공식 8개 번들 스킬·멀티 클라이언트 플러그인·Android 디버깅·8개 파일 SHA-256 반영).
   - 2026-12-16 `local-coding-and-video-previs-operators` 번들 3종 추가 (582 스킬 카탈로그):
     - 신규 3종(`awesome-free-fable`, `awesome-muse-prompts`, `cpp-motion-guide`)을 `.agent-skills/skills.json` SSOT + `local-coding-and-video-previs-operators` 번들 + 관계 그룹(`local-model-fit`, `video-production`)에 추가(무코드 Windows 설치 유도·탈옥 위장 저장소 6종 `solarlifesolarservices-web/topaz-video-ai-pipeline`·`mdkishere33/topaz-video-enhance-ai`·`mk456359k-ctrl/sora-ai-jailbreak`·`vishnuvardhan118/windsurf-ai-jailbreak`·`Shamshah123/invideo-ai-environment`·`totallynotame123-png/topaz-sharpen-ai-environment` 제외), 회귀 테스트 `scripts/test_local_coding_and_video_previs_operators.py`·CI·문서 동기화.
