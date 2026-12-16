@@ -366,7 +366,7 @@ node ~/.agents/jev/jev-harness.mjs --profile "${JEV_PROFILE:?Select the current 
 
 ## 📚 Skills List
 
-> Generated from `.agent-skills/skills.json` · 579 skills · expand a category to see its skills.
+> Generated from `.agent-skills/skills.json` · 582 skills · expand a category to see its skills.
 
 ### 🌐 Web (80)
 
@@ -592,9 +592,9 @@ Subcategories: `client` (13), `web` (7), `server` (1), `design-ui` (8), `audio` 
 
 </details>
 
-### 🎬 Creative Media (61)
+### 🎬 Creative Media (63)
 
-Subcategories: `image` (14), `video` (24), `motion` (5), `audio` (3), `presentation` (1), `diagram` (3), `design` (9), `capture` (0), `storytelling` (2)
+Subcategories: `image` (14), `video` (25), `motion` (6), `audio` (3), `presentation` (1), `diagram` (3), `design` (9), `capture` (0), `storytelling` (2)
 
 <details>
 <summary>Show Creative Media skills</summary>
@@ -662,12 +662,14 @@ Subcategories: `image` (14), `video` (24), `motion` (5), `audio` (3), `presentat
 | `unrender` |
 | `baku` |
 | `banana3-3d-poster` |
+| `awesome-muse-prompts` |
+| `cpp-motion-guide` |
 
 </details>
 
-### ⌨️ CLI Tools (55)
+### ⌨️ CLI Tools (56)
 
-Subcategories: `developer-cli` (13), `ai-cli` (24), `media-cli` (1), `automation-cli` (8), `search-cli` (8), `benchmark-cli` (1)
+Subcategories: `developer-cli` (13), `ai-cli` (25), `media-cli` (1), `automation-cli` (8), `search-cli` (8), `benchmark-cli` (1)
 
 <details>
 <summary>Show CLI Tools skills</summary>
@@ -729,6 +731,7 @@ Subcategories: `developer-cli` (13), `ai-cli` (24), `media-cli` (1), `automation
 | `zword` |
 | `all-uncensored-ai` |
 | `strata` |
+| `awesome-free-fable` |
 
 </details>
 
@@ -1102,6 +1105,12 @@ The manifest `.agent-skills/skills.json` is authoritative. Edit metadata there, 
 ---
 
 <!-- WHATS-NEW:START -->
+
+## 🆕 What's New in v2026-12-16
+
+| Change | Details |
+|--------|---------|
+| **Local coding & video previs operators (`local-coding-and-video-previs-operators`, `582 skills total`)** | Adds 3 source-pinned operator skills (explicitly excluding 6 coordinated zero-code Windows installer lure / jailbreak repositories: `solarlifesolarservices-web/topaz-video-ai-pipeline`, `mdkishere33/topaz-video-enhance-ai`, `mk456359k-ctrl/sora-ai-jailbreak`, `vishnuvardhan118/windsurf-ai-jailbreak`, `Shamshah123/invideo-ai-environment`, `totallynotame123-png/topaz-sharpen-ai-environment`): [`awesome-free-fable`](.agent-skills/awesome-free-fable/SKILL.md) (`RitOnchain/awesome-free-fable`, `MIT AND CC-BY-4.0` — local `Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF` + PLE/engram setup on `llama.cpp` for VS Code/OpenCode), [`awesome-muse-prompts`](.agent-skills/awesome-muse-prompts/SKILL.md) (`museaigen/awesome-muse-prompts`, MIT — 106 curated Muse Video & Muse Image prompts across 9 bilingual topics + `data/prompts.json`), and [`cpp-motion-guide`](.agent-skills/cpp-motion-guide/SKILL.md) (`cth9191/cpp-motion-guide`, MIT — local C++ Metal/Direct3D 11 3D camera-move & cut previsualization starter rendering silent 1080p MP4 guides + `WHITEOUT.md` workflow). Includes `<=1536B` `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, offline `scripts/preflight.py`, synchronized docs, and `scripts/test_local_coding_and_video_previs_operators.py`. |
 
 ## 🆕 What's New in v2026-12-13
 

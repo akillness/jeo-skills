@@ -1,7 +1,7 @@
 {
   "version": "2.1.0",
   "generated": "2026-10-21",
-  "skill_count": 579,
+  "skill_count": 582,
   "taxonomy": {
     "web": {
       "subcategories": [
@@ -383,7 +383,9 @@
       "ai-vision-lab",
       "unrender",
       "baku",
-      "banana3-3d-poster"
+      "banana3-3d-poster",
+      "awesome-muse-prompts",
+      "cpp-motion-guide"
     ],
     "cli-tools": [
       "context7",
@@ -440,7 +442,8 @@
       "walle",
       "zword",
       "all-uncensored-ai",
-      "strata"
+      "strata",
+      "awesome-free-fable"
     ],
     "ai-agents": [
       "bmad",
@@ -1024,14 +1027,16 @@
         "agentnative-v2",
         "video-watermark-remover",
         "ai-youtube-shorts-generator",
-        "machinas-ugc-studio"
+        "machinas-ugc-studio",
+        "awesome-muse-prompts"
       ],
       "motion": [
         "video-motion-previs",
         "motionmaxxing",
         "langcore-live2d-studio",
         "banana3-25d-parallax",
-        "banana3-3d-poster"
+        "banana3-3d-poster",
+        "cpp-motion-guide"
       ],
       "audio": [
         "elevenlabs-tts",
@@ -1103,7 +1108,8 @@
         "ccusage",
         "walle",
         "all-uncensored-ai",
-        "strata"
+        "strata",
+        "awesome-free-fable"
       ],
       "media-cli": [
         "compresso"
@@ -1754,6 +1760,11 @@
       "worldaakit",
       "banana3-3d-poster",
       "mirabase"
+    ],
+    "local-coding-and-video-previs-operators": [
+      "awesome-free-fable",
+      "awesome-muse-prompts",
+      "cpp-motion-guide"
     ]
   },
   "retired_skills": {
@@ -1947,7 +1958,9 @@
         "autoclip",
         "moneyprinter-turbo",
         "banana3-25d-parallax",
-        "banana3-3d-poster"
+        "banana3-3d-poster",
+        "awesome-muse-prompts",
+        "cpp-motion-guide"
       ],
       "note": "video-production is the canonical programmable-video entry point; the former remotion-video-production alias was merged into it on 2026-09-19."
     },
@@ -2281,7 +2294,8 @@
         "llmfit",
         "uzu",
         "all-uncensored-ai",
-        "strata"
+        "strata",
+        "awesome-free-fable"
       ],
       "note": "llmfit estimates hardware/model fit before a separately approved Uzu/Mirai inference run. Fit estimates are not measured latency or a guarantee that a listed model converts to Uzu."
     },
@@ -19408,6 +19422,57 @@
         "knowledge-base",
         "context-engine",
         "files-to-memory"
+      ]
+    },
+    {
+      "name": "awesome-free-fable",
+      "category": "cli-tools",
+      "subcategory": "ai-cli",
+      "description": "Operate RitOnchain/awesome-free-fable (MIT AND CC-BY-4.0), a local coding AI setup guide and helper scripts for running Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF (Apache-2.0, 35B MoE / 3B active) with a shared engram/PLE table on llama.cpp (`llama-server`) and connecting VS Code (Cline, Roo Code), OpenCode, or OpenAI-compatible Python clients with no API key. Use when checking hardware fit (`scripts/check.py`), selecting GGUF quant and engram/PLE tiers, or configuring localhost `127.0.0.1:8091` (`qwen4-fable`). Do not use for general multi-engine local model fitting across Ollama/vLLM/MLX (route to llmfit or strata) or raw llama.cpp server flags outside this distill setup (route to llama-cpp). Triggers on: awesome-free-fable, qwen4-fable, fable-5 coding distilled, llama-server ple engram, local free fable coding ai.",
+      "interface": "cli",
+      "path": "awesome-free-fable/SKILL.md",
+      "tags": [
+        "awesome-free-fable",
+        "qwen4-fable",
+        "llama-cpp",
+        "local-coding-ai",
+        "gguf",
+        "opencode",
+        "vscode"
+      ]
+    },
+    {
+      "name": "awesome-muse-prompts",
+      "category": "creative-media",
+      "subcategory": "video",
+      "description": "Operate museaigen/awesome-muse-prompts (MIT), a curated open-source catalog of 106 Muse Video (97) and Muse Image (9) AI prompts organized across 9 bilingual topic collections (`topics/*.md`, `topics/*.zh.md`) and a structured `data/prompts.json` dataset with visual previews and source attributions. Use when searching or adapting Muse Video / Muse Image prompt patterns, camera/lighting cues, or structured JSON prompt metadata across fashion, retro, documentary, choreography, or outfit-transition themes. Do not use for 3D camera blocking before video generation (route to cpp-motion-guide or video-motion-previs) or programmatic video assembly (route to video-production or remotion). Triggers on: awesome-muse-prompts, muse video prompts, muse image prompts, museaigen prompts, muse prompt json.",
+      "interface": "workflow",
+      "path": "awesome-muse-prompts/SKILL.md",
+      "tags": [
+        "awesome-muse-prompts",
+        "muse-video",
+        "muse-image",
+        "ai-video-prompts",
+        "prompt-dataset",
+        "creative-prompts",
+        "json-catalog"
+      ]
+    },
+    {
+      "name": "cpp-motion-guide",
+      "category": "creative-media",
+      "subcategory": "motion",
+      "description": "Operate cth9191/cpp-motion-guide (MIT), a local C++ 3D motion-guide previsualization starter for macOS (Metal/CPU via `mac_guide.py`) and Windows (Direct3D 11 via `guide.py` / `doctor.py`) that compiles shot-list greybox scenes (`films/<name>/film.cpp`) into silent 1080p MP4 timing references (shaded or `--pass wire`) before spending AI video credits, bundled with the `alpine` and `starter` scenes and `WHITEOUT.md` / `WORKFLOW.md` prompt templates. Use when planning exact whole-frame shot lists, blocking 3D camera moves and lenses locally, or previewing cuts (`--shot N`, `--info`, `--pass wire`). Do not use for Three.js browser scenes (route to threejs or video-motion-previs) or Muse prompt lookup (route to awesome-muse-prompts). Triggers on: cpp-motion-guide, mac_guide.py, whiteout prompts, c++ motion guide, ai video camera previs.",
+      "interface": "cli",
+      "path": "cpp-motion-guide/SKILL.md",
+      "tags": [
+        "cpp-motion-guide",
+        "camera-previs",
+        "ai-video",
+        "metal",
+        "direct3d11",
+        "shot-list",
+        "greybox-mp4"
       ]
     }
   ],

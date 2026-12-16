@@ -345,3 +345,13 @@ The `strata` skill is original source-pinned operator documentation for the Stra
 | `mirabase` | [mirabase/mirabase @ a51800d](https://github.com/mirabase/mirabase/tree/a51800d11944ee7afeca0238a9fc394b196a8b82) | Apache-2.0 |
 
 These six source-pinned operator skills form the `trending-ai-agents-and-3d-operators` bundle alongside existing `all-uncensored-ai` (`51bodila/all-uncensored-ai @ 0d7c795`, MIT, already cataloged), with audited commit/file SHA-256 digests in `references/source.json` and zero upstream codebases, binaries, datasets, or HTML assets vendored (maintaining strict separation for `GPL-3.0-or-later` `baku`, `NOASSERTION` `ai-api-gateway-rankings`, and dual `MIT AND CC-BY-4.0` `awesome-chatgpt-trading`). Three unsuitable repositories from the Dec 2026 roundup were explicitly excluded: `LightningTruss/Uncensored-AI-Generation` (zero-code external redirect spam), `AbjurerGlide/canva-AI-2026-for-windows` (placeholder Windows download SEO lure), and `51bodila/jailbreak-ai` (closed-model refusal-bypass prompt archive; legitimate local open-weight directional ablation is already covered by `heretic`).
+
+## Local coding and video previs operators
+
+| Component | Source | License |
+|-----------|--------|---------|
+| `awesome-free-fable` | [RitOnchain/awesome-free-fable @ b1c029b](https://github.com/RitOnchain/awesome-free-fable/tree/b1c029ba89d5d277a456d1db04ecbcc6a7a23bc8) | MIT (code) AND CC-BY-4.0 (guide); HF model weights Apache-2.0 |
+| `awesome-muse-prompts` | [museaigen/awesome-muse-prompts @ 9e71531](https://github.com/museaigen/awesome-muse-prompts/tree/9e71531562677a19e198483f8c03cf6e703e11f9) | MIT |
+| `cpp-motion-guide` | [cth9191/cpp-motion-guide @ 59217c6](https://github.com/cth9191/cpp-motion-guide/tree/59217c675c8528a8ebcd5c2c71b4d9f5f5cad00d) | MIT |
+
+These three source-pinned operator skills form the `local-coding-and-video-previs-operators` bundle with audited commit/file SHA-256 digests in `references/source.json` and zero upstream scripts, C++ engine code, model weights, JSON dumps, or preview media vendored. Six coordinated zero-code Windows installer lure / jailbreak repositories from the same roundup were explicitly excluded on security and policy grounds (each contained only `README.md`, `index.html`, and a randomized PNG download button linking to GitHub Pages, with 0 forks and ~223–224 bot-farmed stars pushed within a 96-second burst on 2026-12-15): `solarlifesolarservices-web/topaz-video-ai-pipeline`, `mdkishere33/topaz-video-enhance-ai`, `mk456359k-ctrl/sora-ai-jailbreak`, `vishnuvardhan118/windsurf-ai-jailbreak`, `Shamshah123/invideo-ai-environment`, and `totallynotame123-png/topaz-sharpen-ai-environment`.

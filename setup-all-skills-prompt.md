@@ -3294,6 +3294,22 @@ python3 "$SKILLS_ROOT/mirabase/scripts/preflight.py" --json
 
 - Installing this bundle copies only `SKILL.md`, `SKILL.toon`, `references/upstream.md`, `references/source.json`, `evals/evals.json`, and the offline `scripts/preflight.py` checker — Alpaca brokerage adapters, Baku `ba` CLI/Blender daemon builds (`GPL-3.0-or-later`), WorldAA benchmark datasets, Nano Banana 3/HyperFrames/FFmpeg renders, and Mirabase Docker Compose/MCP/SDK stacks remain on demand.
 - Keep `MIT AND CC-BY-4.0` (`awesome-chatgpt-trading`), `NOASSERTION` (`ai-api-gateway-rankings`), and `GPL-3.0-or-later` (`baku`) unvendored; default to paper-trading/backtests, avoid routing secrets to unvetted third-party relays, set `BAKU_RUNTIME_DIR=/tmp/baku` in sandboxes, and gate installers, dataset/weight pulls, daemon/Docker launches, MCP writes, and live capital execution with explicit user confirmation.
+
+### Local Coding & Video Previs Operators (On-Demand, 3 Curated Repositories)
+
+The `local-coding-and-video-previs-operators` bundle adds 3 source-pinned operator skills (explicitly excluding 6 coordinated zero-code Windows installer lure / jailbreak repositories: `solarlifesolarservices-web/topaz-video-ai-pipeline`, `mdkishere33/topaz-video-enhance-ai`, `mk456359k-ctrl/sora-ai-jailbreak`, `vishnuvardhan118/windsurf-ai-jailbreak`, `Shamshah123/invideo-ai-environment`, and `totallynotame123-png/topaz-sharpen-ai-environment`) — [`awesome-free-fable`](.agent-skills/awesome-free-fable/SKILL.md) (`RitOnchain/awesome-free-fable`, `MIT AND CC-BY-4.0`), [`awesome-muse-prompts`](.agent-skills/awesome-muse-prompts/SKILL.md) (`museaigen/awesome-muse-prompts`, `MIT`), and [`cpp-motion-guide`](.agent-skills/cpp-motion-guide/SKILL.md) (`cth9191/cpp-motion-guide`, `MIT`):
+
+```bash
+python3 "$SKILLS_ROOT/jeo-skill/scripts/jeo-skill.py" install \
+  --bundle local-coding-and-video-previs-operators --global --dry-run
+
+python3 "$SKILLS_ROOT/awesome-free-fable/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/awesome-muse-prompts/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/cpp-motion-guide/scripts/preflight.py" --json
+```
+
+- Installing this bundle copies only `SKILL.md`, `SKILL.toon`, `references/upstream.md`, `references/source.json`, `evals/evals.json`, and the offline `scripts/preflight.py` checker — multi-GB `Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF` weights/engram tables (`llama.cpp`), `data/prompts.json` media assets, and local C++/Metal/Direct3D 11 MP4 renders remain on demand.
+- Keep `MIT AND CC-BY-4.0` (`awesome-free-fable`) and upstream assets unvendored; bind `llama-server` to `127.0.0.1`, keep hosted sponsor/generation links opt-in, stop before paid cloud video jobs, and gate repo clones, multi-GB model downloads, compiler/FFmpeg installs, server launches, and IDE/OpenCode config edits with explicit user confirmation.
 ---
 
 ## Guard Boundaries

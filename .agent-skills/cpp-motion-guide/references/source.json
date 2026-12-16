@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "skill": "cpp-motion-guide",
+  "repository": "cth9191/cpp-motion-guide",
+  "commit": "59217c675c8528a8ebcd5c2c71b4d9f5f5cad00d",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "3db8959047da78ab2d06364998ac503947238436597c42b110bfc3c6b39f07d6",
+      "size": 6481,
+      "url": "https://github.com/cth9191/cpp-motion-guide/blob/59217c675c8528a8ebcd5c2c71b4d9f5f5cad00d/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "7c3e6822ce55eb65395a0fe448e4337781c228e4119ebca18a19df24694af238",
+      "size": 1065,
+      "url": "https://github.com/cth9191/cpp-motion-guide/blob/59217c675c8528a8ebcd5c2c71b4d9f5f5cad00d/LICENSE"
+    },
+    {
+      "path": "WORKFLOW.md",
+      "sha256": "82d2774376e08a5d639584361efcbebda0ce2feb0dea73e51b0c2338db5ccecc",
+      "size": 5943,
+      "url": "https://github.com/cth9191/cpp-motion-guide/blob/59217c675c8528a8ebcd5c2c71b4d9f5f5cad00d/WORKFLOW.md"
+    },
+    {
+      "path": "mac_guide.py",
+      "sha256": "456e3c4cd0a4ded5b8726db4094da8a4d326aad467ce48f856c3e2368f27279b",
+      "size": 8055,
+      "url": "https://github.com/cth9191/cpp-motion-guide/blob/59217c675c8528a8ebcd5c2c71b4d9f5f5cad00d/mac_guide.py"
+    },
+    {
+      "path": "guide.py",
+      "sha256": "d5e9b98755b1fc3ef1bc84447b6f009d3079dff1987b3170857f3ea8e9b1c5ee",
+      "size": 7924,
+      "url": "https://github.com/cth9191/cpp-motion-guide/blob/59217c675c8528a8ebcd5c2c71b4d9f5f5cad00d/guide.py"
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    },
+    {
+      "name": "clang++"
+    },
+    {
+      "name": "ffmpeg"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

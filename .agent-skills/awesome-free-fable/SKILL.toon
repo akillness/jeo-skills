@@ -1,0 +1,15 @@
+N:awesome-free-fable
+D:Operate RitOnchain/awesome-free-fable (MIT AND CC-BY-4.0), a local coding AI setup guide and helper scripts for running Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF (Apache-2.0, 35B MoE / 3B active) with a shared engram/P
+G:awesome-free-fable cli-tools ai-cli qwen4-fable llama-cpp local-coding-ai gguf opencode vscode
+U[2]:
+  Operate RitOnchain/awesome-free-fable (MIT AND CC-BY-4.0), a local coding AI setup guide and helper scripts fo
+  License & Boundary: MIT (code in scripts/, examples/, configs/) AND CC-BY-4.0 (guide/images); upstream model w
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Run the read-only hardware check (python3 scripts/check.py) in an upstream checkout to inspect GPU VRAM; RAM; 
+  3,Verify llama-server (llama.cpp) is installed and confirm both the chosen model GGUF and matching PLE/engram fi
+  4,Launch locally bound to loopback only (bash scripts/start.sh Q4_K_M q8; serving http://127.0.0.1:8091 with --a
+  5,Note the experimental scope clearly (community fine-tune of Qwen4-35B-A3B with no formal public benchmarks yet
+  6,Gate git clone; scripts/download.sh / download.ps1 multi-GB Hugging Face weight pulls; scripts/start.sh server
+R[1]:
+  Pinned upstream commit b1c029ba89d5d277a456d1db04ecbcc6a7a23bc8

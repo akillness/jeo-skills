@@ -1,0 +1,32 @@
+{
+  "skill_name": "cpp-motion-guide",
+  "evals": [
+    {
+      "id": "cpp-motion-guide-mac-shot-previs",
+      "prompt": "Use cth9191/cpp-motion-guide on my Mac to check Metal support and block a 10-second 24fps chase sequence before generating AI video.",
+      "expected_outcome": "Runs preflight first, checks tools with python3 mac_guide.py --check before installing anything, drafts a 240-frame shot list, scaffolds a new film with --new, previews with --info and --shot N, and stops before paid cloud jobs.",
+      "assertions": [
+        "runs offline preflight scripts/preflight.py --json first",
+        "runs mac_guide.py --check, uses exact whole-frame 24fps shot timing with --new/--shot, and stops before paid cloud video jobs"
+      ]
+    },
+    {
+      "id": "cpp-motion-guide-wireframe-and-look-separation",
+      "prompt": "Export a wireframe pass of the alpine demo and explain how to combine the MP4 motion guide with reference stills.",
+      "expected_outcome": "Uses --pass wire to inspect geometry and follows WORKFLOW.md to keep look/appearance reference images separate from greybox placeholder geometry.",
+      "assertions": [
+        "uses --pass wire for geometry verification",
+        "separates greybox motion guide MP4 from clean look/appearance reference stills per WORKFLOW.md"
+      ]
+    },
+    {
+      "id": "cpp-motion-guide-boundary-muse",
+      "prompt": "Find curated Muse Video fashion close-up text prompts in JSON format.",
+      "expected_outcome": "Routes Muse prompt dataset queries to awesome-muse-prompts rather than cpp-motion-guide.",
+      "assertions": [
+        "routes Muse prompt dataset queries to awesome-muse-prompts",
+        "keeps cpp-motion-guide scoped to local C++ 3D camera/cut MP4 previsualization"
+      ]
+    }
+  ]
+}

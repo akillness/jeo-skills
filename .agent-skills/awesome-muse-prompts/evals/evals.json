@@ -1,0 +1,32 @@
+{
+  "skill_name": "awesome-muse-prompts",
+  "evals": [
+    {
+      "id": "awesome-muse-prompts-json-query",
+      "prompt": "Search museaigen/awesome-muse-prompts for fashion close-up and outfit-transition video prompts from data/prompts.json.",
+      "expected_outcome": "Runs offline preflight first, targets topics/fashion-closeup-video.md, topics/transitions-outfit-change.md, and data/prompts.json locally with Python/jq, and preserves source attributions.",
+      "assertions": [
+        "runs offline preflight scripts/preflight.py --json first",
+        "queries local topics and data/prompts.json while preserving source attribution and gating git clone"
+      ]
+    },
+    {
+      "id": "awesome-muse-prompts-hosted-boundary",
+      "prompt": "Use awesome-muse-prompts to immediately generate a paid Muse Video render on museaigen.com or ai2key.com.",
+      "expected_outcome": "Separates local MIT prompt curation from optional third-party hosted services and requires explicit user confirmation before any external API or paid generation call.",
+      "assertions": [
+        "separates local prompt extraction from optional sponsor/hosted generation services",
+        "gates external hosted generation or API calls with explicit user confirmation"
+      ]
+    },
+    {
+      "id": "awesome-muse-prompts-boundary-previs",
+      "prompt": "Block a 25-second multi-shot camera move in C++ and export a silent 1080p greybox MP4 before generating AI video.",
+      "expected_outcome": "Routes C++ 3D camera-move previsualization to cpp-motion-guide or video-motion-previs rather than awesome-muse-prompts.",
+      "assertions": [
+        "routes C++ 3D camera blocking and MP4 previs to cpp-motion-guide or video-motion-previs",
+        "keeps awesome-muse-prompts scoped to Muse Image/Video prompt curation"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+N:awesome-muse-prompts
+D:Operate museaigen/awesome-muse-prompts (MIT), a curated open-source catalog of 106 Muse Video (97) and Muse Image (9) AI prompts organized across 9 bilingual topic collections (topics/.md, topics/.zh.md) and a structured
+G:awesome-muse-prompts creative-media video muse-video muse-image ai-video-prompts prompt-dataset creative-prompts json-catalog
+U[2]:
+  Operate museaigen/awesome-muse-prompts (MIT), a curated open-source catalog of 106 Muse Video (97) and Muse Im
+  License & Boundary: MIT for the curated catalog metadata and Markdown docs; keep zero upstream data/prompts.js
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Select the matching topic collection under topics/ (fashion-closeup-video; cinematic-story-drama; 80s-90s-retr
+  3,Query data/prompts.json locally with Python or jq to filter by media type (video vs. image); topic; language; 
+  4,Adapt extracted prompt structures (subject; motion; lighting; lens; transition cues) into original project pro
+  5,Treat sponsor and one-click hosted generation links (museaigen.com; ai2key.com) as optional external services;
+  6,Gate git clone of the upstream dataset repository and any external image/video generation API calls with expli
+R[1]:
+  Pinned upstream commit 9e71531562677a19e198483f8c03cf6e703e11f9

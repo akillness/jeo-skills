@@ -371,7 +371,7 @@ node ~/.agents/jev/jev-harness.mjs \
 
 ## 📚 스킬 목록
 
-> `.agent-skills/skills.json`에서 생성 · 579개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
+> `.agent-skills/skills.json`에서 생성 · 582개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
 
 ### 🌐 웹 (80개)
 
@@ -597,9 +597,9 @@ node ~/.agents/jev/jev-harness.mjs \
 
 </details>
 
-### 🎬 크리에이티브 미디어 (61개)
+### 🎬 크리에이티브 미디어 (63개)
 
-하위 분류: `image` (14), `video` (24), `motion` (5), `audio` (3), `presentation` (1), `diagram` (3), `design` (9), `capture` (0), `storytelling` (2)
+하위 분류: `image` (14), `video` (25), `motion` (6), `audio` (3), `presentation` (1), `diagram` (3), `design` (9), `capture` (0), `storytelling` (2)
 
 <details>
 <summary>스킬 보기</summary>
@@ -667,12 +667,14 @@ node ~/.agents/jev/jev-harness.mjs \
 | `unrender` |
 | `baku` |
 | `banana3-3d-poster` |
+| `awesome-muse-prompts` |
+| `cpp-motion-guide` |
 
 </details>
 
-### ⌨️ CLI 도구 (55개)
+### ⌨️ CLI 도구 (56개)
 
-하위 분류: `developer-cli` (13), `ai-cli` (24), `media-cli` (1), `automation-cli` (8), `search-cli` (8), `benchmark-cli` (1)
+하위 분류: `developer-cli` (13), `ai-cli` (25), `media-cli` (1), `automation-cli` (8), `search-cli` (8), `benchmark-cli` (1)
 
 <details>
 <summary>스킬 보기</summary>
@@ -734,6 +736,7 @@ node ~/.agents/jev/jev-harness.mjs \
 | `zword` |
 | `all-uncensored-ai` |
 | `strata` |
+| `awesome-free-fable` |
 
 </details>
 
@@ -1110,6 +1113,12 @@ PYTHONDONTWRITEBYTECODE=1 python3 scripts/changelog.py check
 ---
 
 <!-- WHATS-NEW:START -->
+
+## 🆕 v2026-12-16 업데이트
+
+| 변경 사항 | 상세 내용 |
+|--------|---------|
+| **로컬 코딩·비디오 프리비즈 오퍼레이터 번들 (`local-coding-and-video-previs-operators`, 총 582개 스킬)** | 소스 코드 없는 Windows 설치 유도/탈옥 위장 저장소 6종(`solarlifesolarservices-web/topaz-video-ai-pipeline`, `mdkishere33/topaz-video-enhance-ai`, `mk456359k-ctrl/sora-ai-jailbreak`, `vishnuvardhan118/windsurf-ai-jailbreak`, `Shamshah123/invideo-ai-environment`, `totallynotame123-png/topaz-sharpen-ai-environment`)을 보안·정책 기준으로 제외하고 검증된 소스 고정 오퍼레이터 스킬 3종을 추가했습니다: [`awesome-free-fable`](.agent-skills/awesome-free-fable/SKILL.md)(`RitOnchain/awesome-free-fable`, `MIT AND CC-BY-4.0` — `Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF` + PLE/engram `llama.cpp` 로컬 코딩 서버 및 VS Code/OpenCode 연동), [`awesome-muse-prompts`](.agent-skills/awesome-muse-prompts/SKILL.md)(`museaigen/awesome-muse-prompts`, MIT — 9개 토픽·106건 Muse Video/Image 큐레이션 프롬프트 및 `data/prompts.json` 데이터셋), [`cpp-motion-guide`](.agent-skills/cpp-motion-guide/SKILL.md)(`cth9191/cpp-motion-guide`, MIT — macOS Metal·Windows Direct3D 11 기반 C++ 3D 카메라 무브·컷 1080p MP4 프리비즈 스타터 및 `WHITEOUT.md` 워크플로). 각 스킬은 `<=1536B` 정규 `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, 오프라인 `scripts/preflight.py`, 동기화 문서, 회귀 테스트 `scripts/test_local_coding_and_video_previs_operators.py`를 포함합니다. |
 
 ## 🆕 v2026-12-13 업데이트
 

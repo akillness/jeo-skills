@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "skill": "awesome-free-fable",
+  "repository": "RitOnchain/awesome-free-fable",
+  "commit": "b1c029ba89d5d277a456d1db04ecbcc6a7a23bc8",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "0b36e2091533f2998f6d80bcfa60f5cc599366792cf160e6f51443bcb5fa9073",
+      "size": 17664,
+      "url": "https://github.com/RitOnchain/awesome-free-fable/blob/b1c029ba89d5d277a456d1db04ecbcc6a7a23bc8/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "8951262e367af3e6ec9533e44253099a6d56b3ecccad492f1c268de2783475f1",
+      "size": 1847,
+      "url": "https://github.com/RitOnchain/awesome-free-fable/blob/b1c029ba89d5d277a456d1db04ecbcc6a7a23bc8/LICENSE"
+    },
+    {
+      "path": "scripts/check.py",
+      "sha256": "796997a0ddebc332b25793c794c2529ffb7e80519d8287b245392be2b8bc279c",
+      "size": 5529,
+      "url": "https://github.com/RitOnchain/awesome-free-fable/blob/b1c029ba89d5d277a456d1db04ecbcc6a7a23bc8/scripts/check.py"
+    },
+    {
+      "path": "scripts/start.sh",
+      "sha256": "4273063eac65963142a4f41c974019695478c0b313b910dfb349a7c609e82456",
+      "size": 1256,
+      "url": "https://github.com/RitOnchain/awesome-free-fable/blob/b1c029ba89d5d277a456d1db04ecbcc6a7a23bc8/scripts/start.sh"
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    },
+    {
+      "name": "llama-server"
+    },
+    {
+      "name": "bash"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

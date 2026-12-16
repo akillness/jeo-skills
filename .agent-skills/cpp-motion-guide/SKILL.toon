@@ -1,0 +1,15 @@
+N:cpp-motion-guide
+D:Operate cth9191/cpp-motion-guide (MIT), a local C++ 3D motion-guide previsualization starter for macOS (Metal/CPU via mac_guide.py) and Windows (Direct3D 11 via guide.py / doctor.py) that compiles shot-list greybox scene
+G:cpp-motion-guide creative-media motion camera-previs ai-video metal direct3d11 shot-list greybox-mp4
+U[2]:
+  Operate cth9191/cpp-motion-guide (MIT), a local C++ 3D motion-guide previsualization starter for macOS (Metal/
+  License & Boundary: MIT; keep zero upstream C++ engine code, scenes, or rendered binaries vendored in jeo-skil
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Detect the host OS and run the upstream read-only environment check (python3 mac_guide.py --check on macOS Met
+  3,Draft and approve a whole-frame shot list first (e.g.; 24 fps exact frame sums; camera position; lens in mm; c
+  4,Scaffold a dedicated lowercase film folder via --new (leaving films/alpine and films/starter intact); inspect 
+  5,Inspect the start; middle; and end frames of each shot plus both sides of every cut in the rendered MP4; and k
+  6,Gate git clone; toolchain/FFmpeg installs; local C++ compilation/MP4 renders; and any downstream paid cloud vi
+R[1]:
+  Pinned upstream commit 59217c675c8528a8ebcd5c2c71b4d9f5f5cad00d

@@ -369,7 +369,7 @@ Consulta la [guía de instalación](setup-all-skills-prompt.md#jev-control-plane
 
 ## 📚 Lista de Habilidades
 
-> Generado desde `.agent-skills/skills.json` · 579 habilidades · despliega una categoría para ver sus habilidades.
+> Generado desde `.agent-skills/skills.json` · 582 habilidades · despliega una categoría para ver sus habilidades.
 
 ### 🌐 Web (80)
 
@@ -595,9 +595,9 @@ Subcategorías: `client` (13), `web` (7), `server` (1), `design-ui` (8), `audio`
 
 </details>
 
-### 🎬 Medios Creativos (61)
+### 🎬 Medios Creativos (63)
 
-Subcategorías: `image` (14), `video` (24), `motion` (5), `audio` (3), `presentation` (1), `diagram` (3), `design` (9), `capture` (0), `storytelling` (2)
+Subcategorías: `image` (14), `video` (25), `motion` (6), `audio` (3), `presentation` (1), `diagram` (3), `design` (9), `capture` (0), `storytelling` (2)
 
 <details>
 <summary>Ver habilidades</summary>
@@ -665,12 +665,14 @@ Subcategorías: `image` (14), `video` (24), `motion` (5), `audio` (3), `presenta
 | `unrender` |
 | `baku` |
 | `banana3-3d-poster` |
+| `awesome-muse-prompts` |
+| `cpp-motion-guide` |
 
 </details>
 
-### ⌨️ Herramientas CLI (55)
+### ⌨️ Herramientas CLI (56)
 
-Subcategorías: `developer-cli` (13), `ai-cli` (24), `media-cli` (1), `automation-cli` (8), `search-cli` (8), `benchmark-cli` (1)
+Subcategorías: `developer-cli` (13), `ai-cli` (25), `media-cli` (1), `automation-cli` (8), `search-cli` (8), `benchmark-cli` (1)
 
 <details>
 <summary>Ver habilidades</summary>
@@ -732,6 +734,7 @@ Subcategorías: `developer-cli` (13), `ai-cli` (24), `media-cli` (1), `automatio
 | `zword` |
 | `all-uncensored-ai` |
 | `strata` |
+| `awesome-free-fable` |
 
 </details>
 

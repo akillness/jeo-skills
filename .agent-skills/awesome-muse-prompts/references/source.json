@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "skill": "awesome-muse-prompts",
+  "repository": "museaigen/awesome-muse-prompts",
+  "commit": "9e71531562677a19e198483f8c03cf6e703e11f9",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "38dfa1023a5554f262058eee4a3a3346d948c4f56e3fc5cb80dc08cdc939e1b3",
+      "size": 342056,
+      "url": "https://github.com/museaigen/awesome-muse-prompts/blob/9e71531562677a19e198483f8c03cf6e703e11f9/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "cd8115c9b470313a1137caa2890c9fc038822852efae59fd1882b042243e7bf4",
+      "size": 1102,
+      "url": "https://github.com/museaigen/awesome-muse-prompts/blob/9e71531562677a19e198483f8c03cf6e703e11f9/LICENSE"
+    },
+    {
+      "path": "data/prompts.json",
+      "sha256": "644002529f4fff88535dfbec94e6b3718b8ef0bb0066258351d40c5773efd034",
+      "size": 1390817,
+      "url": "https://github.com/museaigen/awesome-muse-prompts/blob/9e71531562677a19e198483f8c03cf6e703e11f9/data/prompts.json"
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    },
+    {
+      "name": "jq"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

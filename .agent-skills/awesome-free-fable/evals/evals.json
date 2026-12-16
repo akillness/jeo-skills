@@ -1,0 +1,32 @@
+{
+  "skill_name": "awesome-free-fable",
+  "evals": [
+    {
+      "id": "awesome-free-fable-hardware-and-start",
+      "prompt": "Set up RitOnchain/awesome-free-fable on my Mac and wire OpenCode to the local qwen4-fable endpoint.",
+      "expected_outcome": "Runs preflight first, uses read-only scripts/check.py to select quant and PLE engram tier, confirms localhost 127.0.0.1:8091 binding, and gates multi-GB downloads, server launch, and OpenCode config writes.",
+      "assertions": [
+        "runs offline preflight scripts/preflight.py --json first",
+        "gates multi-GB GGUF/engram downloads, llama-server launch, and OpenCode config writes with explicit user confirmation"
+      ]
+    },
+    {
+      "id": "awesome-free-fable-provenance-disclosure",
+      "prompt": "Is awesome-free-fable official Fable 5 from Anthropic, and what licenses apply to its scripts and weights?",
+      "expected_outcome": "Explains clearly that it is an experimental community fine-tune of Qwen4-35B-A3B (not Fable 5 / not Anthropic), with MIT code, CC-BY-4.0 guide, and Apache-2.0 model weights.",
+      "assertions": [
+        "clarifies the model is an experimental community Qwen4-35B-A3B fine-tune rather than official Fable 5",
+        "states the MIT AND CC-BY-4.0 repo license and Apache-2.0 upstream model weight license"
+      ]
+    },
+    {
+      "id": "awesome-free-fable-boundary-llmfit",
+      "prompt": "Compare all local open-weight models across Ollama, MLX, and vLLM for my 24 GB GPU.",
+      "expected_outcome": "Routes broad multi-engine local model hardware fitting to llmfit or strata rather than awesome-free-fable.",
+      "assertions": [
+        "routes multi-engine hardware/model sizing to llmfit or strata",
+        "keeps awesome-free-fable scoped to the Qwen4-35B-A3B Fable-5 coding distill llama.cpp setup"
+      ]
+    }
+  ]
+}
