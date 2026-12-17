@@ -62,6 +62,71 @@ When `jev-gateway.mjs` is installed (default for `qev` unless `JEV_QEV_GATEWAY=o
 
 All five kinds default to tier `unvalidated`. A response format or passing loopback fixture proves transport, not calibration. Tier `validated` requires an explicit attestation `JEV_<KIND>_VALIDATED_MODEL=<model id>` in that kind's env file that matches the model id the backend **reports serving in its response** (a response without a served model never matches). Attestation is honored **only for calibrated decision-head drivers**: `api` and `systemone` (`typesafe` `/v1/systemone`, `decide` `/v1/decide`, `vllm-jev-decision` logprobs, `gemini-decision` `/v1beta/decisions`). `local` (base-model logits), `ollama`, and `lmstudio` (JSON-from-chat) are System 2 paths and remain `unvalidated` permanently — an attestation on those kinds is reported as `eligible: false` and ignored, so no flag can promote them. `permit` is allowed only on `validated`; a stale or mismatched attestation is `unvalidated` with `state: "stale"`. Every request is also bounded by the answering backend's serialized-state limit before any network I/O (`qev` `local` 36,000 chars default via `JEV_QEV_MAX_STATE_CHARS`, other `local`/`ollama`/`lmstudio` 6,000 chars, AutoTrust `decide`/`vllm-jev-decision` 3,000, hosted `api`/`systemone` `typesafe` 100,000, `systemone/gemini-decision` 400,000); an oversized `review` proposal is rejected as `unavailable` and never trimmed, and only the operation's explicit fallback chain may route it to a larger-context backend.
 
+### Google Gemini Decisions API (pricing and usage)
+
+`systemone` with `JEV_SYSTEMONE_DRIVER=gemini-decision` connects Jev directly to Google's **Gemini Decisions API** (`POST https://generativelanguage.googleapis.com/v1beta/decisions`) while leaving the TypeSafe AI API (`api` and `systemone/typesafe`) untouched.
+
+#### Pricing and rate limits
+
+Official live rates are published at [ai.google.dev/gemini-api/docs/pricing](https://ai.google.dev/gemini-api/docs/pricing) (snapshot verified 2026-12):
+
+| Model / API | Input (per 1M tokens) | Output (per 1M tokens) | Context / Notes |
+|---|---|---|---|
+| `gemini-decision-2` (default) | `$0.10` | `$0.00` | 262,144 tokens, up to 1,000 questions/request on one shared prefill; text, images, audio, video, PDF; no Batch API / context caching |
+| `gemini-decision-1` | `$0.10` | `$0.00` | Same pricing & single-pass zero-output contract as `gemini-decision-2` |
+| `gemini-2.5-flash-lite` (ref, standard Gemini API) | `$0.10` | `$0.40` | Standard generative API (supports Batch ~50% off & caching on paid tier) |
+| `gemini-2.5-flash` (ref, standard Gemini API) | `$0.30` | `$2.50` | Standard generative API |
+| `gemini-3.1-flash-lite` / `gemini-3.5-flash-lite` (ref) | `$0.25` / `$0.30` | `$1.50` / `$2.50` | Standard generative API |
+
+| Usage Tier (`gemini-decision-*`) | RPM | TPM | RPD | Data / Billing Notes |
+|---|---|---|---|---|
+| **Free** | `200` | `50,000` | `10,000` | No cost for prototyping; submitted data may be used to improve Google products |
+| **Tier 1 (Paid)** | `4,500` | `3,000,000` | `150,000` | Pay-as-you-go (`$0.10` / 1M input, `$0` output); data not used to improve products |
+| **Tier 2 (Paid)** | `15,000` | `12,000,000` | Unlimited | Higher production throughput |
+| **Tier 3 (Paid)** | `90,000` | `60,000,000` | Unlimited | High-volume production throughput |
+
+Because `gemini-decision-2` produces **zero output tokens** and shares one input prefill across all batched questions in a request, a typical ~2,000-token Jev `route-skills` or `review` call costs roughly **`$0.0002`** (~5,000 calls per `$1.00`, or `$0` inside the Free Tier).
+
+#### Quick setup and coexistence with TypeSafe AI API
+
+1. Create an API key in [Google AI Studio](https://aistudio.google.com/apikey) and export it in your shell (never commit or inline literal keys):
+   ```sh
+   export GEMINI_API_KEY="<your-google-ai-studio-key>"
+   ```
+2. Configure and enable a profile using `gemini-decision` (optionally attesting `--validated-model gemini-decision-2` for `review --mode enforce` and keeping TypeSafe AI `api` as fallback or primary for other operations):
+   ```sh
+   # Config-only plugin path (writes ~/.agents/jev/profiles/<profile>.systemone.env, mode 600)
+   node ~/.agents/jev/jev-plugin.mjs configure --agent codex --profile codex \
+     --backend systemone --driver gemini-decision --key-env GEMINI_API_KEY \
+     --runtime-mode assist --review-mode advisory --apply
+   node ~/.agents/jev/jev-plugin.mjs enable --agent codex --profile codex --apply
+
+   # Or direct setup with validated-model attestation + TypeSafe API fallback on review
+   bash ~/.agents/jev/jev-setup.sh --profile codex --agent codex \
+     --mode systemone --driver gemini-decision --key-env GEMINI_API_KEY \
+     --validated-model gemini-decision-2 --fallback review=api
+   ```
+   To keep TypeSafe AI API (`--mode api`) as primary and use Gemini Decisions only as fallback (or vice versa), set `--route-backend` / `--prune-backend` / `--review-backend` and `--fallback <op>=systemone,api`.
+3. Verify readiness and run live calls:
+   ```sh
+   node ~/.agents/jev/jev-harness.mjs --profile codex status
+   node ~/.agents/jev/jev-harness.mjs --profile codex route-skills --top-k 5 "React performance audit"
+   node ~/.agents/jev/jev-harness.mjs --profile codex review "Run unit tests" '{"tool":"Bash","command":"npm test"}'
+   ```
+4. Direct REST call reference (`x-goog-api-key` header):
+   ```sh
+   curl -sS https://generativelanguage.googleapis.com/v1beta/decisions \
+     -H "Content-Type: application/json" \
+     -H "x-goog-api-key: ${GEMINI_API_KEY}" \
+     -d '{
+       "model": "gemini-decision-2",
+       "input": [{"type": "text", "text": "Task: optimize Three.js draw calls"}],
+       "questions": [
+         {"id": "use_perf", "type": "choice", "text": "Best skill?", "options": ["game-perf", "threejs", "none"]}
+       ]
+     }'
+   ```
+
 ## Automatic Codex integration
 
 Codex CLI 0.162.1 was verified with the official [hooks interface](https://learn.chatgpt.com/docs/hooks). Configure a profile, enable it, merge the generated hooks, then review and trust those definitions in Codex `/hooks`:

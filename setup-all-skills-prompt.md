@@ -1241,7 +1241,7 @@ node ~/.agents/jev/jev-harness.mjs --profile gjc status --operation route-skills
 | `local` | Approved ordinary setup installs Python dependencies and downloads a full-precision model; config-only does neither | Full-precision inference | Logits-based (unvalidated; proposal_only) |
 | `ollama` | Ollama service; quantized model pull | Chat adapter over quantized GGUF | Unvalidated; proposal_only |
 | `lmstudio` | LM Studio service; model load/download | Chat adapter | Unvalidated; proposal_only |
-| `systemone` | Endpoint URL + optional key; no downloads | Points to operator-run System One | Calibrated (can authorize if driver matches) |
+| `systemone` | Endpoint URL + optional key; no downloads | Points to operator-run System One or Google Gemini Decisions API (`--driver gemini-decision`) | Calibrated (can authorize if driver matches) |
 
 **Native runtime integration**: setup copies Claude and Pi-family packages, but package copying is not host registration. `configure --runtime-mode assist` enables full selected-skill instruction injection when the host loads its extension. jeopi/OMP/Pi additionally prune older Jev-owned custom messages only; their newest skill message and all user/system/assistant/tool messages remain intact. Claude does not automatically prune history or enforce review.
 
@@ -1285,8 +1285,12 @@ node ~/.agents/jev/jev-plugin.mjs hooks-install --agent jeo --profile "${JEV_PRO
 #### ON/OFF and private profile files
 
 ```bash
-# Enable Jev for a specific profile
+# Enable Jev for a specific profile (TypeSafe AI API)
 bash jev/jev-setup.sh --profile gjc --mode api --route-backend api
+
+# Or configure Google Gemini Decisions API (keeps TypeSafe AI API intact; see jev/README.md for pricing/limits)
+# export GEMINI_API_KEY="<google-ai-studio-key>"
+# bash jev/jev-setup.sh --profile gjc --mode systemone --driver gemini-decision --key-env GEMINI_API_KEY --validated-model gemini-decision-2 --fallback review=api
 
 # Check status (0=usable, 2=inactive, 3=fail-closed)
 node ~/.agents/jev/jev-harness.mjs --profile gjc status
