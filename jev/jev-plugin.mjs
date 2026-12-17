@@ -32,7 +32,7 @@ const BACKENDS = ['api', 'local', 'ollama', 'lmstudio', 'systemone'];
 // Mirrors jev-harness.mjs's SYSTEMONE_DRIVERS (not exported); a static enum,
 // not policy logic, so keeping a local copy carries no drift risk beyond
 // BACKENDS itself already being a local mirror of harness's BACKEND_KINDS.
-const SYSTEMONE_DRIVERS = ['typesafe', 'decide', 'vllm-jev-decision'];
+const SYSTEMONE_DRIVERS = ['typesafe', 'decide', 'vllm-jev-decision', 'gemini-decision'];
 const AGENT_ID = /^[a-z][a-z0-9_-]*$/;
 const PROFILE_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const ENV_ID = /^[A-Z_][A-Z0-9_]*$/;
@@ -450,7 +450,7 @@ function readState(profile) {
     // required asset paths) is a *plugin-side* enable gate, not this field -
     // see backendEnableError(), which runs only on `enable`.
     if (backend === 'api') configured = Boolean(b.JEV_API_KEY);
-    else if (backend === 'systemone') configured = Boolean(b.JEV_SYSTEMONE_ENDPOINT);
+    else if (backend === 'systemone') configured = Boolean(b.JEV_SYSTEMONE_ENDPOINT || (b.JEV_SYSTEMONE_DRIVER === 'gemini-decision' && b.JEV_SYSTEMONE_API_KEY));
     else configured = true;
   }
   return { base, backendFile, values, backend, configured, enabled, invalidEnabled, present: base.text !== null };
@@ -524,6 +524,7 @@ function runSetup(ctx, flags) {
   const args = ['--config-only'];
   if (ctx.profile) args.push('--profile', ctx.profile);
   args.push('--agent', ctx.agent, '--mode', flags.backend);
+  if (flags.driver !== undefined) args.push('--driver', flags.driver);
   if (flags.endpoint !== undefined) args.push('--endpoint', flags.endpoint);
   if (flags.model !== undefined) args.push('--model', flags.model);
   if (flags.keyEnv !== undefined) args.push('--key-env', flags.keyEnv);
@@ -545,6 +546,10 @@ function validateConfigure(flags, ctx) {
     for (const [agent, entry] of Object.entries(ctx.mappings.value)) {
       if (agent !== ctx.agent && entry?.profile === ctx.profile) throw new Error('selected profile is already assigned to another agent');
     }
+  }
+  if (flags.driver !== undefined) {
+    if (flags.backend !== 'systemone') throw new Error('--driver is only valid with systemone backend');
+    if (!SYSTEMONE_DRIVERS.includes(flags.driver)) throw new Error(`unsupported systemone driver '${flags.driver}'; expected ${SYSTEMONE_DRIVERS.join(', ')}`);
   }
   if (flags.endpoint !== undefined) parseURL(flags.endpoint);
   validateModel(flags.model);
@@ -597,7 +602,7 @@ function backendEnableError(state) {
   if (state.backend === 'systemone') {
     const driver = b.JEV_SYSTEMONE_DRIVER || 'typesafe';
     if (!SYSTEMONE_DRIVERS.includes(driver)) return `invalid JEV_SYSTEMONE_DRIVER '${driver}'`;
-    if (!b.JEV_SYSTEMONE_MODEL) return 'JEV_SYSTEMONE_MODEL is required';
+    if (driver !== 'gemini-decision' && !b.JEV_SYSTEMONE_MODEL) return 'JEV_SYSTEMONE_MODEL is required';
     if (driver === 'vllm-jev-decision' && (!b.JEV_SYSTEMONE_HEAD_JSON || !b.JEV_SYSTEMONE_CALIBRATION_JSON)) {
       return 'vllm-jev-decision requires JEV_SYSTEMONE_HEAD_JSON and JEV_SYSTEMONE_CALIBRATION_JSON';
     }
@@ -2691,10 +2696,10 @@ async function jeoPostTool(flags) {
 
 function parseArgs(argv) {
   const [action, ...rest] = argv;
-  const flags = { action, agent: undefined, profile: undefined, host: undefined, apply: false, backend: undefined, endpoint: undefined, model: undefined, keyEnv: undefined, modelDir: undefined, advice: undefined, hostModels: undefined, integration: undefined, writerEndpoint: undefined, writerKeyEnv: undefined, writerApi: undefined, writerModel: undefined, localOnly: false, memoryMode: undefined, matcher: undefined };
+  const flags = { action, agent: undefined, profile: undefined, host: undefined, apply: false, backend: undefined, driver: undefined, endpoint: undefined, model: undefined, keyEnv: undefined, modelDir: undefined, advice: undefined, hostModels: undefined, integration: undefined, writerEndpoint: undefined, writerKeyEnv: undefined, writerApi: undefined, writerModel: undefined, localOnly: false, memoryMode: undefined, matcher: undefined };
   const valueFlags = new Map([
     ['--runtime-mode', 'runtimeMode'], ['--review-mode', 'reviewMode'], ['--memory-mode', 'memoryMode'], ['--matcher', 'matcher'],
-    ['--agent', 'agent'], ['--profile', 'profile'], ['--host', 'host'], ['--backend', 'backend'], ['--endpoint', 'endpoint'], ['--model', 'model'],
+    ['--agent', 'agent'], ['--profile', 'profile'], ['--host', 'host'], ['--backend', 'backend'], ['--driver', 'driver'], ['--endpoint', 'endpoint'], ['--model', 'model'],
     ['--key-env', 'keyEnv'], ['--model-dir', 'modelDir'], ['--advice', 'advice'], ['--host-models', 'hostModels'], ['--integration', 'integration'],
     ['--writer-endpoint', 'writerEndpoint'], ['--writer-key-env', 'writerKeyEnv'], ['--writer-api', 'writerApi'], ['--writer-model', 'writerModel'],
   ]);

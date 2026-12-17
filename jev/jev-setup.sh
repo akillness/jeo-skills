@@ -62,6 +62,8 @@ MODE_CLI_SET=false
 CONFIG_ONLY=false
 ENDPOINT_OVERRIDE=""
 ENDPOINT_OVERRIDE_SET=false
+DRIVER_OVERRIDE=""
+DRIVER_OVERRIDE_SET=false
 MODEL_OVERRIDE=""
 MODEL_OVERRIDE_SET=false
 MODEL_DIR_OVERRIDE=""
@@ -154,6 +156,9 @@ while [ "$#" -gt 0 ]; do
       MODE="$2"; MODE_CLI_SET=true; shift 2 ;;
     --config-only)
       CONFIG_ONLY=true; shift ;;
+    --driver)
+      [ "$#" -ge 2 ] && [ -n "$2" ] || fail '--driver requires a non-empty driver id'
+      DRIVER_OVERRIDE="$2"; DRIVER_OVERRIDE_SET=true; shift 2 ;;
     --endpoint)
       [ "$#" -ge 2 ] && [ -n "$2" ] || fail '--endpoint requires a non-empty URL'
       ENDPOINT_OVERRIDE="$2"; ENDPOINT_OVERRIDE_SET=true; shift 2 ;;
@@ -191,7 +196,7 @@ while [ "$#" -gt 0 ]; do
     --stop) ACTION=stop; shift ;;
     --help|-h)
       printf 'Usage: jev-setup.sh [--profile <id>] [--agent <runtime>] [--mode api|local|jevos|ollama|lmstudio|systemone]\n'
-      printf '       [--config-only] [--endpoint <url>] [--model <id>] [--model-dir <path>] [--key-env <ENVNAME>]\n'
+      printf '       [--config-only] [--driver <typesafe|decide|vllm-jev-decision|gemini-decision>] [--endpoint <url>] [--model <id>] [--model-dir <path>] [--key-env <ENVNAME>]\n'
       printf '       [--route-backend <kind>] [--prune-backend <kind>] [--review-backend <kind>]\n'
       printf '       [--fallback <op>=<kind[,kind]>] [--validated-model <id>]\n'
       printf '       [--auto-model] [--migrate-qev] [--calibrate] [--install-daemon]\n'
@@ -504,6 +509,9 @@ elif [ "$MODE" = localhost ]; then
 fi
 case "$MODE" in skip) info 'JEO_SKILLS_JEV=skip — not installing Jev.'; exit 0 ;; api|local|ollama|lmstudio|systemone) ;; *) fail "JEO_SKILLS_JEV must be skip, api, local, jevos, ollama, lmstudio, or systemone (got '$MODE')" ;; esac
 export JEV_MODE="$MODE"
+if [ "$DRIVER_OVERRIDE_SET" = true ] && [ "$MODE" != systemone ]; then
+  fail '--driver is only valid with systemone backend'
+fi
 if [ -n "$PROFILE" ] && [ "$CONFIG_ONLY" != true ]; then
   load_profile_defaults "$PROFILE_DIR/$PROFILE.$MODE.env"
 fi
@@ -584,13 +592,21 @@ if [ "$CONFIG_ONLY" != true ] && [ "$MODE" = api ]; then
   [ -n "$KEY" ] || fail 'Empty API key'
 fi
 if [ "$CONFIG_ONLY" != true ] && [ "$MODE" = systemone ]; then
-  SYSTEMONE_ENDPOINT="${JEV_SYSTEMONE_ENDPOINT:-}"
-  SYSTEMONE_DRIVER="${JEV_SYSTEMONE_DRIVER:-typesafe}"
-  SYSTEMONE_MODEL="${JEV_SYSTEMONE_MODEL:-}"
+  SYSTEMONE_ENDPOINT="${ENDPOINT_OVERRIDE:-${JEV_SYSTEMONE_ENDPOINT:-}}"
+  SYSTEMONE_DRIVER="${DRIVER_OVERRIDE:-${JEV_SYSTEMONE_DRIVER:-typesafe}}"
+  SYSTEMONE_MODEL="${MODEL_OVERRIDE:-${JEV_SYSTEMONE_MODEL:-}}"
   SYSTEMONE_API_KEY="${JEV_SYSTEMONE_API_KEY:-}"
   SYSTEMONE_HEAD_JSON="${JEV_SYSTEMONE_HEAD_JSON:-}"
   SYSTEMONE_CALIBRATION_JSON="${JEV_SYSTEMONE_CALIBRATION_JSON:-}"
   SYSTEMONE_CHOICE_CAP="${JEV_SYSTEMONE_CHOICE_CAP:-}"
+  case "$SYSTEMONE_DRIVER" in typesafe|decide|vllm-jev-decision|gemini-decision) ;; *) fail 'JEV_SYSTEMONE_DRIVER must be typesafe, decide, vllm-jev-decision, or gemini-decision' ;; esac
+  if [ "$SYSTEMONE_DRIVER" = gemini-decision ]; then
+    [ -n "$SYSTEMONE_ENDPOINT" ] || SYSTEMONE_ENDPOINT='https://generativelanguage.googleapis.com/v1beta/decisions'
+    [ -n "$SYSTEMONE_MODEL" ] || SYSTEMONE_MODEL='gemini-decision-2'
+    if [ -z "$SYSTEMONE_API_KEY" ] && [ -n "${GEMINI_API_KEY:-}" ]; then
+      SYSTEMONE_API_KEY="$GEMINI_API_KEY"
+    fi
+  fi
   if [ -z "$SYSTEMONE_ENDPOINT" ]; then
     [ -t 0 ] || fail 'systemone mode without TTY requires JEV_SYSTEMONE_ENDPOINT in the environment'
     printf 'Enter the System One endpoint: '
@@ -603,7 +619,6 @@ if [ "$CONFIG_ONLY" != true ] && [ "$MODE" = systemone ]; then
     read -r SYSTEMONE_MODEL
   fi
   [ -n "$SYSTEMONE_MODEL" ] || fail 'Empty System One model id'
-  case "$SYSTEMONE_DRIVER" in typesafe|decide|vllm-jev-decision) ;; *) fail 'JEV_SYSTEMONE_DRIVER must be typesafe, decide, or vllm-jev-decision' ;; esac
   if [ -t 0 ] && [ -z "$SYSTEMONE_API_KEY" ]; then
     printf 'Enter the optional System One API key (input hidden; press Enter to skip): '
     read -rs SYSTEMONE_API_KEY; printf '\n'
@@ -1011,11 +1026,24 @@ if [ "$CONFIG_ONLY" = true ]; then
       ;;
     systemone)
       [ "$MODEL_DIR_OVERRIDE_SET" = false ] || fail '--model-dir is only valid with local backend'
-      endpoint="${ENDPOINT_OVERRIDE:-$(profile_value JEV_SYSTEMONE_ENDPOINT)}"; [ -n "$endpoint" ] || endpoint='https://api.typesafe.ai/v1/systemone'
+      prev_driver="$(profile_value JEV_SYSTEMONE_DRIVER)"; [ -n "$prev_driver" ] || prev_driver='typesafe'
+      driver="${DRIVER_OVERRIDE:-$prev_driver}"
+      case "$driver" in typesafe|decide|vllm-jev-decision|gemini-decision) ;; *) fail 'JEV_SYSTEMONE_DRIVER must be typesafe, decide, vllm-jev-decision, or gemini-decision' ;; esac
+      if [ "$driver" = gemini-decision ]; then
+        default_endpoint='https://generativelanguage.googleapis.com/v1beta/decisions'
+        default_model='gemini-decision-2'
+      else
+        default_endpoint='https://api.typesafe.ai/v1/systemone'
+        default_model='jev-latest'
+      fi
+      if [ "$DRIVER_OVERRIDE_SET" = true ] && [ "$driver" != "$prev_driver" ]; then
+        endpoint="${ENDPOINT_OVERRIDE:-$default_endpoint}"
+        model="${MODEL_OVERRIDE:-$default_model}"
+      else
+        endpoint="${ENDPOINT_OVERRIDE:-$(profile_value JEV_SYSTEMONE_ENDPOINT)}"; [ -n "$endpoint" ] || endpoint="$default_endpoint"
+        model="${MODEL_OVERRIDE:-$(profile_value JEV_SYSTEMONE_MODEL)}"; [ -n "$model" ] || model="$default_model"
+      fi
       validate_endpoint_url "$endpoint" 'System One endpoint'
-      model="${MODEL_OVERRIDE:-$(profile_value JEV_SYSTEMONE_MODEL)}"; [ -n "$model" ] || model='jev-latest'
-      driver="$(profile_value JEV_SYSTEMONE_DRIVER)"; [ -n "$driver" ] || driver='typesafe'
-      case "$driver" in typesafe|decide|vllm-jev-decision) ;; *) fail 'JEV_SYSTEMONE_DRIVER must be typesafe, decide, or vllm-jev-decision' ;; esac
       { printf 'JEV_SYSTEMONE_ENDPOINT=%s\nJEV_SYSTEMONE_DRIVER=%s\nJEV_SYSTEMONE_MODEL=%s\n' "$endpoint" "$driver" "$model"; [ "$KEY_ENV_SET" = true ] && printf 'JEV_SYSTEMONE_API_KEY=%s\n' "$SECRET_VALUE" || :; } | write_config_only_selected
       ;;
   esac

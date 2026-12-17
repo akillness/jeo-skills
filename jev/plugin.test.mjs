@@ -2107,3 +2107,39 @@ test('jev-controller forwards JEV_DEADLINE_MS and memoizes unchanged context eve
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('configure --backend systemone --driver gemini-decision writes Google defaults without disturbing TypeSafe api', () => {
+  const f = fixture({ profile: 'gem-cfg', backend: 'api', enabled: false });
+  const badDriver = runPlugin(f, [
+    'configure', '--agent', 'claude', '--profile', f.profile,
+    '--backend', 'api', '--driver', 'gemini-decision', '--key-env', 'GEMINI_API_KEY', '--apply',
+  ], { env: { GEMINI_API_KEY: 'gem-key-123' } });
+  assert.notEqual(badDriver.status, 0);
+  assert.match(`${badDriver.stdout}\n${badDriver.stderr}`, /--driver is only valid with systemone backend/);
+
+  const ok = runPlugin(f, [
+    'configure', '--agent', 'claude', '--profile', f.profile,
+    '--backend', 'systemone', '--driver', 'gemini-decision', '--key-env', 'GEMINI_API_KEY', '--apply',
+  ], { env: { GEMINI_API_KEY: 'gem-key-123' } });
+  assert.equal(ok.status, 0, `${ok.stdout}\n${ok.stderr}`);
+  const sysEnv = readFileSync(join(f.profileDir, `${f.profile}.systemone.env`), 'utf8');
+  assert.match(sysEnv, /JEV_SYSTEMONE_DRIVER=gemini-decision/);
+  assert.match(sysEnv, /JEV_SYSTEMONE_ENDPOINT=https:\/\/generativelanguage\.googleapis\.com\/v1beta\/decisions/);
+  assert.match(sysEnv, /JEV_SYSTEMONE_MODEL=gemini-decision-2/);
+  assert.match(sysEnv, /JEV_SYSTEMONE_API_KEY=gem-key-123/);
+
+  const en = runPlugin(f, ['enable', '--agent', 'claude', '--profile', f.profile, '--apply']);
+  assert.equal(en.status, 0, `${en.stdout}\n${en.stderr}`);
+  assert.equal(jsonResult(en).enabled, true);
+
+  // Switching back to typesafe resets defaults cleanly without keeping the Gemini endpoint.
+  const back = runPlugin(f, [
+    'configure', '--agent', 'claude', '--profile', f.profile,
+    '--backend', 'systemone', '--driver', 'typesafe', '--apply',
+  ]);
+  assert.equal(back.status, 0, `${back.stdout}\n${back.stderr}`);
+  const tsEnv = readFileSync(join(f.profileDir, `${f.profile}.systemone.env`), 'utf8');
+  assert.match(tsEnv, /JEV_SYSTEMONE_DRIVER=typesafe/);
+  assert.match(tsEnv, /JEV_SYSTEMONE_ENDPOINT=https:\/\/api\.typesafe\.ai\/v1\/systemone/);
+  assert.match(tsEnv, /JEV_SYSTEMONE_MODEL=jev-latest/);
+});

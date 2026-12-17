@@ -46,8 +46,10 @@ const OP_PARENT = {
   'gate-tool': 'review',
   'calibrate-judge': 'review',
 };
-const SYSTEMONE_DRIVERS = ['typesafe', 'decide', 'vllm-jev-decision'];
+const SYSTEMONE_DRIVERS = ['typesafe', 'decide', 'vllm-jev-decision', 'gemini-decision'];
 const DEFAULT_API_URL = 'https://api.typesafe.ai/v1/systemone';
+const DEFAULT_GEMINI_DECISION_URL = 'https://generativelanguage.googleapis.com/v1beta/decisions';
+const DEFAULT_GEMINI_DECISION_MODEL = 'gemini-decision-2';
 const DEFAULT_LOCAL_URL = 'http://127.0.0.1:8763/v1/systemone';
 const DEFAULT_JEVOS_URL = 'http://127.0.0.1:8017/v1/systemone';
 const THRESHOLD = 0.8;
@@ -66,8 +68,8 @@ const GEN_DEFAULTS = {
   ollama: { endpoint: 'http://127.0.0.1:11434', model: 'hf.co/mradermacher/JEV-9B-GGUF:Q4_K_M', start: 'ollama serve' },
   lmstudio: { endpoint: 'http://127.0.0.1:1234', model: null, start: 'lms server start (or LM Studio → Developer → Start Server), then load JEV-9B-GGUF' },
 };
-const CHOICE_CAPS = { api: 255, qev: 24, jevos: 26, local: 16, ollama: 16, lmstudio: 16, systemone: { typesafe: 255, decide: 256, 'vllm-jev-decision': 16 } };
-const TIMEOUTS = { api: 15000, systemone: { typesafe: 15000, decide: 60000, 'vllm-jev-decision': 60000 }, local: 30000, ollama: 180000, lmstudio: 180000 };
+const CHOICE_CAPS = { api: 255, qev: 24, jevos: 26, local: 16, ollama: 16, lmstudio: 16, systemone: { typesafe: 255, decide: 256, 'vllm-jev-decision': 16, 'gemini-decision': 255 } };
+const TIMEOUTS = { api: 15000, systemone: { typesafe: 15000, decide: 60000, 'vllm-jev-decision': 60000, 'gemini-decision': 15000 }, local: 30000, ollama: 180000, lmstudio: 180000 };
 export const STOPWORDS = new Set(('a an the and or but if then else for to of in on at by with from as is are was were be been being ' +
   'this that these those it its my our your their his her we you they i me us them do does did done have has had having can could ' +
   'should would will shall may might must not no yes so than too very just also into onto over under about after before during while ' +
@@ -230,7 +232,7 @@ function kindConfiguredWith(read, kind, defaultKind) {
     case 'local': return kindFilePresent.local || defaultKind === 'local' || Boolean(read('local', 'JEV_LOCAL_ENDPOINT'));
     case 'ollama': return kindFilePresent.ollama || defaultKind === 'ollama' || Boolean(read('ollama', 'JEV_OLLAMA_ENDPOINT'));
     case 'lmstudio': return kindFilePresent.lmstudio || defaultKind === 'lmstudio' || Boolean(read('lmstudio', 'JEV_LMSTUDIO_ENDPOINT'));
-    case 'systemone': return Boolean(read('systemone', 'JEV_SYSTEMONE_ENDPOINT'));
+    case 'systemone': return Boolean(read('systemone', 'JEV_SYSTEMONE_ENDPOINT') || (read('systemone', 'JEV_SYSTEMONE_DRIVER') === 'gemini-decision' && read('systemone', 'JEV_SYSTEMONE_API_KEY')));
     default: return false;
   }
 }
@@ -239,7 +241,7 @@ function kindConfiguredInFile(kind) { return kindConfiguredWith(cfgFile, kind, F
 // Largest JSON-serialized state a backend can take without silent truncation
 // (local server slices json.dumps(state) at 8,000 chars; AutoTrust serving
 // truncates past ~1,024 tokens; generative chat contexts are small).
-const MAX_STATE_CHARS = { api: 100000, local: 6000, ollama: 6000, lmstudio: 6000, systemone: { typesafe: 100000, decide: 3000, 'vllm-jev-decision': 3000 } };
+const MAX_STATE_CHARS = { api: 100000, local: 6000, ollama: 6000, lmstudio: 6000, systemone: { typesafe: 100000, decide: 3000, 'vllm-jev-decision': 3000, 'gemini-decision': 400000 } };
 
 function stripV1(url) { return String(url).replace(/\/+$/, '').replace(/\/v1$/, ''); }
 
@@ -291,12 +293,16 @@ export function describeBackend(kind, { model: modelOverride } = {}) {
       choiceCap: CHOICE_CAPS[kind], batch: false, timeoutMs: TIMEOUTS[kind], maxStateChars: MAX_STATE_CHARS[kind], start: GEN_DEFAULTS[kind].start };
   }
   const driver = cfg('systemone', 'JEV_SYSTEMONE_DRIVER') || 'typesafe';
+  const isGeminiDecision = driver === 'gemini-decision';
   const capRaw = cfg('systemone', 'JEV_SYSTEMONE_CHOICE_CAP');
   const cap = capRaw ? Number(capRaw) : CHOICE_CAPS.systemone[driver];
-  const desc = { ...base, driver, endpoint: cfg('systemone', 'JEV_SYSTEMONE_ENDPOINT') || null,
-    model: modelOverride || cfg('systemone', 'JEV_SYSTEMONE_MODEL') || null, apiKey: cfg('systemone', 'JEV_SYSTEMONE_API_KEY') || null,
+  const desc = { ...base, driver,
+    endpoint: cfg('systemone', 'JEV_SYSTEMONE_ENDPOINT') || (isGeminiDecision ? DEFAULT_GEMINI_DECISION_URL : null),
+    model: modelOverride || cfg('systemone', 'JEV_SYSTEMONE_MODEL') || (isGeminiDecision ? DEFAULT_GEMINI_DECISION_MODEL : null),
+    apiKey: cfg('systemone', 'JEV_SYSTEMONE_API_KEY') || null,
     headJson: cfg('systemone', 'JEV_SYSTEMONE_HEAD_JSON') || null, calibrationJson: cfg('systemone', 'JEV_SYSTEMONE_CALIBRATION_JSON') || null,
-    choiceCap: Number.isInteger(cap) && cap > 1 ? cap : CHOICE_CAPS.systemone[driver] || 16, batch: driver === 'typesafe',
+    choiceCap: Number.isInteger(cap) && cap > 1 ? cap : CHOICE_CAPS.systemone[driver] || 16,
+    batch: driver === 'typesafe' || isGeminiDecision,
     timeoutMs: TIMEOUTS.systemone[driver] || 60000, maxStateChars: MAX_STATE_CHARS.systemone[driver] || 3000 };
   if (!SYSTEMONE_DRIVERS.includes(driver)) desc.error = `Invalid JEV_SYSTEMONE_DRIVER: ${driver}`;
   else if (desc.configured && !desc.model) desc.error = 'JEV_SYSTEMONE_MODEL is required';
@@ -689,14 +695,133 @@ async function driverGenerative(backend, state, questions, timeoutMs) {
   return { model, answers };
 }
 
-const DRIVERS = { typesafe: driverTypesafe, qev: driverTypesafe, jevos: driverTypesafe, local: driverLocal, decide: driverDecide, 'vllm-jev-decision': driverVllmDecision, generative: driverGenerative };
+// Google Gemini Decisions API (`POST /v1beta/decisions`, `x-goog-api-key`):
+// Evaluates batched typed questions (`choice`, `noul`) over a shared input in a
+// single forward pass with zero output tokens (`gemini-decision-2` / `gemini-decision-1`).
+export async function driverGeminiDecision(backend, state, questions, timeoutMs) {
+  const endpoint = backend.endpoint || DEFAULT_GEMINI_DECISION_URL;
+  const model = backend.model || DEFAULT_GEMINI_DECISION_MODEL;
+  if (!model) throw new Error('Missing model id');
+  let parsedUrl;
+  try { parsedUrl = new URL(endpoint); } catch { throw new Error(`Invalid Gemini Decisions endpoint: ${endpoint}`); }
+  if (parsedUrl.hostname === 'generativelanguage.googleapis.com' && !backend.apiKey) {
+    throw new Error('Missing JEV_SYSTEMONE_API_KEY for Gemini Decisions API');
+  }
+  const wire = {};
+  for (const [id, q] of Object.entries(questions)) {
+    if (q.type === 'choice') {
+      const options = optionsOf(q);
+      if (options.length < 2 || options.length > backend.choiceCap) {
+        throw new Error(`Choice '${id}' has ${options.length} options; gemini-decision accepts 2..${backend.choiceCap}`);
+      }
+      const criteria = {};
+      for (const opt of options) {
+        const desc = q.criteria?.[opt];
+        criteria[opt] = (desc === null || desc === undefined || String(desc).trim() === '') ? String(opt) : asText(desc);
+      }
+      wire[id] = { type: 'choice', instructions: asText(q.instructions), criteria };
+    } else {
+      wire[id] = { type: 'noul', instructions: asText(q.instructions) };
+    }
+  }
+  const headers = backend.apiKey ? { 'x-goog-api-key': backend.apiKey } : {};
+  const body = {
+    model,
+    input: [{ type: 'text', text: asText(state) }],
+    questions: wire,
+  };
+  const { response, payload, text } = await postJson(endpoint, body, headers, timeoutMs, backend.localOnly);
+  if (!response.ok) throw httpError(response, text);
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
+    throw new Error('Malformed Gemini Decisions response: expected an object');
+  }
+  if (!payload.answers || typeof payload.answers !== 'object' || Array.isArray(payload.answers)) {
+    throw new Error('Malformed Gemini Decisions response: answers must be an object');
+  }
+  const ids = Object.keys(questions);
+  const answerIds = Object.keys(payload.answers);
+  if (answerIds.length !== ids.length || answerIds.some(id => !Object.prototype.hasOwnProperty.call(questions, id))) {
+    throw new Error('Malformed Gemini Decisions response: answers do not match requested questions');
+  }
+  const answers = {};
+  for (const id of ids) {
+    const q = questions[id];
+    const item = payload.answers[id];
+    if (!item || typeof item !== 'object' || Array.isArray(item)) {
+      throw new Error(`Malformed Gemini Decisions response: invalid answer for ${id}`);
+    }
+    if (q?.type === 'choice') {
+      const options = optionsOf(q);
+      if (item.type !== undefined && item.type !== 'choice') {
+        throw new Error(`Malformed Gemini Decisions response: invalid type for ${id}`);
+      }
+      const probabilities = item.probabilities;
+      if (!probabilities || typeof probabilities !== 'object' || Array.isArray(probabilities)) {
+        throw new Error(`Malformed Gemini Decisions response: invalid choice probabilities for ${id}`);
+      }
+      const probabilityKeys = Object.keys(probabilities);
+      if (probabilityKeys.length !== options.length || probabilityKeys.some(option => !options.includes(option))) {
+        throw new Error(`Malformed Gemini Decisions response: invalid choice probabilities for ${id}`);
+      }
+      let total = 0;
+      for (const option of options) {
+        const p = probabilities[option];
+        if (!Number.isFinite(p) || p < 0 || p > 1) {
+          throw new Error(`Malformed Gemini Decisions response: invalid choice probabilities for ${id}`);
+        }
+        total += p;
+      }
+      if (!(total > 0) || Math.abs(total - 1) > PROBABILITY_SUM_TOLERANCE) {
+        throw new Error(`Malformed Gemini Decisions response: choice probabilities must sum to 1 for ${id}`);
+      }
+      const normalized = Object.fromEntries(options.map(option => [option, probabilities[option] / total]));
+      if (item.choice !== undefined && (typeof item.choice !== 'string' || !options.includes(item.choice))) {
+        throw new Error(`Malformed Gemini Decisions response: invalid choice for ${id}`);
+      }
+      const selected = typeof item.choice === 'string'
+        ? item.choice
+        : Object.entries(normalized).sort((a, b) => b[1] - a[1])[0][0];
+      const confidence = Number.isFinite(item.confidence) && item.confidence >= 0 && item.confidence <= 1
+        ? item.confidence
+        : choiceConfidence(normalized);
+      answers[id] = { choice: selected, probabilities: normalized, confidence };
+    } else {
+      if (item.type !== undefined && item.type !== 'noul') {
+        throw new Error(`Malformed Gemini Decisions response: invalid type for ${id}`);
+      }
+      const p = item.noul;
+      if (!Number.isFinite(p) || p < 0 || p > 1) {
+        throw new Error(`Malformed Gemini Decisions response: invalid noul for ${id}`);
+      }
+      answers[id] = evaluateNoul(p);
+    }
+  }
+  const served = (typeof payload.model === 'string' && payload.model)
+    || (typeof payload.modelVersion === 'string' && payload.modelVersion)
+    || null;
+  let usage;
+  if (payload.usage && typeof payload.usage === 'object' && !Array.isArray(payload.usage)) {
+    const inputTokens = payload.usage.total_input_tokens ?? payload.usage.input_tokens;
+    const outputTokens = payload.usage.total_output_tokens ?? payload.usage.output_tokens ?? 0;
+    const totalTokens = payload.usage.total_tokens ?? (Number.isFinite(inputTokens) && Number.isFinite(outputTokens) ? inputTokens + outputTokens : undefined);
+    usage = {
+      ...payload.usage,
+      ...(Number.isFinite(inputTokens) ? { input_tokens: inputTokens } : {}),
+      ...(Number.isFinite(outputTokens) ? { output_tokens: outputTokens } : {}),
+      ...(Number.isFinite(totalTokens) ? { total_tokens: totalTokens } : {}),
+    };
+  }
+  return { model: served, answers, ...(usage ? { usage } : {}) };
+}
+
+const DRIVERS = { typesafe: driverTypesafe, qev: driverTypesafe, jevos: driverTypesafe, local: driverLocal, decide: driverDecide, 'vllm-jev-decision': driverVllmDecision, 'gemini-decision': driverGeminiDecision, generative: driverGenerative };
 
 // Only drivers that read a calibrated decision head can ever be attested:
-// hosted/compatible `/v1/systemone`, AutoTrust `/v1/decide`, and the vLLM
-// `jev-decision` logprob head. `generative` (JSON-from-chat) and `local`
-// (base-model logits) are System 2 paths and stay unvalidated no matter what
-// JEV_<KIND>_VALIDATED_MODEL says.
-const ATTESTABLE_DRIVERS = new Set(['typesafe', 'decide', 'vllm-jev-decision']);
+// hosted/compatible `/v1/systemone`, AutoTrust `/v1/decide`, the vLLM
+// `jev-decision` logprob head, and Google's Gemini Decisions API (`/v1beta/decisions`).
+// `generative` (JSON-from-chat) and `local` (base-model logits) are System 2
+// paths and stay unvalidated no matter what JEV_<KIND>_VALIDATED_MODEL says.
+const ATTESTABLE_DRIVERS = new Set(['typesafe', 'decide', 'vllm-jev-decision', 'gemini-decision']);
 export function attestationEligible(backend) { return ATTESTABLE_DRIVERS.has(backend?.driver); }
 function tierFor(backend, servedModel) {
   if (backend.attestedModel) {
@@ -3707,7 +3832,9 @@ async function backendStatus(kind, { timeoutMs = 3000, referenced = true } = {})
     } else if (kind === 'ollama' || kind === 'lmstudio') {
       entry.model = await resolveGenModel(backend, timeoutMs);
     } else if (kind === 'systemone') {
-      const headers = backend.apiKey ? { Authorization: `Bearer ${backend.apiKey}` } : {};
+      const headers = backend.driver === 'gemini-decision'
+        ? (backend.apiKey ? { 'x-goog-api-key': backend.apiKey } : {})
+        : (backend.apiKey ? { Authorization: `Bearer ${backend.apiKey}` } : {});
       let served = null;
       if (backend.driver === 'decide') {
         const { response, payload } = await probe(`${stripV1(backend.endpoint)}/v1/decide/info`, timeoutMs, headers);
@@ -3718,12 +3845,15 @@ async function backendStatus(kind, { timeoutMs = 3000, referenced = true } = {})
       } else {
         const modelsUrl = backend.driver === 'typesafe'
           ? backend.endpoint.replace(/\/+$/, '').replace(/\/systemone$/, '') + '/models'
-          : `${stripV1(backend.endpoint)}/v1/models`;
+          : backend.driver === 'gemini-decision'
+            ? backend.endpoint.replace(/\/+$/, '').replace(/\/decisions$/, '') + '/models'
+            : `${stripV1(backend.endpoint)}/v1/models`;
         const { response, payload } = await probe(modelsUrl, timeoutMs, headers);
         if (!response.ok) throw new Error(`${new URL(modelsUrl).pathname} responded ${response.status}`);
         const list = Array.isArray(payload?.data) ? payload.data : Array.isArray(payload?.models) ? payload.models : null;
         if (!list) throw new Error(`${new URL(modelsUrl).pathname} returned no model list`);
-        const ids = list.map(m => m?.id || m?.name).filter(id => typeof id === 'string');
+        const rawIds = list.map(m => m?.id || m?.name).filter(id => typeof id === 'string');
+        const ids = backend.driver === 'gemini-decision' ? rawIds.map(id => id.replace(/^models\//, '')) : rawIds;
         if (ids.length && backend.model && !ids.includes(backend.model)) throw new Error(`model not served: ${backend.model}`);
         served = ids.includes(backend.model) ? backend.model : null;
         entry.modelsUrl = modelsUrl;

@@ -28,6 +28,7 @@ Then read this file fully before doing anything else in this session.
 ## Current Project State
 
 **Working:**
+  - 2026-12-17 `jev` `gemini-decision` 드라이버 추가(TypeSafe AI API 유지): `jev/jev-harness.mjs`·`jev/jev-plugin.mjs`·`jev/jev-setup.sh`에 Google Gemini Decisions API(`JEV_SYSTEMONE_DRIVER=gemini-decision`, 기본 `gemini-decision-2`, `x-goog-api-key`, `choiceCap=255`, `maxStateChars=400000`, `validated` attestation) 추가 및 `jev/gemini-decision.test.mjs`·`jev/plugin.test.mjs`·CI·문서 동기화.
   - 2026-12-17 `agentic-workers-top10-operators` 번들 7종 추가 (589 스킬 카탈로그):
     - 신규 7종(`auto-ontology`, `agent-desktop`, `openmausbot`, `agent-browser`, `security-audit-skill`, `google-skills`, `herdr`)을 `.agent-skills/skills.json` SSOT + `agentic-workers-top10-operators` 번들 + 관계 그룹(`ontology-and-code-graphs`, `computer-use-agents`, `agent-swarm-runtimes`, `browser-evidence`, `skill-discovery`, `coding-agent-worktree-orchestrators`)에 추가(기존 3종 `official-agent-skills`, `setup-matt-pocock-skills`, `donchitos-game-studios` 유지), 회귀 테스트 `scripts/test_agentic_workers_top10_operators.py`·CI·문서 동기화.
   - 2026-12-17 `llmfit` 스킬 `v1.1.26` 갱신 (`AlexsJones/llmfit` `acf19986`, MIT, 멀티노드 GPU 클러스터 계획·`docs/cluster.md`·`llmfit-web`/`llmfit-desktop`/`llmfit-python`·커뮤니티 벤치마크 반영).
