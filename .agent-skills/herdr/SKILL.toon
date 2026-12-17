@@ -1,0 +1,15 @@
+N:herdr
+D:Operate herdrdev/herdr (Apache-2.0), the zero-Electron single-binary Rust terminal runtime and daemon that hosts multiple coding agents (Claude Code, Codex, Cursor, OpenCode, Grok) across local and SSH machines in one wi
+G:herdr cli-tools ai-cli coding-agents terminal-multiplexer rust ssh-sessions claude-code codex
+U[2]:
+  Operate herdrdev/herdr (Apache-2.0), the zero-Electron single-binary Rust terminal runtime and daemon that hos
+  License & Boundary: Apache-2.0; keep zero upstream Rust source, release binaries, or plugins vendored in jeo-s
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Check herdr binary availability (brew install herdr; mise use -g herdr; or verified release binaries) before i
+  3,Launch herdr in the target project directory; use tmux-style prefix keys (ctrl+b q to detach; herdr to reattac
+  4,When combining local and remote SSH machines in one window; verify SSH host trust and note that session state 
+  5,For agent-to-agent orchestration via the herdr CLI and socket API; keep pane spawning and cross-agent promptin
+  6,Gate installer execution (install.sh/install.ps1/brew install herdr); daemon startup; SSH remote connections; 
+R[1]:
+  Pinned upstream commit fc0f99a5c54e40e60270c4f91c20ebaef03bb924

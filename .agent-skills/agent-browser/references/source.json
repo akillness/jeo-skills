@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "skill": "agent-browser",
+  "repository": "vercel-labs/agent-browser",
+  "commit": "d6336111ab1d60fc0db0dad31ab05731f973c47e",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "c37bf718d8917d6fc07b6828be79f6ad8372ae418d562333dab46ec52675f836",
+      "size": 8856,
+      "url": "https://github.com/vercel-labs/agent-browser/blob/d6336111ab1d60fc0db0dad31ab05731f973c47e/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "014bb31e83d5c2e76aea1cc6e82217346ab41362f32cb355ad0f5c10aa0aeaff",
+      "size": 10931,
+      "url": "https://github.com/vercel-labs/agent-browser/blob/d6336111ab1d60fc0db0dad31ab05731f973c47e/LICENSE"
+    },
+    {
+      "path": "package.json",
+      "sha256": "4029f6214f3f0ff2036e7b4ba294cb7e970f31b1d9ebc3efbec2efc4bc014340",
+      "size": 2987,
+      "url": "https://github.com/vercel-labs/agent-browser/blob/d6336111ab1d60fc0db0dad31ab05731f973c47e/package.json"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "c2da2dccd5a2b80e422cd736e4a8204d69a7d4df82eb415b524180ec9fa1a56e",
+      "size": 10101,
+      "url": "https://github.com/vercel-labs/agent-browser/blob/d6336111ab1d60fc0db0dad31ab05731f973c47e/AGENTS.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "agent-browser"
+    },
+    {
+      "name": "npx"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

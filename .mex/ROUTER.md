@@ -28,6 +28,8 @@ Then read this file fully before doing anything else in this session.
 ## Current Project State
 
 **Working:**
+  - 2026-12-17 `agentic-workers-top10-operators` 번들 7종 추가 (589 스킬 카탈로그):
+    - 신규 7종(`auto-ontology`, `agent-desktop`, `openmausbot`, `agent-browser`, `security-audit-skill`, `google-skills`, `herdr`)을 `.agent-skills/skills.json` SSOT + `agentic-workers-top10-operators` 번들 + 관계 그룹(`ontology-and-code-graphs`, `computer-use-agents`, `agent-swarm-runtimes`, `browser-evidence`, `skill-discovery`, `coding-agent-worktree-orchestrators`)에 추가(기존 3종 `official-agent-skills`, `setup-matt-pocock-skills`, `donchitos-game-studios` 유지), 회귀 테스트 `scripts/test_agentic_workers_top10_operators.py`·CI·문서 동기화.
   - 2026-12-17 `llmfit` 스킬 `v1.1.26` 갱신 (`AlexsJones/llmfit` `acf19986`, MIT, 멀티노드 GPU 클러스터 계획·`docs/cluster.md`·`llmfit-web`/`llmfit-desktop`/`llmfit-python`·커뮤니티 벤치마크 반영).
   - 2026-12-16 `chrome-devtools-mcp` 스킬 `v1.16.0` 갱신 (`ChromeDevTools/chrome-devtools-mcp` `57eb74e3`, `BSD-3-Clause`, 공식 8개 번들 스킬·멀티 클라이언트 플러그인·Android 디버깅·8개 파일 SHA-256 반영).
   - 2026-12-16 `local-coding-and-video-previs-operators` 번들 3종 추가 (582 스킬 카탈로그):

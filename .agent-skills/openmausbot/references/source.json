@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "skill": "openmausbot",
+  "repository": "milind-soni/OpenMausBot",
+  "commit": "e8f40c36a8982ce40eb7bbd4d2621d98a1873a41",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "226eb5825434de715327ef3ff7941e2030bd8edfdb661a004aa8ef017e417751",
+      "size": 36465,
+      "url": "https://github.com/milind-soni/OpenMausBot/blob/e8f40c36a8982ce40eb7bbd4d2621d98a1873a41/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "size": 11358,
+      "url": "https://github.com/milind-soni/OpenMausBot/blob/e8f40c36a8982ce40eb7bbd4d2621d98a1873a41/LICENSE"
+    },
+    {
+      "path": "DESIGN.md",
+      "sha256": "94dbbdaba5a9fa0f318ca8ef0fff5a68f1ac9a11059a1ea1a80e2dba7e68ea29",
+      "size": 29290,
+      "url": "https://github.com/milind-soni/OpenMausBot/blob/e8f40c36a8982ce40eb7bbd4d2621d98a1873a41/DESIGN.md"
+    },
+    {
+      "path": "SECURITY.md",
+      "sha256": "7f8a9c6c1e616e7dbe75f638986bcb9a247cc42049f3236f51b143b25f87d7d8",
+      "size": 5472,
+      "url": "https://github.com/milind-soni/OpenMausBot/blob/e8f40c36a8982ce40eb7bbd4d2621d98a1873a41/SECURITY.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "node"
+    },
+    {
+      "name": "pnpm"
+    },
+    {
+      "name": "docker"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

@@ -366,11 +366,11 @@ node ~/.agents/jev/jev-harness.mjs --profile "${JEV_PROFILE:?Select the current 
 
 ## 📚 Skills List
 
-> Generated from `.agent-skills/skills.json` · 582 skills · expand a category to see its skills.
+> Generated from `.agent-skills/skills.json` · 589 skills · expand a category to see its skills.
 
-### 🌐 Web (80)
+### 🌐 Web (81)
 
-Subcategories: `frontend` (16), `backend` (3), `design` (17), `api` (2), `auth` (1), `data` (13), `testing` (6), `accessibility` (1), `performance` (1), `graphics` (13), `capture` (7)
+Subcategories: `frontend` (16), `backend` (3), `design` (17), `api` (2), `auth` (1), `data` (14), `testing` (6), `accessibility` (1), `performance` (1), `graphics` (13), `capture` (7)
 
 <details>
 <summary>Show Web skills</summary>
@@ -457,12 +457,13 @@ Subcategories: `frontend` (16), `backend` (3), `design` (17), `api` (2), `auth` 
 | `chrome-devtools-mcp` |
 | `threejs-cinematic-scenes` |
 | `playwright` |
+| `auto-ontology` |
 
 </details>
 
-### 🏗 Infrastructure (36)
+### 🏗 Infrastructure (37)
 
-Subcategories: `deployment` (3), `environment` (2), `observability` (4), `security` (11), `cloud-data` (9), `automation` (0), `tooling` (7)
+Subcategories: `deployment` (3), `environment` (2), `observability` (4), `security` (12), `cloud-data` (9), `automation` (0), `tooling` (7)
 
 <details>
 <summary>Show Infrastructure skills</summary>
@@ -505,6 +506,7 @@ Subcategories: `deployment` (3), `environment` (2), `observability` (4), `securi
 | `claude-bughunter` |
 | `gembridge` |
 | `gggateway` |
+| `security-audit-skill` |
 
 </details>
 
@@ -667,9 +669,9 @@ Subcategories: `image` (14), `video` (25), `motion` (6), `audio` (3), `presentat
 
 </details>
 
-### ⌨️ CLI Tools (56)
+### ⌨️ CLI Tools (59)
 
-Subcategories: `developer-cli` (13), `ai-cli` (25), `media-cli` (1), `automation-cli` (8), `search-cli` (8), `benchmark-cli` (1)
+Subcategories: `developer-cli` (13), `ai-cli` (26), `media-cli` (1), `automation-cli` (10), `search-cli` (8), `benchmark-cli` (1)
 
 <details>
 <summary>Show CLI Tools skills</summary>
@@ -732,12 +734,15 @@ Subcategories: `developer-cli` (13), `ai-cli` (25), `media-cli` (1), `automation
 | `all-uncensored-ai` |
 | `strata` |
 | `awesome-free-fable` |
+| `agent-desktop` |
+| `agent-browser` |
+| `herdr` |
 
 </details>
 
-### 🤖 AI & Agents (106)
+### 🤖 AI & Agents (108)
 
-Subcategories: `orchestration` (33), `agent-frameworks` (27), `skill-authoring` (6), `evaluation` (10), `memory` (10), `planning-review` (13), `discovery` (5), `prompting` (2)
+Subcategories: `orchestration` (34), `agent-frameworks` (27), `skill-authoring` (7), `evaluation` (10), `memory` (10), `planning-review` (13), `discovery` (5), `prompting` (2)
 
 <details>
 <summary>Show AI &amp; Agents skills</summary>
@@ -850,6 +855,8 @@ Subcategories: `orchestration` (33), `agent-frameworks` (27), `skill-authoring` 
 | `awesome-chatgpt-trading` |
 | `ai-api-gateway-rankings` |
 | `mirabase` |
+| `openmausbot` |
+| `google-skills` |
 
 </details>
 
@@ -1110,6 +1117,7 @@ The manifest `.agent-skills/skills.json` is authoritative. Edit metadata there, 
 
 | Change | Details |
 |--------|---------|
+| **Agentic workers Top-10 operators (`agentic-workers-top10-operators`, `589 skills total`)** | Adds 7 source-pinned operator skills (alongside 3 already-cataloged siblings from the weekly Top-10 roundup: [`official-agent-skills`](.agent-skills/official-agent-skills/SKILL.md) `anthropics/skills`, [`setup-matt-pocock-skills`](.agent-skills/setup-matt-pocock-skills/SKILL.md) `mattpocock/skills`, and [`donchitos-game-studios`](.agent-skills/donchitos-game-studios/SKILL.md) `Donchitos/Claude-Code-Game-Studios`): [`auto-ontology`](.agent-skills/auto-ontology/SKILL.md) (`NVIDIA/auto-ontology`, Apache-2.0 — enterprise semantic graph & Apache Ossie text-to-SQL ontology via MCP/CLI/API), [`agent-desktop`](.agent-skills/agent-desktop/SKILL.md) (`vercel-labs/agent-desktop`, Apache-2.0 — OS accessibility-tree computer-use CLI & C library), [`openmausbot`](.agent-skills/openmausbot/SKILL.md) (`milind-soni/OpenMausBot`, Apache-2.0 — local-first Electron chat-room team of Claude/Codex bots with per-bot VMs), [`agent-browser`](.agent-skills/agent-browser/SKILL.md) (`vercel-labs/agent-browser`, Apache-2.0 — native Rust ref-based browser automation CLI & CDP daemon), [`security-audit-skill`](.agent-skills/security-audit-skill/SKILL.md) (`cloudflare/security-audit-skill`, MIT — six-phase independently verified security audit & threat-model skill), [`google-skills`](.agent-skills/google-skills/SKILL.md) (`google/skills`, Apache-2.0 — official Google & Google Cloud Agent Skills registry), and [`herdr`](.agent-skills/herdr/SKILL.md) (`herdrdev/herdr`, Apache-2.0 — zero-Electron Rust multi-agent terminal runtime across local & SSH machines). Includes `<=1536B` `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, offline `scripts/preflight.py`, synchronized docs, and `scripts/test_agentic_workers_top10_operators.py`. |
 | **`llmfit` refresh to `v1.1.26` (`582 skills total`)** | Refreshes existing [`llmfit`](.agent-skills/llmfit/SKILL.md) from `v1.1.0` (`4b9fdd9c`) to [`AlexsJones/llmfit`](https://github.com/AlexsJones/llmfit) `v1.1.26` (`acf199869fa85d409fdb2fdc10a8edbd1a5cf922`, MIT), adding multi-node GPU cluster planning (`llmfit cluster init --kubernetes` / `--ray-url` / `cluster.toml`, `cluster plan`, `cluster place`, whole-GPU TP/PP placement, Ray token/plain-HTTP safety boundaries), local-first community benchmark measurements (`✓` vs formula estimates), and `llmfit-web` / `llmfit-desktop` / `llmfit-python` / `skills/llmfit-advisor` coverage while keeping the offline `scripts/preflight.py` contract intact. |
 
 ## 🆕 What's New in v2026-12-16

@@ -1,0 +1,15 @@
+N:auto-ontology
+D:Operate NVIDIA/auto-ontology (Apache-2.0), NVIDIA's Python framework for drafting, reconciling, and serving semantic graph-based ontologies over enterprise schemas, metadata, and query history via MCP, CLI, API, and Apac
+G:auto-ontology web data nvidia semantic-layer text-to-sql apache-ossie ontology mcp
+U[2]:
+  Operate NVIDIA/auto-ontology (Apache-2.0), NVIDIA's Python framework for drafting, reconciling, and serving se
+  License & Boundary: Apache-2.0; keep zero upstream Python/frontend/Docker/Helm code vendored in jeo-skills. Au
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Inspect host readiness (python3; uv; docker; git) and review DEPLOYMENT.md / docker-compose.yml / helm/ before
+  3,Start from read-only schema; metadata; and query-history ingestion to draft the initial Apache Ossie ontology 
+  4,Require domain-expert review and certification of business metric definitions (e.g.; revenue recognition; join
+  5,Keep credentials in local .env (per .env.example; never committed) and avoid exposing unauthenticated API/MCP 
+  6,Gate git clone; uv sync; docker compose up; Helm deployments; database connections; and agent MCP registration
+R[1]:
+  Pinned upstream commit 48dd4938aacaa8d8a80b87399cb5247abed94058

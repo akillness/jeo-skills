@@ -2300,3 +2300,23 @@ python3 "$SKILLS_ROOT/cpp-motion-guide/scripts/preflight.py" --json
 
 - Installing this bundle copies only `SKILL.md`, `SKILL.toon`, `references/upstream.md`, `references/source.json`, `evals/evals.json`, and the offline `scripts/preflight.py` checker — multi-GB `Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF` weights/engram tables (`llama.cpp`), `data/prompts.json` media assets, and local C++/Metal/Direct3D 11 MP4 renders remain on demand.
 - Keep `MIT AND CC-BY-4.0` (`awesome-free-fable`) and upstream assets unvendored; bind `llama-server` to `127.0.0.1`, keep hosted sponsor/generation links opt-in, stop before paid cloud video jobs, and gate repo clones, multi-GB model downloads, compiler/FFmpeg installs, server launches, and IDE/OpenCode config edits with explicit user confirmation.
+
+### Agentic Workers Top-10 Operators (On-Demand, 7 New + 3 Existing Curated Repositories)
+
+The `agentic-workers-top10-operators` bundle adds 7 source-pinned operator skills alongside 3 already-cataloged siblings ([`official-agent-skills`](../.agent-skills/official-agent-skills/SKILL.md) `anthropics/skills`, [`setup-matt-pocock-skills`](../.agent-skills/setup-matt-pocock-skills/SKILL.md) `mattpocock/skills`, and [`donchitos-game-studios`](../.agent-skills/donchitos-game-studios/SKILL.md) `Donchitos/Claude-Code-Game-Studios`) — [`auto-ontology`](../.agent-skills/auto-ontology/SKILL.md) (`NVIDIA/auto-ontology`, `Apache-2.0`), [`agent-desktop`](../.agent-skills/agent-desktop/SKILL.md) (`vercel-labs/agent-desktop`, `Apache-2.0`), [`openmausbot`](../.agent-skills/openmausbot/SKILL.md) (`milind-soni/OpenMausBot`, `Apache-2.0`), [`agent-browser`](../.agent-skills/agent-browser/SKILL.md) (`vercel-labs/agent-browser`, `Apache-2.0`), [`security-audit-skill`](../.agent-skills/security-audit-skill/SKILL.md) (`cloudflare/security-audit-skill`, `MIT`), [`google-skills`](../.agent-skills/google-skills/SKILL.md) (`google/skills`, `Apache-2.0`), and [`herdr`](../.agent-skills/herdr/SKILL.md) (`herdrdev/herdr`, `Apache-2.0`):
+
+```bash
+python3 "$SKILLS_ROOT/jeo-skill/scripts/jeo-skill.py" install \
+  --bundle agentic-workers-top10-operators --global --dry-run
+
+python3 "$SKILLS_ROOT/auto-ontology/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/agent-desktop/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/openmausbot/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/agent-browser/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/security-audit-skill/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/google-skills/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/herdr/scripts/preflight.py" --json
+```
+
+- Installing this bundle copies only `SKILL.md`, `SKILL.toon`, `references/upstream.md`, `references/source.json`, `evals/evals.json`, and the offline `scripts/preflight.py` checker — NVIDIA Auto Ontology Docker/Helm/MCP stacks, `agent-desktop`/`agent-browser`/`herdr` native binaries, OpenMausBot Electron/VM releases, Cloudflare container sandboxes, and `google/skills` catalog sub-skills remain on demand.
+- Require human certification of Auto Ontology KPI drafts, treat `agent-desktop` captures as private, respect `aside-browser` priority on local macOS (never attach `--cdp`/`--auto-connect` to personal Chrome without consent), run `security-audit-skill` outside untrusted repos inside a disposable read-only container, install `google/skills` selectively, and gate installers, Docker/VM launches, SSH connections, and sub-agent spend with explicit user confirmation.

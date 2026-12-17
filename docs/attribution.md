@@ -355,3 +355,17 @@ These six source-pinned operator skills form the `trending-ai-agents-and-3d-oper
 | `cpp-motion-guide` | [cth9191/cpp-motion-guide @ 59217c6](https://github.com/cth9191/cpp-motion-guide/tree/59217c675c8528a8ebcd5c2c71b4d9f5f5cad00d) | MIT |
 
 These three source-pinned operator skills form the `local-coding-and-video-previs-operators` bundle with audited commit/file SHA-256 digests in `references/source.json` and zero upstream scripts, C++ engine code, model weights, JSON dumps, or preview media vendored. Six coordinated zero-code Windows installer lure / jailbreak repositories from the same roundup were explicitly excluded on security and policy grounds (each contained only `README.md`, `index.html`, and a randomized PNG download button linking to GitHub Pages, with 0 forks and ~223–224 bot-farmed stars pushed within a 96-second burst on 2026-12-15): `solarlifesolarservices-web/topaz-video-ai-pipeline`, `mdkishere33/topaz-video-enhance-ai`, `mk456359k-ctrl/sora-ai-jailbreak`, `vishnuvardhan118/windsurf-ai-jailbreak`, `Shamshah123/invideo-ai-environment`, and `totallynotame123-png/topaz-sharpen-ai-environment`.
+
+## Agentic workers Top-10 operators
+
+| Component | Source | License |
+|-----------|--------|---------|
+| `auto-ontology` | [NVIDIA/auto-ontology @ 48dd493](https://github.com/NVIDIA/auto-ontology/tree/48dd4938aacaa8d8a80b87399cb5247abed94058) | Apache-2.0 |
+| `agent-desktop` | [vercel-labs/agent-desktop @ 5cea3a7](https://github.com/vercel-labs/agent-desktop/tree/5cea3a7d4a06193191602e34b11f61e2d70ddbd6) | Apache-2.0 |
+| `openmausbot` | [milind-soni/OpenMausBot @ e8f40c3](https://github.com/milind-soni/OpenMausBot/tree/e8f40c36a8982ce40eb7bbd4d2621d98a1873a41) | Apache-2.0 |
+| `agent-browser` | [vercel-labs/agent-browser @ d633611](https://github.com/vercel-labs/agent-browser/tree/d6336111ab1d60fc0db0dad31ab05731f973c47e) | Apache-2.0 |
+| `security-audit-skill` | [cloudflare/security-audit-skill @ 0f8d276](https://github.com/cloudflare/security-audit-skill/tree/0f8d276b99c3d6ad50bd37c919d8ee76f92c5ba9) | MIT |
+| `google-skills` | [google/skills @ b1bd1fc](https://github.com/google/skills/tree/b1bd1fc39225d75993056b6e973509bb7d8327d6) | Apache-2.0 |
+| `herdr` | [herdrdev/herdr @ fc0f99a](https://github.com/herdrdev/herdr/tree/fc0f99a5c54e40e60270c4f91c20ebaef03bb924) | Apache-2.0 |
+
+These seven source-pinned operator skills form the `agentic-workers-top10-operators` bundle alongside three already-cataloged repositories from the same Top-10 roundup (`anthropics/skills` via `official-agent-skills`, `mattpocock/skills` via `setup-matt-pocock-skills` and individual engineering skills, and `Donchitos/Claude-Code-Game-Studios` via `donchitos-game-studios`), recording audited commit/file SHA-256 digests in `references/source.json` with zero upstream binaries, containers, catalogs, or source trees vendored.

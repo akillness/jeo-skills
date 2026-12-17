@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "skill": "google-skills",
+  "repository": "google/skills",
+  "commit": "b1bd1fc39225d75993056b6e973509bb7d8327d6",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "896c54a63fa5faf08b29ddf3211b826f6ad2107ab8e5bdec59a682bba1ed4793",
+      "size": 25727,
+      "url": "https://github.com/google/skills/blob/b1bd1fc39225d75993056b6e973509bb7d8327d6/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "size": 11358,
+      "url": "https://github.com/google/skills/blob/b1bd1fc39225d75993056b6e973509bb7d8327d6/LICENSE"
+    },
+    {
+      "path": "index.json",
+      "sha256": "40c5b23f881d1763f84290f6b675af5e0300793d932646387c8abd655974f68e",
+      "size": 183900,
+      "url": "https://github.com/google/skills/blob/b1bd1fc39225d75993056b6e973509bb7d8327d6/index.json"
+    }
+  ],
+  "tools": [
+    {
+      "name": "npx"
+    },
+    {
+      "name": "python3"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

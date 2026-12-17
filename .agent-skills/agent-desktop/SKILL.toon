@@ -1,0 +1,15 @@
+N:agent-desktop
+D:Operate vercel-labs/agent-desktop (Apache-2.0), Vercel Labs' OS accessibility-tree computer-use CLI and C library for macOS, Windows, and Linux that returns structured JSON UI trees with element refs so AI agents click, 
+G:agent-desktop cli-tools automation-cli vercel-labs computer-use accessibility-tree desktop-automation rust-cli c-library
+U[2]:
+  Operate vercel-labs/agent-desktop (Apache-2.0), Vercel Labs' OS accessibility-tree computer-use CLI and C libr
+  License & Boundary: Apache-2.0; keep zero upstream Rust/C/npm binaries vendored in jeo-skills. Snapshots, clip
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Check agent-desktop CLI availability and OS accessibility prerequisites (CONCEPTS.md) before installing via np
+  3,Prefer accessibility-tree JSON snapshots with element refs over raw full-screen pixel screenshots; re-snapshot
+  4,Treat desktop snapshots; clipboard reads; and screenshots as sensitive private content — never paste them into
+  5,Scope automation strictly to the target application/window and verify each ref target before clicking; typing;
+  6,Gate npm install -g agent-desktop; Cargo builds; macOS Accessibility permission changes; and live desktop inpu
+R[1]:
+  Pinned upstream commit 5cea3a7d4a06193191602e34b11f61e2d70ddbd6

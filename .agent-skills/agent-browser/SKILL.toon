@@ -1,0 +1,15 @@
+N:agent-browser
+D:Operate vercel-labs/agent-browser (Apache-2.0), Vercel Labs' native Rust browser automation CLI for AI agents that drives persistent daemon-backed browser sessions via compact accessibility-tree snapshots (agent-browser 
+G:agent-browser cli-tools automation-cli vercel-labs browser-automation cdp accessibility-tree rust-cli headless-browser
+U[2]:
+  Operate vercel-labs/agent-browser (Apache-2.0), Vercel Labs' native Rust browser automation CLI for AI agents 
+  License & Boundary: Apache-2.0; keep zero upstream Rust/npm binaries or browser caches vendored in jeo-skills.
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Check whether aside-browser takes precedence on local macOS; use agent-browser when explicitly requested; in h
+  3,Load version-matched CLI guidance directly from the installed binary (agent-browser skills get core / agent-br
+  4,Follow the ref loop strictly: agent-browser open <url> -> agent-browser snapshot -i -> act on @eN refs -> re-s
+  5,Use isolated --session profiles for untrusted sites; never pass --cdp or --auto-connect against a personal Chr
+  6,Gate npm install -g agent-browser; brew install agent-browser; agent-browser install (Chrome for Testing downl
+R[1]:
+  Pinned upstream commit d6336111ab1d60fc0db0dad31ab05731f973c47e

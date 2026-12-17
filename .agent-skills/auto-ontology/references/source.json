@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "skill": "auto-ontology",
+  "repository": "NVIDIA/auto-ontology",
+  "commit": "48dd4938aacaa8d8a80b87399cb5247abed94058",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "59652cd2d249a2f27a8ec829a621aee4539604c6c16f4313ae14d4f98d4318b7",
+      "size": 28029,
+      "url": "https://github.com/NVIDIA/auto-ontology/blob/48dd4938aacaa8d8a80b87399cb5247abed94058/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "f30c028cc160cd27972bf845c9e44c703201903d226cecaf827b39fbf8f61d5e",
+      "size": 11432,
+      "url": "https://github.com/NVIDIA/auto-ontology/blob/48dd4938aacaa8d8a80b87399cb5247abed94058/LICENSE"
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "ffd2ae8e953332970b03dd637eb0bfee032f4c3827d006001b9b5ae66e57ba52",
+      "size": 4965,
+      "url": "https://github.com/NVIDIA/auto-ontology/blob/48dd4938aacaa8d8a80b87399cb5247abed94058/pyproject.toml"
+    },
+    {
+      "path": "DEPLOYMENT.md",
+      "sha256": "68989c621689e3df61e717a147eb93f5f38ddf7e86c7b877fa50465838624b1c",
+      "size": 2568,
+      "url": "https://github.com/NVIDIA/auto-ontology/blob/48dd4938aacaa8d8a80b87399cb5247abed94058/DEPLOYMENT.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    },
+    {
+      "name": "uv"
+    },
+    {
+      "name": "docker"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

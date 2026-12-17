@@ -1,0 +1,15 @@
+N:google-skills
+D:Browse, inspect, and selectively adopt google/skills (Apache-2.0), Google's official Agent Skills catalog for Google products and Google Cloud (IAM/onboarding/foundation recipes, multi-product solution architectures, Age
+G:google-skills ai-agents skill-authoring google-cloud agent-skills skills-catalog gcp iam skills-sh
+U[2]:
+  Browse, inspect, and selectively adopt google/skills (Apache-2.0), Google's official Agent Skills catalog for 
+  License & Boundary: Apache-2.0; keep zero upstream skills/ trees or index.json catalog blobs vendored in jeo-s
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Query the upstream index.json (or README.md catalog sections) to identify only the specific Google / Google Cl
+  3,Distinguish Google Cloud architecture/IAM/solution skills (google/skills) from Anthropic's catalog (official-a
+  4,Prefer project-scoped installation or selective --skill flags when invoking npx skills add google/skills so un
+  5,Keep gcloud authentication; IAM role grants; and billing-enabled GCP resource deployments gated behind explici
+  6,Gate git clone; npx skills add google/skills; npx skills update; and any cloud infrastructure changes with exp
+R[1]:
+  Pinned upstream commit b1bd1fc39225d75993056b6e973509bb7d8327d6

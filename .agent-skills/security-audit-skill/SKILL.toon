@@ -1,0 +1,15 @@
+N:security-audit-skill
+D:Operate cloudflare/security-audit-skill (MIT), Cloudflare's multi-phase coding-agent security audit skill (seeding Cloudflare's vulnerability discovery harness) that runs whole-codebase audits, branch-vs-main CI security
+G:security-audit-skill infrastructure security cloudflare security-audit threat-modeling vulnerability-harness container-sandbox code-security
+U[2]:
+  Operate cloudflare/security-audit-skill (MIT), Cloudflare's multi-phase coding-agent security audit skill (see
+  License & Boundary: MIT; keep zero upstream audit scripts or container files vendored in jeo-skills. Always sc
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Verify authorization scope (owned or explicitly permitted repository only) and NEVER launch the auditing agent
+  3,Isolate untrusted codebases inside a disposable container or VM (Docker/Podman/Cloudflare Containers per conta
+  4,When installing the upstream skill into a harness; resolve symlinks with cp -rL ~/src/security-audit-skill/ski
+  5,Present the audit plan; sub-agent count; estimated runtime (20–40 min small / 1–2.5 hr medium); and token cost
+  6,Gate git clone; skill directory copies; container launches; sub-agent fan-out spend; public advisory lookups; 
+R[1]:
+  Pinned upstream commit 0f8d276b99c3d6ad50bd37c919d8ee76f92c5ba9

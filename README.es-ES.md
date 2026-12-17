@@ -369,11 +369,11 @@ Consulta la [guía de instalación](setup-all-skills-prompt.md#jev-control-plane
 
 ## 📚 Lista de Habilidades
 
-> Generado desde `.agent-skills/skills.json` · 582 habilidades · despliega una categoría para ver sus habilidades.
+> Generado desde `.agent-skills/skills.json` · 589 habilidades · despliega una categoría para ver sus habilidades.
 
-### 🌐 Web (80)
+### 🌐 Web (81)
 
-Subcategorías: `frontend` (16), `backend` (3), `design` (17), `api` (2), `auth` (1), `data` (13), `testing` (6), `accessibility` (1), `performance` (1), `graphics` (13), `capture` (7)
+Subcategorías: `frontend` (16), `backend` (3), `design` (17), `api` (2), `auth` (1), `data` (14), `testing` (6), `accessibility` (1), `performance` (1), `graphics` (13), `capture` (7)
 
 <details>
 <summary>Ver habilidades</summary>
@@ -460,12 +460,13 @@ Subcategorías: `frontend` (16), `backend` (3), `design` (17), `api` (2), `auth`
 | `chrome-devtools-mcp` |
 | `threejs-cinematic-scenes` |
 | `playwright` |
+| `auto-ontology` |
 
 </details>
 
-### 🏗 Infraestructura (36)
+### 🏗 Infraestructura (37)
 
-Subcategorías: `deployment` (3), `environment` (2), `observability` (4), `security` (11), `cloud-data` (9), `automation` (0), `tooling` (7)
+Subcategorías: `deployment` (3), `environment` (2), `observability` (4), `security` (12), `cloud-data` (9), `automation` (0), `tooling` (7)
 
 <details>
 <summary>Ver habilidades</summary>
@@ -508,6 +509,7 @@ Subcategorías: `deployment` (3), `environment` (2), `observability` (4), `secur
 | `claude-bughunter` |
 | `gembridge` |
 | `gggateway` |
+| `security-audit-skill` |
 
 </details>
 
@@ -670,9 +672,9 @@ Subcategorías: `image` (14), `video` (25), `motion` (6), `audio` (3), `presenta
 
 </details>
 
-### ⌨️ Herramientas CLI (56)
+### ⌨️ Herramientas CLI (59)
 
-Subcategorías: `developer-cli` (13), `ai-cli` (25), `media-cli` (1), `automation-cli` (8), `search-cli` (8), `benchmark-cli` (1)
+Subcategorías: `developer-cli` (13), `ai-cli` (26), `media-cli` (1), `automation-cli` (10), `search-cli` (8), `benchmark-cli` (1)
 
 <details>
 <summary>Ver habilidades</summary>
@@ -735,12 +737,15 @@ Subcategorías: `developer-cli` (13), `ai-cli` (25), `media-cli` (1), `automatio
 | `all-uncensored-ai` |
 | `strata` |
 | `awesome-free-fable` |
+| `agent-desktop` |
+| `agent-browser` |
+| `herdr` |
 
 </details>
 
-### 🤖 IA y Agentes (106)
+### 🤖 IA y Agentes (108)
 
-Subcategorías: `orchestration` (33), `agent-frameworks` (27), `skill-authoring` (6), `evaluation` (10), `memory` (10), `planning-review` (13), `discovery` (5), `prompting` (2)
+Subcategorías: `orchestration` (34), `agent-frameworks` (27), `skill-authoring` (7), `evaluation` (10), `memory` (10), `planning-review` (13), `discovery` (5), `prompting` (2)
 
 <details>
 <summary>Ver habilidades</summary>
@@ -853,6 +858,8 @@ Subcategorías: `orchestration` (33), `agent-frameworks` (27), `skill-authoring`
 | `awesome-chatgpt-trading` |
 | `ai-api-gateway-rankings` |
 | `mirabase` |
+| `openmausbot` |
+| `google-skills` |
 
 </details>
 

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "skill": "agent-desktop",
+  "repository": "vercel-labs/agent-desktop",
+  "commit": "5cea3a7d4a06193191602e34b11f61e2d70ddbd6",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "31bcfabc170483bf70d5945f52a6c077f039d378d74cf2c194488274c462f5c8",
+      "size": 10798,
+      "url": "https://github.com/vercel-labs/agent-desktop/blob/5cea3a7d4a06193191602e34b11f61e2d70ddbd6/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "size": 11358,
+      "url": "https://github.com/vercel-labs/agent-desktop/blob/5cea3a7d4a06193191602e34b11f61e2d70ddbd6/LICENSE"
+    },
+    {
+      "path": "Cargo.toml",
+      "sha256": "40606c35ab9ddbe490462c137ac34b0aa7d8808b1bee5e6981a9e5a58c13079c",
+      "size": 1983,
+      "url": "https://github.com/vercel-labs/agent-desktop/blob/5cea3a7d4a06193191602e34b11f61e2d70ddbd6/Cargo.toml"
+    },
+    {
+      "path": "CONCEPTS.md",
+      "sha256": "add809ab2a20e185a1d497f54549b9cd7fdd5f39fb51d28b9107de3820bbc113",
+      "size": 47874,
+      "url": "https://github.com/vercel-labs/agent-desktop/blob/5cea3a7d4a06193191602e34b11f61e2d70ddbd6/CONCEPTS.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "agent-desktop"
+    },
+    {
+      "name": "npx"
+    },
+    {
+      "name": "cargo"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

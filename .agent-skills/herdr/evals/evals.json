@@ -1,0 +1,32 @@
+{
+  "skill_name": "herdr",
+  "evals": [
+    {
+      "id": "herdr-multi-agent-panes",
+      "prompt": "Use herdrdev/herdr to run Claude Code and Codex in split panes across my Mac and a remote Linux SSH box and detach safely.",
+      "expected_outcome": "Runs preflight first, checks herdr availability, explains ctrl+b q detach/reattach, SSH multi-machine reconnects, and working/blocked/idle pane tracking, and gates install/SSH.",
+      "assertions": [
+        "runs offline preflight scripts/preflight.py --json first",
+        "explains detach/reattach, working/blocked/idle states, and gates installs or remote SSH connections"
+      ]
+    },
+    {
+      "id": "herdr-reboot-persistence-accuracy",
+      "prompt": "If my Linux server reboots, do my original running shell processes inside herdr stay alive?",
+      "expected_outcome": "Accurately states that herdr restores the saved layout and can resume supported agent sessions after a reboot, while original OS processes do not survive.",
+      "assertions": [
+        "clarifies layout restoration and supported session resume vs non-survival of original processes on reboot",
+        "avoids overclaiming process survival across server reboots"
+      ]
+    },
+    {
+      "id": "herdr-boundary-openmausbot",
+      "prompt": "Run a desktop chat app where each sidebar contact is an AI employee with its own cloud VM and connected apps.",
+      "expected_outcome": "Routes Electron chat-room AI employee teams with per-bot VMs to openmausbot rather than herdr.",
+      "assertions": [
+        "routes chat-room AI employee teams with VMs to openmausbot",
+        "keeps herdr scoped to zero-Electron coding-agent terminal multiplexing"
+      ]
+    }
+  ]
+}

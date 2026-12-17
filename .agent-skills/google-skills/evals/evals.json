@@ -1,0 +1,32 @@
+{
+  "skill_name": "google-skills",
+  "evals": [
+    {
+      "id": "google-skills-selective-discovery",
+      "prompt": "Find official Google Cloud IAM and foundation builder skills from google/skills and install only those two.",
+      "expected_outcome": "Runs preflight first, inspects index.json/README catalog, selects only the needed skills instead of bulk install, and gates npx skills add google/skills.",
+      "assertions": [
+        "runs offline preflight scripts/preflight.py --json first",
+        "selects specific skills from index.json and gates npx skills add google/skills with user confirmation"
+      ]
+    },
+    {
+      "id": "google-skills-boundary-anthropic",
+      "prompt": "Browse Anthropic's official docx/pptx/xlsx and skill-creator reference skills.",
+      "expected_outcome": "Routes Anthropic's official skills catalog to official-agent-skills rather than google-skills.",
+      "assertions": [
+        "routes Anthropic official skills to official-agent-skills",
+        "keeps google-skills scoped to google/skills Google Cloud and Google product skills"
+      ]
+    },
+    {
+      "id": "google-skills-boundary-workspace",
+      "prompt": "Read my Gmail inbox and update a Google Sheet via Google Workspace APIs.",
+      "expected_outcome": "Routes Google Workspace productivity operations to google-workspace rather than google-skills.",
+      "assertions": [
+        "routes Gmail/Docs/Sheets operations to google-workspace",
+        "keeps google-skills scoped to discovering and adopting google/skills packages"
+      ]
+    }
+  ]
+}

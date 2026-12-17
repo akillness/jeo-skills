@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "skill": "security-audit-skill",
+  "repository": "cloudflare/security-audit-skill",
+  "commit": "0f8d276b99c3d6ad50bd37c919d8ee76f92c5ba9",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "230932da5587d340479288827e09fe0a4eb610c5540daa3917a8dfc00d29c387",
+      "size": 30032,
+      "url": "https://github.com/cloudflare/security-audit-skill/blob/0f8d276b99c3d6ad50bd37c919d8ee76f92c5ba9/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "e598e694aa506650c7192d5ea3be0e50aca0d356ea00551c53429f0b01eb6391",
+      "size": 1078,
+      "url": "https://github.com/cloudflare/security-audit-skill/blob/0f8d276b99c3d6ad50bd37c919d8ee76f92c5ba9/LICENSE"
+    },
+    {
+      "path": "skills/security-audit/SKILL.md",
+      "sha256": "aaa50f472a339eb6ee810d9f7e6fb695f93c0c33bb426b816e2de62dc1445165",
+      "size": 39847,
+      "url": "https://github.com/cloudflare/security-audit-skill/blob/0f8d276b99c3d6ad50bd37c919d8ee76f92c5ba9/skills/security-audit/SKILL.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "node"
+    },
+    {
+      "name": "git"
+    },
+    {
+      "name": "docker"
+    }
+  ]
+}

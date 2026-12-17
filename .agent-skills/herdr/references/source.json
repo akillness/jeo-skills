@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "skill": "herdr",
+  "repository": "herdrdev/herdr",
+  "commit": "fc0f99a5c54e40e60270c4f91c20ebaef03bb924",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "9b3943664e3c4cf928c1e317f1de632d9a051e59c4b8b6b0e93f1decc43dbb3d",
+      "size": 5003,
+      "url": "https://github.com/herdrdev/herdr/blob/fc0f99a5c54e40e60270c4f91c20ebaef03bb924/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "size": 11357,
+      "url": "https://github.com/herdrdev/herdr/blob/fc0f99a5c54e40e60270c4f91c20ebaef03bb924/LICENSE"
+    },
+    {
+      "path": "Cargo.toml",
+      "sha256": "0df0ace6b28a40a76b8c4c27c6d702ddef38ae28f1d70439ed1ed74d43709130",
+      "size": 3287,
+      "url": "https://github.com/herdrdev/herdr/blob/fc0f99a5c54e40e60270c4f91c20ebaef03bb924/Cargo.toml"
+    }
+  ],
+  "tools": [
+    {
+      "name": "herdr"
+    },
+    {
+      "name": "git"
+    },
+    {
+      "name": "ssh"
+    }
+  ]
+}

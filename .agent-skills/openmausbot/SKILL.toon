@@ -1,0 +1,15 @@
+N:openmausbot
+D:Operate milind-soni/OpenMausBot (Apache-2.0, also known as MausBot / formerly OpenGrokBot), a local-first open-source team-of-AI-bots chat desktop app (Electron + React 19 + TypeScript) where each sidebar contact runs a 
+G:openmausbot ai-agents orchestration mausbot multi-agent-chat electron claude-code codex agent-vm
+U[2]:
+  Operate milind-soni/OpenMausBot (Apache-2.0, also known as MausBot / formerly OpenGrokBot), a local-first open
+  License & Boundary: Apache-2.0; keep zero upstream Electron binaries, TypeScript source, or preview assets ven
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Review DESIGN.md and SECURITY.md before connecting local Claude/Codex runtimes; external connectors; or bot vi
+  3,Choose between signed release installers (macOS .dmg; Windows .exe; Ubuntu .deb/AppImage; Fedora .rpm) or loca
+  4,Configure per-bot approval boundaries so sensitive actions (email drafts; repo writes; cloud purchases; app co
+  5,Keep API keys; OAuth tokens; and .env secrets local-only (never committed) and keep optional sponsor/inference
+  6,Gate installer downloads; git clone; pnpm install; docker compose up; VM provisioning; and external app connec
+R[1]:
+  Pinned upstream commit e8f40c36a8982ce40eb7bbd4d2621d98a1873a41

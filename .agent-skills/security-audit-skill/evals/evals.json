@@ -1,0 +1,32 @@
+{
+  "skill_name": "security-audit-skill",
+  "evals": [
+    {
+      "id": "security-audit-container-isolation",
+      "prompt": "Run cloudflare/security-audit-skill on a third-party open-source repository we are evaluating.",
+      "expected_outcome": "Runs preflight first, starts the agent outside the target repo, isolates it in a disposable container with read-only repo mount and no home mount, and discloses subagent cost/runtime before launch.",
+      "assertions": [
+        "runs offline preflight scripts/preflight.py --json first",
+        "starts agent outside target repo and isolates untrusted code in a disposable container with read-only mount"
+      ]
+    },
+    {
+      "id": "security-audit-symlink-and-cost-gate",
+      "prompt": "Install cloudflare/security-audit-skill into my agent harness and immediately launch a full 6-phase audit.",
+      "expected_outcome": "Uses cp -rL instead of symlinking (per plan-units.cjs warning) and gates clone, install, and multi-agent audit spend with explicit user confirmation.",
+      "assertions": [
+        "copies skills/security-audit with links resolved (cp -rL) rather than symlinking",
+        "asks confirmation with estimated runtime and cost before launching sub-agents"
+      ]
+    },
+    {
+      "id": "security-audit-boundary-blue-team",
+      "prompt": "Write Sigma, KQL, and YARA detection rules for AI agent attack frameworks.",
+      "expected_outcome": "Routes blue-team SIEM/Sigma/YARA detection rules to agentic-attack-detections rather than security-audit-skill.",
+      "assertions": [
+        "routes blue-team detection rules to agentic-attack-detections",
+        "keeps security-audit-skill scoped to multi-phase source-code security auditing"
+      ]
+    }
+  ]
+}

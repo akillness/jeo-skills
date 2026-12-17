@@ -371,11 +371,11 @@ node ~/.agents/jev/jev-harness.mjs \
 
 ## 📚 스킬 목록
 
-> `.agent-skills/skills.json`에서 생성 · 582개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
+> `.agent-skills/skills.json`에서 생성 · 589개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
 
-### 🌐 웹 (80개)
+### 🌐 웹 (81개)
 
-하위 분류: `frontend` (16), `backend` (3), `design` (17), `api` (2), `auth` (1), `data` (13), `testing` (6), `accessibility` (1), `performance` (1), `graphics` (13), `capture` (7)
+하위 분류: `frontend` (16), `backend` (3), `design` (17), `api` (2), `auth` (1), `data` (14), `testing` (6), `accessibility` (1), `performance` (1), `graphics` (13), `capture` (7)
 
 <details>
 <summary>스킬 보기</summary>
@@ -462,12 +462,13 @@ node ~/.agents/jev/jev-harness.mjs \
 | `chrome-devtools-mcp` |
 | `threejs-cinematic-scenes` |
 | `playwright` |
+| `auto-ontology` |
 
 </details>
 
-### 🏗 인프라 (36개)
+### 🏗 인프라 (37개)
 
-하위 분류: `deployment` (3), `environment` (2), `observability` (4), `security` (11), `cloud-data` (9), `automation` (0), `tooling` (7)
+하위 분류: `deployment` (3), `environment` (2), `observability` (4), `security` (12), `cloud-data` (9), `automation` (0), `tooling` (7)
 
 <details>
 <summary>스킬 보기</summary>
@@ -510,6 +511,7 @@ node ~/.agents/jev/jev-harness.mjs \
 | `claude-bughunter` |
 | `gembridge` |
 | `gggateway` |
+| `security-audit-skill` |
 
 </details>
 
@@ -672,9 +674,9 @@ node ~/.agents/jev/jev-harness.mjs \
 
 </details>
 
-### ⌨️ CLI 도구 (56개)
+### ⌨️ CLI 도구 (59개)
 
-하위 분류: `developer-cli` (13), `ai-cli` (25), `media-cli` (1), `automation-cli` (8), `search-cli` (8), `benchmark-cli` (1)
+하위 분류: `developer-cli` (13), `ai-cli` (26), `media-cli` (1), `automation-cli` (10), `search-cli` (8), `benchmark-cli` (1)
 
 <details>
 <summary>스킬 보기</summary>
@@ -737,12 +739,15 @@ node ~/.agents/jev/jev-harness.mjs \
 | `all-uncensored-ai` |
 | `strata` |
 | `awesome-free-fable` |
+| `agent-desktop` |
+| `agent-browser` |
+| `herdr` |
 
 </details>
 
-### 🤖 AI 및 에이전트 (106개)
+### 🤖 AI 및 에이전트 (108개)
 
-하위 분류: `orchestration` (33), `agent-frameworks` (27), `skill-authoring` (6), `evaluation` (10), `memory` (10), `planning-review` (13), `discovery` (5), `prompting` (2)
+하위 분류: `orchestration` (34), `agent-frameworks` (27), `skill-authoring` (7), `evaluation` (10), `memory` (10), `planning-review` (13), `discovery` (5), `prompting` (2)
 
 <details>
 <summary>스킬 보기</summary>
@@ -855,6 +860,8 @@ node ~/.agents/jev/jev-harness.mjs \
 | `awesome-chatgpt-trading` |
 | `ai-api-gateway-rankings` |
 | `mirabase` |
+| `openmausbot` |
+| `google-skills` |
 
 </details>
 
@@ -1118,6 +1125,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 scripts/changelog.py check
 
 | 변경 사항 | 상세 내용 |
 |--------|---------|
+| **에이전틱 워커 Top-10 오퍼레이터 번들 (`agentic-workers-top10-operators`, 총 589개 스킬)** | 주간 AI Top-10 중 이미 카탈로그에 등록된 3종([`official-agent-skills`](.agent-skills/official-agent-skills/SKILL.md) `anthropics/skills`, [`setup-matt-pocock-skills`](.agent-skills/setup-matt-pocock-skills/SKILL.md) `mattpocock/skills`, [`donchitos-game-studios`](.agent-skills/donchitos-game-studios/SKILL.md) `Donchitos/Claude-Code-Game-Studios`)은 중복 없이 유지하고, 미등록 7종을 소스 고정 오퍼레이터 스킬로 추가했습니다: [`auto-ontology`](.agent-skills/auto-ontology/SKILL.md)(`NVIDIA/auto-ontology`, Apache-2.0 — 기업 데이터 시맨틱 그래프·Apache Ossie Text-to-SQL 온톨로지 MCP/CLI/API), [`agent-desktop`](.agent-skills/agent-desktop/SKILL.md)(`vercel-labs/agent-desktop`, Apache-2.0 — OS 접근성 트리 기반 데스크톱 컴퓨터 유즈 CLI·C 라이브러리), [`openmausbot`](.agent-skills/openmausbot/SKILL.md)(`milind-soni/OpenMausBot`, Apache-2.0 — 로컬 우선 Electron 채팅방 AI 봇 팀·VM 워크스페이스), [`agent-browser`](.agent-skills/agent-browser/SKILL.md)(`vercel-labs/agent-browser`, Apache-2.0 — Rust 네이티브 ref 기반 브라우저 자동화 CLI·CDP 데몬), [`security-audit-skill`](.agent-skills/security-audit-skill/SKILL.md)(`cloudflare/security-audit-skill`, MIT — 독립 검증 6단계 보안 감사·위협 모델링 스킬), [`google-skills`](.agent-skills/google-skills/SKILL.md)(`google/skills`, Apache-2.0 — 공식 Google·Google Cloud Agent Skills 레지스트리), [`herdr`](.agent-skills/herdr/SKILL.md)(`herdrdev/herdr`, Apache-2.0 — 무-Electron Rust 멀티 에이전트 터미널 런타임·로컬/SSH 세션). 각 스킬은 `<=1536B` 정규 `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, 오프라인 `scripts/preflight.py`, 동기화 문서, 회귀 테스트 `scripts/test_agentic_workers_top10_operators.py`를 포함합니다. |
 | **`llmfit` `v1.1.26` 갱신 (총 582개 스킬)** | 기존 [`llmfit`](.agent-skills/llmfit/SKILL.md) 스킬을 `v1.1.0`(`4b9fdd9c`)에서 [`AlexsJones/llmfit`](https://github.com/AlexsJones/llmfit) `v1.1.26`(`acf199869fa85d409fdb2fdc10a8edbd1a5cf922`, MIT)으로 최신화했습니다. 멀티노드 GPU 클러스터 배치 계획(`llmfit cluster init --kubernetes` / `--ray-url` / `cluster.toml`, `cluster plan`, `cluster place`, GPU 단위 TP/PP 배치 및 Ray 토큰·평문 HTTP 안전 경계), 로컬 우선 커뮤니티 벤치마크 실측(`✓` vs 수식 추정 분리), `llmfit-web`/`llmfit-desktop`/`llmfit-python`/`skills/llmfit-advisor` 구성을 반영하고 기존 오프라인 `scripts/preflight.py` 계약을 유지했습니다. |
 
 ## 🆕 v2026-12-16 업데이트
