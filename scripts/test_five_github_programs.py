@@ -836,8 +836,10 @@ class CatalogTests(unittest.TestCase):
                     "computer-use-agents": ["agent-s", "typesafe-computer-use"]}
         for key, members in expected.items():
             with self.subTest(group=key):
-                self.assertEqual(groups[key]["members"], members)
-                self.assertTrue(set(members) <= self.live)
+                # Later bundles extend shared groups (computer-use-agents gained agent-desktop):
+                # these programs must stay members, and every member must be a live skill.
+                self.assertTrue(set(members) <= set(groups[key]["members"]), groups[key]["members"])
+                self.assertTrue(set(groups[key]["members"]) <= self.live)
 
     def test_route_outs_name_live_skills(self):
         for name, spec in SPECS.items():
