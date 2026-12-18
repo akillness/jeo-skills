@@ -370,7 +370,11 @@ if [ "$SELECTION" = all ] && [ "$GLOBAL" = true ] && [ "${JEO_SKILLS_WORKSPACE:-
     elif [ "${JEO_SKILLS_DRY_RUN:-}" != true ] && grep -q -- '--verify' "$WS_HELPER"; then
       # Written is not applied: confirm the harness would inject the rules (alwaysApply frontmatter,
       # current marker block, project pointer) and fail the install rather than report inert rules as active.
-      if ! python3 "$WS_HELPER" --project "$PROJECT_DIR" --skills-root "$ROOT" --verify </dev/null; then
+      # --probe also pipes one sample prompt through the installed routing hook and prints the
+      # runtime section (rtk/routing hooks per Claude config home, Jev backend); those are warnings.
+      VERIFY_ARGS=(--project "$PROJECT_DIR" --skills-root "$ROOT" --verify)
+      if grep -q -- '--probe' "$WS_HELPER"; then VERIFY_ARGS+=(--probe); fi
+      if ! python3 "$WS_HELPER" "${VERIFY_ARGS[@]}" </dev/null; then
         info 'WARNING: Workflow rules were written but would not be applied (see verify output above); re-run the installer to refresh.' >&2
         FULL_STATUS=1
       fi

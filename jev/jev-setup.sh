@@ -344,6 +344,23 @@ write_pid_file() {
   fi
 }
 
+# Load one launchd agent. `launchctl bootstrap` refuses a label that was disabled
+# (e.g. by `launchctl disable` from a resource guard), and the old silent `|| true`
+# left the daemon down while setup reported success: re-enable it first and warn.
+launchd_load() {
+  local plist="$1" label
+  label="$(basename "$plist" .plist)"
+  launchctl enable "gui/$(id -u)/$label" >/dev/null 2>&1 || true
+  if ! launchctl bootstrap "gui/$(id -u)" "$plist" >/dev/null 2>&1; then
+    # bootout is asynchronous: the old instance may still be exiting, so retry once.
+    sleep 1
+    if ! launchctl bootstrap "gui/$(id -u)" "$plist" >/dev/null 2>&1 \
+      && ! launchctl print "gui/$(id -u)/$label" >/dev/null 2>&1; then
+      info "WARNING: launchd could not load $label ($plist); check: launchctl print gui/$(id -u)/$label"
+    fi
+  fi
+}
+
 stop_managed_server() {
   local pid_file="$1" old_pid="" old_engine="" old_model="" old_host="" old_port="" i base_name backend_pid_file
   [ ! -L "$RUN_DIR" ] || fail "Refusing symlink destination: $RUN_DIR"
@@ -1553,13 +1570,13 @@ pathlib.Path(sys.argv[9]).write_text(tpl)
         launchctl bootout "gui/$(id -u)" "$GW_PLIST_DST" >/dev/null 2>&1 || true
         launchctl bootout "gui/$(id -u)" "$PLIST_DST" >/dev/null 2>&1 || true
         sleep 1
-        launchctl bootstrap "gui/$(id -u)" "$PLIST_DST" >/dev/null 2>&1 || true
+        launchd_load "$PLIST_DST"
         if [ "$use_gateway" = true ] && [ -f "$GW_PLIST_DST" ]; then
           for _ in $(seq 1 40); do
             curl -fsS --noproxy '*' --max-time 1 "http://$local_url_host:$backend_port/health" >/dev/null 2>&1 && break
             sleep 0.25
           done
-          launchctl bootstrap "gui/$(id -u)" "$GW_PLIST_DST" >/dev/null 2>&1 || true
+          launchd_load "$GW_PLIST_DST"
         fi
         for _ in $(seq 1 40); do
           curl -fsS --noproxy '*' --max-time 1 "$health_url" >/dev/null 2>&1 && break
@@ -1615,7 +1632,7 @@ pathlib.Path(sys.argv[8]).write_text(tpl)
 ' "$tpl_src" "$LLAMA_BIN" "$model_file" "$model_name" "127.0.0.1" "$port" "$log_path" "$plist_dst"
           launchctl bootout "gui/$(id -u)" "$plist_dst" >/dev/null 2>&1 || true
           sleep 1
-          launchctl bootstrap "gui/$(id -u)" "$plist_dst" >/dev/null 2>&1 || true
+          launchd_load "$plist_dst"
           for _ in $(seq 1 40); do
             curl -fsS --noproxy '*' --max-time 1 "http://127.0.0.1:$port/health" >/dev/null 2>&1 && break
             sleep 0.25

@@ -2612,23 +2612,28 @@ async function jeoPrePrompt(flags, { localOnly = false } = {}) {
       let routedNames = [];
       let injectedNames = [];
       let streakInfo = { suppressed: new Set(), repeatedSkillStreak: 0 };
+      // Local backend down: the harness keeps its offline lexical picks and marks them degraded.
+      // Those picks are advisory only (no SKILL.md body injection) and are never cached.
+      const degraded = Boolean(routed?.selection?.degraded);
+      const routeMode = degraded ? 'advisory' : mode;
       if (routed?.topK?.length) {
         const validPicks = routed.topK.filter(item => SKILL_ID.test(item?.name || ''));
         routedNames = validPicks.map(item => item.name);
         if (routedNames.length) {
-          lines.push(`[Jev route-skills] (${mode}) suggested skills: ${routedNames.join(', ')}`);
+          const label = degraded ? 'advisory; degraded: local Jev backend unreachable, offline lexical index only' : mode;
+          lines.push(`[Jev route-skills] (${label}) suggested skills: ${routedNames.join(', ')}`);
           const hasDeferredMeta = validPicks.some(item => item.reason || item.toonPath || item.score !== undefined);
-          if (mode === 'advisory' && hasDeferredMeta && typeof harness.formatDeferredAdvisoryContext === 'function') {
+          if (routeMode === 'advisory' && hasDeferredMeta && typeof harness.formatDeferredAdvisoryContext === 'function') {
             lines.push(harness.formatDeferredAdvisoryContext(validPicks, { header: 'Load SKILL.toon/SKILL.md on demand:' }));
           }
         }
-        streakInfo = mode === 'assist'
+        streakInfo = routeMode === 'assist'
           ? checkSessionRouteStreak(ctx.profile, targetAgent, scopeId, prompt, validPicks)
           : { suppressed: new Set(), repeatedSkillStreak: 0 };
         const skipNames = new Set([...extractHostInvokedSkills(rawPrompt), ...streakInfo.suppressed]);
         let selected = { context: '', injected: [] };
         try {
-          if (mode === 'assist') selected = selectedSkillContext(routed, preloadedCatalog, skipNames, { maxSkills: 2, maxBytes: 16_384 });
+          if (routeMode === 'assist') selected = selectedSkillContext(routed, preloadedCatalog, skipNames, { maxSkills: 2, maxBytes: 16_384 });
         } catch {}
         injectedNames = selected.injected;
         if (selected.context) lines.push(selected.context);
@@ -2647,7 +2652,7 @@ async function jeoPrePrompt(flags, { localOnly = false } = {}) {
             routed: routedNames.slice(0, 10),
             injected: injectedNames,
             strategy: routed?.selection?.strategy || null,
-            outcome: routed.topK?.length ? 'ok' : (routed.abstained ? 'abstained' : 'empty'),
+            outcome: routed.topK?.length ? (degraded ? 'degraded' : 'ok') : (routed.abstained ? 'abstained' : 'empty'),
             ...(streakInfo.repeatedSkillStreak >= 2 ? { repeated_skill_streak: streakInfo.repeatedSkillStreak } : {}),
             duration_ms: Date.now() - hookStart,
           });
@@ -2655,9 +2660,10 @@ async function jeoPrePrompt(flags, { localOnly = false } = {}) {
       }
       if (mr?.chosen) lines.push(`[Jev route-model] suggested tier: ${mr.chosen}`);
       const message = lines.join('\n');
-      const abstained = Boolean(wantSkillRoute && routed && !routed.topK?.length && routed.abstained);
+      // A degraded (lexical-only) abstention is not a formal Jev abstention: let OpenSpace try.
+      const abstained = Boolean(wantSkillRoute && routed && !routed.topK?.length && routed.abstained && !degraded);
       const routeErrored = Boolean(wantSkillRoute && routed === null);
-      if (!routeErrored) {
+      if (!routeErrored && !degraded) {
         writeTtlCache(cacheFile, { message, abstained });
       }
       if (message) return { exitCode: 0, message };

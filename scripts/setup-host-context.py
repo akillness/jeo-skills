@@ -78,6 +78,47 @@ def context_veto_reason(env: dict[str, str] | None = None) -> str | None:
     return None
 
 
+_IMPORT_RE = re.compile(r"^\s*@(\S+)\s*$")
+
+
+def _md_carries_marker(path: Path, marker: str, home: Path, depth: int = 3) -> bool:
+    """True when ``path`` holds ``marker`` itself or through Claude Code ``@path`` imports.
+
+    Claude Code expands a line consisting of ``@~/x.md`` / ``@./x.md`` into the imported file,
+    so a profile CLAUDE.md that only says ``@~/.claude/CLAUDE.md`` already carries that file's
+    marker blocks (Orca profiles ship exactly that). Bounded depth, no cycles.
+    """
+    seen: set[Path] = set()
+
+    def walk(current: Path, left: int) -> bool:
+        try:
+            resolved = current.resolve()
+        except OSError:
+            return False
+        if resolved in seen or not resolved.is_file():
+            return False
+        seen.add(resolved)
+        try:
+            text = resolved.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            return False
+        if marker in text:
+            return True
+        if left <= 0:
+            return False
+        for line in text.splitlines():
+            m = _IMPORT_RE.match(line)
+            if not m:
+                continue
+            raw = m.group(1)
+            target = (home / raw[2:]) if raw.startswith("~/") else (Path(raw) if raw.startswith("/") else current.parent / raw)
+            if walk(target, left - 1):
+                return True
+        return False
+
+    return walk(path, depth)
+
+
 def _has_symlink_ancestor(path: Path, stop_at: Path) -> bool:
     try:
         rel = path.relative_to(stop_at)
@@ -1342,7 +1383,14 @@ def _sync_claude(
     changed: list[str] = []
     notes: list[str] = []
 
-    did_md, note = _sync_instruction_file(target_dir / "CLAUDE.md", home, paths, dry_run=dry_run)
+    claude_md = target_dir / "CLAUDE.md"
+    if (claude_md.is_file() and CONTEXT_START not in claude_md.read_text(encoding="utf-8", errors="replace")
+            and _md_carries_marker(claude_md, CONTEXT_START, home)
+            and _md_carries_marker(claude_md, WORKFLOW_START, home)):
+        # An @-import (e.g. Orca's `@~/.claude/CLAUDE.md`) already injects both blocks.
+        did_md, note = False, None
+    else:
+        did_md, note = _sync_instruction_file(claude_md, home, paths, dry_run=dry_run)
     if did_md:
         changed.append(str(target_dir / "CLAUDE.md"))
     if note:
@@ -1971,6 +2019,24 @@ def _orca_data_dir(home: Path, env: dict[str, str]) -> Path:
     return xdg / "orca"
 
 
+def _env_redirect_allowed(candidate: Path, home: Path) -> bool:
+    """CLAUDE_CONFIG_DIR / CODEX_HOME from the environment count for the real home, or inside a
+    sandboxed ``home``: a staging or test run must never patch the operator's live config."""
+    try:
+        import pwd
+
+        account = Path(pwd.getpwuid(os.getuid()).pw_dir).resolve()
+    except (ImportError, KeyError, OSError):
+        account = None  # compare against the passwd home, not $HOME: staging sets both
+    try:
+        if account is not None and home.resolve() == account:
+            return True
+        candidate.resolve().relative_to(home.resolve())
+        return True
+    except (OSError, ValueError):
+        return False
+
+
 def detect_host_targets(home: Path, env: dict[str, str] | None = None) -> list[tuple[str, Path]]:
     e = env if env is not None else os.environ
     targets: list[tuple[str, Path]] = []
@@ -1992,7 +2058,7 @@ def detect_host_targets(home: Path, env: dict[str, str] | None = None) -> list[t
     for profile in sorted((orca / "claude-profiles").glob("*/home")):
         _add_claude(profile)
     claude_env = (e.get("CLAUDE_CONFIG_DIR") or "").strip()
-    if claude_env:
+    if claude_env and _env_redirect_allowed(Path(claude_env).expanduser(), home):
         _add_claude(Path(claude_env).expanduser())
     for d in claude_dirs:
         targets.append(("claude", d))
@@ -2014,7 +2080,7 @@ def detect_host_targets(home: Path, env: dict[str, str] | None = None) -> list[t
     for account in sorted((orca / "codex-accounts").glob("*/home")):
         _add_codex(account)
     codex_env = (e.get("CODEX_HOME") or "").strip()
-    if codex_env:
+    if codex_env and _env_redirect_allowed(Path(codex_env).expanduser(), home):
         _add_codex(Path(codex_env).expanduser())
     for d in codex_dirs:
         targets.append(("codex", d))
@@ -2190,7 +2256,7 @@ def verify_host_context(
 
         if host == "claude":
             md = target_dir / "CLAUDE.md"
-            md_ok = md.is_file() and CONTEXT_START in md.read_text(encoding="utf-8", errors="replace")
+            md_ok = _md_carries_marker(md, CONTEXT_START, home)
             add("claude:CLAUDE.md", md_ok, str(md))
             add("claude:rules/jeo-tool-flow.md", (target_dir / "rules" / "jeo-tool-flow.md").exists(), str(target_dir / "rules"))
             if include_hooks:

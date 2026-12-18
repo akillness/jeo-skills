@@ -467,6 +467,47 @@ class JevRegressions(unittest.TestCase):
             self.successful(routed)
             self.assertEqual(json.loads(routed.stdout)["families"], ["web"])
 
+    def test_local_only_route_degrades_to_offline_picks_when_loopback_backend_is_down(self):
+        # The prompt hook routes --local-only. With the loopback services stopped (a resource guard
+        # disables them) it must keep the offline lexical shortlist, marked degraded, instead of
+        # failing silently on every prompt; it must never reach the configured api fallback.
+        import socket
+        probe = socket.socket()
+        probe.bind(("127.0.0.1", 0))
+        port = probe.getsockname()[1]
+        probe.close()
+        down = f"http://127.0.0.1:{port}"
+        task = "Repair React performance regressions"
+        with self.backend() as (hosted, requests):
+            env = {"JEV_MODE": "local", "JEV_ENDPOINT": down + "/v1/systemone",
+                   "JEV_EMBED_ENDPOINT": down + "/v1/embeddings", "JEV_RERANK_ENDPOINT": down + "/v1/rerank",
+                   "JEV_ROUTE_SKILLS_FALLBACK": "api", "JEV_API_KEY": "fixture-key",
+                   "JEV_API_ENDPOINT": hosted + "/v1/systemone"}
+            routed = self.run_cli("route-skills", "--local-only", "--prefilter", "hybrid", "--top-k", "2", task, env=env)
+            self.successful(routed)
+            data = json.loads(routed.stdout)
+            self.assertEqual(requests, [], "local-only routing reached the api fallback")
+            self.assertEqual(data["attempted"], ["local"])
+            self.assertIn("stage2 unavailable", data["selection"].get("degraded", ""))
+            names = [item["name"] for item in data["topK"]]
+            # Degraded picks must be named by the prompt: react-performance, not a stray lexical match.
+            self.assertEqual(names, ["react-performance"])
+            # A floor above every offline score leaves an empty (not abstained) degraded result.
+            floor = self.run_cli("route-skills", "--local-only", "--prefilter", "hybrid", task,
+                                 env={**env, "JEV_DEGRADED_MIN_SCORE": "0.99"})
+            self.successful(floor)
+            self.assertEqual(json.loads(floor.stdout)["topK"], [])
+            # An empty floor value keeps the default instead of disabling it.
+            empty = self.run_cli("route-skills", "--local-only", "--prefilter", "hybrid", task,
+                                 env={**env, "JEV_DEGRADED_MIN_SCORE": ""})
+            self.assertEqual([i["name"] for i in json.loads(empty.stdout)["topK"]], ["react-performance"])
+            self.assertEqual(requests, [])
+            # Without --local-only the configured hosted fallback answers (the CLI's documented chain).
+            chained = self.run_cli("route-skills", "--prefilter", "hybrid", task, env=env)
+            self.successful(chained)
+            self.assertNotEqual(requests, [])
+            self.assertNotIn("degraded", json.loads(chained.stdout)["selection"])
+
     def test_existing_unreadable_configuration_is_invalid_not_optional_bypass(self):
         path = self.home / ".agents/jev/.env"
         path.mkdir(parents=True)

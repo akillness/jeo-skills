@@ -2400,6 +2400,30 @@ function buildBudgetedStage2State(task, stage1Candidates, maxStateChars) {
   return { request: task.slice(0, Math.max(200, limit - 128)), candidates: {} };
 }
 
+function degradedMinScore() {
+  const text = String(cfg(null, 'JEV_DEGRADED_MIN_SCORE') ?? '').trim();
+  const raw = text === '' ? NaN : Number(text);
+  return Number.isFinite(raw) && raw >= 0 && raw <= 1 ? raw : 0.72;
+}
+
+// Name terms too common to count as the prompt naming a skill.
+const GENERIC_NAME_TERMS = new Set(['game', 'games', 'skill', 'skills', 'scenario', 'agent', 'agents', 'mcp', 'cli',
+  'tool', 'tools', 'kit', 'pro', 'studio', 'the', 'and', 'for', 'with', 'app', 'apps', 'dev', 'code', 'open',
+  'awesome', 'official', 'build', 'create', 'make', 'generate', 'use', 'new', 'best', 'ultra', 'high', 'low', 'all']);
+
+// Lexical-only scores are uncalibrated (the top hit scores >= 0.75 whenever its raw lexical
+// score clears 4.5), so a degraded pick must also be named by the prompt: one distinctive
+// term of the skill name appears as a word in it ("semble로" -> semble, "jeo-skills" -> jeo-skill).
+function promptNamesSkill(task, name) {
+  const words = new Set();
+  for (const w of String(task).toLowerCase().match(/[a-z0-9]+/g) || []) {
+    words.add(w);
+    if (w.length > 3 && w.endsWith('s')) words.add(w.slice(0, -1));
+  }
+  return String(name).toLowerCase().split(/[^a-z0-9]+/)
+    .some(term => term.length >= 3 && !GENERIC_NAME_TERMS.has(term) && words.has(term));
+}
+
 async function selectHybridUnified(catalog, task, backend, kind, topK, { priorBoosts = null, fast = false, denseOnly = false, qevOnly = false, allowReranker = true } = {}) {
   const openspacePriorMap = priorBoosts instanceof Map
     ? priorBoosts
@@ -2427,6 +2451,7 @@ async function selectHybridUnified(catalog, task, backend, kind, topK, { priorBo
   let rerankScores = null;
   let qevAnswers = null;
   let requests = 0;
+  let degraded = null;
 
   if (!denseOnly) {
     // Stage 2A: Prefer local multilingual cross-encoder (BAAI/bge-reranker-v2-m3 on :18019)
@@ -2448,10 +2473,14 @@ async function selectHybridUnified(catalog, task, backend, kind, topK, { priorBo
       );
       requests = 1;
       if (envelope.error || !envelope.answers) {
-        // Fail open to Stage-1 dense+lexical ranking if qev backend errors while dense is active
-        if (!stage1.denseActive) {
+        // Fail open to Stage-1 dense+lexical ranking if qev backend errors while dense is active.
+        // A local-only route (the prompt hook) also keeps the offline lexical shortlist instead of
+        // throwing it away: with the loopback services stopped the hook would otherwise go silent
+        // on every prompt. The result is marked degraded so callers can label and not cache it.
+        if (!stage1.denseActive && !backend.localOnly) {
           return { error: envelope, finalists: [], ranked: [], requests };
         }
+        if (!stage1.denseActive) degraded = `stage2 unavailable: ${String(envelope.error || 'no answers').slice(0, 160)}`;
         qevAnswers = null;
       } else {
         qevAnswers = envelope.answers;
@@ -2487,8 +2516,13 @@ async function selectHybridUnified(catalog, task, backend, kind, topK, { priorBo
   return {
     gate: { value: finalized.gate ?? 1, threshold: GATE_THRESHOLD, values: {}, stats: stage1.stats },
     finalists: (finalized.candidates || finalized.topK || []).map(toEntry),
-    ranked: (finalized.topK || []).map(toEntry),
+    // Degraded (lexical-only) picks: at most two, above JEV_DEGRADED_MIN_SCORE (0.72) and named
+    // by the prompt; below that the offline picks were mostly noise.
+    ranked: (degraded
+      ? (finalized.topK || []).filter(c => Number(c.score) >= degradedMinScore() && promptNamesSkill(task, c.name)).slice(0, 2)
+      : (finalized.topK || [])).map(toEntry),
     abstained: Boolean(finalized.abstained),
+    ...(degraded ? { degraded } : {}),
     reason: finalized.reason,
     stage2Mode: finalized.stage2Mode || (rerankScores ? 'bge-reranker-v2-m3' : (qevAnswers ? 'qev-0.8b' : 'stage1-only')),
     rerankMs: rerankScores?.rerankMs ?? null,
@@ -2615,6 +2649,7 @@ export async function routeSkills(task, { mock = false, topK = null, override = 
         abstained: Boolean(result.abstained),
         denseActive: Boolean(result.denseActive),
         isMultiIntent: Boolean(result.isMultiIntent),
+        ...(result.degraded ? { degraded: result.degraded } : {}),
       };
       backendUsed = result.envelope ? result.envelope.backend : backendSummary(backend, null);
       attempted.push(kind);
@@ -3963,12 +3998,15 @@ function parseArgs(args) {
     legacy: false,
     golden: false,
     saveCalibration: null,
+    localOnly: false,
   };
   const rest = [];
   for (let i = 0; i < args.length; i++) {
     const a = args[i];
     const next = () => { if (args[i + 1] === undefined) throw new Error(`${a} requires a value`); return args[++i]; };
     if (a === '--mock') flags.mock = true;
+    // Loopback backends only (no hosted fallback); offline lexical picks when they are down.
+    else if (a === '--local-only') flags.localOnly = true;
     else if (a === '--compress') flags.compress = true;
     else if (a === '--summarize') flags.summarize = true;
     else if (a === '--persist-memory') flags.persistMemory = true;
@@ -4139,7 +4177,7 @@ async function main() {
     console.log(JSON.stringify(status, null, 2));
     process.exitCode = status.ready === false ? 3 : status.active ? 0 : 2;
   }
-  else if (command === 'route-skills') console.log(JSON.stringify(await routeSkills(rest.join(' '), { mock: flags.mock, topK: flags.topK, override: flags.backend, model: flags.model, prefilter: flags.prefilter, openspaceHints: flags.openspaceHints ? JSON.parse(flags.openspaceHints) : null, useOpenspacePrior: flags.useOpenspacePrior, fast: flags.fast, denseOnly: flags.denseOnly, qevOnly: flags.qevOnly, legacy: flags.legacy }), null, 2));
+  else if (command === 'route-skills') console.log(JSON.stringify(await routeSkills(rest.join(' '), { mock: flags.mock, topK: flags.topK, override: flags.backend, model: flags.model, prefilter: flags.prefilter, openspaceHints: flags.openspaceHints ? JSON.parse(flags.openspaceHints) : null, useOpenspacePrior: flags.useOpenspacePrior, fast: flags.fast, denseOnly: flags.denseOnly, qevOnly: flags.qevOnly, legacy: flags.legacy, localOnly: flags.localOnly }), null, 2));
   else if (command === 'route-model') {
     const parsedCands = flags.candidates ? JSON.parse(flags.candidates) : null;
     console.log(JSON.stringify(await routeModel(rest.join(' '), { mock: flags.mock, override: flags.backend, model: flags.model, candidates: parsedCands }), null, 2));

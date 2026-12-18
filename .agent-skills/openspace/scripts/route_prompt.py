@@ -405,15 +405,40 @@ def rank(prompt: str, skills: list[dict], top_k: int) -> tuple[list[dict], list[
     if compatible:
         tokenize = ranker._tokenize
         ranker._tokenize = lambda text: corpus_tokens[text] if text in corpus_tokens else tokenize(text)
-    ranked = ranker.bm25_only(" ".join(sorted(ranking_terms)), candidates, top_k=10)
+    def names(meta: dict) -> bool:
+        # The prompt names the skill: every name term present, one of them distinctive.
+        name_terms = set(meta["name_terms"])
+        return bool(name_terms) and name_terms <= query_terms and any(rare(t, NAME_SHARE) for t in name_terms)
+
+    lowered = prompt.lower()
+
+    def cued(meta: dict) -> bool:
+        # Past the cut a one-word name must be invoked, not merely used as an ordinary word
+        # ("the survey form", "trace the bug"): "use X", "$X", "/X", "X skill", or a Hangul
+        # particle glued to it ("graphify로", "mex랑"). Multi-word names are specific enough.
+        if len(meta["name_terms"]) > 1:
+            return True
+        name = re.escape(str(meta.get("name_norm") or "").strip())
+        if not name:
+            return False
+        return bool(re.search(
+            rf"(?:\b(?:use|using|with|via|run|invoke|load|try)\s+|[$/@`]){name}(?![\w-])"
+            rf"|(?<![\w-]){name}`?\s+(?:skill|cli|tool)\b|(?<![\w-]){name}(?=[\uac00-\ud7a3])",
+            lowered,
+        ))
+
+    ranked_all = ranker.bm25_only(" ".join(sorted(ranking_terms)), candidates, top_k=len(candidates))
+    # A long prompt can push an explicitly named skill ("... use mex and graphify ...")
+    # out of the BM25 top 10, where it was never checked; keep invoked ones past the cut.
+    ranked = ranked_all[:10] + [c for c in ranked_all[10:]
+                                if c.bm25_score > 0 and names(c.metadata) and cued(c.metadata)]
     explained = []
     for candidate in ranked:
         if candidate.bm25_score <= 0:
             continue
         terms = set(candidate.metadata["terms"])
         name_terms = set(candidate.metadata["name_terms"])
-        # The prompt names the skill: every name term present, one of them distinctive.
-        named = name_terms <= query_terms and any(rare(t, NAME_SHARE) for t in name_terms)
+        named = names(candidate.metadata)
         meta_terms = set(candidate.metadata["meta_terms"])
         # Frontmatter is the skill's trigger contract: a rare prompt term there, or a
         # name term that is merely uncommon ("react" in "react-bits"), anchors it.

@@ -22,6 +22,15 @@ ROOT = Path(__file__).resolve().parents[1]
 HELPER = ROOT / "scripts/setup-workspace.py"
 BIN_TOOLS = ("zg", "mex-agent", "rtk", "semble", "graphify", "crontab", "claude", "open-ontologies", "cargo")
 RULE = "jeo-workflows.md"
+FAKE_RTK_INIT = (
+    "import json, os, pathlib; "
+    "d = pathlib.Path(os.environ.get(\"CLAUDE_CONFIG_DIR\") or pathlib.Path(os.environ[\"HOME\"], \".claude\")); "
+    "d.mkdir(parents=True, exist_ok=True); s = d / \"settings.json\"; "
+    "data = json.loads(s.read_text()) if s.is_file() else {}; "
+    "data.setdefault(\"hooks\", {}).setdefault(\"PreToolUse\", []).append("
+    "{\"matcher\": \"Bash\", \"hooks\": [{\"type\": \"command\", \"command\": \"rtk hook claude\"}]}); "
+    "s.write_text(json.dumps(data))"
+)
 
 
 def write_exec(path: Path, text: str) -> None:
@@ -47,6 +56,13 @@ class Sandbox:
                 body = (f'#!/bin/sh\necho "{tool} $*" >> "{self.log}"\n'
                         'if [ "$1" = version ]; then echo 0.2.2; exit 0; fi\n'
                         'exit 0\n')
+            elif tool == "rtk":
+                # Like rtk 1.2: `init -g` merges a PreToolUse Bash hook into $CLAUDE_CONFIG_DIR
+                # (else ~/.claude)/settings.json. RTK_FAKE_NOHOOK=1 simulates exit 0 without a hook.
+                body = (f'#!/bin/sh\necho "{tool} $*" >> "{self.log}"\n'
+                        'if [ "$1" = init ] && [ "${RTK_FAKE_NOHOOK:-}" != 1 ]; then\n'
+                        f'  exec {sys.executable} -c \'{FAKE_RTK_INIT}\'\n'
+                        'fi\nexit 0\n')
             else:
                 body = f'#!/bin/sh\necho "{tool} $*" >> "{self.log}"\nexit 0\n'
             write_exec(self.bin / tool, body)
@@ -329,6 +345,135 @@ class WorkspaceSetupTests(unittest.TestCase):
         proc, report = box.run("--verify")
         self.assertEqual(states(report)["project rule"], "inert")
         self.assertEqual(rule.read_text(encoding="utf-8"), good.replace("alwaysApply: true", "alwaysApply: false"))
+
+    def _claude_homes(self, box):
+        """~/.claude plus an Orca profile home and a CLAUDE_CONFIG_DIR, each with settings.json."""
+        orca = box.home / "orca-data"
+        profile = orca / "claude-profiles/0fa56f8c-test/home"
+        custom = box.home / "custom-claude"
+        for d in (box.home / ".claude", profile, custom):
+            d.mkdir(parents=True)
+            (d / "settings.json").write_text("{}", encoding="utf-8")
+        return {"ORCA_USER_DATA_PATH": str(orca), "CLAUDE_CONFIG_DIR": str(custom)}, (box.home / ".claude", profile, custom)
+
+    def _has_rtk_hook(self, home: Path) -> bool:
+        data = json.loads((home / "settings.json").read_text(encoding="utf-8"))
+        return any("rtk hook" in h.get("command", "") for g in data.get("hooks", {}).get("PreToolUse", [])
+                   for h in g.get("hooks", []))
+
+    def test_rtk_hook_lands_in_every_claude_config_home_and_rerun_is_a_no_op(self):
+        # Claude Code started with CLAUDE_CONFIG_DIR or an Orca profile never reads ~/.claude:
+        # an rtk hook written only there leaves shell output uncompressed in those sessions.
+        box = self.sandbox()
+        env, homes = self._claude_homes(box)
+        proc, report = box.run(env=env)
+        self.assertEqual(proc.returncode, 0, proc.stderr + proc.stdout)
+        self.assertEqual(report["steps"]["rtk-semble"]["status"], "ok", report["steps"]["rtk-semble"])
+        for home in homes:
+            self.assertTrue(self._has_rtk_hook(home), home)
+        self.assertEqual(sum(1 for c in box.calls() if c.startswith("rtk init")), 3)
+        box.log.write_text("", encoding="utf-8")
+        proc, report = box.run(env=env)
+        self.assertIn("already present", report["steps"]["rtk-semble"]["detail"])
+        self.assertFalse(box.called("rtk init"), box.calls())
+
+    def test_rtk_init_that_exits_zero_without_a_hook_fails_the_step(self):
+        box = self.sandbox()
+        (box.home / ".claude").mkdir()
+        proc, report = box.run(env={"RTK_FAKE_NOHOOK": "1"})
+        self.assertEqual(proc.returncode, 1)
+        self.assertEqual(report["steps"]["rtk-semble"]["status"], "failed")
+        self.assertIn("no PreToolUse rtk hook landed", report["steps"]["rtk-semble"]["detail"])
+
+    def test_claude_config_dir_outside_a_sandboxed_home_is_never_patched(self):
+        # --home other than the real $HOME is a staging/test run: a CLAUDE_CONFIG_DIR inherited from
+        # the operator's shell points at their live settings and must be left alone.
+        box = self.sandbox()
+        (box.home / ".claude").mkdir()
+        outside = Path(box.tmp.name) / "live-claude"
+        outside.mkdir()
+        (outside / "settings.json").write_text("{}", encoding="utf-8")
+        orca = Path(box.tmp.name) / "live-orca"
+        (orca / "claude-profiles/live/home").mkdir(parents=True)
+        (orca / "claude-profiles/live/home/settings.json").write_text("{}", encoding="utf-8")
+        # Staging sets HOME and --home to the same temp dir: still not the account's home.
+        for home_env in (str(box.home), str(Path(box.tmp.name))):
+            proc, report = box.run(env={"HOME": home_env, "CLAUDE_CONFIG_DIR": str(outside),
+                                        "ORCA_USER_DATA_PATH": str(orca)})
+            self.assertEqual(proc.returncode, 0, proc.stderr + proc.stdout)
+            self.assertEqual((outside / "settings.json").read_text(encoding="utf-8"), "{}")
+            self.assertEqual((orca / "claude-profiles/live/home/settings.json").read_text(encoding="utf-8"), "{}")
+        self.assertTrue(self._has_rtk_hook(box.home / ".claude"))
+
+    def test_verify_runtime_section_reports_hooks_and_backend_and_strict_fails(self):
+        import socket
+        box = self.sandbox()
+        env, homes = self._claude_homes(box)
+        box.run(env=env)
+        # Jev enabled with a loopback backend that nothing listens on.
+        probe = socket.socket()
+        probe.bind(("127.0.0.1", 0))
+        port = probe.getsockname()[1]
+        probe.close()
+        jev = box.home / ".agents/jev"
+        (jev / "profiles").mkdir(parents=True)
+        (jev / "agents.json").write_text(json.dumps({"claude": {"profile": "claude"}}), encoding="utf-8")
+        (jev / "profiles/claude.env").write_text("JEV_ENABLED=true\nJEV_MODE=local\n", encoding="utf-8")
+        (jev / "profiles/claude.local.env").write_text(
+            f"JEV_LOCAL_ENDPOINT=http://127.0.0.1:{port}/v1/systemone\n", encoding="utf-8")
+        before = sorted(p for p in box.home.rglob("*"))
+        proc, report = box.run("--verify", env=env)
+        self.assertEqual(sorted(p for p in box.home.rglob("*")), before, "--verify must not write")
+        self.assertEqual(proc.returncode, 0, proc.stdout)  # runtime findings warn by default
+        runtime = {c["target"]: c for c in report["runtime"]}
+        for label in ("claude", "claude@orca-0fa56f8c", "claude@claude_config_dir"):
+            self.assertEqual(runtime[f"runtime:rtk-hook@{label}"]["state"], "ok", runtime)
+            # the fake route-hooks.py registers nothing: the routing hook is reported missing
+            self.assertEqual(runtime[f"runtime:prompt-route@{label}"]["state"], "missing")
+            self.assertIn("route-hooks.py install", runtime[f"runtime:prompt-route@{label}"]["detail"])
+        backend = runtime["runtime:jev-backend"]
+        self.assertEqual(backend["state"], "degraded", backend)
+        self.assertIn(f"127.0.0.1:{port}", backend["detail"])
+        self.assertFalse(report["runtime_ok"])
+        # Like the harness, a base JEV_ENDPOINT (JEV_MODE=local) wins over JEV_LOCAL_ENDPOINT.
+        other = socket.socket()
+        other.bind(("127.0.0.1", 0))
+        legacy_port = other.getsockname()[1]
+        other.close()
+        (jev / "profiles/claude.env").write_text(
+            f"JEV_ENABLED=true\nJEV_MODE=local\nJEV_ENDPOINT=http://127.0.0.1:{legacy_port}/v1/systemone\n",
+            encoding="utf-8")
+        _, rep = box.run("--verify", env=env)
+        self.assertIn(f"127.0.0.1:{legacy_port}", {c["target"]: c for c in rep["runtime"]}["runtime:jev-backend"]["detail"])
+        # A route chain without `local` cannot serve the local-only hook at all.
+        (jev / "profiles/claude.env").write_text("JEV_ENABLED=true\nJEV_MODE=api\n", encoding="utf-8")
+        _, rep = box.run("--verify", env=env)
+        chain = {c["target"]: c for c in rep["runtime"]}["runtime:jev-backend"]
+        self.assertEqual(chain["state"], "degraded", chain)
+        self.assertIn("no `local` backend", chain["detail"])
+        (jev / "profiles/claude.env").write_text(
+            "JEV_ENABLED=true\nJEV_MODE=api\nJEV_ROUTE_SKILLS_FALLBACK=local\n", encoding="utf-8")
+        _, rep = box.run("--verify", env=env)
+        self.assertIn(f"127.0.0.1:{port}", {c["target"]: c for c in rep["runtime"]}["runtime:jev-backend"]["detail"])
+        (jev / "profiles/claude.env").write_text("JEV_ENABLED=true\nJEV_MODE=local\n", encoding="utf-8")
+        # Malformed settings ("hooks" not an object) are reported, not a traceback.
+        (homes[0] / "settings.json").write_text(json.dumps({"hooks": []}), encoding="utf-8")
+        proc, rep = box.run("--verify", env=env)
+        self.assertIsNotNone(rep, proc.stderr)
+        self.assertEqual({c["target"]: c for c in rep["runtime"]}["runtime:rtk-hook@claude"]["state"], "missing")
+        self.assertTrue(report["ok"])
+        proc, report = box.run("--verify", "--strict", env=env)
+        self.assertEqual(proc.returncode, 1)
+        self.assertFalse(report["ok"])
+        # A project override that disables Jev skips the backend probe.
+        (box.project / ".harness2").mkdir(exist_ok=True)
+        manifest = box.project / ".harness2/workspace.json"
+        data = json.loads(manifest.read_text(encoding="utf-8")) if manifest.is_file() else {}
+        data["workflow"] = {"custom": True, "jev_enabled": False, "order": ["openspace", "rtk", "semble"]}
+        manifest.write_text(json.dumps(data), encoding="utf-8")
+        proc, report = box.run("--verify", env=env)
+        backend = {c["target"]: c for c in report["runtime"]}["runtime:jev-backend"]
+        self.assertEqual(backend["state"], "skipped", backend)
 
     def test_rerun_is_idempotent_and_updates_blocks_in_place(self):
         box = self.sandbox()

@@ -189,6 +189,25 @@ class RouterGate(Fixture):
         # "graphify로" is one \\w+ token unless Latin and Hangul are split.
         self.assertEqual(self.suggested("graphify로 코드베이스 그래프 만들어줘")[0], "graphify")
 
+    def test_named_skill_outside_the_bm25_top_ten_still_routes(self):
+        # A long prompt can rank a dozen keyword-heavy skills above the one it names explicitly;
+        # the named skill used to be cut before the named check ever saw it.
+        words = ("alpha", "bravo", "charlie", "delta", "echo", "foxtrot", "golf", "hotel",
+                 "india", "juliet", "kilo", "lima")
+        crowded = {f"filler-{w}": (f"{w} handler", f"{w} {w} {w} {w}") for w in words}
+        filler = " ".join(f"archive records retention policy ledger{i}" for i in range(40))
+        crowded["zorptool"] = ("Operate the long-form archive service for records teams.", filler)
+        root = self.work / "crowded"
+        write_catalog(root, catalog=crowded)
+        prompt = " ".join(words) + " then run zorptool"
+        self.assertEqual(self.suggested(prompt, OPENSPACE_HOST_SKILL_DIRS=str(root))[:1], ["zorptool"])
+        # Glued Hangul particle counts as invoking it, as in "zorptool로 정리해줘".
+        self.assertIn("zorptool", self.suggested(" ".join(words) + " zorptool로 정리해줘",
+                                                 OPENSPACE_HOST_SKILL_DIRS=str(root)))
+        # A one-word name used as an ordinary word past the cut is not an invocation.
+        self.assertNotIn("zorptool", self.suggested(" ".join(words) + " and check the zorptool archive",
+                                                    OPENSPACE_HOST_SKILL_DIRS=str(root)))
+
     def test_rare_description_terms_route_with_coverage(self):
         self.assertEqual(self.suggested("scrape a JS-rendered page"), ["scrapling"])
 

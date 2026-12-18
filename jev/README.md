@@ -269,6 +269,7 @@ With `--profile <id>`, the harness reads only that profile's base file and selec
 | `--profile <id>` / `JEV_PROFILE` | Select isolated profile; never falls back to another profile. |
 | `--backend <kind>` / `--model <id>` | Per-invocation backend and model overrides; backend must be eligible. |
 | `--operation <route-skills, prune-context, or review>` | Status filter for one operation chain. |
+| `route-skills --local-only` / `JEV_DEGRADED_MIN_SCORE` | Loopback backends only, never a hosted fallback (the prompt hook's mode). When the local backend is down, `hybrid-v2` routing keeps the offline Stage-1 lexical shortlist instead of failing: `selection.degraded` names the outage and at most 2 picks remain, each scoring `>= JEV_DEGRADED_MIN_SCORE` (profile setting, `0.72` default) and named by the prompt (a distinctive term of the skill name appears as a word, e.g. `semble로` → `semble`). The hook labels them advisory, injects no SKILL body, and never caches them. `--prefilter bm25` has no offline path. |
 ## Readiness and host integration
 
 ### Host plan

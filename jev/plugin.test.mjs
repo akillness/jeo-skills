@@ -1907,6 +1907,9 @@ function jeoPrePromptFixture(runtimeMode, { mapped = false, projectOff = false }
     'export async function routeSkills(prompt, options) {',
     '  writeFileSync(routeLog, JSON.stringify({ prompt, options }));',
     "  const name = /프롬프트/.test(prompt) ? 'prompts-chat' : 'gitingest';",
+    "  const degraded = 'stage2 unavailable: local: fetch failed';",
+    "  if (/DEGRADED_EMPTY/.test(prompt)) return { topK: [], abstained: true, selection: { degraded }, routing: [] };",
+    "  if (/DEGRADED/.test(prompt)) return { topK: [{ name }], selection: { degraded }, routing: [] };",
     '  return { topK: [{ name }], routing: [] };',
     '}',
     '',
@@ -1948,6 +1951,40 @@ test('jeo-preprompt with an unsupported or off runtime mode emits no skill routi
   const result = run('프롬프트 작성하고 다듬기');
   assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
   assert.doesNotMatch(result.stdout, /route-skills/);
+  assert.equal(result.stdout.trim(), '');
+});
+
+test('jeo-preprompt labels degraded offline picks as advisory, injects no skill body, and never caches them', () => {
+  const { run, routeLog } = jeoPrePromptFixture('assist');
+  const first = run('프롬프트 작성하고 다듬기 DEGRADED');
+  assert.equal(first.status, 0, `${first.stdout}\n${first.stderr}`);
+  assert.match(first.stdout, /\[Jev route-skills\] \(advisory; degraded: local Jev backend unreachable, offline lexical index only\) suggested skills: prompts-chat/);
+  assert.doesNotMatch(first.stdout, /PROMPTS_CHAT_BODY_MARKER/);
+  rmSync(routeLog, { force: true });
+  const second = run('프롬프트 작성하고 다듬기 DEGRADED');
+  assert.equal(second.status, 0, `${second.stdout}\n${second.stderr}`);
+  assert.equal(existsSync(routeLog), true, 'a degraded result must be re-routed, not served from the prompt cache');
+
+  // Control: a healthy result for the same fixture is cached (the harness is not called again).
+  const healthy = run('프롬프트 작성하고 다듬기');
+  assert.match(healthy.stdout, /PROMPTS_CHAT_BODY_MARKER/);
+  rmSync(routeLog, { force: true });
+  run('프롬프트 작성하고 다듬기');
+  assert.equal(existsSync(routeLog), false, 'healthy routing should be served from the prompt cache');
+});
+
+test('jeo-preprompt does not turn a degraded empty route into a formal abstention', () => {
+  const { f, routeLog } = jeoPrePromptFixture('advisory');
+  const controller = join(f.home, '.agents', 'jev', 'jev-plugin.mjs');
+  const result = runPlugin(f, ['jeo-preprompt', '--agent', 'jeo', '--profile', f.profile], {
+    input: JSON.stringify({ prompt: 'DEGRADED_EMPTY request', cwd: f.root }),
+    env: { JEV_PLUGIN_CONTROLLER: controller, JEV_CATALOG_PATH: join(f.root, 'skills', 'skills.json'), JEV_PREPROMPT_ABSTAIN_SENTINEL: '1' },
+    entry: controller,
+    cwd: f.root,
+  });
+  assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
+  assert.equal(existsSync(routeLog), true);
+  // Empty stdout lets the OpenSpace fallback run; __JEV_ABSTAINED__ would suppress it.
   assert.equal(result.stdout.trim(), '');
 });
 

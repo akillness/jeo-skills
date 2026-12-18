@@ -21,6 +21,11 @@ Rules are written as always-applied harness rules: YAML frontmatter with
 ``alwaysApply: true`` above the marker block, because jeopi skips a rule file
 that has neither ``alwaysApply`` nor a description. ``--verify`` re-checks the
 written rules and pointers read-only and exits 1 when one would not be applied.
+It also reports a ``runtime`` section: whether the rtk and prompt-routing hooks sit in
+every Claude Code config home (~/.claude, CLAUDE_CONFIG_DIR, Orca profiles) and whether
+the enabled Jev profile's local backend answers. Runtime findings are warnings unless
+``--strict``; ``--probe`` additionally pipes one sample prompt through the installed
+routing hook (it may write Jev/OpenSpace caches, so it is opt-in).
 """
 from __future__ import annotations
 
@@ -29,6 +34,8 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -43,7 +50,8 @@ RULE_NAME = "jeo-workflows.md"
 STEPS = ("mex", "knowledge", "host-isolation", "jeox", "zvec", "second-brain", "rules", "host-context",
          "open-ontologies", "openspace", "rtk-semble", "jev", "refresh", "harness2")
 ALWAYS_STEPS = ("jev", "rules", "harness2")
-GLOBAL_ONLY_STEPS = ("rules", "host-isolation", "second-brain", "host-context")
+# rtk-semble writes a host-global hook (every Claude config home), so a $HOME install needs it too.
+GLOBAL_ONLY_STEPS = ("rules", "host-isolation", "second-brain", "host-context", "rtk-semble")
 ZVEC_EMBEDDING = "local/potion-code-16m-v2"
 ZVEC_GREP_VERSION = "0.2.2"
 HOST_CLIS = ("jeopi", "omp", "jeo", "codex", "claude", "pi", "gjc")
@@ -80,10 +88,12 @@ Run in this order. If a tool is missing, say so in one line and continue.
 3. **semble** — discovery before reading: `semble search "<query>" <path>`, then
    `semble find-related <file> <line> <path>`. No grep-and-read of whole files.
 4. **jev** — only after steps 2 and 3 both ran for this prompt, and only when a Jev
-   profile is enabled (`node ~/.agents/jev/jev-harness.mjs --profile "$JEV_PROFILE" status`).
-   Then `route-skills --prefilter bm25 --top-k 2 "<task>"` is the unified skill router
-   and, before a risky action, `review` / `gate-tool`. Never run jev before rtk and
-   semble; skip silently when no profile is enabled. Details: `jev-control-plane.md`.
+   profile `<p>` is enabled: `.harness2/workspace.json` `workflow.jev_profile`, else `$JEV_PROFILE`,
+   else `~/.agents/jev/agents.json` `<host>.profile` (never an empty `--profile`):
+   `node ~/.agents/jev/jev-harness.mjs --profile <p> status`. Then
+   `route-skills --local-only --top-k 2 "<task>"` is the skill router (`local` backend only;
+   hosted backends need user approval) and, before a risky action, `review` / `gate-tool`.
+   Never run jev before rtk and semble. Details: `jev-control-plane.md`.
 5. **Route by query type** (below).
 
 ## Context budget
@@ -197,11 +207,12 @@ class Ctx:
     def which(self, name: str) -> str | None:
         return shutil.which(name, path=self.env["PATH"])
 
-    def run(self, cmd: list[str], timeout: int, cwd: Path | None = None) -> tuple[int, str]:
+    def run(self, cmd: list[str], timeout: int, cwd: Path | None = None,
+            env: dict[str, str] | None = None) -> tuple[int, str]:
         if self.dry:
             return 0, "[dry-run] " + " ".join(cmd)
         try:
-            proc = subprocess.run(cmd, cwd=cwd, env=self.env, capture_output=True, text=True, timeout=timeout)
+            proc = subprocess.run(cmd, cwd=cwd, env=env or self.env, capture_output=True, text=True, timeout=timeout)
         except subprocess.TimeoutExpired:
             return 124, f"timed out after {timeout}s"
         except OSError as exc:
@@ -812,18 +823,132 @@ def step_openspace(ctx: Ctx) -> dict:
     return result("ok", ", ".join(notes))
 
 
+RTK_HOOK_TOKENS = ("rtk hook", "rtk-rewrite")
+PROMPT_ROUTE_TOKENS = ("openspace-route.sh", "jev-plugin.mjs", "jev-hook.mjs", "jev-control-plane")
+
+
+def account_home() -> Path | None:
+    """The account's home from the password database, not $HOME.
+
+    A staging run sets HOME and --home to the same temp dir, so comparing against $HOME
+    would treat it as the real home and follow an inherited CLAUDE_CONFIG_DIR /
+    ORCA_USER_DATA_PATH into the operator's live settings.
+    """
+    try:
+        import pwd
+
+        return Path(pwd.getpwuid(os.getuid()).pw_dir).resolve()
+    except (ImportError, KeyError, OSError):
+        return None
+
+
+def _within(path: Path, root: Path) -> bool:
+    try:
+        path.resolve().relative_to(root.resolve())
+        return True
+    except (OSError, ValueError):
+        return False
+
+
+def claude_config_homes(ctx: Ctx, include_missing_default: bool = False) -> list[tuple[str, Path]]:
+    """(label, dir) for every config home Claude Code may be started with.
+
+    ~/.claude is the default, but CLAUDE_CONFIG_DIR and Orca's per-profile homes
+    (``<orca data>/claude-profiles/*/home``) redirect Claude Code completely: a hook written
+    only to ~/.claude never runs there. Mirrors openspace ``route-hooks.py redirected_homes``.
+    A sandboxed ``--home`` other than the real home only counts directories inside it, so a
+    test or staging run never patches the operator's live settings.
+    """
+    real_home = ctx.home == account_home()
+    found: list[tuple[str, Path]] = []
+    seen: set[Path] = set()
+
+    def add(label: str, directory: Path, need_settings: bool) -> None:
+        try:
+            resolved = directory.expanduser().resolve()
+        except OSError:
+            return
+        if resolved in seen or (not real_home and not _within(resolved, ctx.home)):
+            return
+        if need_settings and not (resolved / "settings.json").is_file():
+            return
+        seen.add(resolved)
+        found.append((label, resolved))
+
+    default = (ctx.home / ".claude").resolve()
+    seen.add(default)
+    if default.is_dir() or include_missing_default:
+        found.append(("claude", default))
+    raw_orca = ctx.env.get("ORCA_USER_DATA_PATH", "").strip()
+    if raw_orca:
+        orca = Path(raw_orca)
+    elif sys.platform == "darwin":
+        orca = ctx.home / "Library/Application Support/orca"
+    else:
+        orca = Path(ctx.env.get("XDG_CONFIG_HOME") or ctx.home / ".config") / "orca"
+    for profile in sorted((orca / "claude-profiles").glob("*/home")):
+        add(f"claude@orca-{profile.parent.name[:8]}", profile, need_settings=True)
+    raw = ctx.env.get("CLAUDE_CONFIG_DIR", "").strip()
+    if raw and Path(raw).expanduser().is_dir():
+        add("claude@claude_config_dir", Path(raw), need_settings=False)
+    return found
+
+
+def _settings_hook_commands(settings: Path, event: str) -> list[str]:
+    try:
+        data = json.loads(settings.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    hooks = data.get("hooks") if isinstance(data, dict) else None
+    groups = hooks.get(event) if isinstance(hooks, dict) else None
+    out: list[str] = []
+    for group in groups if isinstance(groups, list) else []:
+        for hook in (group.get("hooks") or []) if isinstance(group, dict) else []:
+            if isinstance(hook, dict) and isinstance(hook.get("command"), str):
+                out.append(hook["command"])
+    return out
+
+
+def settings_has_hook(settings: Path, event: str, tokens: tuple[str, ...]) -> bool:
+    return any(tok in cmd for cmd in _settings_hook_commands(settings, event) for tok in tokens)
+
+
 def step_rtk_semble(ctx: Ctx) -> dict:
     missing = [t for t in ("rtk", "semble") if not ctx.which(t)]
     if missing:
         return result("pending", "not installed: " + ", ".join(missing) + " (run the full-tools helper)")
     if ctx.veto("JEO_SKILLS_APPROVE_ALL_HOOKS_MCP"):
         return result("skipped", "rtk hook registration vetoed; semble CLI present")
-    if not (ctx.which("claude") or (ctx.home / ".claude").is_dir()):
+    homes = claude_config_homes(ctx, include_missing_default=bool(ctx.which("claude")))
+    if not homes:
         return result("ok", "rtk and semble present; no Claude Code settings to patch")
-    code, out = ctx.run(["rtk", "init", "-g", "--auto-patch"], 120)
-    if code != 0:
-        return result("failed", f"rtk init exit {code}: {tail(out)}")
-    return result("ok", "rtk hook registered (idempotent); semble CLI present")
+    default = (ctx.home / ".claude").resolve()
+    registered, present = [], []
+    for label, directory in homes:
+        if settings_has_hook(directory / "settings.json", "PreToolUse", RTK_HOOK_TOKENS):
+            present.append(label)
+            continue
+        env = dict(ctx.env)
+        # rtk writes to $CLAUDE_CONFIG_DIR when set, else ~/.claude: pin it per home.
+        if directory == default:
+            env.pop("CLAUDE_CONFIG_DIR", None)
+        else:
+            env["CLAUDE_CONFIG_DIR"] = str(directory)
+        code, out = ctx.run(["rtk", "init", "-g", "--auto-patch"], 120, env=env)
+        if code != 0:
+            return result("failed", f"rtk init ({label}) exit {code}: {tail(out)}")
+        # Exit 0 is not proof: an older rtk or a settings rewrite can leave no hook behind.
+        if not ctx.dry and not settings_has_hook(directory / "settings.json", "PreToolUse", RTK_HOOK_TOKENS):
+            return result("failed", f"rtk init ({label}) exited 0 but no PreToolUse rtk hook landed in "
+                                    f"{directory / 'settings.json'}: {tail(out)}")
+        registered.append(label)
+    parts = []
+    if registered:
+        parts.append(("rtk hook would be registered in " if ctx.dry else "rtk hook registered in ")
+                     + ", ".join(registered))
+    if present:
+        parts.append("already present in " + ", ".join(present))
+    return result("ok", "; ".join(parts) + "; semble CLI present")
 
 
 def step_jev(ctx: Ctx) -> dict:
@@ -1231,6 +1356,204 @@ def check_pointer_block(path: Path, expected_pointer: str, label: str) -> dict:
     return {**entry, "state": "ok", "detail": "marker block current"}
 
 
+LOCAL_BACKEND_DEFAULTS = {
+    "local": "http://127.0.0.1:8017",
+    "ollama": "http://127.0.0.1:11434",
+    "lmstudio": "http://127.0.0.1:1234",
+}
+LOOPBACK_HOSTS = ("127.0.0.1", "localhost", "::1", "0.0.0.0")
+PROBE_PROMPT = "Use the semble skill to search this codebase for where the workflow rules are loaded"
+
+
+def _read_env_file(path: Path) -> dict[str, str]:
+    out: dict[str, str] = {}
+    try:
+        lines = path.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return out
+    for line in lines:
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        value = value.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in "'\"":
+            value = value[1:-1]
+        out[key.strip()] = value
+    return out
+
+
+def resolve_jev_profile(ctx: Ctx, wf: dict, host: str = "claude") -> tuple[str | None, str]:
+    """The profile the prompt hook would use for ``host`` here, and where it came from."""
+    if wf.get("custom") and wf.get("jev_enabled") is False:
+        return None, "disabled by the project override"
+    if wf.get("custom") and isinstance(wf.get("jev_profile"), str) and wf["jev_profile"].strip():
+        return wf["jev_profile"].strip(), "project override"
+    env_profile = ctx.env.get("JEV_PROFILE", "").strip()
+    if env_profile:
+        return env_profile, "JEV_PROFILE"
+    try:
+        agents = json.loads((ctx.home / ".agents/jev/agents.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None, "Jev not installed"
+    entry = agents.get(host) if isinstance(agents, dict) else None
+    profile = entry.get("profile") if isinstance(entry, dict) else None
+    if isinstance(profile, str) and profile.strip():
+        return profile.strip(), f"agents.json[{host}]"
+    return None, f"no agents.json binding for {host}"
+
+
+def _loopback_reachable(url: str, timeout: float = 1.5) -> tuple[bool | None, str]:
+    """TCP-connect a loopback endpoint (sends no data). None when the URL is not loopback."""
+    import socket
+    from urllib.parse import urlsplit
+
+    try:
+        parts = urlsplit(url)
+        host, port = parts.hostname or "", parts.port or (443 if parts.scheme == "https" else 80)
+    except ValueError:
+        return None, url
+    if host not in LOOPBACK_HOSTS:
+        return None, f"{host}:{port}"
+    try:
+        with socket.create_connection(("127.0.0.1" if host == "0.0.0.0" else host, port), timeout=timeout):
+            return True, f"{host}:{port}"
+    except OSError:
+        return False, f"{host}:{port}"
+
+
+def _local_endpoint(base: dict[str, str], local: dict[str, str]) -> str:
+    """Mirror jev-harness describeBackend('local') endpoint precedence."""
+    def cfg(key: str) -> str | None:
+        return local.get(key) if key in local else base.get(key)
+
+    mode = base.get("JEV_MODE") or "api"
+    endpoint = (cfg("JEV_ENDPOINT") if mode == "local" else None) or cfg("JEV_LOCAL_ENDPOINT")
+    if endpoint:
+        return endpoint
+    engine = cfg("JEV_LOCAL_ENGINE") or ""
+    model = (cfg("JEV_LOCAL_MODEL") if (local or mode == "local") else None) or ""
+    is_qev = engine == "qev" or (not engine and bool(re.search(r"(?:^|/)(?:qev|h2o-lightning)", model, re.I))) \
+        or (not engine and not model)
+    is_jevos = not is_qev and (engine == "jevos" or (not engine and bool(re.match(r"jevos", model, re.I))))
+    return "http://127.0.0.1:8017/v1/systemone" if (is_qev or is_jevos) else "http://127.0.0.1:8763/v1/systemone"
+
+
+def jev_backend_check(ctx: Ctx, wf: dict) -> dict:
+    """Probe the backend the prompt hook really uses: it routes local-only, so the
+    route-skills chain ([backend] + fallback) is filtered to `local` exactly like the harness."""
+    entry = {"target": "runtime:jev-backend", "path": str(ctx.home / ".agents/jev/profiles")}
+    profile, source = resolve_jev_profile(ctx, wf)
+    if not profile:
+        return {**entry, "state": "skipped", "detail": source}
+    profiles = ctx.home / ".agents/jev/profiles"
+    base = _read_env_file(profiles / f"{profile}.env")
+    entry["path"] = str(profiles / f"{profile}.env")
+    if not base:
+        return {**entry, "state": "missing", "detail": f"profile `{profile}` ({source}) has no profile file"}
+    if base.get("JEV_ENABLED", "").lower() != "true" or base.get("JEV_RUNTIME_MODE", "").lower() == "off":
+        return {**entry, "state": "skipped", "detail": f"profile `{profile}` ({source}) is disabled"}
+    primary = base.get("JEV_ROUTE_SKILLS_BACKEND") or base.get("JEV_MODE") or "api"
+    chain = [primary] + [k.strip() for k in (base.get("JEV_ROUTE_SKILLS_FALLBACK") or "").split(",")
+                         if k.strip() and k.strip() != primary]
+    if "local" not in chain:
+        return {**entry, "state": "degraded",
+                "detail": (f"profile `{profile}` ({source}) route-skills chain {chain} has no `local` backend: "
+                           "the prompt hook and `route-skills --local-only` only route locally, so only "
+                           "OpenSpace answers. Add `local` to JEV_ROUTE_SKILLS_FALLBACK or run a local backend")}
+    endpoint = _local_endpoint(base, _read_env_file(profiles / f"{profile}.local.env"))
+    up, where = _loopback_reachable(endpoint)
+    if up is None:
+        return {**entry, "state": "degraded",
+                "detail": f"profile `{profile}` `local` endpoint {where} is not loopback: local-only routing refuses it"}
+    if up:
+        return {**entry, "state": "ok", "detail": f"profile `{profile}` ({source}) `local` backend answers on {where}"}
+    agents_dir = ctx.home / "Library/LaunchAgents"
+    labels = [p.stem for p in sorted(agents_dir.glob("com.jeo-skills.*.plist"))
+              if p.stem.rsplit(".", 1)[-1] in ("qev-server", "qev-gateway", "bge-m3-embed", "bge-reranker-v2-m3")]
+    if labels:
+        fix = ("for l in " + " ".join(labels) + "; do launchctl enable gui/$(id -u)/$l; "
+               "launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/$l.plist; done")
+    else:
+        fix = f"bash ~/.agents/jev/jev-setup.sh --profile {shlex.quote(profile)} --install-daemon"
+    return {**entry, "state": "degraded",
+            "detail": (f"profile `{profile}` ({source}) `local` backend {where} is down: prompt-time skill "
+                       f"routing degrades to the offline lexical index. Restart: {fix}")}
+
+
+def probe_prompt_hook(ctx: Ctx, wrapper: Path, timeout: int = 25) -> dict:
+    """Pipe one sample prompt through the installed routing wrapper as Claude Code would."""
+    entry = {"target": "runtime:prompt-route-probe", "path": str(wrapper)}
+    event = json.dumps({"hook_event_name": "UserPromptSubmit", "session_id": "jeo-verify-probe",
+                        "cwd": str(ctx.project), "prompt": PROBE_PROMPT})
+    started = datetime.now(timezone.utc)
+    try:
+        proc = subprocess.run(["/bin/sh", str(wrapper), "claude"], input=event, env=ctx.env,
+                              cwd=str(ctx.project) if ctx.project.is_dir() else None,
+                              capture_output=True, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        return {**entry, "state": "degraded", "detail": f"routing hook timed out after {timeout}s"}
+    except OSError as exc:
+        return {**entry, "state": "missing", "detail": f"routing hook could not run: {exc}"}
+    ms = int((datetime.now(timezone.utc) - started).total_seconds() * 1000)
+    note = ""
+    try:
+        payload = json.loads(proc.stdout) if proc.stdout.strip() else {}
+        note = ((payload.get("hookSpecificOutput") or {}).get("additionalContext") or "") if isinstance(payload, dict) else ""
+    except ValueError:
+        note = proc.stdout.strip()
+    if note.strip():
+        first = note.strip().splitlines()[0][:160]
+        return {**entry, "state": "ok", "detail": f"{ms} ms: {first}"}
+    return {**entry, "state": "degraded",
+            "detail": f"{ms} ms: hook ran (exit {proc.returncode}) but injected no routing note for a prompt naming a skill"}
+
+
+def runtime_checks(ctx: Ctx, wf: dict, probe: bool = False) -> list[dict]:
+    """Read-only: would the per-prompt hooks actually fire in each Claude Code config home?"""
+    checks: list[dict] = []
+    homes = claude_config_homes(ctx)
+    wrapper = ctx.home / ".agents/hooks/openspace-route.sh"
+    routing_installed = wrapper.is_file() or (ctx.skills_root / "openspace/scripts/route-hooks.py").is_file()
+    route_hooks = ctx.skills_root / "openspace/scripts/route-hooks.py"
+    if not homes:
+        checks.append({"target": "runtime:claude-homes", "path": str(ctx.home / ".claude"), "state": "skipped",
+                       "detail": "no Claude Code config home found"})
+    for label, directory in homes:
+        settings = directory / "settings.json"
+        if not ctx.which("rtk"):
+            checks.append({"target": f"runtime:rtk-hook@{label}", "path": str(settings), "state": "skipped",
+                           "detail": "rtk not installed"})
+        elif settings_has_hook(settings, "PreToolUse", RTK_HOOK_TOKENS):
+            checks.append({"target": f"runtime:rtk-hook@{label}", "path": str(settings), "state": "ok",
+                           "detail": "PreToolUse rtk hook present"})
+        else:
+            pin = ("env -u CLAUDE_CONFIG_DIR " if directory == (ctx.home / ".claude").resolve()
+                   else f"CLAUDE_CONFIG_DIR={shlex.quote(str(directory))} ")
+            checks.append({"target": f"runtime:rtk-hook@{label}", "path": str(settings), "state": "missing",
+                           "detail": f"no rtk PreToolUse hook: shell output is not compressed. Fix: {pin}rtk init -g --auto-patch"})
+        if not routing_installed:
+            checks.append({"target": f"runtime:prompt-route@{label}", "path": str(settings), "state": "skipped",
+                           "detail": "openspace routing not installed"})
+        elif settings_has_hook(settings, "UserPromptSubmit", PROMPT_ROUTE_TOKENS):
+            checks.append({"target": f"runtime:prompt-route@{label}", "path": str(settings), "state": "ok",
+                           "detail": "UserPromptSubmit routing hook present"})
+        else:
+            checks.append({"target": f"runtime:prompt-route@{label}", "path": str(settings), "state": "missing",
+                           "detail": f"no UserPromptSubmit routing hook. Fix: python3 {shlex.quote(str(route_hooks))} install"})
+    checks.append(jev_backend_check(ctx, wf))
+    if probe and wrapper.is_file():
+        native = [label for label, d in homes
+                  if settings_has_hook(d / "settings.json", "UserPromptSubmit", ("jev-plugin.mjs", "jev-hook.mjs"))]
+        if native:
+            checks.append({"target": "runtime:prompt-route-probe", "path": str(wrapper), "state": "skipped",
+                           "detail": "a native Jev prompt hook handles routing in " + ", ".join(native)
+                                     + "; the OpenSpace wrapper yields to it"})
+        else:
+            checks.append(probe_prompt_hook(ctx, wrapper))
+    return checks
+
+
 def run_verify(ctx: Ctx, as_json: bool) -> int:
     global_only = bool(getattr(ctx.args, "global_only", False))
     expected = rule_text(ctx)
@@ -1281,15 +1604,25 @@ def run_verify(ctx: Ctx, as_json: bool) -> int:
                     "detail": item["detail"],
                 })
     bad = [c for c in checks if c["state"] != "ok"]
+    runtime = runtime_checks(ctx, wf, probe=bool(getattr(ctx.args, "probe", False)))
+    runtime_bad = [c for c in runtime if c["state"] in ("missing", "degraded")]
+    strict = bool(getattr(ctx.args, "strict", False))
     if as_json:
         print(json.dumps({"project": str(ctx.project), "global_only": global_only, "checks": checks,
-                          "workflow": wf, "loaders": dict(RULE_LOADERS), "ok": not bad}, indent=2))
+                          "runtime": runtime, "runtime_ok": not runtime_bad, "strict": strict,
+                          "workflow": wf, "loaders": dict(RULE_LOADERS),
+                          "ok": not bad and not (strict and runtime_bad)}, indent=2))
     else:
         for c in checks:
             print(f"{c['target']:16} {c['state']:8} {c['path']} - {c['detail']}")
+        for c in runtime:
+            print(f"{c['target']:16} {c['state']:8} {c['detail']}")
         for host, how in RULE_LOADERS:
             print(f"loader {host:12} {how}")
-    return 1 if bad else 0
+        if runtime_bad:
+            note = "failing (--strict)" if strict else "warnings; add --strict to fail on them"
+            print(f"runtime: {len(runtime_bad)} hook/backend finding(s) above are {note}", file=sys.stderr)
+    return 1 if bad or (strict and runtime_bad) else 0
 
 
 STEP_FUNCS = {
@@ -1326,6 +1659,11 @@ def parse(argv: list[str]) -> argparse.Namespace:
     p.add_argument("--json", action="store_true", help="machine-readable report")
     p.add_argument("--verify", action="store_true",
                    help="read-only: check the written rules would be applied; exit 1 if not")
+    p.add_argument("--strict", action="store_true",
+                   help="with --verify: also exit 1 on runtime findings (missing rtk/routing hook, Jev backend down)")
+    p.add_argument("--probe", action="store_true",
+                   help="with --verify: pipe one sample prompt through the installed routing hook "
+                        "(may write Jev/OpenSpace caches)")
     return p.parse_args(argv)
 
 

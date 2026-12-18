@@ -68,6 +68,41 @@ class HostContextUnitAndIntegrationTests(unittest.TestCase):
             ok, checks = hc.verify_host_context(home, env=clean_env(home))
             self.assertTrue(ok, checks)
 
+    def test_claude_md_import_of_global_file_counts_and_is_not_duplicated(self) -> None:
+        # Orca profile homes ship a CLAUDE.md that is only `@~/.claude/CLAUDE.md`; Claude Code
+        # expands it, so verify must follow the import and sync must not add a second copy.
+        with tempfile.TemporaryDirectory() as td:
+            home = Path(td).resolve()
+            (home / ".claude").mkdir()
+            env = clean_env(home)
+            profile = hc._orca_data_dir(home, env) / "claude-profiles" / "0fa56f8c" / "home"
+            profile.mkdir(parents=True)
+            (profile / "CLAUDE.md").write_text("@~/.claude/CLAUDE.md\n", encoding="utf-8")
+            hc.sync_host_context(home, repo_root=ROOT, env=env)
+            self.assertIn(hc.CONTEXT_START, (home / ".claude" / "CLAUDE.md").read_text(encoding="utf-8"))
+            self.assertEqual((profile / "CLAUDE.md").read_text(encoding="utf-8"), "@~/.claude/CLAUDE.md\n")
+            ok, checks = hc.verify_host_context(home, env=env)
+            md_checks = [c for c in checks if c["check"] == "claude:CLAUDE.md"]
+            self.assertEqual(len(md_checks), 2, md_checks)
+            self.assertTrue(all(c["ok"] for c in md_checks), md_checks)
+            # An import of a file without the blocks still gets them written in place.
+            (profile / "CLAUDE.md").write_text("@./notes.md\n", encoding="utf-8")
+            (profile / "notes.md").write_text("# notes\n", encoding="utf-8")
+            hc.sync_host_context(home, repo_root=ROOT, env=env)
+            self.assertIn(hc.CONTEXT_START, (profile / "CLAUDE.md").read_text(encoding="utf-8"))
+
+    def test_sandboxed_home_ignores_inherited_claude_config_dir(self) -> None:
+        with tempfile.TemporaryDirectory() as td, tempfile.TemporaryDirectory() as live:
+            home = Path(td).resolve()
+            (home / ".claude").mkdir()
+            env = clean_env(home, CLAUDE_CONFIG_DIR=live, CODEX_HOME=live)
+            targets = [d.resolve() for _, d in hc.detect_host_targets(home, env=env)]
+            self.assertNotIn(Path(live).resolve(), targets)
+            inside = home / "custom-claude"
+            inside.mkdir()
+            targets = [d.resolve() for _, d in hc.detect_host_targets(home, env=clean_env(home, CLAUDE_CONFIG_DIR=str(inside)))]
+            self.assertIn(inside.resolve(), targets)
+
     def test_all_detected_hosts_jsonc_preservation_legacy_upgrade_and_idempotency(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             home = Path(td).resolve()
@@ -356,6 +391,8 @@ class HostContextUnitAndIntegrationTests(unittest.TestCase):
                     "--skills-root",
                     str(ROOT / ".agent-skills"),
                     "--global-only",
+                    "--skip",
+                    "rtk-semble",
                     "--dry-run",
                     "--json",
                 ],
@@ -382,6 +419,8 @@ class HostContextUnitAndIntegrationTests(unittest.TestCase):
                     "--skills-root",
                     str(ROOT / ".agent-skills"),
                     "--global-only",
+                    "--skip",
+                    "rtk-semble",
                     "--json",
                 ],
                 env=veto_env,
@@ -407,6 +446,8 @@ class HostContextUnitAndIntegrationTests(unittest.TestCase):
                     "--global-only",
                     "--skip",
                     "second-brain",
+                    "--skip",
+                    "rtk-semble",
                     "--json",
                 ],
                 env=env,
