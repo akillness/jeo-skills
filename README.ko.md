@@ -371,11 +371,11 @@ node ~/.agents/jev/jev-harness.mjs \
 
 ## 📚 스킬 목록
 
-> `.agent-skills/skills.json`에서 생성 · 589개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
+> `.agent-skills/skills.json`에서 생성 · 594개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
 
-### 🌐 웹 (81개)
+### 🌐 웹 (82개)
 
-하위 분류: `frontend` (16), `backend` (3), `design` (17), `api` (2), `auth` (1), `data` (14), `testing` (6), `accessibility` (1), `performance` (1), `graphics` (13), `capture` (7)
+하위 분류: `frontend` (16), `backend` (4), `design` (17), `api` (2), `auth` (1), `data` (14), `testing` (6), `accessibility` (1), `performance` (1), `graphics` (13), `capture` (7)
 
 <details>
 <summary>스킬 보기</summary>
@@ -463,6 +463,7 @@ node ~/.agents/jev/jev-harness.mjs \
 | `threejs-cinematic-scenes` |
 | `playwright` |
 | `auto-ontology` |
+| `a7s-builder` |
 
 </details>
 
@@ -674,9 +675,9 @@ node ~/.agents/jev/jev-harness.mjs \
 
 </details>
 
-### ⌨️ CLI 도구 (59개)
+### ⌨️ CLI 도구 (61개)
 
-하위 분류: `developer-cli` (13), `ai-cli` (26), `media-cli` (1), `automation-cli` (10), `search-cli` (8), `benchmark-cli` (1)
+하위 분류: `developer-cli` (14), `ai-cli` (26), `media-cli` (1), `automation-cli` (11), `search-cli` (8), `benchmark-cli` (1)
 
 <details>
 <summary>스킬 보기</summary>
@@ -742,12 +743,14 @@ node ~/.agents/jev/jev-harness.mjs \
 | `agent-desktop` |
 | `agent-browser` |
 | `herdr` |
+| `stardive` |
+| `rustyard` |
 
 </details>
 
-### 🤖 AI 및 에이전트 (108개)
+### 🤖 AI 및 에이전트 (110개)
 
-하위 분류: `orchestration` (34), `agent-frameworks` (27), `skill-authoring` (7), `evaluation` (10), `memory` (10), `planning-review` (13), `discovery` (5), `prompting` (2)
+하위 분류: `orchestration` (34), `agent-frameworks` (28), `skill-authoring` (7), `evaluation` (10), `memory` (10), `planning-review` (13), `discovery` (6), `prompting` (2)
 
 <details>
 <summary>스킬 보기</summary>
@@ -862,6 +865,8 @@ node ~/.agents/jev/jev-harness.mjs \
 | `mirabase` |
 | `openmausbot` |
 | `google-skills` |
+| `anydive` |
+| `lowb` |
 
 </details>
 
@@ -1121,6 +1126,12 @@ PYTHONDONTWRITEBYTECODE=1 python3 scripts/changelog.py check
 
 <!-- WHATS-NEW:START -->
 
+## 🆕 v2026-12-19 업데이트
+
+| 변경 사항 | 상세 내용 |
+|--------|---------|
+| **보이스 에이전트·Cloudflare 빌더·Rustyard 오퍼레이터 번들 (`voice-agents-builder-and-rustyard-operators`, 총 594개 스킬)** | 무코드/18+ 성인 제휴 유인 위장 저장소 5종(`stefaniaeth2/uncensored-ai-photo-video-generator`, `arkanapatrick/AI-Waifu-Generator`, `erlansandi76/AI-Futa-Manhwa-Generator`, `anbianpatrick/AI-Manga-Girl-Generator`, `julianpatrick73/Anime-AI-Image-Video-Generator`)을 보안·정책 기준으로 제외하고 검증된 소스 고정 오퍼레이터 스킬 5종을 추가했습니다: [`anydive`](.agent-skills/anydive/SKILL.md)(`jd-opensource/AnyDive`, Apache-2.0 — macOS/Windows/AndroidWorld CUA와 LIBERO/RoboDojo/ROSWorld RUA를 통합한 실시간 인터럽트 가능 음성 에이전트), [`a7s-builder`](.agent-skills/a7s-builder/SKILL.md)(`A7s-AI/a7s-builder`, MIT — `cf` CLI 기반 Cloudflare Workers/D1/R2/Containers 풀스택 AI SaaS 스타터·3개 결제 게이트웨이·Admin/외부 MCP·A7s Analytics), [`lowb`](.agent-skills/lowb/SKILL.md)(`xuliang2024/lowb`, `Lowb.cc Source Available License 1.0` / `NOASSERTION` — 비상업·개인/내부 연구 전용 AI 구독 시세·170+ API 중계소 30일 하트비트 비교 포털 및 구매 CLI), [`stardive`](.agent-skills/stardive/SKILL.md)(`DanielOu1208/stardive`, Apache-2.0 — iOS 27+ 온디바이스 Swift 음성 에이전트·Dynamic Island·3초 위험 액션 카운트다운·`iCTRL` 러너), [`rustyard`](.agent-skills/rustyard/SKILL.md)(`rustyardorg/rustyard`, MIT — 체크섬 검증 오픈소스 Rust 앱 스토어/패키지 매니저·로컬 stdio 및 원격 읽기 전용 MCP·오픈 REST API). 각 스킬은 `<=1536B` 정규 `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, 오프라인 `scripts/preflight.py`, 갱신된 관계 그룹(`computer-use-agents` 확장 및 `ai-api-pricing-and-discovery`·`rust-developer-ecosystem` 신규), 동기화 문서, 회귀 테스트 `scripts/test_voice_agents_builder_and_rustyard_operators.py`를 포함합니다. |
+
 ## 🆕 v2026-12-18 업데이트
 
 | 변경 사항 | 상세 내용 |
@@ -1147,14 +1158,6 @@ PYTHONDONTWRITEBYTECODE=1 python3 scripts/changelog.py check
 | 변경 사항 | 상세 내용 |
 |--------|---------|
 | **트렌딩 AI 에이전트·3D 오퍼레이터 번들 (`trending-ai-agents-and-3d-operators`, 총 579개 스킬)** | 기존 [`all-uncensored-ai`](.agent-skills/all-uncensored-ai/SKILL.md)(`51bodila/all-uncensored-ai` @ `0d7c7959`, MIT)는 유지하고 `LightningTruss/Uncensored-AI-Generation`, `AbjurerGlide/canva-AI-2026-for-windows`, `51bodila/jailbreak-ai`는 보안·정책 기준으로 제외한 뒤, 소스 고정 오퍼레이터 스킬 6종을 추가했습니다: [`awesome-chatgpt-trading`](.agent-skills/awesome-chatgpt-trading/SKILL.md)(`51bodila/awesome-chatgpt-trading`, `MIT AND CC-BY-4.0` — 퀀트 학습·TradingAgents/Alpaca 페이퍼 트레이딩), [`ai-api-gateway-rankings`](.agent-skills/ai-api-gateway-rankings/SKILL.md)(`lmdk321321/AI-API-Gateway-Rankings`, `NOASSERTION` — 전 세계 AI API 릴레이 84개·6단계 가격 비교), [`baku`](.agent-skills/baku/SKILL.md)(`anomalyco/baku`, `GPL-3.0-or-later` 무벤더링 — 헤드리스 Blender 5.3 Psychoscript 데몬·`ba` CLI/MCP), [`worldaakit`](.agent-skills/worldaakit/SKILL.md)(`MassLab-SII/WorldAAKit`, Apache-2.0 — WorldAA T1–T4 / C1–C8 월드 모델 통합 평가 툴킷), [`banana3-3d-poster`](.agent-skills/banana3-3d-poster/SKILL.md)(`maobao-ai/banana3-3d-poster`, MIT — Nano Banana 3 RGBA 분할 + HyperFrames 60fps 3D 공간 타이포그래피 포스터), [`mirabase`](.agent-skills/mirabase/SKILL.md)(`mirabase/mirabase`, Apache-2.0 — 인간·AI 에이전트 공유 파일·메모리 Agentic Dropbox/MCP). 각 스킬은 `<=1536B` 정규 `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, 오프라인 `scripts/preflight.py`, 동기화 문서, 회귀 테스트 `scripts/test_trending_ai_agents_and_3d_operators.py`를 포함합니다. |
-
-## 🆕 v2026-12-11 업데이트
-
-| 변경 사항 | 상세 내용 |
-|--------|---------|
-| **`strata` 로컬 LLM 엔진 오퍼레이터 추가 (총 573개 스킬)** | [`Niko1221/Strata`](https://github.com/Niko1221/Strata) (`7db50583baa0cb355bcb156cd51651260c771546`, MIT)에 소스 고정된 [`strata`](.agent-skills/strata/SKILL.md)(`cli-tools` / `ai-cli`)를 추가하고 `local-model-fit`에 연결했습니다. 하드웨어 맞춤 모델 팩 선택(ISTA-DASLab, Unsloth, Gyro), `strata launch` / `strata connect`, 로컬 OpenAI/Anthropic 호환 서버를 다룹니다. `<=1536B` 정규 `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, 오프라인 `scripts/preflight.py`, 회귀 테스트 `scripts/test_strata_skill.py`를 포함합니다. |
-| **`build-world` 3D 월드 빌딩 오퍼레이터 추가 (총 572개 스킬)** | [`thrixel/build-world`](https://github.com/thrixel/build-world) (`0561cf209bd63c8476e57df69cd7a7260e6a46e7`, Apache-2.0)에 소스 고정된 [`build-world`](.agent-skills/build-world/SKILL.md)(`game` / `tooling`)를 추가하고 `gamedev-skill-collections` 및 `generative-scene-studios` 관계 그룹에 연결했습니다. Three.js, Roblox, Unity, Unreal Engine용 Gauntlet Loop 멀티엔진 월드 제작, Thrixel `.glb`/`.fbx` 에셋 생성 전 `HARD STOP 1` 큐브 예산 확인, Three.js QA 하네스(`smoke.mjs`, `capture.mjs`, `imagediff.mjs`, `mobilecheck.mjs`, `profile.mjs`), `thrixel.world` 퍼블리싱 게이트를 다룹니다. `<=1536B` 정규 `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, 오프라인 `scripts/preflight.py`, 동기화 문서, 회귀 테스트 `scripts/test_build_world_skill.py`를 포함합니다. |
-| **멀티모달 AI·크리에이티브 오퍼레이터 번들 (`multimodal-ai-and-creative-operators`, 총 571개 스킬)** | 소스 고정 오퍼레이터 스킬 8종을 추가했습니다(무코드 Windows 실행 파일 배포 위장 저장소 `Onyxoacolander/ai-image-upscaler`·`Oiltheexemplify/ai-crypto-signals`는 보안상 제외): [`all-uncensored-ai`](.agent-skills/all-uncensored-ai/SKILL.md)(`51bodila/all-uncensored-ai`, MIT — 하드웨어 맞춤 무검열 Ollama·모바일 로컬 LLM), [`banana3-25d-parallax`](.agent-skills/banana3-25d-parallax/SKILL.md)(`maobao-ai/banana3-25d-parallax`, MIT — Nano Banana 3 RGBA 레이어 분할·60fps 2.5D MP4 릴), [`ai-vision-lab`](.agent-skills/ai-vision-lab/SKILL.md)(`borealisalastor-byte/ai-vision-lab`, AGPL-3.0 무벤더링 — Vestra 191클래스 YOLO-World + ONNX Runtime Web), [`open-recursion`](.agent-skills/open-recursion/SKILL.md)(`DeepNeuron/open-recursion`, Apache-2.0 — 사전등록 검증형 재귀 지능·비강압 거버넌스), [`experience-engine`](.agent-skills/experience-engine/SKILL.md)(`Justin-sky/experience-engine-skill`, MIT — *Designing Games* 10부작 게임 디자인 헌법·GDD 체크리스트), [`awesome-free-ai-apis`](.agent-skills/awesome-free-ai-apis/SKILL.md)(`RitOnchain/awesome-free-ai-apis`, `MIT AND CC-BY-4.0` — 검증 무료 AI API 89개 제공자·458개 모델), [`vlx-decide`](.agent-skills/vlx-decide/SKILL.md)(`om-ai-lab/VLX-Decide`, `OmAI Model License v1.0` — MoR 기반 System One 멀티모달 의사결정 모델/서버), [`unrender`](.agent-skills/unrender/SKILL.md)(`chingswy/unrender`, MIT — 사진을 순수 절차적 Blender `bpy` Cycles 코드로 재구축). 각 스킬은 `<=1536B` 정규 `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, 오프라인 `scripts/preflight.py`, 동기화된 `docs/attribution.md`/`setup-all-skills-prompt.md`/`docs/on-demand-runtimes.md`, 회귀 테스트 `scripts/test_multimodal_ai_and_creative_operators.py`를 포함합니다. |
 
 > 📜 이전 기록: [`changelog/ko/`](changelog/ko/) (월별 파일, 최신순).
 

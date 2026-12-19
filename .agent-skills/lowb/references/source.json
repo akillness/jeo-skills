@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "skill": "lowb",
+  "repository": "xuliang2024/lowb",
+  "commit": "d44a9d0486c880316817b8925fae24357897c517",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "ca71cc0d284962a5100cc213aa976eb223d82221404a3598c29c1639abe2def2",
+      "size": 16127,
+      "url": "https://github.com/xuliang2024/lowb/blob/d44a9d0486c880316817b8925fae24357897c517/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "0c2e70f1f60292045564c6a0987423941743be1baa106f1149bfa2a229994de3",
+      "size": 4927,
+      "url": "https://github.com/xuliang2024/lowb/blob/d44a9d0486c880316817b8925fae24357897c517/LICENSE"
+    },
+    {
+      "path": "DATA_LICENSE.md",
+      "sha256": "df4cd866fbf0155300b3616a72315b926aadf41f5096c0360460d95b5e182523",
+      "size": 1887,
+      "url": "https://github.com/xuliang2024/lowb/blob/d44a9d0486c880316817b8925fae24357897c517/DATA_LICENSE.md"
+    },
+    {
+      "path": "TRADEMARKS.md",
+      "sha256": "90c437a24de85099e0fb16ebc3f623140c5d751adcc303ff5cb2ccc14aee4aac",
+      "size": 1164,
+      "url": "https://github.com/xuliang2024/lowb/blob/d44a9d0486c880316817b8925fae24357897c517/TRADEMARKS.md"
+    },
+    {
+      "path": "package.json",
+      "sha256": "39168e76cb20fc745cc0ee01d5d9b3459c0885c7d651830528601c61e7328af3",
+      "size": 801,
+      "url": "https://github.com/xuliang2024/lowb/blob/d44a9d0486c880316817b8925fae24357897c517/package.json"
+    },
+    {
+      "path": "Dockerfile",
+      "sha256": "da85426e33b93824358d27f467109926bd091f70d22cf812eedb61efb4009635",
+      "size": 373,
+      "url": "https://github.com/xuliang2024/lowb/blob/d44a9d0486c880316817b8925fae24357897c517/Dockerfile"
+    }
+  ],
+  "tools": [
+    {
+      "name": "node"
+    },
+    {
+      "name": "npm"
+    },
+    {
+      "name": "bun"
+    },
+    {
+      "name": "curl"
+    },
+    {
+      "name": "git"
+    },
+    {
+      "name": "lowb"
+    }
+  ]
+}

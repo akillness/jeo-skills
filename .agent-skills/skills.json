@@ -1,7 +1,7 @@
 {
   "version": "2.1.0",
   "generated": "2026-10-21",
-  "skill_count": 589,
+  "skill_count": 594,
   "taxonomy": {
     "web": {
       "subcategories": [
@@ -209,7 +209,8 @@
       "chrome-devtools-mcp",
       "threejs-cinematic-scenes",
       "playwright",
-      "auto-ontology"
+      "auto-ontology",
+      "a7s-builder"
     ],
     "infrastructure": [
       "deployment-automation",
@@ -448,7 +449,9 @@
       "awesome-free-fable",
       "agent-desktop",
       "agent-browser",
-      "herdr"
+      "herdr",
+      "stardive",
+      "rustyard"
     ],
     "ai-agents": [
       "bmad",
@@ -558,7 +561,9 @@
       "ai-api-gateway-rankings",
       "mirabase",
       "openmausbot",
-      "google-skills"
+      "google-skills",
+      "anydive",
+      "lowb"
     ],
     "engineering": [
       "audit-reference-originality",
@@ -761,7 +766,8 @@
       "backend": [
         "amrouter",
         "colibri",
-        "pydantic-ai"
+        "pydantic-ai",
+        "a7s-builder"
       ],
       "design": [
         "astryx",
@@ -1091,7 +1097,8 @@
         "rea",
         "gitingest",
         "craft-anything",
-        "zword"
+        "zword",
+        "rustyard"
       ],
       "ai-cli": [
         "context7",
@@ -1134,7 +1141,8 @@
         "google-maps-scraper",
         "connectonion",
         "agent-desktop",
-        "agent-browser"
+        "agent-browser",
+        "stardive"
       ],
       "search-cli": [
         "scrapling",
@@ -1214,7 +1222,8 @@
         "crypto-ai-trading-bot",
         "gemini-pro-engine",
         "how-agentic",
-        "vlx-decide"
+        "vlx-decide",
+        "anydive"
       ],
       "skill-authoring": [
         "article-prompts-to-skills",
@@ -1269,7 +1278,8 @@
         "find-skills",
         "ask-matt",
         "awesome-free-ai-apis",
-        "ai-api-gateway-rankings"
+        "ai-api-gateway-rankings",
+        "lowb"
       ],
       "prompting": [
         "agentic-skills",
@@ -1788,6 +1798,13 @@
       "security-audit-skill",
       "google-skills",
       "herdr"
+    ],
+    "voice-agents-builder-and-rustyard-operators": [
+      "anydive",
+      "a7s-builder",
+      "lowb",
+      "stardive",
+      "rustyard"
     ]
   },
   "retired_skills": {
@@ -2514,9 +2531,11 @@
       "members": [
         "agent-s",
         "typesafe-computer-use",
-        "agent-desktop"
+        "agent-desktop",
+        "anydive",
+        "stardive"
       ],
-      "note": "Two different desktop-agent projects with different loops and trust models: Agent S screenshots the desktop and executes model-generated pyautogui code; typesafe-computer-use runs deterministic OCR and accessibility checks with a TypeSafe decision step. Neither replaces the other."
+      "note": "Distinct desktop, mobile, and robotics computer-use agents with different trust models: agent-s executes pyautogui from screenshots, typesafe-computer-use uses deterministic OCR and accessibility checks with a TypeSafe decision step, agent-desktop exposes OS accessibility-tree JSON refs via CLI/C library, anydive unifies interruptible real-time voice control across desktop/AndroidWorld CUA and simulated LIBERO/RoboDojo/ROSWorld RUA benchmarks, and stardive runs directly on iPhone (iOS 27+) via a paired iCTRL runner."
     },
     "structured-delivery-methods": {
       "mode": "adjacent",
@@ -2575,6 +2594,23 @@
         "pmtiles"
       ],
       "note": "Distinct single-file and RDF domains: rete builds and queries immutable HTTP-Range .rete RDF graph archives, open-ontologies manages mutable local RocksDB ontology diffs and oo-cert proofs, and pmtiles serves geospatial map tile archives."
+    },
+    "ai-api-pricing-and-discovery": {
+      "mode": "adjacent",
+      "members": [
+        "awesome-free-ai-apis",
+        "ai-api-gateway-rankings",
+        "lowb"
+      ],
+      "note": "Complementary AI API/subscription discovery tools: awesome-free-ai-apis tracks verified free official tiers, ai-api-gateway-rankings indexes 84 commercial/relay gateways across 6 value tiers, and lowb tracks self-service shop pricing and 170+ API relay heartbeats under a non-commercial Source-Available license."
+    },
+    "rust-developer-ecosystem": {
+      "mode": "adjacent",
+      "members": [
+        "rust-anything",
+        "rustyard"
+      ],
+      "note": "Distinct Rust workflows: rust-anything ports/rewrites existing codebases into Rust with differential testing, while rustyard discovers, verifies, and installs Rust alternative applications via CLI, GUI, REST API, and MCP."
     }
   },
   "model_policies": {
@@ -19622,6 +19658,91 @@
         "ssh-sessions",
         "claude-code",
         "codex"
+      ]
+    },
+    {
+      "name": "anydive",
+      "category": "ai-agents",
+      "subcategory": "agent-frameworks",
+      "description": "Operate jd-opensource/AnyDive (Apache-2.0), Joy Future Academy's Anything-Use Agent (AUA) framework unifying Computer-Use Agents (macOS DMG, Windows 11 preview, AndroidWorld) and Robot-Use Agents (LIBERO, RoboDojo, ROSWorld on Isaac Sim 5.1) with interruptible real-time voice control (Preview vs Control mode, HTTP/WebSocket console /state, /eye, /frames, /voice, /instruction, /stop, /clear, /reset). Use when installing AnyDive desktop voice control, launching RUA benchmarks, or running simulator-free mock checks (unittest discover -s benchmarks/tests, check_stream.py). Do not use for on-device iPhone Swift voice control (route to stardive), OS accessibility-tree-only CLI refs (route to agent-desktop), or OCR desktop automation (route to typesafe-computer-use or agent-s). Triggers on: anydive, anything-use agent, rua libero robodojo rosworld, interruptible voice computer control.",
+      "interface": "cli",
+      "path": "anydive/SKILL.md",
+      "tags": [
+        "anydive",
+        "anything-use-agent",
+        "voice-control",
+        "computer-use",
+        "robot-use",
+        "libero",
+        "rosworld"
+      ]
+    },
+    {
+      "name": "a7s-builder",
+      "category": "web",
+      "subcategory": "backend",
+      "description": "Operate A7s-AI/a7s-builder (MIT), an agent-native full-stack AI SaaS starter built on Cloudflare Workers, D1, R2, Queues, Containers, and TanStack Start using Cloudflare's cf CLI (zero wrangler), featuring two-layer modularity (pnpm create:starter --plan, incremental --add modules), 3 payment gateways (Waffo Pancake, Dodo Payments, Stripe), bilingual /admin/* with Admin MCP (/api/owner/agent/mcp), external agent REST/MCP surfaces (/api/v1/media/tasks, POST /mcp, GET /agent.md), bundle budget checks (pnpm run budget:check), and A7s Analytics (pnpm growth). Use when planning or scaffolding a Cloudflare-native paid AI product with a7s-builder or running a Docker-free $0 local preview. Do not use for Vercel deployments (route to vercel-deploy), Firebase/Genkit stacks (route to firebase-cli or genkit), or standalone static marketing pages (route to landing-page). Triggers on: a7s-builder, a7s builder, wish-driven coding cloudflare, cloudflare workers d1 r2 saas starter, pnpm create:starter.",
+      "interface": "cli",
+      "path": "a7s-builder/SKILL.md",
+      "tags": [
+        "a7s-builder",
+        "cloudflare-workers",
+        "cloudflare-d1",
+        "cloudflare-r2",
+        "saas-starter",
+        "tanstack-start",
+        "cf-cli"
+      ]
+    },
+    {
+      "name": "lowb",
+      "category": "ai-agents",
+      "subcategory": "discovery",
+      "description": "Operate xuliang2024/lowb (Lowb.cc Source Available License 1.0, NOASSERTION — non-commercial/personal & internal research only), the React/Vite portal and zero-dependency AI Agent procurement CLI (lowb catalog, lowb products search, lowb compare, lowb relays list, lowb changes, llms.txt) comparing 1,440+ shops, 39,500+ AI subscription SKUs with 90-day change-only price history, and 170+ API relay 30-day uptime heartbeats. Use when running personal/internal market research via the lowb CLI or demo-mode frontend (VITE_DATA_MODE=demo). Do not use for verified free official LLM API tiers (route to awesome-free-ai-apis), static 84-relay global tier methodology rankings (route to ai-api-gateway-rankings), or running a local LLM failover router (route to amrouter or freellm-router). Triggers on: lowb, lowb.cc, ai subscription price comparison cli, api relay heartbeat monitor, lowb compare.",
+      "interface": "cli",
+      "path": "lowb/SKILL.md",
+      "tags": [
+        "lowb",
+        "ai-pricing",
+        "subscription-comparison",
+        "api-relay",
+        "uptime-monitor",
+        "procurement-cli",
+        "llms-txt"
+      ]
+    },
+    {
+      "name": "stardive",
+      "category": "cli-tools",
+      "subcategory": "automation-cli",
+      "description": "Operate DanielOu1208/stardive (Apache-2.0), a Swift voice-driven agent that runs directly on an iPhone (iOS 27+) via Xcode 27, XcodeGen, libusbmuxd/iproxy, and the vendored OpenMinis iCTRL UI-test runner, featuring early-start streaming actions, Dynamic Island live status with Stop, a 3-second risky-action countdown, Keychain-stored OpenRouter/Soniox keys, Recent taps diagnostics, and Mac-side Swift package tests (swift test). Use when building, signing, pairing, or testing Stardive for real-time voice control of an iPhone. Do not use for desktop/robot voice control (route to anydive), macOS/Windows/Linux desktop accessibility-tree automation (route to agent-desktop), or CI simulator/emulator QA suites (route to mobile-agent-testers). Triggers on: stardive, iphone voice agent, ios voice computer use, ictrl runner stardive, swift iphone automation.",
+      "interface": "cli",
+      "path": "stardive/SKILL.md",
+      "tags": [
+        "stardive",
+        "iphone",
+        "ios",
+        "voice-agent",
+        "swift",
+        "ictrl",
+        "mobile-automation"
+      ]
+    },
+    {
+      "name": "rustyard",
+      "category": "cli-tools",
+      "subcategory": "developer-cli",
+      "description": "Operate rustyardorg/rustyard (MIT), the free open-source Rust app store and package manager (native Iced GPU GUI + CLI, checksum-verified user-account installs, zero telemetry) for discovering, installing, updating, and swapping Rust alternatives (rustyard search, install, update --all, oxidize, replace/restore, uninstall), paired with a local stdio MCP server (rustyard mcp), a read-only remote Streamable HTTP MCP server (https://api.rustyard.store/mcp), and a keyless open REST API (rustyard.store/api/v1/apps.json). Use when finding Rust replacements for existing tools, operating rustyard CLI/MCP, or querying the Rustyard registry. Do not use for porting/rewriting an existing codebase into Rust (route to rust-anything) or general OS package/service setup outside Rust alternatives (route to system-environment-setup). Triggers on: rustyard, rust app store, rust alternatives package manager, rustyard mcp, rustyard oxidize.",
+      "interface": "cli",
+      "path": "rustyard/SKILL.md",
+      "tags": [
+        "rustyard",
+        "rust",
+        "app-store",
+        "package-manager",
+        "mcp-server",
+        "rust-alternatives",
+        "registry"
       ]
     }
   ],

@@ -366,11 +366,11 @@ node ~/.agents/jev/jev-harness.mjs --profile "${JEV_PROFILE:?Select the current 
 
 ## 📚 Skills List
 
-> Generated from `.agent-skills/skills.json` · 589 skills · expand a category to see its skills.
+> Generated from `.agent-skills/skills.json` · 594 skills · expand a category to see its skills.
 
-### 🌐 Web (81)
+### 🌐 Web (82)
 
-Subcategories: `frontend` (16), `backend` (3), `design` (17), `api` (2), `auth` (1), `data` (14), `testing` (6), `accessibility` (1), `performance` (1), `graphics` (13), `capture` (7)
+Subcategories: `frontend` (16), `backend` (4), `design` (17), `api` (2), `auth` (1), `data` (14), `testing` (6), `accessibility` (1), `performance` (1), `graphics` (13), `capture` (7)
 
 <details>
 <summary>Show Web skills</summary>
@@ -458,6 +458,7 @@ Subcategories: `frontend` (16), `backend` (3), `design` (17), `api` (2), `auth` 
 | `threejs-cinematic-scenes` |
 | `playwright` |
 | `auto-ontology` |
+| `a7s-builder` |
 
 </details>
 
@@ -669,9 +670,9 @@ Subcategories: `image` (14), `video` (25), `motion` (6), `audio` (3), `presentat
 
 </details>
 
-### ⌨️ CLI Tools (59)
+### ⌨️ CLI Tools (61)
 
-Subcategories: `developer-cli` (13), `ai-cli` (26), `media-cli` (1), `automation-cli` (10), `search-cli` (8), `benchmark-cli` (1)
+Subcategories: `developer-cli` (14), `ai-cli` (26), `media-cli` (1), `automation-cli` (11), `search-cli` (8), `benchmark-cli` (1)
 
 <details>
 <summary>Show CLI Tools skills</summary>
@@ -737,12 +738,14 @@ Subcategories: `developer-cli` (13), `ai-cli` (26), `media-cli` (1), `automation
 | `agent-desktop` |
 | `agent-browser` |
 | `herdr` |
+| `stardive` |
+| `rustyard` |
 
 </details>
 
-### 🤖 AI & Agents (108)
+### 🤖 AI & Agents (110)
 
-Subcategories: `orchestration` (34), `agent-frameworks` (27), `skill-authoring` (7), `evaluation` (10), `memory` (10), `planning-review` (13), `discovery` (5), `prompting` (2)
+Subcategories: `orchestration` (34), `agent-frameworks` (28), `skill-authoring` (7), `evaluation` (10), `memory` (10), `planning-review` (13), `discovery` (6), `prompting` (2)
 
 <details>
 <summary>Show AI &amp; Agents skills</summary>
@@ -857,6 +860,8 @@ Subcategories: `orchestration` (34), `agent-frameworks` (27), `skill-authoring` 
 | `mirabase` |
 | `openmausbot` |
 | `google-skills` |
+| `anydive` |
+| `lowb` |
 
 </details>
 
@@ -1113,6 +1118,12 @@ The manifest `.agent-skills/skills.json` is authoritative. Edit metadata there, 
 
 <!-- WHATS-NEW:START -->
 
+## 🆕 What's New in v2026-12-19
+
+| Change | Details |
+|--------|---------|
+| **Voice agents, Cloudflare builder & Rustyard operators (`voice-agents-builder-and-rustyard-operators`, `594 skills total`)** | Adds 5 source-pinned operator skills (explicitly excluding 5 coordinated zero-code / 18+ adult-affiliate lure repositories: `stefaniaeth2/uncensored-ai-photo-video-generator`, `arkanapatrick/AI-Waifu-Generator`, `erlansandi76/AI-Futa-Manhwa-Generator`, `anbianpatrick/AI-Manga-Girl-Generator`, and `julianpatrick73/Anime-AI-Image-Video-Generator`): [`anydive`](.agent-skills/anydive/SKILL.md) (`jd-opensource/AnyDive`, Apache-2.0 — unified CUA + RUA real-time interruptible voice control across macOS/Windows/AndroidWorld and LIBERO/RoboDojo/ROSWorld), [`a7s-builder`](.agent-skills/a7s-builder/SKILL.md) (`A7s-AI/a7s-builder`, MIT — agent-native Cloudflare Workers/D1/R2/Containers SaaS starter using `cf` CLI, 3 billing gateways, Admin/external MCP, and A7s Analytics), [`lowb`](.agent-skills/lowb/SKILL.md) (`xuliang2024/lowb`, `Lowb.cc Source Available License 1.0` / `NOASSERTION` — non-commercial personal/internal AI subscription price comparison & 170+ API relay heartbeat monitor + procurement CLI), [`stardive`](.agent-skills/stardive/SKILL.md) (`DanielOu1208/stardive`, Apache-2.0 — on-device iOS 27+ Swift voice agent with Dynamic Island, 3s risky-action countdown, and paired `iCTRL` runner), and [`rustyard`](.agent-skills/rustyard/SKILL.md) (`rustyardorg/rustyard`, MIT — open-source Rust app store & package manager with checksum-verified installs, local stdio & remote read-only MCP, and open REST API). Includes `<=1536B` `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, offline `scripts/preflight.py`, updated `computer-use-agents` and new `ai-api-pricing-and-discovery` / `rust-developer-ecosystem` relationship groups, synchronized docs, and `scripts/test_voice_agents_builder_and_rustyard_operators.py`. |
+
 ## 🆕 What's New in v2026-12-18
 
 | Change | Details |
@@ -1139,14 +1150,6 @@ The manifest `.agent-skills/skills.json` is authoritative. Edit metadata there, 
 | Change | Details |
 |--------|---------|
 | **Trending AI agents & 3D operators (`trending-ai-agents-and-3d-operators`, `579 skills total`)** | Adds 6 source-pinned operator skills alongside existing [`all-uncensored-ai`](.agent-skills/all-uncensored-ai/SKILL.md) (`51bodila/all-uncensored-ai` @ `0d7c7959`, MIT) while excluding `LightningTruss/Uncensored-AI-Generation`, `AbjurerGlide/canva-AI-2026-for-windows`, and `51bodila/jailbreak-ai`: [`awesome-chatgpt-trading`](.agent-skills/awesome-chatgpt-trading/SKILL.md) (`51bodila/awesome-chatgpt-trading`, `MIT AND CC-BY-4.0` — two-path quant lessons + TradingAgents/Alpaca paper workflows), [`ai-api-gateway-rankings`](.agent-skills/ai-api-gateway-rankings/SKILL.md) (`lmdk321321/AI-API-Gateway-Rankings`, `NOASSERTION` — 84 AI API relays / 6 pricing tiers reference), [`baku`](.agent-skills/baku/SKILL.md) (`anomalyco/baku`, `GPL-3.0-or-later` unvendored — agent-first headless Blender 5.3 Psychoscript daemon + MCP), [`worldaakit`](.agent-skills/worldaakit/SKILL.md) (`MassLab-SII/WorldAAKit`, Apache-2.0 — WorldAA T1–T4 / C1–C8 world-model evaluation toolkit), [`banana3-3d-poster`](.agent-skills/banana3-3d-poster/SKILL.md) (`maobao-ai/banana3-3d-poster`, MIT — Nano Banana 3 RGBA layers + HyperFrames 3D spatial typography 60fps poster), and [`mirabase`](.agent-skills/mirabase/SKILL.md) (`mirabase/mirabase`, Apache-2.0 — Agentic Dropbox shared files & scoped agent memory/MCP). Includes `<=1536B` `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, offline `scripts/preflight.py`, synchronized docs, and `scripts/test_trending_ai_agents_and_3d_operators.py`. |
-
-## 🆕 What's New in v2026-12-11
-
-| Change | Details |
-|--------|---------|
-| **`strata` local LLM engine operator (`573 skills total`)** | Adds [`strata`](.agent-skills/strata/SKILL.md) (`cli-tools` / `ai-cli`), source-pinned to [`Niko1221/Strata`](https://github.com/Niko1221/Strata) (`7db50583baa0cb355bcb156cd51651260c771546`, MIT), covering hardware-matched model pack selection (ISTA-DASLab, Unsloth, Gyro), `strata launch` / `strata connect`, and the local OpenAI/Anthropic-compatible server, wired into `local-model-fit`. Includes `<=1536B` `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, offline `scripts/preflight.py`, and `scripts/test_strata_skill.py`. |
-| **`build-world` 3D world-building operator (`572 skills total`)** | Adds [`build-world`](.agent-skills/build-world/SKILL.md) (`game` / `tooling`), source-pinned to [`thrixel/build-world`](https://github.com/thrixel/build-world) (`0561cf209bd63c8476e57df69cd7a7260e6a46e7`, Apache-2.0), covering Thrixel's multi-engine Gauntlet Loop across Three.js, Roblox, Unity, and Unreal Engine with `.glb`/`.fbx` asset generation, Three.js QA harnesses (`smoke.mjs`, `capture.mjs`, `imagediff.mjs`, `mobilecheck.mjs`, `profile.mjs`), `HARD STOP 1` cube-budget confirmation, and `thrixel.world` publishing boundaries (`gamedev-skill-collections` and `generative-scene-studios`). Includes `<=1536B` `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, offline `scripts/preflight.py`, synchronized docs, and `scripts/test_build_world_skill.py`. |
-| **Multimodal AI & creative operators (`multimodal-ai-and-creative-operators`, `571 skills total`)** | Adds 8 source-pinned operator skills (explicitly excluding zero-code Windows executable lures `Onyxoacolander/ai-image-upscaler` and `Oiltheexemplify/ai-crypto-signals`): [`all-uncensored-ai`](.agent-skills/all-uncensored-ai/SKILL.md) (`51bodila/all-uncensored-ai`, MIT — hardware-matched local uncensored Ollama selector + mobile setup), [`banana3-25d-parallax`](.agent-skills/banana3-25d-parallax/SKILL.md) (`maobao-ai/banana3-25d-parallax`, MIT — Nano Banana 3 3–6 RGBA depth planes + 60fps 2.5D MP4 reel), [`ai-vision-lab`](.agent-skills/ai-vision-lab/SKILL.md) (`borealisalastor-byte/ai-vision-lab`, AGPL-3.0 unvendored — Vestra Studio 191-class YOLO-World + ONNX Runtime Web), [`open-recursion`](.agent-skills/open-recursion/SKILL.md) (`DeepNeuron/open-recursion`, Apache-2.0 — preregistered recursive AI evolution & constitutional governance), [`experience-engine`](.agent-skills/experience-engine/SKILL.md) (`Justin-sky/experience-engine-skill`, MIT — *Designing Games* 10-part constitution & GDD diagnostic checklists), [`awesome-free-ai-apis`](.agent-skills/awesome-free-ai-apis/SKILL.md) (`RitOnchain/awesome-free-ai-apis`, `MIT AND CC-BY-4.0` — 89 verified free AI API providers / 458 models), [`vlx-decide`](.agent-skills/vlx-decide/SKILL.md) (`om-ai-lab/VLX-Decide`, `OmAI Model License v1.0` — System One MoR multimodal decision model/server), and [`unrender`](.agent-skills/unrender/SKILL.md) (`chingswy/unrender`, MIT — photo-to-procedural Blender `bpy` Cycles layered rebuild). Each includes canonical `<=1536B` `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, offline `scripts/preflight.py`, synchronized `docs/attribution.md`/`setup-all-skills-prompt.md`/`docs/on-demand-runtimes.md`, and regression suite `scripts/test_multimodal_ai_and_creative_operators.py`. |
 
 > 📜 Older entries: [`changelog/en/`](changelog/en/) (monthly files, newest first).
 

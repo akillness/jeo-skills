@@ -369,3 +369,15 @@ These three source-pinned operator skills form the `local-coding-and-video-previ
 | `herdr` | [herdrdev/herdr @ fc0f99a](https://github.com/herdrdev/herdr/tree/fc0f99a5c54e40e60270c4f91c20ebaef03bb924) | Apache-2.0 |
 
 These seven source-pinned operator skills form the `agentic-workers-top10-operators` bundle alongside three already-cataloged repositories from the same Top-10 roundup (`anthropics/skills` via `official-agent-skills`, `mattpocock/skills` via `setup-matt-pocock-skills` and individual engineering skills, and `Donchitos/Claude-Code-Game-Studios` via `donchitos-game-studios`), recording audited commit/file SHA-256 digests in `references/source.json` with zero upstream binaries, containers, catalogs, or source trees vendored.
+
+## Voice agents, Cloudflare builder, and Rustyard operators
+
+| Component | Source | License |
+|-----------|--------|---------|
+| `anydive` | [jd-opensource/AnyDive @ e6c9c64](https://github.com/jd-opensource/AnyDive/tree/e6c9c64167d2bded9086efecdc753cf6e1047db5) | Apache-2.0 |
+| `a7s-builder` | [A7s-AI/a7s-builder @ 35e3544](https://github.com/A7s-AI/a7s-builder/tree/35e354484a56a40449ac77e0d902612c166fc097) | MIT |
+| `lowb` | [xuliang2024/lowb @ d44a9d0](https://github.com/xuliang2024/lowb/tree/d44a9d0486c880316817b8925fae24357897c517) | Lowb.cc Source Available License 1.0 (NOASSERTION) |
+| `stardive` | [DanielOu1208/stardive @ 9b61673](https://github.com/DanielOu1208/stardive/tree/9b6167355567ea8e61b223c3ab4e98c788dea256) | Apache-2.0 |
+| `rustyard` | [rustyardorg/rustyard @ bf5ece8](https://github.com/rustyardorg/rustyard/tree/bf5ece83fca9c08459dec9739e25356d92cedba3) | MIT |
+
+These five source-pinned operator skills form the `voice-agents-builder-and-rustyard-operators` bundle with audited commit/file SHA-256 digests in `references/source.json` and zero upstream binaries, IPAs, DMGs, source trees, datasets, brand marks, or Rust Foundation CC-BY-4.0 artwork vendored (`lowb` remains strictly scoped to non-commercial personal/internal research under `Lowb.cc Source Available License 1.0`, `DATA_LICENSE.md`, and `TRADEMARKS.md`). Five coordinated zero-code / 18+ adult-affiliate lure repositories from the same Dec 2026 roundup were explicitly excluded on security and policy grounds: `stefaniaeth2/uncensored-ai-photo-video-generator` (33-byte README redirecting to `aicompaniondesk.com`), `arkanapatrick/AI-Waifu-Generator`, `erlansandi76/AI-Futa-Manhwa-Generator`, `anbianpatrick/AI-Manga-Girl-Generator`, and `julianpatrick73/Anime-AI-Image-Video-Generator` (each carrying 21–33-byte READMEs, 18+ `dchai.in` affiliate redirects, and identical copy-pasted 5,346-byte `prompt_builder.py` decoys).

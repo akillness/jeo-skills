@@ -1,0 +1,15 @@
+N:lowb
+D:Operate xuliang2024/lowb (Lowb.cc Source Available License 1.0, NOASSERTION — non-commercial/personal & internal research only), the React/Vite portal and zero-dependency AI Agent procurement CLI (lowb catalog, lowb prod
+G:lowb ai-agents discovery ai-pricing subscription-comparison api-relay uptime-monitor procurement-cli llms-txt
+U[2]:
+  Operate xuliang2024/lowb (Lowb.cc Source Available License 1.0, NOASSERTION — non-commercial/personal & intern
+  License & Boundary: Lowb.cc Source Available License 1.0 (NOASSERTION) + DATA_LICENSE.md + TRADEMARKS.md: zero
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Enforce Lowb.cc Source Available License 1.0; DATA_LICENSE.md; and TRADEMARKS.md: limit use to personal/intern
+  3,Check node (>=18) or bun and whether lowb is already installed; inspect the installer script and gate curl -fs
+  4,Use read-only lowb procurement commands (lowb catalog; lowb products search --warranty --stock in_stock; lowb 
+  5,Warn users that Lowb.cc does not sell accounts or guarantee merchants: highlight gray-market/shared-account To
+  6,Default local frontend exploration to VITE_DATA_MODE=demo (http://localhost:5185) and gate npm install or swit
+R[1]:
+  Pinned upstream commit d44a9d0486c880316817b8925fae24357897c517

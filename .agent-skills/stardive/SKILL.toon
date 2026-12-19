@@ -1,0 +1,15 @@
+N:stardive
+D:Operate DanielOu1208/stardive (Apache-2.0), a Swift voice-driven agent that runs directly on an iPhone (iOS 27+) via Xcode 27, XcodeGen, libusbmuxd/iproxy, and the vendored OpenMinis iCTRL UI-test runner, featuring early
+G:stardive cli-tools automation-cli iphone ios voice-agent swift ictrl mobile-automation
+U[2]:
+  Operate DanielOu1208/stardive (Apache-2.0), a Swift voice-driven agent that runs directly on an iPhone (iOS 27
+  License & Boundary: Apache-2.0 (including vendored OpenMinis iCTRL notice); keep zero upstream IPAs or Swift s
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Check macOS prerequisites (xcodegen; iproxy; xcrun; swift) and run Mac-side unit tests (cd Core/AgentLoop && s
+  3,Verify SHA256SUMS before signing release IPAs (Stardive.ipa + iCTRLUITests-Runner.ipa) with your own Apple acc
+  4,Treat iCTRL pairing as full device control: confirm the iPhone UDID (xcrun devicectl list devices); match pair
+  5,Keep the default 3-second risky-action countdown enabled (do not toggle Skip action countdowns unattended); st
+  6,Gate brew install xcodegen libusbmuxd; xcrun devicectl app installs/launches; iproxy USB forwarding; and live 
+R[1]:
+  Pinned upstream commit 9b6167355567ea8e61b223c3ab4e98c788dea256

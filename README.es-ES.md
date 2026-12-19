@@ -369,11 +369,11 @@ Consulta la [guía de instalación](setup-all-skills-prompt.md#jev-control-plane
 
 ## 📚 Lista de Habilidades
 
-> Generado desde `.agent-skills/skills.json` · 589 habilidades · despliega una categoría para ver sus habilidades.
+> Generado desde `.agent-skills/skills.json` · 594 habilidades · despliega una categoría para ver sus habilidades.
 
-### 🌐 Web (81)
+### 🌐 Web (82)
 
-Subcategorías: `frontend` (16), `backend` (3), `design` (17), `api` (2), `auth` (1), `data` (14), `testing` (6), `accessibility` (1), `performance` (1), `graphics` (13), `capture` (7)
+Subcategorías: `frontend` (16), `backend` (4), `design` (17), `api` (2), `auth` (1), `data` (14), `testing` (6), `accessibility` (1), `performance` (1), `graphics` (13), `capture` (7)
 
 <details>
 <summary>Ver habilidades</summary>
@@ -461,6 +461,7 @@ Subcategorías: `frontend` (16), `backend` (3), `design` (17), `api` (2), `auth`
 | `threejs-cinematic-scenes` |
 | `playwright` |
 | `auto-ontology` |
+| `a7s-builder` |
 
 </details>
 
@@ -672,9 +673,9 @@ Subcategorías: `image` (14), `video` (25), `motion` (6), `audio` (3), `presenta
 
 </details>
 
-### ⌨️ Herramientas CLI (59)
+### ⌨️ Herramientas CLI (61)
 
-Subcategorías: `developer-cli` (13), `ai-cli` (26), `media-cli` (1), `automation-cli` (10), `search-cli` (8), `benchmark-cli` (1)
+Subcategorías: `developer-cli` (14), `ai-cli` (26), `media-cli` (1), `automation-cli` (11), `search-cli` (8), `benchmark-cli` (1)
 
 <details>
 <summary>Ver habilidades</summary>
@@ -740,12 +741,14 @@ Subcategorías: `developer-cli` (13), `ai-cli` (26), `media-cli` (1), `automatio
 | `agent-desktop` |
 | `agent-browser` |
 | `herdr` |
+| `stardive` |
+| `rustyard` |
 
 </details>
 
-### 🤖 IA y Agentes (108)
+### 🤖 IA y Agentes (110)
 
-Subcategorías: `orchestration` (34), `agent-frameworks` (27), `skill-authoring` (7), `evaluation` (10), `memory` (10), `planning-review` (13), `discovery` (5), `prompting` (2)
+Subcategorías: `orchestration` (34), `agent-frameworks` (28), `skill-authoring` (7), `evaluation` (10), `memory` (10), `planning-review` (13), `discovery` (6), `prompting` (2)
 
 <details>
 <summary>Ver habilidades</summary>
@@ -860,6 +863,8 @@ Subcategorías: `orchestration` (34), `agent-frameworks` (27), `skill-authoring`
 | `mirabase` |
 | `openmausbot` |
 | `google-skills` |
+| `anydive` |
+| `lowb` |
 
 </details>
 

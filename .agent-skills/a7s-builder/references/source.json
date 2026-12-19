@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "skill": "a7s-builder",
+  "repository": "A7s-AI/a7s-builder",
+  "commit": "35e354484a56a40449ac77e0d902612c166fc097",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "3e95bc50fc2ad5ecfd7f56e003a77c0914e43ac790aba284b90fe84b08698612",
+      "size": 21875,
+      "url": "https://github.com/A7s-AI/a7s-builder/blob/35e354484a56a40449ac77e0d902612c166fc097/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "911c0f46603137d267f98465e3a4d152b179b12980cfe85916c0f81796ce0dbc",
+      "size": 1063,
+      "url": "https://github.com/A7s-AI/a7s-builder/blob/35e354484a56a40449ac77e0d902612c166fc097/LICENSE"
+    },
+    {
+      "path": "package.json",
+      "sha256": "1bf7903c233705f20d41c45772dc8386cd27729b0a4b738fd06862a9ccf556c0",
+      "size": 930,
+      "url": "https://github.com/A7s-AI/a7s-builder/blob/35e354484a56a40449ac77e0d902612c166fc097/package.json"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "f88568146fe6af0ada781d07c5c7a7c474b59c6d3ddaa3722759b7fffd3ec83a",
+      "size": 11269,
+      "url": "https://github.com/A7s-AI/a7s-builder/blob/35e354484a56a40449ac77e0d902612c166fc097/AGENTS.md"
+    },
+    {
+      "path": "docs/INSTALLATION.md",
+      "sha256": "0eca3069fb553a10d04237c9f6e3c8e639f41fbea7243fcab3f16262ee9b1b3d",
+      "size": 11959,
+      "url": "https://github.com/A7s-AI/a7s-builder/blob/35e354484a56a40449ac77e0d902612c166fc097/docs/INSTALLATION.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "node"
+    },
+    {
+      "name": "pnpm"
+    },
+    {
+      "name": "git"
+    },
+    {
+      "name": "cf"
+    }
+  ]
+}

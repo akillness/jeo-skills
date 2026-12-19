@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "skill": "anydive",
+  "repository": "jd-opensource/AnyDive",
+  "commit": "e6c9c64167d2bded9086efecdc753cf6e1047db5",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "81237039cbf4f514da1dd4903b22dd4714fb2d86353fd2adfcbac2bf9d433411",
+      "size": 21471,
+      "url": "https://github.com/jd-opensource/AnyDive/blob/e6c9c64167d2bded9086efecdc753cf6e1047db5/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "size": 11357,
+      "url": "https://github.com/jd-opensource/AnyDive/blob/e6c9c64167d2bded9086efecdc753cf6e1047db5/LICENSE"
+    },
+    {
+      "path": "Makefile",
+      "sha256": "0b9e461ba157f2fd5eebd12a0694dd5a86ff1392e4b87cf1351b0797943ba9de",
+      "size": 678,
+      "url": "https://github.com/jd-opensource/AnyDive/blob/e6c9c64167d2bded9086efecdc753cf6e1047db5/Makefile"
+    },
+    {
+      "path": "requirements-test.txt",
+      "sha256": "846c5f271dc55936845151adbf514ab20de3aab2b7d1e78a97862f9c150187c6",
+      "size": 72,
+      "url": "https://github.com/jd-opensource/AnyDive/blob/e6c9c64167d2bded9086efecdc753cf6e1047db5/requirements-test.txt"
+    },
+    {
+      "path": "anydive/README.md",
+      "sha256": "42f5c416dd5671aa13c10fdd9fc16af98c3715db6680634b186a9d8edc8542f5",
+      "size": 12088,
+      "url": "https://github.com/jd-opensource/AnyDive/blob/e6c9c64167d2bded9086efecdc753cf6e1047db5/anydive/README.md"
+    },
+    {
+      "path": "benchmarks/README.md",
+      "sha256": "4a1d8b0121dc4e8b8b08c4880edaec2d6122d3b9e613c92ac60a5193d4dfdc6d",
+      "size": 10172,
+      "url": "https://github.com/jd-opensource/AnyDive/blob/e6c9c64167d2bded9086efecdc753cf6e1047db5/benchmarks/README.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    },
+    {
+      "name": "node"
+    },
+    {
+      "name": "npm"
+    },
+    {
+      "name": "git"
+    },
+    {
+      "name": "curl"
+    },
+    {
+      "name": "ssh"
+    }
+  ]
+}

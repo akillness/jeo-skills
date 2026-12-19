@@ -1,0 +1,15 @@
+N:rustyard
+D:Operate rustyardorg/rustyard (MIT), the free open-source Rust app store and package manager (native Iced GPU GUI + CLI, checksum-verified user-account installs, zero telemetry) for discovering, installing, updating, and 
+G:rustyard cli-tools developer-cli rust app-store package-manager mcp-server rust-alternatives registry
+U[2]:
+  Operate rustyardorg/rustyard (MIT), the free open-source Rust app store and package manager (native Iced GPU G
+  License & Boundary: MIT (Rust Foundation logo in upstream crates/rustyard/assets/ is CC-BY-4.0); keep zero ups
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Start with read-only discovery (rustyard search <tool>; rustyard oxidize; https://api.rustyard.store/mcp; or h
+  3,Choose the narrowest install channel (Homebrew cask/CLI; verified release binary; Nix; or cargo install --lock
+  4,Before registering rustyard mcp (stdio; write-capable with approval) vs https://api.rustyard.store/mcp (Stream
+  5,Warn before running rustyard replace <app> because it redirects standard shell commands (e.g.; ls -> eza); doc
+  6,Gate Homebrew/curl-pipe/PowerShell/Cargo installs; MCP client config edits; and rustyard install/update/uninst
+R[1]:
+  Pinned upstream commit bf5ece83fca9c08459dec9739e25356d92cedba3

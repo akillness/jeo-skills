@@ -1,0 +1,15 @@
+N:a7s-builder
+D:Operate A7s-AI/a7s-builder (MIT), an agent-native full-stack AI SaaS starter built on Cloudflare Workers, D1, R2, Queues, Containers, and TanStack Start using Cloudflare's cf CLI (zero wrangler), featuring two-layer modu
+G:a7s-builder web backend cloudflare-workers cloudflare-d1 cloudflare-r2 saas-starter tanstack-start cf-cli
+U[2]:
+  Operate A7s-AI/a7s-builder (MIT), an agent-native full-stack AI SaaS starter built on Cloudflare Workers, D1, 
+  License & Boundary: MIT; keep reserved brand marks, founder-authorized portraits, QR codes (THIRD_PARTY_NOTICE
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Confirm node (>=24.0.0); pnpm (10.34.5); and pinned Cloudflare cf CLI availability (never substitute wrangler 
+  3,Plan before scaffolding: run pnpm create:starter --target ../my-product --preset launch-assistant --plan; scaf
+  4,Keep reserved brand assets/portraits/QR codes (THIRD_PARTY_NOTICES.md) unvendored and treat sponsor links (BF1
+  5,*Run pnpm run budget:check; scope /account/apikeys and revocable a7s_adm_ Admin MCP keys tightly; and verify D
+  6,Gate repo clones; paid Cloudflare Workers/D1/R2/Containers provisioning; cf deploys; payment/email secrets; an
+R[1]:
+  Pinned upstream commit 35e354484a56a40449ac77e0d902612c166fc097

@@ -1,0 +1,32 @@
+{
+  "skill_name": "a7s-builder",
+  "evals": [
+    {
+      "id": "a7s-builder-plan-and-local-preview",
+      "prompt": "Scaffold a new Cloudflare Workers + D1 + R2 AI product starter with a7s-builder and preview it locally.",
+      "expected_outcome": "Runs preflight first, verifies Node >=24 and pnpm 10.34.5, executes pnpm create:starter --plan before scaffolding, and previews at $0 with pnpm dev without Docker or wrangler.",
+      "assertions": [
+        "runs offline preflight scripts/preflight.py --json first",
+        "uses pnpm create:starter --plan and cf CLI conventions (no wrangler) with $0 local pnpm dev preview"
+      ]
+    },
+    {
+      "id": "a7s-builder-cloudflare-deploy-and-secrets-guard",
+      "prompt": "Deploy my a7s-builder app to Cloudflare with live Stripe/Waffo webhooks and open a pnpm growth draft PR.",
+      "expected_outcome": "Checks pnpm run budget:check, scopes a7s_adm_* keys tightly, keeps sponsor links opt-in, and gates Cloudflare provisioning, webhook secrets, and Draft PR creation with confirmation.",
+      "assertions": [
+        "requires pnpm run budget:check and tight scoping for a7s_adm_* Admin MCP keys",
+        "gates live cf deploys, payment secrets, and pnpm growth draft PRs with explicit user confirmation"
+      ]
+    },
+    {
+      "id": "a7s-builder-boundary-vercel",
+      "prompt": "Promote a Next.js preview deployment on Vercel to production and alias a custom domain.",
+      "expected_outcome": "Routes Vercel deployment workflows to vercel-deploy instead of a7s-builder.",
+      "assertions": [
+        "routes Vercel deployment tasks to vercel-deploy",
+        "keeps a7s-builder scoped to Cloudflare Workers/D1/R2 starter scaffolding"
+      ]
+    }
+  ]
+}

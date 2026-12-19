@@ -1,0 +1,15 @@
+N:anydive
+D:Operate jd-opensource/AnyDive (Apache-2.0), Joy Future Academy's Anything-Use Agent (AUA) framework unifying Computer-Use Agents (macOS DMG, Windows 11 preview, AndroidWorld) and Robot-Use Agents (LIBERO, RoboDojo, ROSWo
+G:anydive ai-agents agent-frameworks anything-use-agent voice-control computer-use robot-use libero rosworld
+U[2]:
+  Operate jd-opensource/AnyDive (Apache-2.0), Joy Future Academy's Anything-Use Agent (AUA) framework unifying C
+  License & Boundary: Apache-2.0; keep zero upstream binaries, DMGs, videos, or simulator assets vendored in jeo
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Verify release SHA-256 checksums (artifacts/anydive-macos-arm64/ or release notes) before installing unsigned/
+  3,Start with simulator-free mock checks (unittest discover -s benchmarks/tests -q; benchmarks/sim/rosworld/check
+  4,Use Preview mode on a non-sensitive desktop first when configuring cloud vision/voice providers because instru
+  5,Keep robodojo_http_bridge.py bound to 127.0.0.1 (private network only); pass matching Origin headers on write 
+  6,Gate installer runs; macOS Screen Capture/Accessibility/Microphone permissions; OMNI_KIT_ACCEPT_EULA=YES; and 
+R[1]:
+  Pinned upstream commit e6c9c64167d2bded9086efecdc753cf6e1047db5

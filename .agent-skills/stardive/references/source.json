@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "skill": "stardive",
+  "repository": "DanielOu1208/stardive",
+  "commit": "9b6167355567ea8e61b223c3ab4e98c788dea256",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "0ee5195273dfd0a0065fcc48dcaccf9af3102713e159bd001173c9847a96ed9d",
+      "size": 14719,
+      "url": "https://github.com/DanielOu1208/stardive/blob/9b6167355567ea8e61b223c3ab4e98c788dea256/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "size": 11358,
+      "url": "https://github.com/DanielOu1208/stardive/blob/9b6167355567ea8e61b223c3ab4e98c788dea256/LICENSE"
+    },
+    {
+      "path": "NOTICE",
+      "sha256": "411d32e9fa894c331c19330c46b5dffc103d8ccba32b3565eacf436bdeba2240",
+      "size": 529,
+      "url": "https://github.com/DanielOu1208/stardive/blob/9b6167355567ea8e61b223c3ab4e98c788dea256/NOTICE"
+    },
+    {
+      "path": "project.yml",
+      "sha256": "0120a2b9aaa9189bb530f124e832ebdbf070c0985c84f08d023c5bfe003c937a",
+      "size": 2692,
+      "url": "https://github.com/DanielOu1208/stardive/blob/9b6167355567ea8e61b223c3ab4e98c788dea256/project.yml"
+    },
+    {
+      "path": "vendor/VENDORED.md",
+      "sha256": "679522291b9e78768078cf3710ef96ff27cb0ed3ac8d1a46a3f324c644033a96",
+      "size": 4285,
+      "url": "https://github.com/DanielOu1208/stardive/blob/9b6167355567ea8e61b223c3ab4e98c788dea256/vendor/VENDORED.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "swift"
+    },
+    {
+      "name": "xcodegen"
+    },
+    {
+      "name": "xcrun"
+    },
+    {
+      "name": "iproxy"
+    },
+    {
+      "name": "python3"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

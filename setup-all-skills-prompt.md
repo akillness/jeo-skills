@@ -3334,6 +3334,24 @@ python3 "$SKILLS_ROOT/herdr/scripts/preflight.py" --json
 
 - Installing this bundle copies only `SKILL.md`, `SKILL.toon`, `references/upstream.md`, `references/source.json`, `evals/evals.json`, and the offline `scripts/preflight.py` checker — NVIDIA Auto Ontology Docker/Helm/MCP stacks, `agent-desktop`/`agent-browser`/`herdr` native binaries, OpenMausBot Electron/VM releases, Cloudflare container sandboxes, and `google/skills` catalog sub-skills remain on demand.
 - Require human certification of Auto Ontology KPI drafts, treat `agent-desktop` captures as private, respect `aside-browser` priority on local macOS (never attach `--cdp`/`--auto-connect` to personal Chrome without consent), run `security-audit-skill` outside untrusted repos inside a disposable read-only container, install `google/skills` selectively, and gate installers, Docker/VM launches, SSH connections, and sub-agent spend with explicit user confirmation.
+
+### Voice Agents, Cloudflare Builder & Rustyard Operators (On-Demand, 5 Curated Repositories)
+
+The `voice-agents-builder-and-rustyard-operators` bundle adds 5 source-pinned operator skills (explicitly excluding 5 coordinated zero-code / 18+ adult-affiliate lure repositories: `stefaniaeth2/uncensored-ai-photo-video-generator`, `arkanapatrick/AI-Waifu-Generator`, `erlansandi76/AI-Futa-Manhwa-Generator`, `anbianpatrick/AI-Manga-Girl-Generator`, and `julianpatrick73/Anime-AI-Image-Video-Generator`) — [`anydive`](.agent-skills/anydive/SKILL.md) (`jd-opensource/AnyDive`, `Apache-2.0`), [`a7s-builder`](.agent-skills/a7s-builder/SKILL.md) (`A7s-AI/a7s-builder`, `MIT`), [`lowb`](.agent-skills/lowb/SKILL.md) (`xuliang2024/lowb`, `Lowb.cc Source Available License 1.0`, `NOASSERTION`), [`stardive`](.agent-skills/stardive/SKILL.md) (`DanielOu1208/stardive`, `Apache-2.0`), and [`rustyard`](.agent-skills/rustyard/SKILL.md) (`rustyardorg/rustyard`, `MIT`):
+
+```bash
+python3 "$SKILLS_ROOT/jeo-skill/scripts/jeo-skill.py" install \
+  --bundle voice-agents-builder-and-rustyard-operators --global --dry-run
+
+python3 "$SKILLS_ROOT/anydive/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/a7s-builder/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/lowb/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/stardive/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/rustyard/scripts/preflight.py" --json
+```
+
+- Installing this bundle copies only `SKILL.md`, `SKILL.toon`, `references/upstream.md`, `references/source.json`, `evals/evals.json`, and the offline `scripts/preflight.py` checker — AnyDive desktop builds and Isaac Sim/ROSWorld environments, `a7s-builder` Cloudflare Workers/D1/R2/Containers deployments, the `lowb` CLI and Vite frontend, Stardive Xcode/iPhone IPAs and `iCTRL` runner, and Rustyard native binaries/MCP servers remain on demand.
+- Start AnyDive in Preview mode on a non-sensitive desktop and bind `robodojo_http_bridge.py` to `127.0.0.1`; start `a7s-builder` with `--plan` and `$0` local `pnpm dev` (using `cf`, not `wrangler`); restrict `lowb` strictly to personal/internal non-commercial research (no scraping/proxying/hosting); keep Stardive's 3-second countdown enabled and approve `iCTRL` pairing fingerprints manually; preview `rustyard replace <app>` overrides before applying; and gate installers, permissions, `OMNI_KIT_ACCEPT_EULA=YES`, cloud deploys, MCP config edits, and live actions with explicit user confirmation.
 ---
 
 ## Guard Boundaries
