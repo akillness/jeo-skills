@@ -190,4 +190,5 @@ project workflow.
 - `references/interface-contract.md`: hierarchy, navigation, layout, localization, binding, and verification model.
 - `references/contract-example.json`: complete validator-accepted contract.
 - `references/source-notes.md`: upstream, engine, and accessibility evidence.
+- [references/curated-resources.md](references/curated-resources.md): curated UI reference taxonomy (`gameuidatabase.com`), icon/font license gates (`game-icons.net`, `fonts.google.com`), `CREDITS.md` snippet, and accessibility checklist (`gameaccessibilityguidelines.com`).
 - `scripts/validate-game-ui.py`: read-only Python 3.9+ validator.

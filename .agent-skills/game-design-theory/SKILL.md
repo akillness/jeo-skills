@@ -178,4 +178,5 @@ question inside that production flow.
 - `references/framework-boundaries.md`: MDA, motivation, decision, loop, and taxonomy limits.
 - `references/hypothesis-example.json`: complete validator-accepted example.
 - `references/source-notes.md`: primary and upstream claim ledger.
+- [references/curated-gamedev-references.md](references/curated-gamedev-references.md): pathfinding/hex algorithms (`redblobgames.com`), Tiled export checklist (`mapeditor.org`), 19 game programming patterns index (`gameprogrammingpatterns.com`), postmortems/GDC (`gamedeveloper.com`, `gdcvault.com/free`), and jam scoping (`itch.io/jams`).
 - `scripts/validate-design-hypothesis.py`: read-only Python 3.9+ validator.

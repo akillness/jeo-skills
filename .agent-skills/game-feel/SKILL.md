@@ -184,4 +184,5 @@ Route the bottleneck to `game-performance-profiler`. Do not label a performance 
 - `references/response-chain.md`: capture, classification, channel, recovery, and comparison model.
 - `references/contract-example.json`: complete validator-accepted contract.
 - `references/source-notes.md`: book, upstream, engine, and accessibility evidence.
+- [references/easing-curves.md](references/easing-curves.md): offline easing formula and cubic-bezier cheatsheet (`easings.net`) for game juice and reduced-motion swaps.
 - `scripts/validate-game-feel.py`: read-only Python 3.9+ validator.

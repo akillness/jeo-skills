@@ -125,4 +125,5 @@ Use `dalamud-vfx-editor`; this skill can still supply hierarchy, timing, and per
 - `references/effect-recipes.md` — engine-neutral recipes and composition rules.
 - `references/vfx-spec.example.json` — validator-ready handoff example.
 - `references/upstream.md` — provenance and adaptation boundary.
+- [references/shader-references.md](references/shader-references.md) — shader study references (`shadertoy.com`, `thebookofshaders.com`), clean-room license gate, and GLSL shaping/noise quick reference.
 - [lev-os/agents](https://github.com/lev-os/agents)

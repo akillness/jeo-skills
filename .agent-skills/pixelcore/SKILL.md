@@ -32,6 +32,7 @@ Source-pinned operator guide for `xikhar/pixelcore` (MIT), providing verified wo
 ## References
 
 - Pinned upstream summary and concepts: [references/upstream.md](references/upstream.md)
+- Curated pixel-art palettes and credit gate: [references/curated-palettes.md](references/curated-palettes.md)
 - Pinned source provenance and file digests: [references/source.json](references/source.json)
 - Offline manifest preflight helper: [scripts/preflight.py](scripts/preflight.py)
 - Eval suite: [evals/evals.json](evals/evals.json)

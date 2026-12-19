@@ -110,5 +110,6 @@ rfxgen --input tuned-hit.rfx --output tuned-hit.wav --format 44100,16,1
 
 - `references/cli-and-build.md` — CLI matrix, build notes, and verification checklist.
 - `references/upstream.md` — inspected revision and license.
+- [references/curated-audio-resources.md](references/curated-audio-resources.md) — browser SFX/chiptune tools (`sfxr.me`, `beepbox.co`), `freesound.org` per-file license gate, and export hygiene.
 - [rFXGen](https://github.com/raysan5/rfxgen)
 - [Official WebAssembly tool](https://raylibtech.itch.io/rfxgen)

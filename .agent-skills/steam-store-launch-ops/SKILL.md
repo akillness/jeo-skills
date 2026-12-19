@@ -37,6 +37,7 @@ Read these when needed:
 - [references/diagnostic-model.md](references/diagnostic-model.md)
 - [references/event-hooks.md](references/event-hooks.md)
 - [references/checklists.md](references/checklists.md)
+- [references/market-analytics-resources.md](references/market-analytics-resources.md)
 
 ## When to use this skill
 - Review a Steam Coming Soon or live store page before a meaningful public beat
