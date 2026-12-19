@@ -35,6 +35,7 @@ import inspect
 import json
 import os
 import re
+import shlex
 import sys
 import tempfile
 import time
@@ -546,6 +547,28 @@ def _extract_hook_profile(command_text: str) -> str | None:
     return m.group(1).strip() if m and m.group(1).strip() else None
 
 
+def _native_hook_command_runnable(command_text: str) -> bool:
+    """Return False when an explicit-path executable in argv[0] is missing or not executable."""
+    try:
+        tokens = shlex.split(command_text or "")
+    except ValueError:
+        return True
+    idx = 0
+    while idx < len(tokens):
+        tok = tokens[idx]
+        if tok == "env" or re.match(r"^[A-Za-z_][A-Za-z0-9_]*=", tok):
+            idx += 1
+            continue
+        break
+    if idx >= len(tokens):
+        return False
+    exe = tokens[idx]
+    if os.sep in exe or "/" in exe or exe.startswith("~"):
+        expanded = os.path.expanduser(exe)
+        return os.path.isfile(expanded) and os.access(expanded, os.X_OK)
+    return True
+
+
 def _host_has_jev_prompt_hook(host: str, home: Path) -> tuple[bool, str | None]:
     try:
         if host == "claude":
@@ -559,7 +582,7 @@ def _host_has_jev_prompt_hook(host: str, home: Path) -> tuple[bool, str | None]:
                     if not isinstance(h, dict):
                         continue
                     cmd = str(h.get("command", ""))
-                    if any(tok in cmd for tok in ("jev-plugin.mjs", "jev-hook.mjs", "jev-control-plane")):
+                    if any(tok in cmd for tok in ("jev-plugin.mjs", "jev-hook.mjs", "jev-control-plane")) and _native_hook_command_runnable(cmd):
                         return True, _extract_hook_profile(cmd)
             return False, None
         if host == "codex":
@@ -573,7 +596,7 @@ def _host_has_jev_prompt_hook(host: str, home: Path) -> tuple[bool, str | None]:
                     if not isinstance(h, dict):
                         continue
                     cmd = str(h.get("command", ""))
-                    if any(tok in cmd for tok in ("jev-plugin.mjs", "jev-hook.mjs", "jev-control-plane")):
+                    if any(tok in cmd for tok in ("jev-plugin.mjs", "jev-hook.mjs", "jev-control-plane")) and _native_hook_command_runnable(cmd):
                         return True, _extract_hook_profile(cmd)
             return False, None
         if host == "cursor":
@@ -584,7 +607,7 @@ def _host_has_jev_prompt_hook(host: str, home: Path) -> tuple[bool, str | None]:
                 if not isinstance(entry, dict):
                     continue
                 cmd = str(entry.get("command", ""))
-                if any(tok in cmd for tok in ("jev-cursor-adapter.mjs", "jev-plugin.mjs")):
+                if any(tok in cmd for tok in ("jev-cursor-adapter.mjs", "jev-plugin.mjs")) and _native_hook_command_runnable(cmd):
                     return True, _extract_hook_profile(cmd)
             return False, None
         if host == "agy":
@@ -597,7 +620,7 @@ def _host_has_jev_prompt_hook(host: str, home: Path) -> tuple[bool, str | None]:
                     if not isinstance(h, dict):
                         continue
                     cmd = str(h.get("command", ""))
-                    if any(tok in cmd for tok in ("jev-plugin.mjs", "jev-hook.mjs", "jev-control-plane")):
+                    if any(tok in cmd for tok in ("jev-plugin.mjs", "jev-hook.mjs", "jev-control-plane")) and _native_hook_command_runnable(cmd):
                         return True, _extract_hook_profile(cmd)
             return False, None
         if host in ("jeopi", "omp", "pi", "gjc"):

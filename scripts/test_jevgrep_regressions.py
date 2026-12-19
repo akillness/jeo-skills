@@ -243,7 +243,82 @@ class JevgrepRegressions(unittest.TestCase):
                 report = json.loads(result.stdout)
                 self.assertTrue(report["ok"], report)
                 self.assertEqual(report["errors"], [])
+                self.assertIn("jg_auth", report)
+                self.assertIn("jg_ready", report)
+                self.assertEqual(report["jg_auth"], "missing_credentials")
+                self.assertFalse(report["jg_ready"])
                 self.assertEqual(self.calls(), [])
+
+    def test_explore_check_missing_credentials_is_offline_and_guides_fallback(self):
+        before = self.snapshot()
+        result = self.cli("explore", "--check", "--json", "--root", str(self.project))
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        report = json.loads(result.stdout)
+        self.assertFalse(report["ready"])
+        self.assertTrue(report["jg_installed"])
+        self.assertEqual(report["auth_state"], "missing_credentials")
+        self.assertIn("jg auth", report["next_action"])
+        self.assertTrue(any("semble" in f for f in report["local_fallbacks"]))
+        self.assertEqual(self.calls(), [])
+        self.assertEqual(self.snapshot(), before)
+
+    def test_explore_check_missing_binary_reports_manual_install(self):
+        self.jg.unlink()
+        result = self.cli("explore", "--check", "--json")
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        report = json.loads(result.stdout)
+        self.assertFalse(report["ready"])
+        self.assertFalse(report["jg_installed"])
+        self.assertIn("@dzhng/jevgrep@0.8.0", report["next_action"])
+        self.assertEqual(self.calls(), [])
+
+    def test_explore_check_valid_credentials_reports_ready_without_leaking_key(self):
+        cred_dir = self.home / ".config/jevgrep"
+        cred_dir.mkdir(parents=True)
+        secret = "sk-fixture-do-not-leak-999"
+        (cred_dir / "credentials.json").write_text(json.dumps({
+            "provider": "openrouter",
+            "apiKey": secret,
+        }), encoding="utf-8")
+        result = self.cli("explore", "--check", "--json")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        report = json.loads(result.stdout)
+        self.assertTrue(report["ready"])
+        self.assertEqual(report["auth_state"], "authenticated")
+        self.assertEqual(report["provider"], "openrouter")
+        self.assertNotIn(secret, result.stdout)
+        self.assertNotIn(secret, result.stderr)
+        self.assertEqual(self.calls(), [])
+
+    def test_explore_check_invalid_credentials_is_reported_cleanly(self):
+        cred_dir = self.home / ".config/jevgrep"
+        cred_dir.mkdir(parents=True)
+        for name, content in (
+            ("malformed json", "{not json"),
+            ("missing apiKey", json.dumps({"provider": "vercel"})),
+            ("incomplete custom", json.dumps({"provider": "custom", "apiKey": "k"})),
+        ):
+            with self.subTest(case=name):
+                (cred_dir / "credentials.json").write_text(content, encoding="utf-8")
+                result = self.cli("explore", "--check", "--json")
+                self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+                report = json.loads(result.stdout)
+                self.assertFalse(report["ready"])
+                self.assertEqual(report["auth_state"], "invalid_credentials")
+                self.assertEqual(self.calls(), [])
+
+    def test_explore_unauthenticated_child_preserves_stdout_and_guides_local_fallbacks(self):
+        auth_msg = "Run jg auth or use jg auth --provider NAME --stdin.\n"
+        result = self.cli("explore", "query", "--root", str(self.project), "--allow-remote",
+                          extra_env={"JG_STDOUT": auth_msg, "JG_STDERR": "", "JG_EXIT": "1"})
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(result.stdout, auth_msg)
+        self.assertIn("jg auth", result.stderr)
+        self.assertIn("semble search", result.stderr)
+        self.assertIn("zg query", result.stderr)
+        self.assertIn("rg", result.stderr)
+        self.assertIn("jeo-skill search", result.stderr)
+        self.assertEqual(len(self.calls()), 1)
 
 
 if __name__ == "__main__":

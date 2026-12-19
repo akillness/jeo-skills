@@ -620,6 +620,97 @@ class WorkspaceSetupTests(unittest.TestCase):
         self.assertIn("not a shell script", report["steps"]["refresh"]["detail"])
         self.assertEqual(hook.read_text(encoding="utf-8"), "#!/usr/bin/env python3\nprint(1)\n")
 
+    def test_refresh_supports_linked_git_worktree_hooks_dir_idempotently(self):
+        box = self.sandbox()
+        subprocess.run(["git", "init", "-q"], cwd=box.project, check=True)
+        subprocess.run(["git", "config", "user.email", "test@example.com"], cwd=box.project, check=True)
+        subprocess.run(["git", "config", "user.name", "Test"], cwd=box.project, check=True)
+        (box.project / "README.md").write_text("seed\n", encoding="utf-8")
+        subprocess.run(["git", "add", "README.md"], cwd=box.project, check=True)
+        subprocess.run(["git", "commit", "-q", "-m", "init"], cwd=box.project, check=True)
+        wt = Path(box.tmp.name) / "linked-wt"
+        subprocess.run(["git", "worktree", "add", "-q", "-b", "wt-branch", str(wt)], cwd=box.project, check=True)
+        self.assertTrue((wt / ".git").is_file(), "linked worktree must use a .git file")
+        for _ in range(2):
+            proc, report = box.run(project=wt)
+            self.assertEqual(proc.returncode, 0, proc.stderr + proc.stdout)
+            self.assertEqual(report["steps"]["refresh"]["status"], "ok")
+        hook = box.project / ".git/hooks/post-commit"
+        self.assertTrue(hook.is_file(), "expected post-commit hook in common git hooks dir")
+        self.assertEqual(hook.read_text(encoding="utf-8").count("JEO-WORKFLOWS:START zvec refresh"), 1)
+
+    def test_rule_template_includes_jevgrep_preflight_and_fallback_guidance(self):
+        box = self.sandbox()
+        proc, _ = box.run("--no-activate")
+        self.assertEqual(proc.returncode, 0, proc.stderr + proc.stdout)
+        text = (box.project / ".agents/rules" / RULE).read_text(encoding="utf-8")
+        self.assertIn("jevgrep", text)
+        self.assertIn("jeo-skill explore --check --json", text)
+        self.assertIn("jg auth", text)
+
+    def test_verify_reports_jevgrep_states_and_broken_native_jev_hook(self):
+        box = self.sandbox()
+        # Install rules + clean Claude home so --strict isolates jevgrep / native hook checks.
+        env, homes = self._claude_homes(box)
+        box.run(env=env)
+        # Ensure prompt-route hook is present in each Claude home so only our new checks differ.
+        for hdir in homes:
+            sfile = hdir / "settings.json"
+            data = json.loads(sfile.read_text(encoding="utf-8"))
+            data.setdefault("hooks", {})["UserPromptSubmit"] = [
+                {"hooks": [{"type": "command", "command": "/bin/sh ~/.agents/hooks/openspace-route.sh claude"}]}
+            ]
+            sfile.write_text(json.dumps(data), encoding="utf-8")
+
+        # 1. No jg binary -> skipped.
+        proc, report = box.run("--verify", "--strict", env=env)
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        rt = {c["target"]: c for c in report["runtime"]}
+        self.assertEqual(rt["runtime:jevgrep"]["state"], "skipped")
+
+        # 2. jg present, no credentials -> auth-needed (does not fail --strict).
+        write_exec(box.bin / "jg", "#!/bin/sh\nexit 1\n")
+        proc, report = box.run("--verify", "--strict", env=env)
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        rt = {c["target"]: c for c in report["runtime"]}
+        self.assertEqual(rt["runtime:jevgrep"]["state"], "auth-needed")
+        self.assertIn("jg auth", rt["runtime:jevgrep"]["detail"])
+
+        # 3. jg present + valid credentials -> ok (and secret never leaked).
+        cred_dir = box.home / ".config/jevgrep"
+        cred_dir.mkdir(parents=True, exist_ok=True)
+        secret = "sk-verify-secret-xyz"
+        (cred_dir / "credentials.json").write_text(
+            json.dumps({"provider": "openrouter", "apiKey": secret}), encoding="utf-8"
+        )
+        proc, report = box.run("--verify", "--strict", env=env)
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        self.assertNotIn(secret, proc.stdout + proc.stderr)
+        rt = {c["target"]: c for c in report["runtime"]}
+        self.assertEqual(rt["runtime:jevgrep"]["state"], "ok")
+        self.assertIn("openrouter", rt["runtime:jevgrep"]["detail"])
+
+        # 4. Dead explicit-path binary in Orca Codex hooks.json -> degraded, fails --strict.
+        codex_home = Path(env["ORCA_USER_DATA_PATH"]) / "codex-runtime-home/home"
+        codex_home.mkdir(parents=True, exist_ok=True)
+        dead_node = box.home / ".hermes/node/bin/node"
+        (codex_home / "hooks.json").write_text(json.dumps({
+            "hooks": {
+                "UserPromptSubmit": [{
+                    "hooks": [{
+                        "type": "command",
+                        "command": f"'{dead_node}' '{box.home}/.agents/jev/jev-plugin.mjs' 'codex-hook' '--agent' 'codex' '--profile' 'codex'",
+                    }]
+                }]
+            }
+        }), encoding="utf-8")
+        proc, report = box.run("--verify", "--strict", env=env)
+        self.assertEqual(proc.returncode, 1, proc.stdout + proc.stderr)
+        rt = {c["target"]: c for c in report["runtime"]}
+        finding = rt["runtime:native-jev-hook@codex@orca-runtime"]
+        self.assertEqual(finding["state"], "degraded")
+        self.assertIn(str(dead_node), finding["detail"])
+
     def test_dry_run_writes_and_runs_nothing(self):
         box = self.sandbox()
         proc, report = box.run("--dry-run")

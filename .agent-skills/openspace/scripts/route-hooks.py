@@ -718,6 +718,27 @@ class JeoHooks:
     def without_ours(self, entries: list) -> list:
         return [e for e in entries if not self.managed(e)]
 
+    def _entry_is_current(self, entry: object) -> bool:
+        if not isinstance(entry, dict):
+            return False
+        expected = self.entry()
+        if entry.get("event") != expected["event"] or entry.get("timeoutMs") != expected["timeoutMs"]:
+            return False
+        run = entry.get("run")
+        if not isinstance(run, str):
+            return False
+        try:
+            argv = shlex.split(run)
+            expected_argv = shlex.split(expected["run"])
+        except ValueError:
+            return False
+        if len(argv) != len(expected_argv) or argv[1:] != expected_argv[1:]:
+            return False
+        py = argv[0]
+        if not Path(py).name.startswith("python"):
+            return False
+        return py == sys.executable or (os.path.isfile(py) and os.access(py, os.X_OK))
+
     def status(self) -> str:
         if not self.path.exists():
             return "not installed"
@@ -727,7 +748,7 @@ class JeoHooks:
             return "not installed"
         if data.get("enabled") is False:
             return "installed (registry disabled: enabled=false in hooks.json)"
-        return "installed" if found == [self.entry()] else "installed (stale or duplicate command)"
+        return "installed" if (len(found) == 1 and self._entry_is_current(found[0])) else "installed (stale or duplicate command)"
 
     def install(self, dry: bool) -> str:
         data, mode = self.load()

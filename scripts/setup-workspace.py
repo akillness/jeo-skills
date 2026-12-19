@@ -71,82 +71,69 @@ BRAIN_DEFAULTS = {
 RULE_TEMPLATE = """\
 # Workflow Rules (openspace → rtk → semble → jev, then project memory)
 
-Applies to every prompt in every project. Written and refreshed by
-`scripts/setup-workspace.py`; re-running the installer updates this block in place.
+Applies to every prompt; refreshed in place by `scripts/setup-workspace.py`.
 
 ## Per-prompt order
 
-Run in this order. If a tool is missing, say so in one line and continue.
+Run in order. If a tool is missing, note it in one line and continue.
 
-1. **openspace** — skill-router prior. With a Jev profile enabled it is only a weighted
-   prior fed into Jev (`~/.agents/venvs/openspace/bin/python ~/.agents/skills/openspace/scripts/route_prompt.py --json "<prompt>"`).
-   With NO Jev profile it is the standalone router: load the skill named by any hook
-   note, or run `~/.agents/venvs/openspace/bin/python ~/.agents/skills/openspace/scripts/route_prompt.py --explain "<prompt>"`
-   (the system `python3` lacks the `openspace` module) and load the top match.
-2. **rtk** — every shell command goes through the rtk hook; where the hook is not
-   active, prefix the command with `rtk`.
+1. **openspace** — skill-router prior via `~/.agents/venvs/openspace/bin/python ~/.agents/skills/openspace/scripts/route_prompt.py`
+   (system `python3` lacks `openspace`). With a Jev profile enabled it is only a weighted
+   prior (`--json "<prompt>"`); without Jev it is standalone (use any hook note or
+   `--explain "<prompt>"` and load the top match).
+2. **rtk** — shell commands go through the rtk hook; where inactive, prefix with `rtk`.
 3. **semble** — discovery before reading: `semble search "<query>" <path>`, then
    `semble find-related <file> <line> <path>`. No grep-and-read of whole files.
-4. **jev** — only after steps 2 and 3 both ran for this prompt, and only when a Jev
-   profile `<p>` is enabled: `.harness2/workspace.json` `workflow.jev_profile`, else `$JEV_PROFILE`,
-   else `~/.agents/jev/agents.json` `<host>.profile` (never an empty `--profile`):
-   `node ~/.agents/jev/jev-harness.mjs --profile <p> status`. Then
-   `route-skills --local-only --top-k 2 "<task>"` is the skill router (`local` backend only;
-   hosted backends need user approval) and, before a risky action, `review` / `gate-tool`.
-   Never run jev before rtk and semble. Details: `jev-control-plane.md`.
+4. **jev** — only after steps 2 and 3 both ran, and only when profile `<p>` is enabled
+   (`.harness2/workspace.json` `workflow.jev_profile`, else `$JEV_PROFILE`, else
+   `~/.agents/jev/agents.json` `<host>.profile`; never empty `--profile`):
+   `node ~/.agents/jev/jev-harness.mjs --profile <p> status`, then
+   `route-skills --local-only --top-k 2 "<task>"` (`local` backend only; hosted needs
+   approval), and `review` / `gate-tool` before risky actions. Details: `jev-control-plane.md`.
 5. **Route by query type** (below).
 
 ## Context budget
 
-Overrides the order above; context stays available and is loaded on demand.
+Overrides the order above; load context on demand.
 
-- Steps 1-4 are for discovery when the exact file or symbol is unknown. Skip them when
-  the user names the file or the turn is conversational.
-- A pre-prompt hook note already carries the Jev result: do not re-run `route-skills`
-  for the same prompt, only when no note is present or the task changes materially.
+- Skip steps 1-4 when the user names the file/symbol or the turn is conversational.
+- A pre-prompt hook note already carries Jev: do not re-run `route-skills` for the same
+  prompt unless no note is present or the task changes materially.
 - Never run `mex-agent graph scope` and `semble search` for the same question. Cap
-  exploratory output (`| head -80`, `--limit`), read files by line range, and do not
-  re-read a file or re-load a skill whose body is already in context.
+  exploratory output (`| head -80`, `--limit`), read line ranges, and skip re-reads.
 
 ## Route by query type
 
-- **Knowledge, past decisions, notes** → repo-local `knowledge/` (`knowledge/index.md`,
-  `knowledge/work/active/`, paired to code via `.mex/context/knowledge-pairings.md`)
-  and second-brain vault `{vault}`. Read `knowledge/index.md` or vault `index.md`
-  first; `raw/**` is immutable. If neither is initialised, say "second-brain pending"
-  and fall back to normal search. Direct CRUD & search:
-  `second-brain save|update|delete|search|init-indexes`.
-- **Code structure, callers, impact, project conventions** → mex. Read
-  `.mex/ROUTER.md` first when it exists (an empty `.mex/` means mex has not run:
-  say so and use semble), then `mex-agent wiki for-code <nodeId>`,
-  `mex-agent graph query ...`, and `mex-agent impact <symbol|file>` before editing.
-  Use `mex-agent`, never bare `mex` (TeX Live ships a `mex`).
-- **Meaning-based search when the exact name is unknown (Context Gate)** →
-  - Past queries/work/concepts: `zg query "<q>" -g 'knowledge/**' -g '!knowledge/raw/**' -g '!knowledge/work/archive/**' --preview none --limit 5`, then read matched line ranges only.
-  - Code only: `zg query "<q>" -g '!knowledge/**' --preview none --limit 8`, then confirm with `rg` or a file read. Exact identifiers go to `rg`, not `zg`.
-  If `zg status --check-ready` fails, run `zg index` (incremental), then query.
-- **Code graph / DB fallback (jeox)** — when `.mex/` is missing or mex is unavailable;
-  `.jeo/db/jeo.db` is managed exclusively by `../jeo-code`:
-  `jeo jeox who-calls|what-calls|where-defined|impact <name>`, `jeo jeox query "<q>" -g GLOB...`,
-  `jeo jeox build` to refresh (MCP hosts: the `jeox` server).
-- **RDF / OWL / SHACL / ontology work** → the `open-ontologies` skill, via its CLI
-  `batch -` mode (`open-ontologies --no-connect --pretty batch -`) and `jeo-ontology save|update|delete|search`.
-  Start no network listener and register no MCP server on your own.
-- **Improving this agent harness (rules, prompts, skills, hooks)** → harness2 method
-  mode. `.harness2/workspace.json` maps the eight harness components to real files.
+- **Knowledge, decisions, notes** → repo `knowledge/` (`knowledge/index.md`,
+  `knowledge/work/active/`, paired via `.mex/context/knowledge-pairings.md`) and vault
+  `{vault}`. Read `index.md` first; `raw/**` is immutable. If uninitialized, say
+  "second-brain pending". CRUD/search: `second-brain save|update|delete|search|init-indexes`.
+- **Code structure, callers, impact, conventions** → mex. Read `.mex/ROUTER.md` first when it exists
+  (empty `.mex/` → say so, use semble), then `mex-agent wiki for-code <nodeId>`,
+  `mex-agent graph query ...`, `mex-agent impact <symbol|file>`. Never bare `mex`.
+- **Meaning-based search (Context Gate)** →
+  - Knowledge: `zg query "<q>" -g 'knowledge/**' -g '!knowledge/raw/**' -g '!knowledge/work/archive/**' --preview none --limit 5`.
+  - Code: `zg query "<q>" -g '!knowledge/**' --preview none --limit 8`, confirm with `rg`/read (exact names → `rg`).
+  If `zg status --check-ready` fails, run `zg index`, then query.
+- **Code graph / DB fallback (jeox)** — when `.mex/` is missing (`.jeo/db/jeo.db` owned by `../jeo-code`):
+  `jeo jeox who-calls|what-calls|where-defined|impact <name>`, `jeo jeox query "<q>"`, `jeo jeox build` (MCP `jeox`).
+- **Optional remote discovery (`jevgrep`)** — explicit request + `--allow-remote` consent only
+  (never automatic). Check offline: `jeo-skill explore --check --json`; if missing or
+  unauthenticated, report `jg auth` and fall back to local `semble`/`zg`/`rg`/`jeo-skill search`.
+- **RDF / OWL / SHACL / ontology** → `open-ontologies --no-connect --pretty batch -` and
+  `jeo-ontology save|update|delete|search`. Start no listener or MCP server on your own.
+- **Harness changes (rules, prompts, skills, hooks)** → harness2 method mode (`.harness2/workspace.json`).
 
 ## Global default vs project override
 
-Global defaults live in `~/.agents/rules/{rule}` and `~/.agents/harness/workspace.json`.
-A project isolates its own order, Jev profile and skill root with `"workflow": {"custom": true, ...}`
-in `.harness2/workspace.json` (`scripts/setup-workspace.py --custom-workflow`); global
-refreshes preserve it.
+Globals live in `~/.agents/rules/{rule}` and `~/.agents/harness/workspace.json`. Projects
+isolate via `"workflow": {"custom": true, ...}` (`scripts/setup-workspace.py --custom-workflow`);
+global refreshes preserve it.
 
 ## Staying current
 
-After meaningful work: `mex-agent log "<note>"`, `mex-agent check`, `zg index`. Git
-post-commit hooks and second-brain cron schedules refresh memory on their own; re-running
-the installer refreshes rules, `.mex/`, the zvec index and the `.harness2/` manifest.
+After meaningful work: `mex-agent log "<note>"`, `mex-agent check`, `zg index`. Post-commit
+hooks and second-brain schedules refresh memory; re-running the installer refreshes all layers.
 
 """
 
@@ -962,9 +949,42 @@ def step_jev(ctx: Ctx) -> dict:
     return result("ok", f"{len(profiles)} host profile(s) bound; runs after rtk and semble when enabled")
 
 
+def _resolve_git_hooks_dir(project: Path) -> Path | None:
+    """Resolve the git hooks directory for both standard repos and linked git worktrees."""
+    dot_git = project / ".git"
+    if dot_git.is_dir():
+        return dot_git / "hooks"
+    if dot_git.is_file():
+        try:
+            first = dot_git.read_text(encoding="utf-8").splitlines()[0].strip()
+        except (OSError, IndexError, ValueError):
+            return None
+        if not first.startswith("gitdir:"):
+            return None
+        raw_gitdir = first.split(":", 1)[1].strip()
+        if not raw_gitdir:
+            return None
+        gitdir = Path(raw_gitdir)
+        if not gitdir.is_absolute():
+            gitdir = (project / gitdir).resolve()
+        commondir_file = gitdir / "commondir"
+        if commondir_file.is_file():
+            try:
+                raw_common = commondir_file.read_text(encoding="utf-8").strip()
+                if raw_common:
+                    common = Path(raw_common)
+                    if not common.is_absolute():
+                        common = (gitdir / common).resolve()
+                    return common / "hooks"
+            except OSError:
+                pass
+        return gitdir / "hooks"
+    return None
+
+
 def step_refresh(ctx: Ctx) -> dict:
-    git_dir = ctx.project / ".git"
-    if not git_dir.is_dir():
+    hooks_dir = _resolve_git_hooks_dir(ctx.project)
+    if hooks_dir is None:
         return result("skipped", "not a git repository; schedules and installer re-run still refresh")
     notes = []
     if (ctx.project / ".mex").is_dir() and ctx.which("mex-agent"):
@@ -973,7 +993,7 @@ def step_refresh(ctx: Ctx) -> dict:
             return result("failed", f"mex-agent watch exit {code}: {tail(out)}")
         notes.append("mex post-commit hook")
     if ctx.which("zg"):
-        hook = git_dir / "hooks/post-commit"
+        hook = hooks_dir / "post-commit"
         existing = hook.read_text(encoding="utf-8") if hook.is_file() else ""
         first = existing.splitlines()[0] if existing else "#!/bin/sh"
         if first.startswith("#!") and not any(s in first for s in ("sh", "bash")):
@@ -997,6 +1017,7 @@ def step_refresh(ctx: Ctx) -> dict:
             else:
                 new = f"#!/bin/sh\n{HOOK_START}\n{block}\n{HOOK_END}\n"
             if new != existing and not ctx.dry:
+                hooks_dir.mkdir(parents=True, exist_ok=True)
                 atomic_write(hook, new, 0o755)
             notes.append("zg post-commit refresh")
     return result("ok", ", ".join(notes) if notes else "nothing to hook (mex/zg absent)")
@@ -1509,6 +1530,209 @@ def probe_prompt_hook(ctx: Ctx, wrapper: Path, timeout: int = 25) -> dict:
             "detail": f"{ms} ms: hook ran (exit {proc.returncode}) but injected no routing note for a prompt naming a skill"}
 
 
+JEVGREP_PROVIDERS = frozenset({"vercel", "typesafe", "openrouter", "opencode", "custom"})
+NATIVE_JEV_HOOK_TOKENS = ("jev-plugin.mjs", "jev-hook.mjs", "jev-cursor-adapter.mjs")
+
+
+def _jevgrep_credentials_path(ctx: Ctx) -> Path:
+    xdg = ctx.env.get("XDG_CONFIG_HOME", "").strip()
+    if xdg:
+        return Path(xdg).expanduser() / "jevgrep" / "credentials.json"
+    if os.name == "nt":
+        base = ctx.env.get("APPDATA", "").strip()
+        root = Path(base) if base else (ctx.home / "AppData" / "Roaming")
+        return root / "jevgrep" / "credentials.json"
+    return ctx.home / ".config" / "jevgrep" / "credentials.json"
+
+
+def jevgrep_runtime_check(ctx: Ctx) -> dict:
+    """Offline check for optional remote `jevgrep` (`jg`); never runs jg or leaks secrets."""
+    cred_path = _jevgrep_credentials_path(ctx)
+    entry = {"target": "runtime:jevgrep", "path": str(cred_path)}
+    if not ctx.which("jg"):
+        return {
+            **entry,
+            "state": "skipped",
+            "detail": "optional remote discovery: jg not installed; local fallbacks: semble, zg, jeo-skill search",
+        }
+    if cred_path.is_file():
+        try:
+            raw = json.loads(cred_path.read_text(encoding="utf-8"))
+            if not isinstance(raw, dict):
+                raise ValueError("not an object")
+            api_key = raw.get("apiKey")
+            provider = raw.get("provider", "vercel")
+            if not isinstance(api_key, str) or not api_key.strip() or provider not in JEVGREP_PROVIDERS:
+                raise ValueError("invalid credentials")
+            if provider == "custom" and not (
+                isinstance(raw.get("baseURL"), str) and raw["baseURL"].strip()
+                and isinstance(raw.get("model"), str) and raw["model"].strip()
+            ):
+                raise ValueError("incomplete custom endpoint")
+            return {
+                **entry,
+                "state": "ok",
+                "detail": f"optional remote discovery: jg installed and authenticated (provider={provider})",
+            }
+        except (OSError, ValueError, TypeError):
+            pass
+    return {
+        **entry,
+        "state": "auth-needed",
+        "detail": (
+            f"optional remote discovery: jg installed, unauthenticated ({cred_path}); "
+            "run `jg auth` privately or use local semble/zg/rg/jeo-skill search"
+        ),
+    }
+
+
+def _explicit_hook_binary_broken(command_text: str) -> str | None:
+    """Return the missing/non-executable argv[0] path if explicit, else None."""
+    try:
+        tokens = shlex.split(command_text or "")
+    except ValueError:
+        return None
+    idx = 0
+    while idx < len(tokens):
+        tok = tokens[idx]
+        if tok == "env" or re.match(r"^[A-Za-z_][A-Za-z0-9_]*=", tok):
+            idx += 1
+            continue
+        break
+    if idx >= len(tokens):
+        return None
+    exe = tokens[idx]
+    if os.sep in exe or "/" in exe or exe.startswith("~"):
+        expanded = os.path.expanduser(exe)
+        if not (os.path.isfile(expanded) and os.access(expanded, os.X_OK)):
+            return exe
+    return None
+
+
+def _orca_data_root(ctx: Ctx) -> Path:
+    raw_orca = ctx.env.get("ORCA_USER_DATA_PATH", "").strip()
+    if raw_orca:
+        return Path(raw_orca)
+    if sys.platform == "darwin":
+        return ctx.home / "Library/Application Support/orca"
+    return Path(ctx.env.get("XDG_CONFIG_HOME") or ctx.home / ".config") / "orca"
+
+
+def _codex_config_homes(ctx: Ctx) -> list[tuple[str, Path]]:
+    real_home = ctx.home == account_home()
+    found: list[tuple[str, Path]] = []
+    seen: set[Path] = set()
+
+    def add(label: str, directory: Path) -> None:
+        try:
+            resolved = directory.expanduser().resolve()
+        except OSError:
+            return
+        if resolved in seen or (not real_home and not _within(resolved, ctx.home)):
+            return
+        if not (resolved / "hooks.json").is_file():
+            return
+        seen.add(resolved)
+        found.append((label, resolved))
+
+    add("codex", ctx.home / ".codex")
+    orca = _orca_data_root(ctx)
+    add("codex@orca-runtime", orca / "codex-runtime-home/home")
+    for account in sorted((orca / "codex-accounts").glob("*/home")):
+        add(f"codex@orca-{account.parent.name[:8]}", account)
+    raw = ctx.env.get("CODEX_HOME", "").strip()
+    if raw:
+        add("codex@codex_home", Path(raw))
+    return found
+
+
+def broken_native_hook_checks(ctx: Ctx) -> list[dict]:
+    """Emit degraded findings only when a native Jev hook points at a dead explicit-path binary."""
+    findings: list[dict] = []
+    real_home = ctx.home == account_home()
+
+    def inspect_commands(label: str, cfg_path: Path, commands: list[str], fix_hint: str) -> None:
+        broken: list[str] = []
+        for cmd in commands:
+            if not any(tok in cmd for tok in NATIVE_JEV_HOOK_TOKENS):
+                continue
+            bad_bin = _explicit_hook_binary_broken(cmd)
+            if bad_bin and bad_bin not in broken:
+                broken.append(bad_bin)
+        if broken:
+            findings.append({
+                "target": f"runtime:native-jev-hook@{label}",
+                "path": str(cfg_path),
+                "state": "degraded",
+                "detail": (
+                    f"native Jev hook references missing/non-executable binary {', '.join(broken)}; "
+                    f"{fix_hint}"
+                ),
+            })
+
+    for label, directory in claude_config_homes(ctx):
+        settings = directory / "settings.json"
+        if settings.is_file():
+            inspect_commands(
+                label,
+                settings,
+                _settings_hook_commands(settings, "UserPromptSubmit"),
+                "repair with `node ~/.agents/jev/jev-plugin.mjs hooks-install --agent claude --profile claude --apply`",
+            )
+    for label, directory in _codex_config_homes(ctx):
+        hooks_file = directory / "hooks.json"
+        cmds = _settings_hook_commands(hooks_file, "UserPromptSubmit") + _settings_hook_commands(hooks_file, "PreToolUse")
+        inspect_commands(
+            label,
+            hooks_file,
+            cmds,
+            f"repair with `CODEX_HOME={shlex.quote(str(directory))} node ~/.agents/jev/jev-plugin.mjs hooks-install --agent codex --profile codex --apply`",
+        )
+    raw_cursor = ctx.env.get("CURSOR_CONFIG_DIR", "").strip()
+    cursor_dir = Path(raw_cursor).expanduser() if raw_cursor else (ctx.home / ".cursor")
+    if (real_home or _within(cursor_dir, ctx.home)) and (cursor_dir / "hooks.json").is_file():
+        cursor_hooks = cursor_dir / "hooks.json"
+        try:
+            data = json.loads(cursor_hooks.read_text(encoding="utf-8"))
+            hooks_obj = data.get("hooks") if isinstance(data, dict) else None
+            cmds = [
+                e["command"]
+                for ev in ("beforeSubmitPrompt", "preToolUse")
+                for e in ((hooks_obj.get(ev) or []) if isinstance(hooks_obj, dict) else [])
+                if isinstance(e, dict) and isinstance(e.get("command"), str)
+            ]
+        except (OSError, ValueError):
+            cmds = []
+        inspect_commands(
+            "cursor",
+            cursor_hooks,
+            cmds,
+            "repair with `node ~/.agents/jev/jev-plugin.mjs hooks-install --agent cursor --profile cursor --apply`",
+        )
+    raw_agy = ctx.env.get("AGY_CONFIG_DIR", "").strip()
+    agy_dir = Path(raw_agy).expanduser() if raw_agy else (ctx.home / ".gemini/config")
+    if (real_home or _within(agy_dir, ctx.home)) and (agy_dir / "hooks.json").is_file():
+        agy_hooks = agy_dir / "hooks.json"
+        try:
+            data = json.loads(agy_hooks.read_text(encoding="utf-8"))
+            cmds = [
+                h["command"]
+                for entry in (data.values() if isinstance(data, dict) else [])
+                if isinstance(entry, dict) and entry.get("enabled") is not False
+                for h in (entry.get("PreInvocation") or [])
+                if isinstance(h, dict) and isinstance(h.get("command"), str)
+            ]
+        except (OSError, ValueError):
+            cmds = []
+        inspect_commands(
+            "agy",
+            agy_hooks,
+            cmds,
+            "repair with `node ~/.agents/jev/jev-plugin.mjs hooks-install --agent agy --profile agy --apply`",
+        )
+    return findings
+
+
 def runtime_checks(ctx: Ctx, wf: dict, probe: bool = False) -> list[dict]:
     """Read-only: would the per-prompt hooks actually fire in each Claude Code config home?"""
     checks: list[dict] = []
@@ -1542,6 +1766,8 @@ def runtime_checks(ctx: Ctx, wf: dict, probe: bool = False) -> list[dict]:
             checks.append({"target": f"runtime:prompt-route@{label}", "path": str(settings), "state": "missing",
                            "detail": f"no UserPromptSubmit routing hook. Fix: python3 {shlex.quote(str(route_hooks))} install"})
     checks.append(jev_backend_check(ctx, wf))
+    checks.append(jevgrep_runtime_check(ctx))
+    checks.extend(broken_native_hook_checks(ctx))
     if probe and wrapper.is_file():
         native = [label for label, d in homes
                   if settings_has_hook(d / "settings.json", "UserPromptSubmit", ("jev-plugin.mjs", "jev-hook.mjs"))]

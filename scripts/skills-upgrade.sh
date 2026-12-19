@@ -208,6 +208,14 @@ fi
 if [[ "${JEO_SKILLS_HOST_CONTEXT:-}" != skip ]] && [[ -f "$REPO_DIR/scripts/setup-host-context.py" ]]; then
   python3 "$REPO_DIR/scripts/setup-host-context.py" --refresh-existing-rules "${DRY_FLAG[@]+"${DRY_FLAG[@]}"}" >/dev/null || true
 fi
+if [[ "${JEO_SKILLS_ROUTE_HOOKS:-}" != skip ]] && [[ -f "$HOME/.agents/hooks/openspace-route.sh" ]] \
+    && [[ ! -L "$HOME/.agents/hooks/openspace-route.sh" ]] \
+    && [[ -f "$REPO_DIR/.agent-skills/openspace/scripts/route-hooks.py" ]]; then
+  if ! PYTHONDONTWRITEBYTECODE=1 python3 "$REPO_DIR/.agent-skills/openspace/scripts/route-hooks.py" install \
+      "${DRY_FLAG[@]+"${DRY_FLAG[@]}"}" </dev/null; then
+    echo "skills-upgrade: WARNING: prompt-routing hook refresh failed (see above); re-run route-hooks.py install" >&2
+  fi
+fi
 
 step "4/6 prune retired catalog copies"
 "$JEO_SKILL_CMD" prune-retired --global "${DRY_FLAG[@]+"${DRY_FLAG[@]}"}"

@@ -1125,12 +1125,106 @@ def command_bootstrap(args: argparse.Namespace) -> None:
         raise JeoSkillError("Router installed, but CLI link failed")
 
 
+_JEVGREP_PROVIDERS = frozenset({"vercel", "typesafe", "openrouter", "opencode", "custom"})
+_JEVGREP_LOCAL_FALLBACKS = (
+    'semble search "<query>" <path>',
+    'zg query "<query>" --preview none --limit 8',
+    'rg -n "<pattern>" <path>',
+    'jeo-skill search "<query>"',
+)
+
+
+def jevgrep_credentials_path() -> Path:
+    """Match @dzhng/jevgrep@0.8.0 storageDirectory('config') / 'credentials.json'."""
+    xdg = os.environ.get("XDG_CONFIG_HOME", "").strip()
+    if xdg:
+        return Path(xdg).expanduser() / "jevgrep" / "credentials.json"
+    if os.name == "nt":
+        base = os.environ.get("APPDATA", "").strip()
+        root = Path(base) if base else (Path.home() / "AppData" / "Roaming")
+        return root / "jevgrep" / "credentials.json"
+    return Path.home() / ".config" / "jevgrep" / "credentials.json"
+
+
+def jevgrep_preflight(root: Path | None = None) -> dict[str, Any]:
+    """Offline check for jg binary and saved credentials; never invokes jg or prints secrets."""
+    jg_bin = shutil.which("jg")
+    cred_path = jevgrep_credentials_path()
+    auth_state = "missing_credentials"
+    provider: str | None = None
+    if cred_path.is_file():
+        try:
+            raw = json.loads(cred_path.read_text(encoding="utf-8"))
+            if not isinstance(raw, dict):
+                raise ValueError("credentials root must be object")
+            api_key = raw.get("apiKey")
+            if not isinstance(api_key, str) or not api_key.strip():
+                raise ValueError("missing apiKey")
+            cand_provider = raw.get("provider", "vercel")
+            if cand_provider not in _JEVGREP_PROVIDERS:
+                raise ValueError("unsupported provider")
+            if cand_provider == "custom":
+                base_url = raw.get("baseURL")
+                model = raw.get("model")
+                if not (isinstance(base_url, str) and base_url.strip() and isinstance(model, str) and model.strip()):
+                    raise ValueError("invalid custom endpoint")
+            auth_state = "authenticated"
+            provider = cand_provider
+        except (OSError, ValueError, TypeError):
+            auth_state = "invalid_credentials"
+            provider = None
+    ready = bool(jg_bin) and auth_state == "authenticated"
+    if not jg_bin:
+        next_action: str | None = (
+            "Install manually with Node.js >=22: npm install --global @dzhng/jevgrep@0.8.0"
+        )
+    elif auth_state != "authenticated":
+        next_action = (
+            "Run `jg auth` privately (or `jg auth --provider "
+            "vercel|typesafe|openrouter|opencode|custom --stdin`)"
+        )
+    else:
+        next_action = None
+    return {
+        "ready": ready,
+        "jg_installed": bool(jg_bin),
+        "jg_path": jg_bin,
+        "auth_state": auth_state,
+        "provider": provider,
+        "credentials_path": str(cred_path),
+        "root": str(root) if root is not None else None,
+        "next_action": next_action,
+        "local_fallbacks": list(_JEVGREP_LOCAL_FALLBACKS),
+    }
+
+
 def command_explore(args: argparse.Namespace) -> int:
-    if not args.query.strip():
+    if getattr(args, "check", False):
+        resolved_root: Path | None = None
+        if args.root is not None:
+            if not args.root.strip():
+                raise JeoSkillError("--root must name an existing directory")
+            resolved_root = Path(args.root).expanduser().resolve()
+            if not resolved_root.is_dir():
+                raise JeoSkillError(f"Exploration root is not an existing directory: {resolved_root}")
+        report = jevgrep_preflight(resolved_root)
+        if getattr(args, "json", False):
+            print_json(report)
+        else:
+            print(f"jevgrep ready: {report['ready']}")
+            print(f"jg: {report['jg_path'] or 'missing'}")
+            print(f"auth: {report['auth_state']} ({report['credentials_path']})")
+            if report["provider"]:
+                print(f"provider: {report['provider']}")
+            if report["next_action"]:
+                print(f"next: {report['next_action']}")
+                print("local fallbacks: " + " | ".join(report["local_fallbacks"]))
+        return 0 if report["ready"] else 1
+    if args.query is None or not args.query.strip():
         raise JeoSkillError("Exploration query must not be blank")
     if args.query in {"auth", "skill", "doctor", "files", "cache"}:
         raise JeoSkillError(f"Reserved jevgrep query: {args.query}")
-    if not args.root.strip():
+    if args.root is None or not args.root.strip():
         raise JeoSkillError("--root must name an existing directory")
     root = Path(args.root).expanduser().resolve()
     if not root.is_dir():
@@ -1164,11 +1258,34 @@ def command_explore(args: argparse.Namespace) -> int:
             ">=22: npm install --global @dzhng/jevgrep@0.8.0"
         )
     try:
-        return subprocess.run(command, check=False, timeout=args.timeout).returncode
+        completed = subprocess.run(
+            command,
+            check=False,
+            timeout=args.timeout,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+        )
     except subprocess.TimeoutExpired as error:
         raise JeoSkillError(
             f"jevgrep exploration timed out after {args.timeout:g} seconds"
         ) from error
+    if completed.stdout:
+        sys.stdout.write(completed.stdout)
+        sys.stdout.flush()
+    if completed.stderr:
+        sys.stderr.write(completed.stderr)
+        sys.stderr.flush()
+    if completed.returncode != 0 and "run jg auth" in (completed.stdout + "\n" + completed.stderr).lower():
+        cred_path = jevgrep_credentials_path()
+        print(
+            f"jeo-skill: jevgrep requires saved credentials at {cred_path}. "
+            "Run `jg auth` privately, or fall back locally to "
+            "semble search, zg query, rg, or jeo-skill search.",
+            file=sys.stderr,
+        )
+    return completed.returncode
 
 
 def command_link(args: argparse.Namespace) -> None:
@@ -1191,6 +1308,7 @@ def command_link(args: argparse.Namespace) -> None:
 
 def command_doctor(_args: argparse.Namespace, catalog: dict[str, Any], source: str) -> bool:
     errors = installer_prerequisite_errors()
+    jg_info = jevgrep_preflight()
     report = {
         "ok": not errors,
         "catalog": source,
@@ -1199,7 +1317,9 @@ def command_doctor(_args: argparse.Namespace, catalog: dict[str, Any], source: s
         "categories": len(catalog["categories"]),
         "python": sys.version.split()[0],
         "npx": shutil.which("npx"),
-        "jg": shutil.which("jg"),
+        "jg": jg_info["jg_path"],
+        "jg_auth": jg_info["auth_state"],
+        "jg_ready": jg_info["ready"],
         "linked": BIN_PATH.is_symlink() and BIN_PATH.resolve() == Path(__file__).resolve(),
         "errors": errors,
     }
@@ -1229,8 +1349,10 @@ def build_parser() -> argparse.ArgumentParser:
     search.add_argument("--json", action="store_true")
 
     explore = sub.add_parser("explore", help="Optionally explore source documents with remote jevgrep")
-    explore.add_argument("query")
-    explore.add_argument("--root", required=True, help="Existing source directory")
+    explore.add_argument("query", nargs="?")
+    explore.add_argument("--root", help="Existing source directory")
+    explore.add_argument("--check", action="store_true", help="Offline check for jg binary and saved credentials; no provider calls")
+    explore.add_argument("--json", action="store_true", help="Print --check report as JSON")
     explore.add_argument("--allow-remote", action="store_true", help="Approve query/source upload and possible provider costs")
     explore.add_argument("--hidden", action="store_true")
     explore.add_argument("--exclude", action="append", default=[])

@@ -206,6 +206,31 @@ class SkillsUpgradeTests(unittest.TestCase):
             server.shutdown()
             server.server_close()
 
+    def test_existing_route_hooks_refreshed_and_absent_hooks_untouched(self) -> None:
+        route_hooks = self.repo / ".agent-skills/openspace/scripts/route-hooks.py"
+        route_hooks.parent.mkdir(parents=True, exist_ok=True)
+        hook_log = self.base / "route-hooks.log"
+        route_hooks.write_text(
+            f'import pathlib, sys\n'
+            f'pathlib.Path({str(hook_log)!r}).open("a").write(" ".join(sys.argv[1:]) + "\\n")\n',
+            encoding="utf-8",
+        )
+        # No ~/.agents/hooks/openspace-route.sh -> must NOT run route-hooks.py
+        res_absent = self.run_upgrade()
+        self.assertEqual(res_absent.returncode, 0, res_absent.stdout + res_absent.stderr)
+        self.assertFalse(hook_log.exists(), "must not install route hooks when absent")
+
+        # Existing managed wrapper -> --dry-run forwards --dry-run, real run runs install
+        wrapper = self.home / ".agents/hooks/openspace-route.sh"
+        wrapper.parent.mkdir(parents=True, exist_ok=True)
+        wrapper.write_text("#!/bin/sh\n", encoding="utf-8")
+        res_dry = self.run_upgrade("--dry-run")
+        self.assertEqual(res_dry.returncode, 0, res_dry.stdout + res_dry.stderr)
+        res_real = self.run_upgrade()
+        self.assertEqual(res_real.returncode, 0, res_real.stdout + res_real.stderr)
+        calls = hook_log.read_text(encoding="utf-8").splitlines()
+        self.assertEqual(calls, ["install --dry-run", "install"])
+
 
 if __name__ == "__main__":
     unittest.main()

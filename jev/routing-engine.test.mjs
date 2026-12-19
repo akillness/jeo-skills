@@ -6,8 +6,11 @@ import { fileURLToPath } from 'node:url';
 import {
   buildCalibratedStage2Questions,
   buildRuntimeCorpusMeta,
+  compactTextForTokenBudget,
   decomposeIntents,
   detectConversationalAbstention,
+  embedTexts,
+  estimateTokens,
   extractExplicitNegations,
   finalizeDynamicSelection,
   formatDeferredAdvisoryContext,
@@ -384,4 +387,111 @@ test('COMPANION & CORPUS FALLBACK: buildRuntimeCorpusMeta derives IDF cleanly wh
   assert.ok(meta.anchorTerms.size > 500);
   assert.ok(meta.bm25.medianIdf > 0);
   assert.ok(meta.bm25.idf['likec4'] > meta.bm25.idf['agent']);
+});
+
+test('compactTextForTokenBudget preserves short prompts and keeps head+tail within budget for EN and KO', () => {
+  assert.equal(compactTextForTokenBudget('short  query', 64), 'short query');
+
+  const longEn = `HEAD_MARKER ${'workflow audit reliability check '.repeat(120)} TAIL_MARKER`;
+  const compactedEn = compactTextForTokenBudget(longEn, 120);
+  assert.ok(estimateTokens(compactedEn) <= 120, `EN exceeded budget: ${estimateTokens(compactedEn)}`);
+  assert.match(compactedEn, /^HEAD_MARKER/);
+  assert.match(compactedEn, /TAIL_MARKER$/);
+  assert.match(compactedEn, / \.\.\. /);
+
+  const longKo = `시작표지 ${'한글워크플로우검증및성능개선작업'.repeat(60)} 끝표지`;
+  const compactedKo = compactTextForTokenBudget(longKo, 120);
+  assert.ok(estimateTokens(compactedKo) <= 120, `KO exceeded budget: ${estimateTokens(compactedKo)}`);
+  assert.match(compactedKo, /^시작표지/);
+  assert.match(compactedKo, /끝표지$/);
+  assert.match(compactedKo, / \.\.\. /);
+});
+
+test('rerankWithCrossEncoder compacts and retries once on HTTP 400 exceed_context_size_error', async () => {
+  const { createServer } = await import('node:http');
+  const seenLengths = [];
+  const server = createServer((req, res) => {
+    let raw = '';
+    req.on('data', chunk => { raw += chunk; });
+    req.on('end', () => {
+      const body = JSON.parse(raw);
+      seenLengths.push(body.query.length);
+      if (body.query.length > 300) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({
+          error: { code: 400, message: 'input (1039 tokens) is larger than the max context size (512 tokens).', type: 'exceed_context_size_error', n_ctx: 512 },
+        }));
+        return;
+      }
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({
+        results: body.documents.map((_d, idx) => ({ index: idx, relevance_score: idx === 0 ? 1.8 : -1.2 })),
+      }));
+    });
+  });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  try {
+    const port = server.address().port;
+    const stage1 = {
+      candidates: [
+        { entry: { name: 'alpha', category: 'dev', subcategory: 'core', positiveText: 'Alpha tool' }, skill: { description: 'Alpha tool' }, denseScore: 0.7, lexScore: 2, rrf: 0.02 },
+        { entry: { name: 'beta', category: 'dev', subcategory: 'core', positiveText: 'Beta tool' }, skill: { description: 'Beta tool' }, denseScore: 0.6, lexScore: 1, rrf: 0.01 },
+      ],
+      hasKorean: false,
+      isMultiIntent: false,
+      subQueries: [],
+    };
+    const longTask = `HEAD ${'audit reliability '.repeat(140)} TAIL`;
+    const result = await rerankWithCrossEncoder(longTask, stage1, {
+      endpoint: `http://127.0.0.1:${port}/v1/rerank`,
+      timeoutMs: 2000,
+    });
+    assert.ok(result, 'expected rerank result after compacted retry');
+    assert.equal(seenLengths.length, 2, `expected initial call + 1 retry, got ${JSON.stringify(seenLengths)}`);
+    assert.ok(seenLengths[1] < seenLengths[0] && seenLengths[1] <= 300, `retry was not compacted: ${JSON.stringify(seenLengths)}`);
+    assert.equal(result.byName.get('alpha').bestLogit, 1.8);
+    assert.equal(result.byName.get('beta').bestLogit, -1.2);
+  } finally {
+    await new Promise(resolve => server.close(resolve));
+  }
+});
+
+test('embedTexts retries once with compacted inputs on HTTP 400 exceed_context_size_error', async () => {
+  const { createServer } = await import('node:http');
+  const seenLengths = [];
+  const server = createServer((req, res) => {
+    let raw = '';
+    req.on('data', chunk => { raw += chunk; });
+    req.on('end', () => {
+      const body = JSON.parse(raw);
+      const maxLen = Math.max(...body.input.map(s => s.length));
+      seenLengths.push(maxLen);
+      if (maxLen > 5000) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({
+          error: { code: 400, message: 'input exceeds max context size', type: 'exceed_context_size_error' },
+        }));
+        return;
+      }
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({
+        data: body.input.map((_t, i) => ({ index: i, embedding: [3, 4] })),
+      }));
+    });
+  });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  try {
+    const port = server.address().port;
+    const veryLong = `START ${'x'.repeat(15000)} END`;
+    const vecs = await embedTexts([veryLong], {
+      endpoint: `http://127.0.0.1:${port}/v1/embeddings`,
+      timeoutMs: 2000,
+    });
+    assert.ok(Array.isArray(vecs) && vecs.length === 1);
+    assert.equal(seenLengths.length, 2, `expected 1 retry, got ${JSON.stringify(seenLengths)}`);
+    assert.ok(seenLengths[1] <= 5000, `retry was not compacted: ${JSON.stringify(seenLengths)}`);
+    assert.ok(Math.abs(vecs[0][0] - 0.6) < 1e-5 && Math.abs(vecs[0][1] - 0.8) < 1e-5);
+  } finally {
+    await new Promise(resolve => server.close(resolve));
+  }
 });

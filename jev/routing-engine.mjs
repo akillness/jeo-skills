@@ -447,32 +447,111 @@ export function scoreLexicalBoundaryAware(queryTokens, entry, corpusMeta = null)
   return score;
 }
 
-export async function embedTexts(texts, { endpoint = DEFAULT_EMBED_ENDPOINT, model = DEFAULT_EMBED_MODEL, timeoutMs = 2500 } = {}) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    const res = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ model, input: texts }),
-      signal: controller.signal,
-    });
-    if (!res.ok) return null;
-    const payload = await res.json();
-    const rows = (payload.data || []).sort((a, b) => a.index - b.index);
-    return rows.map(r => {
-      const v = Float32Array.from(r.embedding);
-      let norm = 0;
-      for (let i = 0; i < v.length; i++) norm += v[i] * v[i];
-      norm = Math.sqrt(norm) || 1;
-      for (let i = 0; i < v.length; i++) v[i] /= norm;
-      return v;
-    });
-  } catch {
-    return null;
-  } finally {
-    clearTimeout(timer);
+export function estimateTokens(text) {
+  const s = String(text || '');
+  let nonAscii = 0;
+  let ascii = 0;
+  for (let i = 0; i < s.length; i++) {
+    if (s.charCodeAt(i) > 0x7f) nonAscii++;
+    else ascii++;
   }
+  return Math.ceil(nonAscii * 1.15 + ascii * 0.32);
+}
+
+export function compactTextForTokenBudget(text, maxTokens) {
+  const clean = String(text || '').replace(/\s+/g, ' ').trim();
+  const limit = Math.max(16, Math.floor(Number(maxTokens) || 0));
+  if (!clean || estimateTokens(clean) <= limit) return clean;
+
+  const sep = ' ... ';
+  const sepTokens = estimateTokens(sep);
+  const availTokens = Math.max(8, limit - sepTokens);
+  const headBudget = Math.max(4, Math.floor(availTokens * 0.65));
+  const tailBudget = Math.max(4, availTokens - headBudget);
+
+  const takePrefix = (str, budget) => {
+    let lo = 0;
+    let hi = str.length;
+    while (lo < hi) {
+      const mid = (lo + hi + 1) >> 1;
+      if (estimateTokens(str.slice(0, mid)) <= budget) lo = mid;
+      else hi = mid - 1;
+    }
+    return str.slice(0, lo).trimEnd();
+  };
+  const takeSuffix = (str, budget) => {
+    let lo = 0;
+    let hi = str.length;
+    while (lo < hi) {
+      const mid = (lo + hi + 1) >> 1;
+      if (estimateTokens(str.slice(str.length - mid)) <= budget) lo = mid;
+      else hi = mid - 1;
+    }
+    return str.slice(str.length - lo).trimStart();
+  };
+
+  let head = takePrefix(clean, headBudget);
+  let tail = takeSuffix(clean, tailBudget);
+  if (!tail) return head;
+  if (!head) return tail;
+  let out = `${head}${sep}${tail}`;
+  let guard = 0;
+  while (estimateTokens(out) > limit && guard++ < 16) {
+    if (head.length >= tail.length && head.length > 4) head = head.slice(0, Math.floor(head.length * 0.85)).trimEnd();
+    else if (tail.length > 4) tail = tail.slice(Math.ceil(tail.length * 0.15)).trimStart();
+    else break;
+    out = `${head}${sep}${tail}`;
+  }
+  return out;
+}
+
+function isContextSizeError(status, bodyText) {
+  return status === 400 && /exceed_context_size|max context size/i.test(String(bodyText || ''));
+}
+
+export async function embedTexts(texts, { endpoint = DEFAULT_EMBED_ENDPOINT, model = DEFAULT_EMBED_MODEL, timeoutMs = 2500, maxTokens = 3000 } = {}) {
+  const deadline = Date.now() + Math.max(100, timeoutMs);
+  let budget = Math.max(256, Math.floor(Number(maxTokens) || 3000));
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const remaining = deadline - Date.now();
+    if (remaining <= 20) return null;
+    const compacted = texts.map(t => compactTextForTokenBudget(t, budget));
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), remaining);
+    try {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ model, input: compacted }),
+        signal: controller.signal,
+      });
+      if (!res.ok) {
+        if (attempt === 0 && res.status === 400) {
+          const errText = await res.text().catch(() => '');
+          if (isContextSizeError(res.status, errText)) {
+            budget = Math.max(256, Math.floor(budget / 2));
+            continue;
+          }
+        }
+        return null;
+      }
+      const payload = await res.json();
+      const rows = (payload.data || []).sort((a, b) => a.index - b.index);
+      return rows.map(r => {
+        const v = Float32Array.from(r.embedding);
+        let norm = 0;
+        for (let i = 0; i < v.length; i++) norm += v[i] * v[i];
+        norm = Math.sqrt(norm) || 1;
+        for (let i = 0; i < v.length; i++) v[i] /= norm;
+        return v;
+      });
+    } catch {
+      return null;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  return null;
 }
 
 function dotAt(qVec, flatVectors, vecIdx, dim) {
@@ -972,33 +1051,59 @@ function buildRerankDoc(c) {
   return `${c.entry.name} (${c.entry.category}/${c.entry.subcategory}): ${pos}${tags ? ` [${tags}]` : ''}${trigs}`;
 }
 
-async function fetchRerankBatch(query, documents, { endpoint, model, timeoutMs }) {
+async function fetchRerankBatch(query, documents, {
+  endpoint,
+  model,
+  timeoutMs,
+  maxQueryTokens = 140,
+  maxDocTokens = 110,
+}) {
   if (!documents.length) return null;
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    const res = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ model, query, documents }),
-      signal: controller.signal,
-    });
-    if (!res.ok) return null;
-    const payload = await res.json();
-    const rows = Array.isArray(payload.results) ? payload.results : [];
-    if (rows.length !== documents.length) return null;
-    const logits = new Array(documents.length).fill(-10);
-    for (const r of rows) {
-      if (Number.isInteger(r.index) && r.index >= 0 && r.index < documents.length && Number.isFinite(r.relevance_score)) {
-        logits[r.index] = r.relevance_score;
+  const deadline = Date.now() + Math.max(100, timeoutMs);
+  let qBudget = Math.max(64, Math.floor(Number(maxQueryTokens) || 140));
+  let dBudget = Math.max(64, Math.floor(Number(maxDocTokens) || 110));
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const remaining = deadline - Date.now();
+    if (remaining <= 20) return null;
+    const compactedQuery = compactTextForTokenBudget(query, qBudget);
+    const compactedDocs = documents.map(d => compactTextForTokenBudget(d, dBudget));
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), remaining);
+    try {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ model, query: compactedQuery, documents: compactedDocs }),
+        signal: controller.signal,
+      });
+      if (!res.ok) {
+        if (attempt === 0 && res.status === 400) {
+          const errText = await res.text().catch(() => '');
+          if (isContextSizeError(res.status, errText)) {
+            qBudget = Math.max(80, Math.floor(qBudget / 2));
+            dBudget = Math.max(80, Math.floor(dBudget / 2));
+            continue;
+          }
+        }
+        return null;
       }
+      const payload = await res.json();
+      const rows = Array.isArray(payload.results) ? payload.results : [];
+      if (rows.length !== documents.length) return null;
+      const logits = new Array(documents.length).fill(-10);
+      for (const r of rows) {
+        if (Number.isInteger(r.index) && r.index >= 0 && r.index < documents.length && Number.isFinite(r.relevance_score)) {
+          logits[r.index] = r.relevance_score;
+        }
+      }
+      return logits;
+    } catch {
+      return null;
+    } finally {
+      clearTimeout(timer);
     }
-    return logits;
-  } catch {
-    return null;
-  } finally {
-    clearTimeout(timer);
   }
+  return null;
 }
 
 /**
@@ -1012,14 +1117,14 @@ async function fetchRerankBatch(query, documents, { endpoint, model, timeoutMs }
 export async function rerankWithCrossEncoder(task, stage1, {
   endpoint = DEFAULT_RERANK_ENDPOINT,
   model = DEFAULT_RERANK_MODEL,
-  timeoutMs = Number(process.env.JEV_RERANK_TIMEOUT_MS) || 2200,
+  timeoutMs = Number(process.env.JEV_RERANK_TIMEOUT_MS) || 2600,
 } = {}) {
   const candidates = stage1?.candidates || [];
   if (!candidates.length) return null;
   const t0 = performance.now();
   const docs = candidates.map(c => buildRerankDoc(c));
   const useClauseRerank = Boolean(stage1.isMultiIntent && String(task || '').trim().length >= 50);
-  const subQueries = useClauseRerank ? (stage1.subQueries || []).slice(0, 5) : [];
+  const subQueries = useClauseRerank ? (stage1.subQueries || []).slice(0, 3) : [];
   const perClauseDocs = 5;
 
   const fullPromise = fetchRerankBatch(task, docs, { endpoint, model, timeoutMs });
@@ -1038,7 +1143,13 @@ export async function rerankWithCrossEncoder(task, stage1, {
 
   const [fullLogits, ...clauseLogitLists] = await Promise.all([
     fullPromise,
-    ...clauseSpecs.map(spec => fetchRerankBatch(spec.sq, spec.docs, { endpoint, model, timeoutMs })),
+    ...clauseSpecs.map(spec => fetchRerankBatch(spec.sq, spec.docs, {
+      endpoint,
+      model,
+      timeoutMs,
+      maxQueryTokens: 96,
+      maxDocTokens: 100,
+    })),
   ]);
 
   if (!fullLogits) return null;

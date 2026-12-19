@@ -57,8 +57,19 @@ portable defaults differ.
 
 ### 2. Check installation locally; leave auth to the user
 
-Verify an existing `jg` binary's version/help without network calls. The approved
-manual install for this contract is:
+Verify an existing `jg` binary's version/help without network calls, or run the
+provider-free wrapper preflight to check binary presence and saved credential
+readiness (without reading/printing keys or calling any provider):
+
+```bash
+jeo-skill explore --check --json
+```
+
+When unauthenticated or missing, it reports the exact `jg auth` step for the
+owner alongside local fallback commands (`semble search`, `zg query`, `rg`,
+`jeo-skill search`).
+
+The approved manual install for this contract is:
 
 ```bash
 npm install -g @dzhng/jevgrep@0.8.0

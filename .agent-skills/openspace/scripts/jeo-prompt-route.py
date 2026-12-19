@@ -11,13 +11,16 @@ inactive, disabled, missing, or errors out.
 from __future__ import annotations
 
 import argparse
+from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
 import re
+import shlex
 import shutil
 import subprocess
 import sys
+import time
 
 JEV_ABSTAIN_SENTINEL = "__JEV_ABSTAINED__"
 HOSTS = (
@@ -38,6 +41,7 @@ HOSTS = (
 EMPTY_JSON_HOSTS = ("agy", "cursor")
 AGENT_ALIASES = {
     "claude-code": "claude",
+    "gemini-cli": "gemini",
     "antigravity-cli": "agy",
     "kimi-code-cli": "kimi",
     "oh-my-pi": "omp",
@@ -173,6 +177,28 @@ def _extract_hook_profile(command_text: str) -> str | None:
     return m.group(1).strip() if m and m.group(1).strip() else None
 
 
+def _native_hook_command_runnable(command_text: str) -> bool:
+    """Return False when an explicit-path executable in argv[0] is missing or not executable."""
+    try:
+        tokens = shlex.split(command_text or "")
+    except ValueError:
+        return True
+    idx = 0
+    while idx < len(tokens):
+        tok = tokens[idx]
+        if tok == "env" or re.match(r"^[A-Za-z_][A-Za-z0-9_]*=", tok):
+            idx += 1
+            continue
+        break
+    if idx >= len(tokens):
+        return False
+    exe = tokens[idx]
+    if os.sep in exe or "/" in exe or exe.startswith("~"):
+        expanded = os.path.expanduser(exe)
+        return os.path.isfile(expanded) and os.access(expanded, os.X_OK)
+    return True
+
+
 def _host_has_jev_prompt_hook(host: str, home: Path) -> tuple[bool, str | None]:
     try:
         if host == "claude":
@@ -185,7 +211,7 @@ def _host_has_jev_prompt_hook(host: str, home: Path) -> tuple[bool, str | None]:
                     if not isinstance(h, dict):
                         continue
                     cmd = str(h.get("command", ""))
-                    if any(tok in cmd for tok in ("jev-plugin.mjs", "jev-hook.mjs", "jev-control-plane")):
+                    if any(tok in cmd for tok in ("jev-plugin.mjs", "jev-hook.mjs", "jev-control-plane")) and _native_hook_command_runnable(cmd):
                         return True, _extract_hook_profile(cmd)
             return False, None
         if host == "codex":
@@ -198,7 +224,7 @@ def _host_has_jev_prompt_hook(host: str, home: Path) -> tuple[bool, str | None]:
                     if not isinstance(h, dict):
                         continue
                     cmd = str(h.get("command", ""))
-                    if any(tok in cmd for tok in ("jev-plugin.mjs", "jev-hook.mjs", "jev-control-plane")):
+                    if any(tok in cmd for tok in ("jev-plugin.mjs", "jev-hook.mjs", "jev-control-plane")) and _native_hook_command_runnable(cmd):
                         return True, _extract_hook_profile(cmd)
             return False, None
         if host == "cursor":
@@ -208,7 +234,7 @@ def _host_has_jev_prompt_hook(host: str, home: Path) -> tuple[bool, str | None]:
                 if not isinstance(entry, dict):
                     continue
                 cmd = str(entry.get("command", ""))
-                if any(tok in cmd for tok in ("jev-cursor-adapter.mjs", "jev-plugin.mjs")):
+                if any(tok in cmd for tok in ("jev-cursor-adapter.mjs", "jev-plugin.mjs")) and _native_hook_command_runnable(cmd):
                     return True, _extract_hook_profile(cmd)
             return False, None
         if host == "agy":
@@ -221,7 +247,7 @@ def _host_has_jev_prompt_hook(host: str, home: Path) -> tuple[bool, str | None]:
                     if not isinstance(h, dict):
                         continue
                     cmd = str(h.get("command", ""))
-                    if any(tok in cmd for tok in ("jev-plugin.mjs", "jev-hook.mjs", "jev-control-plane")):
+                    if any(tok in cmd for tok in ("jev-plugin.mjs", "jev-hook.mjs", "jev-control-plane")) and _native_hook_command_runnable(cmd):
                         return True, _extract_hook_profile(cmd)
             return False, None
         if host in ("jeopi", "omp", "pi", "gjc"):
@@ -325,13 +351,57 @@ def _find_node() -> str | None:
     return None
 
 
-def run(
+def _append_jev_fallback_event(
+    host: str,
+    reason: str,
+    duration_ms: float,
+    cwd: str | None,
+    override: dict | None,
+) -> None:
+    try:
+        state_dir = Path(os.environ.get("JEO_SKILL_STATE_DIR") or (Path.home() / ".local/state/jeo-skill"))
+        state_dir.mkdir(parents=True, exist_ok=True)
+        os.chmod(state_dir, 0o700)
+        log_path = state_dir / "workflow-events.jsonl"
+        if log_path.is_symlink():
+            return
+        if log_path.exists() and log_path.stat().st_size > 5 * 1024 * 1024:
+            stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+            rotated = state_dir / f"workflow-events.{stamp}-{os.getpid()}.jsonl"
+            try:
+                os.replace(log_path, rotated)
+            except OSError:
+                pass
+        custom = bool(override and override.get("custom"))
+        entry = {
+            "v": 1,
+            "ts": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "stage": "jev-fallback",
+            "outcome": "fallback",
+            "reason": reason,
+            "host": host,
+            "duration_ms": round(duration_ms, 2),
+            "flow_mode": "project-custom" if custom else "global",
+            "project": str(Path(cwd or os.getcwd()).resolve()),
+        }
+        line = json.dumps(entry, sort_keys=True, ensure_ascii=False) + "\n"
+        fd = os.open(str(log_path), os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
+        try:
+            os.write(fd, line.encode("utf-8"))
+            os.fchmod(fd, 0o600)
+        finally:
+            os.close(fd)
+    except OSError:
+        pass
+
+
+def run_detailed(
     command: list[str],
     stdin: str,
     timeout: float,
     env: dict[str, str] | None = None,
     cwd: str | None = None,
-) -> str:
+) -> tuple[str, int | None, bool]:
     try:
         run_cwd = cwd if cwd and Path(cwd).is_dir() else None
         result = subprocess.run(
@@ -343,9 +413,22 @@ def run(
             env=env,
             cwd=run_cwd,
         )
+    except subprocess.TimeoutExpired:
+        return "", None, True
     except (OSError, subprocess.SubprocessError):
-        return ""
-    return result.stdout.strip() if result.returncode == 0 else ""
+        return "", None, False
+    return (result.stdout.strip() if result.returncode == 0 else ""), result.returncode, False
+
+
+def run(
+    command: list[str],
+    stdin: str,
+    timeout: float,
+    env: dict[str, str] | None = None,
+    cwd: str | None = None,
+) -> str:
+    out, _, _ = run_detailed(command, stdin, timeout, env=env, cwd=cwd)
+    return out
 
 
 def openspace_context(raw: str) -> str:
@@ -442,6 +525,7 @@ def main(argv: list[str] | None = None) -> int:
         emit_empty(host, args.raw)
         return 0
 
+    jev_elapsed_s: float | None = None
     invoke_jev, explicit_profile = _should_invoke_jev(host, plugin_path, home, args.profile, override)
     if invoke_jev:
         node = _find_node()
@@ -453,13 +537,17 @@ def main(argv: list[str] | None = None) -> int:
             jev_env["JEV_PREPROMPT_ABSTAIN_SENTINEL"] = "1"
             jev_env["OPENSPACE_WRAPPER_ACTIVE"] = "1"
             jev_stdin = _normalize_jev_input(event, prompt, cwd, host)
-            jev = run(cmd, jev_stdin, float(jev_timeout), env=jev_env, cwd=cwd)
+            t_start = time.monotonic()
+            jev, rc, timed_out = run_detailed(cmd, jev_stdin, float(jev_timeout), env=jev_env, cwd=cwd)
+            jev_elapsed_s = time.monotonic() - t_start
             if jev == JEV_ABSTAIN_SENTINEL:
                 emit_empty(host, args.raw)
                 return 0
             if jev:
                 print(host_output(host, jev, raw_mode=args.raw))
                 return 0
+            fallback_reason = "timeout" if timed_out else ("error" if rc != 0 else "empty")
+            _append_jev_fallback_event(host, fallback_reason, jev_elapsed_s * 1000.0, cwd, override)
 
     if os.environ.get("OPENSPACE_ROUTE", "").strip().lower() == "off" or _openspace_disabled_by_override(override):
         emit_empty(host, args.raw)
@@ -469,7 +557,10 @@ def main(argv: list[str] | None = None) -> int:
         os_env = dict(os.environ)
         os_env["OPENSPACE_WRAPPER_ACTIVE"] = "1"
         os_env["OPENSPACE_SKIP_JEV_CHECK"] = "1"
-        os_out = run(["/bin/sh", str(wrapper_path), host], event, float(openspace_timeout), env=os_env, cwd=cwd)
+        os_timeout = float(openspace_timeout)
+        if host != "jeo" and jev_elapsed_s is not None:
+            os_timeout = max(2.0, min(os_timeout, os_timeout - jev_elapsed_s))
+        os_out = run(["/bin/sh", str(wrapper_path), host], event, os_timeout, env=os_env, cwd=cwd)
         if host == "jeo" and not args.raw:
             ctx = openspace_context(os_out)
             if ctx:

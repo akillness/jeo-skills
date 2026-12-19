@@ -1374,6 +1374,104 @@ class MultiHostMutualExclusionTests(Fixture):
         self.assertEqual(res_codex.returncode, 0, res_codex.stderr)
         self.assertIn("Jev route-skills", res_codex.stdout)
 
+    def test_broken_native_jev_hook_binary_does_not_suppress_routing(self):
+        (self.home / ".codex").mkdir(parents=True, exist_ok=True)
+        self.assertEqual(self.hooks("install", "--host", "codex").returncode, 0)
+        codex_cfg = json.loads((self.home / ".codex/hooks.json").read_text())
+        dead_node = self.work / "missing-hermes/bin/node"
+        codex_cfg["hooks"]["UserPromptSubmit"].insert(
+            0,
+            {"hooks": [{"type": "command", "command": f"'{dead_node}' '/tmp/jev-plugin.mjs' 'codex-hook' '--agent' 'codex' '--profile' 'codex'"}]},
+        )
+        (self.home / ".codex/hooks.json").write_text(json.dumps(codex_cfg))
+
+        # With Jev enabled via PATH node, the dead explicit-path native hook must not cause silent yield.
+        fake_bin, log = self._setup_fake_jev({"codex": True}, behavior="route")
+        res = self._run_wrapper("codex", {"prompt": "use graphify"}, {"PATH": f"{fake_bin}:{os.environ['PATH']}"})
+        self.assertEqual(res.returncode, 0, res.stderr)
+        self.assertIn("Jev route-skills", res.stdout)
+        self.assertTrue(log.exists())
+
+        # Direct route_prompt.py invocation must also refuse to yield to the dead explicit-path hook.
+        rp = subprocess.run(
+            [sys.executable, str(SKILL / "scripts/route_prompt.py"), "--host", "codex"],
+            input=json.dumps({"prompt": "use graphify"}),
+            text=True,
+            capture_output=True,
+            env={**self.hook_env, "OPENSPACE_HOST_SKILL_DIRS": str(self.catalog)},
+            timeout=60,
+        )
+        self.assertEqual(rp.returncode, 0, rp.stderr)
+        self.assertIn("graphify", rp.stdout)
+
+    def test_jev_timeout_falls_back_to_openspace_and_logs_telemetry(self):
+        (self.home / ".claude").mkdir(parents=True, exist_ok=True)
+        self.assertEqual(self.hooks("install", "--host", "claude").returncode, 0)
+        fake_bin = self.work / "slow-node-bin"
+        fake_bin.mkdir(parents=True, exist_ok=True)
+        node = fake_bin / "node"
+        node.write_text(f"#!{sys.executable}\nimport time\ntime.sleep(5)\n", encoding="utf-8")
+        node.chmod(0o755)
+        jev_dir = self.home / ".agents/jev"
+        (jev_dir / "profiles").mkdir(parents=True, exist_ok=True)
+        (jev_dir / "jev-plugin.mjs").write_text("// stub\n", encoding="utf-8")
+        (jev_dir / "agents.json").write_text(json.dumps({"claude": {"profile": "claude"}}), encoding="utf-8")
+        (jev_dir / "profiles/claude.env").write_text("JEV_ENABLED=true\nJEV_RUNTIME_MODE=assist\n", encoding="utf-8")
+
+        state_dir = self.work / "state-timeout"
+        wrapper_py = self.home / ".agents/hooks/jeo-prompt-route.py"
+        wrapper_sh = self.home / ".agents/hooks/openspace-route.sh"
+        res = subprocess.run(
+            [sys.executable, "-B", str(wrapper_py), "--host", "claude", str(wrapper_sh), str(jev_dir / "jev-plugin.mjs"), "0.3", "6"],
+            input=json.dumps({"prompt": "use graphify"}),
+            text=True,
+            capture_output=True,
+            env={
+                **self.hook_env,
+                "PATH": f"{fake_bin}:{os.environ['PATH']}",
+                "OPENSPACE_HOST_SKILL_DIRS": str(self.catalog),
+                "JEO_SKILL_STATE_DIR": str(state_dir),
+            },
+            timeout=20,
+        )
+        self.assertEqual(res.returncode, 0, res.stderr)
+        self.assertIn("graphify", res.stdout)
+        events_path = state_dir / "workflow-events.jsonl"
+        self.assertTrue(events_path.is_file(), "expected fallback telemetry ledger")
+        events = [json.loads(line) for line in events_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+        fallbacks = [e for e in events if e.get("stage") == "jev-fallback"]
+        self.assertEqual(len(fallbacks), 1, events)
+        self.assertEqual(fallbacks[0]["reason"], "timeout")
+        self.assertEqual(fallbacks[0]["outcome"], "fallback")
+        self.assertEqual(fallbacks[0]["host"], "claude")
+
+    def test_jeo_status_accepts_alternate_executable_python_and_flags_bad_entries(self):
+        jeo_dir = self.home / ".jeo"
+        jeo_dir.mkdir(parents=True, exist_ok=True)
+        self.assertEqual(self.hooks("install", "--host", "jeo").returncode, 0)
+        registry = jeo_dir / "hooks.json"
+        data = json.loads(registry.read_text(encoding="utf-8"))
+        orig_argv = shlex.split(data["hooks"][0]["run"])
+
+        # Alternate executable python with identical wrapper args -> still "installed".
+        alt_py = self.work / "python-alt"
+        alt_py.write_text(f"#!/bin/sh\nexec {shlex.quote(sys.executable)} \"$@\"\n", encoding="utf-8")
+        alt_py.chmod(0o755)
+        data["hooks"][0]["run"] = shlex.join([str(alt_py), *orig_argv[1:]])
+        registry.write_text(json.dumps(data), encoding="utf-8")
+        self.assertEqual(self.hooks("status", "--host", "jeo").stdout.splitlines()[0].strip().split()[-1], "installed")
+
+        # Missing python executable -> stale or duplicate command.
+        data["hooks"][0]["run"] = shlex.join([str(self.work / "python-missing"), *orig_argv[1:]])
+        registry.write_text(json.dumps(data), encoding="utf-8")
+        self.assertIn("stale or duplicate", self.hooks("status", "--host", "jeo").stdout)
+
+        # Duplicate managed entries -> stale or duplicate command.
+        data["hooks"][0]["run"] = shlex.join([str(alt_py), *orig_argv[1:]])
+        data["hooks"].append(dict(data["hooks"][0]))
+        registry.write_text(json.dumps(data), encoding="utf-8")
+        self.assertIn("stale or duplicate", self.hooks("status", "--host", "jeo").stdout)
+
 class Registrar(Fixture):
     def setUp(self):
         super().setUp()
