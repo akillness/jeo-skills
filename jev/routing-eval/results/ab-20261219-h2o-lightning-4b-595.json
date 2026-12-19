@@ -1,0 +1,403 @@
+{
+  "mode": "jev-v2-qev",
+  "label": "h2o-lightning-4b-stage2b",
+  "status": "aborted_timeout_and_swap_pressure",
+  "endpoint": "http://127.0.0.1:18027/v1/systemone",
+  "model": "h2o-lightning-4b-Q4_K_M",
+  "modelArtifact": {
+    "path": "/Users/jangyoung/.agents/jev/models/qev/h2o-lightning-4b-Q4_K_M.gguf",
+    "bytes": 2708808736,
+    "sha256": "5ec969c6edbad5f1750141742f635cc7f01576bf9432151f730f0a6c30042768",
+    "huggingfaceCommit": "61f8d8b7a8c2d84426d0d143ca187f65d235934b",
+    "upstreamDriftNote": "main moved on 2026-12-03 to GGUF v2.0 (commit d8787d8b, 2708809024 bytes, SHA256 5a2c555d7222bc1465fd3282abbcda7540f39f90facabe80dcc44c6e22bd48e4). Downloaded exact pinned v1.0 commit matching jev/jev-setup.sh."
+  },
+  "serverConfig": {
+    "port": 18027,
+    "initialCtx": 16384,
+    "fallbackCtx": 8192,
+    "fallbackReason": "Swap spiked +2536.2M (21373.00M -> 23909.19M) and free% fell 25% -> 14% at -c 16384; restarted at -c 8192.",
+    "llamaServerLogNotes": [
+      "decision model type: h2o-lightning",
+      "cache_reuse is not supported by this context, it will be disabled",
+      "decision model: prompt cache disabled by default, use `--cache-ram N` to enable it"
+    ]
+  },
+  "memoryTelemetry": {
+    "beforeLaunch": {
+      "swapUsedMb": 21373,
+      "swapTotalMb": 22528,
+      "freePct": 25
+    },
+    "afterLoadCtx16384": {
+      "swapUsedMb": 23909.19,
+      "swapTotalMb": 24576,
+      "freePct": 14,
+      "deltaSwapMb": 2536.2,
+      "rssKb": 364832
+    },
+    "afterLoadCtx8192": {
+      "swapUsedMb": 23786.12,
+      "swapTotalMb": 24576,
+      "freePct": 20,
+      "deltaSwapMb": 2413.1,
+      "rssKb": 2909936
+    },
+    "duringBenchCtx8192": {
+      "swapUsedMb": 23769.81,
+      "swapTotalMb": 24576,
+      "freePct": 16
+    },
+    "afterCleanup": {
+      "swapUsedMb": 22988.75,
+      "swapTotalMb": 24576,
+      "freePct": 41,
+      "port18027Free": true
+    }
+  },
+  "directSystemOneMicroBench": {
+    "qev08b": {
+      "name": "qev-0.8b-text-Q8_0 (18017)",
+      "url": "http://127.0.0.1:18017/v1/systemone",
+      "model": "qev-0.8b-text-Q8_0",
+      "meanMs": 125,
+      "p50Ms": 108.7,
+      "p95Ms": 163.1,
+      "rows": [
+        {
+          "id": "micro-1-single-en",
+          "status": 200,
+          "latencyMs": 158.3,
+          "servedModel": "qev-0.8b-text-Q8_0",
+          "usage": {
+            "input_tokens": 460,
+            "output_tokens": 0
+          },
+          "answers": {
+            "gate::prose_suffices": {
+              "type": "noul",
+              "noul": 0.5351568437560205
+            },
+            "fits::firebase-cli": {
+              "type": "noul",
+              "noul": 0.905190096694368
+            },
+            "fits::genkit": {
+              "type": "noul",
+              "noul": 0.021780302226972716
+            },
+            "fits::vercel-deploy": {
+              "type": "noul",
+              "noul": 0.3448606968404962
+            }
+          }
+        },
+        {
+          "id": "micro-2-single-ko",
+          "status": 200,
+          "latencyMs": 108.7,
+          "servedModel": "qev-0.8b-text-Q8_0",
+          "usage": {
+            "input_tokens": 328,
+            "output_tokens": 0
+          },
+          "answers": {
+            "gate::prose_suffices": {
+              "type": "noul",
+              "noul": 0.17885742690551262
+            },
+            "fits::hwp": {
+              "type": "noul",
+              "noul": 0.951183817819118
+            },
+            "fits::rhwp-edit": {
+              "type": "noul",
+              "noul": 0.013459017161907201
+            }
+          }
+        },
+        {
+          "id": "micro-3-boundary",
+          "status": 200,
+          "latencyMs": 106.6,
+          "servedModel": "qev-0.8b-text-Q8_0",
+          "usage": {
+            "input_tokens": 302,
+            "output_tokens": 0
+          },
+          "answers": {
+            "gate::prose_suffices": {
+              "type": "noul",
+              "noul": 0.7408798210817004
+            },
+            "fits::browser-harness": {
+              "type": "noul",
+              "noul": 0.9587253761048937
+            },
+            "fits::playwriter": {
+              "type": "noul",
+              "noul": 0.004617539350059869
+            }
+          }
+        },
+        {
+          "id": "micro-4-multi",
+          "status": 200,
+          "latencyMs": 163.1,
+          "servedModel": "qev-0.8b-text-Q8_0",
+          "usage": {
+            "input_tokens": 681,
+            "output_tokens": 0
+          },
+          "answers": {
+            "gate::prose_suffices": {
+              "type": "noul",
+              "noul": 0.3214602266996558
+            },
+            "fits::react-best-practices": {
+              "type": "noul",
+              "noul": 0.9864382406364322
+            },
+            "fits::resolving-merge-conflicts": {
+              "type": "noul",
+              "noul": 0.5411083778390552
+            },
+            "fits::security-best-practices": {
+              "type": "noul",
+              "noul": 0.9877752675814893
+            },
+            "fits::unity-cli": {
+              "type": "noul",
+              "noul": 0.05809169914366015
+            }
+          }
+        },
+        {
+          "id": "micro-5-abstain",
+          "status": 200,
+          "latencyMs": 88.3,
+          "servedModel": "qev-0.8b-text-Q8_0",
+          "usage": {
+            "input_tokens": 278,
+            "output_tokens": 0
+          },
+          "answers": {
+            "gate::prose_suffices": {
+              "type": "noul",
+              "noul": 0.97113173969048
+            },
+            "fits::git-workflow": {
+              "type": "noul",
+              "noul": 0.2024323052260135
+            },
+            "fits::code-review": {
+              "type": "noul",
+              "noul": 0.09165875892940341
+            }
+          }
+        }
+      ]
+    },
+    "h2o4b": {
+      "name": "h2o-lightning-4b-Q4_K_M (18027)",
+      "url": "http://127.0.0.1:18027/v1/systemone",
+      "model": "h2o-lightning-4b-Q4_K_M",
+      "meanMs": 903.6,
+      "p50Ms": 736,
+      "p95Ms": 1217.1,
+      "rows": [
+        {
+          "id": "micro-1-single-en",
+          "status": 200,
+          "latencyMs": 1110.3,
+          "servedModel": "h2o-lightning-4b-Q4_K_M",
+          "usage": {
+            "input_tokens": 418,
+            "output_tokens": 0
+          },
+          "answers": {
+            "gate::prose_suffices": {
+              "type": "noul",
+              "noul": 0.6144303219113739
+            },
+            "fits::firebase-cli": {
+              "type": "noul",
+              "noul": 0.8996143800792008
+            },
+            "fits::genkit": {
+              "type": "noul",
+              "noul": 0.07893842899718945
+            },
+            "fits::vercel-deploy": {
+              "type": "noul",
+              "noul": 0.1426384440553378
+            }
+          }
+        },
+        {
+          "id": "micro-2-single-ko",
+          "status": 200,
+          "latencyMs": 733.6,
+          "servedModel": "h2o-lightning-4b-Q4_K_M",
+          "usage": {
+            "input_tokens": 344,
+            "output_tokens": 0
+          },
+          "answers": {
+            "gate::prose_suffices": {
+              "type": "noul",
+              "noul": 0.1899900407146221
+            },
+            "fits::hwp": {
+              "type": "noul",
+              "noul": 0.7693674214270375
+            },
+            "fits::rhwp-edit": {
+              "type": "noul",
+              "noul": 0.20897404712631718
+            }
+          }
+        },
+        {
+          "id": "micro-3-boundary",
+          "status": 200,
+          "latencyMs": 736,
+          "servedModel": "h2o-lightning-4b-Q4_K_M",
+          "usage": {
+            "input_tokens": 323,
+            "output_tokens": 0
+          },
+          "answers": {
+            "gate::prose_suffices": {
+              "type": "noul",
+              "noul": 0.7662701125875983
+            },
+            "fits::browser-harness": {
+              "type": "noul",
+              "noul": 0.9045837454085417
+            },
+            "fits::playwriter": {
+              "type": "noul",
+              "noul": 0.15190166063517047
+            }
+          }
+        },
+        {
+          "id": "micro-4-multi",
+          "status": 200,
+          "latencyMs": 1217.1,
+          "servedModel": "h2o-lightning-4b-Q4_K_M",
+          "usage": {
+            "input_tokens": 553,
+            "output_tokens": 0
+          },
+          "answers": {
+            "gate::prose_suffices": {
+              "type": "noul",
+              "noul": 0.4364383963226599
+            },
+            "fits::react-best-practices": {
+              "type": "noul",
+              "noul": 0.7440047548160622
+            },
+            "fits::resolving-merge-conflicts": {
+              "type": "noul",
+              "noul": 0.9004662614212807
+            },
+            "fits::security-best-practices": {
+              "type": "noul",
+              "noul": 0.8219675827250933
+            },
+            "fits::unity-cli": {
+              "type": "noul",
+              "noul": 0.06539403802902569
+            }
+          }
+        },
+        {
+          "id": "micro-5-abstain",
+          "status": 200,
+          "latencyMs": 720.8,
+          "servedModel": "h2o-lightning-4b-Q4_K_M",
+          "usage": {
+            "input_tokens": 308,
+            "output_tokens": 0
+          },
+          "answers": {
+            "gate::prose_suffices": {
+              "type": "noul",
+              "noul": 0.7702694003856508
+            },
+            "fits::git-workflow": {
+              "type": "noul",
+              "noul": 0.06820270828883263
+            },
+            "fits::code-review": {
+              "type": "noul",
+              "noul": 0.06402171777278999
+            }
+          }
+        }
+      ]
+    }
+  },
+  "partial80CaseRun": {
+    "completedBeforeAbort": 6,
+    "totalCases": 80,
+    "timeoutPerCaseMs": 60000,
+    "timeoutsObserved": 6,
+    "slotEvalObservation": "~4.4-5.8s per sequential slot task at n_tokens ~2450 (~19-21 tasks/prompt => ~85s > 60s timeout)",
+    "records": [
+      {
+        "id": "KO-01",
+        "latencyMs": 60541.1,
+        "count": 10,
+        "recall5": 0.33,
+        "forbiddenViolated": false,
+        "note": "60s timeout -> stage1-only fallback"
+      },
+      {
+        "id": "KO-02",
+        "latencyMs": 60630.2,
+        "count": 5,
+        "recall5": 1,
+        "forbiddenViolated": true,
+        "note": "60s timeout -> stage1-only fallback"
+      },
+      {
+        "id": "KO-03",
+        "latencyMs": 60710.1,
+        "count": 3,
+        "recall5": 0.5,
+        "forbiddenViolated": false,
+        "note": "60s timeout -> stage1-only fallback"
+      },
+      {
+        "id": "KO-04",
+        "latencyMs": 60357.9,
+        "count": 1,
+        "recall5": 0.5,
+        "forbiddenViolated": false,
+        "note": "60s timeout -> stage1-only fallback"
+      },
+      {
+        "id": "KO-05",
+        "latencyMs": 60591.7,
+        "count": 10,
+        "recall5": 1,
+        "forbiddenViolated": false,
+        "note": "60s timeout -> stage1-only fallback"
+      },
+      {
+        "id": "KO-06",
+        "latencyMs": 60760,
+        "count": 3,
+        "recall5": 1,
+        "forbiddenViolated": false,
+        "note": "60s timeout -> stage1-only fallback"
+      }
+    ]
+  },
+  "verdict": "Keep qev-0.8b-text-Q8_0 as primary local model on Apple M2 Pro 16GB: h2o-lightning-4b-Q4_K_M is 7.2x slower on direct /v1/systemone micro-bench (903.6ms vs 125.0ms), timed out 6/6 times at 60s on Stage-2B, and pushed swap up +2.4-2.5 GB onto a swap-saturated 16GB host.",
+  "timestamp": "2026-12-19T06:06:57.203Z",
+  "catalogCount": 595
+}

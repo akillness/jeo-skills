@@ -59,7 +59,8 @@ const STOPWORDS = new Set([
 
 // Conversational / non-skill pre-gate regexes (strictly language/discourse patterns, zero tool/skill names)
 const CHOICE_ENUM_RE = /(?:^|[\s,])\d+\s*[.)]\s*[a-e](?=$|[\s,.)])/i;
-const CHOICE_OPTION_KO_EN_RE = /\b(?:option\s*[a-e1-9]|choice\s*[a-e1-9])\b|(?:[1-9]\s*번\s*(?:옵션|으로|로|선택|가자)?|첫\s*번째|두\s*번째|세\s*번째)/i;
+const CHOICE_OPTION_KO_EN_RE = /\b(?:option\s*[a-e1-9]|choice\s*[a-e1-9])\b|[1-9]\s*번\s*(?:옵션|으로|로|선택|가자)|(?:첫|두|세)\s*번째\s*(?:옵션|선택|안|항목|걸로|거로|것으로|것|거|걸|로|으로)/i;
+const CHOICE_ORDINAL_SHORT_KO_RE = /(?:[1-9]\s*번|첫\s*번째|두\s*번째|세\s*번째)/i;
 const META_FOLLOWUP_KO_RE = /(?:방금\s*(?:말한|설명한|보여준)|다시\s*설명|그거\s*말고|그렇게\s*(?:진행|해줘|하자)|계속\s*진행)/i;
 const PURE_CONCEPT_QA_RE = /(?:차이점?이?\s*뭐야|개념\s*(?:간단|쉽게)?\s*설명|무슨\s*뜻이야|what\s+is\s+the\s+difference\s+between|what\s+does\s+[^?]+\s+mean\b|explain\s+[^?]+\s+in\s+simple\s+terms)/i;
 
@@ -261,14 +262,17 @@ export function detectConversationalAbstention(task, knownSkillNames = null, anc
   if (CHOICE_ENUM_RE.test(trimmed) && trimmed.length <= 160) {
     return { abstain: true, reason: 'abstention-choice-reply' };
   }
+  const tokens = tokenizeClean(trimmed);
   if (CHOICE_OPTION_KO_EN_RE.test(trimmed) && trimmed.length <= 90) {
+    return { abstain: true, reason: 'abstention-option-selection' };
+  }
+  if (CHOICE_ORDINAL_SHORT_KO_RE.test(trimmed) && trimmed.length <= 40 && tokens.length <= 3) {
     return { abstain: true, reason: 'abstention-option-selection' };
   }
   if (META_FOLLOWUP_KO_RE.test(trimmed) && trimmed.length <= 80) {
     return { abstain: true, reason: 'abstention-meta-followup' };
   }
 
-  const tokens = tokenizeClean(trimmed);
   if (tokens.length === 0) {
     return { abstain: true, reason: 'abstention-acknowledgment' };
   }
