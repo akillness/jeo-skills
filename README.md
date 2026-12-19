@@ -366,7 +366,7 @@ node ~/.agents/jev/jev-harness.mjs --profile "${JEV_PROFILE:?Select the current 
 
 ## 📚 Skills List
 
-> Generated from `.agent-skills/skills.json` · 594 skills · expand a category to see its skills.
+> Generated from `.agent-skills/skills.json` · 595 skills · expand a category to see its skills.
 
 ### 🌐 Web (82)
 
@@ -865,9 +865,9 @@ Subcategories: `orchestration` (34), `agent-frameworks` (28), `skill-authoring` 
 
 </details>
 
-### 🧰 Engineering (35)
+### 🧰 Engineering (36)
 
-Subcategories: `code-quality` (15), `testing` (6), `architecture` (8), `documentation` (2), `code-navigation` (4)
+Subcategories: `code-quality` (16), `testing` (6), `architecture` (8), `documentation` (2), `code-navigation` (4)
 
 <details>
 <summary>Show Engineering skills</summary>
@@ -909,6 +909,7 @@ Subcategories: `code-quality` (15), `testing` (6), `architecture` (8), `document
 | `100x-engineer` |
 | `keploy` |
 | `likec4` |
+| `rattle` |
 
 </details>
 
@@ -1122,6 +1123,7 @@ The manifest `.agent-skills/skills.json` is authoritative. Edit metadata there, 
 
 | Change | Details |
 |--------|---------|
+| **`rattle` verified language & AnTT operator (`595 skills total`)** | Adds source-pinned [`rattle`](.agent-skills/rattle/SKILL.md) (`engineering` / `code-quality`, [`anthropics/rattle`](https://github.com/anthropics/rattle) @ `3237c1496bb7566637d2bacf51c67d8c984d4e56`, `Apache-2.0`, research preview, not security audited) and the `formal-verification-and-proofs` relationship group (`100x-engineer`, `rattle`), covering the dependently-typed Rust-like language (`rattle/`), Cartesian cubical proof assistant (`antt/`), and formal x86-64/Linux model (`x86-model/`) with 9 SHA-256 digests in `references/source.json` (including upstream `skills/rattle/SKILL.md` and `skills/antt/SKILL.md`), `<=1536B` `SKILL.toon`, `references/upstream.md`, `evals/evals.json`, offline `scripts/preflight.py`, synchronized docs, and `scripts/test_rattle_skill.py`. |
 | **Voice agents, Cloudflare builder & Rustyard operators (`voice-agents-builder-and-rustyard-operators`, `594 skills total`)** | Adds 5 source-pinned operator skills (explicitly excluding 5 coordinated zero-code / 18+ adult-affiliate lure repositories: `stefaniaeth2/uncensored-ai-photo-video-generator`, `arkanapatrick/AI-Waifu-Generator`, `erlansandi76/AI-Futa-Manhwa-Generator`, `anbianpatrick/AI-Manga-Girl-Generator`, and `julianpatrick73/Anime-AI-Image-Video-Generator`): [`anydive`](.agent-skills/anydive/SKILL.md) (`jd-opensource/AnyDive`, Apache-2.0 — unified CUA + RUA real-time interruptible voice control across macOS/Windows/AndroidWorld and LIBERO/RoboDojo/ROSWorld), [`a7s-builder`](.agent-skills/a7s-builder/SKILL.md) (`A7s-AI/a7s-builder`, MIT — agent-native Cloudflare Workers/D1/R2/Containers SaaS starter using `cf` CLI, 3 billing gateways, Admin/external MCP, and A7s Analytics), [`lowb`](.agent-skills/lowb/SKILL.md) (`xuliang2024/lowb`, `Lowb.cc Source Available License 1.0` / `NOASSERTION` — non-commercial personal/internal AI subscription price comparison & 170+ API relay heartbeat monitor + procurement CLI), [`stardive`](.agent-skills/stardive/SKILL.md) (`DanielOu1208/stardive`, Apache-2.0 — on-device iOS 27+ Swift voice agent with Dynamic Island, 3s risky-action countdown, and paired `iCTRL` runner), and [`rustyard`](.agent-skills/rustyard/SKILL.md) (`rustyardorg/rustyard`, MIT — open-source Rust app store & package manager with checksum-verified installs, local stdio & remote read-only MCP, and open REST API). Includes `<=1536B` `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, offline `scripts/preflight.py`, updated `computer-use-agents` and new `ai-api-pricing-and-discovery` / `rust-developer-ecosystem` relationship groups, synchronized docs, and `scripts/test_voice_agents_builder_and_rustyard_operators.py`. |
 
 ## 🆕 What's New in v2026-12-18

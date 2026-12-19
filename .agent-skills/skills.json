@@ -1,7 +1,7 @@
 {
   "version": "2.1.0",
   "generated": "2026-10-21",
-  "skill_count": 594,
+  "skill_count": 595,
   "taxonomy": {
     "web": {
       "subcategories": [
@@ -600,7 +600,8 @@
       "codekb",
       "100x-engineer",
       "keploy",
-      "likec4"
+      "likec4",
+      "rattle"
     ],
     "research": [
       "academic-research",
@@ -1302,7 +1303,8 @@
         "ponytail",
         "rust-anything",
         "fast-anything",
-        "100x-engineer"
+        "100x-engineer",
+        "rattle"
       ],
       "testing": [
         "scaffold-exercises",
@@ -2611,6 +2613,14 @@
         "rustyard"
       ],
       "note": "Distinct Rust workflows: rust-anything ports/rewrites existing codebases into Rust with differential testing, while rustyard discovers, verifies, and installs Rust alternative applications via CLI, GUI, REST API, and MCP."
+    },
+    "formal-verification-and-proofs": {
+      "mode": "adjacent",
+      "members": [
+        "100x-engineer",
+        "rattle"
+      ],
+      "note": "Distinct formal-verification scopes: 100x-engineer provides general formally verified coding-agent methodology across Lean/TLA+/SMT tools, while rattle operates Anthropic's research-preview Rattle dependently-typed language, AnTT cubical proof assistant, and formal x86-64/Linux model."
     }
   },
   "model_policies": {
@@ -19743,6 +19753,24 @@
         "mcp-server",
         "rust-alternatives",
         "registry"
+      ]
+    },
+    {
+      "name": "rattle",
+      "category": "engineering",
+      "subcategory": "code-quality",
+      "description": "Operate anthropics/rattle (Apache-2.0, research preview, not security audited), Anthropic's verified Rust-like dependently-typed systems language (rattle/), Cartesian cubical type theory proof assistant (antt/), and formal x86-64/Linux processor model (x86-model/) with requires/ensures contracts, verified unsafe blocks, and a self-hosted O3 backend. Use when planning x86-64 Linux builds (bootstrap.sh, bazel run //PACKAGE:NAME.dev, bazel build), running AnTT proof checks (cargo build --release -p antt, antt check), or exploring x86-model demos (lake build, x86-run) and upstream skills/rattle and skills/antt guides. Do not use for porting codebases to ordinary Rust (route to rust-anything), installing Rust apps (route to rustyard), or general Lean/TLA+/SMT verification workflows outside Rattle/AnTT (route to 100x-engineer). Triggers on: rattle, anthropics rattle, antt proof assistant, cubical type theory antt, x86-model lean, verified rust-like language.",
+      "interface": "cli",
+      "path": "rattle/SKILL.md",
+      "tags": [
+        "rattle",
+        "antt",
+        "formal-verification",
+        "dependent-types",
+        "cubical-type-theory",
+        "x86-model",
+        "verified-compiler",
+        "anthropic"
       ]
     }
   ],

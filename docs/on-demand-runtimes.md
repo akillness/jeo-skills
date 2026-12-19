@@ -2338,3 +2338,14 @@ python3 "$SKILLS_ROOT/rustyard/scripts/preflight.py" --json
 
 - Installing this bundle copies only `SKILL.md`, `SKILL.toon`, `references/upstream.md`, `references/source.json`, `evals/evals.json`, and the offline `scripts/preflight.py` checker — AnyDive desktop builds and Isaac Sim/ROSWorld environments, `a7s-builder` Cloudflare Workers/D1/R2/Containers deployments, the `lowb` CLI and Vite frontend, Stardive Xcode/iPhone IPAs and `iCTRL` runner, and Rustyard native binaries/MCP servers remain on demand.
 - Start AnyDive in Preview mode on a non-sensitive desktop and bind `robodojo_http_bridge.py` to `127.0.0.1`; start `a7s-builder` with `--plan` and `$0` local `pnpm dev` (using `cf`, not `wrangler`); restrict `lowb` strictly to personal/internal non-commercial research (no scraping/proxying/hosting); keep Stardive's 3-second countdown enabled and approve `iCTRL` pairing fingerprints manually; preview `rustyard replace <app>` overrides before applying; and gate installers, permissions, `OMNI_KIT_ACCEPT_EULA=YES`, cloud deploys, MCP config edits, and live actions with explicit user confirmation.
+
+### Rattle Verified Language & AnTT Operator (On-Demand)
+
+The [`rattle`](../.agent-skills/rattle/SKILL.md) (`anthropics/rattle`, `Apache-2.0`) skill packages operator workflows for Anthropic's research-preview dependently-typed systems language (`rattle/`), Cartesian cubical proof assistant (`antt/`), and formal x86-64/Linux processor model (`x86-model/`):
+
+```bash
+python3 "$SKILLS_ROOT/rattle/scripts/preflight.py" --json
+```
+
+- Installing `rattle` copies only `SKILL.md`, `SKILL.toon`, `references/upstream.md`, `references/source.json`, `evals/evals.json`, and the offline `scripts/preflight.py` checker — the Rattle Bazel/bootstrap toolchain (x86-64 Linux, AVX2, 32 GiB RAM, 4–6 hours), AnTT Cargo build, and Lean 4 `x86-model` demos remain on demand.
+- Rattle is an unmaintained, **not security audited** research preview: never deploy it to production or verify untrusted/malicious code, never pass `--unproved` / `proved = False` / `unproved` / `axioms` as verified, treat `x86-run` as an unsandboxed host-syscall runner (use a VM for untrusted binaries), check `rattle/build/rattle` before `./bootstrap.sh`, and gate clones, `rustup`, builds, and `x86-examples` execution with explicit user confirmation.

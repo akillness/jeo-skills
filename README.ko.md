@@ -371,7 +371,7 @@ node ~/.agents/jev/jev-harness.mjs \
 
 ## 📚 스킬 목록
 
-> `.agent-skills/skills.json`에서 생성 · 594개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
+> `.agent-skills/skills.json`에서 생성 · 595개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
 
 ### 🌐 웹 (82개)
 
@@ -870,9 +870,9 @@ node ~/.agents/jev/jev-harness.mjs \
 
 </details>
 
-### 🧰 엔지니어링 (35개)
+### 🧰 엔지니어링 (36개)
 
-하위 분류: `code-quality` (15), `testing` (6), `architecture` (8), `documentation` (2), `code-navigation` (4)
+하위 분류: `code-quality` (16), `testing` (6), `architecture` (8), `documentation` (2), `code-navigation` (4)
 
 <details>
 <summary>스킬 보기</summary>
@@ -914,6 +914,7 @@ node ~/.agents/jev/jev-harness.mjs \
 | `100x-engineer` |
 | `keploy` |
 | `likec4` |
+| `rattle` |
 
 </details>
 
@@ -1130,6 +1131,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 scripts/changelog.py check
 
 | 변경 사항 | 상세 내용 |
 |--------|---------|
+| **`rattle` 검증 언어·AnTT 증명 보조기 오퍼레이터 추가 (총 595개 스킬)** | [`anthropics/rattle`](https://github.com/anthropics/rattle)(`3237c1496bb7566637d2bacf51c67d8c984d4e56`, `Apache-2.0`, 리서치 프리뷰·보안 감사 미수행)에 소스 고정된 [`rattle`](.agent-skills/rattle/SKILL.md)(`engineering` / `code-quality`)을 추가하고 `formal-verification-and-proofs` 관계 그룹(`100x-engineer`, `rattle`)을 신설했습니다. 의존 타입 Rust 유사 시스템 언어(`rattle/`), 데카르트 큐비컬 타입 이론 증명 보조기(`antt/`), 형식 x86-64/Linux 모델(`x86-model/`) 운영 워크플로를 다루며, 업스트림 `skills/rattle/SKILL.md`·`skills/antt/SKILL.md` 포함 9개 파일 SHA-256 해시(`references/source.json`), `<=1536B` 정규 `SKILL.toon`, `references/upstream.md`, `evals/evals.json`, 오프라인 `scripts/preflight.py`, 동기화 문서, 회귀 테스트 `scripts/test_rattle_skill.py`를 포함합니다. |
 | **보이스 에이전트·Cloudflare 빌더·Rustyard 오퍼레이터 번들 (`voice-agents-builder-and-rustyard-operators`, 총 594개 스킬)** | 무코드/18+ 성인 제휴 유인 위장 저장소 5종(`stefaniaeth2/uncensored-ai-photo-video-generator`, `arkanapatrick/AI-Waifu-Generator`, `erlansandi76/AI-Futa-Manhwa-Generator`, `anbianpatrick/AI-Manga-Girl-Generator`, `julianpatrick73/Anime-AI-Image-Video-Generator`)을 보안·정책 기준으로 제외하고 검증된 소스 고정 오퍼레이터 스킬 5종을 추가했습니다: [`anydive`](.agent-skills/anydive/SKILL.md)(`jd-opensource/AnyDive`, Apache-2.0 — macOS/Windows/AndroidWorld CUA와 LIBERO/RoboDojo/ROSWorld RUA를 통합한 실시간 인터럽트 가능 음성 에이전트), [`a7s-builder`](.agent-skills/a7s-builder/SKILL.md)(`A7s-AI/a7s-builder`, MIT — `cf` CLI 기반 Cloudflare Workers/D1/R2/Containers 풀스택 AI SaaS 스타터·3개 결제 게이트웨이·Admin/외부 MCP·A7s Analytics), [`lowb`](.agent-skills/lowb/SKILL.md)(`xuliang2024/lowb`, `Lowb.cc Source Available License 1.0` / `NOASSERTION` — 비상업·개인/내부 연구 전용 AI 구독 시세·170+ API 중계소 30일 하트비트 비교 포털 및 구매 CLI), [`stardive`](.agent-skills/stardive/SKILL.md)(`DanielOu1208/stardive`, Apache-2.0 — iOS 27+ 온디바이스 Swift 음성 에이전트·Dynamic Island·3초 위험 액션 카운트다운·`iCTRL` 러너), [`rustyard`](.agent-skills/rustyard/SKILL.md)(`rustyardorg/rustyard`, MIT — 체크섬 검증 오픈소스 Rust 앱 스토어/패키지 매니저·로컬 stdio 및 원격 읽기 전용 MCP·오픈 REST API). 각 스킬은 `<=1536B` 정규 `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, 오프라인 `scripts/preflight.py`, 갱신된 관계 그룹(`computer-use-agents` 확장 및 `ai-api-pricing-and-discovery`·`rust-developer-ecosystem` 신규), 동기화 문서, 회귀 테스트 `scripts/test_voice_agents_builder_and_rustyard_operators.py`를 포함합니다. |
 
 ## 🆕 v2026-12-18 업데이트

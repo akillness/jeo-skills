@@ -1,0 +1,15 @@
+N:rattle
+D:Operate anthropics/rattle (Apache-2.0, research preview, not security audited), Anthropic's verified Rust-like dependently-typed systems language (rattle/), Cartesian cubical type theory proof assistant (antt/), and form
+G:rattle engineering code-quality antt formal-verification dependent-types cubical-type-theory x86-model verified-compiler anthropic
+U[2]:
+  Operate anthropics/rattle (Apache-2.0, research preview, not security audited), Anthropic's verified Rust-like
+  License & Boundary: Apache-2.0 (copyright 2026 Anthropic PBC; third-party notices in NOTICE); keep zero upstre
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Check platform prerequisites and existing build artifacts before bootstrapping: Rattle requires x86-64 Linux w
+  3,Follow upstream AGENTS.md routing inside a checkout: read upstream skills/rattle/SKILL.md for .rt / specs/ / p
+  4,Use the intended proof loop without weakening soundness: iterate with bazel run //PACKAGE:NAME.dev and antt ch
+  5,Respect the research-preview security boundary: never deploy Rattle to production or verify untrusted/maliciou
+  6,Gate repository clones; rustup target add x86_64-unknown-linux-musl; multi-hour ./bootstrap.sh runs; Cargo/Baz
+R[1]:
+  Pinned upstream commit 3237c1496bb7566637d2bacf51c67d8c984d4e56

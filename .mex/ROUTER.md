@@ -28,6 +28,7 @@ Then read this file fully before doing anything else in this session.
 ## Current Project State
 
 **Working:**
+  - 2026-12-19 `rattle` 검증 언어·AnTT 증명 보조기 오퍼레이터 추가 (595 스킬 카탈로그): `anthropics/rattle` `3237c149`(Apache-2.0, 리서치 프리뷰·보안 감사 미수행)를 `engineering/code-quality` + 신규 `formal-verification-and-proofs` 관계 그룹(`100x-engineer`, `rattle`)에 추가, 9개 파일 SHA-256·회귀 테스트 `scripts/test_rattle_skill.py`·CI·문서 동기화.
   - 2026-12-19 `voice-agents-builder-and-rustyard-operators` 번들 5종 추가 (594 스킬 카탈로그):
     - 신규 5종(`anydive`, `a7s-builder`, `lowb`, `stardive`, `rustyard`)을 `.agent-skills/skills.json` SSOT + `voice-agents-builder-and-rustyard-operators` 번들 + 관계 그룹(`computer-use-agents` 확장 및 `ai-api-pricing-and-discovery`·`rust-developer-ecosystem` 신규)에 추가(무코드/18+ 성인 제휴 유인 위장 저장소 5종 `stefaniaeth2/uncensored-ai-photo-video-generator`·`arkanapatrick/AI-Waifu-Generator`·`erlansandi76/AI-Futa-Manhwa-Generator`·`anbianpatrick/AI-Manga-Girl-Generator`·`julianpatrick73/Anime-AI-Image-Video-Generator` 제외), 회귀 테스트 `scripts/test_voice_agents_builder_and_rustyard_operators.py`·CI·문서 동기화.
   - 2026-12-17 `jev` `gemini-decision` 드라이버 추가(TypeSafe AI API 유지): `jev/jev-harness.mjs`·`jev/jev-plugin.mjs`·`jev/jev-setup.sh`에 Google Gemini Decisions API(`JEV_SYSTEMONE_DRIVER=gemini-decision`, 기본 `gemini-decision-2`, `x-goog-api-key`, `choiceCap=255`, `maxStateChars=400000`, `validated` attestation) 추가 및 `jev/gemini-decision.test.mjs`·`jev/plugin.test.mjs`·CI·문서 동기화.

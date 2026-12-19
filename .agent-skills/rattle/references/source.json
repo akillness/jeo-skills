@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "skill": "rattle",
+  "repository": "anthropics/rattle",
+  "commit": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "61596a24d46996fc17ba10efa5f6b038f067bca02e87d85172e8d25eb0a310a3",
+      "size": 11658,
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+      "size": 10847,
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/LICENSE"
+    },
+    {
+      "path": "NOTICE",
+      "sha256": "e6699580b60364a323427dfd10c4d63876ae3bf20819d0369d8484189d345cb9",
+      "size": 438,
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/NOTICE"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "9da791edc4d175bdd796450e038a66324a8d548ddadcca2190b5f302b91e1e7b",
+      "size": 642,
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/AGENTS.md"
+    },
+    {
+      "path": "rattle/README.md",
+      "sha256": "02300f18bfe0e08c030cbe028205c19aec138c4e2cb785692bc0c435f702e91d",
+      "size": 6690,
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/README.md"
+    },
+    {
+      "path": "antt/README.md",
+      "sha256": "51cd880cec13b9324d743c44c464a8f9e66330e3201f7aada09bb134c6c13619",
+      "size": 7067,
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/README.md"
+    },
+    {
+      "path": "x86-model/README.md",
+      "sha256": "c6813cefa42196b81ad368c6bb2260a0a884208ab501a30ea7f20d98606d24f5",
+      "size": 3976,
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/x86-model/README.md"
+    },
+    {
+      "path": "skills/rattle/SKILL.md",
+      "sha256": "fefc5a2eba82af943478d87fe37ad150f712209693ad46fdc0aff5a1f1d74332",
+      "size": 15928,
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/skills/rattle/SKILL.md"
+    },
+    {
+      "path": "skills/antt/SKILL.md",
+      "sha256": "3cad4a4e3028c15c968f03001f8e7f56872567e6e8745e8a8f4b1080ffe021ee",
+      "size": 15793,
+      "url": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/skills/antt/SKILL.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "bazel"
+    },
+    {
+      "name": "cargo"
+    },
+    {
+      "name": "rustup"
+    },
+    {
+      "name": "gcc"
+    },
+    {
+      "name": "lake"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

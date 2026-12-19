@@ -381,3 +381,11 @@ These seven source-pinned operator skills form the `agentic-workers-top10-operat
 | `rustyard` | [rustyardorg/rustyard @ bf5ece8](https://github.com/rustyardorg/rustyard/tree/bf5ece83fca9c08459dec9739e25356d92cedba3) | MIT |
 
 These five source-pinned operator skills form the `voice-agents-builder-and-rustyard-operators` bundle with audited commit/file SHA-256 digests in `references/source.json` and zero upstream binaries, IPAs, DMGs, source trees, datasets, brand marks, or Rust Foundation CC-BY-4.0 artwork vendored (`lowb` remains strictly scoped to non-commercial personal/internal research under `Lowb.cc Source Available License 1.0`, `DATA_LICENSE.md`, and `TRADEMARKS.md`). Five coordinated zero-code / 18+ adult-affiliate lure repositories from the same Dec 2026 roundup were explicitly excluded on security and policy grounds: `stefaniaeth2/uncensored-ai-photo-video-generator` (33-byte README redirecting to `aicompaniondesk.com`), `arkanapatrick/AI-Waifu-Generator`, `erlansandi76/AI-Futa-Manhwa-Generator`, `anbianpatrick/AI-Manga-Girl-Generator`, and `julianpatrick73/Anime-AI-Image-Video-Generator` (each carrying 21–33-byte READMEs, 18+ `dchai.in` affiliate redirects, and identical copy-pasted 5,346-byte `prompt_builder.py` decoys).
+
+## Rattle verified language and AnTT proof assistant operator
+
+| Component | Source | License |
+|-----------|--------|---------|
+| `rattle` | [anthropics/rattle @ 3237c14](https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56) | Apache-2.0 |
+
+The `rattle` skill is original source-pinned operator documentation for Anthropic's research-preview Rattle dependently-typed language (`rattle/`), Cartesian cubical proof assistant (`antt/`), and formal x86-64/Linux model (`x86-model/`); it records audited commit/file SHA-256 digests in `.agent-skills/rattle/references/source.json` (including upstream `skills/rattle/SKILL.md` and `skills/antt/SKILL.md` digests) with zero upstream source, proofs, or binaries vendored (copyright 2026 Anthropic PBC; third-party notices in upstream `NOTICE`).
