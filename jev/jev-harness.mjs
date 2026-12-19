@@ -2369,7 +2369,7 @@ function registryFallback(task, note) {
   return { skill: 'find-skills', command: `npx skills find '${task.replace(/'/g, "'\\''")}'`, note };
 }
 
-function buildBudgetedStage2State(task, stage1Candidates, maxStateChars) {
+function buildBudgetedStage2State(task, stage1Candidates, maxStateChars, { allowTruncate = true } = {}) {
   const limit = Number.isFinite(maxStateChars) ? maxStateChars : 36000;
   const pack = (cands, purposeLen, negLen, includeTags) => {
     const candidates = {};
@@ -2396,6 +2396,9 @@ function buildBudgetedStage2State(task, stage1Candidates, maxStateChars) {
   for (const [count, pLen, nLen, tags] of passes) {
     const state = pack(stage1Candidates.slice(0, count), pLen, nLen, tags);
     if (JSON.stringify(state).length <= limit) return state;
+  }
+  if (!allowTruncate) {
+    throw new Error(`state too large for Stage-2 budget (${limit} chars); refusing silent truncation`);
   }
   return { request: task.slice(0, Math.max(200, limit - 128)), candidates: {} };
 }
@@ -2424,7 +2427,16 @@ function promptNamesSkill(task, name) {
     .some(term => term.length >= 3 && !GENERIC_NAME_TERMS.has(term) && words.has(term));
 }
 
-async function selectHybridUnified(catalog, task, backend, kind, topK, { priorBoosts = null, fast = false, denseOnly = false, qevOnly = false, allowReranker = true } = {}) {
+async function selectHybridUnified(catalog, task, backend, kind, topK, { priorBoosts = null, fast = false, denseOnly = false, qevOnly = false, allowReranker = true, hasFallback = false } = {}) {
+  const canFailover = Boolean(hasFallback && !backend.localOnly);
+  if (canFailover && Number.isFinite(backend.maxStateChars) && task.length > backend.maxStateChars) {
+    return {
+      error: { error: `state too large for ${kind}${backend.driver && backend.driver !== kind ? `/${backend.driver}` : ''}: ${task.length} chars exceeds ${backend.maxStateChars}; falling back` },
+      finalists: [],
+      ranked: [],
+      requests: 0,
+    };
+  }
   const openspacePriorMap = priorBoosts instanceof Map
     ? priorBoosts
     : (priorBoosts && typeof priorBoosts === 'object' ? new Map(Object.entries(priorBoosts)) : null);
@@ -2462,10 +2474,15 @@ async function selectHybridUnified(catalog, task, backend, kind, topK, { priorBo
       if (rerankScores) requests = 1 + (rerankScores.clauseBatches || 0);
     }
 
-    // Stage 2B: Seamless automatic fallback to qev-0.8b if cross-encoder reranker is offline or skipped.
+    // Stage 2B: Seamless automatic fallback to qev-0.8b (or configured Stage-2 backend) if cross-encoder reranker is offline or skipped.
     if (!rerankScores) {
       const questions = ROUTING_ENGINE.buildCalibratedStage2Questions(task, stage1.candidates, { includeGate: true });
-      const sharedState = buildBudgetedStage2State(task, stage1.candidates, backend.maxStateChars);
+      let sharedState;
+      try {
+        sharedState = buildBudgetedStage2State(task, stage1.candidates, backend.maxStateChars, { allowTruncate: !canFailover });
+      } catch (err) {
+        return { error: { error: String(err.message || err) }, finalists: [], ranked: [], requests: 0 };
+      }
       envelope = await requestJev(
         sharedState,
         questions,
@@ -2473,6 +2490,11 @@ async function selectHybridUnified(catalog, task, backend, kind, topK, { priorBo
       );
       requests = 1;
       if (envelope.error || !envelope.answers) {
+        // When a fallback backend is configured (e.g. local -> systemone/gemini-decision),
+        // propagate the failure so routeSkills() advances the chain instead of degrading silently.
+        if (canFailover) {
+          return { error: envelope, finalists: [], ranked: [], requests };
+        }
         // Fail open to Stage-1 dense+lexical ranking if qev backend errors while dense is active.
         // A local-only route (the prompt hook) also keeps the offline lexical shortlist instead of
         // throwing it away: with the loopback services stopped the hook would otherwise go silent
@@ -2581,7 +2603,9 @@ export async function routeSkills(task, { mock = false, topK = null, override = 
     const configuredChain = resolveChain('route-skills', { override }).chain;
     const chain = localOnly ? configuredChain.filter(kind => kind === 'local') : configuredChain;
     const errors = [];
-    for (const kind of chain) {
+    for (let chainIdx = 0; chainIdx < chain.length; chainIdx++) {
+      const kind = chain[chainIdx];
+      const hasFallback = chainIdx < chain.length - 1;
       const backend = { ...describeBackend(kind, { model }), localOnly };
       backend.modelOverride = model; // carried into every selection-stage request
       if (backend.error || !backend.configured) {
@@ -2619,6 +2643,7 @@ export async function routeSkills(task, { mock = false, topK = null, override = 
             denseOnly,
             qevOnly,
             allowReranker: offlineMatchesCatalog || Boolean(process.env.JEV_RERANK_ENDPOINT),
+            hasFallback,
           });
         } else {
           const cap = Math.max(2, backend.choiceCap || SHORTLIST_SIZE);
@@ -2647,6 +2672,8 @@ export async function routeSkills(task, { mock = false, topK = null, override = 
         shards,
         requests: result.requests ?? 0,
         abstained: Boolean(result.abstained),
+        stage2Mode: result.stage2Mode ?? null,
+        rerankMs: result.rerankMs ?? null,
         denseActive: Boolean(result.denseActive),
         isMultiIntent: Boolean(result.isMultiIntent),
         ...(result.degraded ? { degraded: result.degraded } : {}),

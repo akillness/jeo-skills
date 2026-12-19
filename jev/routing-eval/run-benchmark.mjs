@@ -7,7 +7,9 @@
  * Usage:
  *   node jev/routing-eval/run-benchmark.mjs --mode jev-fast --out jev/routing-eval/results/baseline-jev-fast.json
  *   node jev/routing-eval/run-benchmark.mjs --mode jev-full --out jev/routing-eval/results/baseline-jev-full.json
- *   node jev/routing-eval/run-benchmark.mjs --mode jeo-code --out jev/routing-eval/results/baseline-jeo-code.json
+ *   node jev/routing-eval/run-benchmark.mjs --mode jev-v2 --out jev/routing-eval/results/v2.json
+ *   node jev/routing-eval/run-benchmark.mjs --mode jev-v2 --qev-only --endpoint http://127.0.0.1:18027/v1/systemone --model h2o-lightning-4b-Q4_K_M --out jev/routing-eval/results/h2o.json
+ *   GEMINI_API_KEY=... node jev/routing-eval/run-benchmark.mjs --mode gemini-decision --model gemini-decision-2 --out jev/routing-eval/results/gemini-decision-2.json
  *   node jev/routing-eval/run-benchmark.mjs --compare jev/routing-eval/results/baseline-jev-fast.json jev/routing-eval/results/v2.json
  */
 
@@ -23,24 +25,40 @@ const CATALOG_PATH = resolve(REPO_ROOT, '.agent-skills', 'skills.json');
 function parseArgs(argv) {
   const opts = {
     mode: 'jev-fast',
+    label: null,
     out: null,
     limit: null,
     strata: null,
     compare: [],
     noCache: true,
     concurrency: 1,
+    endpoint: null,
+    model: null,
+    qevOnly: false,
+    disableReranker: false,
   };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--mode') opts.mode = argv[++i];
+    else if (a === '--label') opts.label = argv[++i];
     else if (a === '--out') opts.out = argv[++i];
     else if (a === '--limit') opts.limit = Number(argv[++i]);
     else if (a === '--strata') opts.strata = new Set(argv[++i].split(',').map(s => s.trim()).filter(Boolean));
+    else if (a === '--endpoint') opts.endpoint = argv[++i];
+    else if (a === '--model') opts.model = argv[++i];
+    else if (a === '--qev-only') opts.qevOnly = true;
+    else if (a === '--disable-reranker') opts.disableReranker = true;
     else if (a === '--compare') {
       while (argv[i + 1] && !argv[i + 1].startsWith('--')) opts.compare.push(argv[++i]);
     } else if (a === '--cache') opts.noCache = false;
   }
   return opts;
+}
+
+function normalizeSystemOneEndpoint(url) {
+  if (!url) return url;
+  const trimmed = String(url).replace(/\/+$/, '');
+  return trimmed.endsWith('/v1/systemone') ? trimmed : `${trimmed}/v1/systemone`;
 }
 
 // Reproduces ../jeo-code/src/agent/skill-router.ts exact algorithm for objective baseline comparison
@@ -276,7 +294,7 @@ function compareReports(paths) {
   for (const r of reports) {
     const s = r.summary;
     const row = [
-      r.mode,
+      r.label || r.mode,
       `${(s.positiveOverall.recall5 * 100).toFixed(1)}%`,
       `${(s.positiveOverall.recall10 * 100).toFixed(1)}%`,
       `${(s.positiveOverall.primaryHit5 * 100).toFixed(1)}%`,
@@ -325,8 +343,56 @@ async function main() {
   if (opts.limit) cases = cases.slice(0, opts.limit);
 
   process.env.JEV_CATALOG_PATH = CATALOG_PATH;
-  process.env.JEV_PROFILE = process.env.JEV_PROFILE || 'jeo';
   if (opts.noCache) process.env.JEV_NO_CACHE = '1';
+  const useQevOnly = opts.qevOnly || opts.disableReranker || opts.mode === 'jev-v2-qev'
+    || /^(?:1|true|yes)$/i.test(process.env.JEV_DISABLE_RERANKER || '');
+  if (useQevOnly) process.env.JEV_DISABLE_RERANKER = '1';
+
+  let resolvedEndpoint = null;
+  let resolvedModel = opts.model || null;
+
+  if (opts.mode === 'gemini-decision') {
+    const apiKey = (process.env.GEMINI_API_KEY || process.env.JEV_SYSTEMONE_API_KEY || '').trim();
+    if (!apiKey) {
+      console.error(
+        'ERROR: --mode gemini-decision requires GEMINI_API_KEY (or JEV_SYSTEMONE_API_KEY) to be set in your environment.\n'
+        + 'Export it locally and re-run, e.g.:\n'
+        + `  export GEMINI_API_KEY="<your-key>"\n`
+        + `  node jev/routing-eval/run-benchmark.mjs --mode gemini-decision --model ${opts.model || 'gemini-decision-2'} --out jev/routing-eval/results/gemini-decision-2.json`,
+      );
+      process.exit(1);
+    }
+    const gemModel = opts.model || 'gemini-decision-2';
+    if (!/^gemini-decision-(?:1|2)$/.test(gemModel)) {
+      console.error(`ERROR: Unsupported gemini-decision model '${gemModel}'; expected gemini-decision-2 or gemini-decision-1.`);
+      process.exit(1);
+    }
+    resolvedModel = gemModel;
+    resolvedEndpoint = opts.endpoint || process.env.JEV_SYSTEMONE_ENDPOINT || 'https://generativelanguage.googleapis.com/v1beta/decisions';
+    // Force clean unprofiled env so saved profiles cannot override endpoint, model, or key.
+    delete process.env.JEV_PROFILE;
+    process.env.JEV_MODE = 'systemone';
+    process.env.JEV_ROUTE_SKILLS_BACKEND = 'systemone';
+    process.env.JEV_ROUTE_SKILLS_FALLBACK = '';
+    process.env.JEV_SYSTEMONE_DRIVER = 'gemini-decision';
+    process.env.JEV_SYSTEMONE_ENDPOINT = resolvedEndpoint;
+    process.env.JEV_SYSTEMONE_MODEL = resolvedModel;
+    process.env.JEV_SYSTEMONE_API_KEY = apiKey;
+    process.env.JEV_DISABLE_RERANKER = '1';
+  } else if (opts.endpoint) {
+    resolvedEndpoint = normalizeSystemOneEndpoint(opts.endpoint);
+    // Force clean unprofiled env so saved profiles cannot mask --endpoint or --model.
+    delete process.env.JEV_PROFILE;
+    process.env.JEV_MODE = 'local';
+    process.env.JEV_ROUTE_SKILLS_BACKEND = 'local';
+    process.env.JEV_ROUTE_SKILLS_FALLBACK = '';
+    process.env.JEV_LOCAL_ENGINE = 'qev';
+    process.env.JEV_ENDPOINT = resolvedEndpoint;
+    process.env.JEV_LOCAL_ENDPOINT = resolvedEndpoint;
+    if (resolvedModel) process.env.JEV_LOCAL_MODEL = resolvedModel;
+  } else {
+    process.env.JEV_PROFILE = process.env.JEV_PROFILE || 'jeo';
+  }
 
   let routerFn;
   if (opts.mode === 'jeo-code') {
@@ -337,15 +403,17 @@ async function main() {
       const t0 = performance.now();
       let res;
       if (opts.mode === 'jev-fast') {
-        res = await harness.routeSkills(prompt, { topK: 5, fast: true, localOnly: true });
+        res = await harness.routeSkills(prompt, { topK: 5, fast: true, localOnly: true, model: resolvedModel, qevOnly: useQevOnly });
       } else if (opts.mode === 'jev-full') {
-        res = await harness.routeSkills(prompt, { topK: 10, fast: false, localOnly: true });
-      } else if (opts.mode === 'jev-v2') {
-        res = await harness.routeSkills(prompt, { topK: 10, localOnly: true });
+        res = await harness.routeSkills(prompt, { topK: 10, fast: false, localOnly: true, model: resolvedModel, qevOnly: useQevOnly });
+      } else if (opts.mode === 'jev-v2' || opts.mode === 'jev-v2-qev') {
+        res = await harness.routeSkills(prompt, { topK: 10, localOnly: true, model: resolvedModel, qevOnly: useQevOnly });
       } else if (opts.mode === 'jev-v2-fast') {
-        res = await harness.routeSkills(prompt, { topK: 10, fast: true, localOnly: true });
+        res = await harness.routeSkills(prompt, { topK: 10, fast: true, localOnly: true, model: resolvedModel, qevOnly: useQevOnly });
       } else if (opts.mode === 'jev-v2-dense-only') {
-        res = await harness.routeSkills(prompt, { topK: 10, localOnly: true, denseOnly: true });
+        res = await harness.routeSkills(prompt, { topK: 10, localOnly: true, denseOnly: true, model: resolvedModel });
+      } else if (opts.mode === 'gemini-decision') {
+        res = await harness.routeSkills(prompt, { topK: 10, override: 'systemone', localOnly: false, model: resolvedModel, qevOnly: true });
       } else {
         throw new Error(`Unknown mode: ${opts.mode}`);
       }
@@ -354,6 +422,11 @@ async function main() {
         latencyMs: performance.now() - t0,
         meta: {
           strategy: res?.selection?.strategy || null,
+          stage2Mode: res?.selection?.stage2Mode || res?.stage2Mode || null,
+          rerankMs: res?.selection?.rerankMs ?? res?.rerankMs ?? null,
+          backendKind: res?.backend?.kind || null,
+          backendDriver: res?.backend?.driver || null,
+          backendModel: res?.backend?.model || null,
           reason: res?.selection?.reason || res?.reason || null,
           gate: res?.selection?.gate ?? null,
           abstained: res?.selection?.abstained ?? null,
@@ -376,13 +449,20 @@ async function main() {
   }
 
   const summary = summarize(records);
-  printSummary(opts.mode, summary);
+  const displayLabel = opts.label || (resolvedModel ? `${opts.mode}(${resolvedModel})` : opts.mode);
+  printSummary(displayLabel, summary);
 
   if (opts.out) {
     const outPath = resolve(REPO_ROOT, opts.out);
     mkdirSync(dirname(outPath), { recursive: true });
+    const stage2Models = [...new Set(records.map(r => r.meta?.backendModel).filter(Boolean))];
     writeFileSync(outPath, JSON.stringify({
       mode: opts.mode,
+      ...(opts.label ? { label: opts.label } : {}),
+      ...(resolvedEndpoint ? { endpoint: resolvedEndpoint } : {}),
+      ...(resolvedModel ? { model: resolvedModel } : {}),
+      qevOnly: useQevOnly,
+      stage2ModelsServed: stage2Models,
       timestamp: new Date().toISOString(),
       catalogCount: catalog.skills.length,
       summary,

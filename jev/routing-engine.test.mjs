@@ -75,6 +75,9 @@ test('detectConversationalAbstention catches choice replies, ok, and greetings w
     '고마워, 잘 됐어!',
     '계속 진행해',
     '좋아, 2번 옵션으로 가자',
+    '아니 그거 말고 첫 번째 걸로 해줘',
+    '첫 번째',
+    '두 번째로 진행해줘',
     'Thanks, looks good to me!',
     'hello there',
     '잠깐만, 방금 말한 거 다시 설명해줄래?',
@@ -89,6 +92,8 @@ test('detectConversationalAbstention catches choice replies, ok, and greetings w
     'Audit React component re-render waterfalls in Next.js',
     'Create an okf bundle for this docs repo',
     '1.c 말고 react-best-practices 적용해서 번들 최적화해줘',
+    // KO-09 regression: Korean ordinal modifying a noun inside a real multi-token request must NOT abstain
+    '서버 에러 로그랑 컨테이너 스택트레이스 분석해서 첫 번째 근본 원인 찾아줘',
   ]) {
     const res = detectConversationalAbstention(real, known, anchors);
     assert.equal(res.abstain, false, `must not abstain for real task: ${real}`);
