@@ -1,0 +1,41 @@
+{
+  "skill_name": "motion-canvas",
+  "evals": [
+    {
+      "id": "motion-canvas-scene-generators",
+      "prompt": "Build a Motion Canvas 2D architecture diagram animating three microservice boxes connecting in sequence with reactive arrow lengths.",
+      "expected_outcome": "Runs preflight first, inspects package.json for @motion-canvas/core and @motion-canvas/2d, and authors a makeScene2D scene using createRef, createSignal, and generator combinators (all, sequence, chain).",
+      "assertions": [
+        "runs offline preflight scripts/preflight.py --json first",
+        "uses makeScene2D, createRef, createSignal, and generator flow combinators (all, sequence, or chain)"
+      ]
+    },
+    {
+      "id": "motion-canvas-code-diff-voiceover",
+      "prompt": "Animate a TypeScript refactor diff in Motion Canvas synced to named narration cues in the Vite editor.",
+      "expected_outcome": "Uses <Code> diff transitions paired with yield* waitUntil('cue') time events synced to the audio track in the Vite editor.",
+      "assertions": [
+        "uses <Code> diff transitions rather than manual frame-by-frame bitmap hacks",
+        "synchronizes beats with waitUntil cue markers inside the Vite editor timeline"
+      ]
+    },
+    {
+      "id": "motion-canvas-preflight-export",
+      "prompt": "Export a Motion Canvas project to 1080p MP4 with audio when vite and ffmpeg are missing on the machine.",
+      "expected_outcome": "Detects missing vite/ffmpeg via preflight, recommends image-sequence export or gated install of dependencies/FFmpeg, and refuses unapproved background servers or encodes.",
+      "assertions": [
+        "checks node/npm/vite/ffmpeg via offline preflight",
+        "gates package installs, persistent Vite server launches, and FFmpeg batch encodes"
+      ]
+    },
+    {
+      "id": "motion-canvas-boundary-manim-remotion",
+      "prompt": "Render a LaTeX multivariable calculus proof in Python and a React video composition with SRT captions on Remotion.",
+      "expected_outcome": "Routes Python LaTeX math animation to manim and React/caption video authoring to remotion-best-practices.",
+      "assertions": [
+        "routes Python LaTeX math animation to manim",
+        "routes React video composition and captions to remotion-best-practices"
+      ]
+    }
+  ]
+}

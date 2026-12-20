@@ -389,3 +389,13 @@ These five source-pinned operator skills form the `voice-agents-builder-and-rust
 | `rattle` | [anthropics/rattle @ 3237c14](https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56) | Apache-2.0 |
 
 The `rattle` skill is original source-pinned operator documentation for Anthropic's research-preview Rattle dependently-typed language (`rattle/`), Cartesian cubical proof assistant (`antt/`), and formal x86-64/Linux model (`x86-model/`); it records audited commit/file SHA-256 digests in `.agent-skills/rattle/references/source.json` (including upstream `skills/rattle/SKILL.md` and `skills/antt/SKILL.md` digests) with zero upstream source, proofs, or binaries vendored (copyright 2026 Anthropic PBC; third-party notices in upstream `NOTICE`).
+
+## Programmatic animation and video operators
+
+| Component | Source | License |
+|-----------|--------|---------|
+| `remotion-best-practices` | [remotion-dev/skills @ 5aa7ec5](https://github.com/remotion-dev/skills/tree/5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a) | NOASSERTION (dual-tier Remotion License) |
+| `manim` | [ManimCommunity/manim @ 637c86f](https://github.com/ManimCommunity/manim/tree/637c86fd63af247eee6adde55fb9280a8e2ac422) | MIT |
+| `motion-canvas` | [motion-canvas/motion-canvas @ 7b91435](https://github.com/motion-canvas/motion-canvas/tree/7b91435c301d530351dcf5ebb91dd139c002e405) | MIT |
+
+These three source-pinned operator skills form the `programmatic-animation-video-operators` bundle with audited commit/file SHA-256 digests in `references/source.json` and zero upstream source code, binaries, or media vendored (`remotion-best-practices` is named to preserve any local non-catalog `~/.agents/skills/remotion` Stitch walkthrough skill; `remotion-dev/skills` has no root `LICENSE` file and maps to `remotion-dev/remotion/tree/main/packages/skills` under the dual-tier Remotion License: free for individuals, nonprofits, evaluation, or for-profit organizations with up to 3 employees; commercial Company License required for more than 3 employees). Ten additional MIT-licensed animation, rendering, and GIF-encoding libraries are documented strictly as reference sheets under existing skills: `motiondivision/motion`, `juliangarnier/anime`, `airbnb/lottie-web`, `CreateJS/TweenJS`, `jeremyckahn/shifty`, and `franciscop/ola` in `.agent-skills/motion-primitives/references/web-animation-libraries.md`; `jonobr1/two.js`, `konvajs/konva`, and `lume/lume` in `.agent-skills/threejs-fundamentals/references/web-2d-3d-renderers.md`; and `mattdesl/gifenc` in `.agent-skills/video-production/references/gif-encoding-gifenc.md`. `flohoeller/affectui` was skipped because `.agent-skills/affectui` already exists and was left untouched.

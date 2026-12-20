@@ -2349,3 +2349,16 @@ python3 "$SKILLS_ROOT/rattle/scripts/preflight.py" --json
 
 - Installing `rattle` copies only `SKILL.md`, `SKILL.toon`, `references/upstream.md`, `references/source.json`, `evals/evals.json`, and the offline `scripts/preflight.py` checker — the Rattle Bazel/bootstrap toolchain (x86-64 Linux, AVX2, 32 GiB RAM, 4–6 hours), AnTT Cargo build, and Lean 4 `x86-model` demos remain on demand.
 - Rattle is an unmaintained, **not security audited** research preview: never deploy it to production or verify untrusted/malicious code, never pass `--unproved` / `proved = False` / `unproved` / `axioms` as verified, treat `x86-run` as an unsandboxed host-syscall runner (use a VM for untrusted binaries), check `rattle/build/rattle` before `./bootstrap.sh`, and gate clones, `rustup`, builds, and `x86-examples` execution with explicit user confirmation.
+
+### Programmatic Animation & Video Operators (On-Demand)
+
+The `programmatic-animation-video-operators` bundle packages three source-pinned operators — [`remotion-best-practices`](../.agent-skills/remotion-best-practices/SKILL.md) (`remotion-dev/skills`, `NOASSERTION` / dual-tier Remotion License), [`manim`](../.agent-skills/manim/SKILL.md) (`ManimCommunity/manim`, `MIT`), and [`motion-canvas`](../.agent-skills/motion-canvas/SKILL.md) (`motion-canvas/motion-canvas`, `MIT`):
+
+```bash
+python3 "$SKILLS_ROOT/remotion-best-practices/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/manim/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/motion-canvas/scripts/preflight.py" --json
+```
+
+- Installing this bundle copies only `SKILL.md`, `SKILL.toon`, `references/*`, `evals/evals.json`, and the offline `scripts/preflight.py` checker — Node/Remotion Studio/bundled Chromium, Python/ManimCE/Cairo/Pango/LaTeX/`dvisvgm`, Vite/Motion Canvas, and FFmpeg remain on demand.
+- `remotion-best-practices` preserves any local non-catalog `~/.agents/skills/remotion` Stitch walkthrough skill; verify dual-tier Remotion License eligibility (`free-license` for individuals, nonprofits, evaluation, or `<= 3` employees; commercial Company License for `> 3` employees) and gate installs, license checkouts, persistent dev/Studio servers, TeX Live installs, high-resolution renders, and paid cloud `@remotion/lambda` jobs with explicit user confirmation.

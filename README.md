@@ -366,7 +366,7 @@ node ~/.agents/jev/jev-harness.mjs --profile "${JEV_PROFILE:?Select the current 
 
 ## 📚 Skills List
 
-> Generated from `.agent-skills/skills.json` · 595 skills · expand a category to see its skills.
+> Generated from `.agent-skills/skills.json` · 598 skills · expand a category to see its skills.
 
 ### 🌐 Web (82)
 
@@ -595,9 +595,9 @@ Subcategories: `client` (13), `web` (7), `server` (1), `design-ui` (8), `audio` 
 
 </details>
 
-### 🎬 Creative Media (63)
+### 🎬 Creative Media (66)
 
-Subcategories: `image` (14), `video` (25), `motion` (6), `audio` (3), `presentation` (1), `diagram` (3), `design` (9), `capture` (0), `storytelling` (2)
+Subcategories: `image` (14), `video` (26), `motion` (8), `audio` (3), `presentation` (1), `diagram` (3), `design` (9), `capture` (0), `storytelling` (2)
 
 <details>
 <summary>Show Creative Media skills</summary>
@@ -667,6 +667,9 @@ Subcategories: `image` (14), `video` (25), `motion` (6), `audio` (3), `presentat
 | `banana3-3d-poster` |
 | `awesome-muse-prompts` |
 | `cpp-motion-guide` |
+| `remotion-best-practices` |
+| `manim` |
+| `motion-canvas` |
 
 </details>
 
@@ -1119,6 +1122,12 @@ The manifest `.agent-skills/skills.json` is authoritative. Edit metadata there, 
 
 <!-- WHATS-NEW:START -->
 
+## 🆕 What's New in v2026-12-20
+
+| Change | Details |
+|--------|---------|
+| **Programmatic animation & video operators (`programmatic-animation-video-operators`, `598 skills total`) + 10 animation/renderer references** | Adds 3 source-pinned operator skills while leaving existing `affectui` untouched and naming the Remotion skill `remotion-best-practices` to avoid colliding with local non-catalog `~/.agents/skills/remotion`: [`remotion-best-practices`](.agent-skills/remotion-best-practices/SKILL.md) (`creative-media` / `video`, [`remotion-dev/skills`](https://github.com/remotion-dev/skills) @ `5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a`, `NOASSERTION` / dual-tier Remotion License), [`manim`](.agent-skills/manim/SKILL.md) (`creative-media` / `motion`, [`ManimCommunity/manim`](https://github.com/ManimCommunity/manim) @ `637c86fd63af247eee6adde55fb9280a8e2ac422`, `MIT`), and [`motion-canvas`](.agent-skills/motion-canvas/SKILL.md) (`creative-media` / `motion`, [`motion-canvas/motion-canvas`](https://github.com/motion-canvas/motion-canvas) @ `7b91435c301d530351dcf5ebb91dd139c002e405`, `MIT`). Adds the `programmatic-animation-engines` relationship group, extends `video-production`, enriches references with 10 MIT libraries across `motion-primitives` (`motion`, `anime`, `lottie-web`, `TweenJS`, `shifty`, `ola`, cross-linked from `optimize-web-animations`), `threejs-fundamentals` (`two.js`, `konva`, `lume`, cross-linked from `game-vfx`), and `video-production` (`gifenc`), and adds `scripts/test_animation_skills_option_a.py` plus synchronized docs and `SKILL.toon` projections. |
+
 ## 🆕 What's New in v2026-12-19
 
 | Change | Details |
@@ -1146,12 +1155,6 @@ The manifest `.agent-skills/skills.json` is authoritative. Edit metadata there, 
 |--------|---------|
 | **`chrome-devtools-mcp` refresh to `v1.16.0` (`582 skills total`)** | Refreshes existing [`chrome-devtools-mcp`](.agent-skills/chrome-devtools-mcp/SKILL.md) from `v0.21.0` (`faa6c871`) to [`ChromeDevTools/chrome-devtools-mcp`](https://github.com/ChromeDevTools/chrome-devtools-mcp) `v1.16.0` (`57eb74e3c917bbd9965a556230a962f35d92e49a`, `BSD-3-Clause` Chromium `devtools-frontend/for_agents/` mirror), documenting the 8 official bundled debugging skills (`chrome-devtools`, `chrome-devtools-cli`, `a11y-debugging`, `cookie-debugging`, `debug-optimize-lcp`, `inspect-in-devtools`, `memory-leak-debugging`, `troubleshooting`), multi-client plugin channels, Android debugging (`docs/debugging-android.md`), `--slim` reference, and `CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS` / `CHROME_DEVTOOLS_MCP_NO_UPDATE_CHECKS` guards, with 8 updated SHA-256 file hashes. |
 | **Local coding & video previs operators (`local-coding-and-video-previs-operators`, `582 skills total`)** | Adds 3 source-pinned operator skills (explicitly excluding 6 coordinated zero-code Windows installer lure / jailbreak repositories: `solarlifesolarservices-web/topaz-video-ai-pipeline`, `mdkishere33/topaz-video-enhance-ai`, `mk456359k-ctrl/sora-ai-jailbreak`, `vishnuvardhan118/windsurf-ai-jailbreak`, `Shamshah123/invideo-ai-environment`, `totallynotame123-png/topaz-sharpen-ai-environment`): [`awesome-free-fable`](.agent-skills/awesome-free-fable/SKILL.md) (`RitOnchain/awesome-free-fable`, `MIT AND CC-BY-4.0` — local `Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF` + PLE/engram setup on `llama.cpp` for VS Code/OpenCode), [`awesome-muse-prompts`](.agent-skills/awesome-muse-prompts/SKILL.md) (`museaigen/awesome-muse-prompts`, MIT — 106 curated Muse Video & Muse Image prompts across 9 bilingual topics + `data/prompts.json`), and [`cpp-motion-guide`](.agent-skills/cpp-motion-guide/SKILL.md) (`cth9191/cpp-motion-guide`, MIT — local C++ Metal/Direct3D 11 3D camera-move & cut previsualization starter rendering silent 1080p MP4 guides + `WHITEOUT.md` workflow). Includes `<=1536B` `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, offline `scripts/preflight.py`, synchronized docs, and `scripts/test_local_coding_and_video_previs_operators.py`. |
-
-## 🆕 What's New in v2026-12-13
-
-| Change | Details |
-|--------|---------|
-| **Trending AI agents & 3D operators (`trending-ai-agents-and-3d-operators`, `579 skills total`)** | Adds 6 source-pinned operator skills alongside existing [`all-uncensored-ai`](.agent-skills/all-uncensored-ai/SKILL.md) (`51bodila/all-uncensored-ai` @ `0d7c7959`, MIT) while excluding `LightningTruss/Uncensored-AI-Generation`, `AbjurerGlide/canva-AI-2026-for-windows`, and `51bodila/jailbreak-ai`: [`awesome-chatgpt-trading`](.agent-skills/awesome-chatgpt-trading/SKILL.md) (`51bodila/awesome-chatgpt-trading`, `MIT AND CC-BY-4.0` — two-path quant lessons + TradingAgents/Alpaca paper workflows), [`ai-api-gateway-rankings`](.agent-skills/ai-api-gateway-rankings/SKILL.md) (`lmdk321321/AI-API-Gateway-Rankings`, `NOASSERTION` — 84 AI API relays / 6 pricing tiers reference), [`baku`](.agent-skills/baku/SKILL.md) (`anomalyco/baku`, `GPL-3.0-or-later` unvendored — agent-first headless Blender 5.3 Psychoscript daemon + MCP), [`worldaakit`](.agent-skills/worldaakit/SKILL.md) (`MassLab-SII/WorldAAKit`, Apache-2.0 — WorldAA T1–T4 / C1–C8 world-model evaluation toolkit), [`banana3-3d-poster`](.agent-skills/banana3-3d-poster/SKILL.md) (`maobao-ai/banana3-3d-poster`, MIT — Nano Banana 3 RGBA layers + HyperFrames 3D spatial typography 60fps poster), and [`mirabase`](.agent-skills/mirabase/SKILL.md) (`mirabase/mirabase`, Apache-2.0 — Agentic Dropbox shared files & scoped agent memory/MCP). Includes `<=1536B` `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, offline `scripts/preflight.py`, synchronized docs, and `scripts/test_trending_ai_agents_and_3d_operators.py`. |
 
 > 📜 Older entries: [`changelog/en/`](changelog/en/) (monthly files, newest first).
 

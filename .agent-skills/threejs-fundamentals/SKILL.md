@@ -150,3 +150,4 @@ left/right/top/bottom from aspect ratio on resize, then call `updateProjectionMa
 - [Three.js Fundamentals source coverage](https://github.com/CloudAI-X/threejs-skills/tree/main/skills/threejs-fundamentals)
 - [Three.js documentation](https://threejs.org/docs/)
 - [Three.js manual: creating a scene](https://threejs.org/manual/#en/creating-a-scene)
+- [Web 2D & Declarative 3D Renderers](references/web-2d-3d-renderers.md) — decision matrix, MIT license table, and snippets for Two.js, Konva, and Lume alongside Three.js

@@ -126,4 +126,5 @@ Use `dalamud-vfx-editor`; this skill can still supply hierarchy, timing, and per
 - `references/vfx-spec.example.json` — validator-ready handoff example.
 - `references/upstream.md` — provenance and adaptation boundary.
 - [references/shader-references.md](references/shader-references.md) — shader study references (`shadertoy.com`, `thebookofshaders.com`), clean-room license gate, and GLSL shaping/noise quick reference.
+- [Web 2D & Declarative 3D Renderers](../threejs-fundamentals/references/web-2d-3d-renderers.md) — companion renderer options (Two.js, Konva, Lume) when full Three.js WebGL is heavier than the effect needs.
 - [lev-os/agents](https://github.com/lev-os/agents)

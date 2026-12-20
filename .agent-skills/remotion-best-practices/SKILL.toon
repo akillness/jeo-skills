@@ -1,0 +1,15 @@
+N:remotion-best-practices
+D:Operate remotion-dev/skills (@remotion/skills v4.0.550, NOASSERTION / dual-tier Remotion License: free for individuals, nonprofits, evaluation, or companies with <=3 employees; Company License required for >3 employees) 
+G:remotion-best-practices creative-media video remotion react-video programmatic-video captions studio lambda rendering
+U[2]:
+  Operate remotion-dev/skills (@remotion/skills v4.0.550, NOASSERTION / dual-tier Remotion License: free for ind
+  License & Boundary: NOASSERTION — remotion-dev/skills has no root LICENSE file and maps to remotion-dev/remoti
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json — check Node/npm/npx/remotion/ffmpeg/git avai
+  2,Enforce deterministic React frame rendering: isolate useCurrentFrame() to small leaf components; derive all fr
+  3,Scaffold and preview cleanly: inspect hidden files (.git; .env) before npx create-video@latest; preserve user 
+  4,Structure captions and rich media with typed contracts: keep captions in @remotion/captions Caption[] JSON for
+  5,Render explicitly and safely: list IDs with npx remotion compositions and always pass the composition ID to np
+  6,Verify Remotion License eligibility and gate side effects: confirm whether the user qualifies for free-license
+R[1]:
+  Pinned upstream commit 5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a

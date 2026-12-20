@@ -234,3 +234,4 @@ Required qualities:
 - [references/asset-and-qa-checklist.md](references/asset-and-qa-checklist.md)
 - [references/handoff-boundaries.md](references/handoff-boundaries.md)
 - [references/remotion-route-outs.md](references/remotion-route-outs.md)
+- [references/gif-encoding-gifenc.md](references/gif-encoding-gifenc.md)

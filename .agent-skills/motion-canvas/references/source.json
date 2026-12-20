@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "skill": "motion-canvas",
+  "repository": "motion-canvas/motion-canvas",
+  "commit": "7b91435c301d530351dcf5ebb91dd139c002e405",
+  "pinned_at": "2026-12-20",
+  "license": "MIT",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "9895daa20be79849a312b5cb5b9ed36db2d1a6dfe9731b5e53a67b222abe9cd9",
+      "size": 5266,
+      "url": "https://github.com/motion-canvas/motion-canvas/blob/7b91435c301d530351dcf5ebb91dd139c002e405/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "b3f12201916c5d478263cd210cf17f3d0c007d03bd574e0b77cac6307953068e",
+      "size": 1070,
+      "url": "https://github.com/motion-canvas/motion-canvas/blob/7b91435c301d530351dcf5ebb91dd139c002e405/LICENSE"
+    },
+    {
+      "path": "package.json",
+      "sha256": "df32afdf6b799ee90d201f2b5812809d2cfbea68260f6f05d1669861977d370b",
+      "size": 2141,
+      "url": "https://github.com/motion-canvas/motion-canvas/blob/7b91435c301d530351dcf5ebb91dd139c002e405/package.json"
+    },
+    {
+      "path": "packages/core/package.json",
+      "sha256": "8ff2573a69e763571acc158226ffac070f426893a58902f79fbd1cdf874c03e3",
+      "size": 916,
+      "url": "https://github.com/motion-canvas/motion-canvas/blob/7b91435c301d530351dcf5ebb91dd139c002e405/packages/core/package.json"
+    },
+    {
+      "path": "packages/2d/package.json",
+      "sha256": "9b5988f5d7dab117302278030212ed887c348734964468e1a27b2f42070e4f88",
+      "size": 1350,
+      "url": "https://github.com/motion-canvas/motion-canvas/blob/7b91435c301d530351dcf5ebb91dd139c002e405/packages/2d/package.json"
+    },
+    {
+      "path": "packages/vite-plugin/package.json",
+      "sha256": "894468f8855b4e6e945eac889c73e9ae8ad93f4aca164ba4c57c217d740a5989",
+      "size": 842,
+      "url": "https://github.com/motion-canvas/motion-canvas/blob/7b91435c301d530351dcf5ebb91dd139c002e405/packages/vite-plugin/package.json"
+    },
+    {
+      "path": "packages/create/package.json",
+      "sha256": "c0e467fb3a9aaff9f98c1cae1dad71f64aebb46f986e9118558801ef1d6a490a",
+      "size": 791,
+      "url": "https://github.com/motion-canvas/motion-canvas/blob/7b91435c301d530351dcf5ebb91dd139c002e405/packages/create/package.json"
+    }
+  ],
+  "tools": [
+    {
+      "name": "node"
+    },
+    {
+      "name": "npm"
+    },
+    {
+      "name": "npx"
+    },
+    {
+      "name": "vite"
+    },
+    {
+      "name": "ffmpeg"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

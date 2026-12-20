@@ -158,3 +158,4 @@ git restore --staged <files> 2>/dev/null || true
 - Upstream source: https://github.com/MengTo/Skills/tree/main/agent-skills/codex/optimize-web-animations
 - [references/browser-profiling.md](references/browser-profiling.md) — reusable Codex Browser evaluator for offscreen/animation profiling
 - [agents/openai.yaml](agents/openai.yaml) — bundled agent configuration
+- [Web animation libraries cheatsheet](../motion-primitives/references/web-animation-libraries.md) — decision matrix, license table, and bundle/perf/reduced-motion comparison across CSS/WAAPI, Motion, Anime.js, Lottie-Web, TweenJS, Shifty, and Ola

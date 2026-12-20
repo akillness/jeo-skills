@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "skill": "remotion-best-practices",
+  "repository": "remotion-dev/skills",
+  "commit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
+  "pinned_at": "2026-12-20",
+  "license": "NOASSERTION",
+  "license_note": "No root LICENSE file in remotion-dev/skills; package.json points to remotion-dev/remotion/tree/main/packages/skills (@remotion/skills v4.0.550) governed by the dual-tier Remotion License (free for individuals, non-profits, evaluation, or for-profit companies with <=3 employees; commercial Company License required for >3 employees).",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "79ce0800bd953c9be734ad9e332471d6e8240fe539a840da07306f8d3d30f901",
+      "size": 3924,
+      "url": "https://github.com/remotion-dev/skills/blob/5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a/README.md"
+    },
+    {
+      "path": "package.json",
+      "sha256": "00c6bf70aab676eb66ed7344cdbc34e941df12aad3b4798ec7fad6bc4ece12bc",
+      "size": 611,
+      "url": "https://github.com/remotion-dev/skills/blob/5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a/package.json"
+    },
+    {
+      "path": "skills/remotion-best-practices/SKILL.md",
+      "sha256": "78467079025caa1d3255a66f1a85270f531108f75477df472672650db872c43d",
+      "size": 4791,
+      "url": "https://github.com/remotion-dev/skills/blob/5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a/skills/remotion-best-practices/SKILL.md"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-create/REFERENCE.md",
+      "sha256": "9a5d41227f7bb7a41d2f07821d68e544e132e1f1babc26d4ee71d3992ca91998",
+      "size": 3023,
+      "url": "https://github.com/remotion-dev/skills/blob/5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a/skills/remotion-best-practices/remotion-create/REFERENCE.md"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-markup/REFERENCE.md",
+      "sha256": "fb9618c56961f53915065d0e1684f56c47104e3436d995e739720d7681be8d3a",
+      "size": 13766,
+      "url": "https://github.com/remotion-dev/skills/blob/5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a/skills/remotion-best-practices/remotion-markup/REFERENCE.md"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-captions/REFERENCE.md",
+      "sha256": "7de23464c082d2a9c8b5b129b913f166c05ac991adb34f980fe1679377705431",
+      "size": 1153,
+      "url": "https://github.com/remotion-dev/skills/blob/5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a/skills/remotion-best-practices/remotion-captions/REFERENCE.md"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-license/REFERENCE.md",
+      "sha256": "b55a92ba2d8bf3197fe11629b0d21e183aaa0fba62a3e0ebfc45d6e578fda0e3",
+      "size": 5743,
+      "url": "https://github.com/remotion-dev/skills/blob/5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a/skills/remotion-best-practices/remotion-license/REFERENCE.md"
+    },
+    {
+      "path": "skills/remotion-render/SKILL.md",
+      "sha256": "b49eb3c4838f932b9227886a7f225ef0471c0196f5127faef858b3cc14c7c2f5",
+      "size": 3005,
+      "url": "https://github.com/remotion-dev/skills/blob/5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a/skills/remotion-render/SKILL.md"
+    },
+    {
+      "path": "skills/remotion-studio/SKILL.md",
+      "sha256": "307da7ddde39bd0baad8c9adb9eddcd474ee496705019fef206453b75ec70d64",
+      "size": 1541,
+      "url": "https://github.com/remotion-dev/skills/blob/5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a/skills/remotion-studio/SKILL.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "node"
+    },
+    {
+      "name": "npm"
+    },
+    {
+      "name": "npx"
+    },
+    {
+      "name": "remotion"
+    },
+    {
+      "name": "ffmpeg"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

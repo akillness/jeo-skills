@@ -1,0 +1,15 @@
+N:manim
+D:Operate ManimCommunity/manim (ManimCE v0.22.1, MIT), the Python animation engine for programmatic mathematical, algorithm, and CS explainer videos. Use when authoring Scene/MovingCameraScene/ThreeDScene classes, LaTeX Ma
+G:manim creative-media motion manimce math-animation latex explainer-video python cairo pango
+U[2]:
+  Operate ManimCommunity/manim (ManimCE v0.22.1, MIT), the Python animation engine for programmatic mathematical
+  License & Boundary: MIT (LICENSE 3Blue1Brown LLC and LICENSE.community Manim Community Developers); keep zero 
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json — check python3; manim; ffmpeg; latex; dvisvg
+  2,Confirm ManimCE vs 3b1b/manim (manimgl) compatibility: inspect imports (from manim import vs from manimlib imp
+  3,Iterate fast at low quality before rendering masters: draft and verify layout with manim -p -ql scene.py Scene
+  4,Author deterministic; readable scenes: pick Scene; MovingCameraScene; or ThreeDScene; use MathTex with raw str
+  5,Troubleshoot native and TeX dependencies cleanly: diagnose missing latex/dvisvgm (use Text()/MarkupText() when
+  6,Gate installs and heavy renders: obtain explicit user confirmation before pip/uv/brew/Docker installs; multi-g
+R[1]:
+  Pinned upstream commit 637c86fd63af247eee6adde55fb9280a8e2ac422

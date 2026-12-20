@@ -1,7 +1,7 @@
 {
   "version": "2.1.0",
   "generated": "2026-10-21",
-  "skill_count": 595,
+  "skill_count": 598,
   "taxonomy": {
     "web": {
       "subcategories": [
@@ -388,7 +388,10 @@
       "baku",
       "banana3-3d-poster",
       "awesome-muse-prompts",
-      "cpp-motion-guide"
+      "cpp-motion-guide",
+      "remotion-best-practices",
+      "manim",
+      "motion-canvas"
     ],
     "cli-tools": [
       "context7",
@@ -1044,7 +1047,8 @@
         "video-watermark-remover",
         "ai-youtube-shorts-generator",
         "machinas-ugc-studio",
-        "awesome-muse-prompts"
+        "awesome-muse-prompts",
+        "remotion-best-practices"
       ],
       "motion": [
         "video-motion-previs",
@@ -1052,7 +1056,9 @@
         "langcore-live2d-studio",
         "banana3-25d-parallax",
         "banana3-3d-poster",
-        "cpp-motion-guide"
+        "cpp-motion-guide",
+        "manim",
+        "motion-canvas"
       ],
       "audio": [
         "elevenlabs-tts",
@@ -1807,6 +1813,11 @@
       "lowb",
       "stardive",
       "rustyard"
+    ],
+    "programmatic-animation-video-operators": [
+      "remotion-best-practices",
+      "manim",
+      "motion-canvas"
     ]
   },
   "retired_skills": {
@@ -2002,7 +2013,10 @@
         "banana3-25d-parallax",
         "banana3-3d-poster",
         "awesome-muse-prompts",
-        "cpp-motion-guide"
+        "cpp-motion-guide",
+        "remotion-best-practices",
+        "manim",
+        "motion-canvas"
       ],
       "note": "video-production is the canonical programmable-video entry point; the former remotion-video-production alias was merged into it on 2026-09-19."
     },
@@ -2621,6 +2635,15 @@
         "rattle"
       ],
       "note": "Distinct formal-verification scopes: 100x-engineer provides general formally verified coding-agent methodology across Lean/TLA+/SMT tools, while rattle operates Anthropic's research-preview Rattle dependently-typed language, AnTT cubical proof assistant, and formal x86-64/Linux model."
+    },
+    "programmatic-animation-engines": {
+      "mode": "adjacent",
+      "members": [
+        "remotion-best-practices",
+        "manim",
+        "motion-canvas"
+      ],
+      "note": "Distinct code-first animation engines: remotion-best-practices authors React/HTML/footage video compositions and Lambda/CLI renders, manim renders Python LaTeX mathematical and CS animations, and motion-canvas authors TypeScript generator-based architecture diagrams and code-diff explainers."
     }
   },
   "model_policies": {
@@ -19771,6 +19794,60 @@
         "x86-model",
         "verified-compiler",
         "anthropic"
+      ]
+    },
+    {
+      "name": "remotion-best-practices",
+      "category": "creative-media",
+      "subcategory": "video",
+      "description": "Operate remotion-dev/skills (@remotion/skills v4.0.550, NOASSERTION / dual-tier Remotion License: free for individuals, nonprofits, evaluation, or companies with <=3 employees; Company License required for >3 employees) for general Remotion React video authoring: project scaffolding, deterministic useCurrentFrame/interpolate/spring compositions, timelines, Studio preview, @remotion/captions, CLI/still/OpenTimelineIO/Lambda rendering, and official best practices. Use when authoring or debugging Remotion React compositions, animations, captions, or render pipelines. Do not use for Ink Press / 2.5D shot-recipe promo cards (route to video-shotcraft), broad template/API/hybrid production briefs (route to video-production), Python LaTeX math animations (route to manim), or TypeScript generator diagram explainers (route to motion-canvas). Triggers on: remotion, remotion-best-practices, remotion-dev skills, react video composition, remotion studio, remotion render, remotion captions, remotion lambda.",
+      "interface": "cli",
+      "path": "remotion-best-practices/SKILL.md",
+      "tags": [
+        "remotion",
+        "remotion-best-practices",
+        "react-video",
+        "programmatic-video",
+        "captions",
+        "studio",
+        "lambda",
+        "rendering"
+      ]
+    },
+    {
+      "name": "manim",
+      "category": "creative-media",
+      "subcategory": "motion",
+      "description": "Operate ManimCommunity/manim (ManimCE v0.22.1, MIT), the Python animation engine for programmatic mathematical, algorithm, and CS explainer videos. Use when authoring Scene/MovingCameraScene/ThreeDScene classes, LaTeX MathTex equations, Transform/ReplacementTransform/TransformMatchingTex morphs, ValueTracker plus always_redraw updaters, audio-synced narration, CLI quality renders (-ql/-qm/-qh/-qk, -p, -s), or troubleshooting LaTeX, dvisvgm, FFmpeg, pycairo, and Pango/manimpango dependencies. Do not confuse ManimCE with 3b1b/manim (manimgl), and do not use for React/HTML/footage video pipelines (route to remotion-best-practices) or TypeScript generator diagram/code explainers (route to motion-canvas). Triggers on: manim, manimce, manim community, mathtex, valuetracker, 3blue1brown style animation, math explainer video, python animation scene.",
+      "interface": "cli",
+      "path": "manim/SKILL.md",
+      "tags": [
+        "manim",
+        "manimce",
+        "math-animation",
+        "latex",
+        "explainer-video",
+        "python",
+        "cairo",
+        "pango"
+      ]
+    },
+    {
+      "name": "motion-canvas",
+      "category": "creative-media",
+      "subcategory": "motion",
+      "description": "Operate motion-canvas/motion-canvas (@motion-canvas/core and @motion-canvas/2d v3.17.2, MIT), the TypeScript generator-based procedural 2D animation library and real-time Vite editor for technical explainer and architecture-diagram videos. Use when authoring makeScene2D scenes, reactive signals (createSignal), refs (createRef), generator flow combinators (all, sequence, chain, waitUntil), Code diff animations, voice-over synced timelines, Vite editor previews, or image-sequence and FFmpeg exports. Choose motion-canvas for TypeScript diagrams and code explainers; route Python LaTeX math animations to manim, and route React/HTML UI, video footage, captions, or Lambda rendering to remotion-best-practices. Triggers on: motion-canvas, motion canvas, makeScene2D, createSignal, motion-canvas 2d, typescript explainer video, code diff animation.",
+      "interface": "cli",
+      "path": "motion-canvas/SKILL.md",
+      "tags": [
+        "motion-canvas",
+        "typescript",
+        "generator-animation",
+        "diagram-explainer",
+        "code-diff",
+        "vite",
+        "signals",
+        "voiceover"
       ]
     }
   ],

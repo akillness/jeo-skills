@@ -1,0 +1,15 @@
+N:motion-canvas
+D:Operate motion-canvas/motion-canvas (@motion-canvas/core and @motion-canvas/2d v3.17.2, MIT), the TypeScript generator-based procedural 2D animation library and real-time Vite editor for technical explainer and architect
+G:motion-canvas creative-media motion typescript generator-animation diagram-explainer code-diff vite signals voiceover
+U[2]:
+  Operate motion-canvas/motion-canvas (@motion-canvas/core and @motion-canvas/2d v3.17.2, MIT), the TypeScript g
+  License & Boundary: MIT (copyright 2022 motion-canvas); keep zero upstream source or rendered media vendored i
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json — verify node; npm; npx; vite; ffmpeg; and gi
+  2,Configure project wiring cleanly: scaffold new projects with npm init @motion-canvas@latest (via @motion-canva
+  3,Author deterministic TypeScript generator scenes: wrap scenes in makeScene2D(function* (view) { ... }); bind n
+  4,Animate code diffs and sync voice-over markers: use <Code> nodes with diff/selection transitions for technical
+  5,Preview in Vite and export predictably: run the real-time Vite editor (npm start / npx vite) for timeline scru
+  6,Gate installs; long-running servers; and heavy renders: obtain explicit user confirmation before installing pa
+R[1]:
+  Pinned upstream commit 7b91435c301d530351dcf5ebb91dd139c002e405

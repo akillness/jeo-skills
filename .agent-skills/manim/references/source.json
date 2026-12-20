@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "skill": "manim",
+  "repository": "ManimCommunity/manim",
+  "commit": "637c86fd63af247eee6adde55fb9280a8e2ac422",
+  "pinned_at": "2026-12-20",
+  "license": "MIT",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "41cac8aeb33a726c1b0a70d10233ee06d9cd73c6df0bace8145637d75c5fc283",
+      "size": 8378,
+      "url": "https://github.com/ManimCommunity/manim/blob/637c86fd63af247eee6adde55fb9280a8e2ac422/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "c6a922fc1cfaed7ac0f87aa1dc77ebf5a3c8d1ccc5ab01da33153f0d013bf019",
+      "size": 1072,
+      "url": "https://github.com/ManimCommunity/manim/blob/637c86fd63af247eee6adde55fb9280a8e2ac422/LICENSE"
+    },
+    {
+      "path": "LICENSE.community",
+      "sha256": "78e87bb648bdf08c827dd398a11e29cbdf74c3203969d3738dba3eb09d5c2022",
+      "size": 1088,
+      "url": "https://github.com/ManimCommunity/manim/blob/637c86fd63af247eee6adde55fb9280a8e2ac422/LICENSE.community"
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "9f858f20a9aa53e20a634d8ad35e65589d8459390c8c7af4e1cc9840254c40fd",
+      "size": 4869,
+      "url": "https://github.com/ManimCommunity/manim/blob/637c86fd63af247eee6adde55fb9280a8e2ac422/pyproject.toml"
+    },
+    {
+      "path": "CITATION.cff",
+      "sha256": "8cc48ff88d72ecd89ccdf675d4df04ad70371bb8a6d4306ec140e34d47761d03",
+      "size": 480,
+      "url": "https://github.com/ManimCommunity/manim/blob/637c86fd63af247eee6adde55fb9280a8e2ac422/CITATION.cff"
+    },
+    {
+      "path": "example_scenes/basic.py",
+      "sha256": "7d249b0e3441f01a4866d1fc3ca56d278f97c92e2e4eaa89ab40591f22f1189f",
+      "size": 5357,
+      "url": "https://github.com/ManimCommunity/manim/blob/637c86fd63af247eee6adde55fb9280a8e2ac422/example_scenes/basic.py"
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    },
+    {
+      "name": "manim"
+    },
+    {
+      "name": "ffmpeg"
+    },
+    {
+      "name": "latex"
+    },
+    {
+      "name": "dvisvgm"
+    },
+    {
+      "name": "pkg-config"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

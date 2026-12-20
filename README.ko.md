@@ -371,7 +371,7 @@ node ~/.agents/jev/jev-harness.mjs \
 
 ## 📚 스킬 목록
 
-> `.agent-skills/skills.json`에서 생성 · 595개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
+> `.agent-skills/skills.json`에서 생성 · 598개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
 
 ### 🌐 웹 (82개)
 
@@ -600,9 +600,9 @@ node ~/.agents/jev/jev-harness.mjs \
 
 </details>
 
-### 🎬 크리에이티브 미디어 (63개)
+### 🎬 크리에이티브 미디어 (66개)
 
-하위 분류: `image` (14), `video` (25), `motion` (6), `audio` (3), `presentation` (1), `diagram` (3), `design` (9), `capture` (0), `storytelling` (2)
+하위 분류: `image` (14), `video` (26), `motion` (8), `audio` (3), `presentation` (1), `diagram` (3), `design` (9), `capture` (0), `storytelling` (2)
 
 <details>
 <summary>스킬 보기</summary>
@@ -672,6 +672,9 @@ node ~/.agents/jev/jev-harness.mjs \
 | `banana3-3d-poster` |
 | `awesome-muse-prompts` |
 | `cpp-motion-guide` |
+| `remotion-best-practices` |
+| `manim` |
+| `motion-canvas` |
 
 </details>
 
@@ -1127,6 +1130,12 @@ PYTHONDONTWRITEBYTECODE=1 python3 scripts/changelog.py check
 
 <!-- WHATS-NEW:START -->
 
+## 🆕 v2026-12-20 업데이트
+
+| 변경 사항 | 상세 내용 |
+|--------|---------|
+| **프로그래매틱 애니메이션·비디오 오퍼레이터 번들 (`programmatic-animation-video-operators`, 총 598개 스킬) + 레퍼런스 10종 보강** | 기존 `affectui`는 유지하고 로컬 비카탈로그 `~/.agents/skills/remotion` 충돌을 피하기 위해 `remotion-best-practices` 이름으로 소스 고정 오퍼레이터 스킬 3종을 추가했습니다: [`remotion-best-practices`](.agent-skills/remotion-best-practices/SKILL.md)(`creative-media` / `video`, [`remotion-dev/skills`](https://github.com/remotion-dev/skills) @ `5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a`, `NOASSERTION` / 이중 Remotion 라이선스), [`manim`](.agent-skills/manim/SKILL.md)(`creative-media` / `motion`, [`ManimCommunity/manim`](https://github.com/ManimCommunity/manim) @ `637c86fd63af247eee6adde55fb9280a8e2ac422`, `MIT`), [`motion-canvas`](.agent-skills/motion-canvas/SKILL.md)(`creative-media` / `motion`, [`motion-canvas/motion-canvas`](https://github.com/motion-canvas/motion-canvas) @ `7b91435c301d530351dcf5ebb91dd139c002e405`, `MIT`). `programmatic-animation-engines` 관계 그룹 신설 및 `video-production` 확장, `motion-primitives`(`motion`, `anime`, `lottie-web`, `TweenJS`, `shifty`, `ola`, `optimize-web-animations` 교차 링크)·`threejs-fundamentals`(`two.js`, `konva`, `lume`, `game-vfx` 교차 링크)·`video-production`(`gifenc`)에 MIT 라이브러리 10종 레퍼런스를 보강하고 `scripts/test_animation_skills_option_a.py`·문서·`SKILL.toon` 프로젝션을 동기화했습니다. |
+
 ## 🆕 v2026-12-19 업데이트
 
 | 변경 사항 | 상세 내용 |
@@ -1154,12 +1163,6 @@ PYTHONDONTWRITEBYTECODE=1 python3 scripts/changelog.py check
 |--------|---------|
 | **`chrome-devtools-mcp` `v1.16.0` 갱신 (총 582개 스킬)** | 기존 [`chrome-devtools-mcp`](.agent-skills/chrome-devtools-mcp/SKILL.md) 스킬을 `v0.21.0`(`faa6c871`)에서 [`ChromeDevTools/chrome-devtools-mcp`](https://github.com/ChromeDevTools/chrome-devtools-mcp) `v1.16.0`(`57eb74e3c917bbd9965a556230a962f35d92e49a`, `BSD-3-Clause` Chromium `devtools-frontend/for_agents/` 미러)으로 최신화했습니다. 공식 번들 디버깅 스킬 8종(`chrome-devtools`, `chrome-devtools-cli`, `a11y-debugging`, `cookie-debugging`, `debug-optimize-lcp`, `inspect-in-devtools`, `memory-leak-debugging`, `troubleshooting`), 멀티 클라이언트 플러그인, Android 디버깅(`docs/debugging-android.md`), `--slim` 모드, `CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS` / `CHROME_DEVTOOLS_MCP_NO_UPDATE_CHECKS` 환경변수 및 8개 파일 SHA-256 해시를 반영했습니다. |
 | **로컬 코딩·비디오 프리비즈 오퍼레이터 번들 (`local-coding-and-video-previs-operators`, 총 582개 스킬)** | 소스 코드 없는 Windows 설치 유도/탈옥 위장 저장소 6종(`solarlifesolarservices-web/topaz-video-ai-pipeline`, `mdkishere33/topaz-video-enhance-ai`, `mk456359k-ctrl/sora-ai-jailbreak`, `vishnuvardhan118/windsurf-ai-jailbreak`, `Shamshah123/invideo-ai-environment`, `totallynotame123-png/topaz-sharpen-ai-environment`)을 보안·정책 기준으로 제외하고 검증된 소스 고정 오퍼레이터 스킬 3종을 추가했습니다: [`awesome-free-fable`](.agent-skills/awesome-free-fable/SKILL.md)(`RitOnchain/awesome-free-fable`, `MIT AND CC-BY-4.0` — `Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF` + PLE/engram `llama.cpp` 로컬 코딩 서버 및 VS Code/OpenCode 연동), [`awesome-muse-prompts`](.agent-skills/awesome-muse-prompts/SKILL.md)(`museaigen/awesome-muse-prompts`, MIT — 9개 토픽·106건 Muse Video/Image 큐레이션 프롬프트 및 `data/prompts.json` 데이터셋), [`cpp-motion-guide`](.agent-skills/cpp-motion-guide/SKILL.md)(`cth9191/cpp-motion-guide`, MIT — macOS Metal·Windows Direct3D 11 기반 C++ 3D 카메라 무브·컷 1080p MP4 프리비즈 스타터 및 `WHITEOUT.md` 워크플로). 각 스킬은 `<=1536B` 정규 `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, 오프라인 `scripts/preflight.py`, 동기화 문서, 회귀 테스트 `scripts/test_local_coding_and_video_previs_operators.py`를 포함합니다. |
-
-## 🆕 v2026-12-13 업데이트
-
-| 변경 사항 | 상세 내용 |
-|--------|---------|
-| **트렌딩 AI 에이전트·3D 오퍼레이터 번들 (`trending-ai-agents-and-3d-operators`, 총 579개 스킬)** | 기존 [`all-uncensored-ai`](.agent-skills/all-uncensored-ai/SKILL.md)(`51bodila/all-uncensored-ai` @ `0d7c7959`, MIT)는 유지하고 `LightningTruss/Uncensored-AI-Generation`, `AbjurerGlide/canva-AI-2026-for-windows`, `51bodila/jailbreak-ai`는 보안·정책 기준으로 제외한 뒤, 소스 고정 오퍼레이터 스킬 6종을 추가했습니다: [`awesome-chatgpt-trading`](.agent-skills/awesome-chatgpt-trading/SKILL.md)(`51bodila/awesome-chatgpt-trading`, `MIT AND CC-BY-4.0` — 퀀트 학습·TradingAgents/Alpaca 페이퍼 트레이딩), [`ai-api-gateway-rankings`](.agent-skills/ai-api-gateway-rankings/SKILL.md)(`lmdk321321/AI-API-Gateway-Rankings`, `NOASSERTION` — 전 세계 AI API 릴레이 84개·6단계 가격 비교), [`baku`](.agent-skills/baku/SKILL.md)(`anomalyco/baku`, `GPL-3.0-or-later` 무벤더링 — 헤드리스 Blender 5.3 Psychoscript 데몬·`ba` CLI/MCP), [`worldaakit`](.agent-skills/worldaakit/SKILL.md)(`MassLab-SII/WorldAAKit`, Apache-2.0 — WorldAA T1–T4 / C1–C8 월드 모델 통합 평가 툴킷), [`banana3-3d-poster`](.agent-skills/banana3-3d-poster/SKILL.md)(`maobao-ai/banana3-3d-poster`, MIT — Nano Banana 3 RGBA 분할 + HyperFrames 60fps 3D 공간 타이포그래피 포스터), [`mirabase`](.agent-skills/mirabase/SKILL.md)(`mirabase/mirabase`, Apache-2.0 — 인간·AI 에이전트 공유 파일·메모리 Agentic Dropbox/MCP). 각 스킬은 `<=1536B` 정규 `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, 오프라인 `scripts/preflight.py`, 동기화 문서, 회귀 테스트 `scripts/test_trending_ai_agents_and_3d_operators.py`를 포함합니다. |
 
 > 📜 이전 기록: [`changelog/ko/`](changelog/ko/) (월별 파일, 최신순).
 

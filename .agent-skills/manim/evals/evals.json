@@ -1,0 +1,41 @@
+{
+  "skill_name": "manim",
+  "evals": [
+    {
+      "id": "manim-mathtex-valuetracker-draft",
+      "prompt": "Create a ManimCE scene animating a tangent line moving along y = x^2 with a live MathTex slope label and preview it fast.",
+      "expected_outcome": "Runs preflight first, builds a ManimCE Scene using ValueTracker + always_redraw + MathTex raw strings, and runs draft preview with manim -p -ql before final -qh/-qk renders.",
+      "assertions": [
+        "runs offline preflight scripts/preflight.py --json first",
+        "uses ManimCE APIs (from manim import *, ValueTracker, always_redraw, MathTex) and iterates with -ql or -s before -qh/-qk"
+      ]
+    },
+    {
+      "id": "manim-latex-cairo-pango-triage",
+      "prompt": "Manim fails with FileNotFoundError for dvisvgm and pycairo wheel build errors on macOS.",
+      "expected_outcome": "Diagnoses TeX Live + dvisvgm for MathTex (offering Text/MarkupText fallback), checks pkg-config/Cairo/Pango headers for pycairo/manimpango, and gates brew/TeX Live installs behind user approval.",
+      "assertions": [
+        "distinguishes LaTeX/dvisvgm failures from pycairo/manimpango native library failures",
+        "gates system package and TeX Live installation commands behind user confirmation"
+      ]
+    },
+    {
+      "id": "manim-ce-vs-3b1b-guard",
+      "prompt": "Fix this script that imports from manimlib import * and calls ShowCreation using Manim Community v0.22.1.",
+      "expected_outcome": "Explicitly flags the ManimCE vs 3b1b/manim (manimgl) incompatibility and migrates to ManimCE conventions (from manim import *, Create) instead of mixing APIs.",
+      "assertions": [
+        "explicitly differentiates ManimCommunity/manim from 3b1b/manim (manimgl)",
+        "avoids mixing manimlib/ShowCreation with ManimCE commands"
+      ]
+    },
+    {
+      "id": "manim-boundary-remotion-motion-canvas",
+      "prompt": "Build a captioned React SaaS demo video on Lambda and a TypeScript Vite diagram explainer synced to voiceover.",
+      "expected_outcome": "Routes React/caption/Lambda video to remotion-best-practices and TypeScript generator diagram explainers to motion-canvas.",
+      "assertions": [
+        "routes React/caption/Lambda video work to remotion-best-practices",
+        "routes TypeScript generator diagram explainers to motion-canvas"
+      ]
+    }
+  ]
+}
