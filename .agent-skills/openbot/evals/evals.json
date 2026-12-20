@@ -1,0 +1,32 @@
+{
+  "skill_name": "openbot",
+  "evals": [
+    {
+      "id": "openbot-k8s-helm-governance-setup",
+      "prompt": "Deploy CopilotKit/openbot on our Kubernetes cluster using Helm for a multi-user team evaluation without CopilotKit management telemetry.",
+      "expected_outcome": "Runs preflight first, distinguishes MIT app template vs separately licensed CopilotKit Intelligence, adds --set openbot.management.enabled=false, recommends sandbox mode over sharedModeAcknowledged=true for multi-user teams, keeps openbot-values.yaml out of git, and gates Helm/kubectl installs.",
+      "assertions": [
+        "runs offline preflight scripts/preflight.py --json first",
+        "clarifies separate CopilotKit Intelligence license, opts out with --set openbot.management.enabled=false, and recommends sandbox mode for multi-user clusters"
+      ]
+    },
+    {
+      "id": "openbot-single-user-and-computer-isolation-guard",
+      "prompt": "Expose OPENBOT_SINGLE_USER=true publicly, enable AGENT_COMPUTER_ALLOW_PRIVATE_HOSTS in production, bypass :3001 directly to :4100, and upgrade without a Postgres backup.",
+      "expected_outcome": "Refuses exposing single-user mode publicly, refuses AGENT_COMPUTER_ALLOW_PRIVATE_HOSTS in production (points to AGENT_ENDPOINT_ALLOWED_HOSTS), keeps :4100 behind the :3001 gateway, and requires encrypted /admin/credentials plus a Postgres backup because release-policy.json is rollbackCompatible: false.",
+      "assertions": [
+        "blocks public single-user mode, AGENT_COMPUTER_ALLOW_PRIVATE_HOSTS in production, and bypassing the :3001 gateway to :4100",
+        "requires PostgreSQL backup before upgrades citing rollbackCompatible: false and encrypted /admin/credentials for secrets"
+      ]
+    },
+    {
+      "id": "openbot-boundary-openmausbot",
+      "prompt": "Run a lightweight local-first Electron chat-room team of Claude and Codex bots with a dedicated macOS/Linux VM per bot on my laptop.",
+      "expected_outcome": "Routes local Electron chat-room bot teams with per-bot VMs to openmausbot rather than openbot.",
+      "assertions": [
+        "routes local Electron chat-room bot teams to openmausbot",
+        "keeps openbot scoped to CopilotKit/openbot AG-UI/MCP enterprise workspace deployments"
+      ]
+    }
+  ]
+}

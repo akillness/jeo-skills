@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "skill": "openbot",
+  "repository": "CopilotKit/openbot",
+  "commit": "396ae50995f82e5919a21285ab37a74cd205fdfe",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "818b676fa32bf018a74674e4b5c14c943360d75de1dfddeb42e4fc86e325c672",
+      "size": 58567,
+      "url": "https://github.com/CopilotKit/openbot/blob/396ae50995f82e5919a21285ab37a74cd205fdfe/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "6d35a6bb107ae508da34636387f6208e75a6938e797bc0d5bfa9489d2ca95bad",
+      "size": 1067,
+      "url": "https://github.com/CopilotKit/openbot/blob/396ae50995f82e5919a21285ab37a74cd205fdfe/LICENSE"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "1807a206e71e78f9a0ecfc334f50f1cb885c4aaa4281a4ba822b8b1d8eb6dbe4",
+      "size": 7576,
+      "url": "https://github.com/CopilotKit/openbot/blob/396ae50995f82e5919a21285ab37a74cd205fdfe/AGENTS.md"
+    },
+    {
+      "path": "package.json",
+      "sha256": "f2df82a0fc17ecceae71547c72fb552d22327195b7e7aa254ded36f904541a82",
+      "size": 2685,
+      "url": "https://github.com/CopilotKit/openbot/blob/396ae50995f82e5919a21285ab37a74cd205fdfe/package.json"
+    },
+    {
+      "path": "docker-compose.healthchecks.yml",
+      "sha256": "d164caebfa14264abd1fc27df22bb4772b2abc4e17f9f86287aa70bcf2715ef2",
+      "size": 2570,
+      "url": "https://github.com/CopilotKit/openbot/blob/396ae50995f82e5919a21285ab37a74cd205fdfe/docker-compose.healthchecks.yml"
+    },
+    {
+      "path": "release-policy.json",
+      "sha256": "6cb6fc3ae346bccc42baa36ba1e4758160ffd25d8d037060fccc66de10f93c0a",
+      "size": 2627,
+      "url": "https://github.com/CopilotKit/openbot/blob/396ae50995f82e5919a21285ab37a74cd205fdfe/release-policy.json"
+    }
+  ],
+  "tools": [
+    {
+      "name": "bun"
+    },
+    {
+      "name": "docker"
+    },
+    {
+      "name": "helm"
+    },
+    {
+      "name": "kubectl"
+    },
+    {
+      "name": "git"
+    },
+    {
+      "name": "curl"
+    }
+  ]
+}

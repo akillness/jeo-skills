@@ -1,7 +1,7 @@
 {
   "version": "2.1.0",
   "generated": "2026-10-21",
-  "skill_count": 598,
+  "skill_count": 599,
   "taxonomy": {
     "web": {
       "subcategories": [
@@ -566,7 +566,8 @@
       "openmausbot",
       "google-skills",
       "anydive",
-      "lowb"
+      "lowb",
+      "openbot"
     ],
     "engineering": [
       "audit-reference-originality",
@@ -1200,7 +1201,8 @@
         "gora",
         "sleepytoken",
         "awesome-chatgpt-trading",
-        "openmausbot"
+        "openmausbot",
+        "openbot"
       ],
       "agent-frameworks": [
         "microsoft-agent-framework",
@@ -2330,9 +2332,10 @@
         "agent-manager",
         "openexecutive",
         "ruflo",
-        "harness2"
+        "harness2",
+        "openbot"
       ],
-      "note": "Paperclip is the agent-company control plane; agent-manager is local tmux lifecycle management; openexecutive is a fixed virtual-executive application; ruflo is a repository-local swarm/hive-mind orchestration engine; harness2 owns agent-harness and agent-team design and refinement. These are adjacent surfaces, not aliases. Paperclip references were audited at paperclipai/paperclip 0f14d261233c545aa6a8a38ec253c498a5130fff (2026-09-27)."
+      "note": "Paperclip is the agent-company control plane; agent-manager is local tmux lifecycle management; openexecutive is a fixed virtual-executive application; ruflo is a repository-local swarm/hive-mind orchestration engine; harness2 owns agent-harness and agent-team design and refinement; openbot (CopilotKit/openbot, MIT app template with separately licensed CopilotKit Intelligence) is the self-hostable AG-UI/MCP enterprise AI coworker workspace. These are adjacent surfaces, not aliases. Paperclip references were audited at paperclipai/paperclip 0f14d261233c545aa6a8a38ec253c498a5130fff (2026-09-27)."
     },
     "jev-project-operators": {
       "mode": "related",
@@ -19848,6 +19851,24 @@
         "vite",
         "signals",
         "voiceover"
+      ]
+    },
+    {
+      "name": "openbot",
+      "category": "ai-agents",
+      "subcategory": "orchestration",
+      "description": "Operate CopilotKit/openbot (MIT application template; CopilotKit Intelligence separately licensed), the self-hostable enterprise AI coworker workspace built on CopilotKit, AG-UI, and MCP across desktop (Mac/Windows), web, mobile, Slack/Teams, Docker Compose, and Kubernetes Helm charts (openbot-bundle / openbot) with pluggable agent harnesses (Claude Agent SDK, LangGraph, Google ADK, CrewAI, Pydantic AI, Mastra, Agno, Strands), isolated Bot computers, approvals, and /api/v2 governance. Use when deploying OpenBot locally (scripts/start.sh, docker-compose.yml) or on Kubernetes, connecting AG-UI agents or MCP tools, or enforcing security/licensing boundaries. Do not use for local Electron chat-room bot teams with per-bot VMs (route to openmausbot), lightweight agent-company control planes (route to paperclip), or raw cross-vendor A2A protocol wiring (route to a2a-protocol). Triggers on: openbot, copilotkit openbot, ag-ui workspace, openbot-bundle helm, self-hosted ai coworker workspace.",
+      "interface": "hybrid",
+      "path": "openbot/SKILL.md",
+      "tags": [
+        "openbot",
+        "copilotkit",
+        "ag-ui",
+        "enterprise-agents",
+        "mcp",
+        "kubernetes",
+        "generative-ui",
+        "agent-governance"
       ]
     }
   ],

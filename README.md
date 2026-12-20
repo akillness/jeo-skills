@@ -366,7 +366,7 @@ node ~/.agents/jev/jev-harness.mjs --profile "${JEV_PROFILE:?Select the current 
 
 ## 📚 Skills List
 
-> Generated from `.agent-skills/skills.json` · 598 skills · expand a category to see its skills.
+> Generated from `.agent-skills/skills.json` · 599 skills · expand a category to see its skills.
 
 ### 🌐 Web (82)
 
@@ -746,9 +746,9 @@ Subcategories: `developer-cli` (14), `ai-cli` (26), `media-cli` (1), `automation
 
 </details>
 
-### 🤖 AI & Agents (110)
+### 🤖 AI & Agents (111)
 
-Subcategories: `orchestration` (34), `agent-frameworks` (28), `skill-authoring` (7), `evaluation` (10), `memory` (10), `planning-review` (13), `discovery` (6), `prompting` (2)
+Subcategories: `orchestration` (35), `agent-frameworks` (28), `skill-authoring` (7), `evaluation` (10), `memory` (10), `planning-review` (13), `discovery` (6), `prompting` (2)
 
 <details>
 <summary>Show AI &amp; Agents skills</summary>
@@ -865,6 +865,7 @@ Subcategories: `orchestration` (34), `agent-frameworks` (28), `skill-authoring` 
 | `google-skills` |
 | `anydive` |
 | `lowb` |
+| `openbot` |
 
 </details>
 
@@ -1126,6 +1127,7 @@ The manifest `.agent-skills/skills.json` is authoritative. Edit metadata there, 
 
 | Change | Details |
 |--------|---------|
+| **`openbot` enterprise AI coworker workspace operator (`599 skills total`)** | Adds source-pinned [`openbot`](.agent-skills/openbot/SKILL.md) (`ai-agents` / `orchestration`, [`CopilotKit/openbot`](https://github.com/CopilotKit/openbot) @ `396ae50995f82e5919a21285ab37a74cd205fdfe`, `v1.3.1`, `MIT` app template; CopilotKit Intelligence separately licensed) and extends `paperclip-agent-orchestration`, covering desktop/Docker Compose/Kubernetes Helm (`openbot-bundle` / `openbot`) deployment, AG-UI multi-framework agent harnesses, MCP tools, default management opt-out (`--set openbot.management.enabled=false`), loopback/sandbox isolation, encrypted credentials, and non-rollbackable PostgreSQL upgrades with 6 SHA-256 digests in `references/source.json`, `<=1536B` `SKILL.toon`, `references/upstream.md`, `evals/evals.json`, offline `scripts/preflight.py`, synchronized docs, and `scripts/test_openbot_skill.py`. |
 | **Programmatic animation & video operators (`programmatic-animation-video-operators`, `598 skills total`) + 10 animation/renderer references** | Adds 3 source-pinned operator skills while leaving existing `affectui` untouched and naming the Remotion skill `remotion-best-practices` to avoid colliding with local non-catalog `~/.agents/skills/remotion`: [`remotion-best-practices`](.agent-skills/remotion-best-practices/SKILL.md) (`creative-media` / `video`, [`remotion-dev/skills`](https://github.com/remotion-dev/skills) @ `5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a`, `NOASSERTION` / dual-tier Remotion License), [`manim`](.agent-skills/manim/SKILL.md) (`creative-media` / `motion`, [`ManimCommunity/manim`](https://github.com/ManimCommunity/manim) @ `637c86fd63af247eee6adde55fb9280a8e2ac422`, `MIT`), and [`motion-canvas`](.agent-skills/motion-canvas/SKILL.md) (`creative-media` / `motion`, [`motion-canvas/motion-canvas`](https://github.com/motion-canvas/motion-canvas) @ `7b91435c301d530351dcf5ebb91dd139c002e405`, `MIT`). Adds the `programmatic-animation-engines` relationship group, extends `video-production`, enriches references with 10 MIT libraries across `motion-primitives` (`motion`, `anime`, `lottie-web`, `TweenJS`, `shifty`, `ola`, cross-linked from `optimize-web-animations`), `threejs-fundamentals` (`two.js`, `konva`, `lume`, cross-linked from `game-vfx`), and `video-production` (`gifenc`), and adds `scripts/test_animation_skills_option_a.py` plus synchronized docs and `SKILL.toon` projections. |
 
 ## 🆕 What's New in v2026-12-19

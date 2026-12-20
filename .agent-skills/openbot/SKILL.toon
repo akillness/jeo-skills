@@ -1,0 +1,15 @@
+N:openbot
+D:Operate CopilotKit/openbot (MIT application template; CopilotKit Intelligence separately licensed), the self-hostable enterprise AI coworker workspace built on CopilotKit, AG-UI, and MCP across desktop (Mac/Windows), web
+G:openbot ai-agents orchestration copilotkit ag-ui enterprise-agents mcp kubernetes generative-ui agent-governance
+U[2]:
+  Operate CopilotKit/openbot (MIT application template; CopilotKit Intelligence separately licensed), the self-h
+  License & Boundary: MIT application template © CopilotKit, while CopilotKit Intelligence (durable threads, mem
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Clarify licensing and deployment scope before installing: OpenBot app source is MIT while CopilotKit Intellige
+  3,Enforce auth; computer isolation; and loopback boundaries: keep OPENBOT_SINGLE_USER=true / Helm singleUser: tr
+  4,Store secrets only via encrypted /admin/credentials or external vaults (1Password; HashiCorp Vault; AWS Secret
+  5,Follow source development and API contracts: use bash scripts/start.sh / scripts/stop.sh for the full Docker +
+  6,Gate repository clones; desktop DMG/EXE installs; Docker Compose launches; Helm/kubectl cluster deploys; OAuth
+R[1]:
+  Pinned upstream commit 396ae50995f82e5919a21285ab37a74cd205fdfe

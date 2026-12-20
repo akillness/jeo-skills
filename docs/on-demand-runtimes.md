@@ -2362,3 +2362,14 @@ python3 "$SKILLS_ROOT/motion-canvas/scripts/preflight.py" --json
 
 - Installing this bundle copies only `SKILL.md`, `SKILL.toon`, `references/*`, `evals/evals.json`, and the offline `scripts/preflight.py` checker — Node/Remotion Studio/bundled Chromium, Python/ManimCE/Cairo/Pango/LaTeX/`dvisvgm`, Vite/Motion Canvas, and FFmpeg remain on demand.
 - `remotion-best-practices` preserves any local non-catalog `~/.agents/skills/remotion` Stitch walkthrough skill; verify dual-tier Remotion License eligibility (`free-license` for individuals, nonprofits, evaluation, or `<= 3` employees; commercial Company License for `> 3` employees) and gate installs, license checkouts, persistent dev/Studio servers, TeX Live installs, high-resolution renders, and paid cloud `@remotion/lambda` jobs with explicit user confirmation.
+
+### OpenBot Enterprise AI Coworker Workspace Operator (On-Demand)
+
+The [`openbot`](../.agent-skills/openbot/SKILL.md) (`CopilotKit/openbot`, `MIT` app template; CopilotKit Intelligence separately licensed) skill packages operator workflows for CopilotKit's self-hostable AG-UI/MCP enterprise AI coworker workspace across desktop (macOS/Windows), source checkouts (Bun 1.4.5 + Docker Compose), and Kubernetes Helm charts (`openbot-bundle` / `openbot`):
+
+```bash
+python3 "$SKILLS_ROOT/openbot/scripts/preflight.py" --json
+```
+
+- Installing `openbot` copies only `SKILL.md`, `SKILL.toon`, `references/upstream.md`, `references/source.json`, `evals/evals.json`, and the offline `scripts/preflight.py` checker — desktop DMG/EXE installers, Docker Compose stacks, Helm charts, PostgreSQL, and CopilotKit Intelligence licenses remain on demand.
+- Clarify Intelligence licensing (free local, trial, or production) before setup; opt out of default Kubernetes management telemetry with `--set openbot.management.enabled=false` (plus `OPENBOT_BUG_REPORTS=off` / `OPENBOT_UPDATE_CHECK=off` on private installs); keep `OPENBOT_SINGLE_USER=true` and `agent-computer` (`:4100`) on loopback behind `:3001`; prefer `openbot.computers.mode=sandbox` over `sharedModeAcknowledged=true` for multi-user clusters; never enable `AGENT_COMPUTER_ALLOW_PRIVATE_HOSTS` in production; back up PostgreSQL before upgrades (`rollbackCompatible: false`); and gate clones, installs, deploys, credential edits, and live Bot approvals with explicit user confirmation.
