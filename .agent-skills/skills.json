@@ -1,7 +1,7 @@
 {
   "version": "2.1.0",
   "generated": "2026-10-21",
-  "skill_count": 599,
+  "skill_count": 600,
   "taxonomy": {
     "web": {
       "subcategories": [
@@ -210,7 +210,8 @@
       "threejs-cinematic-scenes",
       "playwright",
       "auto-ontology",
-      "a7s-builder"
+      "a7s-builder",
+      "ui-ux-pro-max"
     ],
     "infrastructure": [
       "deployment-automation",
@@ -791,7 +792,8 @@
         "better-design",
         "design-taste",
         "impeccable",
-        "solid-glass"
+        "solid-glass",
+        "ui-ux-pro-max"
       ],
       "api": [
         "api-design",
@@ -1958,7 +1960,8 @@
         "responsive-design",
         "web-accessibility",
         "design-taste-frontend",
-        "impeccable"
+        "impeccable",
+        "ui-ux-pro-max"
       ]
     },
     "react": {
@@ -19869,6 +19872,24 @@
         "kubernetes",
         "generative-ui",
         "agent-governance"
+      ]
+    },
+    {
+      "name": "ui-ux-pro-max",
+      "category": "web",
+      "subcategory": "design",
+      "description": "Operate nextlevelbuilder/ui-ux-pro-max-skill (MIT), the local CSV/BM25 UI/UX design-intelligence engine (80 searchable styles / 51 active, 194 product palettes and reasoning profiles, 74 font pairings, 141 UX guidelines, 105 icons, 20 GSAP presets, 25 chart types, 23 stacks) installed via ui-ux-pro-max-cli (uipro) and queried with Python 3 search.py (--design-system, --persist, --tokens dtcg/css, --preview, --variance/--motion/--density, --rtl, --stack). Use when generating persisted MASTER.md design systems, DTCG/CSS tokens, or multi-stack UI recommendations from the upstream BM25 database. Route 24 named design moves and 62-rule AI-slop detection to impeccable, cross-product token governance to design-system, MengTo visual/WebGL recipes to web-design, and walkable WebGL/Three.js 3D scene modeling to 3dviz-pro-max. Triggers on: ui-ux-pro-max, uipro, ui-ux-pro-max-cli, search.py --design-system, MASTER.md design system.",
+      "interface": "hybrid",
+      "path": "ui-ux-pro-max/SKILL.md",
+      "tags": [
+        "ui-ux-pro-max",
+        "uipro",
+        "design-intelligence",
+        "bm25-search",
+        "design-system",
+        "color-palettes",
+        "typography",
+        "multi-stack-ui"
       ]
     }
   ],

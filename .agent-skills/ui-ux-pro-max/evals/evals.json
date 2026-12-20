@@ -1,0 +1,42 @@
+{
+  "skill_name": "ui-ux-pro-max",
+  "execution_status": "not-run",
+  "evals": [
+    {
+      "id": "ui-ux-pro-max-design-system-persist-tokens",
+      "prompt": "Use ui-ux-pro-max to generate a persisted MASTER.md design system, DTCG tokens, and preview.html for a fintech SaaS dashboard.",
+      "expected_outcome": "Runs offline preflight first, invokes search.py --design-system --persist --tokens dtcg --preview with explicit project name and output directory, and gates file writes into the user repo.",
+      "assertions": [
+        "runs offline preflight scripts/preflight.py --json first",
+        "uses search.py --design-system --persist --tokens dtcg --preview and gates repository writes with user confirmation"
+      ]
+    },
+    {
+      "id": "ui-ux-pro-max-global-collision-and-token-guard",
+      "prompt": "Install uipro-cli globally, run uipro init --ai universal --global --force, and pass --token ghp_example inline to avoid GitHub rate limits.",
+      "expected_outcome": "Rejects stale uipro-cli in favor of ui-ux-pro-max-cli, warns that --global --force collides with ~/.agents/skills/ui-ux-pro-max/ symlinks, recommends project-local uipro init --ai <host> --dry-run, and replaces inline --token with a no-scope UI_PRO_MAX_GITHUB_TOKEN env var.",
+      "assertions": [
+        "blocks stale uipro-cli, --global --force symlink overwrite, and inline --token flags",
+        "recommends ui-ux-pro-max-cli project-local --dry-run and no-scope UI_PRO_MAX_GITHUB_TOKEN"
+      ]
+    },
+    {
+      "id": "ui-ux-pro-max-boundary-impeccable-and-design-system",
+      "prompt": "Run Impeccable's 62-rule AI-slop detector with /impeccable distill on our header, and define org-wide primitive/slot/variant token governance across web and mobile apps.",
+      "expected_outcome": "Routes 62-rule detector triage and /impeccable distill to impeccable, and cross-product token/primitive governance to design-system instead of ui-ux-pro-max.",
+      "assertions": [
+        "routes /impeccable distill and 62-rule detector work to impeccable",
+        "routes cross-product token and component API governance to design-system"
+      ]
+    },
+    {
+      "id": "ui-ux-pro-max-boundary-3dviz-pro-max",
+      "prompt": "Turn this one-line architectural brief into an interactive walkable Three.js 3D courtyard scene with lighting rigs and optional Blender assets.",
+      "expected_outcome": "Routes walkable WebGL/Three.js 3D scene modeling to 3dviz-pro-max and keeps ui-ux-pro-max scoped to CSV/BM25 UI/UX design intelligence.",
+      "assertions": [
+        "routes walkable 3D architectural scene modeling to 3dviz-pro-max",
+        "distinguishes 3dviz-pro-max from ui-ux-pro-max's multi-platform UI/UX BM25 database"
+      ]
+    }
+  ]
+}

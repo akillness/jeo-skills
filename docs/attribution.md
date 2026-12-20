@@ -407,3 +407,12 @@ These three source-pinned operator skills form the `programmatic-animation-video
 | `openbot` | [CopilotKit/openbot @ 396ae50](https://github.com/CopilotKit/openbot/tree/396ae50995f82e5919a21285ab37a74cd205fdfe) | MIT (app template); CopilotKit Intelligence separately licensed |
 
 The `openbot` skill is original source-pinned operator documentation for CopilotKit's self-hostable AG-UI/MCP enterprise AI coworker workspace (`v1.3.1`); it records audited commit/file SHA-256 digests in `.agent-skills/openbot/references/source.json` with zero upstream source code, container images, Helm charts, or secrets vendored.
+
+## UI/UX Pro Max design-intelligence operator & Karpathy reference
+
+| Component | Source | License |
+|-----------|--------|---------|
+| `ui-ux-pro-max` | [nextlevelbuilder/ui-ux-pro-max-skill @ 8509e35](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/8509e35047841af7ea840330e6b583047bdbb724) | MIT |
+| `ponytail/references/karpathy-4-principles.md` | [multica-ai/andrej-karpathy-skills @ 2c60614](https://github.com/multica-ai/andrej-karpathy-skills/tree/2c606141936f1eeef17fa3043a72095b4765b9c2) (canonical redirect of `forrestchang/andrej-karpathy-skills`) | NOASSERTION (no root `LICENSE` file; `plugin.json`/`SKILL.md` metadata declares `MIT`) |
+
+The `ui-ux-pro-max` skill is original source-pinned operator documentation for the open-source Basic `nextlevelbuilder/ui-ux-pro-max-skill` repository (`v2.15.0`, CLI `ui-ux-pro-max-cli@2.5.0`; separate paid Premium tier at `uupm.cc` excluded), with 8 audited file SHA-256 digests in `.agent-skills/ui-ux-pro-max/references/source.json` and zero upstream CSV datasets, Python scripts, or CLI binaries vendored. Karpathy's four coding principles are distilled strictly in original non-verbatim words under `.agent-skills/ponytail/references/karpathy-4-principles.md` rather than added as a duplicate catalog skill. `Understand Anything` was explicitly skipped because `graphify` and `codekb` already cover codebase knowledge-graph analysis.

@@ -1,0 +1,16 @@
+N:ui-ux-pro-max
+D:Operate nextlevelbuilder/ui-ux-pro-max-skill (MIT), the local CSV/BM25 UI/UX design-intelligence engine (80 searchable styles / 51 active, 194 product palettes and reasoning profiles, 74 font pairings, 141 UX guidelines,
+G:ui-ux-pro-max web design uipro design-intelligence bm25-search design-system color-palettes typography multi-stack-ui
+U[5]:
+  Generating a persisted MASTER.md (+ optional pages/<page>.md override) design system, DTCG or CSS token export
+  Querying stack-specific UI/UX guidance across web, mobile, and desktop frameworks (23 stacks), --domain rules,
+  Installing, auditing, or upgrading ui-ux-pro-max-cli (uipro) safely without overwriting jeo-skills symlinks
+  License & Boundary: MIT Basic open-source repository © 2024 Next Level Builder; the separate paid Premium tier
+  Catalog Routing: Route 24 named design moves, scored critique, and 62-rule AI-slop detection to impeccable; cr
+S[4]{n,action}:
+  1,Run offline preflight first: execute python3 scripts/preflight.py --json (add --repo /abs/nonsymlink/path to v
+  2,Use ui-ux-pro-max-cli (uipro) and avoid global symlink collisions: install the maintained package ui-ux-pro-ma
+  3,Query --design-system first; then refine by domain or stack: run python3 <upstream>/scripts/search.py "<produc
+  4,Keep GitHub credentials safe: if hitting GitHub API rate limits during uipro commands; export a no-scope PAT i
+R[1]:
+  Pinned upstream commit 8509e35047841af7ea840330e6b583047bdbb724

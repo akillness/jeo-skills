@@ -2373,3 +2373,14 @@ python3 "$SKILLS_ROOT/openbot/scripts/preflight.py" --json
 
 - Installing `openbot` copies only `SKILL.md`, `SKILL.toon`, `references/upstream.md`, `references/source.json`, `evals/evals.json`, and the offline `scripts/preflight.py` checker — desktop DMG/EXE installers, Docker Compose stacks, Helm charts, PostgreSQL, and CopilotKit Intelligence licenses remain on demand.
 - Clarify Intelligence licensing (free local, trial, or production) before setup; opt out of default Kubernetes management telemetry with `--set openbot.management.enabled=false` (plus `OPENBOT_BUG_REPORTS=off` / `OPENBOT_UPDATE_CHECK=off` on private installs); keep `OPENBOT_SINGLE_USER=true` and `agent-computer` (`:4100`) on loopback behind `:3001`; prefer `openbot.computers.mode=sandbox` over `sharedModeAcknowledged=true` for multi-user clusters; never enable `AGENT_COMPUTER_ALLOW_PRIVATE_HOSTS` in production; back up PostgreSQL before upgrades (`rollbackCompatible: false`); and gate clones, installs, deploys, credential edits, and live Bot approvals with explicit user confirmation.
+
+### UI/UX Pro Max Design-Intelligence Operator (On-Demand)
+
+The [`ui-ux-pro-max`](../.agent-skills/ui-ux-pro-max/SKILL.md) (`nextlevelbuilder/ui-ux-pro-max-skill`, `MIT`) skill packages operator workflows for the local CSV/BM25 UI/UX design-intelligence engine (`v2.15.0`, CLI `ui-ux-pro-max-cli@2.5.0` binary `uipro`, Python 3 stdlib `search.py` / `design_system.py`):
+
+```bash
+python3 "$SKILLS_ROOT/ui-ux-pro-max/scripts/preflight.py" --json
+```
+
+- Installing `ui-ux-pro-max` copies only `SKILL.md`, `SKILL.toon`, `references/upstream.md`, `references/source.json`, `evals/evals.json`, and the offline `scripts/preflight.py` checker — upstream CSV datasets, Python search scripts, Node/npm `ui-ux-pro-max-cli`, and the separate paid Premium tier (`uupm.cc`) remain on demand and unvendored.
+- Install only the maintained `ui-ux-pro-max-cli` package (not stale `uipro-cli`), prefer project-local `uipro init --ai <host> --dry-run` before writing so `--global` does not collide with `~/.agents/skills/ui-ux-pro-max/` symlinks, use a no-scope PAT in `UI_PRO_MAX_GITHUB_TOKEN` instead of inline `--token` flags, and gate npm global installs, `uipro init`/`update`/`uninstall`, `--force` overwrites, clones, and `--persist` file writes with explicit user confirmation.

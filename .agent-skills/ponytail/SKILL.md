@@ -149,6 +149,7 @@ safety checks 87/90 versus 86/90; a test where the logic needs one 98% versus
 
 - [references/commands.md](references/commands.md) — per-host install,
   command forms, settings and uninstall.
+- [references/karpathy-4-principles.md](references/karpathy-4-principles.md) — distilled Karpathy 4 coding principles (Think Before Coding, Simplicity First, Surgical Changes, Goal-Driven Execution) and precedence rules with `ponytail`, `superpowers`, and `agentic-skills`.
 - [scripts/install.sh](scripts/install.sh) — prints the install for detected
   hosts; `APPLY=1` runs one host's non-interactive CLI steps.
 - [LICENSE.upstream.txt](LICENSE.upstream.txt) — upstream MIT license.

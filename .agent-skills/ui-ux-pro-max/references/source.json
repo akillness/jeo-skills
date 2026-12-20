@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "skill": "ui-ux-pro-max",
+  "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+  "commit": "8509e35047841af7ea840330e6b583047bdbb724",
+  "pinned_at": "2026-12-20",
+  "license": "MIT",
+  "upstream_version": "2.15.0",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "3c089324f7219ccf8413b2d4d51a298fef7c0760a241b8990dbf83be0238e0d6",
+      "size": 46470,
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/8509e35047841af7ea840330e6b583047bdbb724/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014",
+      "size": 1075,
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/8509e35047841af7ea840330e6b583047bdbb724/LICENSE"
+    },
+    {
+      "path": "cli/package.json",
+      "sha256": "7fb5c0abf38f97cf0c286e0662d690a2436120ed337d01e38aa10d9648afb1f9",
+      "size": 2490,
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/8509e35047841af7ea840330e6b583047bdbb724/cli/package.json"
+    },
+    {
+      "path": ".claude-plugin/plugin.json",
+      "sha256": "14516699c6b790af969b607714fa91a9234d6a1c3e3d613e29f4d0f47d432be0",
+      "size": 827,
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/8509e35047841af7ea840330e6b583047bdbb724/.claude-plugin/plugin.json"
+    },
+    {
+      "path": ".claude/skills/ui-ux-pro-max/SKILL.md",
+      "sha256": "e395a1377174ffd6e2aa00a63e7e16df6afe6fcb32c2210bbac2b60117e4e0fd",
+      "size": 18653,
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/8509e35047841af7ea840330e6b583047bdbb724/.claude/skills/ui-ux-pro-max/SKILL.md"
+    },
+    {
+      "path": ".claude/skills/ui-ux-pro-max/data/catalog-summary.json",
+      "sha256": "d4ca4bdd69182bd45a55a4689ea85a5e64cec2db24de7b179c9463fb01717314",
+      "size": 2392,
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/8509e35047841af7ea840330e6b583047bdbb724/.claude/skills/ui-ux-pro-max/data/catalog-summary.json"
+    },
+    {
+      "path": ".claude/skills/ui-ux-pro-max/scripts/search.py",
+      "sha256": "68757b8dcf314333d771f6931746f01a7944699f2ee9c432168e9b9d1c2eecb8",
+      "size": 17178,
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/8509e35047841af7ea840330e6b583047bdbb724/.claude/skills/ui-ux-pro-max/scripts/search.py"
+    },
+    {
+      "path": ".claude/skills/ui-ux-pro-max/scripts/design_system.py",
+      "sha256": "3d6d176ce13b64ab3256a3b48f72fb14d7ed06ebe0123ef31e6c4b6986bde253",
+      "size": 96647,
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/8509e35047841af7ea840330e6b583047bdbb724/.claude/skills/ui-ux-pro-max/scripts/design_system.py"
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    },
+    {
+      "name": "node"
+    },
+    {
+      "name": "npm"
+    },
+    {
+      "name": "uipro"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}
