@@ -371,7 +371,7 @@ node ~/.agents/jev/jev-harness.mjs \
 
 ## 📚 스킬 목록
 
-> `.agent-skills/skills.json`에서 생성 · 603개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
+> `.agent-skills/skills.json`에서 생성 · 604개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
 
 ### 🌐 웹 (85개)
 
@@ -603,9 +603,9 @@ node ~/.agents/jev/jev-harness.mjs \
 
 </details>
 
-### 🎬 크리에이티브 미디어 (67개)
+### 🎬 크리에이티브 미디어 (68개)
 
-하위 분류: `image` (14), `video` (26), `motion` (9), `audio` (3), `presentation` (1), `diagram` (3), `design` (9), `capture` (0), `storytelling` (2)
+하위 분류: `image` (14), `video` (27), `motion` (9), `audio` (3), `presentation` (1), `diagram` (3), `design` (9), `capture` (0), `storytelling` (2)
 
 <details>
 <summary>스킬 보기</summary>
@@ -679,6 +679,7 @@ node ~/.agents/jev/jev-harness.mjs \
 | `manim` |
 | `motion-canvas` |
 | `theatre-js` |
+| `cinetic` |
 
 </details>
 
@@ -1135,6 +1136,12 @@ PYTHONDONTWRITEBYTECODE=1 python3 scripts/changelog.py check
 
 <!-- WHATS-NEW:START -->
 
+## 🆕 v2026-12-22 업데이트
+
+| 변경 사항 | 상세 내용 |
+|--------|---------|
+| **`cinetic` 오퍼레이터 스킬 추가 (총 604개 스킬)** | [`Leonxlnx/cinetic`](https://github.com/Leonxlnx/cinetic)(`3f7836b6b7b49f09c4b9768d8930b1ca8004164b`, `v3.0.0`, `MIT`)에 소스 고정된 [`cinetic`](.agent-skills/cinetic/SKILL.md)(`creative-media` / `video`)를 추가했습니다. Cinetic Studio v3(렌더러 무관 연출, 키네틱 타이포그래피, 컴포지팅 효과, 페이싱 리뷰, 로컬 믹스 비교)와 레거시 Cinetic 2 Remotion 키트(Remotion 이중 라이선스 및 외부 오디오 카탈로그 주의 포함)를 다루며 `cinetic-video-production` 관계 그룹, 7개 파일 SHA-256 해시(`references/source.json`), `<=1536B` `SKILL.toon`, `references/upstream.md`, `evals/evals.json`, 오프라인 `scripts/preflight.py`를 포함합니다. |
+
 ## 🆕 v2026-12-21 업데이트
 
 | 변경 사항 | 상세 내용 |
@@ -1161,14 +1168,6 @@ PYTHONDONTWRITEBYTECODE=1 python3 scripts/changelog.py check
 | 변경 사항 | 상세 내용 |
 |--------|---------|
 | **jeo 워크플로우 훅 실동작 검증·보강** | 실동작 평가 결과 프롬프트마다 도는 워크플로우가 사실상 비활성이었습니다: 로컬 루프백 백엔드가 꺼지면 Jev 프롬프트 훅이 오프라인 1단계 결과까지 버려 아무것도 출력하지 않았고, OpenSpace 게이트는 실제 한국어/혼합 프롬프트 25개 중 0개(로그 10,134건 중 1.6%)에만 반응했으며, 모든 Claude 설정 홈에 rtk PreToolUse 훅이 없었는데도 `setup-workspace.py --verify`는 통과했습니다. 이제 [`jev/jev-harness.mjs`](jev/jev-harness.mjs)는 local-only 경로에서 오프라인 lexical 후보를 유지(`selection.degraded`, `JEV_DEGRADED_MIN_SCORE`=0.72 이상이면서 프롬프트가 이름을 언급한 최대 2개, 호스팅 폴백 없음)하고 `route-skills --local-only`를 제공하며, [`jev/jev-plugin.mjs`](jev/jev-plugin.mjs)는 이를 advisory로 표기하고 SKILL 본문 주입·캐시를 하지 않습니다. [`route_prompt.py`](.agent-skills/openspace/scripts/route_prompt.py)는 BM25 상위 10위 밖이라도 명시적으로 호출된 스킬(`use X`, `$X`, `X skill`, `X로`, 다단어 이름)을 검사하고, [`scripts/setup-workspace.py`](scripts/setup-workspace.py)는 `~/.claude`·모든 Orca 프로필 홈·`CLAUDE_CONFIG_DIR`에 rtk 훅을 등록(`--global-only` 포함, 스테이징 `--home`은 passwd 홈 기준으로 판단해 상속된 `CLAUDE_CONFIG_DIR`/`ORCA_USER_DATA_PATH`를 따라가지 않음)하며 `rtk init`이 훅 없이 0으로 끝나면 실패 처리하고, `--verify`에 `runtime` 섹션(Claude 홈별 훅, 훅의 실제 route 체인이 쓰는 `local` 백엔드 점검, `--strict`, 선택적 `--probe`)을 추가했습니다. 워크플로우 규칙은 빈 `$JEV_PROFILE` 대신 프로필 해석 순서를 안내하고, [`scripts/setup-host-context.py`](scripts/setup-host-context.py)는 CLAUDE.md `@` import를 따라가며 샌드박스 `--home`에서 상속된 `CLAUDE_CONFIG_DIR`를 무시합니다. [`jev/jev-setup.sh`](jev/jev-setup.sh)는 리소스 가드가 disable한 launchd 에이전트를 재활성화합니다. |
-
-## 🆕 v2026-12-17 업데이트
-
-| 변경 사항 | 상세 내용 |
-|--------|---------|
-| **Jev `gemini-decision` 드라이버 추가 (TypeSafe AI API 유지)** | 기존 TypeSafe AI API(`api` 및 `systemone/typesafe`)를 그대로 유지하면서 [`jev/jev-harness.mjs`](jev/jev-harness.mjs)·[`jev/jev-plugin.mjs`](jev/jev-plugin.mjs)(`--backend systemone --driver gemini-decision --key-env GEMINI_API_KEY`)·[`jev/jev-setup.sh`](jev/jev-setup.sh)에 Google Gemini Decisions API 드라이버(`JEV_SYSTEMONE_DRIVER=gemini-decision`, 기본 `https://generativelanguage.googleapis.com/v1beta/decisions`, 기본 모델 `gemini-decision-2`, `x-goog-api-key`, `choiceCap=255`, `maxStateChars=400000`, 배치 `choice`/`noul`, `validated` 인증 티어 지원)를 추가하고 [`jev/gemini-decision.test.mjs`](jev/gemini-decision.test.mjs) 및 [`jev/plugin.test.mjs`](jev/plugin.test.mjs) 회귀 테스트를 반영했습니다. |
-| **에이전틱 워커 Top-10 오퍼레이터 번들 (`agentic-workers-top10-operators`, 총 589개 스킬)** | 주간 AI Top-10 중 이미 카탈로그에 등록된 3종([`official-agent-skills`](.agent-skills/official-agent-skills/SKILL.md) `anthropics/skills`, [`setup-matt-pocock-skills`](.agent-skills/setup-matt-pocock-skills/SKILL.md) `mattpocock/skills`, [`donchitos-game-studios`](.agent-skills/donchitos-game-studios/SKILL.md) `Donchitos/Claude-Code-Game-Studios`)은 중복 없이 유지하고, 미등록 7종을 소스 고정 오퍼레이터 스킬로 추가했습니다: [`auto-ontology`](.agent-skills/auto-ontology/SKILL.md)(`NVIDIA/auto-ontology`, Apache-2.0 — 기업 데이터 시맨틱 그래프·Apache Ossie Text-to-SQL 온톨로지 MCP/CLI/API), [`agent-desktop`](.agent-skills/agent-desktop/SKILL.md)(`vercel-labs/agent-desktop`, Apache-2.0 — OS 접근성 트리 기반 데스크톱 컴퓨터 유즈 CLI·C 라이브러리), [`openmausbot`](.agent-skills/openmausbot/SKILL.md)(`milind-soni/OpenMausBot`, Apache-2.0 — 로컬 우선 Electron 채팅방 AI 봇 팀·VM 워크스페이스), [`agent-browser`](.agent-skills/agent-browser/SKILL.md)(`vercel-labs/agent-browser`, Apache-2.0 — Rust 네이티브 ref 기반 브라우저 자동화 CLI·CDP 데몬), [`security-audit-skill`](.agent-skills/security-audit-skill/SKILL.md)(`cloudflare/security-audit-skill`, MIT — 독립 검증 6단계 보안 감사·위협 모델링 스킬), [`google-skills`](.agent-skills/google-skills/SKILL.md)(`google/skills`, Apache-2.0 — 공식 Google·Google Cloud Agent Skills 레지스트리), [`herdr`](.agent-skills/herdr/SKILL.md)(`herdrdev/herdr`, Apache-2.0 — 무-Electron Rust 멀티 에이전트 터미널 런타임·로컬/SSH 세션). 각 스킬은 `<=1536B` 정규 `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, 오프라인 `scripts/preflight.py`, 동기화 문서, 회귀 테스트 `scripts/test_agentic_workers_top10_operators.py`를 포함합니다. |
-| **`llmfit` `v1.1.26` 갱신 (총 582개 스킬)** | 기존 [`llmfit`](.agent-skills/llmfit/SKILL.md) 스킬을 `v1.1.0`(`4b9fdd9c`)에서 [`AlexsJones/llmfit`](https://github.com/AlexsJones/llmfit) `v1.1.26`(`acf199869fa85d409fdb2fdc10a8edbd1a5cf922`, MIT)으로 최신화했습니다. 멀티노드 GPU 클러스터 배치 계획(`llmfit cluster init --kubernetes` / `--ray-url` / `cluster.toml`, `cluster plan`, `cluster place`, GPU 단위 TP/PP 배치 및 Ray 토큰·평문 HTTP 안전 경계), 로컬 우선 커뮤니티 벤치마크 실측(`✓` vs 수식 추정 분리), `llmfit-web`/`llmfit-desktop`/`llmfit-python`/`skills/llmfit-advisor` 구성을 반영하고 기존 오프라인 `scripts/preflight.py` 계약을 유지했습니다. |
 
 > 📜 이전 기록: [`changelog/ko/`](changelog/ko/) (월별 파일, 최신순).
 

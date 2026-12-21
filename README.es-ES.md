@@ -369,7 +369,7 @@ Consulta la [guía de instalación](setup-all-skills-prompt.md#jev-control-plane
 
 ## 📚 Lista de Habilidades
 
-> Generado desde `.agent-skills/skills.json` · 603 habilidades · despliega una categoría para ver sus habilidades.
+> Generado desde `.agent-skills/skills.json` · 604 habilidades · despliega una categoría para ver sus habilidades.
 
 ### 🌐 Web (85)
 
@@ -601,9 +601,9 @@ Subcategorías: `client` (13), `web` (7), `server` (1), `design-ui` (8), `audio`
 
 </details>
 
-### 🎬 Medios Creativos (67)
+### 🎬 Medios Creativos (68)
 
-Subcategorías: `image` (14), `video` (26), `motion` (9), `audio` (3), `presentation` (1), `diagram` (3), `design` (9), `capture` (0), `storytelling` (2)
+Subcategorías: `image` (14), `video` (27), `motion` (9), `audio` (3), `presentation` (1), `diagram` (3), `design` (9), `capture` (0), `storytelling` (2)
 
 <details>
 <summary>Ver habilidades</summary>
@@ -677,6 +677,7 @@ Subcategorías: `image` (14), `video` (26), `motion` (9), `audio` (3), `presenta
 | `manim` |
 | `motion-canvas` |
 | `theatre-js` |
+| `cinetic` |
 
 </details>
 

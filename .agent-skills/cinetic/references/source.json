@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "skill": "cinetic",
+  "repository": "Leonxlnx/cinetic",
+  "commit": "3f7836b6b7b49f09c4b9768d8930b1ca8004164b",
+  "pinned_at": "2026-12-22",
+  "license": "MIT",
+  "license_notes": {
+    "repository": "MIT (Copyright (c) 2026 Leonxlnx)",
+    "third_party_audio": "Sound/music catalogs link to external recordings under their own licenses; no recordings or brand assets are bundled.",
+    "remotion_engine_cinetic_2": "Legacy Cinetic 2 kit uses Remotion, which is free for individuals and companies up to 3 people; larger companies need a Remotion Company License (https://www.remotion.dev/license)."
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "f067f6b251a3cc5523e062d4e55060eaa267738ef10bbb3989a3da62480ee7a2",
+      "size": 6921,
+      "url": "https://github.com/Leonxlnx/cinetic/blob/3f7836b6b7b49f09c4b9768d8930b1ca8004164b/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "4575a543ab88dad12ccea7d97e563d0bce5b448b06072e65d3264497dad326df",
+      "size": 1065,
+      "url": "https://github.com/Leonxlnx/cinetic/blob/3f7836b6b7b49f09c4b9768d8930b1ca8004164b/LICENSE"
+    },
+    {
+      "path": "plugin.json",
+      "sha256": "66dee07bcecb790224dbe858613d0c47cd99339f368d5f0ecf7dfebe25137227",
+      "size": 1798,
+      "url": "https://github.com/Leonxlnx/cinetic/blob/3f7836b6b7b49f09c4b9768d8930b1ca8004164b/plugin.json"
+    },
+    {
+      "path": "docs/setup.md",
+      "sha256": "1c7d790ef6e8c5603edfba8126885f68fbbf093a7ba79296c3c5101cb2c0c016",
+      "size": 3222,
+      "url": "https://github.com/Leonxlnx/cinetic/blob/3f7836b6b7b49f09c4b9768d8930b1ca8004164b/docs/setup.md"
+    },
+    {
+      "path": "docs/studio.md",
+      "sha256": "17573fbdd92de141e59a7f9f5dbee538a1eb23ef42accf4dbb81605fb99f6505",
+      "size": 12601,
+      "url": "https://github.com/Leonxlnx/cinetic/blob/3f7836b6b7b49f09c4b9768d8930b1ca8004164b/docs/studio.md"
+    },
+    {
+      "path": "skills/cinetic-studio/SKILL.md",
+      "sha256": "193d51a99b7a6280a4ce6695721899c8d95f281d51abad68ebaa4fbb5a311868",
+      "size": 15238,
+      "url": "https://github.com/Leonxlnx/cinetic/blob/3f7836b6b7b49f09c4b9768d8930b1ca8004164b/skills/cinetic-studio/SKILL.md"
+    },
+    {
+      "path": "skills/cinetic/SKILL.md",
+      "sha256": "1c0206349ccf9e864e56e60fd38c8d045fbbb68b40da1a042ad80efbb961df0e",
+      "size": 23476,
+      "url": "https://github.com/Leonxlnx/cinetic/blob/3f7836b6b7b49f09c4b9768d8930b1ca8004164b/skills/cinetic/SKILL.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    },
+    {
+      "name": "ffmpeg"
+    },
+    {
+      "name": "ffprobe"
+    },
+    {
+      "name": "node"
+    },
+    {
+      "name": "npx"
+    },
+    {
+      "name": "git"
+    }
+  ],
+  "python_modules": [
+    "numpy",
+    "scipy",
+    "skia",
+    "uharfbuzz",
+    "cv2"
+  ],
+  "project_deps": [
+    "remotion",
+    "@remotion/cli",
+    "react"
+  ]
+}

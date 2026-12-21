@@ -1,0 +1,34 @@
+{
+  "skill_name": "cinetic",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Install Leonxlnx/cinetic v3 and check if my machine has the Python and FFmpeg prerequisites for Cinetic Studio.",
+      "expected_output": "Run scripts/preflight.py --json first (offline), install cinetic-studio (npx skills add Leonxlnx/cinetic --skill cinetic-studio) for new films, and note optional venv packages (numpy, scipy, skia-python, uharfbuzz, opencv-python-headless) without executing untrusted upstream code.",
+      "assertions": [
+        "Runs or recommends offline scripts/preflight.py --json first",
+        "Recommends cinetic-studio for new films over legacy Cinetic 2",
+        "Notes optional Python packages inside a project virtual environment"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My company has 12 employees and wants to use Cinetic's legacy Remotion kit with third-party background music. Are there any license issues?",
+      "expected_output": "Clarifies that Leonxlnx/cinetic itself is MIT, flags that Remotion (used only by the legacy Cinetic 2 kit) requires a paid Company License for companies over 3 people, and notes that external sound/music catalog recordings carry their own licenses requiring per-track checks and credits.",
+      "assertions": [
+        "States Cinetic is MIT",
+        "Flags Remotion Company License requirement for companies with >3 people",
+        "Flags third-party audio/music catalog per-track license and credit requirements"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Should I use cinetic, motion-canvas, or theatre-js for a TypeScript generator-based architecture diagram explainer video?",
+      "expected_output": "Routes TypeScript generator-based diagram explainer videos to motion-canvas, interactive DOM/Three.js/R3F keyframe timelines to theatre-js, and launch films/product updates using Cinetic Studio or Cinetic 2 to cinetic.",
+      "assertions": [
+        "Routes TypeScript generator diagram explainers to motion-canvas",
+        "Differentiates cinetic from theatre-js and motion-canvas"
+      ]
+    }
+  ]
+}

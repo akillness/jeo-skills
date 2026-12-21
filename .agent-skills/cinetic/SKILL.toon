@@ -1,0 +1,18 @@
+N:cinetic
+D:Operate Leonxlnx/cinetic (v3.0.0, MIT), the launch-film, product-update, and visual explainer motion-design suite for coding agents. Covers Cinetic Studio v3 (renderer-agnostic directing, kinetic lettering, compositing e
+G:cinetic creative-media video cinetic-studio launch-film motion-design remotion video-production ffmpeg kinetic-typography
+U[5]:
+  Install, verify prerequisites for, or operate Leonxlnx/cinetic to produce launch films, product updates, featu
+  Choose between Cinetic Studio v3 (cinetic-studio, default for new films) and the Cinetic 2 Remotion kit (cinet
+  License & Asset Caveats
+  The skill suite itself is MIT
+  Third-party audio & assets: Cinetic's sound/music catalogs link to external recordings under their own license
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json (checks Python; ffmpeg; ffprobe; node; npx; g
+  2,Choose the right upstream surface
+  3,New films (default): install cinetic-studio (npx skills add Leonxlnx/cinetic --skill cinetic-studio); or add t
+  4,Existing Remotion projects: install the legacy cinetic skill (npx skills add Leonxlnx/cinetic --skill cinetic)
+  5,Prepare local rendering tools inside a project environment (never pollute global Python)
+  6,Studio v3 direction guides work with any renderer. The bundled local tools require Python 3.10+ and FFmpeg wit
+R[1]:
+  Pinned upstream commit 3f7836b6b7b49f09c4b9768d8930b1ca8004164b

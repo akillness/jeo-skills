@@ -1,7 +1,7 @@
 {
   "version": "2.1.0",
   "generated": "2026-10-21",
-  "skill_count": 603,
+  "skill_count": 604,
   "taxonomy": {
     "web": {
       "subcategories": [
@@ -395,7 +395,8 @@
       "remotion-best-practices",
       "manim",
       "motion-canvas",
-      "theatre-js"
+      "theatre-js",
+      "cinetic"
     ],
     "cli-tools": [
       "context7",
@@ -1056,7 +1057,8 @@
         "ai-youtube-shorts-generator",
         "machinas-ugc-studio",
         "awesome-muse-prompts",
-        "remotion-best-practices"
+        "remotion-best-practices",
+        "cinetic"
       ],
       "motion": [
         "video-motion-previs",
@@ -2679,6 +2681,18 @@
         "motion-primitives"
       ],
       "note": "Distinct web motion layers: theatre-js authors keyframed timelines (@theatre/core Apache-2.0, @theatre/studio AGPL-3.0-only), react-three-fiber renders declarative React 3D scenes, and motion-primitives covers React UI spring transitions."
+    },
+    "cinetic-video-production": {
+      "mode": "adjacent",
+      "members": [
+        "cinetic",
+        "remotion-best-practices",
+        "motion-canvas",
+        "theatre-js",
+        "video-shotcraft",
+        "openmontage"
+      ],
+      "note": "cinetic operates Leonxlnx/cinetic v3 (Cinetic Studio) and legacy Cinetic 2 Remotion kit for launch films, product updates, and explainers; differentiate from remotion-best-practices (general Remotion React API), motion-canvas (TypeScript generator diagrams), theatre-js (web keyframe timeline editor), video-shotcraft (Ink Press 2.5D promo recipe cards), and openmontage (YAML/Backlot multi-stage video pipelines)."
     }
   },
   "model_policies": {
@@ -19972,6 +19986,24 @@
         "three.js",
         "r3f",
         "dom-animation"
+      ]
+    },
+    {
+      "name": "cinetic",
+      "category": "creative-media",
+      "subcategory": "video",
+      "description": "Operate Leonxlnx/cinetic (v3.0.0, MIT), the launch-film, product-update, and visual explainer motion-design suite for coding agents. Covers Cinetic Studio v3 (renderer-agnostic directing, kinetic lettering, compositing effects, pace review, and local mix comparison using Python 3.10+ and FFmpeg/ffprobe with optional numpy, scipy, skia-python, uharfbuzz, opencv-python-headless) and the legacy Cinetic 2 Remotion kit (Node 22+, FFmpeg 6+, Remotion dual-tier license). Differentiate from remotion-best-practices (general Remotion React API), motion-canvas (TypeScript generator explainers), theatre-js (web keyframe timeline editor), and video-shotcraft (Ink Press 2.5D shot cards). Triggers on: cinetic, cinetic-studio, cinetic v3, Leonxlnx/cinetic, launch film, product update video.",
+      "interface": "cli",
+      "path": "cinetic/SKILL.md",
+      "tags": [
+        "cinetic",
+        "cinetic-studio",
+        "launch-film",
+        "motion-design",
+        "remotion",
+        "video-production",
+        "ffmpeg",
+        "kinetic-typography"
       ]
     }
   ],

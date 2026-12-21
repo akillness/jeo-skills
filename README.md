@@ -366,7 +366,7 @@ node ~/.agents/jev/jev-harness.mjs --profile "${JEV_PROFILE:?Select the current 
 
 ## 📚 Skills List
 
-> Generated from `.agent-skills/skills.json` · 603 skills · expand a category to see its skills.
+> Generated from `.agent-skills/skills.json` · 604 skills · expand a category to see its skills.
 
 ### 🌐 Web (85)
 
@@ -598,9 +598,9 @@ Subcategories: `client` (13), `web` (7), `server` (1), `design-ui` (8), `audio` 
 
 </details>
 
-### 🎬 Creative Media (67)
+### 🎬 Creative Media (68)
 
-Subcategories: `image` (14), `video` (26), `motion` (9), `audio` (3), `presentation` (1), `diagram` (3), `design` (9), `capture` (0), `storytelling` (2)
+Subcategories: `image` (14), `video` (27), `motion` (9), `audio` (3), `presentation` (1), `diagram` (3), `design` (9), `capture` (0), `storytelling` (2)
 
 <details>
 <summary>Show Creative Media skills</summary>
@@ -674,6 +674,7 @@ Subcategories: `image` (14), `video` (26), `motion` (9), `audio` (3), `presentat
 | `manim` |
 | `motion-canvas` |
 | `theatre-js` |
+| `cinetic` |
 
 </details>
 
@@ -1127,6 +1128,12 @@ The manifest `.agent-skills/skills.json` is authoritative. Edit metadata there, 
 
 <!-- WHATS-NEW:START -->
 
+## 🆕 What's New in v2026-12-22
+
+| Change | Details |
+|--------|---------|
+| **`cinetic` operator skill (`604 skills total`)** | Adds source-pinned [`cinetic`](.agent-skills/cinetic/SKILL.md) (`creative-media` / `video`, [`Leonxlnx/cinetic`](https://github.com/Leonxlnx/cinetic) @ `3f7836b6b7b49f09c4b9768d8930b1ca8004164b`, `v3.0.0`, `MIT`), covering Cinetic Studio v3 (renderer-agnostic directing, kinetic lettering, compositing effects, pace review, local mix comparison) and the legacy Cinetic 2 Remotion kit (with Remotion dual-tier license and third-party audio/catalog caveats). Adds the `cinetic-video-production` relationship group, 7 SHA-256 digests in `references/source.json`, `<=1536B` `SKILL.toon`, `references/upstream.md`, `evals/evals.json`, and offline `scripts/preflight.py`. |
+
 ## 🆕 What's New in v2026-12-21
 
 | Change | Details |
@@ -1153,14 +1160,6 @@ The manifest `.agent-skills/skills.json` is authoritative. Edit metadata there, 
 | Change | Details |
 |--------|---------|
 | **jeo workflow hooks verified at runtime, not just on paper** | Live evaluation found the per-prompt workflow mostly inert: the Jev prompt hook went silent whenever the loopback backend was stopped (it discarded the offline Stage-1 shortlist), OpenSpace's gate suggested a skill for 0/25 real Korean/mixed prompts (1.6% of 10,134 logged events), the rtk PreToolUse hook was missing from every Claude config home, and `setup-workspace.py --verify` still passed. Now [`jev/jev-harness.mjs`](jev/jev-harness.mjs) keeps the offline lexical picks on local-only routes (`selection.degraded`, ≤2 picks above `JEV_DEGRADED_MIN_SCORE`=0.72 that the prompt names, never a hosted fallback) and exposes `route-skills --local-only`; [`jev/jev-plugin.mjs`](jev/jev-plugin.mjs) labels them advisory, injects no SKILL body and never caches them; [`route_prompt.py`](.agent-skills/openspace/scripts/route_prompt.py) still checks explicitly invoked skills ranked past the BM25 top 10 (`use X`, `$X`, `X skill`, `X로`; multi-word names); [`scripts/setup-workspace.py`](scripts/setup-workspace.py) registers rtk in `~/.claude`, every Orca profile home and `CLAUDE_CONFIG_DIR` (also on `--global-only`; a staging `--home` never follows an inherited `CLAUDE_CONFIG_DIR`/`ORCA_USER_DATA_PATH`, judged against the passwd home), fails when `rtk init` exits 0 without a hook, and `--verify` adds a `runtime` section (hooks per Claude home, the `local` backend the hook's route chain really uses; `--strict`, opt-in `--probe`); the workflow rule resolves the Jev profile instead of an empty `$JEV_PROFILE`; [`scripts/setup-host-context.py`](scripts/setup-host-context.py) follows CLAUDE.md `@` imports and ignores an inherited `CLAUDE_CONFIG_DIR` in a sandboxed `--home`; [`jev/jev-setup.sh`](jev/jev-setup.sh) re-enables launchd agents a resource guard disabled. |
-
-## 🆕 What's New in v2026-12-17
-
-| Change | Details |
-|--------|---------|
-| **Jev `gemini-decision` driver (Google Gemini Decisions API, TypeSafe API preserved)** | Adds `JEV_SYSTEMONE_DRIVER=gemini-decision` to [`jev/jev-harness.mjs`](jev/jev-harness.mjs), [`jev/jev-plugin.mjs`](jev/jev-plugin.mjs) (`--backend systemone --driver gemini-decision --key-env GEMINI_API_KEY`), and [`jev/jev-setup.sh`](jev/jev-setup.sh) targeting `https://generativelanguage.googleapis.com/v1beta/decisions` (`gemini-decision-2` default, `x-goog-api-key`, `choiceCap=255`, `maxStateChars=400000`, batched `choice`/`noul`, `validated` attestation support) while keeping TypeSafe AI API (`api` and `systemone/typesafe`) intact; covered by [`jev/gemini-decision.test.mjs`](jev/gemini-decision.test.mjs) and [`jev/plugin.test.mjs`](jev/plugin.test.mjs). |
-| **Agentic workers Top-10 operators (`agentic-workers-top10-operators`, `589 skills total`)** | Adds 7 source-pinned operator skills (alongside 3 already-cataloged siblings from the weekly Top-10 roundup: [`official-agent-skills`](.agent-skills/official-agent-skills/SKILL.md) `anthropics/skills`, [`setup-matt-pocock-skills`](.agent-skills/setup-matt-pocock-skills/SKILL.md) `mattpocock/skills`, and [`donchitos-game-studios`](.agent-skills/donchitos-game-studios/SKILL.md) `Donchitos/Claude-Code-Game-Studios`): [`auto-ontology`](.agent-skills/auto-ontology/SKILL.md) (`NVIDIA/auto-ontology`, Apache-2.0 — enterprise semantic graph & Apache Ossie text-to-SQL ontology via MCP/CLI/API), [`agent-desktop`](.agent-skills/agent-desktop/SKILL.md) (`vercel-labs/agent-desktop`, Apache-2.0 — OS accessibility-tree computer-use CLI & C library), [`openmausbot`](.agent-skills/openmausbot/SKILL.md) (`milind-soni/OpenMausBot`, Apache-2.0 — local-first Electron chat-room team of Claude/Codex bots with per-bot VMs), [`agent-browser`](.agent-skills/agent-browser/SKILL.md) (`vercel-labs/agent-browser`, Apache-2.0 — native Rust ref-based browser automation CLI & CDP daemon), [`security-audit-skill`](.agent-skills/security-audit-skill/SKILL.md) (`cloudflare/security-audit-skill`, MIT — six-phase independently verified security audit & threat-model skill), [`google-skills`](.agent-skills/google-skills/SKILL.md) (`google/skills`, Apache-2.0 — official Google & Google Cloud Agent Skills registry), and [`herdr`](.agent-skills/herdr/SKILL.md) (`herdrdev/herdr`, Apache-2.0 — zero-Electron Rust multi-agent terminal runtime across local & SSH machines). Includes `<=1536B` `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, offline `scripts/preflight.py`, synchronized docs, and `scripts/test_agentic_workers_top10_operators.py`. |
-| **`llmfit` refresh to `v1.1.26` (`582 skills total`)** | Refreshes existing [`llmfit`](.agent-skills/llmfit/SKILL.md) from `v1.1.0` (`4b9fdd9c`) to [`AlexsJones/llmfit`](https://github.com/AlexsJones/llmfit) `v1.1.26` (`acf199869fa85d409fdb2fdc10a8edbd1a5cf922`, MIT), adding multi-node GPU cluster planning (`llmfit cluster init --kubernetes` / `--ray-url` / `cluster.toml`, `cluster plan`, `cluster place`, whole-GPU TP/PP placement, Ray token/plain-HTTP safety boundaries), local-first community benchmark measurements (`✓` vs formula estimates), and `llmfit-web` / `llmfit-desktop` / `llmfit-python` / `skills/llmfit-advisor` coverage while keeping the offline `scripts/preflight.py` contract intact. |
 
 > 📜 Older entries: [`changelog/en/`](changelog/en/) (monthly files, newest first).
 
