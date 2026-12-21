@@ -416,3 +416,13 @@ The `openbot` skill is original source-pinned operator documentation for Copilot
 | `ponytail/references/karpathy-4-principles.md` | [multica-ai/andrej-karpathy-skills @ 2c60614](https://github.com/multica-ai/andrej-karpathy-skills/tree/2c606141936f1eeef17fa3043a72095b4765b9c2) (canonical redirect of `forrestchang/andrej-karpathy-skills`) | NOASSERTION (no root `LICENSE` file; `plugin.json`/`SKILL.md` metadata declares `MIT`) |
 
 The `ui-ux-pro-max` skill is original source-pinned operator documentation for the open-source Basic `nextlevelbuilder/ui-ux-pro-max-skill` repository (`v2.15.0`, CLI `ui-ux-pro-max-cli@2.5.0`; separate paid Premium tier at `uupm.cc` excluded), with 8 audited file SHA-256 digests in `.agent-skills/ui-ux-pro-max/references/source.json` and zero upstream CSV datasets, Python scripts, or CLI binaries vendored. Karpathy's four coding principles are distilled strictly in original non-verbatim words under `.agent-skills/ponytail/references/karpathy-4-principles.md` rather than added as a duplicate catalog skill. `Understand Anything` was explicitly skipped because `graphify` and `codekb` already cover codebase knowledge-graph analysis.
+
+## Web motion & 3D operators (`react-three-fiber`, `pixijs`, `theatre-js`)
+
+| Component | Source | License |
+|-----------|--------|---------|
+| `react-three-fiber` | [pmndrs/react-three-fiber @ d23a8b4](https://github.com/pmndrs/react-three-fiber/tree/d23a8b4b6415ba8df3516a37d379c076c5343e28) | MIT |
+| `pixijs` | [pixijs/pixijs @ faa85b9](https://github.com/pixijs/pixijs/tree/faa85b9db4656c4cfcca7ad21a2d0049b18ff85b) | MIT |
+| `theatre-js` | [theatre-js/theatre @ 6ea82b9](https://github.com/theatre-js/theatre/tree/6ea82b938ea49609489f6377ded693ccc6ee8f5b) | Apache-2.0 (`@theatre/core`, `@theatre/r3f`) AND AGPL-3.0-only (`@theatre/studio`) |
+
+These three source-pinned operator skills form the `web-motion-3d-operators` bundle with audited commit/file SHA-256 digests in `references/source.json` and zero upstream source code vendored. Six additional libraries are documented strictly as reference sheets under existing skills: `barbajs/barba` (`MIT`), `mattboldt/typed.js` (`GPL-3.0-or-later`, verified in `LICENSE.txt`), `michalsnik/aos` (`MIT`), and `nolimits4web/swiper` (`MIT`) in `.agent-skills/motion-primitives/references/web-animation-libraries.md` (alongside read-only cross-notes for locally expanded `greensock/GSAP` Standard `'no charge'` license, `darkroomengineering/lenis` `MIT`, and `liabru/matter-js` `MIT`); and `paperjs/paper.js` (`MIT`, verified in `LICENSE.txt`) and `processing/p5.js` (`LGPL-2.1`) in `.agent-skills/threejs-fundamentals/references/creative-coding-2d-libraries.md`.

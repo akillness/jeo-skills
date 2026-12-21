@@ -3398,6 +3398,18 @@ python3 "$SKILLS_ROOT/ui-ux-pro-max/scripts/preflight.py" --json
 
 - Installing `ui-ux-pro-max` copies only `SKILL.md`, `SKILL.toon`, `references/upstream.md`, `references/source.json`, `evals/evals.json`, and the offline `scripts/preflight.py` checker — upstream CSV datasets, Python search scripts, Node/npm `ui-ux-pro-max-cli`, and the separate paid Premium tier (`uupm.cc`) remain on demand and unvendored.
 - Install only the maintained `ui-ux-pro-max-cli` package (not stale `uipro-cli`), prefer project-local `uipro init --ai <host> --dry-run` before writing so `--global` does not collide with `~/.agents/skills/ui-ux-pro-max/` symlinks, use a no-scope PAT in `UI_PRO_MAX_GITHUB_TOKEN` instead of inline `--token` flags, and gate npm global installs, `uipro init`/`update`/`uninstall`, `--force` overwrites, clones, and `--persist` file writes with explicit user confirmation.
+### Web Motion & 3D Operators (On-Demand)
+
+The `web-motion-3d-operators` bundle ([`react-three-fiber`](.agent-skills/react-three-fiber/SKILL.md), [`pixijs`](.agent-skills/pixijs/SKILL.md), [`theatre-js`](.agent-skills/theatre-js/SKILL.md)) installs only `SKILL.md`, `SKILL.toon`, `references/upstream.md`, `references/source.json`, `evals/evals.json`, and offline `scripts/preflight.py` (supports `--project <abs-dir>` to read declared versions from `package.json` without executing Node/npm):
+
+```bash
+python3 "$SKILLS_ROOT/react-three-fiber/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/pixijs/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/theatre-js/scripts/preflight.py" --json
+```
+
+- Upstream npm packages (`@react-three/fiber`, `three`, `pixi.js`, `@theatre/core`, `@theatre/studio`, `@theatre/r3f`) remain on demand and unvendored.
+- Verify per-package licenses before bundling in proprietary apps: `@theatre/core` and `@theatre/r3f` are `Apache-2.0`, while `@theatre/studio` is `AGPL-3.0-only` (dev-only authoring UI; export JSON state for production).
 ---
 
 ## Guard Boundaries

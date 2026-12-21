@@ -1,7 +1,7 @@
 {
   "version": "2.1.0",
   "generated": "2026-10-21",
-  "skill_count": 600,
+  "skill_count": 603,
   "taxonomy": {
     "web": {
       "subcategories": [
@@ -211,7 +211,9 @@
       "playwright",
       "auto-ontology",
       "a7s-builder",
-      "ui-ux-pro-max"
+      "ui-ux-pro-max",
+      "react-three-fiber",
+      "pixijs"
     ],
     "infrastructure": [
       "deployment-automation",
@@ -392,7 +394,8 @@
       "cpp-motion-guide",
       "remotion-best-practices",
       "manim",
-      "motion-canvas"
+      "motion-canvas",
+      "theatre-js"
     ],
     "cli-tools": [
       "context7",
@@ -845,7 +848,9 @@
         "threejs-textures",
         "canvas-ui",
         "paper-shaders",
-        "threejs-cinematic-scenes"
+        "threejs-cinematic-scenes",
+        "react-three-fiber",
+        "pixijs"
       ],
       "capture": [
         "agentation",
@@ -1061,7 +1066,8 @@
         "banana3-3d-poster",
         "cpp-motion-guide",
         "manim",
-        "motion-canvas"
+        "motion-canvas",
+        "theatre-js"
       ],
       "audio": [
         "elevenlabs-tts",
@@ -1822,6 +1828,11 @@
       "remotion-best-practices",
       "manim",
       "motion-canvas"
+    ],
+    "web-motion-3d-operators": [
+      "react-three-fiber",
+      "pixijs",
+      "theatre-js"
     ]
   },
   "retired_skills": {
@@ -2650,6 +2661,24 @@
         "motion-canvas"
       ],
       "note": "Distinct code-first animation engines: remotion-best-practices authors React/HTML/footage video compositions and Lambda/CLI renders, manim renders Python LaTeX mathematical and CS animations, and motion-canvas authors TypeScript generator-based architecture diagrams and code-diff explainers."
+    },
+    "web-2d-3d-renderers": {
+      "mode": "adjacent",
+      "members": [
+        "threejs-fundamentals",
+        "react-three-fiber",
+        "pixijs"
+      ],
+      "note": "Distinct web rendering layers: threejs-fundamentals owns imperative 3D Three.js, react-three-fiber owns declarative React Three.js, and pixijs owns high-throughput 2D WebGL/WebGPU."
+    },
+    "web-motion-3d-choreography": {
+      "mode": "adjacent",
+      "members": [
+        "theatre-js",
+        "react-three-fiber",
+        "motion-primitives"
+      ],
+      "note": "Distinct web motion layers: theatre-js authors keyframed timelines (@theatre/core Apache-2.0, @theatre/studio AGPL-3.0-only), react-three-fiber renders declarative React 3D scenes, and motion-primitives covers React UI spring transitions."
     }
   },
   "model_policies": {
@@ -19890,6 +19919,59 @@
         "color-palettes",
         "typography",
         "multi-stack-ui"
+      ]
+    },
+    {
+      "name": "react-three-fiber",
+      "category": "web",
+      "subcategory": "graphics",
+      "description": "Operate pmndrs/react-three-fiber (@react-three/fiber v9.8.1, MIT), the declarative React renderer for Three.js. Use when building or debugging React component-tree 3D scenes with <Canvas>, useFrame, useThree, JSX scene graphs, React 18/19 version matching (@react-three/fiber v8 vs v9), frameloop=\"demand\" on-demand rendering, GPU resource disposal, allocation-free render loops, and optional ecosystem pairing (@react-three/drei, @react-three/postprocessing, @react-three/rapier). Use threejs-fundamentals for framework-agnostic imperative Three.js scenes, and route visual keyframe timelines to theatre-js. Triggers on: react-three-fiber, r3f, @react-three/fiber, useFrame, useThree, Canvas three.js, react threejs, drei.",
+      "interface": "cli",
+      "path": "react-three-fiber/SKILL.md",
+      "tags": [
+        "react-three-fiber",
+        "r3f",
+        "three.js",
+        "react",
+        "webgl",
+        "3d",
+        "declarative-3d",
+        "useframe"
+      ]
+    },
+    {
+      "name": "pixijs",
+      "category": "web",
+      "subcategory": "graphics",
+      "description": "Operate pixijs/pixijs (pixi.js v8.24.0, MIT), the high-performance 2D WebGL/WebGPU renderer for interactive web graphics, games, data visualizations, and particle-heavy canvases. Use when creating or debugging PixiJS v8 Application instances with async await app.init(), Container/Sprite/Graphics/Text display objects, Assets bundle loading, Ticker/fixed-timestep loops, sprite pooling, texture atlases, resolution/DPR capping, or destroy() resource cleanup. Route profiling and frame-drop audits to game-perf; use threejs-fundamentals or react-three-fiber for 3D scenes, and consult web-2d-3d-renderers for two.js/konva vector or editor canvases. Triggers on: pixijs, pixi.js, pixi v8, Application init, Pixi Sprite, Pixi Graphics, texture atlas pixi, 2d webgl renderer.",
+      "interface": "cli",
+      "path": "pixijs/SKILL.md",
+      "tags": [
+        "pixijs",
+        "pixi.js",
+        "2d-renderer",
+        "webgl",
+        "webgpu",
+        "sprites",
+        "texture-atlas",
+        "canvas"
+      ]
+    },
+    {
+      "name": "theatre-js",
+      "category": "creative-media",
+      "subcategory": "motion",
+      "description": "Operate theatre-js/theatre (v0.7.0, multi-license: @theatre/core and @theatre/r3f are Apache-2.0, while @theatre/studio is AGPL-3.0-only!), the visual timeline and keyframe animation editor and runtime for web DOM, SVG, Three.js, and React Three Fiber choreography. Use when configuring getProject/sheet/sheet.object props, authoring keyframes in Theatre Studio, exporting JSON state for production builds WITHOUT bundling AGPL @theatre/studio, or animating cameras/lights/DOM properties. Differentiate from motion-primitives (UI state/spring animations), remotion-best-practices (React video rendering), and motion-canvas (TypeScript generator explainer videos). Note upstream maintenance status (last commit 2024-04-11) and @theatre/r3f's R3F v8 peer constraint. Triggers on: theatre-js, theatre.js, @theatre/core, @theatre/studio, @theatre/r3f, keyframe timeline editor, theatre sheet object.",
+      "interface": "cli",
+      "path": "theatre-js/SKILL.md",
+      "tags": [
+        "theatre-js",
+        "keyframe-animation",
+        "timeline-editor",
+        "choreography",
+        "three.js",
+        "r3f",
+        "dom-animation"
       ]
     }
   ],

@@ -1,0 +1,17 @@
+N:react-three-fiber
+D:Operate pmndrs/react-three-fiber (@react-three/fiber v9.8.1, MIT), the declarative React renderer for Three.js. Use when building or debugging React component-tree 3D scenes with <Canvas>, useFrame, useThree, JSX scene g
+G:react-three-fiber web graphics r3f three.js react webgl 3d declarative-3d useframe
+U[5]:
+  Build, review, or debug a React 3D scene using <Canvas>, useFrame, useThree, JSX meshes, lights, cameras, or p
+  Align react, react-dom, three, and @react-three/fiber versions (v9 for React 19, v8 for React 18) before insta
+  Fix R3F performance issues caused by setState inside useFrame, per-frame object allocations, missing dispose, 
+  Boundary: use threejs-fundamentals for vanilla/imperative Three.js scenes outside React; use pixijs for high-t
+  License: MIT — keep zero upstream source vendored in jeo-skills
+S[5]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json (pass --project /abs/path/to/app to inspect p
+  2,Match the React/R3F major matrix before editing: @react-three/fiber@9.8.1 requires react >=19 <19.4; react-dom
+  3,Keep <Canvas> ownership singular: let R3F own the WebGLRenderer; resize observer; and requestAnimationFrame lo
+  4,Enforce allocation-free useFrame hygiene: mutate refs (meshRef.current.rotation.y += delta) rather than callin
+  5,Prefer frameloop="demand" for static or interactive-only views: call invalidate() from useThree() only when ca
+R[1]:
+  Pinned upstream commit d23a8b4b6415ba8df3516a37d379c076c5343e28

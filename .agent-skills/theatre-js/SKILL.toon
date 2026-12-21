@@ -1,0 +1,17 @@
+N:theatre-js
+D:Operate theatre-js/theatre (v0.7.0, multi-license: @theatre/core and @theatre/r3f are Apache-2.0, while @theatre/studio is AGPL-3.0-only!), the visual timeline and keyframe animation editor and runtime for web DOM, SVG, 
+G:theatre-js creative-media motion keyframe-animation timeline-editor choreography three.js r3f dom-animation
+U[5]:
+  Design keyframed motion timelines for Three.js/R3F cameras, lights, hero meshes, or DOM/CSS transforms with a 
+  Strip @theatre/studio from production builds and play back exported JSON state using only @theatre/core
+  License & Maintenance Boundary
+  @theatre/core (v0.7.0): Apache-2.0 (safe for commercial production runtime)
+  @theatre/r3f (v0.7.0): Apache-2.0 (peer-depends on @react-three/fiber ^8.13.6, React >=17.0.2, three >=0.155.0
+S[5]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json (pass --project /abs/path/to/app to inspect p
+  2,Enforce the license split in bundling: keep @theatre/studio as a devDependency and guard studio.initialize() b
+  3,Model state cleanly with getProject → sheet → sheet.object: define strongly typed prop schemas (types.number; 
+  4,Export state JSON for deterministic production playback: author curves in Studio; export the project state JSO
+  5,Check R3F peer compatibility before adding @theatre/r3f: @theatre/r3f@0.7.0 pins @react-three/fiber: ^8.13.6. 
+R[1]:
+  Pinned upstream commit 6ea82b938ea49609489f6377ded693ccc6ee8f5b

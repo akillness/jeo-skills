@@ -1,0 +1,17 @@
+N:pixijs
+D:Operate pixijs/pixijs (pixi.js v8.24.0, MIT), the high-performance 2D WebGL/WebGPU renderer for interactive web graphics, games, data visualizations, and particle-heavy canvases. Use when creating or debugging PixiJS v8 
+G:pixijs web graphics pixi.js 2d-renderer webgl webgpu sprites texture-atlas canvas
+U[4]:
+  Build, migrate (v7 → v8), or debug a 2D WebGL/WebGPU canvas using Application, Container, Sprite, Graphics, Te
+  Implement sprite pooling, texture atlases/spritesheets, DPR clamping, or offscreen/unmount cleanup for long-ru
+  Boundary: route frame-drop profiling and GC spike repair to game-perf (and page-level offscreen animation audi
+  License: MIT — keep zero upstream source vendored in jeo-skills
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json (pass --project /abs/path/to/app to inspect p
+  2,Use the PixiJS v8 async init contract: instantiate const app = new Application(); then await app.init({ resize
+  3,Structure the display tree and graphics efficiently: group layers in Container instances; build reusable Graph
+  4,Load assets through Assets bundles: preload textures and spritesheets via Assets.init() / Assets.addBundle() /
+  5,Run one deterministic ticker and pool hot objects: attach updates to app.ticker (never stack a competing reque
+  6,Destroy cleanly and respect reduced motion: on unmount/route exit call app.destroy({ removeView: true }; { chi
+R[1]:
+  Pinned upstream commit faa85b9db4656c4cfcca7ad21a2d0049b18ff85b

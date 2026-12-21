@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "skill": "pixijs",
+  "repository": "pixijs/pixijs",
+  "commit": "faa85b9db4656c4cfcca7ad21a2d0049b18ff85b",
+  "pinned_at": "2026-12-21",
+  "license": "MIT",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "80319093c38fdf42cce283311de40d0d7a1d54b618512431aa0829c6b8592028",
+      "size": 5713,
+      "url": "https://github.com/pixijs/pixijs/blob/faa85b9db4656c4cfcca7ad21a2d0049b18ff85b/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "5ce7447bc57f7349ffc48338782fbcabe613696e00712b20d66bc58e780f9473",
+      "size": 1092,
+      "url": "https://github.com/pixijs/pixijs/blob/faa85b9db4656c4cfcca7ad21a2d0049b18ff85b/LICENSE"
+    },
+    {
+      "path": "package.json",
+      "sha256": "101af1040fec94fb07b9347940cee7aae683bc697203b4d43c34a10cd0b9c2bf",
+      "size": 12887,
+      "url": "https://github.com/pixijs/pixijs/blob/faa85b9db4656c4cfcca7ad21a2d0049b18ff85b/package.json"
+    }
+  ],
+  "tools": [
+    {
+      "name": "node"
+    },
+    {
+      "name": "npm"
+    },
+    {
+      "name": "npx"
+    },
+    {
+      "name": "git"
+    }
+  ],
+  "project_deps": [
+    "pixi.js"
+  ]
+}

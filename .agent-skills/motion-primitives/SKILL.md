@@ -134,4 +134,4 @@ and compatibility with newer Motion versions remain unverified.
 
 - [Pinned upstream evidence](references/upstream.md): source coordinates, license, history, overlap.
 - [Authored scenarios](evals/evals.json): positive/negative fixtures, explicitly not executed.
-- [Web animation libraries cheatsheet](references/web-animation-libraries.md): decision matrix, MIT license table, minimal snippets, and reduced-motion notes for CSS/WAAPI, Motion, Anime.js, Lottie-Web, TweenJS, Shifty, and Ola.
+- [Web animation libraries cheatsheet](references/web-animation-libraries.md): decision matrix, verified license table, minimal snippets, and reduced-motion notes for CSS/WAAPI, Motion, Anime.js, Lottie-Web, TweenJS, Shifty, Ola, Barba.js, Typed.js, AOS, Swiper, plus cross-notes for GSAP, Lenis, and Matter.js.

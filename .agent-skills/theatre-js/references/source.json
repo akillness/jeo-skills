@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "skill": "theatre-js",
+  "repository": "theatre-js/theatre",
+  "commit": "6ea82b938ea49609489f6377ded693ccc6ee8f5b",
+  "pinned_at": "2026-12-21",
+  "license": "Apache-2.0 AND AGPL-3.0-only",
+  "license_notes": {
+    "@theatre/core": "Apache-2.0",
+    "@theatre/r3f": "Apache-2.0",
+    "@theatre/studio": "AGPL-3.0-only"
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "a5b6be8fec45220609f12ca629884dbb6567bd545cd4ad849d90ad49fdc564f2",
+      "size": 5032,
+      "url": "https://github.com/theatre-js/theatre/blob/6ea82b938ea49609489f6377ded693ccc6ee8f5b/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "32a36fa187169c24228aaf6889371e7ffb4273d327ef37e340994e7ca157879b",
+      "size": 45927,
+      "url": "https://github.com/theatre-js/theatre/blob/6ea82b938ea49609489f6377ded693ccc6ee8f5b/LICENSE"
+    },
+    {
+      "path": "package.json",
+      "sha256": "ea94f8ccaed5edcc6a5c06c05d802ae2e441b706f114fd634ce7931a633cfaf3",
+      "size": 2299,
+      "url": "https://github.com/theatre-js/theatre/blob/6ea82b938ea49609489f6377ded693ccc6ee8f5b/package.json"
+    },
+    {
+      "path": "packages/core/package.json",
+      "sha256": "8ac6b3af1a27e5c65aa84ba089567810fd7e075e7480324ecf5b695c948ca423",
+      "size": 1485,
+      "url": "https://github.com/theatre-js/theatre/blob/6ea82b938ea49609489f6377ded693ccc6ee8f5b/packages/core/package.json"
+    },
+    {
+      "path": "packages/core/LICENSE",
+      "sha256": "8c6db340475136df3c1201d458fa5755698eace76e510471ecc9d857d6083dac",
+      "size": 11359,
+      "url": "https://github.com/theatre-js/theatre/blob/6ea82b938ea49609489f6377ded693ccc6ee8f5b/packages/core/LICENSE"
+    },
+    {
+      "path": "packages/studio/package.json",
+      "sha256": "b1e7204c26cc05cfa9eb49c671a7881054609a90a9da2b35aeb2a744d406ee8c",
+      "size": 2386,
+      "url": "https://github.com/theatre-js/theatre/blob/6ea82b938ea49609489f6377ded693ccc6ee8f5b/packages/studio/package.json"
+    },
+    {
+      "path": "packages/studio/LICENSE",
+      "sha256": "20b067f86de375aae6db0f283ab2e65de24d537733b89bd58432c101259d84cf",
+      "size": 34522,
+      "url": "https://github.com/theatre-js/theatre/blob/6ea82b938ea49609489f6377ded693ccc6ee8f5b/packages/studio/LICENSE"
+    },
+    {
+      "path": "packages/r3f/package.json",
+      "sha256": "c9cee3e77b8b79395e3e890afd2a635281199f00eaddd2d9d85ce3828b456ba5",
+      "size": 2321,
+      "url": "https://github.com/theatre-js/theatre/blob/6ea82b938ea49609489f6377ded693ccc6ee8f5b/packages/r3f/package.json"
+    }
+  ],
+  "tools": [
+    {
+      "name": "node"
+    },
+    {
+      "name": "npm"
+    },
+    {
+      "name": "npx"
+    },
+    {
+      "name": "git"
+    }
+  ],
+  "project_deps": [
+    "@theatre/core",
+    "@theatre/studio",
+    "@theatre/r3f",
+    "react",
+    "three",
+    "@react-three/fiber"
+  ]
+}

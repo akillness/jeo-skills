@@ -1,6 +1,6 @@
 # Web Animation Libraries Reference & Decision Matrix
 
-Offline reference comparing zero-JS CSS/WAAPI baselines with 6 MIT-licensed JavaScript/TypeScript animation libraries. Verify current versions and licenses upstream before adding dependencies.
+Offline reference comparing zero-JS CSS/WAAPI baselines with curated JavaScript/TypeScript animation, transition, carousel, scroll, and physics libraries. Verify current versions and licenses upstream before adding dependencies.
 
 ## Decision Matrix
 
@@ -13,6 +13,10 @@ Offline reference comparing zero-JS CSS/WAAPI baselines with 6 MIT-licensed Java
 | **TweenJS** (`tweenjs`) | Chained numeric/property tweens in CreateJS/EaselJS games or legacy canvas projects | Numeric JS objects, CSS styles | Fluent `Tween.get(target).to(...).wait(...).call(...)` | Simple classic API; good when already using CreateJS/EaselJS `Ticker`. |
 | **Shifty** (`shifty`) | Headless low-level TS/JS tween engine wrapped inside custom animation systems or UI libs | Arbitrary numeric values / objects | Promise-friendly `tween({ from, to, easing, render })` | Tiny engine designed for encapsulation; no DOM layout abstraction. |
 | **Ola** (`ola`) | Smooth continuous real-time interpolation of numbers (cursor followers, gauges, live data) | Numeric state values | Reactive stateful proxy (`ola({ x: 0 })`) | Minimal footprint; ideal when targets update continuously every pointer/data event. |
+| **Barba.js** (`@barba/core`) | SPA-like page transitions between server-rendered multi-page HTML routes | DOM containers & lifecycle hooks | `barba.init({ transitions })` | Warn on lifecycle cleanup (destroy listeners/RAF/ScrollTrigger on `beforeLeave`), scroll reset, SEO/history, and focus/accessibility announcements. |
+| **Typed.js** (`typed.js`) | Typing-effect hero headlines and sequential prompt text | DOM text nodes | `new Typed(el, { strings })` | **GPL-3.0-or-later license** (NOT MIT!). Consider simple CSS keyframes or Motion for lightweight typing effects, and always honor `prefers-reduced-motion: reduce`. |
+| **AOS** (`aos`) | Quick declarative `data-aos` scroll-reveal classes on static marketing pages | DOM + CSS transitions | `AOS.init()` + `data-aos` attributes | Low maintenance (default branch `next`, last commit `2018-10-03`, `v3.0.0-beta.6`). Prefer CSS scroll-driven animations, `IntersectionObserver`, Motion `InView`, or GSAP ScrollTrigger for modern apps. |
+| **Swiper** (`swiper`) | Touch sliders, responsive carousels, coverflow/3D card decks | DOM + CSS transforms | `new Swiper(el, { modules })` / Web Components | Strong touch/mobile ergonomics; verify keyboard navigation, ARIA roles/labels, pagination focus, and `prefers-reduced-motion` autoplay pause. |
 
 ## Verified Source & License Table
 
@@ -24,6 +28,20 @@ Offline reference comparing zero-JS CSS/WAAPI baselines with 6 MIT-licensed Java
 | `CreateJS/TweenJS` | <https://github.com/CreateJS/TweenJS> | `6df2b9ce7e68d3d824cc490b67cab2bc3204810a` | `tweenjs` `v1.0.2` | `MIT` |
 | `jeremyckahn/shifty` | <https://github.com/jeremyckahn/shifty> | `cfef1157a8f9278e7ca4d4e5723c53faad8ed31e` | `shifty` `v3.0.9` | `MIT` |
 | `franciscop/ola` | <https://github.com/franciscop/ola> | `b269059c570405421acfcc55c84b3347cbeb0674` | `ola` `v1.2.2` | `MIT` |
+| `barbajs/barba` | <https://github.com/barbajs/barba> | `a7c99a5557be92b7844f9eeee94b292f282bf9a7` | `@barba/core` `v2.10.3` | `MIT` |
+| `mattboldt/typed.js` | <https://github.com/mattboldt/typed.js> | `b2d6a7d9af6d9cd39830701f6b6a7cd98a37e13f` | `typed.js` | `GPL-3.0-or-later` (verified in `LICENSE.txt`; GitHub API reports `NOASSERTION`) |
+| `michalsnik/aos` | <https://github.com/michalsnik/aos> | `329fb34f777034345f4d3f4def4dc3bcc300cc2e` | `aos` `v3.0.0-beta.6` | `MIT` (default branch `next`, last commit `2018-10-03`) |
+| `nolimits4web/swiper` | <https://github.com/nolimits4web/swiper> | `5626b796ebadbefb67d1aaceb3a503e6188fed8e` | `swiper` `v14.5.0` | `MIT` |
+
+## Cross-Notes for Locally Expanded Skills (Read-Only Reference)
+
+These three repositories are already covered by local expanded skills outside the catalog manifest (`gsap`, `gsap-scrolltrigger-storytelling`, `cinematic-gsap-lenis-motion-system`, `matterjs`); do not duplicate them as new catalog entries:
+
+| Repo | Pinned Commit | Inspected Version | License (SPDX / Terms) | Local Skill(s) & Key Guardrails |
+|------|---------------|-------------------|------------------------|---------------------------------|
+| `greensock/GSAP` | `5e6c35ff8eedea12d4f229129def635277d8b0f2` | `gsap` `v3.15.1` | `Standard 'no charge' license` (<https://gsap.com/standard-license>) | `gsap`, `gsap-scrolltrigger-storytelling`, `cinematic-gsap-lenis-motion-system`. **Never label GSAP as MIT** — check the current GreenSock Standard License terms for commercial/competitive-builder clauses. |
+| `darkroomengineering/lenis` | `07c76857b96311052ed8649cb7d76e13f61238e8` | `lenis` `v1.3.32` | `MIT` | `cinematic-gsap-lenis-motion-system`. Smooth-scroll caveats: avoid scroll-jacking, verify `position: fixed` / sticky elements, keep native keyboard/wheel accessibility, and disable under `prefers-reduced-motion: reduce`. |
+| `liabru/matter-js` | `b8ee71cd7f9b49f53639ddaedd6254f1929bcbe5` | `matter-js` `v0.20.0` | `MIT` | `matterjs`. Lightweight pure-JS 2D rigid-body physics for UI toys/2D demos. For deterministic WASM/Rust 2D or 3D rigid-body physics at scale, prefer catalog skill `rapier`. |
 
 ## Minimal Snippet Cheatsheet
 
@@ -83,9 +101,32 @@ window.addEventListener("pointermove", (e) => { pos.x = e.clientX; pos.y = e.cli
 // Read pos.x / pos.y inside your single requestAnimationFrame loop.
 ```
 
+### Barba.js (`barbajs/barba`)
+```js
+import barba from "@barba/core";
+
+barba.init({
+  transitions: [{
+    name: "fade",
+    leave({ current }) { /* teardown listeners/RAF/ScrollTrigger here */ },
+    enter() { window.scrollTo(0, 0); /* restore focus for screen readers */ },
+  }],
+});
+```
+
+### Swiper (`nolimits4web/swiper`)
+```js
+import Swiper from "swiper";
+import { A11y, Keyboard, Navigation } from "swiper/modules";
+
+const swiper = new Swiper(".swiper", { modules: [A11y, Keyboard, Navigation], keyboard: { enabled: true } });
+// On unmount: swiper.destroy(true, true);
+```
+
 ## Bundle, Performance & Reduced-Motion Notes
 
 1. **Start with CSS/WAAPI**: keep simple `transform` and `opacity` transitions dependency-free before installing a JS runtime.
-2. **Respect `prefers-reduced-motion: reduce`**: wrap React apps in `<MotionConfig reducedMotion="user">` or guard JS tweens with `window.matchMedia("(prefers-reduced-motion: reduce)").matches` so motion snaps cleanly to its readable rest state without removing content or delaying interaction.
-3. **Teardown & offscreen pausing**: call `anim.destroy()` (Lottie), `ctrl.cancel()` (Shifty), `createjs.Tween.removeTweens(node)` (TweenJS), and cancel Anime/Ola RAF loops on route unmount or when offscreen.
-4. **Profile regressions**: for measured jank, offscreen CPU usage, or memory leaks, follow the `optimize-web-animations` skill.
+2. **Respect `prefers-reduced-motion: reduce`**: wrap React apps in `<MotionConfig reducedMotion="user">` or guard JS tweens, typed-text loops, smooth scroll, and carousel autoplay with `window.matchMedia("(prefers-reduced-motion: reduce)").matches`.
+3. **Teardown & offscreen pausing**: call `anim.destroy()` (Lottie), `ctrl.cancel()` (Shifty), `createjs.Tween.removeTweens(node)` (TweenJS), `swiper.destroy(true, true)` (Swiper), `typed.destroy()` (Typed.js), and tear down listeners/ScrollTrigger on Barba `leave`.
+4. **License audits**: `typed.js` is `GPL-3.0-or-later` and `GSAP` uses GreenSock's Standard `'no charge'` license (neither is MIT); review license compatibility before shipping in commercial/proprietary apps.
+5. **Profile regressions**: for measured jank, offscreen CPU usage, or memory leaks, follow the `optimize-web-animations` skill.

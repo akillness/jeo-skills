@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "skill": "react-three-fiber",
+  "repository": "pmndrs/react-three-fiber",
+  "commit": "d23a8b4b6415ba8df3516a37d379c076c5343e28",
+  "pinned_at": "2026-12-21",
+  "license": "MIT",
+  "files": [
+    {
+      "path": "readme.md",
+      "sha256": "29c7319a41a30b95319e68d540672efaa31a2c3bd44bad6ef2e48b93d00d4ab6",
+      "size": 14301,
+      "url": "https://github.com/pmndrs/react-three-fiber/blob/d23a8b4b6415ba8df3516a37d379c076c5343e28/readme.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "9c35b5de7b7493a707fffe4eb23bd2f7f449153c1911f7c6eefb4e591fd5349a",
+      "size": 1072,
+      "url": "https://github.com/pmndrs/react-three-fiber/blob/d23a8b4b6415ba8df3516a37d379c076c5343e28/LICENSE"
+    },
+    {
+      "path": "package.json",
+      "sha256": "5dad57461421ab01340c84904bf521c67ce74f19ba4b2399188f2631f10c28ba",
+      "size": 2933,
+      "url": "https://github.com/pmndrs/react-three-fiber/blob/d23a8b4b6415ba8df3516a37d379c076c5343e28/package.json"
+    },
+    {
+      "path": "packages/fiber/package.json",
+      "sha256": "08cdd95784a1ecaa7a5c8d895d5da659bc23780301b7d6873916c03236cb198b",
+      "size": 2205,
+      "url": "https://github.com/pmndrs/react-three-fiber/blob/d23a8b4b6415ba8df3516a37d379c076c5343e28/packages/fiber/package.json"
+    },
+    {
+      "path": "packages/fiber/readme.md",
+      "sha256": "05016a102817b621020c96654b73278a17bd3c37d4c8f287e099d4940e83f0ff",
+      "size": 10076,
+      "url": "https://github.com/pmndrs/react-three-fiber/blob/d23a8b4b6415ba8df3516a37d379c076c5343e28/packages/fiber/readme.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "node"
+    },
+    {
+      "name": "npm"
+    },
+    {
+      "name": "npx"
+    },
+    {
+      "name": "git"
+    }
+  ],
+  "project_deps": [
+    "react",
+    "react-dom",
+    "three",
+    "@react-three/fiber",
+    "@react-three/drei",
+    "@react-three/postprocessing",
+    "@react-three/rapier"
+  ]
+}

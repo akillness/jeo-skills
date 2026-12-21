@@ -366,11 +366,11 @@ node ~/.agents/jev/jev-harness.mjs --profile "${JEV_PROFILE:?Select the current 
 
 ## 📚 Skills List
 
-> Generated from `.agent-skills/skills.json` · 600 skills · expand a category to see its skills.
+> Generated from `.agent-skills/skills.json` · 603 skills · expand a category to see its skills.
 
-### 🌐 Web (83)
+### 🌐 Web (85)
 
-Subcategories: `frontend` (16), `backend` (4), `design` (18), `api` (2), `auth` (1), `data` (14), `testing` (6), `accessibility` (1), `performance` (1), `graphics` (13), `capture` (7)
+Subcategories: `frontend` (16), `backend` (4), `design` (18), `api` (2), `auth` (1), `data` (14), `testing` (6), `accessibility` (1), `performance` (1), `graphics` (15), `capture` (7)
 
 <details>
 <summary>Show Web skills</summary>
@@ -460,6 +460,8 @@ Subcategories: `frontend` (16), `backend` (4), `design` (18), `api` (2), `auth` 
 | `auto-ontology` |
 | `a7s-builder` |
 | `ui-ux-pro-max` |
+| `react-three-fiber` |
+| `pixijs` |
 
 </details>
 
@@ -596,9 +598,9 @@ Subcategories: `client` (13), `web` (7), `server` (1), `design-ui` (8), `audio` 
 
 </details>
 
-### 🎬 Creative Media (66)
+### 🎬 Creative Media (67)
 
-Subcategories: `image` (14), `video` (26), `motion` (8), `audio` (3), `presentation` (1), `diagram` (3), `design` (9), `capture` (0), `storytelling` (2)
+Subcategories: `image` (14), `video` (26), `motion` (9), `audio` (3), `presentation` (1), `diagram` (3), `design` (9), `capture` (0), `storytelling` (2)
 
 <details>
 <summary>Show Creative Media skills</summary>
@@ -671,6 +673,7 @@ Subcategories: `image` (14), `video` (26), `motion` (8), `audio` (3), `presentat
 | `remotion-best-practices` |
 | `manim` |
 | `motion-canvas` |
+| `theatre-js` |
 
 </details>
 
@@ -1124,6 +1127,12 @@ The manifest `.agent-skills/skills.json` is authoritative. Edit metadata there, 
 
 <!-- WHATS-NEW:START -->
 
+## 🆕 What's New in v2026-12-21
+
+| Change | Details |
+|--------|---------|
+| **Web motion & 3D operators (`web-motion-3d-operators`, `603 skills total`) + 6 enriched references & 3 cross-notes** | Adds 3 source-pinned operator skills expanding the catalog from 600 to 603 skills: [`react-three-fiber`](.agent-skills/react-three-fiber/SKILL.md) (`web` / `graphics`, [`pmndrs/react-three-fiber`](https://github.com/pmndrs/react-three-fiber) @ `d23a8b4b6415ba8df3516a37d379c076c5343e28`, `v9.8.1`, `MIT`), [`pixijs`](.agent-skills/pixijs/SKILL.md) (`web` / `graphics`, [`pixijs/pixijs`](https://github.com/pixijs/pixijs) @ `faa85b9db4656c4cfcca7ad21a2d0049b18ff85b`, `v8.24.0`, `MIT`), and [`theatre-js`](.agent-skills/theatre-js/SKILL.md) (`creative-media` / `motion`, [`theatre-js/theatre`](https://github.com/theatre-js/theatre) @ `6ea82b938ea49609489f6377ded693ccc6ee8f5b`, `v0.7.0`, `@theatre/core` & `@theatre/r3f` `Apache-2.0` / `@theatre/studio` `AGPL-3.0-only`, last commit `2024-04-11`). Adds the `web-2d-3d-renderers` and `web-motion-3d-choreography` relationship groups, enriches `motion-primitives/references/web-animation-libraries.md` (`barba.js` `MIT`, `typed.js` `GPL-3.0-or-later`, `aos` `MIT`, `swiper` `MIT`, plus cross-notes for `GSAP` Standard license, `lenis` `MIT`, and `matter-js` `MIT`), adds `threejs-fundamentals/references/creative-coding-2d-libraries.md` (`paper.js` `MIT`, `p5.js` `LGPL-2.1`), and adds `scripts/test_web_motion_3d_option_a.py`. |
+
 ## 🆕 What's New in v2026-12-20
 
 | Change | Details |
@@ -1152,13 +1161,6 @@ The manifest `.agent-skills/skills.json` is authoritative. Edit metadata there, 
 | **Jev `gemini-decision` driver (Google Gemini Decisions API, TypeSafe API preserved)** | Adds `JEV_SYSTEMONE_DRIVER=gemini-decision` to [`jev/jev-harness.mjs`](jev/jev-harness.mjs), [`jev/jev-plugin.mjs`](jev/jev-plugin.mjs) (`--backend systemone --driver gemini-decision --key-env GEMINI_API_KEY`), and [`jev/jev-setup.sh`](jev/jev-setup.sh) targeting `https://generativelanguage.googleapis.com/v1beta/decisions` (`gemini-decision-2` default, `x-goog-api-key`, `choiceCap=255`, `maxStateChars=400000`, batched `choice`/`noul`, `validated` attestation support) while keeping TypeSafe AI API (`api` and `systemone/typesafe`) intact; covered by [`jev/gemini-decision.test.mjs`](jev/gemini-decision.test.mjs) and [`jev/plugin.test.mjs`](jev/plugin.test.mjs). |
 | **Agentic workers Top-10 operators (`agentic-workers-top10-operators`, `589 skills total`)** | Adds 7 source-pinned operator skills (alongside 3 already-cataloged siblings from the weekly Top-10 roundup: [`official-agent-skills`](.agent-skills/official-agent-skills/SKILL.md) `anthropics/skills`, [`setup-matt-pocock-skills`](.agent-skills/setup-matt-pocock-skills/SKILL.md) `mattpocock/skills`, and [`donchitos-game-studios`](.agent-skills/donchitos-game-studios/SKILL.md) `Donchitos/Claude-Code-Game-Studios`): [`auto-ontology`](.agent-skills/auto-ontology/SKILL.md) (`NVIDIA/auto-ontology`, Apache-2.0 — enterprise semantic graph & Apache Ossie text-to-SQL ontology via MCP/CLI/API), [`agent-desktop`](.agent-skills/agent-desktop/SKILL.md) (`vercel-labs/agent-desktop`, Apache-2.0 — OS accessibility-tree computer-use CLI & C library), [`openmausbot`](.agent-skills/openmausbot/SKILL.md) (`milind-soni/OpenMausBot`, Apache-2.0 — local-first Electron chat-room team of Claude/Codex bots with per-bot VMs), [`agent-browser`](.agent-skills/agent-browser/SKILL.md) (`vercel-labs/agent-browser`, Apache-2.0 — native Rust ref-based browser automation CLI & CDP daemon), [`security-audit-skill`](.agent-skills/security-audit-skill/SKILL.md) (`cloudflare/security-audit-skill`, MIT — six-phase independently verified security audit & threat-model skill), [`google-skills`](.agent-skills/google-skills/SKILL.md) (`google/skills`, Apache-2.0 — official Google & Google Cloud Agent Skills registry), and [`herdr`](.agent-skills/herdr/SKILL.md) (`herdrdev/herdr`, Apache-2.0 — zero-Electron Rust multi-agent terminal runtime across local & SSH machines). Includes `<=1536B` `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, offline `scripts/preflight.py`, synchronized docs, and `scripts/test_agentic_workers_top10_operators.py`. |
 | **`llmfit` refresh to `v1.1.26` (`582 skills total`)** | Refreshes existing [`llmfit`](.agent-skills/llmfit/SKILL.md) from `v1.1.0` (`4b9fdd9c`) to [`AlexsJones/llmfit`](https://github.com/AlexsJones/llmfit) `v1.1.26` (`acf199869fa85d409fdb2fdc10a8edbd1a5cf922`, MIT), adding multi-node GPU cluster planning (`llmfit cluster init --kubernetes` / `--ray-url` / `cluster.toml`, `cluster plan`, `cluster place`, whole-GPU TP/PP placement, Ray token/plain-HTTP safety boundaries), local-first community benchmark measurements (`✓` vs formula estimates), and `llmfit-web` / `llmfit-desktop` / `llmfit-python` / `skills/llmfit-advisor` coverage while keeping the offline `scripts/preflight.py` contract intact. |
-
-## 🆕 What's New in v2026-12-16
-
-| Change | Details |
-|--------|---------|
-| **`chrome-devtools-mcp` refresh to `v1.16.0` (`582 skills total`)** | Refreshes existing [`chrome-devtools-mcp`](.agent-skills/chrome-devtools-mcp/SKILL.md) from `v0.21.0` (`faa6c871`) to [`ChromeDevTools/chrome-devtools-mcp`](https://github.com/ChromeDevTools/chrome-devtools-mcp) `v1.16.0` (`57eb74e3c917bbd9965a556230a962f35d92e49a`, `BSD-3-Clause` Chromium `devtools-frontend/for_agents/` mirror), documenting the 8 official bundled debugging skills (`chrome-devtools`, `chrome-devtools-cli`, `a11y-debugging`, `cookie-debugging`, `debug-optimize-lcp`, `inspect-in-devtools`, `memory-leak-debugging`, `troubleshooting`), multi-client plugin channels, Android debugging (`docs/debugging-android.md`), `--slim` reference, and `CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS` / `CHROME_DEVTOOLS_MCP_NO_UPDATE_CHECKS` guards, with 8 updated SHA-256 file hashes. |
-| **Local coding & video previs operators (`local-coding-and-video-previs-operators`, `582 skills total`)** | Adds 3 source-pinned operator skills (explicitly excluding 6 coordinated zero-code Windows installer lure / jailbreak repositories: `solarlifesolarservices-web/topaz-video-ai-pipeline`, `mdkishere33/topaz-video-enhance-ai`, `mk456359k-ctrl/sora-ai-jailbreak`, `vishnuvardhan118/windsurf-ai-jailbreak`, `Shamshah123/invideo-ai-environment`, `totallynotame123-png/topaz-sharpen-ai-environment`): [`awesome-free-fable`](.agent-skills/awesome-free-fable/SKILL.md) (`RitOnchain/awesome-free-fable`, `MIT AND CC-BY-4.0` — local `Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF` + PLE/engram setup on `llama.cpp` for VS Code/OpenCode), [`awesome-muse-prompts`](.agent-skills/awesome-muse-prompts/SKILL.md) (`museaigen/awesome-muse-prompts`, MIT — 106 curated Muse Video & Muse Image prompts across 9 bilingual topics + `data/prompts.json`), and [`cpp-motion-guide`](.agent-skills/cpp-motion-guide/SKILL.md) (`cth9191/cpp-motion-guide`, MIT — local C++ Metal/Direct3D 11 3D camera-move & cut previsualization starter rendering silent 1080p MP4 guides + `WHITEOUT.md` workflow). Includes `<=1536B` `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, offline `scripts/preflight.py`, synchronized docs, and `scripts/test_local_coding_and_video_previs_operators.py`. |
 
 > 📜 Older entries: [`changelog/en/`](changelog/en/) (monthly files, newest first).
 

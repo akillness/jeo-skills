@@ -371,11 +371,11 @@ node ~/.agents/jev/jev-harness.mjs \
 
 ## 📚 스킬 목록
 
-> `.agent-skills/skills.json`에서 생성 · 600개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
+> `.agent-skills/skills.json`에서 생성 · 603개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
 
-### 🌐 웹 (83개)
+### 🌐 웹 (85개)
 
-하위 분류: `frontend` (16), `backend` (4), `design` (18), `api` (2), `auth` (1), `data` (14), `testing` (6), `accessibility` (1), `performance` (1), `graphics` (13), `capture` (7)
+하위 분류: `frontend` (16), `backend` (4), `design` (18), `api` (2), `auth` (1), `data` (14), `testing` (6), `accessibility` (1), `performance` (1), `graphics` (15), `capture` (7)
 
 <details>
 <summary>스킬 보기</summary>
@@ -465,6 +465,8 @@ node ~/.agents/jev/jev-harness.mjs \
 | `auto-ontology` |
 | `a7s-builder` |
 | `ui-ux-pro-max` |
+| `react-three-fiber` |
+| `pixijs` |
 
 </details>
 
@@ -601,9 +603,9 @@ node ~/.agents/jev/jev-harness.mjs \
 
 </details>
 
-### 🎬 크리에이티브 미디어 (66개)
+### 🎬 크리에이티브 미디어 (67개)
 
-하위 분류: `image` (14), `video` (26), `motion` (8), `audio` (3), `presentation` (1), `diagram` (3), `design` (9), `capture` (0), `storytelling` (2)
+하위 분류: `image` (14), `video` (26), `motion` (9), `audio` (3), `presentation` (1), `diagram` (3), `design` (9), `capture` (0), `storytelling` (2)
 
 <details>
 <summary>스킬 보기</summary>
@@ -676,6 +678,7 @@ node ~/.agents/jev/jev-harness.mjs \
 | `remotion-best-practices` |
 | `manim` |
 | `motion-canvas` |
+| `theatre-js` |
 
 </details>
 
@@ -1132,6 +1135,12 @@ PYTHONDONTWRITEBYTECODE=1 python3 scripts/changelog.py check
 
 <!-- WHATS-NEW:START -->
 
+## 🆕 v2026-12-21 업데이트
+
+| 변경 사항 | 상세 내용 |
+|--------|---------|
+| **웹 모션·3D 오퍼레이터 번들 (`web-motion-3d-operators`, 총 603개 스킬) + 레퍼런스 6종 보강 및 교차 메모 3종** | 600→603개 카탈로그 확장을 위해 소스 고정 오퍼레이터 스킬 3종을 추가했습니다: [`react-three-fiber`](.agent-skills/react-three-fiber/SKILL.md)(`web` / `graphics`, [`pmndrs/react-three-fiber`](https://github.com/pmndrs/react-three-fiber) @ `d23a8b4b6415ba8df3516a37d379c076c5343e28`, `v9.8.1`, `MIT`), [`pixijs`](.agent-skills/pixijs/SKILL.md)(`web` / `graphics`, [`pixijs/pixijs`](https://github.com/pixijs/pixijs) @ `faa85b9db4656c4cfcca7ad21a2d0049b18ff85b`, `v8.24.0`, `MIT`), [`theatre-js`](.agent-skills/theatre-js/SKILL.md)(`creative-media` / `motion`, [`theatre-js/theatre`](https://github.com/theatre-js/theatre) @ `6ea82b938ea49609489f6377ded693ccc6ee8f5b`, `v0.7.0`, `@theatre/core`·`@theatre/r3f` `Apache-2.0` / `@theatre/studio` `AGPL-3.0-only`, 마지막 커밋 `2024-04-11`). `web-2d-3d-renderers`·`web-motion-3d-choreography` 관계 그룹 신설, `motion-primitives/references/web-animation-libraries.md`(`barba.js` `MIT`, `typed.js` `GPL-3.0-or-later`, `aos` `MIT`, `swiper` `MIT` + 로컬 확장 스킬 `GSAP` Standard 라이선스·`lenis` `MIT`·`matter-js` `MIT` 교차 메모), `threejs-fundamentals/references/creative-coding-2d-libraries.md`(`paper.js` `MIT`, `p5.js` `LGPL-2.1`) 보강 및 회귀 테스트 `scripts/test_web_motion_3d_option_a.py`를 추가했습니다. |
+
 ## 🆕 v2026-12-20 업데이트
 
 | 변경 사항 | 상세 내용 |
@@ -1160,13 +1169,6 @@ PYTHONDONTWRITEBYTECODE=1 python3 scripts/changelog.py check
 | **Jev `gemini-decision` 드라이버 추가 (TypeSafe AI API 유지)** | 기존 TypeSafe AI API(`api` 및 `systemone/typesafe`)를 그대로 유지하면서 [`jev/jev-harness.mjs`](jev/jev-harness.mjs)·[`jev/jev-plugin.mjs`](jev/jev-plugin.mjs)(`--backend systemone --driver gemini-decision --key-env GEMINI_API_KEY`)·[`jev/jev-setup.sh`](jev/jev-setup.sh)에 Google Gemini Decisions API 드라이버(`JEV_SYSTEMONE_DRIVER=gemini-decision`, 기본 `https://generativelanguage.googleapis.com/v1beta/decisions`, 기본 모델 `gemini-decision-2`, `x-goog-api-key`, `choiceCap=255`, `maxStateChars=400000`, 배치 `choice`/`noul`, `validated` 인증 티어 지원)를 추가하고 [`jev/gemini-decision.test.mjs`](jev/gemini-decision.test.mjs) 및 [`jev/plugin.test.mjs`](jev/plugin.test.mjs) 회귀 테스트를 반영했습니다. |
 | **에이전틱 워커 Top-10 오퍼레이터 번들 (`agentic-workers-top10-operators`, 총 589개 스킬)** | 주간 AI Top-10 중 이미 카탈로그에 등록된 3종([`official-agent-skills`](.agent-skills/official-agent-skills/SKILL.md) `anthropics/skills`, [`setup-matt-pocock-skills`](.agent-skills/setup-matt-pocock-skills/SKILL.md) `mattpocock/skills`, [`donchitos-game-studios`](.agent-skills/donchitos-game-studios/SKILL.md) `Donchitos/Claude-Code-Game-Studios`)은 중복 없이 유지하고, 미등록 7종을 소스 고정 오퍼레이터 스킬로 추가했습니다: [`auto-ontology`](.agent-skills/auto-ontology/SKILL.md)(`NVIDIA/auto-ontology`, Apache-2.0 — 기업 데이터 시맨틱 그래프·Apache Ossie Text-to-SQL 온톨로지 MCP/CLI/API), [`agent-desktop`](.agent-skills/agent-desktop/SKILL.md)(`vercel-labs/agent-desktop`, Apache-2.0 — OS 접근성 트리 기반 데스크톱 컴퓨터 유즈 CLI·C 라이브러리), [`openmausbot`](.agent-skills/openmausbot/SKILL.md)(`milind-soni/OpenMausBot`, Apache-2.0 — 로컬 우선 Electron 채팅방 AI 봇 팀·VM 워크스페이스), [`agent-browser`](.agent-skills/agent-browser/SKILL.md)(`vercel-labs/agent-browser`, Apache-2.0 — Rust 네이티브 ref 기반 브라우저 자동화 CLI·CDP 데몬), [`security-audit-skill`](.agent-skills/security-audit-skill/SKILL.md)(`cloudflare/security-audit-skill`, MIT — 독립 검증 6단계 보안 감사·위협 모델링 스킬), [`google-skills`](.agent-skills/google-skills/SKILL.md)(`google/skills`, Apache-2.0 — 공식 Google·Google Cloud Agent Skills 레지스트리), [`herdr`](.agent-skills/herdr/SKILL.md)(`herdrdev/herdr`, Apache-2.0 — 무-Electron Rust 멀티 에이전트 터미널 런타임·로컬/SSH 세션). 각 스킬은 `<=1536B` 정규 `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, 오프라인 `scripts/preflight.py`, 동기화 문서, 회귀 테스트 `scripts/test_agentic_workers_top10_operators.py`를 포함합니다. |
 | **`llmfit` `v1.1.26` 갱신 (총 582개 스킬)** | 기존 [`llmfit`](.agent-skills/llmfit/SKILL.md) 스킬을 `v1.1.0`(`4b9fdd9c`)에서 [`AlexsJones/llmfit`](https://github.com/AlexsJones/llmfit) `v1.1.26`(`acf199869fa85d409fdb2fdc10a8edbd1a5cf922`, MIT)으로 최신화했습니다. 멀티노드 GPU 클러스터 배치 계획(`llmfit cluster init --kubernetes` / `--ray-url` / `cluster.toml`, `cluster plan`, `cluster place`, GPU 단위 TP/PP 배치 및 Ray 토큰·평문 HTTP 안전 경계), 로컬 우선 커뮤니티 벤치마크 실측(`✓` vs 수식 추정 분리), `llmfit-web`/`llmfit-desktop`/`llmfit-python`/`skills/llmfit-advisor` 구성을 반영하고 기존 오프라인 `scripts/preflight.py` 계약을 유지했습니다. |
-
-## 🆕 v2026-12-16 업데이트
-
-| 변경 사항 | 상세 내용 |
-|--------|---------|
-| **`chrome-devtools-mcp` `v1.16.0` 갱신 (총 582개 스킬)** | 기존 [`chrome-devtools-mcp`](.agent-skills/chrome-devtools-mcp/SKILL.md) 스킬을 `v0.21.0`(`faa6c871`)에서 [`ChromeDevTools/chrome-devtools-mcp`](https://github.com/ChromeDevTools/chrome-devtools-mcp) `v1.16.0`(`57eb74e3c917bbd9965a556230a962f35d92e49a`, `BSD-3-Clause` Chromium `devtools-frontend/for_agents/` 미러)으로 최신화했습니다. 공식 번들 디버깅 스킬 8종(`chrome-devtools`, `chrome-devtools-cli`, `a11y-debugging`, `cookie-debugging`, `debug-optimize-lcp`, `inspect-in-devtools`, `memory-leak-debugging`, `troubleshooting`), 멀티 클라이언트 플러그인, Android 디버깅(`docs/debugging-android.md`), `--slim` 모드, `CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS` / `CHROME_DEVTOOLS_MCP_NO_UPDATE_CHECKS` 환경변수 및 8개 파일 SHA-256 해시를 반영했습니다. |
-| **로컬 코딩·비디오 프리비즈 오퍼레이터 번들 (`local-coding-and-video-previs-operators`, 총 582개 스킬)** | 소스 코드 없는 Windows 설치 유도/탈옥 위장 저장소 6종(`solarlifesolarservices-web/topaz-video-ai-pipeline`, `mdkishere33/topaz-video-enhance-ai`, `mk456359k-ctrl/sora-ai-jailbreak`, `vishnuvardhan118/windsurf-ai-jailbreak`, `Shamshah123/invideo-ai-environment`, `totallynotame123-png/topaz-sharpen-ai-environment`)을 보안·정책 기준으로 제외하고 검증된 소스 고정 오퍼레이터 스킬 3종을 추가했습니다: [`awesome-free-fable`](.agent-skills/awesome-free-fable/SKILL.md)(`RitOnchain/awesome-free-fable`, `MIT AND CC-BY-4.0` — `Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF` + PLE/engram `llama.cpp` 로컬 코딩 서버 및 VS Code/OpenCode 연동), [`awesome-muse-prompts`](.agent-skills/awesome-muse-prompts/SKILL.md)(`museaigen/awesome-muse-prompts`, MIT — 9개 토픽·106건 Muse Video/Image 큐레이션 프롬프트 및 `data/prompts.json` 데이터셋), [`cpp-motion-guide`](.agent-skills/cpp-motion-guide/SKILL.md)(`cth9191/cpp-motion-guide`, MIT — macOS Metal·Windows Direct3D 11 기반 C++ 3D 카메라 무브·컷 1080p MP4 프리비즈 스타터 및 `WHITEOUT.md` 워크플로). 각 스킬은 `<=1536B` 정규 `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, 오프라인 `scripts/preflight.py`, 동기화 문서, 회귀 테스트 `scripts/test_local_coding_and_video_previs_operators.py`를 포함합니다. |
 
 > 📜 이전 기록: [`changelog/ko/`](changelog/ko/) (월별 파일, 최신순).
 

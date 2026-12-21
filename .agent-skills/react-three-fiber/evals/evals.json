@@ -1,0 +1,41 @@
+{
+  "skill_name": "react-three-fiber",
+  "evals": [
+    {
+      "id": "r3f-react-version-matrix",
+      "prompt": "Add React Three Fiber to an existing React 18 + Vite app and explain which version to pin.",
+      "expected_outcome": "Runs preflight with --project to inspect package.json, detects React 18, and selects @react-three/fiber@8 instead of v9 (which requires React >=19 <19.4).",
+      "assertions": [
+        "runs offline preflight scripts/preflight.py --json before recommending installs",
+        "matches @react-three/fiber major version to React 18 (v8) vs React 19 (v9)"
+      ]
+    },
+    {
+      "id": "r3f-useframe-performance",
+      "prompt": "A rotating product viewer in R3F drops frames because useFrame calls setRotation state and creates new Vector3 instances every tick.",
+      "expected_outcome": "Refactors animation to mutate refs directly inside useFrame, reuses scratch vectors, clamps delta, and recommends frameloop='demand' with invalidate() when idle.",
+      "assertions": [
+        "removes React setState and per-frame allocations from useFrame",
+        "considers frameloop='demand' and dpr={[1, 2]} clamping"
+      ]
+    },
+    {
+      "id": "r3f-vanilla-boundary",
+      "prompt": "Set up a plain TypeScript Three.js WebGLRenderer scene without React.",
+      "expected_outcome": "Routes framework-agnostic imperative Three.js setup to threejs-fundamentals rather than adding React or @react-three/fiber.",
+      "assertions": [
+        "routes vanilla imperative Three.js scenes to threejs-fundamentals",
+        "does not introduce unrequested React or ecosystem dependencies"
+      ]
+    },
+    {
+      "id": "r3f-disposal-hygiene",
+      "prompt": "A shared GLTF material is disappearing when one of two R3F child components unmounts.",
+      "expected_outcome": "Identifies automatic JSX disposal, applies dispose={null} on shared consumers, and places manual disposal at the shared owner boundary.",
+      "assertions": [
+        "explains R3F auto-disposal vs dispose={null} for shared resources",
+        "keeps disposal owned by a single parent/cache lifecycle"
+      ]
+    }
+  ]
+}

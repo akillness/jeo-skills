@@ -1,0 +1,39 @@
+{
+  "skill_name": "pixijs",
+  "evals": [
+    {
+      "id": "pixijs-v8-async-init",
+      "prompt": "Set up a PixiJS v8 canvas inside a React component that survives StrictMode double-mounting without leaking WebGL contexts.",
+      "expected_outcome": "Runs preflight first, uses async await app.init() and app.canvas (not v7 app.view), tracks cancellation across StrictMode mount/unmount, clamps resolution <= 2, and calls app.destroy() on cleanup.",
+      "assertions": [
+        "runs offline preflight scripts/preflight.py --json first",
+        "uses PixiJS v8 async app.init() and app.canvas with StrictMode cancellation and destroy()"
+      ]
+    },
+    {
+      "id": "pixijs-pooling-and-atlas",
+      "prompt": "My PixiJS 2D particle emitter spawns 200 sprites per second and stutters due to GC and draw calls.",
+      "expected_outcome": "Introduces sprite pooling, packs textures into a spritesheet/atlas via Assets bundles, clamps ticker deltaMS, and cross-links game-perf for profiling.",
+      "assertions": [
+        "recommends sprite pooling and texture atlas/Assets bundle loading",
+        "cross-links game-perf for profiling measured frame drops"
+      ]
+    },
+    {
+      "id": "pixijs-3d-boundary",
+      "prompt": "Build a PBR 3D product configurator with GLTF models and orbit lighting.",
+      "expected_outcome": "Routes 3D PBR/GLTF work to threejs-fundamentals or react-three-fiber instead of forcing it into PixiJS.",
+      "assertions": [
+        "routes 3D PBR/GLTF scene work to threejs-fundamentals or react-three-fiber"
+      ]
+    },
+    {
+      "id": "pixijs-vector-boolean-boundary",
+      "prompt": "Compute boolean union and subtraction on cubic bezier vector paths and export clean SVG.",
+      "expected_outcome": "Distinguishes PixiJS (rasterized 2D GPU renderer) from Paper.js vector bezier/boolean geometry.",
+      "assertions": [
+        "identifies Paper.js as the right fit for bezier boolean ops and SVG export"
+      ]
+    }
+  ]
+}

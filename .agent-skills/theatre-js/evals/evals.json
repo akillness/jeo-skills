@@ -1,0 +1,40 @@
+{
+  "skill_name": "theatre-js",
+  "evals": [
+    {
+      "id": "theatre-license-split",
+      "prompt": "We want to use Theatre.js in a closed-source commercial web app. Can we bundle @theatre/studio in production?",
+      "expected_outcome": "Explains the verified per-package license split (@theatre/core and @theatre/r3f are Apache-2.0; @theatre/studio is AGPL-3.0-only), keeps @theatre/studio in devDependencies behind dev-only guards, and ships only @theatre/core with exported JSON state.",
+      "assertions": [
+        "identifies @theatre/core as Apache-2.0 and @theatre/studio as AGPL-3.0-only",
+        "excludes @theatre/studio from commercial production bundles and exports JSON state"
+      ]
+    },
+    {
+      "id": "theatre-r3f-v9-peer-warning",
+      "prompt": "Install @theatre/r3f alongside React 19 and @react-three/fiber v9.8.1 to animate our hero camera.",
+      "expected_outcome": "Runs preflight with --project, flags that @theatre/r3f@0.7.0 peer-depends on @react-three/fiber ^8.13.6 (React 18 era), and recommends driving R3F v9 camera refs directly with @theatre/core onValuesChange instead.",
+      "assertions": [
+        "runs offline preflight scripts/preflight.py --json first",
+        "warns about @theatre/r3f peer dependency on @react-three/fiber ^8.13.6"
+      ]
+    },
+    {
+      "id": "theatre-routing-boundary",
+      "prompt": "Animate a modal dialog open/close transition in React and render a 60-second React video with SRT captions to MP4.",
+      "expected_outcome": "Routes modal UI spring transitions to motion-primitives and programmatic React video rendering to remotion-best-practices (and TS diagram explainers to motion-canvas).",
+      "assertions": [
+        "routes UI state transitions to motion-primitives",
+        "routes React video/captions export to remotion-best-practices"
+      ]
+    },
+    {
+      "id": "theatre-reduced-motion-playback",
+      "prompt": "A Theatre.js camera flythrough plays automatically on page load for all users.",
+      "expected_outcome": "Adds a prefers-reduced-motion: reduce branch that seeks sheet.sequence.position directly to the readable rest frame instead of auto-playing continuous camera motion.",
+      "assertions": [
+        "respects prefers-reduced-motion: reduce by jumping to a readable rest keyframe"
+      ]
+    }
+  ]
+}
