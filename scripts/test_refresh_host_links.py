@@ -165,6 +165,48 @@ class RefreshHostLinksTests(unittest.TestCase):
         remaining = [p.name for p in q_base.iterdir() if p.is_dir()]
         self.assertEqual(remaining, ["upgrade-newest"])
 
+    def test_config_agents_prunes_dangling_shared_links_only(self) -> None:
+        cfg_agents = self.home / ".config" / "agents" / "skills"
+        cfg_agents.mkdir(parents=True)
+
+        # 1. Dangling relative symlink into shared root -> must be pruned.
+        os.symlink("../../../.agents/skills/stale-sci", cfg_agents / "stale-sci")
+        # 2. Valid relative symlink into shared root -> must be preserved.
+        os.symlink("../../../.agents/skills/alpha", cfg_agents / "alpha")
+        # 3. Valid chained symlink via shared root to an external orchestra dir -> preserved.
+        orch_dir = self.base / "orchestra" / "orch-skill"
+        orch_dir.mkdir(parents=True)
+        (orch_dir / "SKILL.md").write_text("# orch\n", encoding="utf-8")
+        os.symlink(orch_dir, self.shared / "orch-skill")
+        os.symlink("../../../.agents/skills/orch-skill", cfg_agents / "orch-skill")
+        # 4. Valid external symlink -> preserved.
+        ext_valid = self.base / "external-valid"
+        ext_valid.mkdir()
+        os.symlink(ext_valid, cfg_agents / "ext-valid")
+        # 5. Dangling external symlink (outside shared root) -> preserved.
+        os.symlink(self.base / "nonexistent-external", cfg_agents / "ext-dangling")
+        # 6. Real local directory -> preserved.
+        local_real = cfg_agents / "local-real"
+        local_real.mkdir()
+        (local_real / "SKILL.md").write_text("# local\n", encoding="utf-8")
+
+        dry = self.run_cli("--hosts", "config-agents")
+        dry_actions = {(a["host"], a["name"]): a["action"] for a in dry["actions"]}
+        self.assertEqual(dry_actions, {("config-agents", "stale-sci"): "remove-stale-link"})
+        self.assertTrue(os.path.islink(cfg_agents / "stale-sci"))
+
+        app = self.run_cli("--hosts", "config-agents", "--apply")
+        app_actions = {(a["host"], a["name"]): a["action"] for a in app["actions"]}
+        self.assertEqual(app_actions, {("config-agents", "stale-sci"): "remove-stale-link"})
+
+        self.assertFalse(os.path.lexists(cfg_agents / "stale-sci"))
+        self.assertFalse(os.path.lexists(cfg_agents / "beta"))  # must NOT create new catalog links
+        self.assertTrue(os.path.islink(cfg_agents / "alpha"))
+        self.assertTrue(os.path.islink(cfg_agents / "orch-skill"))
+        self.assertTrue(os.path.islink(cfg_agents / "ext-valid"))
+        self.assertTrue(os.path.islink(cfg_agents / "ext-dangling"))
+        self.assertTrue((local_real / "SKILL.md").is_file())
+
 
 if __name__ == "__main__":
     unittest.main()

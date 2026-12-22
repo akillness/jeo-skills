@@ -231,6 +231,77 @@ class SkillsUpgradeTests(unittest.TestCase):
         calls = hook_log.read_text(encoding="utf-8").splitlines()
         self.assertEqual(calls, ["install --dry-run", "install"])
 
+    def test_catalog_prune_removes_stale_files_and_preserves_non_catalog_skills(self) -> None:
+        res1 = self.run_upgrade()
+        self.assertEqual(res1.returncode, 0, res1.stdout + res1.stderr)
+
+        # Plant stale extra files inside catalog skill alpha.
+        alpha_dst = self.home / ".agents" / "skills" / "alpha"
+        (alpha_dst / "Tools" / "python").mkdir(parents=True)
+        (alpha_dst / "Tools" / "python" / "stale.pyd").write_bytes(b"MZstale")
+        (alpha_dst / "scripts" / "lib").mkdir(parents=True)
+        (alpha_dst / "scripts" / "lib" / "stale_cookie.py").write_text("# stale\n", encoding="utf-8")
+        (alpha_dst / "old_dir").mkdir(parents=True)
+        (alpha_dst / "old_dir" / "nested.txt").write_text("stale\n", encoding="utf-8")
+
+        # Plant non-catalog skills in ~/.agents/skills/ that MUST remain untouched.
+        shared = self.home / ".agents" / "skills"
+        remotion_dir = shared / "remotion"
+        (remotion_dir / "scripts").mkdir(parents=True)
+        (remotion_dir / "SKILL.md").write_text("# remotion\n", encoding="utf-8")
+        (remotion_dir / "scripts" / "helper.sh").write_text("#!/bin/sh\n", encoding="utf-8")
+        orch_dir = self.base / "orchestra" / "orch-skill"
+        orch_dir.mkdir(parents=True)
+        (orch_dir / "SKILL.md").write_text("# orch\n", encoding="utf-8")
+        os.symlink(orch_dir, shared / "orch-skill")
+        custom_dir = shared / "custom-local"
+        custom_dir.mkdir(parents=True)
+        (custom_dir / "SKILL.md").write_text("# custom\n", encoding="utf-8")
+
+        dry = self.run_upgrade("--dry-run")
+        self.assertEqual(dry.returncode, 0, dry.stdout + dry.stderr)
+        self.assertIn("would prune 3 stale file(s)", dry.stdout)
+        self.assertTrue((alpha_dst / "Tools" / "python" / "stale.pyd").exists())
+
+        res2 = self.run_upgrade()
+        self.assertEqual(res2.returncode, 0, res2.stdout + res2.stderr)
+        self.assertIn("pruned 3 stale file(s)", res2.stdout)
+        self.assertFalse((alpha_dst / "Tools" / "python" / "stale.pyd").exists())
+        self.assertFalse((alpha_dst / "scripts" / "lib" / "stale_cookie.py").exists())
+        self.assertFalse((alpha_dst / "old_dir").exists())
+        self.assertTrue((alpha_dst / "SKILL.md").is_file())
+
+        # Non-catalog entries strictly preserved.
+        self.assertTrue((remotion_dir / "SKILL.md").is_file())
+        self.assertTrue((remotion_dir / "scripts" / "helper.sh").is_file())
+        self.assertTrue(os.path.islink(shared / "orch-skill"))
+        self.assertTrue((custom_dir / "SKILL.md").is_file())
+
+        # Idempotent subsequent run.
+        res3 = self.run_upgrade()
+        self.assertEqual(res3.returncode, 0, res3.stdout + res3.stderr)
+        self.assertIn("updated 0/", res3.stdout)
+        self.assertIn("pruned 0 stale file(s)", res3.stdout)
+
+    def test_config_agents_dangling_symlink_pruned_and_verified(self) -> None:
+        cfg_agents = self.home / ".config" / "agents" / "skills"
+        cfg_agents.mkdir(parents=True)
+        ext_skill = self.base / "ext-skill"
+        ext_skill.mkdir()
+        (ext_skill / "SKILL.md").write_text("# ext\n", encoding="utf-8")
+
+        os.symlink("../../../.agents/skills/removed-bio", cfg_agents / "removed-bio")
+        os.symlink("../../../.agents/skills/alpha", cfg_agents / "alpha")
+        os.symlink(ext_skill, cfg_agents / "ext")
+
+        res = self.run_upgrade(extra_env={"SKILLS_UPGRADE_HOSTS": "claude,config-agents"})
+        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+        self.assertFalse(os.path.lexists(cfg_agents / "removed-bio"))
+        self.assertTrue(os.path.islink(cfg_agents / "alpha"))
+        self.assertTrue(os.path.islink(cfg_agents / "ext"))
+        self.assertIn("broken_links=0", res.stdout)
+        self.assertIn("verification: PASS", res.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

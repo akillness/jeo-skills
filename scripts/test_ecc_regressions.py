@@ -145,7 +145,7 @@ class ECCProposalRegressions(unittest.TestCase):
         self.assertIn("hooks=strict", result.stdout)
         self.assertEqual(
             self.command_lines(result.stdout),
-            ["npx --yes --package ecc-universal ecc setup --mode claude-plugin --scope local --hooks strict --dry-run --json"],
+            ["npx --yes --package ecc-universal@2.2.3 ecc setup --mode claude-plugin --scope local --hooks strict --dry-run --json"],
         )
         self.assert_side_effect_free()
 

@@ -25,6 +25,10 @@ jobs:
         run: python3 scripts/validate-catalog-projections.py --self-test-rule-f
       - name: Link scanner scope and path regressions
         run: python3 -B scripts/test_link_targets.py -v
+      - name: Static security lint regressions
+        run: python3 -B scripts/test_security_lint_skills.py -v
+      - name: Static security lint across catalog
+        run: python3 -B scripts/security-lint-skills.py
       - name: Catalog projections and scoped strict links
         run: python3 -B scripts/validate-catalog-projections.py --strict-links
       - name: SKILL.md frontmatter is loadable by skill CLIs

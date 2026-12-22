@@ -46,11 +46,11 @@ echo "[1/3] Installing the slides-grab npm package into ${SLIDES_GRAB_DIR}"
 mkdir -p "$SLIDES_GRAB_DIR"
 ( cd "$SLIDES_GRAB_DIR" \
   && { [ -f package.json ] || npm init -y >/dev/null 2>&1; } \
-  && npm install slides-grab ) \
+  && npm install slides-grab@1.5.2 ) \
   && echo "  ✅ slides-grab installed"
 
 echo "[2/3] Installing Playwright Chromium (render / validate / export pipeline)"
-( cd "$SLIDES_GRAB_DIR" && npx --yes playwright install chromium ) \
+( cd "$SLIDES_GRAB_DIR" && { npx --no-install playwright install chromium 2>/dev/null || npx --yes playwright@1.66.1 install chromium; } ) \
   && echo "  ✅ Chromium ready" \
   || echo "  ⚠️  Chromium install failed — re-run: (cd $SLIDES_GRAB_DIR && npx playwright install chromium)"
 
@@ -63,7 +63,7 @@ else
     AGENT_FLAGS+=( -a "$a" )
   done
   ( cd "$SLIDES_GRAB_DIR" \
-    && npx --yes skills add ./node_modules/slides-grab -g "${AGENT_FLAGS[@]}" --yes --copy ) \
+    && npx --yes skills@1.12.2 add ./node_modules/slides-grab -g "${AGENT_FLAGS[@]}" --yes ) \
     && echo "  ✅ skills registered for: ${SLIDES_GRAB_AGENTS}" \
     || echo "  ⚠️  'npx skills add' failed — register later from ${SLIDES_GRAB_DIR}/node_modules/slides-grab"
 fi

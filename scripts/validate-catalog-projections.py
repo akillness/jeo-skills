@@ -756,6 +756,27 @@ def validate_links(repo_root: Path) -> str:
     )
     return "rule 7/8: 0 broken links in enforced scope (deferred, vendored and explicit exceptions excluded)"
 
+def validate_security(repo_root: Path) -> str:
+    """Run the fail-closed static security linter across `.agent-skills/`."""
+    import importlib.util
+
+    linter_path = Path(__file__).resolve().parent / "security-lint-skills.py"
+    spec = importlib.util.spec_from_file_location("security_lint_skills", linter_path)
+    require(spec is not None and spec.loader is not None, f"security linter not found: {linter_path}")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    findings = module.lint_directory(repo_root / ".agent-skills")
+    require(
+        not findings,
+        "security lint failed: "
+        + "; ".join(
+            f"{f['rule']} {f['path']}:{f['line']} ({f['detail']})" for f in findings[:8]
+        )
+        + (f" (+{len(findings) - 8} more)" if len(findings) > 8 else ""),
+    )
+    return "security lint: 0 findings across .agent-skills"
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Validate manifest-derived TOON and README skill catalog projections.")
     parser.add_argument("--repo-root", default=".", type=Path, help="repository root containing .agent-skills (default: current directory)")
@@ -776,6 +797,7 @@ def main() -> int:
         validate_readme(repo_root / "README.ko.md", "## 📚 스킬 목록", KOREAN_HEADINGS, categories, len(skill_names))
         validate_readme(repo_root / "README.es-ES.md", "## 📚 Lista de Habilidades", SPANISH_HEADINGS, categories, len(skill_names))
         frozen_summary = validate_frontmatter_frozen(repo_root, require_applied=args.gate1)
+        security_summary = validate_security(repo_root)
         link_summary = validate_links(repo_root) if strict_links else None
     except ValidationError as error:
         print(f"catalog projection validation failed: {error}", file=sys.stderr)
@@ -783,6 +805,7 @@ def main() -> int:
 
     print(f"catalog projections valid: {len(skill_names)} skills, {len(categories)} categories, {toon_records} TOON records, 3 README tables, {loadable} loadable SKILL.md documents")
     print(frozen_summary)
+    print(security_summary)
     print(link_summary if link_summary else "rule 7/8: not enforced in this run (pass --strict-links)")
     return 0
 

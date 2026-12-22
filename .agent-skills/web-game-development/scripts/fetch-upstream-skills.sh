@@ -8,6 +8,7 @@
 set -euo pipefail
 
 UPSTREAM_REPO="https://github.com/MengTo/Skills.git"
+UPSTREAM_COMMIT="${UPSTREAM_COMMIT:-e822e1e038c94172ed35ecf986c81249795bb7a8}"
 UPSTREAM_SUBDIR="agent-skills/game-development"
 SKILLS_ROOT="${SKILLS_ROOT:-$HOME/.agents/skills}"
 
@@ -139,14 +140,20 @@ for skill in "${REQUESTED_SKILLS[@]}"; do
   fi
 done
 
+if [[ ! "$UPSTREAM_COMMIT" =~ ^[0-9a-f]{40}$ ]]; then
+  echo "✗ UPSTREAM_COMMIT must be a 40-character lowercase hex SHA, got: '$UPSTREAM_COMMIT'" >&2
+  exit 1
+fi
+
 echo "Upstream repo:    $UPSTREAM_REPO"
+echo "Upstream commit:  $UPSTREAM_COMMIT"
 echo "Upstream subdir:  $UPSTREAM_SUBDIR"
 echo "Destination root: $SKILLS_ROOT"
 echo "Skills requested: ${VALID_SKILLS[*]}"
 echo
 
 if [[ $DRY_RUN -eq 1 ]]; then
-  echo "[dry-run] Would sparse-checkout '$UPSTREAM_SUBDIR' from $UPSTREAM_REPO"
+  echo "[dry-run] Would sparse-fetch '$UPSTREAM_SUBDIR' from $UPSTREAM_REPO @ $UPSTREAM_COMMIT"
   for skill in "${VALID_SKILLS[@]}"; do
     echo "[dry-run] Would copy $UPSTREAM_SUBDIR/$skill -> $SKILLS_ROOT/$skill"
   done
@@ -158,6 +165,10 @@ if ! command -v git >/dev/null 2>&1; then
   exit 1
 fi
 
+if [[ -L "$SKILLS_ROOT" ]]; then
+  echo "✗ Refusing symlinked destination root: $SKILLS_ROOT" >&2
+  exit 1
+fi
 mkdir -p "$SKILLS_ROOT"
 
 SCRATCH_DIR="$(mktemp -d)"
@@ -166,9 +177,13 @@ cleanup() {
 }
 trap cleanup EXIT
 
-echo "Cloning (sparse) $UPSTREAM_REPO ..."
-git clone --depth 1 --filter=blob:none --sparse "$UPSTREAM_REPO" "$SCRATCH_DIR/repo" >/dev/null
+echo "Fetching (sparse, commit ${UPSTREAM_COMMIT}) $UPSTREAM_REPO ..."
+git init -q "$SCRATCH_DIR/repo"
+git -C "$SCRATCH_DIR/repo" remote add origin "$UPSTREAM_REPO"
+git -C "$SCRATCH_DIR/repo" sparse-checkout init --cone >/dev/null
 git -C "$SCRATCH_DIR/repo" sparse-checkout set "$UPSTREAM_SUBDIR" >/dev/null
+git -C "$SCRATCH_DIR/repo" fetch --depth 1 --filter=blob:none origin "$UPSTREAM_COMMIT" >/dev/null
+git -C "$SCRATCH_DIR/repo" checkout -q FETCH_HEAD
 
 SOURCE_DIR="$SCRATCH_DIR/repo/$UPSTREAM_SUBDIR"
 if [[ ! -d "$SOURCE_DIR" ]]; then
@@ -179,6 +194,10 @@ fi
 for skill in "${VALID_SKILLS[@]}"; do
   src="$SOURCE_DIR/$skill"
   dest="$SKILLS_ROOT/$skill"
+  if [[ -L "$dest" ]]; then
+    echo "✗ Refusing symlinked destination: $dest" >&2
+    exit 1
+  fi
   if [[ ! -d "$src" ]]; then
     echo "✗ Sub-skill folder missing upstream: $skill" >&2
     continue

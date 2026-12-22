@@ -120,13 +120,13 @@ emit_proposal_json() {
     claude)
       first="${2-}"
       second="${3-}"
-      say "jevproposal={\"summary\":\"Select the Claude ECC installation branch: claude plugin path with explicit scope and hook profile\",\"branch\":\"install-path\",\"harness\":\"claude\",\"plan\":{\"mode\":\"claude-plugin\",\"scope\":\"$first\",\"hooks\":\"$second\",\"sequence\":[\"npx --yes --package ecc-universal ecc setup --mode claude-plugin --scope $first --hooks $second --dry-run --json\",\"npx --yes --package ecc-universal ecc setup --mode claude-plugin --scope $first --hooks $second --yes --json\"]}}"
+      say "jevproposal={\"summary\":\"Select the Claude ECC installation branch: claude plugin path with explicit scope and hook profile\",\"branch\":\"install-path\",\"harness\":\"claude\",\"plan\":{\"mode\":\"claude-plugin\",\"scope\":\"$first\",\"hooks\":\"$second\",\"sequence\":[\"npx --yes --package ecc-universal@2.2.3 ecc setup --mode claude-plugin --scope $first --hooks $second --dry-run --json\",\"npx --yes --package ecc-universal@2.2.3 ecc setup --mode claude-plugin --scope $first --hooks $second --yes --json\"]}}"
       ;;
     codex)
       say "jevproposal={\"summary\":\"Select the Codex branch: native marketplace add and plugin add; hook trust is provider-owned\",\"branch\":\"install-path\",\"harness\":\"codex\",\"plan\":{\"mode\":\"native-marketplace\",\"sequence\":[\"codex plugin marketplace add affaan-m/ECC\",\"codex plugin add ecc@ecc --json\"]}}"
       ;;
     kimi)
-      say "jevproposal={\"summary\":\"Select the Kimi branch: project-local ECC adapter via npx core install; ECC does not configure Kimi hooks\",\"branch\":\"install-path\",\"harness\":\"kimi\",\"plan\":{\"mode\":\"project-local-adapter\",\"target\":\"kimi\",\"sequence\":[\"npx --yes --package ecc-universal ecc install --profile core --target kimi --dry-run\",\"npx --yes --package ecc-universal ecc install --profile core --target kimi\"]}}"
+      say "jevproposal={\"summary\":\"Select the Kimi branch: project-local ECC adapter via npx core install; ECC does not configure Kimi hooks\",\"branch\":\"install-path\",\"harness\":\"kimi\",\"plan\":{\"mode\":\"project-local-adapter\",\"target\":\"kimi\",\"sequence\":[\"npx --yes --package ecc-universal@2.2.3 ecc install --profile core --target kimi --dry-run\",\"npx --yes --package ecc-universal@2.2.3 ecc install --profile core --target kimi\"]}}"
       ;;
   esac
 }
@@ -161,7 +161,7 @@ plan() {
       say "scope=$scope"
       say "hooks=$hooks"
       say 'action=PREVIEW_ONLY'
-      quote_command npx --yes --package ecc-universal ecc setup --mode claude-plugin --scope "$scope" --hooks "$hooks" --dry-run --json
+      quote_command npx --yes --package ecc-universal@2.2.3 ecc setup --mode claude-plugin --scope "$scope" --hooks "$hooks" --dry-run --json
       if [ "$PLAN_PROPOSAL" = yes ]; then
         say 'note=proposal is decision evidence only; final apply always requires human confirmation and provider authorization'
         emit_proposal_json claude "$scope" "$hooks"
@@ -188,7 +188,7 @@ plan() {
       say 'mode=plan'
       say 'target=kimi'
       say 'action=PREVIEW_ONLY'
-      quote_command npx --yes --package ecc-universal ecc install --profile core --target kimi --dry-run
+      quote_command npx --yes --package ecc-universal@2.2.3 ecc install --profile core --target kimi --dry-run
       if [ "$PLAN_PROPOSAL" = yes ]; then
         say 'note=ECC does not configure lifecycle hooks for Kimi'
         emit_proposal_json kimi

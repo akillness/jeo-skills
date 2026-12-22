@@ -2,15 +2,16 @@ N:artex
 D:AI autonomous penetration testing and offensive security system using BaaRai/ARTEX. Coordinates reconnaissance, API security audits, patch diffing, code auditing, and exploit payload generation across automated security 
 G:artex infrastructure security penetration-testing api-security recon code-audit patch-diff exploit-generation
 U[4]:
-  Running and Debugging Playwright tests references/playwright-tests.md
-  Request mocking references/request-mocking.md
-  Running Playwright code references/running-code.md
-  Browser session management references/session-management.md
+  Authorized penetration testing and red/purple-team exercises with written scope
+  Coordinated reconnaissance, API security auditing, patch diffing, source code auditing, and evidence-backed fi
+  Deploying or configuring a self-hosted ARTEX instance via Docker Compose or a local Go build
+  Routing focused tasks to the specialized sub-skills bundled under skills/
 S[5]{n,action}:
-  1,Browser Automation with playwright-cli
-  2,Quick start
-  3,Commands
-  4,Core
-  5,Navigation
-R[1]:
-  Follow repository conventions and verify changes
+  1,Confirm written authorization scope and isolated lab or container boundaries before touching any target
+  2,Inspect .env.example; docker-compose.yml; and Go (>=1.26) / Docker prerequisites before running install.sh or 
+  3,Visit http://localhost:8787/setup using the one-time setup token from container logs (docker compose logs arte
+  4,Dispatch specialized security workflows to the appropriate sub-skill under skills/
+  5,Bind every finding to captured HTTP traffic or reproducible lab evidence and verify before reporting
+R[2]:
+  Operate strictly in authorized engagements and isolated lab VMs; never target unowned or out-of-scope hosts
+  Gate Docker/Go builds, container launches, and lab PoC execution with explicit user confirmation

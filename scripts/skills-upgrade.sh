@@ -27,7 +27,7 @@ DRY_RUN=0
 SKIP_PULL=0
 REPLACE_COPIES=0
 FORCE_FULL=0
-HOSTS="${SKILLS_UPGRADE_HOSTS:-claude,pi,gjc,antigravity,aside-user}"
+HOSTS="${SKILLS_UPGRADE_HOSTS:-claude,pi,gjc,antigravity,aside-user,config-agents}"
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -80,7 +80,7 @@ step "2/6 catalog doctor"
 step "3/6 shared-root refresh (never per-host copy targets)"
 if [[ "$FORCE_FULL" -eq 0 ]] && [[ -f "$REPO_DIR/.agent-skills/skills.json" ]] && [[ -f "$REPO_DIR/.agent-skills/jeo-skill/scripts/install_support.py" ]]; then
   PYTHONDONTWRITEBYTECODE=1 python3 - "$REPO_DIR/.agent-skills" "$HOME/.agents/skills" "$DRY_RUN" <<'PY'
-import importlib.util, json, os, pathlib, sys
+import importlib.util, json, os, pathlib, shutil, sys
 
 src_root = pathlib.Path(sys.argv[1])
 dst_root = pathlib.Path(sys.argv[2])
@@ -93,10 +93,9 @@ spec.loader.exec_module(install_support)
 catalog = json.loads((src_root / "skills.json").read_text(encoding="utf-8"))
 skills = [s["name"] for s in catalog.get("skills", []) if isinstance(s, dict) and s.get("name")]
 
-def tree_differs(src_dir: pathlib.Path, dst_dir: pathlib.Path) -> bool:
-    if not dst_dir.is_dir() or dst_dir.is_symlink():
-        return True
+def scan_source(src_dir: pathlib.Path):
     src_files = {}
+    src_dirs = set()
     stack = [(src_dir, "")]
     while stack:
         cur, rel = stack.pop()
@@ -107,46 +106,116 @@ def tree_differs(src_dir: pathlib.Path, dst_dir: pathlib.Path) -> bool:
                     continue
                 r = f"{rel}/{name}" if rel else name
                 if entry.is_dir(follow_symlinks=False):
+                    src_dirs.add(r)
                     stack.append((pathlib.Path(entry.path), r))
                 elif entry.is_file(follow_symlinks=False):
                     st = entry.stat(follow_symlinks=False)
                     src_files[r] = (st.st_size, st.st_mtime_ns)
-    for r, (sz, mtime_ns) in src_files.items():
-        target = dst_dir / r
+    return src_dirs, src_files
+
+def find_stale_entries(src_dirs, src_files, dst_dir: pathlib.Path):
+    stale_files = []
+    stale_dirs = []
+    if not dst_dir.is_dir() or dst_dir.is_symlink():
+        return stale_files, stale_dirs
+    stack = [(dst_dir, "")]
+    while stack:
+        cur, rel = stack.pop()
+        with os.scandir(cur) as it:
+            for entry in it:
+                name = entry.name
+                if name in {".DS_Store", "__pycache__"} or name.endswith(".pyc"):
+                    continue
+                if not rel and name == ".skill_id":
+                    continue
+                r = f"{rel}/{name}" if rel else name
+                p = pathlib.Path(entry.path)
+                if entry.is_symlink():
+                    stale_files.append(p)
+                elif entry.is_dir(follow_symlinks=False):
+                    if r not in src_dirs:
+                        stale_dirs.append(p)
+                    stack.append((p, r))
+                elif entry.is_file(follow_symlinks=False):
+                    if r not in src_files:
+                        stale_files.append(p)
+    return stale_files, stale_dirs
+
+def prune_stale(dst_dir: pathlib.Path, stale_files, stale_dirs):
+    dst_resolved = dst_dir.resolve()
+    for fpath in stale_files:
         try:
-            st = os.lstat(target)
+            if fpath.is_symlink() or fpath.is_file():
+                fpath.unlink()
         except FileNotFoundError:
-            return True
-        if not target.is_file() or os.path.islink(target) or st.st_size != sz:
-            return True
-        if st.st_mtime_ns != mtime_ns:
-            src_f = src_dir / r
-            if install_support._sha256_file(src_f) != install_support._sha256_file(target):
-                return True
-    return False
+            pass
+    for dpath in sorted(stale_dirs, key=lambda p: len(p.parts), reverse=True):
+        if dpath.is_symlink() or not dpath.exists():
+            continue
+        try:
+            dpath.resolve().relative_to(dst_resolved)
+        except ValueError:
+            continue
+        # Remove leftover housekeeping files (.DS_Store, __pycache__, *.pyc) before rmdir.
+        try:
+            dpath.rmdir()
+        except OSError:
+            shutil.rmtree(dpath)
+
+def tree_differs(src_dir: pathlib.Path, dst_dir: pathlib.Path):
+    if not dst_dir.is_dir() or dst_dir.is_symlink():
+        return True, [], []
+    src_dirs, src_files = scan_source(src_dir)
+    stale_files, stale_dirs = find_stale_entries(src_dirs, src_files, dst_dir)
+    differs = bool(stale_files or stale_dirs)
+    if not differs:
+        for r, (sz, mtime_ns) in src_files.items():
+            target = dst_dir / r
+            try:
+                st = os.lstat(target)
+            except FileNotFoundError:
+                differs = True
+                break
+            if not target.is_file() or os.path.islink(target) or st.st_size != sz:
+                differs = True
+                break
+            if st.st_mtime_ns != mtime_ns:
+                src_f = src_dir / r
+                if install_support._sha256_file(src_f) != install_support._sha256_file(target):
+                    differs = True
+                    break
+    return differs, stale_files, stale_dirs
 
 if not dry_run:
     dst_root.mkdir(parents=True, exist_ok=True)
 
 changed = []
+total_pruned_files = 0
+pruned_skills = 0
 for name in skills:
     sdir = src_root / name
     if not (sdir / "SKILL.md").is_file():
         continue
     ddir = dst_root / name
-    if tree_differs(sdir, ddir):
+    differs, stale_files, stale_dirs = tree_differs(sdir, ddir)
+    if differs:
         changed.append(name)
+        if stale_files or stale_dirs:
+            pruned_skills += 1
+            total_pruned_files += len(stale_files)
         if not dry_run:
+            if ddir.is_dir() and not ddir.is_symlink() and (stale_files or stale_dirs):
+                prune_stale(ddir, stale_files, stale_dirs)
             install_support.copy_tree(sdir, ddir)
 
 if dry_run:
-    print(f"incremental sync plan: {len(changed)}/{len(skills)} catalog skill(s) differ")
+    print(f"incremental sync plan: {len(changed)}/{len(skills)} catalog skill(s) differ (would prune {total_pruned_files} stale file(s) across {pruned_skills} skill(s))")
     for n in changed[:20]:
         print(f"would sync: {dst_root / n}")
     if len(changed) > 20:
         print(f"  ... and {len(changed) - 20} more")
 else:
-    print(f"incremental sync: updated {len(changed)}/{len(skills)} catalog skill(s)")
+    print(f"incremental sync: updated {len(changed)}/{len(skills)} catalog skill(s) (pruned {total_pruned_files} stale file(s) across {pruned_skills} skill(s))")
 PY
   if [[ "$DRY_RUN" -eq 0 ]] && [[ ! -d "$HOME/.agents/skills/context7" ]]; then
     "$JEO_SKILL_CMD" install context7 --global --source "$REPO_DIR" --yes >/dev/null || true
@@ -302,6 +371,7 @@ if [[ "$DRY_RUN" -eq 0 ]]; then
       jeo) ROOT="$HOME/.jeo/skills" ;;
       aside-user) ROOT="$HOME/.aside/u/0/skills/user" ;;
       opencode-config) ROOT="$HOME/.config/opencode/skills" ;;
+      config-agents) ROOT="$HOME/.config/agents/skills" ;;
       *) continue ;;
     esac
     if [[ -d "$ROOT" ]]; then

@@ -55,7 +55,13 @@ SHARED_ROOT_HOSTS: dict[str, Path] = {
     "jeo": Path("~/.jeo/skills"),
 }
 
-SUPPORTED_HOSTS = {**DEFAULT_HOSTS, **SHARED_ROOT_HOSTS}
+# Host roots where only dangling symlinks pointing into ~/.agents/skills/* are pruned
+# (valid symlinks — whether into shared root or elsewhere — and real entries are preserved).
+PRUNE_DANGLING_HOSTS: dict[str, Path] = {
+    "config-agents": Path("~/.config/agents/skills"),
+}
+
+SUPPORTED_HOSTS = {**DEFAULT_HOSTS, **SHARED_ROOT_HOSTS, **PRUNE_DANGLING_HOSTS}
 
 
 def shared_root() -> Path:
@@ -257,6 +263,22 @@ def plan_host(
 
 
 
+def plan_dangling_shared_links(host: str, root: Path, shared: Path) -> list[dict]:
+    """Plan removal of dangling symlinks inside `root` that point into `shared`."""
+    skip = _host_is_symlinked_or_missing(root, shared)
+    if skip:
+        return [{"host": host, "name": "<root>", "action": skip, "detail": str(root)}]
+    actions: list[dict] = []
+    for entry in sorted(root.iterdir()):
+        if not os.path.islink(entry):
+            continue
+        raw = Path(os.readlink(entry))
+        resolved = _resolve_link_target(root, raw)
+        if not entry.exists() and is_inside_shared(resolved, shared):
+            actions.append(_action(host, entry.name, "remove-stale-link", detail=f"target={resolved}"))
+    return actions
+
+
 def plan_shared_link_prune(shared: Path, roots: dict[str, Path] | None = None) -> list[dict]:
     """Plan removal of redundant symlinks in shared-root hosts that point into `shared`.
 
@@ -435,8 +457,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument(
         "--hosts",
-        default=",".join(DEFAULT_HOSTS),
-        help="comma-separated host ids (default: %s)" % ",".join(DEFAULT_HOSTS),
+        default=",".join((*DEFAULT_HOSTS, *PRUNE_DANGLING_HOSTS)),
+        help="comma-separated host ids (default: %s)" % ",".join((*DEFAULT_HOSTS, *PRUNE_DANGLING_HOSTS)),
     )
     parser.add_argument("--apply", action="store_true", help="write changes; without it this is a dry-run report")
     parser.add_argument(
@@ -500,7 +522,10 @@ def main() -> int:
             plan.extend(exp_actions)
         for host, root in host_roots.items():
             if host in host_ids:
-                plan.extend(plan_host(host, root, shared, catalog, args.replace_copies, extra_slots=extra_slots))
+                if host in PRUNE_DANGLING_HOSTS:
+                    plan.extend(plan_dangling_shared_links(host, root, shared))
+                else:
+                    plan.extend(plan_host(host, root, shared, catalog, args.replace_copies, extra_slots=extra_slots))
         if args.prune_shared_links:
             plan.extend(plan_shared_link_prune(shared, {h: SUPPORTED_HOSTS[h] for h in SHARED_ROOT_HOSTS}))
 

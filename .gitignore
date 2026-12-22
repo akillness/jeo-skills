@@ -52,7 +52,7 @@ dist/
 downloads/
 eggs/
 .eggs/
-lib/
+/lib/
 lib64/
 # Exception: scripts/lib is source code, not a venv
 !scripts/lib/

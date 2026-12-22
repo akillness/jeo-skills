@@ -42,24 +42,17 @@ ensure_docker(){
   esac
 }
 
-# install_docker_linux uses get.docker.com only on the distros it supports. That
-# script keys its repo URL off /etc/os-release ID + codename, so on derivatives
-# such as Kali it writes a repo for a nonexistent release (debian kali-rolling)
-# and leaves apt broken. Other apt-based distros get the distro's own packages.
+# install_docker_linux avoids remote pipe-to-shell scripts in favor of distro
+# apt packages (or manual official installation on non-apt distributions).
 install_docker_linux(){
   local id="" id_like=""
   if [ -r /etc/os-release ]; then
     id="$(. /etc/os-release && echo "${ID:-}")"
     id_like="$(. /etc/os-release && echo "${ID_LIKE:-}")"
   fi
-  case "$id" in
-    ubuntu|debian|raspbian|centos|fedora|rhel|sles)
-      curl -fsSL https://get.docker.com | sh
-      return ;;
-  esac
   command -v apt-get >/dev/null 2>&1 \
-    || die "automatic Docker install is not supported on '${id:-unknown}'; please install docker + the compose plugin yourself and retry"
-  info "'${id:-unknown}' (like: ${id_like:-n/a}) is not supported by get.docker.com; installing from the distro's apt repos"
+    || die "automatic Docker install is not supported on '${id:-unknown}'; please install docker + the compose plugin from https://docs.docker.com/engine/install/ and retry"
+  info "'${id:-unknown}' (like: ${id_like:-n/a}): installing Docker from the distro's apt repos"
   # Drop a broken repo left by an earlier get.docker.com run (it fails every apt update).
   # Match the URI and the distro id anywhere in the file: in a one-line .list entry
   # they share a line, but in a deb822 .sources file the URIs and Suites fields are
