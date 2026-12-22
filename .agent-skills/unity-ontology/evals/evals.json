@@ -1,0 +1,42 @@
+{
+  "skill_name": "unity-ontology",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Pin and check prerequisites for the Unity Ontology prototype in unitycatalog/unitycatalog.",
+      "expected_output": "Runs offline scripts/preflight.py --json first, pins specifically to the experimental ontology branch (b71d00c6a4ce56a24d05c8c3d056de25d1f749cf) rather than main, lists JDK 17+/uv/Docker/Rust/Bun/buf prerequisites, and notes Apache-2.0 plus early-prototype status.",
+      "assertions": [
+        "Runs or recommends offline scripts/preflight.py --json first",
+        "Explicitly pins branch ontology (b71d00c6a4ce56a24d05c8c3d056de25d1f749cf), not main",
+        "Flags experimental / evolving API status and planned Ossie/OKF features"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "If a user lacks SELECT access on `acme.sales.refunds`, does Unity Ontology hide a published Page that explains the refund policy?",
+      "expected_output": "Clarifies that table permissions only hide links to restricted tables on Pages and hide Snippets linking to unreadable tables in MCP search; Page body text itself depends only on domain visibility and DRAFT/PUBLISHED state. Also notes auth is OFF by default unless --auth is enabled.",
+      "assertions": [
+        "Distinguishes link/snippet filtering from Page body visibility",
+        "Flags that authorization is OFF by default in local/demo starts"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "My wiki sync wants to delete 90% of its snippets (18 of 20) — should I rerun with `--force` automatically?",
+      "expected_output": "Explains the server deletion fail-safe (>10 snippets and >75% share) protects against accidental source drops and refuses to pass --force automatically without explicit inspection and owner approval.",
+      "assertions": [
+        "Identifies the >10 and >75% deletion fail-safe",
+        "Refuses running --force without manual review and explicit approval"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "When should I pick unity-ontology over auto-ontology, helix-foundry, or open-ontologies?",
+      "expected_output": "Routes catalog governance with Pages/Snippets/Domains/bearer-token MCP permissions to unity-ontology (Stage 5), SQL schema/query-history semantic drafting to auto-ontology (Stage 1), multi-source DB/doc KG integration to helix-foundry (Stage 4), and OWL/SHACL formal validation and rollback proofs to open-ontologies (Stage 6).",
+      "assertions": [
+        "Routes catalog governance and permissioned MCP definitions to unity-ontology",
+        "Differentiates unity-ontology from auto-ontology, helix-foundry, and open-ontologies"
+      ]
+    }
+  ]
+}

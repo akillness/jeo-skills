@@ -366,11 +366,11 @@ node ~/.agents/jev/jev-harness.mjs --profile "${JEV_PROFILE:?Select the current 
 
 ## 📚 Skills List
 
-> Generated from `.agent-skills/skills.json` · 604 skills · expand a category to see its skills.
+> Generated from `.agent-skills/skills.json` · 607 skills · expand a category to see its skills.
 
-### 🌐 Web (85)
+### 🌐 Web (87)
 
-Subcategories: `frontend` (16), `backend` (4), `design` (18), `api` (2), `auth` (1), `data` (14), `testing` (6), `accessibility` (1), `performance` (1), `graphics` (15), `capture` (7)
+Subcategories: `frontend` (16), `backend` (4), `design` (18), `api` (2), `auth` (1), `data` (16), `testing` (6), `accessibility` (1), `performance` (1), `graphics` (15), `capture` (7)
 
 <details>
 <summary>Show Web skills</summary>
@@ -462,12 +462,14 @@ Subcategories: `frontend` (16), `backend` (4), `design` (18), `api` (2), `auth` 
 | `ui-ux-pro-max` |
 | `react-three-fiber` |
 | `pixijs` |
+| `ontology-anything` |
+| `ontology-playground` |
 
 </details>
 
-### 🏗 Infrastructure (37)
+### 🏗 Infrastructure (38)
 
-Subcategories: `deployment` (3), `environment` (2), `observability` (4), `security` (12), `cloud-data` (9), `automation` (0), `tooling` (7)
+Subcategories: `deployment` (3), `environment` (2), `observability` (4), `security` (12), `cloud-data` (10), `automation` (0), `tooling` (7)
 
 <details>
 <summary>Show Infrastructure skills</summary>
@@ -511,6 +513,7 @@ Subcategories: `deployment` (3), `environment` (2), `observability` (4), `securi
 | `gembridge` |
 | `gggateway` |
 | `security-audit-skill` |
+| `unity-ontology` |
 
 </details>
 
@@ -1132,6 +1135,7 @@ The manifest `.agent-skills/skills.json` is authoritative. Edit metadata there, 
 
 | Change | Details |
 |--------|---------|
+| **Ontology stack operators (`ontology-stack-operators`, `607 skills total`)** | Adds the 3 missing source-pinned ontology operator skills from the 6-repo ontology stack (`604 -> 607`), keeping existing [`auto-ontology`](.agent-skills/auto-ontology/SKILL.md), [`helix-foundry`](.agent-skills/helix-foundry/SKILL.md), and [`open-ontologies`](.agent-skills/open-ontologies/SKILL.md) intact (stale vs upstream HEAD: +66, +3,581, and +484 commits respectively): [`ontology-anything`](.agent-skills/ontology-anything/SKILL.md) (`web` / `data`, [`gogoymh/ontology-anything`](https://github.com/gogoymh/ontology-anything) @ `70ed464b4562df8495e65836a2cafdcfa81c1747`, `v0.1.0`, `Apache-2.0`, Korean HWP/multimodal provenance extraction), [`ontology-playground`](.agent-skills/ontology-playground/SKILL.md) (`web` / `data`, [`microsoft/Ontology-Playground`](https://github.com/microsoft/Ontology-Playground) @ `7bf7acb427424ce68f917fa26f484fb06ca42051`, Preview, `MIT`, visual browser designer & RDF/XML export; no Turtle input), and [`unity-ontology`](.agent-skills/unity-ontology/SKILL.md) (`infrastructure` / `cloud-data`, [`unitycatalog/unitycatalog`](https://github.com/unitycatalog/unitycatalog/tree/ontology) branch **`ontology`** @ `b71d00c6a4ce56a24d05c8c3d056de25d1f749cf`, `0.9.0-SNAPSHOT`, `Apache-2.0`, experimental catalog governance & MCP; auth OFF by default). Adds the `ontology-stack-operators` bundle and `ontology-six-stage-lifecycle` relationship group, extends `ontology-and-code-graphs`, includes verified SHA-256 digests in `references/source.json`, `<=1536B` `SKILL.toon`, `references/upstream.md`, `evals/evals.json`, offline `scripts/preflight.py`, and `scripts/test_ontology_stack_operators.py`. |
 | **`cinetic` operator skill (`604 skills total`)** | Adds source-pinned [`cinetic`](.agent-skills/cinetic/SKILL.md) (`creative-media` / `video`, [`Leonxlnx/cinetic`](https://github.com/Leonxlnx/cinetic) @ `3f7836b6b7b49f09c4b9768d8930b1ca8004164b`, `v3.0.0`, `MIT`), covering Cinetic Studio v3 (renderer-agnostic directing, kinetic lettering, compositing effects, pace review, local mix comparison) and the legacy Cinetic 2 Remotion kit (with Remotion dual-tier license and third-party audio/catalog caveats). Adds the `cinetic-video-production` relationship group, 7 SHA-256 digests in `references/source.json`, `<=1536B` `SKILL.toon`, `references/upstream.md`, `evals/evals.json`, and offline `scripts/preflight.py`. |
 
 ## 🆕 What's New in v2026-12-21

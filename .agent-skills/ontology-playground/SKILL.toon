@@ -1,0 +1,18 @@
+N:ontology-playground
+D:Operate microsoft/Ontology-Playground (Preview, MIT), the static browser-based visual ontology designer, Cytoscape.js graph explorer, and Microsoft Fabric IQ learning hub with Ontology School, embeddable widgets, and los
+G:ontology-playground web data ontology fabric-iq visual-designer rdf-xml cytoscape owl shacl
+U[5]:
+  Explore pre-built official/community/external RDF ontologies, design or edit visual entity-relationship graphs
+  Run local static dev/build/validation workflows (npm run dev, npm run build, npm run validate, npm test) or pl
+  6-Stage Ontology Routing
+  Stage 1 (structured DB schemas / SQL history): auto-ontology
+  Stage 2 (unstructured / Korean HWP / multimodal docs with provenance): ontology-anything
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json (checks node; npm; npx; git; python3 without 
+  2,Default to the static zero-backend frontend: run npm install; npm run dev (http://localhost:5173); npm run bui
+  3,Respect import/export format and size boundaries
+  4,Turtle input is not supported — import RDF/XML (or legacy JSON/YAML/CSV when VITE_ENABLE_LEGACY_FORMATS=true)
+  5,Source-backed RDF uses bounded editing (unambiguous labels; comments; and direct named-class rdfs:subClassOf e
+  6,Graphs with >=1;000 projected elements open in the viewer only (not the full Designer). Hard parser bounds rej
+R[1]:
+  Pinned upstream commit 7bf7acb427424ce68f917fa26f484fb06ca42051

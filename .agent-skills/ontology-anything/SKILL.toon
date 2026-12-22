@@ -1,0 +1,17 @@
+N:ontology-anything
+D:Operate gogoymh/ontology-anything (v0.1.0, Apache-2.0), the stateless Rust CLI, HTTP, and gRPC engine that extracts schema-grounded entities and relations with quote/page/cell/timestamp provenance from unstructured and m
+G:ontology-anything web data ontology multimodal-extraction hwp provenance json-ld neo4j-ogs rust
+U[5]:
+  Extract schema-grounded entities, relations, and lineage from unstructured or multimodal inputs: PDF, Office, 
+  Run deterministic zero-LLM --offline extraction for tables, nested JSON/YAML/XML, code, chats, logs, and calen
+  Emit property_graph (default), json_ld, turtle (with SHACL), neo4j_csv (+ schema.ogs.json), graphml, mermaid, 
+  6-Stage Ontology Routing
+  Stage 1 (structured DB schemas / SQL history): auto-ontology
+S[5]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json (discovers cargo; rustc; ffmpeg; docker; git;
+  2,Choose the safest execution mode: start with --offline on tables; code; chats; and records (zero LLM calls). F
+  3,Lock down service bindings and limits: before running ontology-anything serve or Docker; override http_addr an
+  4,Validate schemas and inspect held outputs: pass --schema <file> (YAML; JSON; LinkML; OWL; SHACL; SQL DDL; JSON
+  5,Gate side-effecting and untrusted operations: obtain explicit user approval before running cargo install; down
+R[1]:
+  Pinned upstream commit 70ed464b4562df8495e65836a2cafdcfa81c1747

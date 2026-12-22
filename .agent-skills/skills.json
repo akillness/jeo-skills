@@ -1,7 +1,7 @@
 {
   "version": "2.1.0",
   "generated": "2026-10-21",
-  "skill_count": 604,
+  "skill_count": 607,
   "taxonomy": {
     "web": {
       "subcategories": [
@@ -213,7 +213,9 @@
       "a7s-builder",
       "ui-ux-pro-max",
       "react-three-fiber",
-      "pixijs"
+      "pixijs",
+      "ontology-anything",
+      "ontology-playground"
     ],
     "infrastructure": [
       "deployment-automation",
@@ -252,7 +254,8 @@
       "claude-bughunter",
       "gembridge",
       "gggateway",
-      "security-audit-skill"
+      "security-audit-skill",
+      "unity-ontology"
     ],
     "game": [
       "implement-fog-of-war",
@@ -820,7 +823,9 @@
         "pixeltable",
         "turbovec",
         "pixelrag",
-        "auto-ontology"
+        "auto-ontology",
+        "ontology-anything",
+        "ontology-playground"
       ],
       "testing": [
         "backend-testing",
@@ -902,7 +907,8 @@
         "cocoindex",
         "pmtiles",
         "vespa",
-        "rete"
+        "rete",
+        "unity-ontology"
       ],
       "automation": [],
       "tooling": [
@@ -1835,6 +1841,14 @@
       "react-three-fiber",
       "pixijs",
       "theatre-js"
+    ],
+    "ontology-stack-operators": [
+      "auto-ontology",
+      "ontology-anything",
+      "ontology-playground",
+      "helix-foundry",
+      "unity-ontology",
+      "open-ontologies"
     ]
   },
   "retired_skills": {
@@ -2454,7 +2468,10 @@
         "agentic-graphrag-blueprint",
         "codebase-memory-mcp",
         "mex",
-        "auto-ontology"
+        "auto-ontology",
+        "ontology-anything",
+        "ontology-playground",
+        "unity-ontology"
       ],
       "note": "Separate exact-project operators for ontology workbenches, semantic engines, extraction/GraphRAG applications and code graphs. A graph-shaped index or application is not evidence of a general-purpose graph database; keep upstream licenses and remote-provider/data mutation gates distinct."
     },
@@ -2693,6 +2710,18 @@
         "openmontage"
       ],
       "note": "cinetic operates Leonxlnx/cinetic v3 (Cinetic Studio) and legacy Cinetic 2 Remotion kit for launch films, product updates, and explainers; differentiate from remotion-best-practices (general Remotion React API), motion-canvas (TypeScript generator diagrams), theatre-js (web keyframe timeline editor), video-shotcraft (Ink Press 2.5D promo recipe cards), and openmontage (YAML/Backlot multi-stage video pipelines)."
+    },
+    "ontology-six-stage-lifecycle": {
+      "mode": "adjacent",
+      "members": [
+        "auto-ontology",
+        "ontology-anything",
+        "ontology-playground",
+        "helix-foundry",
+        "unity-ontology",
+        "open-ontologies"
+      ],
+      "note": "Six-stage ontology lifecycle: (1) auto-ontology drafts semantic layers from structured DB schemas and SQL history; (2) ontology-anything extracts grounded ontologies with provenance from unstructured/multimodal docs (including Korean HWP); (3) ontology-playground provides browser visual design and RDF/XML export; (4) helix-foundry integrates multi-source DBs and docs into HelixDB/DuckDB; (5) unity-ontology (unitycatalog ontology branch prototype) governs definitions, data asset links, and permissions over MCP; (6) open-ontologies runs OWL/SHACL reasoning, blast-radius diffs, and formal certificates."
     }
   },
   "model_policies": {
@@ -20004,6 +20033,60 @@
         "video-production",
         "ffmpeg",
         "kinetic-typography"
+      ]
+    },
+    {
+      "name": "ontology-anything",
+      "category": "web",
+      "subcategory": "data",
+      "description": "Operate gogoymh/ontology-anything (v0.1.0, Apache-2.0), the stateless Rust CLI, HTTP, and gRPC engine that extracts schema-grounded entities and relations with quote/page/cell/timestamp provenance from unstructured and multimodal files (PDF, Office, Korean HWP/HWPX, emails, archives, tables, code, chats, images, audio, video). Use when extracting ontologies from messy documents or media, running zero-LLM --offline table/code parsing, quarantining unsupported facts in held, or exporting property_graph, JSON-LD, Turtle, Neo4j OGS, GraphML, Mermaid, or auto_ontology_mcp outputs. Differentiate from auto-ontology (structured DB schemas), ontology-playground (visual browser editor), helix-foundry (multi-source KG workspace), unity-ontology (catalog governance), and open-ontologies (OWL/SHACL logic validation). Triggers on: ontology-anything, HWP ontology extraction, multimodal provenance extraction, gogoymh/ontology-anything.",
+      "interface": "hybrid",
+      "path": "ontology-anything/SKILL.md",
+      "tags": [
+        "ontology-anything",
+        "ontology",
+        "multimodal-extraction",
+        "hwp",
+        "provenance",
+        "json-ld",
+        "neo4j-ogs",
+        "rust"
+      ]
+    },
+    {
+      "name": "ontology-playground",
+      "category": "web",
+      "subcategory": "data",
+      "description": "Operate microsoft/Ontology-Playground (Preview, MIT), the static browser-based visual ontology designer, Cytoscape.js graph explorer, and Microsoft Fabric IQ learning hub with Ontology School, embeddable widgets, and lossless or OWL/SHACL RDF/XML export. Use when visually authoring or exploring ontologies in the browser, browsing the official/community RDF catalogue, validating catalogue entries, embedding ontology-embed.js, or running Ontology Playground locally with Vite. Note Preview/AI-assisted status, no Turtle input (RDF/XML and JSON only), viewer-only mode at 1000+ elements, and disabled-by-default Azure Functions api/. Differentiate from ontology-anything (extraction), auto-ontology (structured DB schemas), helix-foundry (multi-source KG), unity-ontology (catalog governance), open-ontologies (formal reasoning), and orionbelt-ontology-builder (Streamlit workbench). Triggers on: ontology-playground, Ontology Playground, Fabric IQ ontology designer, microsoft/Ontology-Playground.",
+      "interface": "workflow",
+      "path": "ontology-playground/SKILL.md",
+      "tags": [
+        "ontology-playground",
+        "ontology",
+        "fabric-iq",
+        "visual-designer",
+        "rdf-xml",
+        "cytoscape",
+        "owl",
+        "shacl"
+      ]
+    },
+    {
+      "name": "unity-ontology",
+      "category": "infrastructure",
+      "subcategory": "cloud-data",
+      "description": "Operate the experimental unitycatalog/unitycatalog ontology branch (0.9.0-SNAPSHOT, Apache-2.0, targeting Unity Catalog 1.0), which adds a governed context layer over catalogs, tables, and wikis via curated Pages/Typed Pages (gold), synced Snippets (bronze), tag-backed Domains, RDF/OWL import/export, and a Streamable HTTP MCP endpoint (/api/2.1/unity-catalog/mcp/ontology). Use when evaluating Unity Ontology prototype demos, syncing Markdown/CSV knowledge connectors, configuring bearer-token access filtering, or wiring the 5 ontology MCP tools. Auth is OFF by default in local/demo starts; Ossie/OKF and auto-promotion remain planned. Differentiate from auto-ontology (SQL schema drafting), ontology-anything (unstructured extraction), ontology-playground (visual designer), helix-foundry (KG workspace), and open-ontologies (formal validation). Triggers on: unity-ontology, Unity Ontology, unitycatalog ontology branch, uc-knowledge.",
+      "interface": "hybrid",
+      "path": "unity-ontology/SKILL.md",
+      "tags": [
+        "unity-ontology",
+        "unity-catalog",
+        "ontology",
+        "data-governance",
+        "mcp",
+        "rdf",
+        "owl",
+        "cloud-data"
       ]
     }
   ],

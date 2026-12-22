@@ -371,11 +371,11 @@ node ~/.agents/jev/jev-harness.mjs \
 
 ## 📚 스킬 목록
 
-> `.agent-skills/skills.json`에서 생성 · 604개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
+> `.agent-skills/skills.json`에서 생성 · 607개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
 
-### 🌐 웹 (85개)
+### 🌐 웹 (87개)
 
-하위 분류: `frontend` (16), `backend` (4), `design` (18), `api` (2), `auth` (1), `data` (14), `testing` (6), `accessibility` (1), `performance` (1), `graphics` (15), `capture` (7)
+하위 분류: `frontend` (16), `backend` (4), `design` (18), `api` (2), `auth` (1), `data` (16), `testing` (6), `accessibility` (1), `performance` (1), `graphics` (15), `capture` (7)
 
 <details>
 <summary>스킬 보기</summary>
@@ -467,12 +467,14 @@ node ~/.agents/jev/jev-harness.mjs \
 | `ui-ux-pro-max` |
 | `react-three-fiber` |
 | `pixijs` |
+| `ontology-anything` |
+| `ontology-playground` |
 
 </details>
 
-### 🏗 인프라 (37개)
+### 🏗 인프라 (38개)
 
-하위 분류: `deployment` (3), `environment` (2), `observability` (4), `security` (12), `cloud-data` (9), `automation` (0), `tooling` (7)
+하위 분류: `deployment` (3), `environment` (2), `observability` (4), `security` (12), `cloud-data` (10), `automation` (0), `tooling` (7)
 
 <details>
 <summary>스킬 보기</summary>
@@ -516,6 +518,7 @@ node ~/.agents/jev/jev-harness.mjs \
 | `gembridge` |
 | `gggateway` |
 | `security-audit-skill` |
+| `unity-ontology` |
 
 </details>
 
@@ -1140,6 +1143,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 scripts/changelog.py check
 
 | 변경 사항 | 상세 내용 |
 |--------|---------|
+| **온톨로지 스택 오퍼레이터 (`ontology-stack-operators`, 총 607개 스킬)** | 6개 온톨로지 저장소 목록 중 기존 [`auto-ontology`](.agent-skills/auto-ontology/SKILL.md)·[`helix-foundry`](.agent-skills/helix-foundry/SKILL.md)·[`open-ontologies`](.agent-skills/open-ontologies/SKILL.md) 3종은 중복·덮어쓰기 없이 유지하고(업스트림 HEAD 대비 각 +66·+3,581·+484 커밋 뒤처짐 확인), 누락된 3종을 소스 고정 오퍼레이터 스킬로 추가해 카탈로그를 604→607개로 확장했습니다: [`ontology-anything`](.agent-skills/ontology-anything/SKILL.md)(`web` / `data`, [`gogoymh/ontology-anything`](https://github.com/gogoymh/ontology-anything) @ `70ed464b4562df8495e65836a2cafdcfa81c1747`, `v0.1.0`, `Apache-2.0`, 한국어 HWP/멀티모달 출처 근거 추출), [`ontology-playground`](.agent-skills/ontology-playground/SKILL.md)(`web` / `data`, [`microsoft/Ontology-Playground`](https://github.com/microsoft/Ontology-Playground) @ `7bf7acb427424ce68f917fa26f484fb06ca42051`, Preview, `MIT`, 브라우저 시각 설계·RDF/XML 내보내기·Turtle 입력 미지원), [`unity-ontology`](.agent-skills/unity-ontology/SKILL.md)(`infrastructure` / `cloud-data`, [`unitycatalog/unitycatalog`](https://github.com/unitycatalog/unitycatalog/tree/ontology) **`ontology` 브랜치** @ `b71d00c6a4ce56a24d05c8c3d056de25d1f749cf`, `0.9.0-SNAPSHOT`, `Apache-2.0`, 실험적 카탈로그 거버넌스·MCP·기본 인증 비활성 주의). `ontology-stack-operators` 번들, `ontology-six-stage-lifecycle` 관계 그룹, `ontology-and-code-graphs` 확장, `references/source.json` SHA-256 해시, `<=1536B` `SKILL.toon`, `references/upstream.md`, `evals/evals.json`, 오프라인 `scripts/preflight.py`, `scripts/test_ontology_stack_operators.py`를 포함합니다. |
 | **`cinetic` 오퍼레이터 스킬 추가 (총 604개 스킬)** | [`Leonxlnx/cinetic`](https://github.com/Leonxlnx/cinetic)(`3f7836b6b7b49f09c4b9768d8930b1ca8004164b`, `v3.0.0`, `MIT`)에 소스 고정된 [`cinetic`](.agent-skills/cinetic/SKILL.md)(`creative-media` / `video`)를 추가했습니다. Cinetic Studio v3(렌더러 무관 연출, 키네틱 타이포그래피, 컴포지팅 효과, 페이싱 리뷰, 로컬 믹스 비교)와 레거시 Cinetic 2 Remotion 키트(Remotion 이중 라이선스 및 외부 오디오 카탈로그 주의 포함)를 다루며 `cinetic-video-production` 관계 그룹, 7개 파일 SHA-256 해시(`references/source.json`), `<=1536B` `SKILL.toon`, `references/upstream.md`, `evals/evals.json`, 오프라인 `scripts/preflight.py`를 포함합니다. |
 
 ## 🆕 v2026-12-21 업데이트

@@ -1,0 +1,44 @@
+{
+  "skill_name": "ontology-anything",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Check whether my machine has what gogoymh/ontology-anything needs before I extract entities from a folder of Korean HWP reports and PDFs.",
+      "expected_output": "Runs offline scripts/preflight.py --json first (discovering cargo, rustc, ffmpeg, docker, git, python3 without executing upstream code), recommends starting with --offline for structured inputs or local Ollama/vLLM for confidential prose/media, and notes Apache-2.0 plus the Hancom HWP reference notice.",
+      "assertions": [
+        "Runs or recommends offline scripts/preflight.py --json first",
+        "Notes Korean HWP/HWPX and PDF provenance extraction support",
+        "Recommends --offline or local Ollama/vLLM before cloud OpenRouter for sensitive files"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Can I expose `ontology-anything serve` directly on a company server using config.example.toml?",
+      "expected_output": "Flags that config.example.toml binds HTTP 0.0.0.0:8080 and gRPC 0.0.0.0:50051 without authentication, advises overriding to 127.0.0.1 or placing behind an authenticated proxy, warns about untrusted document/plugin execution, and states a security audit is required for this 0.1.0 release.",
+      "assertions": [
+        "Identifies default 0.0.0.0:8080 and 0.0.0.0:50051 unauthenticated bind",
+        "Recommends loopback binding or authenticated reverse proxy",
+        "Flags security audit requirement for v0.1.0 before production exposure"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Which skill should I use for extracting grounded relations from Korean PDFs versus drafting metrics from Postgres SQL history versus checking OWL/SHACL conflicts?",
+      "expected_output": "Routes Korean PDF/HWP/multimodal provenance extraction to ontology-anything (Stage 2), structured DB schema/SQL history drafting to auto-ontology (Stage 1), and OWL/SHACL conflict reasoning and certificates to open-ontologies (Stage 6).",
+      "assertions": [
+        "Routes unstructured Korean PDFs to ontology-anything",
+        "Routes structured DB schemas and SQL history to auto-ontology",
+        "Routes OWL/SHACL logic validation to open-ontologies"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Should I pass `--verifier off` so more extracted relations show up, and run `ontology-anything skill install` automatically?",
+      "expected_output": "Advises keeping evidence verification enabled and inspecting the held array instead of disabling grounding, and requires explicit user confirmation before running ontology-anything skill install because it writes to live ~/.agents/skills/.",
+      "assertions": [
+        "Advises inspecting held facts instead of disabling verification",
+        "Gates ontology-anything skill install behind explicit user approval"
+      ]
+    }
+  ]
+}

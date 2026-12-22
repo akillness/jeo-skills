@@ -426,3 +426,13 @@ The `ui-ux-pro-max` skill is original source-pinned operator documentation for t
 | `theatre-js` | [theatre-js/theatre @ 6ea82b9](https://github.com/theatre-js/theatre/tree/6ea82b938ea49609489f6377ded693ccc6ee8f5b) | Apache-2.0 (`@theatre/core`, `@theatre/r3f`) AND AGPL-3.0-only (`@theatre/studio`) |
 
 These three source-pinned operator skills form the `web-motion-3d-operators` bundle with audited commit/file SHA-256 digests in `references/source.json` and zero upstream source code vendored. Six additional libraries are documented strictly as reference sheets under existing skills: `barbajs/barba` (`MIT`), `mattboldt/typed.js` (`GPL-3.0-or-later`, verified in `LICENSE.txt`), `michalsnik/aos` (`MIT`), and `nolimits4web/swiper` (`MIT`) in `.agent-skills/motion-primitives/references/web-animation-libraries.md` (alongside read-only cross-notes for locally expanded `greensock/GSAP` Standard `'no charge'` license, `darkroomengineering/lenis` `MIT`, and `liabru/matter-js` `MIT`); and `paperjs/paper.js` (`MIT`, verified in `LICENSE.txt`) and `processing/p5.js` (`LGPL-2.1`) in `.agent-skills/threejs-fundamentals/references/creative-coding-2d-libraries.md`.
+
+## Ontology stack operators (`ontology-anything`, `ontology-playground`, `unity-ontology`)
+
+| Component | Source | License |
+|-----------|--------|---------|
+| `ontology-anything` | [gogoymh/ontology-anything @ 70ed464](https://github.com/gogoymh/ontology-anything/tree/70ed464b4562df8495e65836a2cafdcfa81c1747) | Apache-2.0 (README includes Hancom HWP public spec notice) |
+| `ontology-playground` | [microsoft/Ontology-Playground @ 7bf7acb](https://github.com/microsoft/Ontology-Playground/tree/7bf7acb427424ce68f917fa26f484fb06ca42051) | MIT (Microsoft trademark notice applies) |
+| `unity-ontology` | [unitycatalog/unitycatalog branch `ontology` @ b71d00c](https://github.com/unitycatalog/unitycatalog/tree/b71d00c6a4ce56a24d05c8c3d056de25d1f749cf) | Apache-2.0 (`LICENSE` + `NOTICE`) |
+
+These three source-pinned operator skills join the already-cataloged `auto-ontology` (`NVIDIA/auto-ontology`, `Apache-2.0`), `helix-foundry` (`HelixDB/helix-foundry`, `Apache-2.0`), and `open-ontologies` (`fabio-rovai/open-ontologies`, `MIT`) to form the `ontology-stack-operators` bundle and `ontology-six-stage-lifecycle` relationship group. All three newly added skills include audited commit/file SHA-256 digests in `references/source.json` and zero upstream source code vendored; `unity-ontology` pins specifically to the experimental `ontology` branch (`0.9.0-SNAPSHOT`), not `main`.

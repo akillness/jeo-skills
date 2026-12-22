@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "skill": "ontology-anything",
+  "repository": "gogoymh/ontology-anything",
+  "branch": "main",
+  "commit": "70ed464b4562df8495e65836a2cafdcfa81c1747",
+  "commit_date": "2026-12-22T02:01:29Z",
+  "pinned_at": "2026-12-22",
+  "license": "Apache-2.0",
+  "license_notes": {
+    "repository": "Apache-2.0 (verified in LICENSE)",
+    "third_party_notices": "README includes a Korean HWP format attribution notice referencing Hancom Inc.'s public HWP document specification."
+  },
+  "security_audit": {
+    "status": "early_release_requires_audit",
+    "notes": [
+      "Version 0.1.0 Rust CLI/HTTP/gRPC engine parsing untrusted PDF, Office, HWP/HWPX, archives, URLs, and media inputs.",
+      "Default config.example.toml binds HTTP 0.0.0.0:8080 and gRPC 0.0.0.0:50051 without authentication; override to 127.0.0.1 or place behind an authenticated proxy.",
+      "Custom --strategy and --verifier plugins execute external scripts with JSON on stdin/stdout; review before enabling.",
+      "Prefer --offline or local Ollama/vLLM endpoints over OpenRouter cloud APIs for sensitive documents; never commit OPENROUTER_API_KEY.",
+      "Gate ontology-anything skill install because it writes into live ~/.agents/skills/ or agent directories."
+    ]
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "1f7fffec11ec64d4d5228ac1e7c3a6038a3dd017d0187676ae6f217d53f69775",
+      "size": 31484,
+      "url": "https://github.com/gogoymh/ontology-anything/blob/70ed464b4562df8495e65836a2cafdcfa81c1747/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "size": 11358,
+      "url": "https://github.com/gogoymh/ontology-anything/blob/70ed464b4562df8495e65836a2cafdcfa81c1747/LICENSE"
+    },
+    {
+      "path": "Cargo.toml",
+      "sha256": "893c2d8b3d08e209325a3cfd3f64209bb5f724f194a62b4b7c58c19780b0d5e6",
+      "size": 4731,
+      "url": "https://github.com/gogoymh/ontology-anything/blob/70ed464b4562df8495e65836a2cafdcfa81c1747/Cargo.toml"
+    },
+    {
+      "path": "config.example.toml",
+      "sha256": "cece9d0fd98b5e8b4866dd3dd9030c158b5271d946477194f9b5dbba1c10fcd3",
+      "size": 3346,
+      "url": "https://github.com/gogoymh/ontology-anything/blob/70ed464b4562df8495e65836a2cafdcfa81c1747/config.example.toml"
+    },
+    {
+      "path": "SECURITY.md",
+      "sha256": "f0563d80e802096b999873f2027fe531f514fe1952345a8f59971f1b9f6a9fa1",
+      "size": 1867,
+      "url": "https://github.com/gogoymh/ontology-anything/blob/70ed464b4562df8495e65836a2cafdcfa81c1747/SECURITY.md"
+    },
+    {
+      "path": "Dockerfile",
+      "sha256": "95cb0591f1a7e9cdcf1409dafead061179a77e4b9ae1bccc2b877cc42abf7515",
+      "size": 688,
+      "url": "https://github.com/gogoymh/ontology-anything/blob/70ed464b4562df8495e65836a2cafdcfa81c1747/Dockerfile"
+    }
+  ],
+  "tools": [
+    {
+      "name": "cargo"
+    },
+    {
+      "name": "rustc"
+    },
+    {
+      "name": "ffmpeg"
+    },
+    {
+      "name": "docker"
+    },
+    {
+      "name": "git"
+    },
+    {
+      "name": "python3"
+    }
+  ]
+}

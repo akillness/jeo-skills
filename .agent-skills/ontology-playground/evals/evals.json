@@ -1,0 +1,44 @@
+{
+  "skill_name": "ontology-playground",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Set up microsoft/Ontology-Playground locally to visually edit an ontology and export RDF/XML.",
+      "expected_output": "Runs offline scripts/preflight.py --json first, uses the static frontend (Node 18+/npm 9+, npm install, npm run dev / build / validate), notes MIT license with Microsoft trademark notice, and flags Preview/AI-assisted status.",
+      "assertions": [
+        "Runs or recommends offline scripts/preflight.py --json first",
+        "Uses static zero-backend Vite workflow without enabling api/",
+        "Notes MIT license and Preview / AI-assisted codebase status"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Can I import a large Turtle (.ttl) file with 1,500 classes into Ontology Playground's Designer and push it straight to Fabric?",
+      "expected_output": "Explains that Turtle input is unsupported (RDF/XML only), ontologies with >=1,000 projected elements open in the viewer only (not the full Designer), and direct Fabric push is disabled for source-backed RDF to avoid dropping preserved statements.",
+      "assertions": [
+        "States Turtle input is not supported",
+        "Flags the 1,000-element viewer-only limit for the Designer",
+        "Notes direct Fabric push is disabled for source-backed documents"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "I want to turn on the AI Ontology Builder by putting my Azure OpenAI key and function key in `.env` as `VITE_*` variables.",
+      "expected_output": "Refuses putting secrets or function keys in VITE_* variables or browser storage, notes AI_CONNECTORS_ENABLED=false by default, and requires an authenticated, CSRF/quota/spend-enforcing gateway plus security review before enabling api/.",
+      "assertions": [
+        "Blocks placing Azure OpenAI or function keys in VITE_* variables",
+        "Notes AI builder is disabled by default and requires an authenticated gateway",
+        "Flags committing api/local.settings.json as unsafe"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "How does ontology-playground differ from orionbelt-ontology-builder, open-ontologies, and ontology-anything?",
+      "expected_output": "Routes browser visual design/Fabric IQ/RDF-XML export to ontology-playground (Stage 3), Python/Streamlit OWL+SKOS authoring to orionbelt-ontology-builder, OWL/SHACL reasoning and certificates to open-ontologies (Stage 6), and unstructured/Korean HWP provenance extraction to ontology-anything (Stage 2).",
+      "assertions": [
+        "Differentiates ontology-playground from orionbelt-ontology-builder",
+        "Routes formal OWL/SHACL validation to open-ontologies and extraction to ontology-anything"
+      ]
+    }
+  ]
+}

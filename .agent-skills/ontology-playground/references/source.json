@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "skill": "ontology-playground",
+  "repository": "microsoft/Ontology-Playground",
+  "branch": "main",
+  "commit": "7bf7acb427424ce68f917fa26f484fb06ca42051",
+  "commit_date": "2026-10-22T09:29:06Z",
+  "pinned_at": "2026-12-22",
+  "license": "MIT",
+  "license_notes": {
+    "repository": "MIT (verified in LICENSE, Copyright (c) Microsoft Corporation)",
+    "trademark_notice": "README includes Microsoft Trademark & Brand Guidelines notice; modified versions must not imply Microsoft sponsorship."
+  },
+  "security_audit": {
+    "status": "preview_ai_assisted_requires_audit",
+    "notes": [
+      "Explicitly labeled Preview and developed with AI-assisted coding (package.json version 0.0.0).",
+      "Static frontend has zero backend dependencies by default; RDF imports reject DOCTYPE/named graphs, cap size at 8 MiB / 250k statements, and keep owl:imports and SHACL inert.",
+      "Turtle input is not supported; graphs with >=1,000 projected elements remain viewer-only.",
+      "Optional api/ Azure Functions v4 AI builder and GitHub OAuth proxy are disabled by default (AI_CONNECTORS_ENABLED=false) and require an authenticated, quota/CSRF/spend-enforcing gateway before enabling.",
+      "Never store Azure OpenAI keys or function keys in VITE_* variables, URLs, browser storage, or commit api/local.settings.json."
+    ]
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "ba7f29a25df54ce016331b7dccdca23ba9fb9c84d211755aa7de84f309549d24",
+      "size": 27042,
+      "url": "https://github.com/microsoft/Ontology-Playground/blob/7bf7acb427424ce68f917fa26f484fb06ca42051/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "7df20dcdf9197e9945c14858d41c60f11b52b93e5b69e2b63416b874d598d322",
+      "size": 1074,
+      "url": "https://github.com/microsoft/Ontology-Playground/blob/7bf7acb427424ce68f917fa26f484fb06ca42051/LICENSE"
+    },
+    {
+      "path": "package.json",
+      "sha256": "06bb878366a46c883838944b32332bd03a26ab03e01a9612f66a8bfa45a2797a",
+      "size": 2466,
+      "url": "https://github.com/microsoft/Ontology-Playground/blob/7bf7acb427424ce68f917fa26f484fb06ca42051/package.json"
+    },
+    {
+      "path": "SECURITY.md",
+      "sha256": "b02bf4e236e9335b27298a77688c751d18ca7e6052873d0d3d29eda37d0a72fa",
+      "size": 542,
+      "url": "https://github.com/microsoft/Ontology-Playground/blob/7bf7acb427424ce68f917fa26f484fb06ca42051/SECURITY.md"
+    },
+    {
+      "path": "vite.config.ts",
+      "sha256": "577c822ea3015027c5fb4add2cee1e7ee1b3aca83c632d38fd4310524a4f8ff0",
+      "size": 1717,
+      "url": "https://github.com/microsoft/Ontology-Playground/blob/7bf7acb427424ce68f917fa26f484fb06ca42051/vite.config.ts"
+    },
+    {
+      "path": "api/package.json",
+      "sha256": "3932b56f985dc3fa246399c78067d777d7bf9d362d76f195f272ece1befda487",
+      "size": 646,
+      "url": "https://github.com/microsoft/Ontology-Playground/blob/7bf7acb427424ce68f917fa26f484fb06ca42051/api/package.json"
+    },
+    {
+      "path": "api/local.settings.json.template",
+      "sha256": "369fa39e93ec684fc6e5412b7d9e128114493a31f6bcbee7e69552f14b6421ea",
+      "size": 459,
+      "url": "https://github.com/microsoft/Ontology-Playground/blob/7bf7acb427424ce68f917fa26f484fb06ca42051/api/local.settings.json.template"
+    }
+  ],
+  "tools": [
+    {
+      "name": "node"
+    },
+    {
+      "name": "npm"
+    },
+    {
+      "name": "npx"
+    },
+    {
+      "name": "git"
+    },
+    {
+      "name": "python3"
+    }
+  ]
+}

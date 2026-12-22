@@ -2397,3 +2397,18 @@ python3 "$SKILLS_ROOT/theatre-js/scripts/preflight.py" --json
 
 - Upstream npm packages (`@react-three/fiber`, `three`, `pixi.js`, `@theatre/core`, `@theatre/studio`, `@theatre/r3f`) remain on demand and unvendored.
 - Verify per-package licenses before bundling in proprietary apps: `@theatre/core` and `@theatre/r3f` are `Apache-2.0`, while `@theatre/studio` is `AGPL-3.0-only` (dev-only authoring UI; export JSON state for production).
+
+### Ontology Stack Operators (On-Demand)
+
+The `ontology-stack-operators` bundle pairs 3 newly added source-pinned operator skills ([`ontology-anything`](../.agent-skills/ontology-anything/SKILL.md), [`ontology-playground`](../.agent-skills/ontology-playground/SKILL.md), [`unity-ontology`](../.agent-skills/unity-ontology/SKILL.md)) with 3 existing catalog skills (`auto-ontology`, `helix-foundry`, `open-ontologies`). The 3 new skills install only `SKILL.md`, `SKILL.toon`, `references/upstream.md`, `references/source.json`, `evals/evals.json`, and offline `scripts/preflight.py`:
+
+```bash
+python3 "$SKILLS_ROOT/ontology-anything/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/ontology-playground/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/unity-ontology/scripts/preflight.py" --json
+```
+
+- Upstream Rust/Node/Java/Docker runtimes remain on demand and unvendored.
+- `ontology-anything` (`v0.1.0`, `Apache-2.0`): bind HTTP `:8080` / gRPC `:50051` to `127.0.0.1` instead of default `0.0.0.0`, prefer `--offline` or local Ollama/vLLM over OpenRouter for sensitive files, and gate `ontology-anything skill install`.
+- `ontology-playground` (Preview, `MIT`): static browser app; Turtle input unsupported (RDF/XML + JSON only), Designer viewer-only at `>=1,000` elements, and optional `api/` Azure Functions disabled by default.
+- `unity-ontology` (`unitycatalog/unitycatalog` branch `ontology` @ `b71d00c`, `Apache-2.0`): experimental `0.9.0-SNAPSHOT` prototype (NOT `main`); authorization is OFF by default in local/demo starts unless `--auth` is passed, and table permissions filter Page links / MCP Snippets rather than Page bodies.

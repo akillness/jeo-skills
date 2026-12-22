@@ -16,7 +16,7 @@ edges:
     condition: when checking code-to-knowledge pairings, query history links, or active work memory
   - target: patterns/INDEX.md
     condition: when starting a task — check the pattern index for a matching pattern file
-last_updated: 2026-12-20
+last_updated: 2026-12-22
 ---
 
 # Session Bootstrap
@@ -28,6 +28,7 @@ Then read this file fully before doing anything else in this session.
 ## Current Project State
 
 **Working:**
+  - 2026-12-22 `ontology-stack-operators` 번들 3종 추가 (607 스킬 카탈로그; `c67cda3f5` `cinetic` 기준 604→607): 기존 `auto-ontology`·`helix-foundry`·`open-ontologies` 3종은 유지(업스트림 HEAD 대비 각 +66·+3,581·+484 커밋 뒤처짐), 누락 3종 `ontology-anything`(`gogoymh/ontology-anything` `70ed464b`, `v0.1.0`, `Apache-2.0`), `ontology-playground`(`microsoft/Ontology-Playground` `7bf7acb4`, Preview, `MIT`, Turtle 미지원), `unity-ontology`(`unitycatalog/unitycatalog` `ontology` 브랜치 `b71d00c6`, `0.9.0-SNAPSHOT`, `Apache-2.0`, 기본 인증 비활성 주의) 추가 + `ontology-six-stage-lifecycle` 관계 그룹·`ontology-and-code-graphs` 확장·`scripts/test_ontology_stack_operators.py`·CI·문서 동기화.
   - 2026-12-21 `web-motion-3d-operators` 번들(`react-three-fiber`, `pixijs`, `theatre-js`) 추가 및 `motion-primitives`/`threejs-fundamentals` 레퍼런스 보강 (603 스킬 카탈로그; `b95a17737` `ui-ux-pro-max` 기준 600→603): `pmndrs/react-three-fiber` `d23a8b4b`(`v9.8.1`, `MIT`), `pixijs/pixijs` `faa85b9d`(`v8.24.0`, `MIT`), `theatre-js/theatre` `6ea82b93`(`v0.7.0`, `@theatre/core`·`@theatre/r3f` `Apache-2.0` / `@theatre/studio` `AGPL-3.0-only`, 마지막 커밋 `2024-04-11`) 추가 + `motion-primitives/references/web-animation-libraries.md`(`barba.js`, `typed.js` `GPL-3.0-or-later`, `aos`, `swiper` + `GSAP` Standard/`lenis`/`matter-js` 교차 메모) 및 `threejs-fundamentals/references/creative-coding-2d-libraries.md`(`paper.js` `MIT`, `p5.js` `LGPL-2.1`) 보강 + `scripts/test_web_motion_3d_option_a.py`·CI·문서 동기화.
   - 2026-12-20 `ui-ux-pro-max` 디자인 인텔리전스 오퍼레이터 추가 및 Karpathy 4원칙 `ponytail` 레퍼런스 흡수 (600 스킬 카탈로그; `8313de9e9` `openbot` 기준 599→600): `nextlevelbuilder/ui-ux-pro-max-skill` `8509e350`(`v2.15.0`, CLI `ui-ux-pro-max-cli@2.5.0`, `MIT` Basic·`uupm.cc` Premium 제외)를 `web/design` + `web-design` 관계 그룹에 추가(8개 파일 SHA-256, `bundles["ui-design-repositories"]` 및 `impeccable`/`design-system`/`web-design`/`3dviz-pro-max` 유지), `multica-ai/andrej-karpathy-skills` `2c606141`(`forrestchang` 리다이렉트, `NOASSERTION`·루트 `LICENSE` 없음) 4원칙을 원문 비복제 요약으로 `ponytail/references/karpathy-4-principles.md`에 흡수 + `ponytail/SKILL.md` 1줄 포인터 추가, `Understand Anything` 제외(`graphify`/`codekb` 중복), `scripts/test_ui_ux_pro_max_and_karpathy.py`·CI·문서 동기화.
   - 2026-12-20 `openbot` 엔터프라이즈 AI 코워커 워크스페이스 오퍼레이터 추가 (599 스킬 카탈로그): `CopilotKit/openbot` `396ae509`(`v1.3.1`, `MIT` 앱 템플릿·CopilotKit Intelligence 별도 라이선스)를 `ai-agents/orchestration` + `paperclip-agent-orchestration` 관계 그룹에 추가, 6개 파일 SHA-256·회귀 테스트 `scripts/test_openbot_skill.py`·CI·문서 동기화.

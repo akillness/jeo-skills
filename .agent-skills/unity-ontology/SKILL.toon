@@ -1,0 +1,18 @@
+N:unity-ontology
+D:Operate the experimental unitycatalog/unitycatalog ontology branch (0.9.0-SNAPSHOT, Apache-2.0, targeting Unity Catalog 1.0), which adds a governed context layer over catalogs, tables, and wikis via curated Pages/Typed P
+G:unity-ontology infrastructure cloud-data unity-catalog ontology data-governance mcp rdf owl
+U[5]:
+  Evaluate or run the Unity Ontology prototype on the ontology branch (coming in Unity Catalog 1.0), combining c
+  Sync wiki/glossary sources with uc-knowledge sync, import RDF/OWL via uc-knowledge-import-rdf, export Turtle/O
+  6-Stage Ontology Routing
+  Stage 1 (structured DB schemas / SQL history): auto-ontology
+  Stage 2 (unstructured / Korean HWP / multimodal docs with provenance): ontology-anything
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json (discovers java; python3; uv; bun; cargo; buf
+  2,Checkout the exact ontology branch pin: do not use main. Verify the branch (b71d00c6a4ce56a24d05c8c3d056de25d1
+  3,Understand access-control semantics honestly
+  4,Start demos with ./run_demo.sh up --auth whenever testing permissions; keep :8080/:8081/:5173 loopback-only
+  5,Table permissions hide restricted links on Pages and hide Snippets linking to unreadable tables in MCP search 
+  6,Sources; syncs; direct snippet reads; and ontology exports require metastore admin; ontology_create_page creat
+R[1]:
+  Pinned upstream commit b71d00c6a4ce56a24d05c8c3d056de25d1f749cf

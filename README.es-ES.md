@@ -369,11 +369,11 @@ Consulta la [guía de instalación](setup-all-skills-prompt.md#jev-control-plane
 
 ## 📚 Lista de Habilidades
 
-> Generado desde `.agent-skills/skills.json` · 604 habilidades · despliega una categoría para ver sus habilidades.
+> Generado desde `.agent-skills/skills.json` · 607 habilidades · despliega una categoría para ver sus habilidades.
 
-### 🌐 Web (85)
+### 🌐 Web (87)
 
-Subcategorías: `frontend` (16), `backend` (4), `design` (18), `api` (2), `auth` (1), `data` (14), `testing` (6), `accessibility` (1), `performance` (1), `graphics` (15), `capture` (7)
+Subcategorías: `frontend` (16), `backend` (4), `design` (18), `api` (2), `auth` (1), `data` (16), `testing` (6), `accessibility` (1), `performance` (1), `graphics` (15), `capture` (7)
 
 <details>
 <summary>Ver habilidades</summary>
@@ -465,12 +465,14 @@ Subcategorías: `frontend` (16), `backend` (4), `design` (18), `api` (2), `auth`
 | `ui-ux-pro-max` |
 | `react-three-fiber` |
 | `pixijs` |
+| `ontology-anything` |
+| `ontology-playground` |
 
 </details>
 
-### 🏗 Infraestructura (37)
+### 🏗 Infraestructura (38)
 
-Subcategorías: `deployment` (3), `environment` (2), `observability` (4), `security` (12), `cloud-data` (9), `automation` (0), `tooling` (7)
+Subcategorías: `deployment` (3), `environment` (2), `observability` (4), `security` (12), `cloud-data` (10), `automation` (0), `tooling` (7)
 
 <details>
 <summary>Ver habilidades</summary>
@@ -514,6 +516,7 @@ Subcategorías: `deployment` (3), `environment` (2), `observability` (4), `secur
 | `gembridge` |
 | `gggateway` |
 | `security-audit-skill` |
+| `unity-ontology` |
 
 </details>
 

@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "skill": "unity-ontology",
+  "repository": "unitycatalog/unitycatalog",
+  "branch": "ontology",
+  "commit": "b71d00c6a4ce56a24d05c8c3d056de25d1f749cf",
+  "commit_date": "2026-12-16T17:25:43Z",
+  "pinned_at": "2026-12-22",
+  "license": "Apache-2.0",
+  "license_notes": {
+    "repository": "Apache-2.0 (verified in LICENSE and NOTICE; Databricks, Inc. / LF AI & Data Foundation sandbox project)"
+  },
+  "security_audit": {
+    "status": "experimental_branch_requires_audit",
+    "notes": [
+      "Pinned to non-default experimental branch 'ontology' (12 ahead / 128 behind main 3a81e22d15df9216e0aace5e1e1477ec4ebc5fb7 at pin time), version 0.9.0-SNAPSHOT / unitycatalog-knowledge 0.1.0.dev0 targeting Unity Catalog 1.0.",
+      "APIs are evolving and unstable; Apache Ossie/OKF interchange and automatic snippet-to-page promotion are planned, not yet implemented.",
+      "Authorization is OFF by default in local/demo starts (every call allowed unless --auth is enabled); keep servers loopback-only and audit auth before enterprise exposure.",
+      "Table permissions filter links on Pages and hide restricted Snippets in MCP search, NOT Page body text itself.",
+      "uc-knowledge sync replaces all snippets from a source; fail-safe blocks >10 and >75% deletions unless --force is explicitly passed.",
+      "Never commit UC_TOKEN or .data/*.token bearer tokens into MCP configs or repositories."
+    ]
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "5aa5d067bb0de8497be7b6681cdbc9945e72d7a40a16c108c455ec5baf769e8f",
+      "size": 13343,
+      "url": "https://github.com/unitycatalog/unitycatalog/blob/b71d00c6a4ce56a24d05c8c3d056de25d1f749cf/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "size": 11357,
+      "url": "https://github.com/unitycatalog/unitycatalog/blob/b71d00c6a4ce56a24d05c8c3d056de25d1f749cf/LICENSE"
+    },
+    {
+      "path": "NOTICE",
+      "sha256": "23e8d50db9c1a0baf1842f464ed3b0c35466b8d73dde805de213fd00be9817f9",
+      "size": 7328,
+      "url": "https://github.com/unitycatalog/unitycatalog/blob/b71d00c6a4ce56a24d05c8c3d056de25d1f749cf/NOTICE"
+    },
+    {
+      "path": "docs/usage/ontology.md",
+      "sha256": "a7be04c76583ee9a8c1a364f01b41ff8de789a1e9d1beccfef37818307cac885",
+      "size": 16784,
+      "url": "https://github.com/unitycatalog/unitycatalog/blob/b71d00c6a4ce56a24d05c8c3d056de25d1f749cf/docs/usage/ontology.md"
+    },
+    {
+      "path": "build.sbt",
+      "sha256": "dd09b42a4cef1c1af5d767a23d75a8761d13dfced5ec71f8c33747da2daabba4",
+      "size": 52070,
+      "url": "https://github.com/unitycatalog/unitycatalog/blob/b71d00c6a4ce56a24d05c8c3d056de25d1f749cf/build.sbt"
+    },
+    {
+      "path": "version.sbt",
+      "sha256": "54c166c08ce2fe367888e434a9910dfab81c10cbd1a5b393f38df0164fc634bd",
+      "size": 40,
+      "url": "https://github.com/unitycatalog/unitycatalog/blob/b71d00c6a4ce56a24d05c8c3d056de25d1f749cf/version.sbt"
+    },
+    {
+      "path": "ai/knowledge/pyproject.toml",
+      "sha256": "0c9e55ac15a97d7695924f97e6295db15383478fb8e5175b687a64f17b6fcfea",
+      "size": 2333,
+      "url": "https://github.com/unitycatalog/unitycatalog/blob/b71d00c6a4ce56a24d05c8c3d056de25d1f749cf/ai/knowledge/pyproject.toml"
+    },
+    {
+      "path": "server/src/main/java/io/unitycatalog/server/mcp/OntologyMcpService.java",
+      "sha256": "4bb3fb93f854126fc08f0d44f90a91403002a348728c59effaca8e87bd227fb8",
+      "size": 3182,
+      "url": "https://github.com/unitycatalog/unitycatalog/blob/b71d00c6a4ce56a24d05c8c3d056de25d1f749cf/server/src/main/java/io/unitycatalog/server/mcp/OntologyMcpService.java"
+    }
+  ],
+  "tools": [
+    {
+      "name": "java"
+    },
+    {
+      "name": "python3"
+    },
+    {
+      "name": "uv"
+    },
+    {
+      "name": "bun"
+    },
+    {
+      "name": "cargo"
+    },
+    {
+      "name": "buf"
+    },
+    {
+      "name": "docker"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}
