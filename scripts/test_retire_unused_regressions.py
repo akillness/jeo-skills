@@ -46,6 +46,7 @@ class RetirementRegressions(unittest.TestCase):
             "validate-catalog-projections.py",
             "generate-catalog-projections.py",
             "frontmatter_boundary.py",
+            "security-lint-skills.py",
         ):
             shutil.copy2(ROOT / "scripts" / filename, self.repo / "scripts" / filename)
         shutil.copy2(
@@ -190,6 +191,8 @@ class RetirementRegressions(unittest.TestCase):
                 timeout=120,
             )
             self.assertEqual(checked.returncode, 0, checked.stdout + checked.stderr)
+            if script == "validate-catalog-projections.py":
+                self.assertIn("security lint: 0 findings across .agent-skills", checked.stdout)
 
     def test_non_candidate_and_live_reference_approvals_fail_without_writes(self):
         candidate = self.candidate()

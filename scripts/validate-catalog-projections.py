@@ -761,6 +761,7 @@ def validate_security(repo_root: Path) -> str:
     import importlib.util
 
     linter_path = Path(__file__).resolve().parent / "security-lint-skills.py"
+    require(linter_path.is_file(), f"security linter not found: {linter_path}")
     spec = importlib.util.spec_from_file_location("security_lint_skills", linter_path)
     require(spec is not None and spec.loader is not None, f"security linter not found: {linter_path}")
     module = importlib.util.module_from_spec(spec)
