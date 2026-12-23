@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "skill": "pattern-craft",
+  "repository": "megh-bari/pattern-craft",
+  "branch": "main",
+  "commit": "1550af7903f50b4f19a1b44786f27ca01f3ef6ab",
+  "commit_date": "2026-09-02T05:33:57Z",
+  "pinned_at": "2026-12-23",
+  "license": "MIT",
+  "license_notes": {
+    "repository": "MIT (verified in LICENSE)."
+  },
+  "security_audit": {
+    "status": "clean",
+    "notes": [
+      "Zero LeaderboardCoup IOCs, hidden Unicode controls, native binaries, or remote shell installers.",
+      "Zero upstream snippets or images are vendored into jeo-skills."
+    ]
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "size": 12110,
+      "sha256": "bfc638b09d3dbf9c9d329b60ff2808f52a21bfff24334f495be24f813686413b",
+      "url": "https://github.com/megh-bari/pattern-craft/blob/1550af7903f50b4f19a1b44786f27ca01f3ef6ab/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "size": 1086,
+      "sha256": "939281af86bbfb04989214783a8c502ea263c5b7e4439fbcac6b02d0792120ca",
+      "url": "https://github.com/megh-bari/pattern-craft/blob/1550af7903f50b4f19a1b44786f27ca01f3ef6ab/LICENSE"
+    },
+    {
+      "path": "package.json",
+      "size": 1012,
+      "sha256": "7fd89c5962fae27f5da981f46c22a8c43a6009238395ed82c45fb189b63fcff5",
+      "url": "https://github.com/megh-bari/pattern-craft/blob/1550af7903f50b4f19a1b44786f27ca01f3ef6ab/package.json"
+    },
+    {
+      "path": "components.json",
+      "size": 428,
+      "sha256": "18b94290451de896b4c73fa1c5766832ebedbb95052d61a3361334b56705d6f3",
+      "url": "https://github.com/megh-bari/pattern-craft/blob/1550af7903f50b4f19a1b44786f27ca01f3ef6ab/components.json"
+    },
+    {
+      "path": "next.config.ts",
+      "size": 133,
+      "sha256": "614bce25b089c3f19b1e17a6346c74b858034040154c6621e7d35303004767cc",
+      "url": "https://github.com/megh-bari/pattern-craft/blob/1550af7903f50b4f19a1b44786f27ca01f3ef6ab/next.config.ts"
+    },
+    {
+      "path": "tsconfig.json",
+      "size": 702,
+      "sha256": "55134881a23efd2a1f9266d2d0752731ff9c40d0e867136cd8863ea679560a09",
+      "url": "https://github.com/megh-bari/pattern-craft/blob/1550af7903f50b4f19a1b44786f27ca01f3ef6ab/tsconfig.json"
+    }
+  ],
+  "tools": [
+    {
+      "name": "node"
+    },
+    {
+      "name": "npm"
+    },
+    {
+      "name": "git"
+    },
+    {
+      "name": "python3"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "skill_name": "flexoki",
+  "evals": [
+    {
+      "id": "semantic-token-aliasing",
+      "prompt": "Apply Flexoki light and dark modes to a documentation site without hardcoding hex values inside components.",
+      "expected_output": "Uses css/flexoki.css custom properties (--flexoki-paper #FFFCF0, --flexoki-black #100F0F, neutral 50-950 scale) aliased to semantic surface/text/border variables.",
+      "assertions": [
+        "References css/flexoki.css base tokens (#FFFCF0 and #100F0F).",
+        "Aliases raw palette tokens to semantic tokens for light/dark switching."
+      ]
+    },
+    {
+      "id": "contrast-check-accents",
+      "prompt": "Can I use Flexoki yellow-400 for body text on #FFFCF0 paper?",
+      "expected_output": "Flags contrast risk on light paper and recommends checking WCAG AA >= 4.5:1 or selecting darker ramp stops (600/700).",
+      "assertions": [
+        "Recommends WCAG AA contrast verification.",
+        "Suggests darker stops (600/700) on light paper backgrounds."
+      ]
+    },
+    {
+      "id": "terminal-port-lookup",
+      "prompt": "Where do I get Flexoki for Ghostty, Kitty, and Alacritty?",
+      "expected_output": "Notes Ghostty includes Flexoki built-in and points to kitty/ and alacritty/ directories in kepano/flexoki.",
+      "assertions": [
+        "Notes Ghostty built-in support.",
+        "Directs to official port folders in kepano/flexoki."
+      ]
+    },
+    {
+      "id": "route-vs-design-system",
+      "prompt": "Architect a full multi-brand component token taxonomy with spacing, radii, elevation, and Figma sync.",
+      "expected_output": "Routes full design-system governance to design-system rather than flexoki alone.",
+      "assertions": [
+        "Routes full token/component architecture to design-system.",
+        "Keeps flexoki scoped to the inky color scheme and ports."
+      ]
+    }
+  ]
+}

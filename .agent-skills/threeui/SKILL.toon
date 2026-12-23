@@ -1,0 +1,18 @@
+N:threeui
+D:Operate MengTo/threeui (@designcodeio/threeui v1.2.0, MIT Community catalog), the open-source, login-free catalog of 50 parent WebGL/Three.js React components (111 routes, 141 free variants, 23 singletons) with interacti
+G:threeui web graphics threejs webgl shaders react community-catalog 3d-ui
+U[5]:
+  Running the open-source ThreeUI Community showcase locally or integrating selected Community React/Three.js co
+  Auditing publication boundaries, asset notices (ASSET-LICENSES.md), bundled font licenses (FONT-LICENSES.md, O
+  Explaining or gating the boundary between ThreeUI Community (MIT, login-free, 50 parent components / 111 route
+  Sibling Routing
+  General declarative React Three.js (<Canvas>, useFrame, drei): react-three-fiber
+S[6]{n,action}:
+  1,Run offline preflight first
+  2,Enforce Community vs Pro licensing boundaries
+  3,The public MengTo/threeui repository contains only ThreeUI Community components; their required MIT-licensed s
+  4,packages/cli (@designcodeio/threeui-cli; MIT) is the installer for paid ThreeUI Pro components and requires br
+  5,Run local Community showcase and boundary checks
+  6,Inside an approved clone
+R[1]:
+  Pinned upstream commit 68802d5428071ada5c20db8094b1649e6bb770ed

@@ -369,11 +369,11 @@ Consulta la [guía de instalación](setup-all-skills-prompt.md#jev-control-plane
 
 ## 📚 Lista de Habilidades
 
-> Generado desde `.agent-skills/skills.json` · 607 habilidades · despliega una categoría para ver sus habilidades.
+> Generado desde `.agent-skills/skills.json` · 618 habilidades · despliega una categoría para ver sus habilidades.
 
-### 🌐 Web (87)
+### 🌐 Web (95)
 
-Subcategorías: `frontend` (16), `backend` (4), `design` (18), `api` (2), `auth` (1), `data` (16), `testing` (6), `accessibility` (1), `performance` (1), `graphics` (15), `capture` (7)
+Subcategorías: `frontend` (19), `backend` (4), `design` (22), `api` (2), `auth` (1), `data` (16), `testing` (6), `accessibility` (1), `performance` (1), `graphics` (16), `capture` (7)
 
 <details>
 <summary>Ver habilidades</summary>
@@ -467,6 +467,14 @@ Subcategorías: `frontend` (16), `backend` (4), `design` (18), `api` (2), `auth`
 | `pixijs` |
 | `ontology-anything` |
 | `ontology-playground` |
+| `frontend-design` |
+| `magicui` |
+| `scroll-craft` |
+| `threeui` |
+| `morphicons` |
+| `pattern-craft` |
+| `flexoki` |
+| `figma-to-code` |
 
 </details>
 
@@ -604,9 +612,9 @@ Subcategorías: `client` (13), `web` (7), `server` (1), `design-ui` (8), `audio`
 
 </details>
 
-### 🎬 Medios Creativos (68)
+### 🎬 Medios Creativos (71)
 
-Subcategorías: `image` (14), `video` (27), `motion` (9), `audio` (3), `presentation` (1), `diagram` (3), `design` (9), `capture` (0), `storytelling` (2)
+Subcategorías: `image` (14), `video` (27), `motion` (9), `audio` (3), `presentation` (1), `diagram` (3), `design` (12), `capture` (0), `storytelling` (2)
 
 <details>
 <summary>Ver habilidades</summary>
@@ -681,6 +689,9 @@ Subcategorías: `image` (14), `video` (27), `motion` (9), `audio` (3), `presenta
 | `motion-canvas` |
 | `theatre-js` |
 | `cinetic` |
+| `departure-mono` |
+| `fluentui-emoji` |
+| `app-store-screenshots` |
 
 </details>
 

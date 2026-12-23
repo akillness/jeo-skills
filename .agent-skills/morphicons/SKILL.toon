@@ -1,0 +1,18 @@
+N:morphicons
+D:Operate guillermolg00/morphicons (v2.0.2, MIT), the zero-runtime-dependency (~7 KB gzip) SVG icon morphing library with spring physics for stroked and filled icons across React, Vue, Svelte, React Native, Astro, Web Comp
+G:morphicons web frontend svg icon-morphing spring-physics lucide react zero-deps
+U[5]:
+  Morphing one SVG icon state into another (for example Menu to X, Play to Pause, outlined to filled heart) usin
+  Selecting the right subpath export (morphicons/react, vue, svelte, react-native, astro, element, dom, or adapt
+  Fixing import mismatches where component wrappers (lucide-react) are passed instead of raw icon data (lucide I
+  Running tests, typechecks, Biome lints, size-limit checks, or region benchmarks inside a local morphicons clon
+  Sibling Routing
+S[6]{n,action}:
+  1,Run offline preflight first
+  2,Install the package and import icons as data
+  3,Install morphicons with the project's package manager (npm install morphicons; pnpm add morphicons; or bun add
+  4,Pass icon data (IconNode from Lucide's format or an SVG d path string); never a React component wrapper. For L
+  5,Choose the narrowest subpath entrypoint
+  6,Framework components (optional peers): morphicons/react; morphicons/vue; morphicons/svelte; morphicons/react-n
+R[1]:
+  Pinned upstream commit 8c3e3c7cd717b2381f8f35cf6c245afd80d8d7df

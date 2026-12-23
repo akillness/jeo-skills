@@ -1,0 +1,18 @@
+N:figma-to-code
+D:Operate bernaferrari/FigmaToCode (GPL-3.0-only strict copyleft; zero upstream code vendored), the open-source Figma Design / Dev Mode plugin, CLI (ftc), SDK (@figma-to-code/core), and MCP converter turning Figma selectio
+G:figma-to-code web frontend figma gpl-3.0 tailwind react flutter swiftui compose
+U[5]:
+  Converting a small Figma frame, component, or Auto Layout selection into HTML, React (JSX), Svelte, styled-com
+  Driving the standalone local ftc CLI or MCP tools (get_capabilities, inspect_design, extract_tokens, convert_d
+  Auditing KNOWN_GAPS.md limitations and GPL-3.0-only copyleft boundaries before integrating generated output ve
+  Sibling Routing
+  AI-generated prototypes, decks, and docs without Figma inputs: open-design
+S[6]{n,action}:
+  1,Run offline preflight first
+  2,Enforce strict GPL-3.0-only copyleft boundaries
+  3,Root LICENSE; packages/cli/package.json; and packages/core/package.json are all GPL-3.0-only
+  4,Never vendor; copy; or link @figma-to-code/core source into proprietary or permissively licensed repositories 
+  5,Prefer offline Selection JSON / Copy for AI first
+  6,Inside Figma Design: use Copy for AI (includes code; companion files; settings; palette; and warnings) or Abou
+R[1]:
+  Pinned upstream commit d279a7149cc305da2b8fad8072b7a230068a0395

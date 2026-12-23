@@ -436,3 +436,21 @@ These three source-pinned operator skills form the `web-motion-3d-operators` bun
 | `unity-ontology` | [unitycatalog/unitycatalog branch `ontology` @ b71d00c](https://github.com/unitycatalog/unitycatalog/tree/b71d00c6a4ce56a24d05c8c3d056de25d1f749cf) | Apache-2.0 (`LICENSE` + `NOTICE`) |
 
 These three source-pinned operator skills join the already-cataloged `auto-ontology` (`NVIDIA/auto-ontology`, `Apache-2.0`), `helix-foundry` (`HelixDB/helix-foundry`, `Apache-2.0`), and `open-ontologies` (`fabio-rovai/open-ontologies`, `MIT`) to form the `ontology-stack-operators` bundle and `ontology-six-stage-lifecycle` relationship group. All three newly added skills include audited commit/file SHA-256 digests in `references/source.json` and zero upstream source code vendored; `unity-ontology` pins specifically to the experimental `ontology` branch (`0.9.0-SNAPSHOT`), not `main`.
+
+## Design studio 15 operators
+
+| Component | Source | License |
+|-----------|--------|---------|
+| `frontend-design` | [anthropics/skills `skills/frontend-design` @ 719bc4d](https://github.com/anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/skills/frontend-design/SKILL.md) | Apache-2.0 (`LICENSE.txt` + root `THIRD_PARTY_NOTICES.md`) |
+| `magicui` | [magicuidesign/magicui @ 1371278](https://github.com/magicuidesign/magicui/tree/137127801e6eae71132d01ab01d915aa0e68e9ad) | MIT (Magic UI Pro templates excluded) |
+| `scroll-craft` | [nateherkai/scroll-craft @ 75d81f7](https://github.com/nateherkai/scroll-craft/tree/75d81f74e83692add18cd7a8a8e078b8a887a579) | MIT |
+| `threeui` | [MengTo/threeui @ 68802d5](https://github.com/MengTo/threeui/tree/68802d5428071ada5c20db8094b1649e6bb770ed) | MIT (Community only; Pro/Beta excluded; bundled fonts OFL-1.1; `caniuse-lite` CC-BY-4.0) |
+| `morphicons` | [guillermolg00/morphicons @ 8c3e3c7](https://github.com/guillermolg00/morphicons/tree/8c3e3c7cd717b2381f8f35cf6c245afd80d8d7df) | MIT |
+| `pattern-craft` | [megh-bari/pattern-craft @ 1550af7](https://github.com/megh-bari/pattern-craft/tree/1550af7903f50b4f19a1b44786f27ca01f3ef6ab) | MIT (JSX + Tailwind CSS snippets only) |
+| `flexoki` | [kepano/flexoki @ 8d723ba](https://github.com/kepano/flexoki/tree/8d723bac4a9ac46adfdf99d42155286977aac72a) | MIT |
+| `departure-mono` | [rektdeckard/departure-mono @ 75152a3](https://github.com/rektdeckard/departure-mono/tree/75152a3f1e6dacdd248a6c397c97dbf27e33eea0) | MIT AND OFL-1.1 (tooling MIT; font software SIL OFL-1.1) |
+| `fluentui-emoji` | [microsoft/fluentui-emoji @ 1ffb34c](https://github.com/microsoft/fluentui-emoji/tree/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc) | MIT (sparse-checkout/CDN retrieval; zero bulk assets vendored) |
+| `app-store-screenshots` | [ParthJadhav/app-store-screenshots @ 6c45ef6](https://github.com/ParthJadhav/app-store-screenshots/tree/6c45ef6368b3f818a30eaceeacc9153acddfec7d) | MIT |
+| `figma-to-code` | [bernaferrari/FigmaToCode @ d279a71](https://github.com/bernaferrari/FigmaToCode/tree/d279a7149cc305da2b8fad8072b7a230068a0395) | GPL-3.0-only (strict copyleft; zero upstream code vendored) |
+
+These 11 source-pinned operator skills join 4 already-cataloged skills preserved untouched to form the `design-studio-15` bundle and `design-studio-stack` relationship group: `design-taste-frontend` (`Leonxlnx/taste-skill`, `MIT`, pinned `ccbc156` vs HEAD `bada7b7`, +1,957 commits behind), `open-design` (`nexu-io/open-design`, live HEAD `7f5c0c0` verified `Apache-2.0`; existing unpinned `SKILL.md` still records legacy `MIT`), `superdesign` (`superdesigndev/superdesign-skill` @ `f9f05cd`, `MIT`, 0 commits behind — supersedes unmaintained AGPL-3.0+Enterprise `superdesigndev/superdesign`), and `react-bits` (`DavidHDev/react-bits`, live HEAD `eb66256` verified `MIT + Commons Clause v1.0`; existing `SKILL.md` is unpinned and omits Commons Clause note). Zero upstream source code, font binaries, or bulk emoji assets are vendored.

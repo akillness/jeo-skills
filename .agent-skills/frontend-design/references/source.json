@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "skill": "frontend-design",
+  "repository": "anthropics/skills",
+  "branch": "main",
+  "commit": "719bc4d770751e89b8937629f83a2f87bcdef070",
+  "commit_date": "2026-12-22T19:49:57Z",
+  "pinned_at": "2026-12-23",
+  "license": "Apache-2.0",
+  "license_notes": {
+    "subpath": "skills/frontend-design/LICENSE.txt is Apache-2.0.",
+    "third_party_notices": "Root THIRD_PARTY_NOTICES.md records third-party dependency attributions across the broader anthropics/skills repository; preserve applicable notices before redistributing upstream files."
+  },
+  "security_audit": {
+    "status": "clean",
+    "notes": [
+      "Zero LeaderboardCoup IOCs, hidden Unicode controls, binary payloads, or executable installers in skills/frontend-design.",
+      "Dedicated subpath operator guide; no upstream SKILL.md prose is vendored into jeo-skills.",
+      "Named frontend-design (no reserved vendor word) with zero collision against local ~/.agents/skills/ or official-agent-skills."
+    ]
+  },
+  "files": [
+    {
+      "path": "skills/frontend-design/SKILL.md",
+      "size": 9390,
+      "sha256": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3",
+      "url": "https://github.com/anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/skills/frontend-design/SKILL.md"
+    },
+    {
+      "path": "skills/frontend-design/LICENSE.txt",
+      "size": 10174,
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "url": "https://github.com/anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/skills/frontend-design/LICENSE.txt"
+    },
+    {
+      "path": "README.md",
+      "size": 5547,
+      "sha256": "1fca448ca17ccf901bd068c661209b15300bc5be3f039ba1a616c3a13a374ccb",
+      "url": "https://github.com/anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/README.md"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "size": 46162,
+      "sha256": "a8ff7a84dee9dfb42ab448de281784387ceafdf63881b7c070ee2de7f6ed865c",
+      "url": "https://github.com/anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/THIRD_PARTY_NOTICES.md"
+    },
+    {
+      "path": ".claude-plugin/marketplace.json",
+      "size": 2213,
+      "sha256": "9bafecba8a8fd0a4d73670cc442504fcb27394d3f8960a5171f570d443b81936",
+      "url": "https://github.com/anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/.claude-plugin/marketplace.json"
+    },
+    {
+      "path": "spec/agent-skills-spec.md",
+      "size": 87,
+      "sha256": "ff22f2be775f4b757c9a7a2df0421de4c94021d34d9382cea5dd567ff0cdad2c",
+      "url": "https://github.com/anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/spec/agent-skills-spec.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "git"
+    },
+    {
+      "name": "python3"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+N:magicui
+D:Operate magicuidesign/magicui (MIT), the React, Next.js, and Tailwind animated UI component library distributed through the shadcn @magicui registry (https://magicui.design/r/{name}.json), MCP server, llms.txt index, and
+G:magicui web frontend magic-ui shadcn registry react nextjs tailwind animated-components
+U[5]:
+  Adding or customizing Magic UI animated components (marquee, globe, blur-fade, bento-grid, shiny-button, etc.)
+  Configuring the @magicui namespace inside components.json or inspecting registry.json / llms.txt before instal
+  Running the official Magic UI MCP server or auditing component accessibility rules from upstream AGENTS.md
+  Contributing new components to a local clone of magicuidesign/magicui using pnpm build:registry and pnpm check
+  Sibling Routing
+S[6]{n,action}:
+  1,Run offline preflight first
+  2,Check prerequisites and avoid unpinned runners
+  3,Confirm the target project uses React/Next.js with Tailwind CSS and a initialized components.json
+  4,Prefer the project's local binary (pnpm exec shadcn or npx --no-install shadcn) when already installed. When b
+  5,Register @magicui and preview before installing
+  6,Add the registry entry to components.json
+R[1]:
+  Pinned upstream commit 137127801e6eae71132d01ab01d915aa0e68e9ad

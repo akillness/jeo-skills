@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "skill": "morphicons",
+  "repository": "guillermolg00/morphicons",
+  "branch": "main",
+  "commit": "8c3e3c7cd717b2381f8f35cf6c245afd80d8d7df",
+  "commit_date": "2026-10-24T06:41:34Z",
+  "pinned_at": "2026-12-23",
+  "license": "MIT",
+  "license_notes": {
+    "repository": "MIT (verified in LICENSE and package.json).",
+    "icons": "External icon datasets (Lucide, Tabler, Heroicons, Material Symbols, Phosphor) retain their own upstream licenses."
+  },
+  "security_audit": {
+    "status": "clean",
+    "notes": [
+      "Zero LeaderboardCoup IOCs, hidden Unicode controls, native binaries, or remote shell installers.",
+      "Zero runtime dependencies declared in package.json.",
+      "Zero upstream library source code is vendored into jeo-skills."
+    ]
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "size": 5610,
+      "sha256": "dc7fb699e9b8179e68ad9674370e1f3143b89b287ec0b7f34588cebf2fb0e2e6",
+      "url": "https://github.com/guillermolg00/morphicons/blob/8c3e3c7cd717b2381f8f35cf6c245afd80d8d7df/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "size": 1066,
+      "sha256": "bca713965691c297a4fc7e17eb115b373b7d08db4975c1968df7f7707267a4be",
+      "url": "https://github.com/guillermolg00/morphicons/blob/8c3e3c7cd717b2381f8f35cf6c245afd80d8d7df/LICENSE"
+    },
+    {
+      "path": "package.json",
+      "size": 7327,
+      "sha256": "68a02a56dc95656d255c960136d1a95b60e40e2d836b71d5743404f51ed166ce",
+      "url": "https://github.com/guillermolg00/morphicons/blob/8c3e3c7cd717b2381f8f35cf6c245afd80d8d7df/package.json"
+    },
+    {
+      "path": "SECURITY.md",
+      "size": 908,
+      "sha256": "4ca79cc7dd23bbc631849e2a434fe93d3e3856a138f96dc73acdbcd55245f0b8",
+      "url": "https://github.com/guillermolg00/morphicons/blob/8c3e3c7cd717b2381f8f35cf6c245afd80d8d7df/SECURITY.md"
+    },
+    {
+      "path": "CONTEXT.md",
+      "size": 2716,
+      "sha256": "091eaf8455095c3f5b032037f5d5b2f680c3d3b7fb6006c5f8fdef263501f255",
+      "url": "https://github.com/guillermolg00/morphicons/blob/8c3e3c7cd717b2381f8f35cf6c245afd80d8d7df/CONTEXT.md"
+    },
+    {
+      "path": "tsdown.config.ts",
+      "size": 1320,
+      "sha256": "453e0e26c06675646cafbc0dea54d7360f7f151f520a68dd2c66851a031d9c8d",
+      "url": "https://github.com/guillermolg00/morphicons/blob/8c3e3c7cd717b2381f8f35cf6c245afd80d8d7df/tsdown.config.ts"
+    }
+  ],
+  "tools": [
+    {
+      "name": "node"
+    },
+    {
+      "name": "npm"
+    },
+    {
+      "name": "bun"
+    },
+    {
+      "name": "git"
+    },
+    {
+      "name": "python3"
+    }
+  ]
+}

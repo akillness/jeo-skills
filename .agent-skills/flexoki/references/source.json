@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "skill": "flexoki",
+  "repository": "kepano/flexoki",
+  "branch": "main",
+  "commit": "8d723bac4a9ac46adfdf99d42155286977aac72a",
+  "commit_date": "2026-03-07T20:27:36Z",
+  "pinned_at": "2026-12-23",
+  "license": "MIT",
+  "license_notes": {
+    "repository": "MIT (verified in LICENSE and zed/LICENSE)."
+  },
+  "security_audit": {
+    "status": "clean",
+    "notes": [
+      "Zero LeaderboardCoup IOCs, hidden Unicode controls, native binaries, or remote shell installers.",
+      "Zero upstream theme assets or images are vendored into jeo-skills."
+    ]
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "size": 13909,
+      "sha256": "a0f3dd14202c3e8b4624fbdae535728c1532c8d382d4e76a1b0b29b9c78f7fc5",
+      "url": "https://github.com/kepano/flexoki/blob/8d723bac4a9ac46adfdf99d42155286977aac72a/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "size": 1067,
+      "sha256": "b0aeda2f9ebf5e09c6bfbf9323813ebeaedeabcc8cb441323c9f47aef9b05ba3",
+      "url": "https://github.com/kepano/flexoki/blob/8d723bac4a9ac46adfdf99d42155286977aac72a/LICENSE"
+    },
+    {
+      "path": "css/flexoki.css",
+      "size": 4540,
+      "sha256": "15d07c02c17690ef4368fa69e6dfe331bd39e7521e935f74a5477c0d58c1cfc2",
+      "url": "https://github.com/kepano/flexoki/blob/8d723bac4a9ac46adfdf99d42155286977aac72a/css/flexoki.css"
+    },
+    {
+      "path": "_generators/package.json",
+      "size": 339,
+      "sha256": "8b9d3e34ceb94a389aef777308d4afdb1b1d412fb01c606a45012cbe45592d5e",
+      "url": "https://github.com/kepano/flexoki/blob/8d723bac4a9ac46adfdf99d42155286977aac72a/_generators/package.json"
+    },
+    {
+      "path": "_generators/README.md",
+      "size": 45,
+      "sha256": "c441f55a04c126ff81454b40b9f595895533e3bc610ab555363f1127ffac3a5b",
+      "url": "https://github.com/kepano/flexoki/blob/8d723bac4a9ac46adfdf99d42155286977aac72a/_generators/README.md"
+    },
+    {
+      "path": "zed/LICENSE",
+      "size": 1067,
+      "sha256": "b0aeda2f9ebf5e09c6bfbf9323813ebeaedeabcc8cb441323c9f47aef9b05ba3",
+      "url": "https://github.com/kepano/flexoki/blob/8d723bac4a9ac46adfdf99d42155286977aac72a/zed/LICENSE"
+    }
+  ],
+  "tools": [
+    {
+      "name": "node"
+    },
+    {
+      "name": "npm"
+    },
+    {
+      "name": "git"
+    },
+    {
+      "name": "python3"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "skill_name": "pattern-craft",
+  "evals": [
+    {
+      "id": "jsx-tailwind-format-caveat",
+      "prompt": "Download plain HTML and vanilla CSS background snippets directly from megh-bari/pattern-craft.",
+      "expected_output": "States clearly that pattern-craft only ships JSX (React/Next.js) and Tailwind CSS snippets and does not provide plain HTML or vanilla CSS exports natively.",
+      "assertions": [
+        "Mentions JSX (React/Next.js) and Tailwind CSS only constraint.",
+        "Offers explicit adaptation if vanilla CSS is needed."
+      ]
+    },
+    {
+      "id": "background-layer-a11y",
+      "prompt": "How should I layer a Pattern Craft gradient grid behind a hero CTA section?",
+      "expected_output": "Uses absolute inset decorative layer with pointer-events-none and aria-hidden, foreground content raised via z-index, and checks text contrast over the gradient.",
+      "assertions": [
+        "Includes pointer-events-none and aria-hidden on the decorative background.",
+        "Checks contrast across gradient stops and readable text."
+      ]
+    },
+    {
+      "id": "route-shader-backgrounds",
+      "prompt": "I want a GPU-animated GLSL liquid mesh shader background instead of CSS gradients.",
+      "expected_output": "Routes WebGL/GLSL shader backgrounds to paper-shaders or threeui rather than pattern-craft.",
+      "assertions": [
+        "Routes animated WebGL shaders to paper-shaders or threeui.",
+        "Keeps pattern-craft focused on static CSS/Tailwind background layers."
+      ]
+    },
+    {
+      "id": "verify-checkout-preflight",
+      "prompt": "Verify a local pattern-craft clone against the pinned SHA-256 digests.",
+      "expected_output": "Runs offline python3 scripts/preflight.py --repo /abs/path/to/pattern-craft --json.",
+      "assertions": [
+        "Uses scripts/preflight.py --repo with --json.",
+        "Does not claim runtime verification from digest checks alone."
+      ]
+    }
+  ]
+}

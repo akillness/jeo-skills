@@ -1,0 +1,18 @@
+N:app-store-screenshots
+D:Operate ParthJadhav/app-store-screenshots (MIT), the Next.js and shadcn connected-canvas editor and agent skill for creating App Store, Mac App Store, visionOS, and Google Play marketing screenshots. Covers ad-first slid
+G:app-store-screenshots creative-media design play-store mobile-marketing nextjs screenshots ios android
+U[5]:
+  Designing and exporting store-ready App Store, Mac App Store, visionOS, Apple Watch/TV/CarPlay, or Google Play
+  Structuring a git-trackable app-store-screenshots.json deck with connected cross-screen crops (or isolated mod
+  Selecting one of the 18 named visual styles from upstream style-prompts.md (after reading style-prompts/_QUALI
+  Auditing the optional macOS capture-iphone-duo.sh script before running simulator captures
+  Sibling Routing
+S[6]{n,action}:
+  1,Run offline preflight first
+  2,Treat screenshots as advertisements; not raw UI docs
+  3,Focus each slide on one core outcome; feeling; or pain point killed with big legible headlines and clean devic
+  4,Read upstream skills/app-store-screenshots/style-prompts/_QUALITY_BAR.md before choosing a deep style spec fro
+  5,Scaffold and configure decks inside the target app repo
+  6,Copy the pre-built Next.js + shadcn editor from upstream skills/app-store-screenshots/template/ into an approv
+R[1]:
+  Pinned upstream commit 6c45ef6368b3f818a30eaceeacc9153acddfec7d

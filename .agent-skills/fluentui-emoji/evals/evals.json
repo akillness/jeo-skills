@@ -1,0 +1,41 @@
+{
+  "skill_name": "fluentui-emoji",
+  "evals": [
+    {
+      "id": "no-bulk-clone-sparse-or-cdn",
+      "prompt": "I need the Fluent UI Emoji Abacus 3D image for my web app. Clone the repo into my skill folder.",
+      "expected_output": "Refuses bulk cloning/vendoring the 135 MB+ asset repo and instead recommends git sparse-checkout for assets/Abacus or a pinned raw/jsDelivr CDN URL.",
+      "assertions": [
+        "Refuses full-cloning or vendoring bulk fluentui-emoji assets.",
+        "Provides sparse-checkout or pinned raw/jsDelivr CDN URL."
+      ]
+    },
+    {
+      "id": "skintone-high-contrast-path",
+      "prompt": "Where does the High Contrast variant live for a skin-tone emoji like Waving hand?",
+      "expected_output": "States that when unicodeSkintones is present, High Contrast sits exclusively under Default/ rather than inside Light/Medium/Dark folders.",
+      "assertions": [
+        "Identifies all 6 skin-tone subfolders.",
+        "Notes High Contrast exists only under Default/ for skin-tone emojis."
+      ]
+    },
+    {
+      "id": "pin-commit-cdn-url",
+      "prompt": "Give me a stable CDN URL pattern for Fluent UI Emoji assets.",
+      "expected_output": "Uses the pinned commit SHA 1ffb34c752ecf5d402f04cfb4b392c77f57c54bc on raw.githubusercontent.com or cdn.jsdelivr.net/gh rather than floating @main.",
+      "assertions": [
+        "Pins the SHA 1ffb34c752ecf5d402f04cfb4b392c77f57c54bc.",
+        "URL-encodes spaces for multi-word emoji folder names."
+      ]
+    },
+    {
+      "id": "route-vs-morphicons",
+      "prompt": "I want a Lucide Menu icon to morph smoothly into an X icon with spring physics.",
+      "expected_output": "Routes animated SVG UI icon morphing to morphicons rather than fluentui-emoji.",
+      "assertions": [
+        "Routes SVG icon morphing to morphicons.",
+        "Keeps fluentui-emoji scoped to static Microsoft emoji artwork."
+      ]
+    }
+  ]
+}

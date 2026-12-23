@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "skill": "scroll-craft",
+  "repository": "nateherkai/scroll-craft",
+  "branch": "main",
+  "commit": "75d81f74e83692add18cd7a8a8e078b8a887a579",
+  "commit_date": "2026-09-30T13:31:41Z",
+  "pinned_at": "2026-12-23",
+  "license": "MIT",
+  "license_notes": {
+    "repository": "MIT (verified in LICENSE and .claude-plugin/marketplace.json).",
+    "assets": "Client assets and optional third-party kie.ai generated media are not bundled under MIT."
+  },
+  "security_audit": {
+    "status": "clean",
+    "notes": [
+      "Zero LeaderboardCoup IOCs, hidden Unicode controls, binary payloads, or remote shell installers.",
+      "encode.sh invokes local ffmpeg only; .env.example is intentionally excluded from source.json so preflight sensitive-path guards remain strict.",
+      "Optional paid kie.ai generation requires explicit user approval and out-of-band secrets."
+    ]
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "size": 12897,
+      "sha256": "fb78570c66c520296567be4a176919da0456027cb94bdeca3cb5ca2a06f43bbb",
+      "url": "https://github.com/nateherkai/scroll-craft/blob/75d81f74e83692add18cd7a8a8e078b8a887a579/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "size": 1066,
+      "sha256": "dd471a27eca72488a53e6ea6fbe9392d81aa3f01e950e63fe328affb2ddfa6e3",
+      "url": "https://github.com/nateherkai/scroll-craft/blob/75d81f74e83692add18cd7a8a8e078b8a887a579/LICENSE"
+    },
+    {
+      "path": "EXAMPLES.md",
+      "size": 37262,
+      "sha256": "d6640fc0e5a79f7ebfba2662982a8bae5f98fb0ab2104e9c253806c1ea1f5223",
+      "url": "https://github.com/nateherkai/scroll-craft/blob/75d81f74e83692add18cd7a8a8e078b8a887a579/EXAMPLES.md"
+    },
+    {
+      "path": ".claude-plugin/marketplace.json",
+      "size": 600,
+      "sha256": "4995ed4ce4a94fafe40d8ce95f83329c7139cf50bc43fc2aa0c5422ce2b5f45e",
+      "url": "https://github.com/nateherkai/scroll-craft/blob/75d81f74e83692add18cd7a8a8e078b8a887a579/.claude-plugin/marketplace.json"
+    },
+    {
+      "path": "plugins/nateherk-design/skills/scroll-craft/SKILL.md",
+      "size": 24993,
+      "sha256": "6e798bb51c3dcbe4f35f098dcdd3cdd20d08e538a33993bcae909c9fd0a500a1",
+      "url": "https://github.com/nateherkai/scroll-craft/blob/75d81f74e83692add18cd7a8a8e078b8a887a579/plugins/nateherk-design/skills/scroll-craft/SKILL.md"
+    },
+    {
+      "path": "plugins/nateherk-design/skills/scroll-craft/scripts/encode.sh",
+      "size": 3222,
+      "sha256": "01eedead388130fdce1052f4ed2e99a7420d4fffcde8621587c840b40a325d79",
+      "url": "https://github.com/nateherkai/scroll-craft/blob/75d81f74e83692add18cd7a8a8e078b8a887a579/plugins/nateherk-design/skills/scroll-craft/scripts/encode.sh"
+    }
+  ],
+  "tools": [
+    {
+      "name": "node"
+    },
+    {
+      "name": "ffmpeg"
+    },
+    {
+      "name": "git"
+    },
+    {
+      "name": "python3"
+    }
+  ]
+}

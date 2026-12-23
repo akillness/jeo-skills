@@ -371,11 +371,11 @@ node ~/.agents/jev/jev-harness.mjs \
 
 ## 📚 스킬 목록
 
-> `.agent-skills/skills.json`에서 생성 · 607개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
+> `.agent-skills/skills.json`에서 생성 · 618개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
 
-### 🌐 웹 (87개)
+### 🌐 웹 (95개)
 
-하위 분류: `frontend` (16), `backend` (4), `design` (18), `api` (2), `auth` (1), `data` (16), `testing` (6), `accessibility` (1), `performance` (1), `graphics` (15), `capture` (7)
+하위 분류: `frontend` (19), `backend` (4), `design` (22), `api` (2), `auth` (1), `data` (16), `testing` (6), `accessibility` (1), `performance` (1), `graphics` (16), `capture` (7)
 
 <details>
 <summary>스킬 보기</summary>
@@ -469,6 +469,14 @@ node ~/.agents/jev/jev-harness.mjs \
 | `pixijs` |
 | `ontology-anything` |
 | `ontology-playground` |
+| `frontend-design` |
+| `magicui` |
+| `scroll-craft` |
+| `threeui` |
+| `morphicons` |
+| `pattern-craft` |
+| `flexoki` |
+| `figma-to-code` |
 
 </details>
 
@@ -606,9 +614,9 @@ node ~/.agents/jev/jev-harness.mjs \
 
 </details>
 
-### 🎬 크리에이티브 미디어 (68개)
+### 🎬 크리에이티브 미디어 (71개)
 
-하위 분류: `image` (14), `video` (27), `motion` (9), `audio` (3), `presentation` (1), `diagram` (3), `design` (9), `capture` (0), `storytelling` (2)
+하위 분류: `image` (14), `video` (27), `motion` (9), `audio` (3), `presentation` (1), `diagram` (3), `design` (12), `capture` (0), `storytelling` (2)
 
 <details>
 <summary>스킬 보기</summary>
@@ -683,6 +691,9 @@ node ~/.agents/jev/jev-harness.mjs \
 | `motion-canvas` |
 | `theatre-js` |
 | `cinetic` |
+| `departure-mono` |
+| `fluentui-emoji` |
+| `app-store-screenshots` |
 
 </details>
 
@@ -1139,6 +1150,12 @@ PYTHONDONTWRITEBYTECODE=1 python3 scripts/changelog.py check
 
 <!-- WHATS-NEW:START -->
 
+## 🆕 v2026-12-23 업데이트
+
+| 변경 사항 | 상세 내용 |
+|--------|---------|
+| **디자인 스튜디오 15종 오퍼레이터 (`design-studio-15`, 총 618개 스킬)** | 디자인 스튜디오 15개 저장소를 보안·라이선스 감사한 결과(IOC/숨김 Unicode/악성 로더 0건), 기존 4종(`design-taste-frontend` `ccbc156` vs HEAD `bada7b7` +1,957커밋 지연, `open-design` 미고정·구버전 `MIT` vs 라이브 `Apache-2.0`, `superdesign` `superdesigndev/superdesign-skill` @ `f9f05cd` 최신·AGPL-3.0+Enterprise 레거시 대체, `react-bits` 미고정·라이브 `MIT + Commons Clause v1.0`)은 변경 없이 유지하고 누락된 11종을 소스 고정 오퍼레이터 스킬로 추가해 카탈로그를 607→618개로 확장했습니다: [`frontend-design`](.agent-skills/frontend-design/SKILL.md)(`Apache-2.0`), [`magicui`](.agent-skills/magicui/SKILL.md)(`MIT`), [`scroll-craft`](.agent-skills/scroll-craft/SKILL.md)(`MIT`), [`threeui`](.agent-skills/threeui/SKILL.md)(`MIT` Community 전용·Pro 제외·`OFL-1.1` 폰트), [`morphicons`](.agent-skills/morphicons/SKILL.md)(`MIT`), [`pattern-craft`](.agent-skills/pattern-craft/SKILL.md)(`MIT`·JSX/Tailwind 전용), [`flexoki`](.agent-skills/flexoki/SKILL.md)(`MIT`), [`departure-mono`](.agent-skills/departure-mono/SKILL.md)(`MIT AND OFL-1.1`), [`fluentui-emoji`](.agent-skills/fluentui-emoji/SKILL.md)(`MIT`·sparse-checkout/CDN 전용), [`app-store-screenshots`](.agent-skills/app-store-screenshots/SKILL.md)(`MIT`·`capture-iphone-duo.sh` eval/손쉬운 사용 주의), [`figma-to-code`](.agent-skills/figma-to-code/SKILL.md)(`GPL-3.0-only` 엄격 카피레프트·코드 미내장). `design-studio-stack` 관계 그룹 신설, `web-design`에 `frontend-design` 추가(`ui-design-repositories` 10종 유지), `scripts/test_design_studio_15_skills.py` 회귀 테스트를 포함합니다. |
+
 ## 🆕 v2026-12-22 업데이트
 
 | 변경 사항 | 상세 내용 |
@@ -1166,12 +1183,6 @@ PYTHONDONTWRITEBYTECODE=1 python3 scripts/changelog.py check
 |--------|---------|
 | **`rattle` 검증 언어·AnTT 증명 보조기 오퍼레이터 추가 (총 595개 스킬)** | [`anthropics/rattle`](https://github.com/anthropics/rattle)(`3237c1496bb7566637d2bacf51c67d8c984d4e56`, `Apache-2.0`, 리서치 프리뷰·보안 감사 미수행)에 소스 고정된 [`rattle`](.agent-skills/rattle/SKILL.md)(`engineering` / `code-quality`)을 추가하고 `formal-verification-and-proofs` 관계 그룹(`100x-engineer`, `rattle`)을 신설했습니다. 의존 타입 Rust 유사 시스템 언어(`rattle/`), 데카르트 큐비컬 타입 이론 증명 보조기(`antt/`), 형식 x86-64/Linux 모델(`x86-model/`) 운영 워크플로를 다루며, 업스트림 `skills/rattle/SKILL.md`·`skills/antt/SKILL.md` 포함 9개 파일 SHA-256 해시(`references/source.json`), `<=1536B` 정규 `SKILL.toon`, `references/upstream.md`, `evals/evals.json`, 오프라인 `scripts/preflight.py`, 동기화 문서, 회귀 테스트 `scripts/test_rattle_skill.py`를 포함합니다. |
 | **보이스 에이전트·Cloudflare 빌더·Rustyard 오퍼레이터 번들 (`voice-agents-builder-and-rustyard-operators`, 총 594개 스킬)** | 무코드/18+ 성인 제휴 유인 위장 저장소 5종(`stefaniaeth2/uncensored-ai-photo-video-generator`, `arkanapatrick/AI-Waifu-Generator`, `erlansandi76/AI-Futa-Manhwa-Generator`, `anbianpatrick/AI-Manga-Girl-Generator`, `julianpatrick73/Anime-AI-Image-Video-Generator`)을 보안·정책 기준으로 제외하고 검증된 소스 고정 오퍼레이터 스킬 5종을 추가했습니다: [`anydive`](.agent-skills/anydive/SKILL.md)(`jd-opensource/AnyDive`, Apache-2.0 — macOS/Windows/AndroidWorld CUA와 LIBERO/RoboDojo/ROSWorld RUA를 통합한 실시간 인터럽트 가능 음성 에이전트), [`a7s-builder`](.agent-skills/a7s-builder/SKILL.md)(`A7s-AI/a7s-builder`, MIT — `cf` CLI 기반 Cloudflare Workers/D1/R2/Containers 풀스택 AI SaaS 스타터·3개 결제 게이트웨이·Admin/외부 MCP·A7s Analytics), [`lowb`](.agent-skills/lowb/SKILL.md)(`xuliang2024/lowb`, `Lowb.cc Source Available License 1.0` / `NOASSERTION` — 비상업·개인/내부 연구 전용 AI 구독 시세·170+ API 중계소 30일 하트비트 비교 포털 및 구매 CLI), [`stardive`](.agent-skills/stardive/SKILL.md)(`DanielOu1208/stardive`, Apache-2.0 — iOS 27+ 온디바이스 Swift 음성 에이전트·Dynamic Island·3초 위험 액션 카운트다운·`iCTRL` 러너), [`rustyard`](.agent-skills/rustyard/SKILL.md)(`rustyardorg/rustyard`, MIT — 체크섬 검증 오픈소스 Rust 앱 스토어/패키지 매니저·로컬 stdio 및 원격 읽기 전용 MCP·오픈 REST API). 각 스킬은 `<=1536B` 정규 `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, 오프라인 `scripts/preflight.py`, 갱신된 관계 그룹(`computer-use-agents` 확장 및 `ai-api-pricing-and-discovery`·`rust-developer-ecosystem` 신규), 동기화 문서, 회귀 테스트 `scripts/test_voice_agents_builder_and_rustyard_operators.py`를 포함합니다. |
-
-## 🆕 v2026-12-18 업데이트
-
-| 변경 사항 | 상세 내용 |
-|--------|---------|
-| **jeo 워크플로우 훅 실동작 검증·보강** | 실동작 평가 결과 프롬프트마다 도는 워크플로우가 사실상 비활성이었습니다: 로컬 루프백 백엔드가 꺼지면 Jev 프롬프트 훅이 오프라인 1단계 결과까지 버려 아무것도 출력하지 않았고, OpenSpace 게이트는 실제 한국어/혼합 프롬프트 25개 중 0개(로그 10,134건 중 1.6%)에만 반응했으며, 모든 Claude 설정 홈에 rtk PreToolUse 훅이 없었는데도 `setup-workspace.py --verify`는 통과했습니다. 이제 [`jev/jev-harness.mjs`](jev/jev-harness.mjs)는 local-only 경로에서 오프라인 lexical 후보를 유지(`selection.degraded`, `JEV_DEGRADED_MIN_SCORE`=0.72 이상이면서 프롬프트가 이름을 언급한 최대 2개, 호스팅 폴백 없음)하고 `route-skills --local-only`를 제공하며, [`jev/jev-plugin.mjs`](jev/jev-plugin.mjs)는 이를 advisory로 표기하고 SKILL 본문 주입·캐시를 하지 않습니다. [`route_prompt.py`](.agent-skills/openspace/scripts/route_prompt.py)는 BM25 상위 10위 밖이라도 명시적으로 호출된 스킬(`use X`, `$X`, `X skill`, `X로`, 다단어 이름)을 검사하고, [`scripts/setup-workspace.py`](scripts/setup-workspace.py)는 `~/.claude`·모든 Orca 프로필 홈·`CLAUDE_CONFIG_DIR`에 rtk 훅을 등록(`--global-only` 포함, 스테이징 `--home`은 passwd 홈 기준으로 판단해 상속된 `CLAUDE_CONFIG_DIR`/`ORCA_USER_DATA_PATH`를 따라가지 않음)하며 `rtk init`이 훅 없이 0으로 끝나면 실패 처리하고, `--verify`에 `runtime` 섹션(Claude 홈별 훅, 훅의 실제 route 체인이 쓰는 `local` 백엔드 점검, `--strict`, 선택적 `--probe`)을 추가했습니다. 워크플로우 규칙은 빈 `$JEV_PROFILE` 대신 프로필 해석 순서를 안내하고, [`scripts/setup-host-context.py`](scripts/setup-host-context.py)는 CLAUDE.md `@` import를 따라가며 샌드박스 `--home`에서 상속된 `CLAUDE_CONFIG_DIR`를 무시합니다. [`jev/jev-setup.sh`](jev/jev-setup.sh)는 리소스 가드가 disable한 launchd 에이전트를 재활성화합니다. |
 
 > 📜 이전 기록: [`changelog/ko/`](changelog/ko/) (월별 파일, 최신순).
 

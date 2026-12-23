@@ -1,0 +1,18 @@
+N:scroll-craft
+D:Operate nateherkai/scroll-craft (v0.3.1, MIT), the agent skill and Claude Code plugin (nateherk-design) for building scroll-driven landing pages, dimensional layered heroes, and scrubbed-video narratives. Use when planni
+G:scroll-craft web design scrollytelling scroll-driven landing-page ffmpeg hero-depth uniqueness-registry
+U[5]:
+  Designing and building a scroll-driven landing page or dimensional hero with independent depth planes, pinned/
+  Preventing template repetition by checking a planned build against the 6-dimension fingerprint registry in EXA
+  Preparing scrubbing-friendly MP4 video clips (dense keyframes, stripped audio, desktop + mobile variants) usin
+  Evaluating Claude Code plugin installation (nateherk-design from .claude-plugin/marketplace.json) or gating op
+  Sibling Routing
+S[6]{n,action}:
+  1,Run offline preflight first
+  2,Clear the 6-dimension uniqueness gate (EXAMPLES.md)
+  3,Before coding; score the plan across all 6 dimensions: grammar; nav treatment; hero device; act-sequence shape
+  4,Require the new build to differ from every prior row in EXAMPLES.md on at least 4 of 6 dimensions individually
+  5,Design desktop and phone compositions separately
+  6,Define opening; midpoint; and exit states for each depth plane; contact anchor; and scroll act
+R[1]:
+  Pinned upstream commit 75d81f74e83692add18cd7a8a8e078b8a887a579

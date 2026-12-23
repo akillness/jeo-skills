@@ -1,0 +1,41 @@
+{
+  "skill_name": "departure-mono",
+  "evals": [
+    {
+      "id": "dual-license-mit-and-ofl",
+      "prompt": "Is Departure Mono purely MIT-licensed so I can resell the font file standalone?",
+      "expected_output": "Explains the dual license: root LICENSE is MIT for tooling/site, while public/assets/LICENSE is SIL OFL-1.1 for the font software, which forbids selling the font standalone and requires preserving the notice.",
+      "assertions": [
+        "Identifies dual MIT AND OFL-1.1 licensing.",
+        "Warns against selling the font software standalone and requires keeping the OFL-1.1 notice."
+      ]
+    },
+    {
+      "id": "pixel-grid-sizing",
+      "prompt": "My Departure Mono web labels look blurry at 13px. How should I size them?",
+      "expected_output": "Recommends rendering at 11px or integer multiples of 11px (22px, 33px) for crisp pixel alignment.",
+      "assertions": [
+        "Specifies 11px or multiples of 11px.",
+        "Advises reserving the font for labels/readouts rather than dense prose."
+      ]
+    },
+    {
+      "id": "install-channels",
+      "prompt": "How do I install Departure Mono on macOS and NixOS without vendoring binaries in my agent skill?",
+      "expected_output": "Recommends brew install font-departure-mono or NixOS fonts.packages = [ pkgs.departure-mono ].",
+      "assertions": [
+        "Provides brew install font-departure-mono.",
+        "Provides NixOS pkgs.departure-mono package configuration."
+      ]
+    },
+    {
+      "id": "offline-digest-check",
+      "prompt": "Check a local checkout of rektdeckard/departure-mono against pinned hashes.",
+      "expected_output": "Runs python3 scripts/preflight.py --repo /abs/path/to/departure-mono --json.",
+      "assertions": [
+        "Invokes offline scripts/preflight.py --repo.",
+        "Clarifies selected-file digests do not constitute runtime verification."
+      ]
+    }
+  ]
+}

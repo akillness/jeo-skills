@@ -1,0 +1,41 @@
+{
+  "skill_name": "threeui",
+  "evals": [
+    {
+      "id": "community-vs-pro-boundary",
+      "prompt": "Are all components shown on threeui.com MIT-licensed inside MengTo/threeui?",
+      "expected_output": "No: MengTo/threeui contains only the 50 Community parent components (141 free variants + 23 singletons) under MIT; ThreeUI Pro and Beta are excluded and require separate paid access via @designcodeio/threeui-cli browser auth.",
+      "assertions": [
+        "Separates MIT ThreeUI Community from paid ThreeUI Pro/Beta.",
+        "Notes @designcodeio/threeui-cli requires browser-based account auth for Pro source."
+      ]
+    },
+    {
+      "id": "bundled-font-licenses",
+      "prompt": "What license obligations apply to the fonts bundled in MengTo/threeui?",
+      "expected_output": "Names Fragment Mono, Instrument Serif, Newsreader, Lexend, and Onest as SIL OFL-1.1 per FONT-LICENSES.md, alongside caniuse-lite CC-BY-4.0 in THIRD_PARTY_NOTICES.md.",
+      "assertions": [
+        "Cites SIL Open Font License 1.1 (OFL-1.1) from FONT-LICENSES.md.",
+        "Notes THIRD_PARTY_NOTICES.md / ASSET-LICENSES.md preservation."
+      ]
+    },
+    {
+      "id": "route-threeui-vs-r3f",
+      "prompt": "I want to write a custom declarative Three.js scene with useFrame and @react-three/drei from scratch.",
+      "expected_output": "Routes custom declarative R3F authoring to react-three-fiber rather than threeui.",
+      "assertions": [
+        "Routes custom R3F API work to react-three-fiber.",
+        "Keeps threeui focused on the ThreeUI Community component catalog."
+      ]
+    },
+    {
+      "id": "audit-public-build",
+      "prompt": "How do I run the ThreeUI Community publication boundary checks locally?",
+      "expected_output": "Runs npm run audit:public and npm run build (which executes tests, build:site, and build:lib) inside a local checkout.",
+      "assertions": [
+        "Includes npm run audit:public and npm run build.",
+        "Checks offline preflight.py --repo first when validating pinned hashes."
+      ]
+    }
+  ]
+}

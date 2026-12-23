@@ -1,0 +1,18 @@
+N:departure-mono
+D:Operate rektdeckard/departure-mono (v1.500.0, dual-scope MIT AND OFL-1.1), the lo-fi monospaced pixel font inspired by early CLI/GUI interfaces and retro sci-fi displays. Use when installing Departure Mono via Homebrew (
+G:departure-mono creative-media design pixel-font monospace ofl-1.1 typography retro-ui
+U[5]:
+  Installing Departure Mono locally via Homebrew, Nix/NixOS, or official upstream release archives
+  Setting up @font-face rules on the web at integer multiples of the font's pixel grid (11px, 22px, 33px) for cr
+  Running or inspecting the upstream showcase generator (pnpm run assemble via scripts/assemble.ts)
+  Auditing the dual-scope license before embedding or redistributing font files (MIT tooling vs OFL-1.1 font sof
+  Sibling Routing
+S[6]{n,action}:
+  1,Run offline preflight first
+  2,Enforce dual-scope MIT AND OFL-1.1 licensing
+  3,Root LICENSE (MIT) covers the website and build tooling (scripts/assemble.ts; Vite app)
+  4,public/assets/LICENSE (OFL-1.1; SIL Open Font License Version 1.1; Copyright 2022–2024 Helena Zhang) covers th
+  5,Preserve the copyright notice and OFL-1.1 text when bundling font files; never sell the font software standalo
+  6,Install via a verified package manager or pinned release
+R[1]:
+  Pinned upstream commit 75152a3f1e6dacdd248a6c397c97dbf27e33eea0

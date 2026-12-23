@@ -1,0 +1,18 @@
+N:flexoki
+D:Operate kepano/flexoki (MIT), Steph Ango's warm inky color scheme for prose, reading interfaces, and code editors inspired by analog printing inks and paper. Use when adopting Flexoki's paper/ink base tokens (--flexoki-p
+G:flexoki web design color-scheme palette css-variables terminal-themes prose typography
+U[5]:
+  Applying a calm, high-legibility light/dark color scheme for documentation sites, blogs, prose readers, notes 
+  Pulling canonical CSS variables from css/flexoki.css (paper #FFFCF0, ink #100F0F, 50–950 neutral steps, and 8 
+  Selecting official upstream ports for terminals and editors (Alacritty, Ghostty built-in, iTerm2, Kitty, Helix
+  Building derived theme outputs from _generators/ (npm i && npm run build)
+  Sibling Routing
+S[6]{n,action}:
+  1,Run offline preflight first
+  2,Map Flexoki base and accent ramps semantically
+  3,Do not scatter raw hex values through components; load css/flexoki.css or alias Flexoki custom properties into
+  4,Light surface: --flexoki-paper (#FFFCF0); base neutrals 50–200
+  5,Dark surface: --flexoki-black (#100F0F); --flexoki-950 (#1C1B1A); --flexoki-900 (#282726)
+  6,Accents: red; orange; yellow; green; cyan; blue; purple; magenta across 50–950 steps (note lighter ramps like 
+R[1]:
+  Pinned upstream commit 8d723bac4a9ac46adfdf99d42155286977aac72a

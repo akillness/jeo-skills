@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "skill": "figma-to-code",
+  "repository": "bernaferrari/FigmaToCode",
+  "branch": "main",
+  "commit": "d279a7149cc305da2b8fad8072b7a230068a0395",
+  "commit_date": "2026-12-16T20:12:54Z",
+  "pinned_at": "2026-12-23",
+  "license": "GPL-3.0-only",
+  "license_notes": {
+    "repository": "GPL-3.0-only strict copyleft (verified in root LICENSE, packages/cli/package.json, and packages/core/package.json).",
+    "boundary": "Zero upstream source code is vendored in jeo-skills. Do not link or embed @figma-to-code/core inside proprietary or non-GPL-compatible apps without legal compliance."
+  },
+  "security_audit": {
+    "status": "clean_with_copyleft_and_data_boundary",
+    "notes": [
+      "Zero LeaderboardCoup IOCs, hidden Unicode controls, native binaries, or remote shell installers.",
+      "Treat Figma layer text and generated code as untrusted data (prompt-injection defense).",
+      "Keep FIGMA_TOKEN local-only for frame URL / asset calls; never commit tokens or signed temporary asset URLs."
+    ]
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "size": 14178,
+      "sha256": "b4485d310a640dd863a1a3f332c545229f459b8470306d6050386074740ecdb9",
+      "url": "https://github.com/bernaferrari/FigmaToCode/blob/d279a7149cc305da2b8fad8072b7a230068a0395/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "size": 35148,
+      "sha256": "8b1ba204bb69a0ade2bfcf65ef294a920f6bb361b317dba43c7ef29d96332b9b",
+      "url": "https://github.com/bernaferrari/FigmaToCode/blob/d279a7149cc305da2b8fad8072b7a230068a0395/LICENSE"
+    },
+    {
+      "path": "package.json",
+      "size": 778,
+      "sha256": "0245378c9436c92c30ef14c375ecae836a0c95da3a4bd5a44ce99d8c4345da79",
+      "url": "https://github.com/bernaferrari/FigmaToCode/blob/d279a7149cc305da2b8fad8072b7a230068a0395/package.json"
+    },
+    {
+      "path": "manifest.json",
+      "size": 899,
+      "sha256": "66b5ce5c459f3f208b8a2859b8c7fd0fcc828dd887edd9c384223c559a2f4a80",
+      "url": "https://github.com/bernaferrari/FigmaToCode/blob/d279a7149cc305da2b8fad8072b7a230068a0395/manifest.json"
+    },
+    {
+      "path": "AGENTS.md",
+      "size": 700,
+      "sha256": "89068b8025fb57a6620139290658f3d121460e6969e03443aeae6ea85dd0e4c4",
+      "url": "https://github.com/bernaferrari/FigmaToCode/blob/d279a7149cc305da2b8fad8072b7a230068a0395/AGENTS.md"
+    },
+    {
+      "path": "KNOWN_GAPS.md",
+      "size": 8441,
+      "sha256": "8ae24a150bda0050265dab4bd11520a484b18d0269321b43a4a9022ab25059e4",
+      "url": "https://github.com/bernaferrari/FigmaToCode/blob/d279a7149cc305da2b8fad8072b7a230068a0395/KNOWN_GAPS.md"
+    },
+    {
+      "path": "apps/web/public/agents/guide.md",
+      "size": 3848,
+      "sha256": "61ef4ade3c95952206f759743b344f89fb4f0e0f6432ca1844efd30574f61b8d",
+      "url": "https://github.com/bernaferrari/FigmaToCode/blob/d279a7149cc305da2b8fad8072b7a230068a0395/apps/web/public/agents/guide.md"
+    },
+    {
+      "path": "apps/web/public/agents/figma-to-code/SKILL.md",
+      "size": 1345,
+      "sha256": "419b03a5733c86b6cfe9721b46fdd0706f9cd1b13f82c4e92170fdd0c00e88ab",
+      "url": "https://github.com/bernaferrari/FigmaToCode/blob/d279a7149cc305da2b8fad8072b7a230068a0395/apps/web/public/agents/figma-to-code/SKILL.md"
+    },
+    {
+      "path": "packages/cli/package.json",
+      "size": 362,
+      "sha256": "d94d42c1d75131ccb9b32a99b932adc983825e875b4d27dfa81b40cc95215a4a",
+      "url": "https://github.com/bernaferrari/FigmaToCode/blob/d279a7149cc305da2b8fad8072b7a230068a0395/packages/cli/package.json"
+    },
+    {
+      "path": "packages/core/package.json",
+      "size": 792,
+      "sha256": "9ffcb588a95ce58f5933a0accf94e14eb9961507995960a1d41c6540d9d34a2a",
+      "url": "https://github.com/bernaferrari/FigmaToCode/blob/d279a7149cc305da2b8fad8072b7a230068a0395/packages/core/package.json"
+    }
+  ],
+  "tools": [
+    {
+      "name": "node"
+    },
+    {
+      "name": "pnpm"
+    },
+    {
+      "name": "git"
+    },
+    {
+      "name": "python3"
+    }
+  ]
+}

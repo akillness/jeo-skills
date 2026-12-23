@@ -1,0 +1,18 @@
+N:fluentui-emoji
+D:Operate microsoft/fluentui-emoji (MIT), Microsoft's modern emoji artwork catalog (~135 MB+ asset repository) using targeted sparse-checkout, pinned raw GitHub URLs, or pinned jsDelivr CDN retrieval instead of cloning or 
+G:fluentui-emoji creative-media design emoji microsoft sparse-checkout cdn svg 3d-assets
+U[5]:
+  Fetching individual Microsoft Fluent Emoji artwork (3D, Color, Flat, or High Contrast SVGs/PNGs) for UI, docum
+  Querying the verified assets/<Emoji Name>/metadata.json schema (cldr, glyph, group, keywords, unicode, optiona
+  Validating a locally checked-out subset of emoji folders using upstream scripts/check_assets.py and scripts/ut
+  Sibling Routing
+  Universal SVG UI icon morphing (lucide, tabler, etc.): morphicons
+S[6]{n,action}:
+  1,Run offline preflight first
+  2,Never full-clone or vendor bulk assets into a skill or app repo
+  3,Upstream assets/ holds over 1;000 emoji directories (~135 MB+). Retrieve only the exact emoji folder(s) or ind
+  4,Follow the verified folder & skin-tone layout (scripts/check_assets.py & scripts/utils.py)
+  5,Groups (scripts/utils.py): Objects; People & Body; Smileys & Emotion; Animals & Nature; Food & Drink; Symbols;
+  6,Styles: 3D; Color; Flat; High Contrast
+R[1]:
+  Pinned upstream commit 1ffb34c752ecf5d402f04cfb4b392c77f57c54bc

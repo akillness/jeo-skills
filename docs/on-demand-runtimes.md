@@ -2412,3 +2412,28 @@ python3 "$SKILLS_ROOT/unity-ontology/scripts/preflight.py" --json
 - `ontology-anything` (`v0.1.0`, `Apache-2.0`): bind HTTP `:8080` / gRPC `:50051` to `127.0.0.1` instead of default `0.0.0.0`, prefer `--offline` or local Ollama/vLLM over OpenRouter for sensitive files, and gate `ontology-anything skill install`.
 - `ontology-playground` (Preview, `MIT`): static browser app; Turtle input unsupported (RDF/XML + JSON only), Designer viewer-only at `>=1,000` elements, and optional `api/` Azure Functions disabled by default.
 - `unity-ontology` (`unitycatalog/unitycatalog` branch `ontology` @ `b71d00c`, `Apache-2.0`): experimental `0.9.0-SNAPSHOT` prototype (NOT `main`); authorization is OFF by default in local/demo starts unless `--auth` is passed, and table permissions filter Page links / MCP Snippets rather than Page bodies.
+
+### Design Studio 15 Operators (On-Demand)
+
+The `design-studio-15` bundle pairs 11 newly added source-pinned operator skills ([`frontend-design`](../.agent-skills/frontend-design/SKILL.md), [`magicui`](../.agent-skills/magicui/SKILL.md), [`scroll-craft`](../.agent-skills/scroll-craft/SKILL.md), [`threeui`](../.agent-skills/threeui/SKILL.md), [`morphicons`](../.agent-skills/morphicons/SKILL.md), [`pattern-craft`](../.agent-skills/pattern-craft/SKILL.md), [`flexoki`](../.agent-skills/flexoki/SKILL.md), [`departure-mono`](../.agent-skills/departure-mono/SKILL.md), [`fluentui-emoji`](../.agent-skills/fluentui-emoji/SKILL.md), [`app-store-screenshots`](../.agent-skills/app-store-screenshots/SKILL.md), [`figma-to-code`](../.agent-skills/figma-to-code/SKILL.md)) with 4 preserved existing skills (`design-taste-frontend`, `open-design`, `superdesign`, `react-bits`). Preview bundle selection with `jeo-skill install --bundle design-studio-15 --dry-run`.
+
+```bash
+python3 "$SKILLS_ROOT/frontend-design/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/magicui/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/scroll-craft/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/threeui/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/morphicons/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/pattern-craft/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/flexoki/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/departure-mono/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/fluentui-emoji/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/app-store-screenshots/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/figma-to-code/scripts/preflight.py" --json
+```
+
+- Upstream Node/pnpm/Bun/FFmpeg runtimes, font binaries, and emoji assets remain on demand and unvendored.
+- `threeui` (`v1.2.0`, `MIT`): Community catalog only (50 parent components); paid ThreeUI Pro/Beta excluded (`@designcodeio/threeui-cli` requires browser auth); 5 bundled fonts are `OFL-1.1` (`FONT-LICENSES.md`).
+- `departure-mono` (`v1.500.0`, `MIT AND OFL-1.1`): tooling is `MIT`, font software is `OFL-1.1` (`public/assets/LICENSE`); do not sell font software standalone or vendor binaries.
+- `fluentui-emoji` (`MIT`): ~135 MB+ asset repo; retrieve individual emojis via `git sparse-checkout` or pinned SHA raw/jsDelivr CDN URLs (never full-clone into skills).
+- `app-store-screenshots` (`MIT`): optional macOS `capture-iphone-duo.sh` requires Xcode 27.1+ `DeviceHub`, Accessibility permission for `osascript`, and uses shell `eval` on launch args — audit and quote strictly before running.
+- `figma-to-code` (`GPL-3.0-only`): strict copyleft (zero upstream code vendored); avoid linking `@figma-to-code/core` inside proprietary repos, keep `FIGMA_TOKEN` local-only, and treat Figma layer text as untrusted data.

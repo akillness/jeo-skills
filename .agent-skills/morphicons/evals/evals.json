@@ -1,0 +1,41 @@
+{
+  "skill_name": "morphicons",
+  "evals": [
+    {
+      "id": "lucide-data-not-components",
+      "prompt": "My MorphIcon in React errors when I import Menu and X from lucide-react. How do I fix it?",
+      "expected_output": "Explains that morphicons expects icon data (IconNode or d string) and instructs importing Menu and X from lucide rather than lucide-react.",
+      "assertions": [
+        "Replaces lucide-react imports with lucide icon data imports.",
+        "Explains IconNode or SVG d string contract."
+      ]
+    },
+    {
+      "id": "select-vanilla-dom-entrypoint",
+      "prompt": "I am building a plain HTML app without React or Vue. Which morphicons entrypoint should I use?",
+      "expected_output": "Recommends morphicons/element (<morph-icon>) for plain HTML or morphicons/dom (createMorph()) for imperative DOM control.",
+      "assertions": [
+        "Names morphicons/element or morphicons/dom.",
+        "Notes framework peers are optional and zero runtime dependencies."
+      ]
+    },
+    {
+      "id": "route-vs-emoji-and-motion",
+      "prompt": "I need static 3D emoji PNGs from Microsoft instead of animated SVG UI icons.",
+      "expected_output": "Routes static Microsoft emoji artwork to fluentui-emoji rather than morphicons.",
+      "assertions": [
+        "Routes emoji asset requests to fluentui-emoji.",
+        "Keeps morphicons scoped to stroke/fill SVG icon morphing."
+      ]
+    },
+    {
+      "id": "contributor-checks",
+      "prompt": "Which test and build commands run inside a local morphicons checkout?",
+      "expected_output": "References bun test, bun run typecheck, bun run lint, bun run build, and bun run size.",
+      "assertions": [
+        "Lists Bun-based test/typecheck/lint/build scripts from package.json.",
+        "Suggests offline scripts/preflight.py --repo for digest checks."
+      ]
+    }
+  ]
+}

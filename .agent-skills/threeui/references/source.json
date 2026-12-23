@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "skill": "threeui",
+  "repository": "MengTo/threeui",
+  "branch": "main",
+  "commit": "68802d5428071ada5c20db8094b1649e6bb770ed",
+  "commit_date": "2026-09-01T04:17:37Z",
+  "pinned_at": "2026-12-23",
+  "license": "MIT",
+  "license_notes": {
+    "repository": "MIT for Community catalog and @designcodeio/threeui-cli code (LICENSE, packages/cli/LICENSE).",
+    "tier_boundary": "Pro and Beta components are excluded from MengTo/threeui; @designcodeio/threeui-cli installs paid ThreeUI Pro source only after browser account authentication.",
+    "fonts_and_third_party": "Five bundled fonts (Fragment Mono, Instrument Serif, Newsreader, Lexend, Onest) are SIL OFL-1.1 (FONT-LICENSES.md). caniuse-lite is CC-BY-4.0 (THIRD_PARTY_NOTICES.md)."
+  },
+  "security_audit": {
+    "status": "clean",
+    "notes": [
+      "Zero LeaderboardCoup IOCs, hidden Unicode controls, binary payloads, or remote shell installers.",
+      "Community repo excludes auth, account state, checkout runtime, Pro, and Beta implementations.",
+      "Zero upstream components, textures, or font binaries are vendored into jeo-skills."
+    ]
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "size": 5751,
+      "sha256": "dfbad6f2a996638c641220699bbcdfebed02d05906b3a0e9e3bdea23ca74f2d3",
+      "url": "https://github.com/MengTo/threeui/blob/68802d5428071ada5c20db8094b1649e6bb770ed/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "size": 1064,
+      "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+      "url": "https://github.com/MengTo/threeui/blob/68802d5428071ada5c20db8094b1649e6bb770ed/LICENSE"
+    },
+    {
+      "path": "ASSET-LICENSES.md",
+      "size": 1352,
+      "sha256": "12a19a4d84bed2fb80cc978c632bc3c3b71dfae3688d687358a492f9fa4e3f99",
+      "url": "https://github.com/MengTo/threeui/blob/68802d5428071ada5c20db8094b1649e6bb770ed/ASSET-LICENSES.md"
+    },
+    {
+      "path": "FONT-LICENSES.md",
+      "size": 4817,
+      "sha256": "05f4ec01ea30193a48878689209f39a2b6541e44291ad8ddc1909a1c1b8b6eeb",
+      "url": "https://github.com/MengTo/threeui/blob/68802d5428071ada5c20db8094b1649e6bb770ed/FONT-LICENSES.md"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "size": 635,
+      "sha256": "a7b2740c4d7d50160eb0fcb8a44ec1fb42a5bfa47ba0b51343fee94dd761c01a",
+      "url": "https://github.com/MengTo/threeui/blob/68802d5428071ada5c20db8094b1649e6bb770ed/THIRD_PARTY_NOTICES.md"
+    },
+    {
+      "path": "package.json",
+      "size": 2722,
+      "sha256": "e85488a20efea964c97e91094f840d2ed5859a94599c3a60fa7788cd0bb4485e",
+      "url": "https://github.com/MengTo/threeui/blob/68802d5428071ada5c20db8094b1649e6bb770ed/package.json"
+    },
+    {
+      "path": "packages/cli/package.json",
+      "size": 708,
+      "sha256": "7ea296154eca025b98fc17ffa53619cf6290cbc28874700b0f50ff2f5ba94722",
+      "url": "https://github.com/MengTo/threeui/blob/68802d5428071ada5c20db8094b1649e6bb770ed/packages/cli/package.json"
+    },
+    {
+      "path": "packages/cli/LICENSE",
+      "size": 1064,
+      "sha256": "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6",
+      "url": "https://github.com/MengTo/threeui/blob/68802d5428071ada5c20db8094b1649e6bb770ed/packages/cli/LICENSE"
+    }
+  ],
+  "tools": [
+    {
+      "name": "node"
+    },
+    {
+      "name": "npm"
+    },
+    {
+      "name": "git"
+    },
+    {
+      "name": "python3"
+    }
+  ]
+}

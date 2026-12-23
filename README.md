@@ -366,11 +366,11 @@ node ~/.agents/jev/jev-harness.mjs --profile "${JEV_PROFILE:?Select the current 
 
 ## 📚 Skills List
 
-> Generated from `.agent-skills/skills.json` · 607 skills · expand a category to see its skills.
+> Generated from `.agent-skills/skills.json` · 618 skills · expand a category to see its skills.
 
-### 🌐 Web (87)
+### 🌐 Web (95)
 
-Subcategories: `frontend` (16), `backend` (4), `design` (18), `api` (2), `auth` (1), `data` (16), `testing` (6), `accessibility` (1), `performance` (1), `graphics` (15), `capture` (7)
+Subcategories: `frontend` (19), `backend` (4), `design` (22), `api` (2), `auth` (1), `data` (16), `testing` (6), `accessibility` (1), `performance` (1), `graphics` (16), `capture` (7)
 
 <details>
 <summary>Show Web skills</summary>
@@ -464,6 +464,14 @@ Subcategories: `frontend` (16), `backend` (4), `design` (18), `api` (2), `auth` 
 | `pixijs` |
 | `ontology-anything` |
 | `ontology-playground` |
+| `frontend-design` |
+| `magicui` |
+| `scroll-craft` |
+| `threeui` |
+| `morphicons` |
+| `pattern-craft` |
+| `flexoki` |
+| `figma-to-code` |
 
 </details>
 
@@ -601,9 +609,9 @@ Subcategories: `client` (13), `web` (7), `server` (1), `design-ui` (8), `audio` 
 
 </details>
 
-### 🎬 Creative Media (68)
+### 🎬 Creative Media (71)
 
-Subcategories: `image` (14), `video` (27), `motion` (9), `audio` (3), `presentation` (1), `diagram` (3), `design` (9), `capture` (0), `storytelling` (2)
+Subcategories: `image` (14), `video` (27), `motion` (9), `audio` (3), `presentation` (1), `diagram` (3), `design` (12), `capture` (0), `storytelling` (2)
 
 <details>
 <summary>Show Creative Media skills</summary>
@@ -678,6 +686,9 @@ Subcategories: `image` (14), `video` (27), `motion` (9), `audio` (3), `presentat
 | `motion-canvas` |
 | `theatre-js` |
 | `cinetic` |
+| `departure-mono` |
+| `fluentui-emoji` |
+| `app-store-screenshots` |
 
 </details>
 
@@ -1131,6 +1142,12 @@ The manifest `.agent-skills/skills.json` is authoritative. Edit metadata there, 
 
 <!-- WHATS-NEW:START -->
 
+## 🆕 What's New in v2026-12-23
+
+| Change | Details |
+|--------|---------|
+| **Design studio 15 operators (`design-studio-15`, `618 skills total`)** | Audited all 15 design-studio repositories (`0` IOCs/Unicode tag/malicious loaders). Preserved 4 already-covered skills untouched (`design-taste-frontend` pinned `ccbc156` vs HEAD `bada7b7`, +1,957 commits behind; `open-design` unpinned / legacy `MIT` vs live `Apache-2.0`; `superdesign` `superdesigndev/superdesign-skill` @ `f9f05cd` up-to-date, superseding unmaintained AGPL-3.0+Enterprise `superdesigndev/superdesign`; `react-bits` unpinned / live `MIT + Commons Clause v1.0`) and added 11 missing source-pinned operator skills (`607 -> 618`): [`frontend-design`](.agent-skills/frontend-design/SKILL.md) (`anthropics/skills` subpath `skills/frontend-design` @ `719bc4d`, `Apache-2.0`), [`magicui`](.agent-skills/magicui/SKILL.md) (`magicuidesign/magicui` @ `1371278`, `MIT`), [`scroll-craft`](.agent-skills/scroll-craft/SKILL.md) (`nateherkai/scroll-craft` @ `75d81f7`, `MIT`), [`threeui`](.agent-skills/threeui/SKILL.md) (`MengTo/threeui` @ `68802d5`, `MIT` Community only; Pro/Beta excluded; `OFL-1.1` fonts), [`morphicons`](.agent-skills/morphicons/SKILL.md) (`guillermolg00/morphicons` @ `8c3e3c7`, `MIT`), [`pattern-craft`](.agent-skills/pattern-craft/SKILL.md) (`megh-bari/pattern-craft` @ `1550af7`, `MIT`, JSX + Tailwind only), [`flexoki`](.agent-skills/flexoki/SKILL.md) (`kepano/flexoki` @ `8d723ba`, `MIT`), [`departure-mono`](.agent-skills/departure-mono/SKILL.md) (`rektdeckard/departure-mono` @ `75152a3`, `MIT AND OFL-1.1`), [`fluentui-emoji`](.agent-skills/fluentui-emoji/SKILL.md) (`microsoft/fluentui-emoji` @ `1ffb34c`, `MIT`, sparse-checkout/CDN only), [`app-store-screenshots`](.agent-skills/app-store-screenshots/SKILL.md) (`ParthJadhav/app-store-screenshots` @ `6c45ef6`, `MIT`, `capture-iphone-duo.sh` eval/Accessibility caveat), and [`figma-to-code`](.agent-skills/figma-to-code/SKILL.md) (`bernaferrari/FigmaToCode` @ `d279a71`, `GPL-3.0-only` strict copyleft, zero code vendored). Adds `design-studio-stack` relationship group, appends `frontend-design` to `web-design`, keeps `bundles["ui-design-repositories"]` at 10 members, and adds `scripts/test_design_studio_15_skills.py`. |
+
 ## 🆕 What's New in v2026-12-22
 
 | Change | Details |
@@ -1158,12 +1175,6 @@ The manifest `.agent-skills/skills.json` is authoritative. Edit metadata there, 
 |--------|---------|
 | **`rattle` verified language & AnTT operator (`595 skills total`)** | Adds source-pinned [`rattle`](.agent-skills/rattle/SKILL.md) (`engineering` / `code-quality`, [`anthropics/rattle`](https://github.com/anthropics/rattle) @ `3237c1496bb7566637d2bacf51c67d8c984d4e56`, `Apache-2.0`, research preview, not security audited) and the `formal-verification-and-proofs` relationship group (`100x-engineer`, `rattle`), covering the dependently-typed Rust-like language (`rattle/`), Cartesian cubical proof assistant (`antt/`), and formal x86-64/Linux model (`x86-model/`) with 9 SHA-256 digests in `references/source.json` (including upstream `skills/rattle/SKILL.md` and `skills/antt/SKILL.md`), `<=1536B` `SKILL.toon`, `references/upstream.md`, `evals/evals.json`, offline `scripts/preflight.py`, synchronized docs, and `scripts/test_rattle_skill.py`. |
 | **Voice agents, Cloudflare builder & Rustyard operators (`voice-agents-builder-and-rustyard-operators`, `594 skills total`)** | Adds 5 source-pinned operator skills (explicitly excluding 5 coordinated zero-code / 18+ adult-affiliate lure repositories: `stefaniaeth2/uncensored-ai-photo-video-generator`, `arkanapatrick/AI-Waifu-Generator`, `erlansandi76/AI-Futa-Manhwa-Generator`, `anbianpatrick/AI-Manga-Girl-Generator`, and `julianpatrick73/Anime-AI-Image-Video-Generator`): [`anydive`](.agent-skills/anydive/SKILL.md) (`jd-opensource/AnyDive`, Apache-2.0 — unified CUA + RUA real-time interruptible voice control across macOS/Windows/AndroidWorld and LIBERO/RoboDojo/ROSWorld), [`a7s-builder`](.agent-skills/a7s-builder/SKILL.md) (`A7s-AI/a7s-builder`, MIT — agent-native Cloudflare Workers/D1/R2/Containers SaaS starter using `cf` CLI, 3 billing gateways, Admin/external MCP, and A7s Analytics), [`lowb`](.agent-skills/lowb/SKILL.md) (`xuliang2024/lowb`, `Lowb.cc Source Available License 1.0` / `NOASSERTION` — non-commercial personal/internal AI subscription price comparison & 170+ API relay heartbeat monitor + procurement CLI), [`stardive`](.agent-skills/stardive/SKILL.md) (`DanielOu1208/stardive`, Apache-2.0 — on-device iOS 27+ Swift voice agent with Dynamic Island, 3s risky-action countdown, and paired `iCTRL` runner), and [`rustyard`](.agent-skills/rustyard/SKILL.md) (`rustyardorg/rustyard`, MIT — open-source Rust app store & package manager with checksum-verified installs, local stdio & remote read-only MCP, and open REST API). Includes `<=1536B` `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, offline `scripts/preflight.py`, updated `computer-use-agents` and new `ai-api-pricing-and-discovery` / `rust-developer-ecosystem` relationship groups, synchronized docs, and `scripts/test_voice_agents_builder_and_rustyard_operators.py`. |
-
-## 🆕 What's New in v2026-12-18
-
-| Change | Details |
-|--------|---------|
-| **jeo workflow hooks verified at runtime, not just on paper** | Live evaluation found the per-prompt workflow mostly inert: the Jev prompt hook went silent whenever the loopback backend was stopped (it discarded the offline Stage-1 shortlist), OpenSpace's gate suggested a skill for 0/25 real Korean/mixed prompts (1.6% of 10,134 logged events), the rtk PreToolUse hook was missing from every Claude config home, and `setup-workspace.py --verify` still passed. Now [`jev/jev-harness.mjs`](jev/jev-harness.mjs) keeps the offline lexical picks on local-only routes (`selection.degraded`, ≤2 picks above `JEV_DEGRADED_MIN_SCORE`=0.72 that the prompt names, never a hosted fallback) and exposes `route-skills --local-only`; [`jev/jev-plugin.mjs`](jev/jev-plugin.mjs) labels them advisory, injects no SKILL body and never caches them; [`route_prompt.py`](.agent-skills/openspace/scripts/route_prompt.py) still checks explicitly invoked skills ranked past the BM25 top 10 (`use X`, `$X`, `X skill`, `X로`; multi-word names); [`scripts/setup-workspace.py`](scripts/setup-workspace.py) registers rtk in `~/.claude`, every Orca profile home and `CLAUDE_CONFIG_DIR` (also on `--global-only`; a staging `--home` never follows an inherited `CLAUDE_CONFIG_DIR`/`ORCA_USER_DATA_PATH`, judged against the passwd home), fails when `rtk init` exits 0 without a hook, and `--verify` adds a `runtime` section (hooks per Claude home, the `local` backend the hook's route chain really uses; `--strict`, opt-in `--probe`); the workflow rule resolves the Jev profile instead of an empty `$JEV_PROFILE`; [`scripts/setup-host-context.py`](scripts/setup-host-context.py) follows CLAUDE.md `@` imports and ignores an inherited `CLAUDE_CONFIG_DIR` in a sandboxed `--home`; [`jev/jev-setup.sh`](jev/jev-setup.sh) re-enables launchd agents a resource guard disabled. |
 
 > 📜 Older entries: [`changelog/en/`](changelog/en/) (monthly files, newest first).
 

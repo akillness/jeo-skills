@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "skill": "magicui",
+  "repository": "magicuidesign/magicui",
+  "branch": "main",
+  "commit": "137127801e6eae71132d01ab01d915aa0e68e9ad",
+  "commit_date": "2026-12-22T23:54:00Z",
+  "pinned_at": "2026-12-23",
+  "license": "MIT",
+  "license_notes": {
+    "repository": "MIT (verified in LICENSE.md).",
+    "tier_boundary": "Separate commercial Magic UI Pro templates are outside this open-source repository and not covered by MIT."
+  },
+  "security_audit": {
+    "status": "clean",
+    "notes": [
+      "Zero LeaderboardCoup IOCs, hidden Unicode controls, binary payloads, or remote shell installers.",
+      "Upstream skills/magic-ui/SKILL.md recommends local shadcn binaries or pinned shadcn@4.24.1 rather than @latest.",
+      "Zero upstream component source code is vendored into jeo-skills."
+    ]
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "size": 2257,
+      "sha256": "a4b123047618f7d846710a0a5191dcc8bdf5da49a6762062d808f08379605dc6",
+      "url": "https://github.com/magicuidesign/magicui/blob/137127801e6eae71132d01ab01d915aa0e68e9ad/README.md"
+    },
+    {
+      "path": "LICENSE.md",
+      "size": 1060,
+      "sha256": "0147b84235ed916b8b4e89c1f80655351c5afe7d211b629be61f553a227b34ba",
+      "url": "https://github.com/magicuidesign/magicui/blob/137127801e6eae71132d01ab01d915aa0e68e9ad/LICENSE.md"
+    },
+    {
+      "path": "package.json",
+      "size": 1363,
+      "sha256": "9b6dc7bd0c37bf3af3574711fe50dd031e4c8f25f81eed1acef7a8d75ef47d61",
+      "url": "https://github.com/magicuidesign/magicui/blob/137127801e6eae71132d01ab01d915aa0e68e9ad/package.json"
+    },
+    {
+      "path": "AGENTS.md",
+      "size": 16706,
+      "sha256": "91b9ea08b2b54bbd23f9f5a7fa7d9feaa2a89d8279975a78836d0fa28d1629d3",
+      "url": "https://github.com/magicuidesign/magicui/blob/137127801e6eae71132d01ab01d915aa0e68e9ad/AGENTS.md"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "size": 8320,
+      "sha256": "16456b110883367a3e3b08496b22498f29dc091d8221f199da6cceb6bb861c0b",
+      "url": "https://github.com/magicuidesign/magicui/blob/137127801e6eae71132d01ab01d915aa0e68e9ad/CONTRIBUTING.md"
+    },
+    {
+      "path": "skills/magic-ui/SKILL.md",
+      "size": 4556,
+      "sha256": "a480106a359e1c63fc34febabf40c004a82e5648fb1c1231cb871dc8dd90dd97",
+      "url": "https://github.com/magicuidesign/magicui/blob/137127801e6eae71132d01ab01d915aa0e68e9ad/skills/magic-ui/SKILL.md"
+    },
+    {
+      "path": "registry.json",
+      "size": 130062,
+      "sha256": "5f448f46d8cd776bbd822c7aa6b67f95302426ec44e5569301ab26518c87f34a",
+      "url": "https://github.com/magicuidesign/magicui/blob/137127801e6eae71132d01ab01d915aa0e68e9ad/registry.json"
+    }
+  ],
+  "tools": [
+    {
+      "name": "node"
+    },
+    {
+      "name": "pnpm"
+    },
+    {
+      "name": "npx"
+    },
+    {
+      "name": "git"
+    },
+    {
+      "name": "python3"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "skill": "fluentui-emoji",
+  "repository": "microsoft/fluentui-emoji",
+  "branch": "main",
+  "commit": "1ffb34c752ecf5d402f04cfb4b392c77f57c54bc",
+  "commit_date": "2026-08-24T23:51:12Z",
+  "pinned_at": "2026-12-23",
+  "license": "MIT",
+  "license_notes": {
+    "repository": "MIT (verified in LICENSE, Copyright Microsoft Corporation)."
+  },
+  "security_audit": {
+    "status": "clean",
+    "notes": [
+      "Zero LeaderboardCoup IOCs, hidden Unicode controls, or remote shell installers.",
+      "Large ~135 MB+ asset repository: inspected strictly via GitHub API without full-cloning or vendoring bulk assets.",
+      "assets/Abacus/metadata.json (no spaces) is pinned as a representative schema fixture; spaces in other emoji paths are rejected by preflight.py."
+    ]
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "size": 792,
+      "sha256": "3843d1e6eab6f56dbbad90f0e35eafd2f09ab35dec888388d3a49f50350f6d0f",
+      "url": "https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "size": 1141,
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "url": "https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE"
+    },
+    {
+      "path": "SECURITY.md",
+      "size": 2780,
+      "sha256": "830e94b83c3b6f45ceee5609de6249b2125927f95532e68427f09c99eed5e663",
+      "url": "https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/SECURITY.md"
+    },
+    {
+      "path": "SUPPORT.md",
+      "size": 379,
+      "sha256": "2ad8a0c57369a24925836a2daf1fe6c58cb9908074c2398f1f7bce8840d3f0f0",
+      "url": "https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/SUPPORT.md"
+    },
+    {
+      "path": "scripts/check_assets.py",
+      "size": 2364,
+      "sha256": "d116f180945aade8427e94cf0258cd37f458f477444930aa89deb4756b807513",
+      "url": "https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/scripts/check_assets.py"
+    },
+    {
+      "path": "scripts/utils.py",
+      "size": 322,
+      "sha256": "21a687a3fff01470bfa1798a0828d3c3d08434ce38513ca63370cafd8d8de6da",
+      "url": "https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/scripts/utils.py"
+    },
+    {
+      "path": "assets/Abacus/metadata.json",
+      "size": 284,
+      "sha256": "1b89aaa4ffa2411ed92085bbb7b88cb701549fd803faf6968b99d08d140080e1",
+      "url": "https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Abacus/metadata.json"
+    }
+  ],
+  "tools": [
+    {
+      "name": "git"
+    },
+    {
+      "name": "curl"
+    },
+    {
+      "name": "gh"
+    },
+    {
+      "name": "python3"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+N:frontend-design
+D:Operate the dedicated anthropics/skills frontend-design guidance (skills/frontend-design, Apache-2.0) for distinctive, subject-grounded UI direction when building new web interfaces or reshaping existing ones. Use when s
+G:frontend-design web design anthropics-skills visual-direction typography anti-template ui-design web-design
+U[5]:
+  Defining a distinctive, subject-specific visual direction before coding a landing page, web app view, marketin
+  Calibrating typography, measure (<80ch), layout hierarchy, and hero composition so output does not fall back t
+  Running a critique pass against the user's real brief and content to remove decorative chrome and templated st
+  Consulting skills/frontend-design/LICENSE.txt (Apache-2.0) and root THIRD_PARTY_NOTICES.md before referencing 
+  Sibling Routing
+S[6]{n,action}:
+  1,Run offline preflight first
+  2,Ground the design in the actual subject matter
+  3,Identify the concrete subject; audience; and primary job before proposing palette; type; or layout. If the bri
+  4,Replace generic placeholder strings with authentic domain copy so hierarchy and spacing reflect real content l
+  5,Set deliberate typography; hero; and structural choices
+  6,Open the hero with the most characteristic artifact from the subject's world (headline; product demo; photogra
+R[1]:
+  Pinned upstream commit 719bc4d770751e89b8937629f83a2f87bcdef070

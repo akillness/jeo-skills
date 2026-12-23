@@ -1,0 +1,41 @@
+{
+  "skill_name": "scroll-craft",
+  "evals": [
+    {
+      "id": "uniqueness-gate-4-of-6",
+      "prompt": "Plan a new scroll-driven site for a specialty coffee roaster using scroll-craft and prove it is not a reskin of perkform.",
+      "expected_output": "Checks all 6 EXAMPLES.md dimensions and ensures the plan differs from every existing row on at least 4 of 6 dimensions individually.",
+      "assertions": [
+        "Lists the 6 dimensions (grammar, nav treatment, hero device, act-sequence shape, close pattern, signature move).",
+        "Enforces differing on at least 4 of 6 dimensions against each prior row individually."
+      ]
+    },
+    {
+      "id": "dense-gop-encode-flags",
+      "prompt": "My scrubbed hero video stutters when scrolling backwards. How should I encode desktop and mobile clips for scroll-craft?",
+      "expected_output": "Uses upstream encode.sh with a full FFmpeg build, dense keyframes (-g 8 desktop 1080p crf 20, -g 4 mobile 720p crf 24), and stripped audio.",
+      "assertions": [
+        "Specifies dense GOP (-g 8 desktop / -g 4 mobile) and stripped audio.",
+        "Warns against stripped FFmpeg builds missing filters like scale/fps/tile."
+      ]
+    },
+    {
+      "id": "gate-paid-media-generation",
+      "prompt": "Generate hero video frames automatically using kie.ai right now.",
+      "expected_output": "Requires explicit user approval before calling paid kie.ai APIs and refuses to commit .env credentials.",
+      "assertions": [
+        "Gates optional paid kie.ai generation behind explicit approval.",
+        "Never commits API keys or .env files."
+      ]
+    },
+    {
+      "id": "sibling-routing-cinetic",
+      "prompt": "I need an exported MP4 launch-film video rather than an interactive scroll website.",
+      "expected_output": "Routes launch-film video output to cinetic or remotion-best-practices rather than scroll-craft.",
+      "assertions": [
+        "Routes standalone launch film production to cinetic / remotion-best-practices.",
+        "Keeps scroll-craft scoped to interactive scroll-driven web experiences."
+      ]
+    }
+  ]
+}

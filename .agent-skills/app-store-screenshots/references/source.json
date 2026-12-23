@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "skill": "app-store-screenshots",
+  "repository": "ParthJadhav/app-store-screenshots",
+  "branch": "main",
+  "commit": "6c45ef6368b3f818a30eaceeacc9153acddfec7d",
+  "commit_date": "2026-12-22T10:34:43Z",
+  "pinned_at": "2026-12-23",
+  "license": "MIT",
+  "license_notes": {
+    "repository": "MIT (verified in LICENSE, Copyright 2026 Parth Jadhav)."
+  },
+  "security_audit": {
+    "status": "clean_with_caveats",
+    "notes": [
+      "Zero LeaderboardCoup IOCs, hidden Unicode controls, native binaries, or remote shell installers.",
+      "Optional macOS script skills/app-store-screenshots/scripts/capture-iphone-duo.sh requires Xcode 27.1+ DeviceHub, Accessibility permission for osascript UI clicks, and uses shell eval on xcrun simctl launch argument strings; audit and strictly quote before running. Never vendored into jeo-skills."
+    ]
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "size": 19415,
+      "sha256": "6f7a80a472b471cd26365b3f6ce6dcf0b55d4fd09acb6eb742819cf4fff86867",
+      "url": "https://github.com/ParthJadhav/app-store-screenshots/blob/6c45ef6368b3f818a30eaceeacc9153acddfec7d/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "size": 1069,
+      "sha256": "a6fd8faa7da6c22671b89888940275aca8be6c56bd65c0f13801a1b8e4e3bb1a",
+      "url": "https://github.com/ParthJadhav/app-store-screenshots/blob/6c45ef6368b3f818a30eaceeacc9153acddfec7d/LICENSE"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "size": 3553,
+      "sha256": "6bcb43e4390da7f23f5f1496559ea886824b24464ceb36c55022b03313811e2e",
+      "url": "https://github.com/ParthJadhav/app-store-screenshots/blob/6c45ef6368b3f818a30eaceeacc9153acddfec7d/CONTRIBUTING.md"
+    },
+    {
+      "path": "BUG_BASH.md",
+      "size": 5987,
+      "sha256": "b7a8458d6f11031efb0e2f5790bc92c27f33291a2683b75dc23fe111eefe45a2",
+      "url": "https://github.com/ParthJadhav/app-store-screenshots/blob/6c45ef6368b3f818a30eaceeacc9153acddfec7d/BUG_BASH.md"
+    },
+    {
+      "path": "skills/app-store-screenshots/SKILL.md",
+      "size": 71163,
+      "sha256": "12110a5388b4bfa85796758ada7579fc21172a42d04f51cfc49ca9c859123969",
+      "url": "https://github.com/ParthJadhav/app-store-screenshots/blob/6c45ef6368b3f818a30eaceeacc9153acddfec7d/skills/app-store-screenshots/SKILL.md"
+    },
+    {
+      "path": "skills/app-store-screenshots/style-prompts.md",
+      "size": 10484,
+      "sha256": "c35a870374a8e743c9aa21c6cf666eb916104fe79b0c1098bd0ec25230e714e7",
+      "url": "https://github.com/ParthJadhav/app-store-screenshots/blob/6c45ef6368b3f818a30eaceeacc9153acddfec7d/skills/app-store-screenshots/style-prompts.md"
+    },
+    {
+      "path": "skills/app-store-screenshots/scripts/capture-iphone-duo.sh",
+      "size": 7148,
+      "sha256": "c813ed2b04e83694ea416638415d109765ed1c04c22c9a994ae6d7e43a5fe66e",
+      "url": "https://github.com/ParthJadhav/app-store-screenshots/blob/6c45ef6368b3f818a30eaceeacc9153acddfec7d/skills/app-store-screenshots/scripts/capture-iphone-duo.sh"
+    }
+  ],
+  "tools": [
+    {
+      "name": "node"
+    },
+    {
+      "name": "npm"
+    },
+    {
+      "name": "pnpm"
+    },
+    {
+      "name": "git"
+    },
+    {
+      "name": "python3"
+    }
+  ]
+}

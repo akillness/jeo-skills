@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "skill": "departure-mono",
+  "repository": "rektdeckard/departure-mono",
+  "branch": "main",
+  "commit": "75152a3f1e6dacdd248a6c397c97dbf27e33eea0",
+  "commit_date": "2025-05-25T21:19:14Z",
+  "pinned_at": "2026-12-23",
+  "license": "MIT AND OFL-1.1",
+  "license_notes": {
+    "tooling": "Root LICENSE is MIT (Copyright 2024 Helena Zhang & Tobias Fried) covering the website and build tooling.",
+    "font_software": "public/assets/LICENSE is SIL Open Font License Version 1.1 (OFL-1.1, Copyright 2022-2024 Helena Zhang) covering the font software. Preserve notice; do not sell font software standalone."
+  },
+  "security_audit": {
+    "status": "clean",
+    "notes": [
+      "Zero LeaderboardCoup IOCs, hidden Unicode controls, native executable binaries, or remote shell installers.",
+      "Zero font binaries (.otf/.woff2/.zip) or audio files (.mp3) are vendored into jeo-skills."
+    ]
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "size": 2244,
+      "sha256": "abea3af04c90575360f6ca2ea9a6a52e305a0ce3be7a597c26f7f7783c8b863f",
+      "url": "https://github.com/rektdeckard/departure-mono/blob/75152a3f1e6dacdd248a6c397c97dbf27e33eea0/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "size": 1084,
+      "sha256": "5c3cf8e9aafa66424578fd21524be5b94b67d7e24fa471281d0391ed4b9dd391",
+      "url": "https://github.com/rektdeckard/departure-mono/blob/75152a3f1e6dacdd248a6c397c97dbf27e33eea0/LICENSE"
+    },
+    {
+      "path": "public/assets/LICENSE",
+      "size": 4357,
+      "sha256": "b65e42750f3cb65437a97f4dfd781c58f199259949db2341012be60e32500e83",
+      "url": "https://github.com/rektdeckard/departure-mono/blob/75152a3f1e6dacdd248a6c397c97dbf27e33eea0/public/assets/LICENSE"
+    },
+    {
+      "path": "package.json",
+      "size": 1585,
+      "sha256": "606c912e31687afc76f29a43826803fa953bf1c999609ad1e3e4de513456a398",
+      "url": "https://github.com/rektdeckard/departure-mono/blob/75152a3f1e6dacdd248a6c397c97dbf27e33eea0/package.json"
+    },
+    {
+      "path": "scripts/assemble.ts",
+      "size": 873,
+      "sha256": "07ceee52a8cf0e3d40731c0929b18f0ee0a7fae81486971f2d1c000d1c4f06d7",
+      "url": "https://github.com/rektdeckard/departure-mono/blob/75152a3f1e6dacdd248a6c397c97dbf27e33eea0/scripts/assemble.ts"
+    },
+    {
+      "path": "index.html",
+      "size": 2106,
+      "sha256": "6b37bd73e4efb95b642563e8ea2275f4e4aec8c8a6823cdf3d4ce02a7b7b073e",
+      "url": "https://github.com/rektdeckard/departure-mono/blob/75152a3f1e6dacdd248a6c397c97dbf27e33eea0/index.html"
+    }
+  ],
+  "tools": [
+    {
+      "name": "brew"
+    },
+    {
+      "name": "nix"
+    },
+    {
+      "name": "pnpm"
+    },
+    {
+      "name": "git"
+    },
+    {
+      "name": "python3"
+    }
+  ]
+}

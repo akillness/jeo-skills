@@ -1,0 +1,18 @@
+N:pattern-craft
+D:Operate megh-bari/pattern-craft (MIT), the Next.js and Tailwind CSS gallery of 100+ modern background patterns and gradient snippets (patterncraft.store). Use when integrating layered radial/linear/grid/dot CSS backgroun
+G:pattern-craft web design background-patterns gradients tailwind jsx nextjs css-patterns
+U[5]:
+  Adding subtle geometric grid, dot-matrix, noise-free gradient, or layered radial background surfaces to React 
+  Running the pattern-craft Next.js gallery locally to browse or inspect pattern categories (src/data/, src/comp
+  Translating a JSX + Tailwind background wrapper carefully into an existing app while keeping text contrast rea
+  Format Caveat: Upstream explicitly announces it does not provide plain HTML or vanilla CSS snippets — all upst
+  Sibling Routing
+S[6]{n,action}:
+  1,Run offline preflight first
+  2,Confirm target stack compatibility (JSX + Tailwind CSS)
+  3,Verify the receiving app uses React/Next.js JSX and Tailwind CSS (upstream components.json uses shadcn new-yor
+  4,If the user asks for plain HTML or vanilla CSS; explain the upstream JSX + Tailwind restriction and explicitly
+  5,Keep background layers non-interactive and accessible
+  6,Place absolute-positioned pattern layers behind content with pointer-events-none and z-0 / -z-10 so links; but
+R[1]:
+  Pinned upstream commit 1550af7903f50b4f19a1b44786f27ca01f3ef6ab

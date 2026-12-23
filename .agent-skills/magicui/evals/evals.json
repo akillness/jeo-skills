@@ -1,0 +1,41 @@
+{
+  "skill_name": "magicui",
+  "evals": [
+    {
+      "id": "route-magicui-registry",
+      "prompt": "Install the Magic UI marquee and blur-fade components into our Next.js Tailwind app using the @magicui shadcn registry.",
+      "expected_output": "Uses magicui, configures @magicui in components.json, prefers local pnpm exec shadcn or pinned shadcn@4.24.1, and avoids unpinned package auto-installers.",
+      "assertions": [
+        "Configures @magicui registry URL https://magicui.design/r/{name}.json.",
+        "Uses local shadcn binary or pinned shadcn@4.24.1 instead of unpinned auto-exec flags."
+      ]
+    },
+    {
+      "id": "disambiguate-magicui-vs-react-bits",
+      "prompt": "Should I use Magic UI or React Bits, and what license difference matters?",
+      "expected_output": "Distinguishes magicui (MIT shadcn @magicui registry) from react-bits (MIT + Commons Clause via jsrepo prohibiting standalone component/tool redistribution).",
+      "assertions": [
+        "States magicui open-source repo is MIT (with paid Pro templates separate).",
+        "Notes react-bits carries MIT + Commons Clause restrictions."
+      ]
+    },
+    {
+      "id": "enforce-ultracite-a11y",
+      "prompt": "Review a Magic UI hero card button that uses a clickable div with hover tooltip and an unlabeled SVG icon.",
+      "expected_output": "Applies upstream AGENTS.md Ultracite/Biome rules: semantic button with type attribute, keyboard and focus/blur parity, and accessible SVG title/label.",
+      "assertions": [
+        "Requires button type or keyboard handler parity alongside click.",
+        "Requires title/accessible label on SVG and focus/blur parity for hover handlers."
+      ]
+    },
+    {
+      "id": "contributor-registry-check",
+      "prompt": "What commands validate a new component added inside a local magicuidesign/magicui fork?",
+      "expected_output": "Notes Node 22 + pnpm 9 requirement and runs pnpm build:registry plus pnpm check.",
+      "assertions": [
+        "Names Node 22 and pnpm 9 (only-allow pnpm).",
+        "Includes pnpm build:registry and pnpm check."
+      ]
+    }
+  ]
+}

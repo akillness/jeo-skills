@@ -1,0 +1,41 @@
+{
+  "skill_name": "frontend-design",
+  "evals": [
+    {
+      "id": "route-frontend-design-vs-official-catalog",
+      "prompt": "Use the anthropics/skills frontend-design guidance to plan typography and hero direction for a boutique ceramic studio site without installing the whole plugin marketplace.",
+      "expected_output": "Routes to frontend-design (not official-agent-skills), grounds choices in ceramic craft content, sets intentional typography (<80ch measure), and keeps motion restrained.",
+      "assertions": [
+        "Selects frontend-design for skills/frontend-design visual direction and distinguishes it from official-agent-skills marketplace management.",
+        "Avoids AI-default cream/terracotta or SaaS card kit unless explicitly requested by the brief."
+      ]
+    },
+    {
+      "id": "brief-overrides-anti-default",
+      "prompt": "Our brand explicitly requires a warm cream #F4F1EA surface with serif headings and terracotta #D97757 accents. Should frontend-design reject it?",
+      "expected_output": "Explains that the five generated-design defaults are calibration checks for unconstrained choices and the explicit brief always wins.",
+      "assertions": [
+        "Honors the explicit user brand palette (#F4F1EA and #D97757).",
+        "Notes anti-default calibration applies where axes are left unconstrained."
+      ]
+    },
+    {
+      "id": "sibling-disambiguation-dials",
+      "prompt": "I want Leonxlnx taste-skill DESIGN_VARIANCE, MOTION_INTENSITY, and VISUAL_DENSITY dials for a landing page.",
+      "expected_output": "Routes dial-based workflow to design-taste-frontend rather than conflating it with anthropics/skills frontend-design.",
+      "assertions": [
+        "Routes Leonxlnx 3-dial workflow to design-taste-frontend.",
+        "Does not claim frontend-design owns DESIGN_VARIANCE dials."
+      ]
+    },
+    {
+      "id": "license-and-pin-verification",
+      "prompt": "Verify the license and pinned commit before redistributing anything from anthropics/skills/skills/frontend-design.",
+      "expected_output": "Reports Apache-2.0 in skills/frontend-design/LICENSE.txt, cites root THIRD_PARTY_NOTICES.md, and directs verification via scripts/preflight.py against commit 719bc4d770751e89b8937629f83a2f87bcdef070.",
+      "assertions": [
+        "Identifies Apache-2.0 in skills/frontend-design/LICENSE.txt plus root THIRD_PARTY_NOTICES.md.",
+        "References offline scripts/preflight.py --repo verification against pinned SHA-256 digests."
+      ]
+    }
+  ]
+}
