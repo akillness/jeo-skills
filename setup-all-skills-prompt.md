@@ -3470,6 +3470,19 @@ python3 "$SKILLS_ROOT/machinations-game-economy/scripts/preflight.py" --json
 - `mechflow` (`MIT`, 13★ — all 276 files audited): `mechflow-serve` has no auth and defaults to `127.0.0.1:3000` (Dockerfile passes `--host 0.0.0.0`; publish Docker ports strictly on `127.0.0.1`); `mechflow-mcp --models <dir>` uses lexical `resolveWithin` containment so keep `--models` free of untrusted symlinks; pure AST formula evaluator (no `eval`/`Function`).
 - `geevo-game-economies` (`MIT`, 6★, branch `master` — all 13 files audited): no `pyproject.toml`/`requirements.txt` (manual `numpy`/`networkx`/`matplotlib`); `Graph.load()`/`Graph2.load()` invoke `pickle.load()` (never load untrusted `.pkl` files); positive feedback loops unsupported; `np.random.randint(1)` bug in `balancer.py` always returns `0`; seed `random` and `numpy` explicitly.
 - `machinations-game-economy` (`Proprietary`, Terms effective `2026-12-08`, no GitHub repo/commit SHA): free Community diagrams are **public and CC0-1.0** (Terms §9) — never model confidential studio economies on the free tier; official OAuth MCP endpoint is `https://my.machinations.io/mcp`; WSS `socket.io` API tokens require a Pro plan; Terms §13–§14 prohibit scraping or bulk extraction.
+
+### SpannerCG Enterprise Code Graph Operator (On-Demand)
+
+The [`spannercg`](.agent-skills/spannercg/SKILL.md) ([`cloudspannerecosystem/spannercg`](https://github.com/cloudspannerecosystem/spannercg) @ `e647ecc3732369f3ac5bdcbfcb592a780374b997`, `@google-cloud/spannercg` v`0.1.19`, `MIT`) skill packages source-pinned operator guidance for Google Cloud Spanner Enterprise Property Graph (and optional local Spanner Omni Docker) shared multi-repo code graphs over CLI, MCP (`spannercg_explore`, `spannercg_list_repos`), and official agent plugins:
+
+```bash
+python3 "$SKILLS_ROOT/spannercg/scripts/preflight.py" --json
+```
+
+- Zero upstream source code, plugins, grammars, screenshots, or Terraform modules are vendored; Node.js `>=22.16.0` (or `>=24.0.0`), `gcloud` ADC, Docker (`linux/amd64` for local Spanner Omni), and Terraform `>=1.5` (`hashicorp/google >=6.4`) remain on demand.
+- **Role separation & pinned installs**: engineers install pinned `@google-cloud/spannercg@0.1.19` (or official Antigravity/Claude/Codex plugins after running `spannercg uninstall` to avoid duplicate MCP servers), authenticate via `gcloud auth login` + `gcloud auth application-default login` with `roles/spanner.databaseReader`, and run `spannercg connect`; platform teams run `setup`/`census`/`index`/`sync`/`drop-repo`. Avoid unpinned `curl|sh` or unpinned `npx -y @google-cloud/spannercg`.
+- **Cloud Spanner billing, IAM & Terraform boundaries**: Property Graph requires `ENTERPRISE` or `ENTERPRISE_PLUS` (default `setup` and Terraform provision 1–3 autoscaling nodes in `regional-us-central1`). Prefer Terraform Mode B (pre-created `repos = [...]` with `grant_ci_database_admin = false`, non-empty WIF CEL `attribute_condition`, `deletion_protection = true`, and `ignore_changes = [ddl]`).
+- **Config, privacy & sibling routing**: keep `spannercg.json` limited to `repoId` and excludes (never cloud coordinates or credentials); use Layer 1 `SPANNERCG_SPANNER_*` env vars (do not set removed `SPANNERCG_REGISTRY_{PROJECT,INSTANCE,ENDPOINT}`). Skip SpannerCG in non-onboarded repos and route local single-repo workflows to `graphify`, `codebase-memory-mcp`, `codeflow`, `jeox` (`scripts/jeox.py` / companion `jeo-code` repo), `zvec-grep`, `serena`, or AWS `codekb` (Streamable HTTP MCP).
 ---
 
 ## Guard Boundaries

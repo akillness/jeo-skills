@@ -1,0 +1,18 @@
+N:spannercg
+D:Operate cloudspannerecosystem/spannercg (@google-cloud/spannercg v0.1.19, MIT), Google Cloud's shared enterprise code graph served from Cloud Spanner Enterprise Property Graph (or local Spanner Omni Docker) over CLI, MCP
+G:spannercg engineering code-navigation cloud-spanner spanner-graph code-graph scip mcp terraform code-intelligence
+U[5]:
+  Engineer read-only workflows (using-spannercg.md): connect a developer machine to a team's shared Cloud Spanne
+  Platform team workflows (repo-management.md): provision a shared Cloud Spanner Enterprise instance (spannercg 
+  Local single-machine experimentation (Spanner Omni): test SpannerCG without a GCP project or ADC credentials v
+  Sibling & Overlap Disambiguation
+  graphify: local single-repo/corpus GraphRAG knowledge graph and persistent .graphify/ context (no Cloud Spanne
+S[6]{n,action}:
+  1,Run offline preflight first
+  2,Separate Engineer (Reader) vs Platform Team (Writer/Admin) roles and backend
+  3,Engineers (Cloud Spanner reader): install the pinned CLI (npm i -g @google-cloud/spannercg@0.1.19) or an offic
+  4,Platform team (Cloud Spanner writer/admin): provision the shared Enterprise instance once via spannercg setup 
+  5,Local Spanner Omni dev: run the pinned us-docker.pkg.dev/spanner-omni/images/spanner-omni:2026.r4-lts.1 image 
+  6,Enforce Cloud Spanner; IAM; Terraform; and billing boundaries
+R[1]:
+  Pinned upstream commit e647ecc3732369f3ac5bdcbfcb592a780374b997

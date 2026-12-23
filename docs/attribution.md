@@ -467,3 +467,11 @@ These 11 source-pinned operator skills join 4 already-cataloged skills preserved
 | `machinations-game-economy` | [machinations.io/selected-models/game-economy](https://machinations.io/selected-models/game-economy) (Machinations S.àr.l., web platform) | Proprietary SaaS (Terms effective `2026-12-08`; free Community public diagrams are CC0-1.0 under Terms §9; no GitHub repo/commit SHA) |
 
 These 6 audited operator skills form the `game-balance-economy` bundle and extend the `game-balance-and-economy` relationship group alongside `game-design-theory`, `experience-engine`, and `game-demo-feedback-triage`. Zero upstream source code, proprietary diagrams, or verbatim upstream markdown/Chinese post text are vendored.
+
+## SpannerCG enterprise code graph operator
+
+| Component | Source | License / Terms |
+|-----------|--------|-----------------|
+| `spannercg` | [cloudspannerecosystem/spannercg @ e647ecc](https://github.com/cloudspannerecosystem/spannercg/tree/e647ecc3732369f3ac5bdcbfcb592a780374b997) (`@google-cloud/spannercg` v`0.1.19`) | MIT (`Copyright (c) 2026 Google LLC`; `Copyright (c) 2026 Colby Mchenry`; derived from `colbymchenry/codegraph`; Google Cloud Terms of Service apply to Cloud Spanner; Spanner Omni terms apply to local container use) |
+
+This source-pinned operator skill (`engineering` / `code-navigation`) joins the `code-graph-navigation` relationship group and extends `ontology-and-code-graphs`. Zero upstream source code, plugins, grammars, screenshots, or Terraform modules are vendored; 12 verified upstream file SHA-256 digests are recorded in `.agent-skills/spannercg/references/source.json`.

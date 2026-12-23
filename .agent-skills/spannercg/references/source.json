@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "skill": "spannercg",
+  "repository": "cloudspannerecosystem/spannercg",
+  "branch": "main",
+  "commit": "e647ecc3732369f3ac5bdcbfcb592a780374b997",
+  "commit_date": "2026-12-22T22:48:43Z",
+  "package": "@google-cloud/spannercg",
+  "package_version": "0.1.19",
+  "pinned_at": "2026-12-24",
+  "license": "MIT",
+  "license_notes": {
+    "repository": "Root LICENSE is MIT (Copyright (c) 2026 Google LLC; Copyright (c) 2026 Colby Mchenry; derived from colbymchenry/codegraph).",
+    "third_party_grammars": "Bundled tree-sitter WASM grammars under src/extraction/wasm/ and C grammars under codegraph-kernel/third_party/grammars/ carry their own permissive licenses.",
+    "cloud_terms": "Use of Google Cloud Spanner is governed by Google Cloud Terms of Service; local Spanner Omni container usage is subject to Spanner Omni edition and license terms."
+  },
+  "security_audit": {
+    "status": "clean",
+    "audited_files": 652,
+    "notes": [
+      "0 LeaderboardCoup IOCs, 0 Unicode tag block (U+E0000..U+E007F) or BiDi controls, 0 obfuscated shell loaders, 0 credential/keychain/browser-cookie exfiltration, 0 prompt injection, and 0 native OS binaries across all 652 files at e647ecc.",
+      "32 binary files verified strictly as 3 dashboard PNG screenshots (assets/*.png) and 29 tree-sitter WASM parsers (src/extraction/wasm/tree-sitter-*.wasm).",
+      "Reviewed benign patterns: CJS-to-ESM dynamic import bridge in src/bin/codegraph.ts and src/installer/index.ts; pinned npx -y @google-cloud/spannercg@0.1.19 in plugin manifests; legacy bundle self-upgrade references in src/upgrade/index.ts and BUNDLING.md (no root install.sh exists at e647ecc).",
+      "Usage telemetry is disabled by default with no destination configured; background release update checks honor SPANNERCG_NO_UPDATE_CHECK=1 and DO_NOT_TRACK=1.",
+      "Zero upstream source code, plugins, grammars, or Terraform modules are vendored into jeo-skills."
+    ]
+  },
+  "files": [
+    {
+      "path": "LICENSE",
+      "size": 1101,
+      "sha256": "31c02dfe5eb749902b964be8137834aad4ae082ba5daa4b60c94516729b01ed8",
+      "url": "https://github.com/cloudspannerecosystem/spannercg/blob/e647ecc3732369f3ac5bdcbfcb592a780374b997/LICENSE"
+    },
+    {
+      "path": "package.json",
+      "size": 3331,
+      "sha256": "675f1424a7f1fb37f63e0a13070ff50888c4dda2269bd144707b266ca4dc0efb",
+      "url": "https://github.com/cloudspannerecosystem/spannercg/blob/e647ecc3732369f3ac5bdcbfcb592a780374b997/package.json"
+    },
+    {
+      "path": "README.md",
+      "size": 21590,
+      "sha256": "b41014f913481d538d2a0bc801eb9fd2464488b97d65e594dfa92ff1f171c6f2",
+      "url": "https://github.com/cloudspannerecosystem/spannercg/blob/e647ecc3732369f3ac5bdcbfcb592a780374b997/README.md"
+    },
+    {
+      "path": "using-spannercg.md",
+      "size": 13883,
+      "sha256": "bcef3c911e663e0d2233249bc2510dbfb2da7ec23aff64ad5cd39799d4e44603",
+      "url": "https://github.com/cloudspannerecosystem/spannercg/blob/e647ecc3732369f3ac5bdcbfcb592a780374b997/using-spannercg.md"
+    },
+    {
+      "path": "repo-management.md",
+      "size": 19577,
+      "sha256": "75eac87756ba3e44be9493b81ec51317aeb36a82f7ec133c4d3c3b160cd52625",
+      "url": "https://github.com/cloudspannerecosystem/spannercg/blob/e647ecc3732369f3ac5bdcbfcb592a780374b997/repo-management.md"
+    },
+    {
+      "path": ".agents/plugins/marketplace.json",
+      "size": 358,
+      "sha256": "5cadae9e0fbe929e533d19e1796575b84ebae26f12e3390a1a122462b99a4e84",
+      "url": "https://github.com/cloudspannerecosystem/spannercg/blob/e647ecc3732369f3ac5bdcbfcb592a780374b997/.agents/plugins/marketplace.json"
+    },
+    {
+      "path": ".claude-plugin/marketplace.json",
+      "size": 729,
+      "sha256": "bff8611e5c44ae21ddd83903411b37a36f39133071fdb7ecf930bf86b1a727ac",
+      "url": "https://github.com/cloudspannerecosystem/spannercg/blob/e647ecc3732369f3ac5bdcbfcb592a780374b997/.claude-plugin/marketplace.json"
+    },
+    {
+      "path": "plugin/skills/spannercg/SKILL.md",
+      "size": 2543,
+      "sha256": "6b3dffbb6f69e07f2092584df336e41c55c7347c6653af4976f138570fd637e1",
+      "url": "https://github.com/cloudspannerecosystem/spannercg/blob/e647ecc3732369f3ac5bdcbfcb592a780374b997/plugin/skills/spannercg/SKILL.md"
+    },
+    {
+      "path": "plugin/skills/spannercg-setup/SKILL.md",
+      "size": 4512,
+      "sha256": "6218ca5d2c954f15833a5354e53b53962899e0f1675f7cc943e15bd1ad2c73a6",
+      "url": "https://github.com/cloudspannerecosystem/spannercg/blob/e647ecc3732369f3ac5bdcbfcb592a780374b997/plugin/skills/spannercg-setup/SKILL.md"
+    },
+    {
+      "path": "codegraph-kernel/Cargo.toml",
+      "size": 3066,
+      "sha256": "c5b8092b0576a8f3bae3c64c624c6507c462b9ae9bd5e5c23b2d466c1a66849e",
+      "url": "https://github.com/cloudspannerecosystem/spannercg/blob/e647ecc3732369f3ac5bdcbfcb592a780374b997/codegraph-kernel/Cargo.toml"
+    },
+    {
+      "path": "terraform/README.md",
+      "size": 18124,
+      "sha256": "7b0cc20a4c36888f916a3dbba2084393b2295103a85aeff39ddb5703f111dc2f",
+      "url": "https://github.com/cloudspannerecosystem/spannercg/blob/e647ecc3732369f3ac5bdcbfcb592a780374b997/terraform/README.md"
+    },
+    {
+      "path": "terraform/modules/spannercg/iam.tf",
+      "size": 6120,
+      "sha256": "d83af8584a42bae8ef07b539374d09c127fa8ca85c5106fac5ea14eec84ba5e2",
+      "url": "https://github.com/cloudspannerecosystem/spannercg/blob/e647ecc3732369f3ac5bdcbfcb592a780374b997/terraform/modules/spannercg/iam.tf"
+    }
+  ],
+  "tools": [
+    {
+      "name": "node"
+    },
+    {
+      "name": "npm"
+    },
+    {
+      "name": "gcloud"
+    },
+    {
+      "name": "terraform"
+    },
+    {
+      "name": "spannercg"
+    },
+    {
+      "name": "docker"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

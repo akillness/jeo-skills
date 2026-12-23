@@ -1,0 +1,41 @@
+{
+  "skill_name": "spannercg",
+  "evals": [
+    {
+      "id": "route-shared-spanner-vs-local-code-graphs",
+      "prompt": "Our platform team wants to index 25 microservices with SCIP and serve one shared call graph to engineers' coding agents for repos they never cloned. Should we use spannercg, graphify, codebase-memory-mcp, codeflow, jeox, zvec-grep, serena, or AWS codekb?",
+      "expected_output": "Routes to spannercg for a shared Google Cloud Spanner Enterprise Property Graph with SCIP verification across uncloned repos, while cleanly distinguishing local single-repo graph/search tools (graphify, codebase-memory-mcp, codeflow, jeox, zvec-grep, serena) and AWS Labs codekb.",
+      "assertions": [
+        "Selects spannercg for team-shared multi-repo SCIP graphs on Cloud Spanner Enterprise.",
+        "Explicitly differentiates spannercg from graphify, codebase-memory-mcp, codeflow, jeox (.jeo/db/jeo.db), zvec-grep, serena, and AWS codekb."
+      ]
+    },
+    {
+      "id": "engineer-plugin-and-connect-boundary",
+      "prompt": "Set up my laptop as an engineer to query our team's already-provisioned SpannerCG instance from Claude Code without creating any cloud resources or running indexing.",
+      "expected_output": "Guides pinned @google-cloud/spannercg@0.1.19 CLI or official Claude Code plugin setup, checks Node.js >=22.16.0 and gcloud auth/ADC with roles/spanner.databaseReader, runs spannercg uninstall before plugin install to avoid duplicate MCP servers, connects via ~/.config/spannercg/config.json, and avoids running setup/index.",
+      "assertions": [
+        "Separates read-only engineer role (roles/spanner.databaseReader, connect) from platform writer/admin role (setup, index, sync).",
+        "Uses pinned @google-cloud/spannercg@0.1.19 or official plugin marketplace commands with zero unpinned curl|sh or npx -y, and flags uninstall before plugin install."
+      ]
+    },
+    {
+      "id": "platform-terraform-iam-and-billing-gates",
+      "prompt": "Provision SpannerCG with Terraform for a regulated org where CI must not hold databaseAdmin rights and sync runs statelessly on merge.",
+      "expected_output": "Flags Cloud Spanner Enterprise edition billing (1-3 autoscaling nodes in regional-us-central1) for approval, selects Terraform Mode B (pre-created repos with grant_ci_database_admin = false and non-empty WIF CEL attribute_condition), notes deletion_protection = true and ignore_changes = [ddl], configures Layer 1 SPANNERCG_SPANNER_* env vars (excluding removed SPANNERCG_REGISTRY_{PROJECT,INSTANCE,ENDPOINT}), and preserves the SCIP downgrade guard.",
+      "assertions": [
+        "Requires explicit GCP project and Enterprise billing approval and recommends Terraform Mode B least-privilege IAM with keyless WIF.",
+        "Mentions ignore_changes = [ddl], deletion_protection = true, Layer 1 SPANNERCG_SPANNER_* env vars, --no-local-state, and the SCIP downgrade guard."
+      ]
+    },
+    {
+      "id": "local-spanner-omni-and-security-pin-audit",
+      "prompt": "Can I test SpannerCG locally on my laptop without a GCP project, and how do I verify this skill's upstream pin and MIT license offline?",
+      "expected_output": "Explains local Spanner Omni Docker dev mode (linux/amd64, --network host, -v spannercg-omni:/spanner, loopback 127.0.0.1:15000, spannercg setup --backend omni), verifies MIT dual copyright notices (Google LLC and Colby Mchenry), and directs offline SHA-256 verification via python3 scripts/preflight.py --repo /abs/nonsymlink/path/to/spannercg --json.",
+      "assertions": [
+        "Documents Spanner Omni loopback/linux-amd64 dev constraints and verified-empty shell drop-repo behavior.",
+        "Cites pinned commit e647ecc3732369f3ac5bdcbfcb592a780374b997, MIT license notices, and offline preflight.py --repo digest checking."
+      ]
+    }
+  ]
+}

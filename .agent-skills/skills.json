@@ -1,7 +1,7 @@
 {
   "version": "2.1.0",
   "generated": "2026-10-21",
-  "skill_count": 624,
+  "skill_count": 625,
   "taxonomy": {
     "web": {
       "subcategories": [
@@ -630,7 +630,8 @@
       "100x-engineer",
       "keploy",
       "likec4",
-      "rattle"
+      "rattle",
+      "spannercg"
     ],
     "research": [
       "academic-research",
@@ -1390,7 +1391,8 @@
         "codebase-search",
         "codebase-memory-mcp",
         "serena",
-        "codekb"
+        "codekb",
+        "spannercg"
       ]
     },
     "research": {
@@ -2531,7 +2533,8 @@
         "auto-ontology",
         "ontology-anything",
         "ontology-playground",
-        "unity-ontology"
+        "unity-ontology",
+        "spannercg"
       ],
       "note": "Separate exact-project operators for ontology workbenches, semantic engines, extraction/GraphRAG applications and code graphs. A graph-shaped index or application is not evidence of a general-purpose graph database; keep upstream licenses and remote-provider/data mutation gates distinct."
     },
@@ -2818,6 +2821,19 @@
         "game-demo-feedback-triage"
       ],
       "note": "Game balance and economy operator stack (added 2026-12-24): AlterLab_GameForge MIT skills in Apache-2.0 NVlabs/Skill2Env (game-balance-check, game-economy-designer), MIT paired-seed harness guidance (headless-game-balance), MIT local YAML/MCP systems modelling (mechflow), MIT IEEE CEC 2024 evolutionary graph balancing on master (geevo-game-economies), and proprietary Machinations SaaS guidance (machinations-game-economy; free Community diagrams are public CC0-1.0 under Terms §9), paired with qualitative theory and playtest triage (game-design-theory, experience-engine, game-demo-feedback-triage)."
+    },
+    "code-graph-navigation": {
+      "mode": "provider-choice",
+      "members": [
+        "spannercg",
+        "codekb",
+        "codebase-memory-mcp",
+        "graphify",
+        "codeflow",
+        "serena",
+        "zvec-grep"
+      ],
+      "note": "Distinct code-graph and navigation scopes: spannercg serves shared multi-repo SCIP/tree-sitter graphs from Cloud Spanner Enterprise (or local Spanner Omni) over CLI/MCP/plugins; codekb serves AWS Labs cross-repo graphs over Streamable HTTP MCP; codebase-memory-mcp, graphify, and codeflow build local single-repo graphs/visualizations; serena provides SolidLSP symbol editing; zvec-grep provides local hybrid semantic/BM25 search (workspace-local .jeo/db/jeo.db is managed separately by jeo-code jeox)."
     }
   },
   "model_policies": {
@@ -20472,6 +20488,24 @@
         "proprietary-saas",
         "mcp",
         "cc0"
+      ]
+    },
+    {
+      "name": "spannercg",
+      "category": "engineering",
+      "subcategory": "code-navigation",
+      "description": "Operate cloudspannerecosystem/spannercg (@google-cloud/spannercg v0.1.19, MIT), Google Cloud's shared enterprise code graph served from Cloud Spanner Enterprise Property Graph (or local Spanner Omni Docker) over CLI, MCP (spannercg_explore, spannercg_list_repos), and agent plugins. Use when connecting engineers (spannercg connect, plugin setup, using-spannercg.md), onboarding/syncing multi-repo graphs with SCIP (spannercg setup, census, index, sync, drop-repo, repo-management.md), or deploying Spanner/IAM/WIF/Cloud Run sync with Terraform. Differentiate from local single-repo graph/search skills graphify, codebase-memory-mcp, codeflow, jeox, zvec-grep, serena, and AWS codekb. Triggers on: spannercg, spanner code graph, @google-cloud/spannercg, spannercg_explore, spanner omni code graph, cloudspannerecosystem/spannercg.",
+      "interface": "hybrid",
+      "path": "spannercg/SKILL.md",
+      "tags": [
+        "spannercg",
+        "cloud-spanner",
+        "spanner-graph",
+        "code-graph",
+        "scip",
+        "mcp",
+        "terraform",
+        "code-intelligence"
       ]
     }
   ],
