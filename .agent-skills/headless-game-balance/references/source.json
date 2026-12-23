@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "skill": "headless-game-balance",
+  "repository": "nitzangames/headless-game-balance",
+  "branch": "main",
+  "commit": "0b0a759c5ad446d5d677da52721d2ce6203b503d",
+  "commit_date": "2026-08-18T17:35:51Z",
+  "pinned_at": "2026-12-24",
+  "license": "MIT",
+  "license_notes": {
+    "repository": "MIT License verified in LICENSE (Copyright (c) 2026 Nitzan Wilnai)."
+  },
+  "security_audit": {
+    "status": "clean",
+    "notes": [
+      "Low-star repository (1 star): all 5 files inspected completely line-by-line on 2026-12-24.",
+      "Zero LeaderboardCoup IOCs, hidden Unicode controls, binary payloads, network calls, subprocess calls, or installers.",
+      "scripts/summarize_runs.py uses Python stdlib only (argparse, json, math, statistics, sys, collections, pathlib)."
+    ]
+  },
+  "files": [
+    {
+      "path": "LICENSE",
+      "size": 1071,
+      "sha256": "3c56c6773412c3bb9fafad47cafc7f79b18631971b433a2383e387942b3986eb",
+      "url": "https://github.com/nitzangames/headless-game-balance/blob/0b0a759c5ad446d5d677da52721d2ce6203b503d/LICENSE"
+    },
+    {
+      "path": "SKILL.md",
+      "size": 4959,
+      "sha256": "6f1a844dbe3e1799a35b860c8e2a642543389406bb25def937729e35ef0c3b01",
+      "url": "https://github.com/nitzangames/headless-game-balance/blob/0b0a759c5ad446d5d677da52721d2ce6203b503d/SKILL.md"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 249,
+      "sha256": "82033496ce8169e878f559d10699df36388c68e8e4142b6cfa69c04d7a52edfc",
+      "url": "https://github.com/nitzangames/headless-game-balance/blob/0b0a759c5ad446d5d677da52721d2ce6203b503d/agents/openai.yaml"
+    },
+    {
+      "path": "references/simulation-contract.md",
+      "size": 1136,
+      "sha256": "51b4f560b016aaaa63ab8f5e62beb2bf573c2e833db2bba4c695546568cb05ab",
+      "url": "https://github.com/nitzangames/headless-game-balance/blob/0b0a759c5ad446d5d677da52721d2ce6203b503d/references/simulation-contract.md"
+    },
+    {
+      "path": "scripts/summarize_runs.py",
+      "size": 3510,
+      "sha256": "749b53151e50549822e54fee0bb3871d0667a76bbf65bd9a61779ba84bf46066",
+      "url": "https://github.com/nitzangames/headless-game-balance/blob/0b0a759c5ad446d5d677da52721d2ce6203b503d/scripts/summarize_runs.py"
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

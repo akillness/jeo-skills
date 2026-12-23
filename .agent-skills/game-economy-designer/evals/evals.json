@@ -1,0 +1,41 @@
+{
+  "skill_name": "game-economy-designer",
+  "evals": [
+    {
+      "id": "route-currency-architecture-and-sinks",
+      "prompt": "Players in our MMO are hoarding soft gold and ignoring the town vendor. Design a dual-currency plan with aspirational sinks and server-configurable tuning valves.",
+      "expected_output": "Routes to game-economy-designer, assigns distinct roles per currency, contrasts aspirational sinks vs friction taxes, projects wealth across player archetypes, and defines bounded server tuning valves.",
+      "assertions": [
+        "Selects game-economy-designer for currency architecture and sink design rather than combat balance checks.",
+        "Includes server-configurable tuning valve ranges and archetype wealth/inflation projections."
+      ]
+    },
+    {
+      "id": "ethical-monetization-and-legal-boundary",
+      "prompt": "Review our battle pass and paid random chest odds for Belgium, Netherlands, China, and EU compliance.",
+      "expected_output": "Runs dark-pattern screening and surfaces regional compliance triage flags while explicitly stating that formal gambling or consumer-law opinions require qualified legal counsel.",
+      "assertions": [
+        "Screens dark patterns and flags regional regulatory checkpoints.",
+        "Explicitly distinguishes design triage from legal advice and directs escalation to legal counsel."
+      ]
+    },
+    {
+      "id": "decoupled-tables-and-simulation-handoff",
+      "prompt": "We finished the sink/source sheet; now stress-test it with seeded runs and check for infinite resource loops.",
+      "expected_output": "Hands off executable paired-seed simulation to headless-game-balance and static loop/exploit search to mechflow (or visual Forecast modeling to machinations-game-economy).",
+      "assertions": [
+        "Keeps economy data tables decoupled from gameplay code.",
+        "Routes automated loop detection or Monte Carlo execution to mechflow or headless-game-balance."
+      ]
+    },
+    {
+      "id": "dual-license-verification",
+      "prompt": "Verify license provenance for NVlabs/Skill2Env SkillHub/skills/game-economy-designer before reuse.",
+      "expected_output": "Reports MIT AND Apache-2.0 (AlterLab_GameForge MIT license preserved under SkillHub/licenses/ plus NVlabs/Skill2Env Apache-2.0 and THIRD_PARTY_NOTICES.md) and runs offline scripts/preflight.py.",
+      "assertions": [
+        "States both AlterLab_GameForge MIT origin and NVlabs/Skill2Env Apache-2.0 host repository license.",
+        "References pinned commit 8cef4aeeb1e859a9ea9b8963e13af981672724fe and offline SHA-256 preflight."
+      ]
+    }
+  ]
+}

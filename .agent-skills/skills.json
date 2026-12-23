@@ -1,7 +1,7 @@
 {
   "version": "2.1.0",
   "generated": "2026-10-21",
-  "skill_count": 618,
+  "skill_count": 624,
   "taxonomy": {
     "web": {
       "subcategories": [
@@ -337,7 +337,13 @@
       "ohmygame",
       "dsh-game-studio",
       "experience-engine",
-      "build-world"
+      "build-world",
+      "game-balance-check",
+      "game-economy-designer",
+      "headless-game-balance",
+      "mechflow",
+      "geevo-game-economies",
+      "machinations-game-economy"
     ],
     "creative-media": [
       "aura-asset-images",
@@ -976,7 +982,10 @@
         "game-design-theory",
         "game-feel",
         "game-ui-ux",
-        "experience-engine"
+        "experience-engine",
+        "game-balance-check",
+        "game-economy-designer",
+        "machinations-game-economy"
       ],
       "audio": [
         "rfxgen"
@@ -1025,14 +1034,17 @@
         "godot-ai",
         "universal-modder",
         "ohmygame",
-        "build-world"
+        "build-world",
+        "mechflow",
+        "geevo-game-economies"
       ],
       "qa-performance": [
         "game-build-log-triage",
         "game-demo-feedback-triage",
         "game-performance-profiler",
         "wai-play",
-        "game-perf"
+        "game-perf",
+        "headless-game-balance"
       ],
       "release": [
         "game-ci-cd-pipeline",
@@ -1888,6 +1900,14 @@
       "fluentui-emoji",
       "app-store-screenshots",
       "figma-to-code"
+    ],
+    "game-balance-economy": [
+      "game-balance-check",
+      "game-economy-designer",
+      "headless-game-balance",
+      "mechflow",
+      "geevo-game-economies",
+      "machinations-game-economy"
     ]
   },
   "retired_skills": {
@@ -2783,6 +2803,21 @@
         "figma-to-code"
       ],
       "note": "15-repo design studio stack: 4 preserved existing skills (design-taste-frontend, open-design, superdesign, react-bits) plus 11 source-pinned operators added on 2026-12-23 (frontend-design, magicui, scroll-craft, threeui, morphicons, pattern-craft, flexoki, departure-mono, fluentui-emoji, app-store-screenshots, figma-to-code). Notable license boundaries: threeui (MIT Community only; Pro/Beta excluded; OFL-1.1 fonts), departure-mono (MIT AND OFL-1.1), figma-to-code (GPL-3.0-only strict copyleft; zero code vendored), react-bits (MIT + Commons Clause), and fluentui-emoji (MIT; sparse-checkout/CDN only, no bulk assets vendored)."
+    },
+    "game-balance-and-economy": {
+      "mode": "adjacent",
+      "members": [
+        "game-balance-check",
+        "game-economy-designer",
+        "headless-game-balance",
+        "mechflow",
+        "geevo-game-economies",
+        "machinations-game-economy",
+        "game-design-theory",
+        "experience-engine",
+        "game-demo-feedback-triage"
+      ],
+      "note": "Game balance and economy operator stack (added 2026-12-24): AlterLab_GameForge MIT skills in Apache-2.0 NVlabs/Skill2Env (game-balance-check, game-economy-designer), MIT paired-seed harness guidance (headless-game-balance), MIT local YAML/MCP systems modelling (mechflow), MIT IEEE CEC 2024 evolutionary graph balancing on master (geevo-game-economies), and proprietary Machinations SaaS guidance (machinations-game-economy; free Community diagrams are public CC0-1.0 under Terms §9), paired with qualitative theory and playtest triage (game-design-theory, experience-engine, game-demo-feedback-triage)."
     }
   },
   "model_policies": {
@@ -20336,6 +20371,107 @@
         "flutter",
         "swiftui",
         "compose"
+      ]
+    },
+    {
+      "name": "game-balance-check",
+      "category": "game",
+      "subcategory": "design-ui",
+      "description": "Operate the NVlabs/Skill2Env SkillHub game-balance-check workflow (MIT AlterLab_GameForge origin inside Apache-2.0 Skill2Env) for validating game balance, tuning faucet/sink economies, auditing progression curves, calibrating difficulty scaling, and pacing rewards with seeded Monte Carlo validation. Use when checking win-rate targets, dominant strategies, grind walls, inflation, power creep, progression cliffs, or pre-release balance passes from decoupled config tables and target player experience. Differentiate from game-economy-designer (currency and monetization architecture), headless-game-balance (paired-seed simulator contract and JSONL summarizer), mechflow (YAML/MCP systems graph analysis), geevo-game-economies (evolutionary edge-weight search), machinations-game-economy (proprietary web diagramming), and game-design-theory (qualitative MDA/hypothesis framing). Triggers on: game-balance-check, balance validation, progression curve audit, difficulty scaling, reward pacing, Monte Carlo balance check.",
+      "interface": "workflow",
+      "path": "game-balance-check/SKILL.md",
+      "tags": [
+        "game-balance",
+        "monte-carlo",
+        "progression-curve",
+        "difficulty-scaling",
+        "reward-pacing",
+        "faucet-sink",
+        "skill2env"
+      ]
+    },
+    {
+      "name": "game-economy-designer",
+      "category": "game",
+      "subcategory": "design-ui",
+      "description": "Operate the NVlabs/Skill2Env SkillHub game-economy-designer workflow (MIT AlterLab_GameForge origin in Apache-2.0 Skill2Env) for currency architecture, faucet/sink ledgers, dual-currency boundaries, F2P monetization, battle pass economics, inflation control, and ethical dark-pattern or regulatory triage audits. Use when planning currency flows, archetype wealth projections, Gini/hoarding audits, or server-configurable tuning valves. Differentiate from game-balance-check (combat/difficulty validation), headless-game-balance (paired-seed simulator), mechflow (YAML/MCP graph modeling), geevo-game-economies (evolutionary balancer), machinations-game-economy (proprietary web diagrams), and game-design-theory. Triggers on: game-economy-designer, currency design, sink/source balance, F2P economy, battle pass economics, inflation control, dark-pattern monetization audit.",
+      "interface": "workflow",
+      "path": "game-economy-designer/SKILL.md",
+      "tags": [
+        "game-economy",
+        "currency-design",
+        "monetization",
+        "f2p",
+        "inflation",
+        "sink-source",
+        "skill2env"
+      ]
+    },
+    {
+      "name": "headless-game-balance",
+      "category": "game",
+      "subcategory": "qa-performance",
+      "description": "Operate the nitzangames/headless-game-balance skill (MIT) to build deterministic, seeded headless game simulations with versioned player behavior policies, paired-seed comparisons, simulation contracts, and structured JSONL run summaries for CI/CD balance tuning. Use when exposing impossible stages, difficulty cliffs, dominant choices, excessive reward variance, power creep, or balance regressions by running the real game logic without rendering, audio, or wall-clock delays. Differentiate from game-balance-check (holistic balance audit reports), game-economy-designer (currency and monetization design), mechflow (YAML/MCP economy and mechanic graphs), geevo-game-economies (evolutionary graph search), machinations-game-economy (proprietary web stock-flow diagrams), and game-perf (frame-rate profiling). Triggers on: headless-game-balance, paired-seed simulation, headless balance CI, summarize_runs.py, deterministic game simulator, policy trace.",
+      "interface": "workflow",
+      "path": "headless-game-balance/SKILL.md",
+      "tags": [
+        "headless-simulation",
+        "game-balance",
+        "paired-seeds",
+        "monte-carlo",
+        "jsonl",
+        "ci-cd",
+        "playtest-policy"
+      ]
+    },
+    {
+      "name": "mechflow",
+      "category": "game",
+      "subcategory": "tooling",
+      "description": "Operate Yalton/mechflow (MIT, v0.1.0, Node >=22 + pnpm 9), an open-source Machinations-inspired systems modelling tool, local web editor, and stdio MCP server for YAML game economies and interacting mechanic maps. Use when running static analysis (feedback loops, bottlenecks, multipliers, infinite loops, coupling, interaction matrix, ghost edges), seeded Monte Carlo simulations (inflation, starvation, snowballing, cascades, variance), or automated balance stress tests (boundary sweeps, dominant combinations, obsolete subsystems, greedy exploit search, viable strategy space) via 16 MCP tools. Differentiate from machinations-game-economy (proprietary SaaS web platform), game-balance-check (audit reports), game-economy-designer (currency/monetization architecture), headless-game-balance (shipped-code simulator harness), and geevo-game-economies (evolutionary Python graph balancer). Triggers on: mechflow, mechflow-mcp, Yalton/mechflow, ghost edges, YAML game economy, Micro-Machinations MCP.",
+      "interface": "mcp",
+      "path": "mechflow/SKILL.md",
+      "tags": [
+        "mechflow",
+        "game-economy",
+        "mcp",
+        "yaml",
+        "ghost-edges",
+        "static-analysis",
+        "simulation"
+      ]
+    },
+    {
+      "name": "geevo-game-economies",
+      "category": "game",
+      "subcategory": "tooling",
+      "description": "Operate FlorianRupp/GEEvo-game-economies (MIT, default branch master, IEEE CEC 2024 companion code, arXiv:2404.18574) for evolutionary generation and simulation-driven edge-weight balancing of graph-based game economies in Python. Use when exploring automated economy topology search, constrained node graphs (Source, Pool, FixedPool, Converter, RandomGate, Drain), or target-pool resource balancing with frozen edge weights and evolutionary algorithms. Flags verified research caveats: pickle.load() in Graph.load()/Graph2.load(), missing pyproject/requirements manifest, no positive feedback loops, recursive spammer triggering, and the np.random.randint(1) bug in balancer.py. Differentiate from mechflow (production-oriented YAML/MCP tool), machinations-game-economy (proprietary web platform), headless-game-balance (shipped-code simulator), game-balance-check, and game-economy-designer. Triggers on: geevo, geevo-game-economies, GEEvo, evolutionary game economy balancing, FlorianRupp/GEEvo-game-economies.",
+      "interface": "library",
+      "path": "geevo-game-economies/SKILL.md",
+      "tags": [
+        "geevo",
+        "game-economy",
+        "evolutionary-algorithm",
+        "graph-balancing",
+        "python",
+        "research"
+      ]
+    },
+    {
+      "name": "machinations-game-economy",
+      "category": "game",
+      "subcategory": "design-ui",
+      "description": "Operate the Machinations proprietary web platform (machinations.io, Machinations S.àr.l., Terms effective 2026-12-08) for visual stock-flow game economy diagramming, interactive Play/Step runs, hosted Monte Carlo Forecasts, 5 curated public community economy models, and the official remote OAuth MCP connector (https://my.machinations.io/mcp). Use when studying or building visual Source/Pool/Drain/Converter/Gate/Register/Delay diagrams, evaluating Community CC0-1.0 vs private Starter/Pro plan boundaries, or connecting Claude, ChatGPT, Cursor, or VS Code to Machinations MCP. Differentiate from mechflow (open-source MIT local YAML/MCP tool), geevo-game-economies (MIT Python evolutionary research code), headless-game-balance (shipped-code paired-seed harness), game-balance-check, and game-economy-designer. Triggers on: machinations, machinations-game-economy, machinations.io, Machinations MCP, stock-flow game economy diagram, Monte Carlo Forecast.",
+      "interface": "service",
+      "path": "machinations-game-economy/SKILL.md",
+      "tags": [
+        "machinations",
+        "game-economy",
+        "stock-flow",
+        "monte-carlo",
+        "proprietary-saas",
+        "mcp",
+        "cc0"
       ]
     }
   ],

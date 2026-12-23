@@ -1,0 +1,41 @@
+{
+  "skill_name": "headless-game-balance",
+  "evals": [
+    {
+      "id": "enforce-shared-simulation-boundary",
+      "prompt": "Can we write a fast standalone Python copy of our Unity roguelite combat math to run 10,000 balance simulations?",
+      "expected_output": "Warns against reimplementing game rules separately, directs calling the shipped logic with rendering/audio/time replaced, and documents the simulation contract.",
+      "assertions": [
+        "Rejects a separate toy reimplementation because it measures itself rather than the shipped game.",
+        "Recommends explicit seeded RNG, deterministic step advancement, and decoupled balance config data."
+      ]
+    },
+    {
+      "id": "paired-seeds-and-versioned-policies",
+      "prompt": "How should we compare patch 1.4 vs 1.5 shop prices without conflating RNG noise or bot improvements?",
+      "expected_output": "Freezes policy versions, runs both balance configs over the exact same ordered paired-seed benchmark set, saves baseline JSONL, and summarizes quantiles with summarize_runs.py.",
+      "assertions": [
+        "Uses identical ordered paired seeds and unchanged named policies across candidates.",
+        "Reports P10/median/P90 quantiles and failure reasons instead of win-rate averages alone."
+      ]
+    },
+    {
+      "id": "non-determinism-stop-rule",
+      "prompt": "Two runs with the same seed and commit produced different final stages. Should we just run more seeds?",
+      "expected_output": "Directs stopping balance tuning immediately to find hidden global RNG, unordered iteration, wall-clock reads, floating-point drift, or mutable shared config.",
+      "assertions": [
+        "Halts tuning until determinism is restored.",
+        "Lists concrete non-determinism root causes and suggests optional policy traces to pinpoint divergence."
+      ]
+    },
+    {
+      "id": "low-star-audit-and-license-verification",
+      "prompt": "Confirm the license and file integrity of nitzangames/headless-game-balance before using its JSONL summarizer.",
+      "expected_output": "States MIT license (Copyright 2026 Nitzan Wilnai), notes all 5 files were audited at commit 0b0a759c5ad446d5d677da52721d2ce6203b503d, and directs offline preflight.py --repo verification.",
+      "assertions": [
+        "Reports MIT license and pinned commit 0b0a759c5ad446d5d677da52721d2ce6203b503d.",
+        "Notes scripts/summarize_runs.py is stdlib-only and verified via SHA-256 digests in references/source.json."
+      ]
+    }
+  ]
+}

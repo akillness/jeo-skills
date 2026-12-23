@@ -1,0 +1,18 @@
+N:headless-game-balance
+D:Operate the nitzangames/headless-game-balance skill (MIT) to build deterministic, seeded headless game simulations with versioned player behavior policies, paired-seed comparisons, simulation contracts, and structured JS
+G:headless-game-balance game qa-performance headless-simulation game-balance paired-seeds monte-carlo jsonl ci-cd playtest-policy
+U[5]:
+  Designing a deterministic headless simulation harness around the shipped game logic (never a duplicate reimple
+  Defining explicit player behavior policies (random legal, greedy, competent heuristic, conservative economy, o
+  Running paired-seed Monte Carlo benchmarks and parameter sweeps in CI/CD to catch progression cliffs, impossib
+  Summarizing newline-delimited JSON run logs (seed, won, reached_stage, optional score, duration_seconds, failu
+  Sibling Routing
+S[6]{n,action}:
+  1,Run offline preflight first
+  2,Decouple rules; balance tables; and presentation
+  3,Confirm the simulator invokes the real game-logic module with rendering; audio; haptics; analytics; and wall-c
+  4,Pass balance config as cloneable; immutable data tables separate from business logic; route all randomness thr
+  5,Record the split explicitly beside the simulator (shared vs replaced modules; reproducibility invariants; and 
+  6,Freeze one falsifiable balance question and named policies
+R[1]:
+  Pinned upstream commit 0b0a759c5ad446d5d677da52721d2ce6203b503d

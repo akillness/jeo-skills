@@ -1,0 +1,41 @@
+{
+  "skill_name": "geevo-game-economies",
+  "evals": [
+    {
+      "id": "route-evolutionary-balancing-vs-mechflow",
+      "prompt": "We want to run the IEEE CEC 2024 GEEvo Python evolutionary algorithm to generate random economy graphs and evolve edge weights toward a target pool value.",
+      "expected_output": "Routes to geevo-game-economies (default branch master), outlines manual virtualenv setup (numpy/networkx/matplotlib), explicit seeding, and frozen_weights configuration.",
+      "assertions": [
+        "Selects geevo-game-economies on branch master rather than mechflow or machinations-game-economy.",
+        "Notes missing pyproject.toml/requirements.txt and explicit random.seed()/np.random.seed() setup."
+      ]
+    },
+    {
+      "id": "pickle-load-safety-warning",
+      "prompt": "A teammate shared a graph.pkl file on Slack to load with GEEvo Graph.load(). Is that safe in CI?",
+      "expected_output": "Refuses loading untrusted .pkl artifacts because Graph.load() and Graph2.load() use Python pickle.load(), and recommends exporting plain JSON configs and weight arrays instead.",
+      "assertions": [
+        "Flags pickle.load() arbitrary code execution risk in Graph.load()/Graph2.load().",
+        "Recommends plain JSON serialization for CI/shared artifacts."
+      ]
+    },
+    {
+      "id": "research-limitations-and-randint-bug",
+      "prompt": "Can GEEvo model compounding positive feedback loops and accurate crossover sign flips out of the box?",
+      "expected_output": "Reports that dynamic positive feedback loops are unsupported, nodes trigger recursively like spammers, and np.random.randint(1) in balancer.py always returns 0 (one-sided crossover/mutation sign).",
+      "assertions": [
+        "Mentions unsupported positive feedback loops and recursive spammer triggering.",
+        "Identifies the np.random.randint(1) bug in geevo/evolution/balancer.py."
+      ]
+    },
+    {
+      "id": "license-and-master-pin-verification",
+      "prompt": "Confirm license, default branch, and pinned SHA for FlorianRupp/GEEvo-game-economies.",
+      "expected_output": "Reports MIT license (Copyright 2024 Florian), default branch master, commit 89485fdfde4dbdffba5d228f6cc352bac7056cde, and offline scripts/preflight.py --repo verification.",
+      "assertions": [
+        "Reports MIT license, default branch master, and pinned commit 89485fdfde4dbdffba5d228f6cc352bac7056cde.",
+        "References SHA-256 verification via scripts/preflight.py."
+      ]
+    }
+  ]
+}

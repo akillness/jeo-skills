@@ -1,0 +1,41 @@
+{
+  "skill_name": "game-balance-check",
+  "evals": [
+    {
+      "id": "route-balance-audit-vs-economy-design",
+      "prompt": "Audit our RPG weapon damage curve, enemy HP scaling, and gold faucet/sink rates for dominant strategies and midgame grind walls.",
+      "expected_output": "Routes to game-balance-check, defines target TTK and archetype milestone windows first, separates hard vs soft sinks, and emits a prioritized balance report.",
+      "assertions": [
+        "Selects game-balance-check for validation and tuning rather than greenfield monetization design (game-economy-designer).",
+        "Checks relative power, hard vs soft sinks, and curve plateaus instead of editing constants in isolation."
+      ]
+    },
+    {
+      "id": "decoupled-config-and-monte-carlo-quantiles",
+      "prompt": "Our loot variance looks fine on average, but players complain about progression cliffs. How should we gate balance patches in CI?",
+      "expected_output": "Recommends decoupling balance config tables from gameplay logic, checking P10/median/P90 quantiles alongside mean in seeded Monte Carlo runs, and handing off simulator execution to headless-game-balance.",
+      "assertions": [
+        "Flags mean-median divergence and recommends quantile reporting (P10/median/P90).",
+        "Separates balance data tables from business/UI logic and mentions CI boundary assertions."
+      ]
+    },
+    {
+      "id": "sibling-routing-mechflow-and-headless",
+      "prompt": "Build a deterministic Python JSONL summary pipeline for our roguelite simulator and also check a YAML economy graph for ghost edges over MCP.",
+      "expected_output": "Routes deterministic simulator/JSONL summarization to headless-game-balance and YAML/MCP systems graph analysis to mechflow.",
+      "assertions": [
+        "Routes paired-seed simulator work to headless-game-balance.",
+        "Routes YAML/MCP static analysis and ghost edges to mechflow."
+      ]
+    },
+    {
+      "id": "dual-license-provenance",
+      "prompt": "What license applies if we redistribute material derived from NVlabs/Skill2Env SkillHub/skills/game-balance-check?",
+      "expected_output": "Reports MIT AND Apache-2.0: MIT from AlterLab-IEU/AlterLab_GameForge preserved in SkillHub/licenses/, plus Apache-2.0 and THIRD_PARTY_NOTICES.md from NVlabs/Skill2Env, pinned at 8cef4aeeb1e859a9ea9b8963e13af981672724fe.",
+      "assertions": [
+        "Identifies both AlterLab_GameForge MIT origin and NVlabs/Skill2Env Apache-2.0 host license.",
+        "Directs verification via offline scripts/preflight.py --repo against pinned SHA-256 digests."
+      ]
+    }
+  ]
+}

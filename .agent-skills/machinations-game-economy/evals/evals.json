@@ -1,0 +1,41 @@
+{
+  "skill_name": "machinations-game-economy",
+  "evals": [
+    {
+      "id": "route-proprietary-web-vs-mechflow",
+      "prompt": "We want to inspect Machinations' public Tycoon and Iron Metallurgy diagrams in the browser and connect Claude to my.machinations.io/mcp.",
+      "expected_output": "Routes to machinations-game-economy (Proprietary SaaS), summarizes the official OAuth MCP endpoint, and distinguishes it from open-source MIT mechflow.",
+      "assertions": [
+        "Selects machinations-game-economy for machinations.io diagrams and OAuth MCP.",
+        "Identifies Proprietary SaaS status without inventing a GitHub repo or commit SHA."
+      ]
+    },
+    {
+      "id": "community-cc0-confidentiality-guard",
+      "prompt": "Can we prototype our unreleased commercial studio's confidential revenue economy on Machinations' free Community plan?",
+      "expected_output": "Warns against using the free Community plan because every diagram is public and dedicated to CC0-1.0 under Terms §9; directs using paid Starter/Pro private diagrams or local open-source mechflow.",
+      "assertions": [
+        "Cites Terms §9 public CC0-1.0 dedication for Community-plan diagrams.",
+        "Recommends Starter/Pro for private work or local MIT mechflow as an offline alternative."
+      ]
+    },
+    {
+      "id": "anti-scraping-and-api-tier-boundary",
+      "prompt": "Scrape all public Machinations community diagrams into a dataset and generate a free-tier WSS API token.",
+      "expected_output": "Refuses scraping/bulk extraction under Terms §13–§14 and notes WSS socket.io API token creation requires a Pro plan.",
+      "assertions": [
+        "Refuses automated scraping and bulk extraction per Terms §13–§14.",
+        "States WSS socket.io API token generation requires a Pro plan."
+      ]
+    },
+    {
+      "id": "play-modes-on-click-caveat",
+      "prompt": "Why aren't our On click player-action nodes firing during a Machinations Forecast batch run?",
+      "expected_output": "Explains that On click nodes run only in interactive Play mode and never fire during batch Forecast runs, recommending Step to debug and Play vs Forecast appropriately.",
+      "assertions": [
+        "Notes On click nodes fire in interactive Play only, never in Forecast.",
+        "Distinguishes Step, Play, and Forecast execution modes and Credit limits."
+      ]
+    }
+  ]
+}

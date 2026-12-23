@@ -369,7 +369,7 @@ Consulta la [guía de instalación](setup-all-skills-prompt.md#jev-control-plane
 
 ## 📚 Lista de Habilidades
 
-> Generado desde `.agent-skills/skills.json` · 618 habilidades · despliega una categoría para ver sus habilidades.
+> Generado desde `.agent-skills/skills.json` · 624 habilidades · despliega una categoría para ver sus habilidades.
 
 ### 🌐 Web (95)
 
@@ -528,9 +528,9 @@ Subcategorías: `deployment` (3), `environment` (2), `observability` (4), `secur
 
 </details>
 
-### 🎮 Juego (72)
+### 🎮 Juego (78)
 
-Subcategorías: `client` (13), `web` (7), `server` (1), `design-ui` (8), `audio` (1), `animation` (5), `motion-vfx` (5), `sprite-image` (4), `art-resources` (6), `storytelling` (0), `tooling` (15), `qa-performance` (5), `release` (2)
+Subcategorías: `client` (13), `web` (7), `server` (1), `design-ui` (11), `audio` (1), `animation` (5), `motion-vfx` (5), `sprite-image` (4), `art-resources` (6), `storytelling` (0), `tooling` (17), `qa-performance` (6), `release` (2)
 
 <details>
 <summary>Ver habilidades</summary>
@@ -609,6 +609,12 @@ Subcategorías: `client` (13), `web` (7), `server` (1), `design-ui` (8), `audio`
 | `dsh-game-studio` |
 | `experience-engine` |
 | `build-world` |
+| `game-balance-check` |
+| `game-economy-designer` |
+| `headless-game-balance` |
+| `mechflow` |
+| `geevo-game-economies` |
+| `machinations-game-economy` |
 
 </details>
 

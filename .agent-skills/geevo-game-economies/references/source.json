@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "skill": "geevo-game-economies",
+  "repository": "FlorianRupp/GEEvo-game-economies",
+  "branch": "master",
+  "commit": "89485fdfde4dbdffba5d228f6cc352bac7056cde",
+  "commit_date": "2024-10-22T17:51:47Z",
+  "pinned_at": "2026-12-24",
+  "license": "MIT",
+  "license_notes": {
+    "repository": "MIT License verified in LICENSE (Copyright (c) 2024 Florian). Companion code for Rupp & Eckert, IEEE CEC 2024 (arXiv:2404.18574)."
+  },
+  "security_audit": {
+    "status": "clean_with_research_code_caveats",
+    "notes": [
+      "Low-star repository (6 stars, default branch master): all 13 files including every Python file and demo.ipynb cell inspected on 2026-12-24.",
+      "Zero LeaderboardCoup IOCs, hidden Unicode controls, native binaries, network calls, or shell installers.",
+      "Graph.load()/Graph2.load() in geevo/graph.py call pickle.load() — never load untrusted .pkl files.",
+      "No pyproject.toml or requirements.txt upstream; install numpy, networkx, and matplotlib manually in an isolated virtualenv.",
+      "Research limitations: positive feedback loops (dynamic pool-dependent edge weights) unsupported; recursive spammer triggering; np.random.randint(1) bug in geevo/evolution/balancer.py always evaluates to 0; seed random and numpy explicitly."
+    ]
+  },
+  "files": [
+    {
+      "path": "LICENSE",
+      "size": 1064,
+      "sha256": "5ee541d1a9d00300e8670ec0c14962109a6a9ebc9b2346344f92f05295f293f7",
+      "url": "https://github.com/FlorianRupp/GEEvo-game-economies/blob/89485fdfde4dbdffba5d228f6cc352bac7056cde/LICENSE"
+    },
+    {
+      "path": "README.md",
+      "size": 2658,
+      "sha256": "e52b14aa087afe30abea587b7b75ec82fcbc7c6c100ff50a2296b3f8942bd339",
+      "url": "https://github.com/FlorianRupp/GEEvo-game-economies/blob/89485fdfde4dbdffba5d228f6cc352bac7056cde/README.md"
+    },
+    {
+      "path": "geevo/graph.py",
+      "size": 7750,
+      "sha256": "9be10c4d18f20a5a5c5b64ebf3244e41254bdd8c6c19e798dcf65d540b4fd07d",
+      "url": "https://github.com/FlorianRupp/GEEvo-game-economies/blob/89485fdfde4dbdffba5d228f6cc352bac7056cde/geevo/graph.py"
+    },
+    {
+      "path": "geevo/nodes.py",
+      "size": 7407,
+      "sha256": "3379f50df0589c9581b096bec9e9d1721f5bc491d61c852b22c5afd9ea966ddf",
+      "url": "https://github.com/FlorianRupp/GEEvo-game-economies/blob/89485fdfde4dbdffba5d228f6cc352bac7056cde/geevo/nodes.py"
+    },
+    {
+      "path": "geevo/simulation.py",
+      "size": 2405,
+      "sha256": "a128eb6df33002836b943262cf674f0081325922f43d4e0b9d7c62bbfde3fd99",
+      "url": "https://github.com/FlorianRupp/GEEvo-game-economies/blob/89485fdfde4dbdffba5d228f6cc352bac7056cde/geevo/simulation.py"
+    },
+    {
+      "path": "geevo/evolution/generator.py",
+      "size": 4071,
+      "sha256": "5c9d698a8c56e8fc1fe222b41f6fa1dd4f7f872b20444f45f077f33ad1a4c8d3",
+      "url": "https://github.com/FlorianRupp/GEEvo-game-economies/blob/89485fdfde4dbdffba5d228f6cc352bac7056cde/geevo/evolution/generator.py"
+    },
+    {
+      "path": "geevo/evolution/balancer.py",
+      "size": 14244,
+      "sha256": "3e98bce084bf967fa24402ea6b8aa5e9e6d5b7472078ef72986b3823015cdcaa",
+      "url": "https://github.com/FlorianRupp/GEEvo-game-economies/blob/89485fdfde4dbdffba5d228f6cc352bac7056cde/geevo/evolution/balancer.py"
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

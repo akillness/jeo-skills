@@ -1,0 +1,18 @@
+N:game-economy-designer
+D:Operate the NVlabs/Skill2Env SkillHub game-economy-designer workflow (MIT AlterLab_GameForge origin in Apache-2.0 Skill2Env) for currency architecture, faucet/sink ledgers, dual-currency boundaries, F2P monetization, bat
+G:game-economy-designer game design-ui game-economy currency-design monetization f2p inflation sink-source skill2env
+U[5]:
+  Designing single-, dual-, or multi-currency architectures where each currency serves a distinct progression ax
+  Building faucet/sink ledgers, archetype wealth projections (casual, average, hardcore), and inflation / Gini i
+  Defining server-configurable tuning valves (drop rates, shop prices, exchange ratios, event caps) decoupled fr
+  Auditing F2P monetization, battle passes, loot boxes, or bundles for dark patterns, whale concentration, and m
+  Sibling Routing
+S[6]{n,action}:
+  1,Run offline preflight first
+  2,Define currency roles and target economic experience
+  3,Assign every currency a single explicit purpose (soft operational; crafting material; progression gate; or har
+  4,Anchor earn rates; sink prices; and exchange ratios to target player experience windows (sessions to first mea
+  5,Separate economy tables and tuning valves from code
+  6,Store all faucet rates; sink prices; loot weights; pity counters; and exchange rates in versioned data tables 
+R[1]:
+  Pinned upstream commit 8cef4aeeb1e859a9ea9b8963e13af981672724fe

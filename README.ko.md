@@ -371,7 +371,7 @@ node ~/.agents/jev/jev-harness.mjs \
 
 ## 📚 스킬 목록
 
-> `.agent-skills/skills.json`에서 생성 · 618개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
+> `.agent-skills/skills.json`에서 생성 · 624개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
 
 ### 🌐 웹 (95개)
 
@@ -530,9 +530,9 @@ node ~/.agents/jev/jev-harness.mjs \
 
 </details>
 
-### 🎮 게임 (72개)
+### 🎮 게임 (78개)
 
-하위 분류: `client` (13), `web` (7), `server` (1), `design-ui` (8), `audio` (1), `animation` (5), `motion-vfx` (5), `sprite-image` (4), `art-resources` (6), `storytelling` (0), `tooling` (15), `qa-performance` (5), `release` (2)
+하위 분류: `client` (13), `web` (7), `server` (1), `design-ui` (11), `audio` (1), `animation` (5), `motion-vfx` (5), `sprite-image` (4), `art-resources` (6), `storytelling` (0), `tooling` (17), `qa-performance` (6), `release` (2)
 
 <details>
 <summary>스킬 보기</summary>
@@ -611,6 +611,12 @@ node ~/.agents/jev/jev-harness.mjs \
 | `dsh-game-studio` |
 | `experience-engine` |
 | `build-world` |
+| `game-balance-check` |
+| `game-economy-designer` |
+| `headless-game-balance` |
+| `mechflow` |
+| `geevo-game-economies` |
+| `machinations-game-economy` |
 
 </details>
 
@@ -1150,6 +1156,12 @@ PYTHONDONTWRITEBYTECODE=1 python3 scripts/changelog.py check
 
 <!-- WHATS-NEW:START -->
 
+## 🆕 v2026-12-24 업데이트
+
+| 변경 사항 | 상세 내용 |
+|--------|---------|
+| **게임 밸런스·경제 오퍼레이터 6종 (`game-balance-economy`, 총 624개 스킬)** | 게임 밸런스·경제 6개 대상 보안·라이선스·충돌 감사(IOC/숨김 Unicode/바이너리/미고정 인스톨러 0건; 저스타 저장소 `headless-game-balance`·`mechflow`·`GEEvo-game-economies` 전수 파일 점검)를 완료하고, 목표 경험 기반 수식 역산·설정 테이블 분리·시드 고정 몬테카를로 분위수·파라미터 스윕·CI/CD 경계 테스트 워크플로를 반영한 오퍼레이터 스킬 6종을 추가해 카탈로그를 618→624개로 확장했습니다: [`game-balance-check`](.agent-skills/game-balance-check/SKILL.md)·[`game-economy-designer`](.agent-skills/game-economy-designer/SKILL.md)(`NVlabs/Skill2Env` @ `8cef4ae`, `MIT AND Apache-2.0` — `AlterLab_GameForge` MIT 원본 + Skill2Env Apache-2.0), [`headless-game-balance`](.agent-skills/headless-game-balance/SKILL.md)(`nitzangames/headless-game-balance` @ `0b0a759`, `MIT`, 5개 파일 전수), [`mechflow`](.agent-skills/mechflow/SKILL.md)(`Yalton/mechflow` @ `feea59b`, `MIT`, 276개 파일 전수·로컬 무인증 서버/AST 평가기 주의), [`geevo-game-economies`](.agent-skills/geevo-game-economies/SKILL.md)(`FlorianRupp/GEEvo-game-economies` `master` 브랜치 @ `89485fd`, `MIT`, 13개 파일 전수·`pickle.load`/`np.random.randint(1)` 주의), [`machinations-game-economy`](.agent-skills/machinations-game-economy/SKILL.md)(`machinations.io/selected-models/game-economy`, `Proprietary` SaaS·약관 시행 `2026-12-08`·무료 Community CC0-1.0 공개·공식 OAuth MCP `https://my.machinations.io/mcp`·가짜 GitHub 핀 미생성). `game-balance-economy` 번들, `game-balance-and-economy` 관계 그룹, `scripts/test_game_balance_economy_skills.py` 회귀 테스트를 포함합니다. |
+
 ## 🆕 v2026-12-23 업데이트
 
 | 변경 사항 | 상세 내용 |
@@ -1176,13 +1188,6 @@ PYTHONDONTWRITEBYTECODE=1 python3 scripts/changelog.py check
 | **`ui-ux-pro-max` 오퍼레이터 추가 + Karpathy 4원칙 레퍼런스 흡수 (총 600개 스킬)** | [`nextlevelbuilder/ui-ux-pro-max-skill`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)(`8509e35047841af7ea840330e6b583047bdbb724`, `v2.15.0`, CLI `ui-ux-pro-max-cli@2.5.0`, `MIT` 기본 오픈소스 버전·`uupm.cc` 유료 Premium 제외)에 소스 고정된 [`ui-ux-pro-max`](.agent-skills/ui-ux-pro-max/SKILL.md)(`web` / `design`)를 추가해 카탈로그를 599개(`8313de9e9` `openbot`)에서 600개로 확장하고 `web-design` 관계 그룹을 보강했습니다(`impeccable`, `design-system`, `web-design`, `3dviz-pro-max`, `bundles["ui-design-repositories"]` 유지). 8개 파일 SHA-256 해시(`references/source.json`), `<=1536B` 정규 `SKILL.toon`, `references/upstream.md`, `evals/evals.json`, 오프라인 `scripts/preflight.py`, 동기화 문서, 회귀 테스트 `scripts/test_ui_ux_pro_max_and_karpathy.py`를 포함합니다. Karpathy 4원칙은 중복 스킬 없이 원문 비복제 요약으로 `.agent-skills/ponytail/references/karpathy-4-principles.md`([`multica-ai/andrej-karpathy-skills`](https://github.com/multica-ai/andrej-karpathy-skills) @ `2c606141936f1eeef17fa3043a72095b4765b9c2`, `forrestchang/andrej-karpathy-skills` 리다이렉트, `NOASSERTION` — 루트 `LICENSE` 없음·메타데이터 `MIT`)에 흡수하고 `ponytail/SKILL.md`에 1줄 포인터와 `ponytail`/`superpowers`/`agentic-skills` 우선순위 규칙을 추가했습니다. `Understand Anything`은 `graphify`·`codekb`와 중복되어 제외했습니다. |
 | **`openbot` 엔터프라이즈 AI 코워커 워크스페이스 오퍼레이터 추가 (총 599개 스킬)** | [`CopilotKit/openbot`](https://github.com/CopilotKit/openbot)(`396ae50995f82e5919a21285ab37a74cd205fdfe`, `v1.3.1`, `MIT` 앱 템플릿·CopilotKit Intelligence 별도 라이선스)에 소스 고정된 [`openbot`](.agent-skills/openbot/SKILL.md)(`ai-agents` / `orchestration`)을 추가하고 `paperclip-agent-orchestration` 관계 그룹을 확장했습니다. 데스크톱/Docker Compose/Kubernetes Helm(`openbot-bundle`·`openbot`) 배포, AG-UI 멀티 프레임워크 하네스·MCP 연동, 기본 관리 에이전트 옵트아웃(`--set openbot.management.enabled=false`), 루프백/샌드박스 격리, 암호화 자격증명, 롤백 불가 PostgreSQL 업그레이드 백업 경계를 다루며 6개 파일 SHA-256 해시(`references/source.json`), `<=1536B` 정규 `SKILL.toon`, `references/upstream.md`, `evals/evals.json`, 오프라인 `scripts/preflight.py`, 동기화 문서, 회귀 테스트 `scripts/test_openbot_skill.py`를 포함합니다. |
 | **프로그래매틱 애니메이션·비디오 오퍼레이터 번들 (`programmatic-animation-video-operators`, 총 598개 스킬) + 레퍼런스 10종 보강** | 기존 `affectui`는 유지하고 로컬 비카탈로그 `~/.agents/skills/remotion` 충돌을 피하기 위해 `remotion-best-practices` 이름으로 소스 고정 오퍼레이터 스킬 3종을 추가했습니다: [`remotion-best-practices`](.agent-skills/remotion-best-practices/SKILL.md)(`creative-media` / `video`, [`remotion-dev/skills`](https://github.com/remotion-dev/skills) @ `5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a`, `NOASSERTION` / 이중 Remotion 라이선스), [`manim`](.agent-skills/manim/SKILL.md)(`creative-media` / `motion`, [`ManimCommunity/manim`](https://github.com/ManimCommunity/manim) @ `637c86fd63af247eee6adde55fb9280a8e2ac422`, `MIT`), [`motion-canvas`](.agent-skills/motion-canvas/SKILL.md)(`creative-media` / `motion`, [`motion-canvas/motion-canvas`](https://github.com/motion-canvas/motion-canvas) @ `7b91435c301d530351dcf5ebb91dd139c002e405`, `MIT`). `programmatic-animation-engines` 관계 그룹 신설 및 `video-production` 확장, `motion-primitives`(`motion`, `anime`, `lottie-web`, `TweenJS`, `shifty`, `ola`, `optimize-web-animations` 교차 링크)·`threejs-fundamentals`(`two.js`, `konva`, `lume`, `game-vfx` 교차 링크)·`video-production`(`gifenc`)에 MIT 라이브러리 10종 레퍼런스를 보강하고 `scripts/test_animation_skills_option_a.py`·문서·`SKILL.toon` 프로젝션을 동기화했습니다. |
-
-## 🆕 v2026-12-19 업데이트
-
-| 변경 사항 | 상세 내용 |
-|--------|---------|
-| **`rattle` 검증 언어·AnTT 증명 보조기 오퍼레이터 추가 (총 595개 스킬)** | [`anthropics/rattle`](https://github.com/anthropics/rattle)(`3237c1496bb7566637d2bacf51c67d8c984d4e56`, `Apache-2.0`, 리서치 프리뷰·보안 감사 미수행)에 소스 고정된 [`rattle`](.agent-skills/rattle/SKILL.md)(`engineering` / `code-quality`)을 추가하고 `formal-verification-and-proofs` 관계 그룹(`100x-engineer`, `rattle`)을 신설했습니다. 의존 타입 Rust 유사 시스템 언어(`rattle/`), 데카르트 큐비컬 타입 이론 증명 보조기(`antt/`), 형식 x86-64/Linux 모델(`x86-model/`) 운영 워크플로를 다루며, 업스트림 `skills/rattle/SKILL.md`·`skills/antt/SKILL.md` 포함 9개 파일 SHA-256 해시(`references/source.json`), `<=1536B` 정규 `SKILL.toon`, `references/upstream.md`, `evals/evals.json`, 오프라인 `scripts/preflight.py`, 동기화 문서, 회귀 테스트 `scripts/test_rattle_skill.py`를 포함합니다. |
-| **보이스 에이전트·Cloudflare 빌더·Rustyard 오퍼레이터 번들 (`voice-agents-builder-and-rustyard-operators`, 총 594개 스킬)** | 무코드/18+ 성인 제휴 유인 위장 저장소 5종(`stefaniaeth2/uncensored-ai-photo-video-generator`, `arkanapatrick/AI-Waifu-Generator`, `erlansandi76/AI-Futa-Manhwa-Generator`, `anbianpatrick/AI-Manga-Girl-Generator`, `julianpatrick73/Anime-AI-Image-Video-Generator`)을 보안·정책 기준으로 제외하고 검증된 소스 고정 오퍼레이터 스킬 5종을 추가했습니다: [`anydive`](.agent-skills/anydive/SKILL.md)(`jd-opensource/AnyDive`, Apache-2.0 — macOS/Windows/AndroidWorld CUA와 LIBERO/RoboDojo/ROSWorld RUA를 통합한 실시간 인터럽트 가능 음성 에이전트), [`a7s-builder`](.agent-skills/a7s-builder/SKILL.md)(`A7s-AI/a7s-builder`, MIT — `cf` CLI 기반 Cloudflare Workers/D1/R2/Containers 풀스택 AI SaaS 스타터·3개 결제 게이트웨이·Admin/외부 MCP·A7s Analytics), [`lowb`](.agent-skills/lowb/SKILL.md)(`xuliang2024/lowb`, `Lowb.cc Source Available License 1.0` / `NOASSERTION` — 비상업·개인/내부 연구 전용 AI 구독 시세·170+ API 중계소 30일 하트비트 비교 포털 및 구매 CLI), [`stardive`](.agent-skills/stardive/SKILL.md)(`DanielOu1208/stardive`, Apache-2.0 — iOS 27+ 온디바이스 Swift 음성 에이전트·Dynamic Island·3초 위험 액션 카운트다운·`iCTRL` 러너), [`rustyard`](.agent-skills/rustyard/SKILL.md)(`rustyardorg/rustyard`, MIT — 체크섬 검증 오픈소스 Rust 앱 스토어/패키지 매니저·로컬 stdio 및 원격 읽기 전용 MCP·오픈 REST API). 각 스킬은 `<=1536B` 정규 `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, 오프라인 `scripts/preflight.py`, 갱신된 관계 그룹(`computer-use-agents` 확장 및 `ai-api-pricing-and-discovery`·`rust-developer-ecosystem` 신규), 동기화 문서, 회귀 테스트 `scripts/test_voice_agents_builder_and_rustyard_operators.py`를 포함합니다. |
 
 > 📜 이전 기록: [`changelog/ko/`](changelog/ko/) (월별 파일, 최신순).
 

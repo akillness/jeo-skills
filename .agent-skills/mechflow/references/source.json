@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "skill": "mechflow",
+  "repository": "Yalton/mechflow",
+  "branch": "main",
+  "commit": "feea59b423ce6e79fef9b6643970eab4f6e2005b",
+  "commit_date": "2026-12-14T03:31:44Z",
+  "pinned_at": "2026-12-24",
+  "license": "MIT",
+  "license_notes": {
+    "repository": "MIT License verified in LICENSE (Copyright (c) 2026 Dalton Bailey). Independent open-source implementation inspired by Machinations / Micro-Machinations (Joris Dormans)."
+  },
+  "security_audit": {
+    "status": "clean_with_local_server_caveats",
+    "notes": [
+      "Low-star repository (13 stars): all 276 non-directory files scanned on 2026-12-24.",
+      "Zero LeaderboardCoup IOCs, hidden Unicode controls, native binaries, eval/Function calls, or unpinned remote installers.",
+      "mechflow-serve has no authentication; defaults to 127.0.0.1:3000, while Dockerfile passes --host 0.0.0.0 for container forwarding — map published host ports to 127.0.0.1 only.",
+      "mechflow-mcp resolves paths lexically with path.resolve containment (resolveWithin); keep --models free of untrusted symlinks.",
+      "Formula engine (packages/core/src/formula/evaluate.ts) is a pure AST evaluator with explicit rng() callback and no eval/Function."
+    ]
+  },
+  "files": [
+    {
+      "path": "LICENSE",
+      "size": 1070,
+      "sha256": "63ea77119f1cc3252a27dc0d72bef0f297fb4a4796b0b19100c453f245126848",
+      "url": "https://github.com/Yalton/mechflow/blob/feea59b423ce6e79fef9b6643970eab4f6e2005b/LICENSE"
+    },
+    {
+      "path": "README.md",
+      "size": 6100,
+      "sha256": "91557a9f1f284e061e5d1d2222fa276ae312953cefd54c33d5925a357301e151",
+      "url": "https://github.com/Yalton/mechflow/blob/feea59b423ce6e79fef9b6643970eab4f6e2005b/README.md"
+    },
+    {
+      "path": "package.json",
+      "size": 1056,
+      "sha256": "f9fee36b49374f1e7ded4dc69b5129b6ddd7d85de955fac6fab97a2116b6cfbe",
+      "url": "https://github.com/Yalton/mechflow/blob/feea59b423ce6e79fef9b6643970eab4f6e2005b/package.json"
+    },
+    {
+      "path": "docs/mcp.md",
+      "size": 13411,
+      "sha256": "128d634d3bf5cc272b9810fb4a368a2049afb15f90b46927c463197f12b62a88",
+      "url": "https://github.com/Yalton/mechflow/blob/feea59b423ce6e79fef9b6643970eab4f6e2005b/docs/mcp.md"
+    },
+    {
+      "path": "docs/simulation-semantics.md",
+      "size": 32002,
+      "sha256": "afaf0ecd29481fe421f320546768acba9d5da4e956010ee5e6838c660492cf75",
+      "url": "https://github.com/Yalton/mechflow/blob/feea59b423ce6e79fef9b6643970eab4f6e2005b/docs/simulation-semantics.md"
+    },
+    {
+      "path": "docs/search-design.md",
+      "size": 23254,
+      "sha256": "e5930dbcae120b5eb295c953f438f182a527ee21ab79429bfc20c75d470a4183",
+      "url": "https://github.com/Yalton/mechflow/blob/feea59b423ce6e79fef9b6643970eab4f6e2005b/docs/search-design.md"
+    },
+    {
+      "path": "packages/mcp/src/bin.ts",
+      "size": 1511,
+      "sha256": "dff84c8e0419368c1ff56c8377595e211d18f71786f793d662f300cf5545194f",
+      "url": "https://github.com/Yalton/mechflow/blob/feea59b423ce6e79fef9b6643970eab4f6e2005b/packages/mcp/src/bin.ts"
+    },
+    {
+      "path": "packages/server/src/bin.ts",
+      "size": 1874,
+      "sha256": "763ca72242843eac8c244f47b0f459628b27eb8c039d46540086a3e0ad2628a8",
+      "url": "https://github.com/Yalton/mechflow/blob/feea59b423ce6e79fef9b6643970eab4f6e2005b/packages/server/src/bin.ts"
+    }
+  ],
+  "tools": [
+    {
+      "name": "node"
+    },
+    {
+      "name": "pnpm"
+    },
+    {
+      "name": "docker"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

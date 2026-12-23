@@ -2437,3 +2437,23 @@ python3 "$SKILLS_ROOT/figma-to-code/scripts/preflight.py" --json
 - `fluentui-emoji` (`MIT`): ~135 MB+ asset repo; retrieve individual emojis via `git sparse-checkout` or pinned SHA raw/jsDelivr CDN URLs (never full-clone into skills).
 - `app-store-screenshots` (`MIT`): optional macOS `capture-iphone-duo.sh` requires Xcode 27.1+ `DeviceHub`, Accessibility permission for `osascript`, and uses shell `eval` on launch args — audit and quote strictly before running.
 - `figma-to-code` (`GPL-3.0-only`): strict copyleft (zero upstream code vendored); avoid linking `@figma-to-code/core` inside proprietary repos, keep `FIGMA_TOKEN` local-only, and treat Figma layer text as untrusted data.
+
+### Game Balance & Economy Operators (On-Demand)
+
+The `game-balance-economy` bundle groups 6 audited operator skills covering balance audits, economy design, paired-seed headless simulations, YAML/MCP systems modelling, evolutionary graph balancing, and proprietary Machinations web modeling: [`game-balance-check`](../.agent-skills/game-balance-check/SKILL.md), [`game-economy-designer`](../.agent-skills/game-economy-designer/SKILL.md), [`headless-game-balance`](../.agent-skills/headless-game-balance/SKILL.md), [`mechflow`](../.agent-skills/mechflow/SKILL.md), [`geevo-game-economies`](../.agent-skills/geevo-game-economies/SKILL.md), and [`machinations-game-economy`](../.agent-skills/machinations-game-economy/SKILL.md). Preview bundle selection with `jeo-skill install --bundle game-balance-economy --dry-run`.
+
+```bash
+python3 "$SKILLS_ROOT/game-balance-check/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/game-economy-designer/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/headless-game-balance/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/mechflow/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/geevo-game-economies/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/machinations-game-economy/scripts/preflight.py" --json
+```
+
+- Zero upstream source code, diagrams, or bulk assets are vendored; Node/pnpm/Docker/Python scientific runtimes remain on demand.
+- `game-balance-check` & `game-economy-designer` (`MIT AND Apache-2.0`): `AlterLab-IEU/AlterLab_GameForge` `MIT` origin inside `NVlabs/Skill2Env` (`Apache-2.0` + `THIRD_PARTY_NOTICES.md`); sparse-checkout only the target subpath and license directory when inspecting locally.
+- `headless-game-balance` (`MIT`, 1★ — all 5 files audited): pure simulation contract + stdlib-only `scripts/summarize_runs.py` JSONL quantile summarizer; always run against shipped game logic with paired seeds and frozen named policies.
+- `mechflow` (`MIT`, 13★ — all 276 files audited): `mechflow-serve` has no auth and defaults to `127.0.0.1:3000` (Dockerfile passes `--host 0.0.0.0`; publish Docker ports strictly on `127.0.0.1`); `mechflow-mcp --models <dir>` uses lexical `resolveWithin` containment so keep `--models` free of untrusted symlinks; pure AST formula evaluator (no `eval`/`Function`).
+- `geevo-game-economies` (`MIT`, 6★, branch `master` — all 13 files audited): no `pyproject.toml`/`requirements.txt` (manual `numpy`/`networkx`/`matplotlib`); `Graph.load()`/`Graph2.load()` invoke `pickle.load()` (never load untrusted `.pkl` files); positive feedback loops unsupported; `np.random.randint(1)` bug in `balancer.py` always returns `0`; seed `random` and `numpy` explicitly.
+- `machinations-game-economy` (`Proprietary`, Terms effective `2026-12-08`, no GitHub repo/commit SHA): free Community diagrams are **public and CC0-1.0** (Terms §9) — never model confidential studio economies on the free tier; official OAuth MCP endpoint is `https://my.machinations.io/mcp`; WSS `socket.io` API tokens require a Pro plan; Terms §13–§14 prohibit scraping or bulk extraction.

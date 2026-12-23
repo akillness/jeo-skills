@@ -1,0 +1,41 @@
+{
+  "skill_name": "mechflow",
+  "evals": [
+    {
+      "id": "route-mechflow-vs-machinations",
+      "prompt": "We want an open-source, self-hosted, YAML-based game economy graph tool with a local stdio MCP server so our agent can detect ghost edges and infinite loops in git.",
+      "expected_output": "Routes to mechflow (MIT, local YAML + stdio MCP) rather than proprietary machinations-game-economy SaaS.",
+      "assertions": [
+        "Selects mechflow for local MIT YAML modeling and stdio MCP tools.",
+        "Distinguishes mechflow from proprietary machinations.io SaaS (machinations-game-economy)."
+      ]
+    },
+    {
+      "id": "stress-test-search-tools",
+      "prompt": "Which mechflow MCP tools catch edge-parameter blowups, dominant combos, obsolete subsystems, and greedy exploits?",
+      "expected_output": "Maps boundary blowups to sweep_boundaries, synergies to find_dominant_combinations, obsolete subsystems to compare_systems, greedy exploit search to optimize_player, and viable strategy breadth to possibility_space.",
+      "assertions": [
+        "Names sweep_boundaries, find_dominant_combinations, compare_systems, optimize_player, and possibility_space.",
+        "Specifies passing explicit integer seeds to simulate for reproducible CI runs."
+      ]
+    },
+    {
+      "id": "server-and-mcp-security-boundaries",
+      "prompt": "Can we deploy mechflow-serve directly on a public 0.0.0.0 interface for external playtesters?",
+      "expected_output": "Warns that mechflow-serve has no authentication, defaults to 127.0.0.1:3000, and should keep Docker host ports mapped to 127.0.0.1 only while keeping --models free of untrusted symlinks.",
+      "assertions": [
+        "Flags missing authentication on mechflow-serve and Dockerfile 0.0.0.0 bind caveat.",
+        "Mentions lexical resolveWithin path containment and avoiding untrusted symlinks under --models."
+      ]
+    },
+    {
+      "id": "pin-and-formula-evaluator-check",
+      "prompt": "Verify whether Yalton/mechflow evaluates YAML formulas using JavaScript eval and confirm the pinned commit.",
+      "expected_output": "Confirms formulas run through the pure AST evaluator in packages/core/src/formula/evaluate.ts (no eval/Function), cites MIT license and commit feea59b423ce6e79fef9b6643970eab4f6e2005b, and references offline preflight.py.",
+      "assertions": [
+        "States no eval/Function is used in formula evaluation.",
+        "Cites MIT license and pinned commit feea59b423ce6e79fef9b6643970eab4f6e2005b."
+      ]
+    }
+  ]
+}

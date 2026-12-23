@@ -1,0 +1,18 @@
+N:mechflow
+D:Operate Yalton/mechflow (MIT, v0.1.0, Node >=22 + pnpm 9), an open-source Machinations-inspired systems modelling tool, local web editor, and stdio MCP server for YAML game economies and interacting mechanic maps. Use wh
+G:mechflow game tooling game-economy mcp yaml ghost-edges static-analysis simulation
+U[5]:
+  Representing a game economy (pools, sources, drains, converters, gates, registers) and interacting mechanic ma
+  Running static analysis over a model to surface feedback loops, bottlenecks, multipliers, infinite loops, subs
+  Executing seeded simulations (up to 100,000 steps) and Monte Carlo checks for inflation, starvation, snowballi
+  Running automated balance CI/CD stress tests: sweep_boundaries, find_dominant_combinations, compare_systems, o
+  Sibling Routing
+S[6]{n,action}:
+  1,Run offline preflight first
+  2,Build locally from a pinned checkout (Node >=22; pnpm 9)
+  3,Respect local server; Docker; and MCP security boundaries
+  4,mechflow-serve has no authentication and defaults to 127.0.0.1:3000. The upstream Dockerfile passes --host 0.0
+  5,mechflow-mcp --models <dir> enforces lexical path.resolve containment (resolveWithin) on every tool path; keep
+  6,Formula expressions use a pure AST evaluator (packages/core/src/formula/evaluate.ts; no eval or Function) with
+R[1]:
+  Pinned upstream commit feea59b423ce6e79fef9b6643970eab4f6e2005b

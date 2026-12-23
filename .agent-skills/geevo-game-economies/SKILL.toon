@@ -1,0 +1,18 @@
+N:geevo-game-economies
+D:Operate FlorianRupp/GEEvo-game-economies (MIT, default branch master, IEEE CEC 2024 companion code, arXiv:2404.18574) for evolutionary generation and simulation-driven edge-weight balancing of graph-based game economies 
+G:geevo-game-economies game tooling geevo game-economy evolutionary-algorithm graph-balancing python research
+U[5]:
+  Running research experiments that procedurally generate valid directed game-economy graphs via EvolutionaryGra
+  Searching edge weights and RandomGate probabilities via Balancer / BalancerV2 so a target Pool reaches a speci
+  Comparing simulation-driven evolutionary balancing against manual parameter sweeps or spreadsheet formulas whe
+  Sibling Routing
+  Active YAML/MCP economy & mechanic modelling, static ghost-edge checks, and exploit search: mechflow
+S[6]{n,action}:
+  1,Run offline preflight first
+  2,Checkout the pinned master commit and install dependencies manually
+  3,Respect verified security and code-quality caveats before running
+  4,pickle.load() hazard: Graph.load() and Graph2.load() in geevo/graph.py deserialize files with Python pickle.lo
+  5,No positive feedback loops: Dynamic edge weights driven by current pool levels are unsupported upstream (cycle
+  6,Spammer triggering model: Nodes trigger recursively whenever enough resources exist; treat outputs as aggressi
+R[1]:
+  Pinned upstream commit 89485fdfde4dbdffba5d228f6cc352bac7056cde

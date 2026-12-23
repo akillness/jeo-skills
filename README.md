@@ -366,7 +366,7 @@ node ~/.agents/jev/jev-harness.mjs --profile "${JEV_PROFILE:?Select the current 
 
 ## 📚 Skills List
 
-> Generated from `.agent-skills/skills.json` · 618 skills · expand a category to see its skills.
+> Generated from `.agent-skills/skills.json` · 624 skills · expand a category to see its skills.
 
 ### 🌐 Web (95)
 
@@ -525,9 +525,9 @@ Subcategories: `deployment` (3), `environment` (2), `observability` (4), `securi
 
 </details>
 
-### 🎮 Game (72)
+### 🎮 Game (78)
 
-Subcategories: `client` (13), `web` (7), `server` (1), `design-ui` (8), `audio` (1), `animation` (5), `motion-vfx` (5), `sprite-image` (4), `art-resources` (6), `storytelling` (0), `tooling` (15), `qa-performance` (5), `release` (2)
+Subcategories: `client` (13), `web` (7), `server` (1), `design-ui` (11), `audio` (1), `animation` (5), `motion-vfx` (5), `sprite-image` (4), `art-resources` (6), `storytelling` (0), `tooling` (17), `qa-performance` (6), `release` (2)
 
 <details>
 <summary>Show Game skills</summary>
@@ -606,6 +606,12 @@ Subcategories: `client` (13), `web` (7), `server` (1), `design-ui` (8), `audio` 
 | `dsh-game-studio` |
 | `experience-engine` |
 | `build-world` |
+| `game-balance-check` |
+| `game-economy-designer` |
+| `headless-game-balance` |
+| `mechflow` |
+| `geevo-game-economies` |
+| `machinations-game-economy` |
 
 </details>
 
@@ -1142,6 +1148,12 @@ The manifest `.agent-skills/skills.json` is authoritative. Edit metadata there, 
 
 <!-- WHATS-NEW:START -->
 
+## 🆕 What's New in v2026-12-24
+
+| Change | Details |
+|--------|---------|
+| **Game balance & economy operators (`game-balance-economy`, `624 skills total`)** | Audited all 6 game balance and economy targets (`0` IOCs/Unicode tag/BiDi/binaries/unpinned installers; full file scans on low-star repos `headless-game-balance`, `mechflow`, and `GEEvo-game-economies`) and added 6 operator skills (`618 -> 624`), weaving target-experience formula reverse-engineering, decoupled config tables, seeded Monte Carlo quantiles, parameter sweeps, and CI/CD boundary checks in original English prose: [`game-balance-check`](.agent-skills/game-balance-check/SKILL.md) and [`game-economy-designer`](.agent-skills/game-economy-designer/SKILL.md) (`NVlabs/Skill2Env` @ `8cef4ae`, `MIT AND Apache-2.0` — `AlterLab-IEU/AlterLab_GameForge` MIT origin + Skill2Env Apache-2.0), [`headless-game-balance`](.agent-skills/headless-game-balance/SKILL.md) (`nitzangames/headless-game-balance` @ `0b0a759`, `MIT`, all 5 files audited), [`mechflow`](.agent-skills/mechflow/SKILL.md) (`Yalton/mechflow` @ `feea59b`, `MIT`, all 276 files audited; loopback no-auth server & AST evaluator), [`geevo-game-economies`](.agent-skills/geevo-game-economies/SKILL.md) (`FlorianRupp/GEEvo-game-economies` branch `master` @ `89485fd`, `MIT`, all 13 files audited; `pickle.load` and `np.random.randint(1)` caveats), and [`machinations-game-economy`](.agent-skills/machinations-game-economy/SKILL.md) (`machinations.io/selected-models/game-economy`, `Proprietary` SaaS Terms effective `2026-12-08`, free Community CC0-1.0, official OAuth MCP `https://my.machinations.io/mcp`, zero fake GitHub pins). Adds `game-balance-economy` bundle, `game-balance-and-economy` relationship group, and `scripts/test_game_balance_economy_skills.py`. |
+
 ## 🆕 What's New in v2026-12-23
 
 | Change | Details |
@@ -1168,13 +1180,6 @@ The manifest `.agent-skills/skills.json` is authoritative. Edit metadata there, 
 | **`ui-ux-pro-max` operator + Karpathy 4 principles reference (`600 skills total`)** | Adds source-pinned [`ui-ux-pro-max`](.agent-skills/ui-ux-pro-max/SKILL.md) (`web` / `design`, [`nextlevelbuilder/ui-ux-pro-max-skill`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) @ `8509e35047841af7ea840330e6b583047bdbb724`, `v2.15.0`, CLI `ui-ux-pro-max-cli@2.5.0`, `MIT` Basic tier; paid Premium at `uupm.cc` excluded), moving the catalog from 599 (`openbot` at `8313de9e9`) to 600 skills and extending `web-design` relationships while keeping `impeccable`, `design-system`, `web-design`, `3dviz-pro-max`, and `bundles["ui-design-repositories"]` untouched; includes 8 SHA-256 digests in `references/source.json`, `<=1536B` `SKILL.toon`, `references/upstream.md`, `evals/evals.json`, offline `scripts/preflight.py`, synchronized docs, and `scripts/test_ui_ux_pro_max_and_karpathy.py`. Absorbs Karpathy's four principles in original non-verbatim prose into `.agent-skills/ponytail/references/karpathy-4-principles.md` ([`multica-ai/andrej-karpathy-skills`](https://github.com/multica-ai/andrej-karpathy-skills) @ `2c606141936f1eeef17fa3043a72095b4765b9c2`, redirected from `forrestchang/andrej-karpathy-skills`, `NOASSERTION` — no root `LICENSE` file; `plugin.json`/`SKILL.md` declares `MIT`) with precedence rules vs `ponytail`/`superpowers`/`agentic-skills` and a 1-line pointer in `ponytail/SKILL.md`. Skips `Understand Anything` (covered by `graphify` and `codekb`). |
 | **`openbot` enterprise AI coworker workspace operator (`599 skills total`)** | Adds source-pinned [`openbot`](.agent-skills/openbot/SKILL.md) (`ai-agents` / `orchestration`, [`CopilotKit/openbot`](https://github.com/CopilotKit/openbot) @ `396ae50995f82e5919a21285ab37a74cd205fdfe`, `v1.3.1`, `MIT` app template; CopilotKit Intelligence separately licensed) and extends `paperclip-agent-orchestration`, covering desktop/Docker Compose/Kubernetes Helm (`openbot-bundle` / `openbot`) deployment, AG-UI multi-framework agent harnesses, MCP tools, default management opt-out (`--set openbot.management.enabled=false`), loopback/sandbox isolation, encrypted credentials, and non-rollbackable PostgreSQL upgrades with 6 SHA-256 digests in `references/source.json`, `<=1536B` `SKILL.toon`, `references/upstream.md`, `evals/evals.json`, offline `scripts/preflight.py`, synchronized docs, and `scripts/test_openbot_skill.py`. |
 | **Programmatic animation & video operators (`programmatic-animation-video-operators`, `598 skills total`) + 10 animation/renderer references** | Adds 3 source-pinned operator skills while leaving existing `affectui` untouched and naming the Remotion skill `remotion-best-practices` to avoid colliding with local non-catalog `~/.agents/skills/remotion`: [`remotion-best-practices`](.agent-skills/remotion-best-practices/SKILL.md) (`creative-media` / `video`, [`remotion-dev/skills`](https://github.com/remotion-dev/skills) @ `5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a`, `NOASSERTION` / dual-tier Remotion License), [`manim`](.agent-skills/manim/SKILL.md) (`creative-media` / `motion`, [`ManimCommunity/manim`](https://github.com/ManimCommunity/manim) @ `637c86fd63af247eee6adde55fb9280a8e2ac422`, `MIT`), and [`motion-canvas`](.agent-skills/motion-canvas/SKILL.md) (`creative-media` / `motion`, [`motion-canvas/motion-canvas`](https://github.com/motion-canvas/motion-canvas) @ `7b91435c301d530351dcf5ebb91dd139c002e405`, `MIT`). Adds the `programmatic-animation-engines` relationship group, extends `video-production`, enriches references with 10 MIT libraries across `motion-primitives` (`motion`, `anime`, `lottie-web`, `TweenJS`, `shifty`, `ola`, cross-linked from `optimize-web-animations`), `threejs-fundamentals` (`two.js`, `konva`, `lume`, cross-linked from `game-vfx`), and `video-production` (`gifenc`), and adds `scripts/test_animation_skills_option_a.py` plus synchronized docs and `SKILL.toon` projections. |
-
-## 🆕 What's New in v2026-12-19
-
-| Change | Details |
-|--------|---------|
-| **`rattle` verified language & AnTT operator (`595 skills total`)** | Adds source-pinned [`rattle`](.agent-skills/rattle/SKILL.md) (`engineering` / `code-quality`, [`anthropics/rattle`](https://github.com/anthropics/rattle) @ `3237c1496bb7566637d2bacf51c67d8c984d4e56`, `Apache-2.0`, research preview, not security audited) and the `formal-verification-and-proofs` relationship group (`100x-engineer`, `rattle`), covering the dependently-typed Rust-like language (`rattle/`), Cartesian cubical proof assistant (`antt/`), and formal x86-64/Linux model (`x86-model/`) with 9 SHA-256 digests in `references/source.json` (including upstream `skills/rattle/SKILL.md` and `skills/antt/SKILL.md`), `<=1536B` `SKILL.toon`, `references/upstream.md`, `evals/evals.json`, offline `scripts/preflight.py`, synchronized docs, and `scripts/test_rattle_skill.py`. |
-| **Voice agents, Cloudflare builder & Rustyard operators (`voice-agents-builder-and-rustyard-operators`, `594 skills total`)** | Adds 5 source-pinned operator skills (explicitly excluding 5 coordinated zero-code / 18+ adult-affiliate lure repositories: `stefaniaeth2/uncensored-ai-photo-video-generator`, `arkanapatrick/AI-Waifu-Generator`, `erlansandi76/AI-Futa-Manhwa-Generator`, `anbianpatrick/AI-Manga-Girl-Generator`, and `julianpatrick73/Anime-AI-Image-Video-Generator`): [`anydive`](.agent-skills/anydive/SKILL.md) (`jd-opensource/AnyDive`, Apache-2.0 — unified CUA + RUA real-time interruptible voice control across macOS/Windows/AndroidWorld and LIBERO/RoboDojo/ROSWorld), [`a7s-builder`](.agent-skills/a7s-builder/SKILL.md) (`A7s-AI/a7s-builder`, MIT — agent-native Cloudflare Workers/D1/R2/Containers SaaS starter using `cf` CLI, 3 billing gateways, Admin/external MCP, and A7s Analytics), [`lowb`](.agent-skills/lowb/SKILL.md) (`xuliang2024/lowb`, `Lowb.cc Source Available License 1.0` / `NOASSERTION` — non-commercial personal/internal AI subscription price comparison & 170+ API relay heartbeat monitor + procurement CLI), [`stardive`](.agent-skills/stardive/SKILL.md) (`DanielOu1208/stardive`, Apache-2.0 — on-device iOS 27+ Swift voice agent with Dynamic Island, 3s risky-action countdown, and paired `iCTRL` runner), and [`rustyard`](.agent-skills/rustyard/SKILL.md) (`rustyardorg/rustyard`, MIT — open-source Rust app store & package manager with checksum-verified installs, local stdio & remote read-only MCP, and open REST API). Includes `<=1536B` `SKILL.toon`, `references/upstream.md`, SHA-256 `references/source.json`, `evals/evals.json`, offline `scripts/preflight.py`, updated `computer-use-agents` and new `ai-api-pricing-and-discovery` / `rust-developer-ecosystem` relationship groups, synchronized docs, and `scripts/test_voice_agents_builder_and_rustyard_operators.py`. |
 
 > 📜 Older entries: [`changelog/en/`](changelog/en/) (monthly files, newest first).
 

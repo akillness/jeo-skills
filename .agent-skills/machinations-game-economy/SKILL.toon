@@ -1,0 +1,18 @@
+N:machinations-game-economy
+D:Operate the Machinations proprietary web platform (machinations.io, Machinations S.àr.l., Terms effective 2026-12-08) for visual stock-flow game economy diagramming, interactive Play/Step runs, hosted Monte Carlo Forecas
+G:machinations-game-economy game design-ui machinations game-economy stock-flow monte-carlo proprietary-saas mcp cc0
+U[5]:
+  Studying or prototyping visual stock-flow game economies using Sources, Pools, Sinks/Drains, Converters & Trad
+  Exploring the 5 public curated playable game-economy reference diagrams on /selected-models/game-economy: Tyco
+  Choosing between interactive Step, Play, and batch Forecast (Monte Carlo) modes and planning Credit / Forecast
+  Connecting an AI client (Claude, ChatGPT, Cursor, VS Code) to the official OAuth remote MCP server at https://
+  Sibling Routing
+S[6]{n,action}:
+  1,Run offline preflight first
+  2,Verify confidentiality and Terms boundaries before modeling
+  3,Community (Free) plan: Every diagram you create is public and dedicated to the public domain under CC0-1.0 (Te
+  4,Starter / Pro plans: Paid plans support private; invite-only diagrams (§8). Pro plans add team workspaces; unl
+  5,No scraping or cloning (Terms §13–§14): Do not scrape; bulk-extract Public Content or Service Content; automat
+  6,Model from target experience and keep formulas inspectable
+R[1]:
+  Follow repository conventions and verify changes

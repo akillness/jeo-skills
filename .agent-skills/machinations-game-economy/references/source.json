@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "source_type": "web-platform",
+  "skill": "machinations-game-economy",
+  "platform": "Machinations",
+  "operator": "Machinations S.àr.l.",
+  "jurisdiction": "Luxembourg",
+  "entry_url": "https://machinations.io/selected-models/game-economy",
+  "docs_url": "https://machinations.io/docs",
+  "mcp_endpoint": "https://my.machinations.io/mcp",
+  "terms_url": "https://machinations.io/terms",
+  "pricing_url": "https://machinations.io/pricing",
+  "terms_effective_date": "2026-12-08",
+  "audited_at": "2026-12-24",
+  "license": "Proprietary",
+  "license_notes": {
+    "platform": "Proprietary SaaS governed by Machinations Terms of Service effective 2026-12-08 (https://machinations.io/terms). No GitHub repository, commit SHA, or SPDX code license applies to the web platform.",
+    "community_public_content": "Terms §9: Public diagrams (including every diagram created on the free Community plan) are dedicated to the public domain under CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/legalcode) and can be viewed, Played, embedded, and Remixed by anyone.",
+    "private_content": "Terms §8: Private, invite-only diagrams require paid Starter or Pro plans.",
+    "api_and_mcp": "Terms §13: Official remote OAuth MCP connector at https://my.machinations.io/mcp operates subject to plan Credit/rate limits. Creating new WSS socket.io API tokens requires a Pro plan; keep User Keys and Diagram Tokens secret.",
+    "anti_scraping": "Terms §13–§14 prohibit automated scraping, bulk extraction of Public Content or Service Content, automated account creation, and building competing products."
+  },
+  "security_audit": {
+    "status": "proprietary_saas_with_terms_boundaries",
+    "notes": [
+      "Public web pages audited read-only over HTTPS on 2026-12-24; zero scraping, zero bulk extraction, zero account creation, zero remote code execution.",
+      "Zero fake GitHub repository, commit SHA, or invented SPDX identifier recorded.",
+      "Never store confidential studio economy models on the free Community plan (public CC0-1.0).",
+      "Official MCP uses browser OAuth consent at https://my.machinations.io/mcp; WSS API keys require Pro plan and must never be committed."
+    ]
+  },
+  "public_pages": [
+    {
+      "url": "https://machinations.io/selected-models/game-economy",
+      "purpose": "Curated gallery of 5 public playable game economy diagrams"
+    },
+    {
+      "url": "https://machinations.io/docs",
+      "purpose": "Visual language, nodes, connections, Play, Forecast, and integrations documentation"
+    },
+    {
+      "url": "https://machinations.io/docs/play-modes",
+      "purpose": "Step, interactive Play, and batch Forecast execution semantics"
+    },
+    {
+      "url": "https://machinations.io/docs/mcp",
+      "purpose": "Official OAuth MCP connector setup for Claude, ChatGPT, Claude Code, Cursor, and VS Code"
+    },
+    {
+      "url": "https://machinations.io/docs/api-services",
+      "purpose": "Pro-plan WSS socket.io API protocol and C# Unity open-source client reference"
+    },
+    {
+      "url": "https://machinations.io/docs/game-engine-plugin",
+      "purpose": "Game engine integration status (Unity Asset Store open beta; Unreal on roadmap)"
+    },
+    {
+      "url": "https://machinations.io/pricing",
+      "purpose": "Community (50k credits, 1 Forecast thread), Starter (200k-1M, 5 threads), and Pro (4M, 20 threads) plan limits"
+    },
+    {
+      "url": "https://machinations.io/terms",
+      "purpose": "Terms of Service effective 2026-12-08 (User Content §8, Public/CC0-1.0 §9, API/MCP §13, Acceptable Use §14)"
+    }
+  ],
+  "selected_models": [
+    {
+      "title": "Tycoon Production & Market Simulation",
+      "author": "dummyy Mali",
+      "components": 55,
+      "focus": "Dual food supply chains, spoilage, conversion to chips/jam, refilling demand, and weekly operating cost drain"
+    },
+    {
+      "title": "Iron Metallurgy Pipeline",
+      "author": "Trash Mail",
+      "components": 55,
+      "focus": "Ore-to-liquid-iron furnace bottleneck, defective-cast scrap remelting loop, and competing downstream recipes"
+    },
+    {
+      "title": "Deck Crafting Economy",
+      "author": "David Pacheco",
+      "components": 49,
+      "focus": "50-card stochastic draw via chance gates into 4 scarce resources competing across 6 crafting converters"
+    },
+    {
+      "title": "Pizza Arcade Idle Pipeline",
+      "author": "Joe Canose",
+      "components": 38,
+      "focus": "Delivery-to-register arcade-idle throughput pipeline highlighting station bottlenecks"
+    },
+    {
+      "title": "Incremental Torrenting Economy",
+      "author": "J E",
+      "components": 33,
+      "focus": "Daily fixed-hour allocation across work/torrenting, storage-cap loss, and upgrade payback curves"
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    },
+    {
+      "name": "node"
+    },
+    {
+      "name": "claude"
+    }
+  ]
+}

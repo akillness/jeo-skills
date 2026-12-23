@@ -1,0 +1,18 @@
+N:game-balance-check
+D:Operate the NVlabs/Skill2Env SkillHub game-balance-check workflow (MIT AlterLab_GameForge origin inside Apache-2.0 Skill2Env) for validating game balance, tuning faucet/sink economies, auditing progression curves, calibr
+G:game-balance-check game design-ui game-balance monte-carlo progression-curve difficulty-scaling reward-pacing faucet-sink skill2env
+U[5]:
+  Running a structured balance audit across currencies, faucets, sinks, progression milestones, difficulty curve
+  Reverse-engineering numerical formulas from a target player experience (time-to-kill windows, session pacing, 
+  Verifying that balance config tables are decoupled from gameplay and UI logic so every tuning pass can be diff
+  Interpreting Monte Carlo distributions (median vs mean, P10/P90 spread, outlier seeds) to flag power creep, pr
+  Sibling Routing
+S[6]{n,action}:
+  1,Run offline preflight first
+  2,Start from target player experience and inventory all systems
+  3,Write down the concrete player-experience targets first (session length; time-to-kill band; target clear/win r
+  4,Catalog every currency; faucet; hard sink (permanently removes currency); soft sink (recycles or shifts veloci
+  5,Separate formula tables from business logic
+  6,Verify that rates; costs; drop tables; HP/damage curves; and reward weights live in data/config files decouple
+R[1]:
+  Pinned upstream commit 8cef4aeeb1e859a9ea9b8963e13af981672724fe
