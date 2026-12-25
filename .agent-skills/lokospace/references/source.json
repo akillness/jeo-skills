@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "skill": "lokospace",
+  "repository": "xingrui7878-crypto/LokoSpace-AI-Desktop",
+  "branch": "main",
+  "commit": "46dc68ce6575986cedfb0352192add4506f276a1",
+  "commit_date": "2026-12-24T23:40:42Z",
+  "package": "@lokospace/sdk",
+  "package_version": "3.9.0",
+  "pinned_at": "2026-12-25",
+  "license": "MIT",
+  "license_notes": {
+    "repository": "Root LICENSE and package LICENSE files under packages/{kernel,schema,ui-slots,sdk} are MIT (Copyright (c) 2026 LokoSpace Contributors).",
+    "proprietary_boundary": "The closed-source LokoSpace Desktop v2.5.0 / Mobile binary (sheverai.com/lokospace/download/), marketplace settlement, and hosted MCP service (https://mcp.sheverai.com/mcp) are separate proprietary SheverAI services not covered by the MIT SDK license."
+  },
+  "security_audit": {
+    "status": "clean",
+    "audited_files": 194,
+    "notes": [
+      "0 LeaderboardCoup IOCs, 0 Unicode tag block (U+E0000..U+E007F) or BiDi controls, 0 native binaries, 0 preinstall/postinstall lifecycle scripts, 0 curl|sh or unpinned npx -y installers across all 194 files at 46dc68c.",
+      "0 eval/new Function/child_process execution sinks: all 5 exec( hits in packages/sdk/slot-protocol/anti-fake-audit.ts are RegExp.exec() static-audit calls.",
+      "packages/kernel/src/safe-expr.ts implements a recursive-descent boolean evaluator forbidding __proto__/prototype/constructor with zero dynamic code evaluation.",
+      "External URL audit in code/JSON/HTML shows npmjs lockfile tarballs, schema URIs, example.com placeholders, GitHub, lokospace.{com,dev,ai}, sheverai.com, and hosted https://mcp.sheverai.com/mcp (documented as an explicit user-gated proprietary boundary).",
+      "Zero upstream source code, blueprints, or media assets are vendored into jeo-skills."
+    ]
+  },
+  "files": [
+    {
+      "path": "LICENSE",
+      "size": 1079,
+      "sha256": "67a0bd2d2aba026e95880515bc0ded4234815fcbc8cd194d5c64b6770c06e068",
+      "url": "https://github.com/xingrui7878-crypto/LokoSpace-AI-Desktop/blob/46dc68ce6575986cedfb0352192add4506f276a1/LICENSE"
+    },
+    {
+      "path": "README.md",
+      "size": 22161,
+      "sha256": "62308022303b1a8520b396df05b812b16bbff9d71f7ad7a7d5a56071514de16e",
+      "url": "https://github.com/xingrui7878-crypto/LokoSpace-AI-Desktop/blob/46dc68ce6575986cedfb0352192add4506f276a1/README.md"
+    },
+    {
+      "path": "package.json",
+      "size": 411,
+      "sha256": "aa91b099375bfb257b26d5c37602227652a2b6047172462246536ee104d3192e",
+      "url": "https://github.com/xingrui7878-crypto/LokoSpace-AI-Desktop/blob/46dc68ce6575986cedfb0352192add4506f276a1/package.json"
+    },
+    {
+      "path": "demo.ts",
+      "size": 841,
+      "sha256": "60e01cfed0d7a2a250887dd6c7842169e03deef1faa6590f6e4066ab91d9ff6d",
+      "url": "https://github.com/xingrui7878-crypto/LokoSpace-AI-Desktop/blob/46dc68ce6575986cedfb0352192add4506f276a1/demo.ts"
+    },
+    {
+      "path": "packages/kernel/package.json",
+      "size": 907,
+      "sha256": "e6ce065529e7389a5f81ccf7b51d4a9f1d786195c1cfa0cfdb5befd332278ee3",
+      "url": "https://github.com/xingrui7878-crypto/LokoSpace-AI-Desktop/blob/46dc68ce6575986cedfb0352192add4506f276a1/packages/kernel/package.json"
+    },
+    {
+      "path": "packages/schema/package.json",
+      "size": 959,
+      "sha256": "caf7c7ddd62e9a663b6897fc510a9b139a17aa9b1fcd1687f2c7e5293b48d6d4",
+      "url": "https://github.com/xingrui7878-crypto/LokoSpace-AI-Desktop/blob/46dc68ce6575986cedfb0352192add4506f276a1/packages/schema/package.json"
+    },
+    {
+      "path": "packages/ui-slots/package.json",
+      "size": 802,
+      "sha256": "a660d7188ba3f59cea8003af394ec3ac973ef4f81cdc40ebad6cf091aa6cdfbc",
+      "url": "https://github.com/xingrui7878-crypto/LokoSpace-AI-Desktop/blob/46dc68ce6575986cedfb0352192add4506f276a1/packages/ui-slots/package.json"
+    },
+    {
+      "path": "packages/sdk/package.json",
+      "size": 2595,
+      "sha256": "726762a1eb511384a801cd563b4a99ebe63be311602fada01e7185b42f4733d1",
+      "url": "https://github.com/xingrui7878-crypto/LokoSpace-AI-Desktop/blob/46dc68ce6575986cedfb0352192add4506f276a1/packages/sdk/package.json"
+    },
+    {
+      "path": "packages/sdk/README.md",
+      "size": 8388,
+      "sha256": "7b618658467c3f666cc54a33fc913f1900dec71ef13b615890a2c17d93c08b6e",
+      "url": "https://github.com/xingrui7878-crypto/LokoSpace-AI-Desktop/blob/46dc68ce6575986cedfb0352192add4506f276a1/packages/sdk/README.md"
+    },
+    {
+      "path": "packages/sdk/AGENT-GUIDE.md",
+      "size": 5958,
+      "sha256": "6c9716413b30adcb1423fc53544e05ae5d6dc4d9b14865f12d3fea4306662a91",
+      "url": "https://github.com/xingrui7878-crypto/LokoSpace-AI-Desktop/blob/46dc68ce6575986cedfb0352192add4506f276a1/packages/sdk/AGENT-GUIDE.md"
+    },
+    {
+      "path": "packages/sdk/skills/loko-light-app-builder/SKILL.md",
+      "size": 7795,
+      "sha256": "607bcbba5a6fe3829e8dc29ed84ae25118296141efe43fab5b88694189e8f362",
+      "url": "https://github.com/xingrui7878-crypto/LokoSpace-AI-Desktop/blob/46dc68ce6575986cedfb0352192add4506f276a1/packages/sdk/skills/loko-light-app-builder/SKILL.md"
+    },
+    {
+      "path": "packages/sdk/skills/loko-plugin-porting/SKILL.md",
+      "size": 6271,
+      "sha256": "f6c624043a1ab119d3b55d5ecd24618a8100af11b579f50ba371d18928655451",
+      "url": "https://github.com/xingrui7878-crypto/LokoSpace-AI-Desktop/blob/46dc68ce6575986cedfb0352192add4506f276a1/packages/sdk/skills/loko-plugin-porting/SKILL.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "node"
+    },
+    {
+      "name": "npm"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

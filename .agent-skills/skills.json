@@ -1,7 +1,7 @@
 {
   "version": "2.1.0",
   "generated": "2026-10-21",
-  "skill_count": 625,
+  "skill_count": 627,
   "taxonomy": {
     "web": {
       "subcategories": [
@@ -592,7 +592,8 @@
       "google-skills",
       "anydive",
       "lowb",
-      "openbot"
+      "openbot",
+      "lokospace"
     ],
     "engineering": [
       "audit-reference-originality",
@@ -771,7 +772,8 @@
       "mroffice",
       "beads",
       "orca",
-      "cc-switch"
+      "cc-switch",
+      "alma"
     ]
   },
   "subcategories": {
@@ -1253,7 +1255,8 @@
         "sleepytoken",
         "awesome-chatgpt-trading",
         "openmausbot",
-        "openbot"
+        "openbot",
+        "lokospace"
       ],
       "agent-frameworks": [
         "microsoft-agent-framework",
@@ -1562,7 +1565,8 @@
       "workspace": [
         "game-sounds",
         "orca",
-        "cc-switch"
+        "cc-switch",
+        "alma"
       ],
       "project-management": [
         "sprint-retrospective",
@@ -1910,6 +1914,10 @@
       "mechflow",
       "geevo-game-economies",
       "machinations-game-economy"
+    ],
+    "trending-10-security-filtered-operators": [
+      "alma",
+      "lokospace"
     ]
   },
   "retired_skills": {
@@ -2697,9 +2705,10 @@
         "ruflo",
         "wshobson-agents",
         "happy",
-        "herdr"
+        "herdr",
+        "alma"
       ],
-      "note": "Distinct multi-agent layers: orca runs desktop Git worktree fleets, ruflo coordinates swarm memory/hooks, wshobson-agents packages modular plugins, and happy bridges encrypted mobile control."
+      "note": "Distinct multi-agent layers: orca runs desktop Git worktree fleets, ruflo coordinates swarm memory/hooks, wshobson-agents packages modular plugins, happy bridges encrypted mobile control, herdr runs the Rust terminal multiplexer daemon, and alma is the cross-platform MyGo/mobile GUI client and harness for herdr."
     },
     "rdf-archives-and-single-file-stores": {
       "mode": "adjacent",
@@ -2834,6 +2843,19 @@
         "zvec-grep"
       ],
       "note": "Distinct code-graph and navigation scopes: spannercg serves shared multi-repo SCIP/tree-sitter graphs from Cloud Spanner Enterprise (or local Spanner Omni) over CLI/MCP/plugins; codekb serves AWS Labs cross-repo graphs over Streamable HTTP MCP; codebase-memory-mcp, graphify, and codeflow build local single-repo graphs/visualizations; serena provides SolidLSP symbol editing; zvec-grep provides local hybrid semantic/BM25 search (workspace-local .jeo/db/jeo.db is managed separately by jeo-code jeox)."
+    },
+    "multi-agent-desktop-workspaces": {
+      "mode": "adjacent",
+      "members": [
+        "alma",
+        "lokospace",
+        "herdr",
+        "orca",
+        "openbot",
+        "openmausbot",
+        "happy"
+      ],
+      "note": "Distinct multi-agent desktop and remote surfaces: alma (yetone/alma, MIT with disclosed third-party notices) is the native Go+Mygo/WASM/mobile GUI client and alma-server harness for herdr; lokospace (xingrui7878-crypto/LokoSpace-AI-Desktop, MIT SDK/starter only; desktop binary and hosted mcp.sheverai.com are proprietary) is the seven-axis Dual-Face TypeScript plugin SDK and AppBlueprint v1 toolkit; herdr is the Rust terminal multiplexer daemon; orca manages Git-worktree agent fleets; openbot is the self-hostable AG-UI/MCP/Kubernetes coworker workspace; openmausbot runs Electron chat-room bot VMs; and happy provides TweetNaCl E2E mobile/web control for Claude Code and Codex."
     }
   },
   "model_policies": {
@@ -20506,6 +20528,43 @@
         "mcp",
         "terraform",
         "code-intelligence"
+      ]
+    },
+    {
+      "name": "alma",
+      "category": "utilities",
+      "subcategory": "workspace",
+      "description": "Operate yetone/alma (v0.4.3041, MIT with bundled third-party notices), the cross-platform AI agent harness and native Go+Mygo/mobile GUI client for herdr across macOS, Windows, Linux, browser WASM, iOS, and Android, paired with the alma-server Node/Go sidecar and E2E-encrypted alma-relay. Use when building or operating Alma desktop/web/mobile clients, alma-server (pnpm build:server, desktop-native, server-go), relay-server Cloudflare E2E tunnels, skill-first agent workflows, or postmortem and thread-ledger checks. Differentiate from herdr (terminal multiplexer daemon), orca (Git worktree coding-agent IDE), openbot (CopilotKit/AG-UI enterprise coworker platform), lokospace (Dual-Face plugin SDK), openmausbot (Electron bot-VM chat), and happy (Claude/Codex mobile relay). Triggers on: alma, yetone/alma, alma-server, alma-relay, herdr gui client, mygo alma.",
+      "interface": "hybrid",
+      "path": "alma/SKILL.md",
+      "tags": [
+        "alma",
+        "herdr",
+        "agent-harness",
+        "mygo",
+        "multi-agent-gui",
+        "mobile-relay",
+        "mcp",
+        "claude-code",
+        "codex"
+      ]
+    },
+    {
+      "name": "lokospace",
+      "category": "ai-agents",
+      "subcategory": "orchestration",
+      "description": "Operate xingrui7878-crypto/LokoSpace-AI-Desktop (@lokospace/sdk v3.9.0, @lokospace/kernel/schema/ui-slots v3.7.0, MIT), the open-source TypeScript seven-axis Dual-Face (Host and Client) plugin SDK, fractal UI slot protocol, AppBlueprint v1 schema, safe expression microkernel, and offline developer starter for LokoSpace AI Desktop SOP and multi-agent workflows. Use when developing, porting, or testing LokoSpace plugins (npm ci && npm run demo or demo:adapter), authoring loko v2 manifests and AppBlueprint v1 specs, or evaluating SDK vs proprietary client boundaries. Clearly separate the MIT open-source SDK from the closed-source LokoSpace Desktop binary (sheverai.com) and hosted MCP (https://mcp.sheverai.com/mcp). Differentiate from openbot, orca, herdr, alma, and openmausbot. Triggers on: lokospace, @lokospace/sdk, loko-light-app-builder, loko-plugin-porting, lokospace plugin, dual-face plugin sdk.",
+      "interface": "hybrid",
+      "path": "lokospace/SKILL.md",
+      "tags": [
+        "lokospace",
+        "plugin-sdk",
+        "dual-face",
+        "app-blueprint",
+        "ui-slots",
+        "sop-orchestration",
+        "multi-agent",
+        "mcp"
       ]
     }
   ],

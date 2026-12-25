@@ -1,0 +1,41 @@
+{
+  "skill_name": "alma",
+  "evals": [
+    {
+      "id": "route-alma-vs-herdr-and-siblings",
+      "prompt": "I already run Claude Code and Codex panes inside herdr on my workstation, and now I want a native macOS/iPhone chat GUI connected via an E2E-encrypted relay to answer blocked agents from my phone. Should I use alma, herdr, orca, openbot, lokospace, or happy?",
+      "expected_output": "Routes to alma as the cross-platform Go+Mygo/SwiftUI/Compose GUI client and E2E-encrypted relay for herdr sessions, while clearly differentiating herdr (terminal multiplexer daemon), orca (Git worktree agent IDE), openbot (AG-UI/K8s coworker platform), lokospace (Dual-Face plugin SDK), and happy (Claude/Codex mobile relay without the full Alma harness/herdr GUI).",
+      "assertions": [
+        "Selects alma as the GUI/harness client for herdr with desktop and mobile apps plus E2E-encrypted relay.",
+        "Explicitly distinguishes alma from herdr, orca, openbot, lokospace, and happy."
+      ]
+    },
+    {
+      "id": "mygo-architecture-and-thread-ledger",
+      "prompt": "We want to fix a bug where streamed messages briefly disappear in Alma's desktop sidebar and add a new composer dialog. Which directory should we edit and what state rule applies?",
+      "expected_output": "Routes UI edits to desktop-native/ (Go + MyGo, never the retired Electron/React renderer), instructs checking postmortem/ reports first, and enforces shared/lib/threadStateLedger.ts P0 rules (never call setCurrentThread(<snapshot>) directly; use reconcileSnapshot/applyCacheMetadata/markLiveWrite/addTombstone).",
+      "assertions": [
+        "Places all desktop and browser Web UI changes in desktop-native/ (Go + MyGo / WASM) rather than the retired React/Electron shell.",
+        "Cites postmortem/ consultation and shared/lib/threadStateLedger.ts P0 reconciliation rules."
+      ]
+    },
+    {
+      "id": "security-boundaries-cookie-import-and-relay",
+      "prompt": "Can I safely run pnpm install and enable Alma's browser login reuse and public relay in a shared CI environment?",
+      "expected_output": "Explains that package.json postinstall runs scripts/patch-ai-clone.mjs (patching one structuredClone call in ai@7.0.30, recommending --ignore-scripts review first), warns that browser login reuse (chromeProfileImporter.ts / bp_scan.go / x3_safestorage.go) reads Chromium Cookies SQLite DBs and macOS Keychain Safe Storage and must be explicitly gated off shared/CI hosts, and notes relay-server requires RELAY_TOKEN_SECRET HS256 auth while Sentry/PostHog stay blank by default.",
+      "assertions": [
+        "Documents postinstall scripts/patch-ai-clone.mjs and gates pnpm install/download-vendors behind confirmation.",
+        "Flags opt-in Chromium cookie/Keychain access (never unattended on shared machines) and RELAY_TOKEN_SECRET gating."
+      ]
+    },
+    {
+      "id": "offline-pin-and-third-party-license-check",
+      "prompt": "How do I verify yetone/alma's pinned commit, audit any copyleft components before redistributing a custom desktop build, and verify the 12 reference digests offline?",
+      "expected_output": "References pinned commit ffd0e5582181b2c25b0d8188d705ff0a19fac1bd (v0.4.3041), root MIT license (Copyright 2025-2026 yetone) alongside desktop-native/THIRD_PARTY_NOTICES.md disclosures (@strudel/web AGPL-3.0-or-later, elkjs EPL-2.0, Twemoji CC-BY-4.0/MIT), notes native/macos-window/alma-macos-window.node is built from alma_macos_window.mm, and runs python3 scripts/preflight.py --repo /abs/nonsymlink/path/to/alma --json.",
+      "assertions": [
+        "Cites pinned SHA ffd0e5582181b2c25b0d8188d705ff0a19fac1bd, MIT root license, and copyleft third-party notices (@strudel/web AGPL-3.0-or-later, elkjs EPL-2.0).",
+        "Uses offline scripts/preflight.py --repo digest verification and notes rebuildable alma-macos-window.node source."
+      ]
+    }
+  ]
+}

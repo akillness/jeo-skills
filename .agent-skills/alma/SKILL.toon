@@ -1,0 +1,18 @@
+N:alma
+D:Operate yetone/alma (v0.4.3041, MIT with bundled third-party notices), the cross-platform AI agent harness and native Go+Mygo/mobile GUI client for herdr across macOS, Windows, Linux, browser WASM, iOS, and Android, pair
+G:alma utilities workspace herdr agent-harness mygo multi-agent-gui mobile-relay mcp claude-code codex
+U[5]:
+  Native desktop & WASM GUI client for herdr (desktop-native/): build, run, or package the Go + MyGo native clie
+  Headless sidecar & Go port (electron/, server-go/): operate or build alma-server (pnpm build:server producing 
+  Mobile & E2E relay (ios-native/, android-native/, relay-server/): build the SwiftUI iOS or Jetpack Compose And
+  Repository governance & postmortem checks (AGENTS.md, CLAUDE.md, postmortem/, shared/): inspect thread-state l
+  Sibling & Overlap Disambiguation
+S[6]{n,action}:
+  1,Run offline preflight first
+  2,Follow the MyGo UI & skill-first architecture boundaries
+  3,All desktop and browser UI lives in desktop-native/ (Go + vendored/patched MyGo in third_party/mygo; built to 
+  4,electron/ is strictly the headless alma-server backend sidecar (bin/server.mjs); and server-go/ is its increme
+  5,Alma follows a skill-first design: self-contained skills invoke CLI commands via Bash rather than registering 
+  6,Before editing streaming/message state; read relevant postmortem/ write-ups and enforce shared/lib/threadState
+R[1]:
+  Pinned upstream commit ffd0e5582181b2c25b0d8188d705ff0a19fac1bd

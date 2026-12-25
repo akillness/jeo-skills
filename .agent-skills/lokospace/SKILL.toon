@@ -1,0 +1,18 @@
+N:lokospace
+D:Operate xingrui7878-crypto/LokoSpace-AI-Desktop (@lokospace/sdk v3.9.0, @lokospace/kernel/schema/ui-slots v3.7.0, MIT), the open-source TypeScript seven-axis Dual-Face (Host and Client) plugin SDK, fractal UI slot protoc
+G:lokospace ai-agents orchestration plugin-sdk dual-face app-blueprint ui-slots sop-orchestration multi-agent mcp
+U[5]:
+  Local MIT plugin development & offline demos (demo.ts, examples/): scaffold and test Dual-Face Host/Client plu
+  *Seven-axis SDK & AppBlueprint v1 authoring (packages/)**: work with @lokospace/kernel (IoC microkernel, rever
+  Upstream build & porting workflows: follow packages/sdk/skills/loko-light-app-builder/SKILL.md (program-first 
+  Sibling & Overlap Disambiguation
+  openbot: self-hostable CopilotKit/AG-UI/MCP enterprise coworker workspace on Docker Compose and Kubernetes Hel
+S[6]{n,action}:
+  1,Run offline preflight first
+  2,Enforce the MIT SDK vs proprietary Desktop/MCP boundary
+  3,Open-source MIT scope: only this repository's packages/{kernel;schema;ui-slots;sdk}; examples/; demo.ts; and d
+  4,Closed-source / hosted scope: LokoSpace Desktop v2.5.0 / Mobile installers (sheverai.com/lokospace/download/);
+  5,Never register https://mcp.sheverai.com/mcp in Codex or Claude Code; download proprietary desktop installers; 
+  6,Follow the 7-axis Dual-Face plugin contract
+R[1]:
+  Pinned upstream commit 46dc68ce6575986cedfb0352192add4506f276a1

@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "skill": "alma",
+  "repository": "yetone/alma",
+  "branch": "main",
+  "commit": "ffd0e5582181b2c25b0d8188d705ff0a19fac1bd",
+  "commit_date": "2026-12-25T00:28:02Z",
+  "package": "alma",
+  "package_version": "0.4.3041",
+  "pinned_at": "2026-12-25",
+  "license": "MIT",
+  "license_notes": {
+    "repository": "Root LICENSE is MIT (Copyright (c) 2025-2026 yetone).",
+    "third_party_notices": "desktop-native/THIRD_PARTY_NOTICES.md discloses bundled components with separate licenses, including @strudel/web 1.3.0 (AGPL-3.0-or-later), elkjs 0.11.1 (EPL-2.0), Twemoji v17.0.3 (CC-BY-4.0 graphics / MIT code), PDF.js (Apache-2.0), mammoth.js (BSD-2-Clause), Mermaid (MIT), and goja (MIT)."
+  },
+  "security_audit": {
+    "status": "clean",
+    "audited_files": 14819,
+    "notes": [
+      "0 LeaderboardCoup IOCs, 0 Unicode tag block (U+E0000..U+E007F), 0 base64-to-shell loaders, 0 unpinned curl|sh or npx -y installers, and 0 security-lint-skills.py findings across 14,819 files in the 116.4 MB tarball at ffd0e55.",
+      "1 BiDi control hit strictly inside Go crash-regression test fixture desktop-native/internal/app/art_file_diff_crash_test.go (tests renderer handling of BiDi/Zalgo/invalid UTF-8 diffs).",
+      "1 committed native binary: native/macos-window/alma-macos-window.node (139,296 B universal arm64+x86_64 N-API addon), accompanied by auditable source alma_macos_window.mm and build.sh; zero binaries vendored into jeo-skills.",
+      "package.json postinstall runs patch-package && node scripts/patch-ai-clone.mjs, audited to replace one structuredClone(state.message) call in ai@7.0.30 (fails closed if pattern count != 1).",
+      "Opt-in local browser-login reuse (electron/tools/chromeProfileImporter.ts, desktop-native/internal/app/bp_scan.go, x3_safestorage.go) reads Chromium Cookies SQLite DBs and macOS Keychain Safe Storage only when explicitly triggered; documented as a gated security boundary.",
+      "Zero upstream source code, binaries, or assets are vendored into jeo-skills."
+    ]
+  },
+  "files": [
+    {
+      "path": "LICENSE",
+      "size": 1068,
+      "sha256": "749938219373286d16763a4a163c53dbbd0b90e8f4cba56857c965cef337671a",
+      "url": "https://github.com/yetone/alma/blob/ffd0e5582181b2c25b0d8188d705ff0a19fac1bd/LICENSE"
+    },
+    {
+      "path": "README.md",
+      "size": 2483,
+      "sha256": "e5823b8a2d2d50c5a571f83220c0b620465b7e8782b422b2228209253db974a2",
+      "url": "https://github.com/yetone/alma/blob/ffd0e5582181b2c25b0d8188d705ff0a19fac1bd/README.md"
+    },
+    {
+      "path": "AGENTS.md",
+      "size": 1662,
+      "sha256": "9df25be9ec5448d36cf43b1fe9f92596fcafc6e970dc325efbfa4e5f61e0e62b",
+      "url": "https://github.com/yetone/alma/blob/ffd0e5582181b2c25b0d8188d705ff0a19fac1bd/AGENTS.md"
+    },
+    {
+      "path": "CLAUDE.md",
+      "size": 15836,
+      "sha256": "c692f6bee5e8a90fcf034bc0f63711fd3ba619be13dc9b455e92f16d0914074c",
+      "url": "https://github.com/yetone/alma/blob/ffd0e5582181b2c25b0d8188d705ff0a19fac1bd/CLAUDE.md"
+    },
+    {
+      "path": "SECURITY.md",
+      "size": 390,
+      "sha256": "062aa04ba5a3a357e83b9479ba7ded49e124114d34886e638d43b5efe8b29d44",
+      "url": "https://github.com/yetone/alma/blob/ffd0e5582181b2c25b0d8188d705ff0a19fac1bd/SECURITY.md"
+    },
+    {
+      "path": "package.json",
+      "size": 6379,
+      "sha256": "60a8bc9d85bea9f4feebedef0449a851be6a753076b44c285d7ee704f4347d82",
+      "url": "https://github.com/yetone/alma/blob/ffd0e5582181b2c25b0d8188d705ff0a19fac1bd/package.json"
+    },
+    {
+      "path": "desktop-native/go.mod",
+      "size": 1655,
+      "sha256": "3c67ce066bc6ebe82ae95fb95e8e165fd07f77c8041ca28f41b2744e133763cd",
+      "url": "https://github.com/yetone/alma/blob/ffd0e5582181b2c25b0d8188d705ff0a19fac1bd/desktop-native/go.mod"
+    },
+    {
+      "path": "server-go/go.mod",
+      "size": 1730,
+      "sha256": "d426ab0095474ab0b89a3cb97ebc7acc3eee77fa57e200abbcefd6dd51cb942d",
+      "url": "https://github.com/yetone/alma/blob/ffd0e5582181b2c25b0d8188d705ff0a19fac1bd/server-go/go.mod"
+    },
+    {
+      "path": "desktop-native/THIRD_PARTY_NOTICES.md",
+      "size": 3681,
+      "sha256": "1883681932ef3575a6ece87bbb4711f34cd6de8f761b5e984fcf2da47ec840f9",
+      "url": "https://github.com/yetone/alma/blob/ffd0e5582181b2c25b0d8188d705ff0a19fac1bd/desktop-native/THIRD_PARTY_NOTICES.md"
+    },
+    {
+      "path": "desktop-native/PACKAGING.md",
+      "size": 45276,
+      "sha256": "3202909ea02aeabde9bd64289bad48b263a09143874baef04cecaa218b606952",
+      "url": "https://github.com/yetone/alma/blob/ffd0e5582181b2c25b0d8188d705ff0a19fac1bd/desktop-native/PACKAGING.md"
+    },
+    {
+      "path": "relay-server/README.md",
+      "size": 2931,
+      "sha256": "609fcbd6bd738380a3a05ec5dbb9dbfd27317cf22158a9545712167cb87a3a31",
+      "url": "https://github.com/yetone/alma/blob/ffd0e5582181b2c25b0d8188d705ff0a19fac1bd/relay-server/README.md"
+    },
+    {
+      "path": "scripts/patch-ai-clone.mjs",
+      "size": 2411,
+      "sha256": "828526725e02eb059069655be6d8a5230ca2dd6748516a8b54b0632681737932",
+      "url": "https://github.com/yetone/alma/blob/ffd0e5582181b2c25b0d8188d705ff0a19fac1bd/scripts/patch-ai-clone.mjs"
+    }
+  ],
+  "tools": [
+    {
+      "name": "node"
+    },
+    {
+      "name": "pnpm"
+    },
+    {
+      "name": "go"
+    },
+    {
+      "name": "git"
+    },
+    {
+      "name": "herdr"
+    },
+    {
+      "name": "wrangler"
+    }
+  ]
+}

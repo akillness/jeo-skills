@@ -369,7 +369,7 @@ Consulta la [guía de instalación](setup-all-skills-prompt.md#jev-control-plane
 
 ## 📚 Lista de Habilidades
 
-> Generado desde `.agent-skills/skills.json` · 625 habilidades · despliega una categoría para ver sus habilidades.
+> Generado desde `.agent-skills/skills.json` · 627 habilidades · despliega una categoría para ver sus habilidades.
 
 ### 🌐 Web (95)
 
@@ -774,9 +774,9 @@ Subcategorías: `developer-cli` (14), `ai-cli` (26), `media-cli` (1), `automatio
 
 </details>
 
-### 🤖 IA y Agentes (111)
+### 🤖 IA y Agentes (112)
 
-Subcategorías: `orchestration` (35), `agent-frameworks` (28), `skill-authoring` (7), `evaluation` (10), `memory` (10), `planning-review` (13), `discovery` (6), `prompting` (2)
+Subcategorías: `orchestration` (36), `agent-frameworks` (28), `skill-authoring` (7), `evaluation` (10), `memory` (10), `planning-review` (13), `discovery` (6), `prompting` (2)
 
 <details>
 <summary>Ver habilidades</summary>
@@ -894,6 +894,7 @@ Subcategorías: `orchestration` (35), `agent-frameworks` (28), `skill-authoring`
 | `anydive` |
 | `lowb` |
 | `openbot` |
+| `lokospace` |
 
 </details>
 
@@ -1071,9 +1072,9 @@ Subcategorías: `marketing` (7), `support` (2), `publishing` (1), `pm-toolkit` (
 
 </details>
 
-### 🔧 Utilidades (33)
+### 🔧 Utilidades (34)
 
-Subcategorías: `knowledge` (9), `files` (5), `git` (4), `workspace` (3), `project-management` (5), `productivity` (4), `general` (3)
+Subcategorías: `knowledge` (9), `files` (5), `git` (4), `workspace` (4), `project-management` (5), `productivity` (4), `general` (3)
 
 <details>
 <summary>Ver habilidades</summary>
@@ -1113,6 +1114,7 @@ Subcategorías: `knowledge` (9), `files` (5), `git` (4), `workspace` (3), `proje
 | `beads` |
 | `orca` |
 | `cc-switch` |
+| `alma` |
 
 </details>
 

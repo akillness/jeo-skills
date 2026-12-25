@@ -1,0 +1,41 @@
+{
+  "skill_name": "lokospace",
+  "evals": [
+    {
+      "id": "route-lokospace-vs-openbot-and-orca",
+      "prompt": "We want to package a deterministic B2B quoting calculator with approvals as a Dual-Face TypeScript plugin using AppBlueprint v1 and UI slots for LokoSpace. Should we use lokospace, openbot, orca, herdr, or alma?",
+      "expected_output": "Routes to lokospace (@lokospace/sdk v3.9.0, MIT) for Dual-Face Host/Client plugins, UI slot registration, and AppBlueprint v1 workflows, while distinguishing openbot (self-hostable AG-UI/K8s coworker workspace), orca (Git worktree agent IDE), herdr (Rust terminal multiplexer), and alma (Go+Mygo/mobile GUI client for herdr).",
+      "assertions": [
+        "Selects lokospace for Dual-Face plugin SDK, AppBlueprint v1, and offline quote-adapter starter workflows.",
+        "Clearly distinguishes lokospace from openbot, orca, herdr, and alma."
+      ]
+    },
+    {
+      "id": "mit-sdk-vs-proprietary-desktop-and-mcp",
+      "prompt": "Can I run LokoSpace's quoting example completely offline under the MIT license, and is it safe to automatically add https://mcp.sheverai.com/mcp to Claude Code?",
+      "expected_output": "Confirms that packages/{kernel,schema,ui-slots,sdk}, demo.ts, and examples/quote-adapter are MIT-licensed and runnable offline with Node.js 22+ (npm ci && npm run demo:adapter) without login, while refusing to auto-register https://mcp.sheverai.com/mcp or download the closed-source desktop binary from sheverai.com without explicit user confirmation and data-residency review.",
+      "assertions": [
+        "Distinguishes MIT open-source SDK/starter demos from the closed-source SheverAI desktop binary and hosted MCP service.",
+        "Gates mcp.sheverai.com registration and binary downloads behind explicit user confirmation and data-residency review."
+      ]
+    },
+    {
+      "id": "dual-face-manifest-and-porting-license-gate",
+      "prompt": "We want to port a third-party AGPL utility directly into a LokoSpace SDK v3 Dual-Face plugin using package.json[\"loko\"]. What manifest fields and license rules apply?",
+      "expected_output": "Instructs stopping on strong copyleft (AGPL*/GPL*/SSPL*), unlicensed, or obfuscated bundles per loko-plugin-porting fail-closed license rules without explicit authorization; for permissive dependencies, copies LICENSE/NOTICE into THIRD_PARTY_LICENSES/ and declares manifestVersion: 2, defaultMode (api or kernel), exact capabilities/permissions from loko-capabilities.json, and billing.default.",
+      "assertions": [
+        "Applies loko-plugin-porting fail-closed copyleft stop rule for AGPL/GPL/SSPL.",
+        "Specifies manifestVersion: 2, defaultMode (api vs kernel), capabilities/permissions, and Mode A vs Mode B."
+      ]
+    },
+    {
+      "id": "offline-preflight-and-sha256-verification",
+      "prompt": "How do I verify LokoSpace-AI-Desktop's pinned commit, audit zero-eval expression handling, and check the 12 reference file SHA-256 digests offline?",
+      "expected_output": "Cites pinned commit 46dc68ce6575986cedfb0352192add4506f276a1 (@lokospace/sdk v3.9.0, MIT), confirms safe-expr.ts forbids __proto__/prototype/constructor with zero eval and anti-fake-audit.ts exec( hits are RegExp.exec(), and runs python3 scripts/preflight.py --repo /abs/nonsymlink/path/to/LokoSpace-AI-Desktop --json.",
+      "assertions": [
+        "Cites pinned SHA 46dc68ce6575986cedfb0352192add4506f276a1 and safe-expr.ts zero-eval prototype guard.",
+        "Runs offline scripts/preflight.py --repo digest verification and notes runtime_verified=false."
+      ]
+    }
+  ]
+}

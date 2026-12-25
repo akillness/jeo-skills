@@ -371,7 +371,7 @@ node ~/.agents/jev/jev-harness.mjs \
 
 ## 📚 스킬 목록
 
-> `.agent-skills/skills.json`에서 생성 · 625개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
+> `.agent-skills/skills.json`에서 생성 · 627개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
 
 ### 🌐 웹 (95개)
 
@@ -776,9 +776,9 @@ node ~/.agents/jev/jev-harness.mjs \
 
 </details>
 
-### 🤖 AI 및 에이전트 (111개)
+### 🤖 AI 및 에이전트 (112개)
 
-하위 분류: `orchestration` (35), `agent-frameworks` (28), `skill-authoring` (7), `evaluation` (10), `memory` (10), `planning-review` (13), `discovery` (6), `prompting` (2)
+하위 분류: `orchestration` (36), `agent-frameworks` (28), `skill-authoring` (7), `evaluation` (10), `memory` (10), `planning-review` (13), `discovery` (6), `prompting` (2)
 
 <details>
 <summary>스킬 보기</summary>
@@ -896,6 +896,7 @@ node ~/.agents/jev/jev-harness.mjs \
 | `anydive` |
 | `lowb` |
 | `openbot` |
+| `lokospace` |
 
 </details>
 
@@ -1073,9 +1074,9 @@ node ~/.agents/jev/jev-harness.mjs \
 
 </details>
 
-### 🔧 유틸리티 (33개)
+### 🔧 유틸리티 (34개)
 
-하위 분류: `knowledge` (9), `files` (5), `git` (4), `workspace` (3), `project-management` (5), `productivity` (4), `general` (3)
+하위 분류: `knowledge` (9), `files` (5), `git` (4), `workspace` (4), `project-management` (5), `productivity` (4), `general` (3)
 
 <details>
 <summary>스킬 보기</summary>
@@ -1115,6 +1116,7 @@ node ~/.agents/jev/jev-harness.mjs \
 | `beads` |
 | `orca` |
 | `cc-switch` |
+| `alma` |
 
 </details>
 
@@ -1157,6 +1159,12 @@ PYTHONDONTWRITEBYTECODE=1 python3 scripts/changelog.py check
 
 <!-- WHATS-NEW:START -->
 
+## 🆕 v2026-12-25 업데이트
+
+| 변경 사항 | 상세 내용 |
+|--------|---------|
+| **트렌딩 10종 보안 필터 오퍼레이터 (`alma`, `lokospace`, 총 627개 스킬)** | 10개 GitHub 후보 저장소를 5개 게이트로 fail-closed 전수 보안·라이선스·정책·중복 감사(`2`건 승인, `8`건 반려; 업스트림 코드·바이너리 미내장)해 카탈로그를 625→627개로 확장했습니다: [`alma`](.agent-skills/alma/SKILL.md)(`utilities` / `workspace`, [`yetone/alma`](https://github.com/yetone/alma) @ `ffd0e5582181b2c25b0d8188d705ff0a19fac1bd`, `v0.4.3041`, `MIT` + `desktop-native/THIRD_PARTY_NOTICES.md` `@strudel/web` `AGPL-3.0-or-later`·`elkjs` `EPL-2.0` 등 제3자 고지; 14,819개 파일 감사 완료, `patch-ai-clone.mjs`·옵트인 브라우저 쿠키 임포트·`alma-macos-window.node`·`RELAY_TOKEN_SECRET` 경계 명시), [`lokospace`](.agent-skills/lokospace/SKILL.md)(`ai-agents` / `orchestration`, [`xingrui7878-crypto/LokoSpace-AI-Desktop`](https://github.com/xingrui7878-crypto/LokoSpace-AI-Desktop) @ `46dc68ce6575986cedfb0352192add4506f276a1`, `@lokospace/sdk` v`3.9.0`, `MIT` SDK/스타터 한정·폐쇄형 데스크톱 바이너리 및 호스팅 `https://mcp.sheverai.com/mcp` 엄격 분리; 194개 파일 감사 완료). fail-closed 반려 8종: `uncensored-ai-photo-video-generators`, `ai-pentest`, `deepseek-pojia`, `AI-Image-Video-Generator`, `PawMuse`, `ai-model-access-guide`, `awesome-geo-benchmarks`, `fuckAIGC`. `trending-10-security-filtered-operators` 번들·`multi-agent-desktop-workspaces` 관계 그룹 신설, `coding-agent-worktree-orchestrators` 확장, 각 12개 SHA-256 해시, `scripts/test_trending_10_security_filtered_skills.py` 회귀 테스트를 포함합니다. |
+
 ## 🆕 v2026-12-24 업데이트
 
 | 변경 사항 | 상세 내용 |
@@ -1182,14 +1190,6 @@ PYTHONDONTWRITEBYTECODE=1 python3 scripts/changelog.py check
 | 변경 사항 | 상세 내용 |
 |--------|---------|
 | **웹 모션·3D 오퍼레이터 번들 (`web-motion-3d-operators`, 총 603개 스킬) + 레퍼런스 6종 보강 및 교차 메모 3종** | 600→603개 카탈로그 확장을 위해 소스 고정 오퍼레이터 스킬 3종을 추가했습니다: [`react-three-fiber`](.agent-skills/react-three-fiber/SKILL.md)(`web` / `graphics`, [`pmndrs/react-three-fiber`](https://github.com/pmndrs/react-three-fiber) @ `d23a8b4b6415ba8df3516a37d379c076c5343e28`, `v9.8.1`, `MIT`), [`pixijs`](.agent-skills/pixijs/SKILL.md)(`web` / `graphics`, [`pixijs/pixijs`](https://github.com/pixijs/pixijs) @ `faa85b9db4656c4cfcca7ad21a2d0049b18ff85b`, `v8.24.0`, `MIT`), [`theatre-js`](.agent-skills/theatre-js/SKILL.md)(`creative-media` / `motion`, [`theatre-js/theatre`](https://github.com/theatre-js/theatre) @ `6ea82b938ea49609489f6377ded693ccc6ee8f5b`, `v0.7.0`, `@theatre/core`·`@theatre/r3f` `Apache-2.0` / `@theatre/studio` `AGPL-3.0-only`, 마지막 커밋 `2024-04-11`). `web-2d-3d-renderers`·`web-motion-3d-choreography` 관계 그룹 신설, `motion-primitives/references/web-animation-libraries.md`(`barba.js` `MIT`, `typed.js` `GPL-3.0-or-later`, `aos` `MIT`, `swiper` `MIT` + 로컬 확장 스킬 `GSAP` Standard 라이선스·`lenis` `MIT`·`matter-js` `MIT` 교차 메모), `threejs-fundamentals/references/creative-coding-2d-libraries.md`(`paper.js` `MIT`, `p5.js` `LGPL-2.1`) 보강 및 회귀 테스트 `scripts/test_web_motion_3d_option_a.py`를 추가했습니다. |
-
-## 🆕 v2026-12-20 업데이트
-
-| 변경 사항 | 상세 내용 |
-|--------|---------|
-| **`ui-ux-pro-max` 오퍼레이터 추가 + Karpathy 4원칙 레퍼런스 흡수 (총 600개 스킬)** | [`nextlevelbuilder/ui-ux-pro-max-skill`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)(`8509e35047841af7ea840330e6b583047bdbb724`, `v2.15.0`, CLI `ui-ux-pro-max-cli@2.5.0`, `MIT` 기본 오픈소스 버전·`uupm.cc` 유료 Premium 제외)에 소스 고정된 [`ui-ux-pro-max`](.agent-skills/ui-ux-pro-max/SKILL.md)(`web` / `design`)를 추가해 카탈로그를 599개(`8313de9e9` `openbot`)에서 600개로 확장하고 `web-design` 관계 그룹을 보강했습니다(`impeccable`, `design-system`, `web-design`, `3dviz-pro-max`, `bundles["ui-design-repositories"]` 유지). 8개 파일 SHA-256 해시(`references/source.json`), `<=1536B` 정규 `SKILL.toon`, `references/upstream.md`, `evals/evals.json`, 오프라인 `scripts/preflight.py`, 동기화 문서, 회귀 테스트 `scripts/test_ui_ux_pro_max_and_karpathy.py`를 포함합니다. Karpathy 4원칙은 중복 스킬 없이 원문 비복제 요약으로 `.agent-skills/ponytail/references/karpathy-4-principles.md`([`multica-ai/andrej-karpathy-skills`](https://github.com/multica-ai/andrej-karpathy-skills) @ `2c606141936f1eeef17fa3043a72095b4765b9c2`, `forrestchang/andrej-karpathy-skills` 리다이렉트, `NOASSERTION` — 루트 `LICENSE` 없음·메타데이터 `MIT`)에 흡수하고 `ponytail/SKILL.md`에 1줄 포인터와 `ponytail`/`superpowers`/`agentic-skills` 우선순위 규칙을 추가했습니다. `Understand Anything`은 `graphify`·`codekb`와 중복되어 제외했습니다. |
-| **`openbot` 엔터프라이즈 AI 코워커 워크스페이스 오퍼레이터 추가 (총 599개 스킬)** | [`CopilotKit/openbot`](https://github.com/CopilotKit/openbot)(`396ae50995f82e5919a21285ab37a74cd205fdfe`, `v1.3.1`, `MIT` 앱 템플릿·CopilotKit Intelligence 별도 라이선스)에 소스 고정된 [`openbot`](.agent-skills/openbot/SKILL.md)(`ai-agents` / `orchestration`)을 추가하고 `paperclip-agent-orchestration` 관계 그룹을 확장했습니다. 데스크톱/Docker Compose/Kubernetes Helm(`openbot-bundle`·`openbot`) 배포, AG-UI 멀티 프레임워크 하네스·MCP 연동, 기본 관리 에이전트 옵트아웃(`--set openbot.management.enabled=false`), 루프백/샌드박스 격리, 암호화 자격증명, 롤백 불가 PostgreSQL 업그레이드 백업 경계를 다루며 6개 파일 SHA-256 해시(`references/source.json`), `<=1536B` 정규 `SKILL.toon`, `references/upstream.md`, `evals/evals.json`, 오프라인 `scripts/preflight.py`, 동기화 문서, 회귀 테스트 `scripts/test_openbot_skill.py`를 포함합니다. |
-| **프로그래매틱 애니메이션·비디오 오퍼레이터 번들 (`programmatic-animation-video-operators`, 총 598개 스킬) + 레퍼런스 10종 보강** | 기존 `affectui`는 유지하고 로컬 비카탈로그 `~/.agents/skills/remotion` 충돌을 피하기 위해 `remotion-best-practices` 이름으로 소스 고정 오퍼레이터 스킬 3종을 추가했습니다: [`remotion-best-practices`](.agent-skills/remotion-best-practices/SKILL.md)(`creative-media` / `video`, [`remotion-dev/skills`](https://github.com/remotion-dev/skills) @ `5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a`, `NOASSERTION` / 이중 Remotion 라이선스), [`manim`](.agent-skills/manim/SKILL.md)(`creative-media` / `motion`, [`ManimCommunity/manim`](https://github.com/ManimCommunity/manim) @ `637c86fd63af247eee6adde55fb9280a8e2ac422`, `MIT`), [`motion-canvas`](.agent-skills/motion-canvas/SKILL.md)(`creative-media` / `motion`, [`motion-canvas/motion-canvas`](https://github.com/motion-canvas/motion-canvas) @ `7b91435c301d530351dcf5ebb91dd139c002e405`, `MIT`). `programmatic-animation-engines` 관계 그룹 신설 및 `video-production` 확장, `motion-primitives`(`motion`, `anime`, `lottie-web`, `TweenJS`, `shifty`, `ola`, `optimize-web-animations` 교차 링크)·`threejs-fundamentals`(`two.js`, `konva`, `lume`, `game-vfx` 교차 링크)·`video-production`(`gifenc`)에 MIT 라이브러리 10종 레퍼런스를 보강하고 `scripts/test_animation_skills_option_a.py`·문서·`SKILL.toon` 프로젝션을 동기화했습니다. |
 
 > 📜 이전 기록: [`changelog/ko/`](changelog/ko/) (월별 파일, 최신순).
 

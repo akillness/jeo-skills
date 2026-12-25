@@ -366,7 +366,7 @@ node ~/.agents/jev/jev-harness.mjs --profile "${JEV_PROFILE:?Select the current 
 
 ## 📚 Skills List
 
-> Generated from `.agent-skills/skills.json` · 625 skills · expand a category to see its skills.
+> Generated from `.agent-skills/skills.json` · 627 skills · expand a category to see its skills.
 
 ### 🌐 Web (95)
 
@@ -771,9 +771,9 @@ Subcategories: `developer-cli` (14), `ai-cli` (26), `media-cli` (1), `automation
 
 </details>
 
-### 🤖 AI & Agents (111)
+### 🤖 AI & Agents (112)
 
-Subcategories: `orchestration` (35), `agent-frameworks` (28), `skill-authoring` (7), `evaluation` (10), `memory` (10), `planning-review` (13), `discovery` (6), `prompting` (2)
+Subcategories: `orchestration` (36), `agent-frameworks` (28), `skill-authoring` (7), `evaluation` (10), `memory` (10), `planning-review` (13), `discovery` (6), `prompting` (2)
 
 <details>
 <summary>Show AI &amp; Agents skills</summary>
@@ -891,6 +891,7 @@ Subcategories: `orchestration` (35), `agent-frameworks` (28), `skill-authoring` 
 | `anydive` |
 | `lowb` |
 | `openbot` |
+| `lokospace` |
 
 </details>
 
@@ -1068,9 +1069,9 @@ Subcategories: `marketing` (7), `support` (2), `publishing` (1), `pm-toolkit` (5
 
 </details>
 
-### 🔧 Utilities (33)
+### 🔧 Utilities (34)
 
-Subcategories: `knowledge` (9), `files` (5), `git` (4), `workspace` (3), `project-management` (5), `productivity` (4), `general` (3)
+Subcategories: `knowledge` (9), `files` (5), `git` (4), `workspace` (4), `project-management` (5), `productivity` (4), `general` (3)
 
 <details>
 <summary>Show Utilities skills</summary>
@@ -1110,6 +1111,7 @@ Subcategories: `knowledge` (9), `files` (5), `git` (4), `workspace` (3), `projec
 | `beads` |
 | `orca` |
 | `cc-switch` |
+| `alma` |
 
 </details>
 
@@ -1149,6 +1151,12 @@ The manifest `.agent-skills/skills.json` is authoritative. Edit metadata there, 
 
 <!-- WHATS-NEW:START -->
 
+## 🆕 What's New in v2026-12-25
+
+| Change | Details |
+|--------|---------|
+| **Trending 10 security-filtered operators (`alma`, `lokospace`, `627 skills total`)** | Audited 10 GitHub candidates fail-closed across 5 gates (`2` accepted, `8` rejected; zero upstream source/binaries vendored), expanding the catalog from 625 to 627: [`alma`](.agent-skills/alma/SKILL.md) (`utilities` / `workspace`, [`yetone/alma`](https://github.com/yetone/alma) @ `ffd0e5582181b2c25b0d8188d705ff0a19fac1bd`, `v0.4.3041`, `MIT` plus disclosed third-party notices incl. `@strudel/web` `AGPL-3.0-or-later` and `elkjs` `EPL-2.0`; 14,819 files audited cleanly, gating `scripts/patch-ai-clone.mjs`, opt-in browser cookie import, `alma-macos-window.node`, and `RELAY_TOKEN_SECRET`), and [`lokospace`](.agent-skills/lokospace/SKILL.md) (`ai-agents` / `orchestration`, [`xingrui7878-crypto/LokoSpace-AI-Desktop`](https://github.com/xingrui7878-crypto/LokoSpace-AI-Desktop) @ `46dc68ce6575986cedfb0352192add4506f276a1`, `@lokospace/sdk` v`3.9.0`, `MIT` SDK/starter only with closed-source Desktop binary & hosted `https://mcp.sheverai.com/mcp` explicitly separated; 194 files audited cleanly). Rejected fail-closed: `uncensored-ai-photo-video-generators`, `ai-pentest`, `deepseek-pojia`, `AI-Image-Video-Generator`, `PawMuse`, `ai-model-access-guide`, `awesome-geo-benchmarks`, and `fuckAIGC`. Adds `trending-10-security-filtered-operators` bundle, `multi-agent-desktop-workspaces` group, extends `coding-agent-worktree-orchestrators`, 12 SHA-256 digests per skill, and `scripts/test_trending_10_security_filtered_skills.py`. |
+
 ## 🆕 What's New in v2026-12-24
 
 | Change | Details |
@@ -1174,14 +1182,6 @@ The manifest `.agent-skills/skills.json` is authoritative. Edit metadata there, 
 | Change | Details |
 |--------|---------|
 | **Web motion & 3D operators (`web-motion-3d-operators`, `603 skills total`) + 6 enriched references & 3 cross-notes** | Adds 3 source-pinned operator skills expanding the catalog from 600 to 603 skills: [`react-three-fiber`](.agent-skills/react-three-fiber/SKILL.md) (`web` / `graphics`, [`pmndrs/react-three-fiber`](https://github.com/pmndrs/react-three-fiber) @ `d23a8b4b6415ba8df3516a37d379c076c5343e28`, `v9.8.1`, `MIT`), [`pixijs`](.agent-skills/pixijs/SKILL.md) (`web` / `graphics`, [`pixijs/pixijs`](https://github.com/pixijs/pixijs) @ `faa85b9db4656c4cfcca7ad21a2d0049b18ff85b`, `v8.24.0`, `MIT`), and [`theatre-js`](.agent-skills/theatre-js/SKILL.md) (`creative-media` / `motion`, [`theatre-js/theatre`](https://github.com/theatre-js/theatre) @ `6ea82b938ea49609489f6377ded693ccc6ee8f5b`, `v0.7.0`, `@theatre/core` & `@theatre/r3f` `Apache-2.0` / `@theatre/studio` `AGPL-3.0-only`, last commit `2024-04-11`). Adds the `web-2d-3d-renderers` and `web-motion-3d-choreography` relationship groups, enriches `motion-primitives/references/web-animation-libraries.md` (`barba.js` `MIT`, `typed.js` `GPL-3.0-or-later`, `aos` `MIT`, `swiper` `MIT`, plus cross-notes for `GSAP` Standard license, `lenis` `MIT`, and `matter-js` `MIT`), adds `threejs-fundamentals/references/creative-coding-2d-libraries.md` (`paper.js` `MIT`, `p5.js` `LGPL-2.1`), and adds `scripts/test_web_motion_3d_option_a.py`. |
-
-## 🆕 What's New in v2026-12-20
-
-| Change | Details |
-|--------|---------|
-| **`ui-ux-pro-max` operator + Karpathy 4 principles reference (`600 skills total`)** | Adds source-pinned [`ui-ux-pro-max`](.agent-skills/ui-ux-pro-max/SKILL.md) (`web` / `design`, [`nextlevelbuilder/ui-ux-pro-max-skill`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) @ `8509e35047841af7ea840330e6b583047bdbb724`, `v2.15.0`, CLI `ui-ux-pro-max-cli@2.5.0`, `MIT` Basic tier; paid Premium at `uupm.cc` excluded), moving the catalog from 599 (`openbot` at `8313de9e9`) to 600 skills and extending `web-design` relationships while keeping `impeccable`, `design-system`, `web-design`, `3dviz-pro-max`, and `bundles["ui-design-repositories"]` untouched; includes 8 SHA-256 digests in `references/source.json`, `<=1536B` `SKILL.toon`, `references/upstream.md`, `evals/evals.json`, offline `scripts/preflight.py`, synchronized docs, and `scripts/test_ui_ux_pro_max_and_karpathy.py`. Absorbs Karpathy's four principles in original non-verbatim prose into `.agent-skills/ponytail/references/karpathy-4-principles.md` ([`multica-ai/andrej-karpathy-skills`](https://github.com/multica-ai/andrej-karpathy-skills) @ `2c606141936f1eeef17fa3043a72095b4765b9c2`, redirected from `forrestchang/andrej-karpathy-skills`, `NOASSERTION` — no root `LICENSE` file; `plugin.json`/`SKILL.md` declares `MIT`) with precedence rules vs `ponytail`/`superpowers`/`agentic-skills` and a 1-line pointer in `ponytail/SKILL.md`. Skips `Understand Anything` (covered by `graphify` and `codekb`). |
-| **`openbot` enterprise AI coworker workspace operator (`599 skills total`)** | Adds source-pinned [`openbot`](.agent-skills/openbot/SKILL.md) (`ai-agents` / `orchestration`, [`CopilotKit/openbot`](https://github.com/CopilotKit/openbot) @ `396ae50995f82e5919a21285ab37a74cd205fdfe`, `v1.3.1`, `MIT` app template; CopilotKit Intelligence separately licensed) and extends `paperclip-agent-orchestration`, covering desktop/Docker Compose/Kubernetes Helm (`openbot-bundle` / `openbot`) deployment, AG-UI multi-framework agent harnesses, MCP tools, default management opt-out (`--set openbot.management.enabled=false`), loopback/sandbox isolation, encrypted credentials, and non-rollbackable PostgreSQL upgrades with 6 SHA-256 digests in `references/source.json`, `<=1536B` `SKILL.toon`, `references/upstream.md`, `evals/evals.json`, offline `scripts/preflight.py`, synchronized docs, and `scripts/test_openbot_skill.py`. |
-| **Programmatic animation & video operators (`programmatic-animation-video-operators`, `598 skills total`) + 10 animation/renderer references** | Adds 3 source-pinned operator skills while leaving existing `affectui` untouched and naming the Remotion skill `remotion-best-practices` to avoid colliding with local non-catalog `~/.agents/skills/remotion`: [`remotion-best-practices`](.agent-skills/remotion-best-practices/SKILL.md) (`creative-media` / `video`, [`remotion-dev/skills`](https://github.com/remotion-dev/skills) @ `5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a`, `NOASSERTION` / dual-tier Remotion License), [`manim`](.agent-skills/manim/SKILL.md) (`creative-media` / `motion`, [`ManimCommunity/manim`](https://github.com/ManimCommunity/manim) @ `637c86fd63af247eee6adde55fb9280a8e2ac422`, `MIT`), and [`motion-canvas`](.agent-skills/motion-canvas/SKILL.md) (`creative-media` / `motion`, [`motion-canvas/motion-canvas`](https://github.com/motion-canvas/motion-canvas) @ `7b91435c301d530351dcf5ebb91dd139c002e405`, `MIT`). Adds the `programmatic-animation-engines` relationship group, extends `video-production`, enriches references with 10 MIT libraries across `motion-primitives` (`motion`, `anime`, `lottie-web`, `TweenJS`, `shifty`, `ola`, cross-linked from `optimize-web-animations`), `threejs-fundamentals` (`two.js`, `konva`, `lume`, cross-linked from `game-vfx`), and `video-production` (`gifenc`), and adds `scripts/test_animation_skills_option_a.py` plus synchronized docs and `SKILL.toon` projections. |
 
 > 📜 Older entries: [`changelog/en/`](changelog/en/) (monthly files, newest first).
 
