@@ -371,7 +371,7 @@ node ~/.agents/jev/jev-harness.mjs \
 
 ## 📚 스킬 목록
 
-> `.agent-skills/skills.json`에서 생성 · 628개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
+> `.agent-skills/skills.json`에서 생성 · 629개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
 
 ### 🌐 웹 (95개)
 
@@ -776,9 +776,9 @@ node ~/.agents/jev/jev-harness.mjs \
 
 </details>
 
-### 🤖 AI 및 에이전트 (113개)
+### 🤖 AI 및 에이전트 (114개)
 
-하위 분류: `orchestration` (36), `agent-frameworks` (29), `skill-authoring` (7), `evaluation` (10), `memory` (10), `planning-review` (13), `discovery` (6), `prompting` (2)
+하위 분류: `orchestration` (36), `agent-frameworks` (29), `skill-authoring` (7), `evaluation` (10), `memory` (11), `planning-review` (13), `discovery` (6), `prompting` (2)
 
 <details>
 <summary>스킬 보기</summary>
@@ -898,6 +898,7 @@ node ~/.agents/jev/jev-harness.mjs \
 | `openbot` |
 | `lokospace` |
 | `freefall` |
+| `funes` |
 
 </details>
 
@@ -1160,6 +1161,12 @@ PYTHONDONTWRITEBYTECODE=1 python3 scripts/changelog.py check
 
 <!-- WHATS-NEW:START -->
 
+## 🆕 v2026-12-27 업데이트
+
+| 변경 사항 | 상세 내용 |
+|--------|---------|
+| **Funes 크로스 에이전트 세션 메모리 오퍼레이터 (`funes`, 총 629개 스킬)** | [`huggingface/funes`](https://github.com/huggingface/funes) `3d02a042dc17d7af27f290b11220755cc63b2824`(`2026-12-16T08:52:58Z`, `Cargo.toml` `1.15.0+dev`, 최신 릴리스 `v1.15.0` `aab6d52d` 대비 `24`커밋 앞섬, `Apache-2.0`)의 167개 파일(`163` 텍스트, `4` 시각 문서 자산) 전수 보안 감사(`security-lint-skills.py` `0`건, IOC·웹훅·자격증명 유출·숨김 Unicode·네이티브 OS 바이너리 `0`건; 업스트림 코드·모델 미내장)를 마치고 [`funes`](.agent-skills/funes/SKILL.md)(`ai-agents` / `memory`)를 추가해 카탈로그를 628→629개로 확장했습니다. pipe-to-shell 없는 수동 `SHA256SUMS` 검증 및 Rust `1.99.1` 소스 빌드, append-only Lance 원문 회상과 로컬 BLAS/Metal/CUDA 임베딩·리랭킹, fail-closed TruffleHog 푸시 게이트(종료코드 `2`)·로컬 전용 `funes scrub`·미마스킹 로컬 대비 마스킹 원격 `funes export`, 읽기 전용 stdio `funes mcp`(`deny_unknown_fields`), 제3자 메모리 프롬프트 인젝션 주의, `DO_NOT_TRACK=1`/`FUNES_NO_TELEMETRY=1`, `knowledge-and-agent-memory` 관계 그룹 확장, `references/source.json` SHA-256 해시 12건, `scripts/test_funes_skill.py` 회귀 테스트를 포함합니다. |
+
 ## 🆕 v2026-12-26 업데이트
 
 | 변경 사항 | 상세 내용 |
@@ -1184,13 +1191,6 @@ PYTHONDONTWRITEBYTECODE=1 python3 scripts/changelog.py check
 | 변경 사항 | 상세 내용 |
 |--------|---------|
 | **디자인 스튜디오 15종 오퍼레이터 (`design-studio-15`, 총 618개 스킬)** | 디자인 스튜디오 15개 저장소를 보안·라이선스 감사한 결과(IOC/숨김 Unicode/악성 로더 0건), 기존 4종(`design-taste-frontend` `ccbc156` vs HEAD `bada7b7` +1,957커밋 지연, `open-design` 미고정·구버전 `MIT` vs 라이브 `Apache-2.0`, `superdesign` `superdesigndev/superdesign-skill` @ `f9f05cd` 최신·AGPL-3.0+Enterprise 레거시 대체, `react-bits` 미고정·라이브 `MIT + Commons Clause v1.0`)은 변경 없이 유지하고 누락된 11종을 소스 고정 오퍼레이터 스킬로 추가해 카탈로그를 607→618개로 확장했습니다: [`frontend-design`](.agent-skills/frontend-design/SKILL.md)(`Apache-2.0`), [`magicui`](.agent-skills/magicui/SKILL.md)(`MIT`), [`scroll-craft`](.agent-skills/scroll-craft/SKILL.md)(`MIT`), [`threeui`](.agent-skills/threeui/SKILL.md)(`MIT` Community 전용·Pro 제외·`OFL-1.1` 폰트), [`morphicons`](.agent-skills/morphicons/SKILL.md)(`MIT`), [`pattern-craft`](.agent-skills/pattern-craft/SKILL.md)(`MIT`·JSX/Tailwind 전용), [`flexoki`](.agent-skills/flexoki/SKILL.md)(`MIT`), [`departure-mono`](.agent-skills/departure-mono/SKILL.md)(`MIT AND OFL-1.1`), [`fluentui-emoji`](.agent-skills/fluentui-emoji/SKILL.md)(`MIT`·sparse-checkout/CDN 전용), [`app-store-screenshots`](.agent-skills/app-store-screenshots/SKILL.md)(`MIT`·`capture-iphone-duo.sh` eval/손쉬운 사용 주의), [`figma-to-code`](.agent-skills/figma-to-code/SKILL.md)(`GPL-3.0-only` 엄격 카피레프트·코드 미내장). `design-studio-stack` 관계 그룹 신설, `web-design`에 `frontend-design` 추가(`ui-design-repositories` 10종 유지), `scripts/test_design_studio_15_skills.py` 회귀 테스트를 포함합니다. |
-
-## 🆕 v2026-12-22 업데이트
-
-| 변경 사항 | 상세 내용 |
-|--------|---------|
-| **온톨로지 스택 오퍼레이터 (`ontology-stack-operators`, 총 607개 스킬)** | 6개 온톨로지 저장소 목록 중 기존 [`auto-ontology`](.agent-skills/auto-ontology/SKILL.md)·[`helix-foundry`](.agent-skills/helix-foundry/SKILL.md)·[`open-ontologies`](.agent-skills/open-ontologies/SKILL.md) 3종은 중복·덮어쓰기 없이 유지하고(업스트림 HEAD 대비 각 +66·+3,581·+484 커밋 뒤처짐 확인), 누락된 3종을 소스 고정 오퍼레이터 스킬로 추가해 카탈로그를 604→607개로 확장했습니다: [`ontology-anything`](.agent-skills/ontology-anything/SKILL.md)(`web` / `data`, [`gogoymh/ontology-anything`](https://github.com/gogoymh/ontology-anything) @ `70ed464b4562df8495e65836a2cafdcfa81c1747`, `v0.1.0`, `Apache-2.0`, 한국어 HWP/멀티모달 출처 근거 추출), [`ontology-playground`](.agent-skills/ontology-playground/SKILL.md)(`web` / `data`, [`microsoft/Ontology-Playground`](https://github.com/microsoft/Ontology-Playground) @ `7bf7acb427424ce68f917fa26f484fb06ca42051`, Preview, `MIT`, 브라우저 시각 설계·RDF/XML 내보내기·Turtle 입력 미지원), [`unity-ontology`](.agent-skills/unity-ontology/SKILL.md)(`infrastructure` / `cloud-data`, [`unitycatalog/unitycatalog`](https://github.com/unitycatalog/unitycatalog/tree/ontology) **`ontology` 브랜치** @ `b71d00c6a4ce56a24d05c8c3d056de25d1f749cf`, `0.9.0-SNAPSHOT`, `Apache-2.0`, 실험적 카탈로그 거버넌스·MCP·기본 인증 비활성 주의). `ontology-stack-operators` 번들, `ontology-six-stage-lifecycle` 관계 그룹, `ontology-and-code-graphs` 확장, `references/source.json` SHA-256 해시, `<=1536B` `SKILL.toon`, `references/upstream.md`, `evals/evals.json`, 오프라인 `scripts/preflight.py`, `scripts/test_ontology_stack_operators.py`를 포함합니다. |
-| **`cinetic` 오퍼레이터 스킬 추가 (총 604개 스킬)** | [`Leonxlnx/cinetic`](https://github.com/Leonxlnx/cinetic)(`3f7836b6b7b49f09c4b9768d8930b1ca8004164b`, `v3.0.0`, `MIT`)에 소스 고정된 [`cinetic`](.agent-skills/cinetic/SKILL.md)(`creative-media` / `video`)를 추가했습니다. Cinetic Studio v3(렌더러 무관 연출, 키네틱 타이포그래피, 컴포지팅 효과, 페이싱 리뷰, 로컬 믹스 비교)와 레거시 Cinetic 2 Remotion 키트(Remotion 이중 라이선스 및 외부 오디오 카탈로그 주의 포함)를 다루며 `cinetic-video-production` 관계 그룹, 7개 파일 SHA-256 해시(`references/source.json`), `<=1536B` `SKILL.toon`, `references/upstream.md`, `evals/evals.json`, 오프라인 `scripts/preflight.py`를 포함합니다. |
 
 > 📜 이전 기록: [`changelog/ko/`](changelog/ko/) (월별 파일, 최신순).
 

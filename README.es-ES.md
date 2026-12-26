@@ -369,7 +369,7 @@ Consulta la [guía de instalación](setup-all-skills-prompt.md#jev-control-plane
 
 ## 📚 Lista de Habilidades
 
-> Generado desde `.agent-skills/skills.json` · 628 habilidades · despliega una categoría para ver sus habilidades.
+> Generado desde `.agent-skills/skills.json` · 629 habilidades · despliega una categoría para ver sus habilidades.
 
 ### 🌐 Web (95)
 
@@ -774,9 +774,9 @@ Subcategorías: `developer-cli` (14), `ai-cli` (26), `media-cli` (1), `automatio
 
 </details>
 
-### 🤖 IA y Agentes (113)
+### 🤖 IA y Agentes (114)
 
-Subcategorías: `orchestration` (36), `agent-frameworks` (29), `skill-authoring` (7), `evaluation` (10), `memory` (10), `planning-review` (13), `discovery` (6), `prompting` (2)
+Subcategorías: `orchestration` (36), `agent-frameworks` (29), `skill-authoring` (7), `evaluation` (10), `memory` (11), `planning-review` (13), `discovery` (6), `prompting` (2)
 
 <details>
 <summary>Ver habilidades</summary>
@@ -896,6 +896,7 @@ Subcategorías: `orchestration` (36), `agent-frameworks` (29), `skill-authoring`
 | `openbot` |
 | `lokospace` |
 | `freefall` |
+| `funes` |
 
 </details>
 

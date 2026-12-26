@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "skill": "funes",
+  "repository": "huggingface/funes",
+  "branch": "main",
+  "commit": "3d02a042dc17d7af27f290b11220755cc63b2824",
+  "commit_date": "2026-12-16T08:52:58Z",
+  "package": "funes",
+  "package_version": "1.15.0+dev",
+  "latest_release_tag": "v1.15.0",
+  "latest_release_commit": "aab6d52dbb628c72b3f0787e8873033925ece9be",
+  "pinned_at": "2026-12-27",
+  "license": "Apache-2.0",
+  "license_notes": {
+    "repository": "Root LICENSE is Apache License 2.0 (11,350 bytes); Cargo.toml declares license = \"Apache-2.0\".",
+    "optional_models": "Not bundled; downloaded on first use into standard HF cache (BAAI/bge-small-en-v1.5, intfloat/multilingual-e5-small, Alibaba-NLP/gte-reranker-modernbert-base).",
+    "optional_integrations": "Maintained agent integrations live separately in huggingface/funes-integrations and are installed on demand via funes add.",
+    "optional_secret_scanner": "trufflehog (github.com/trufflesecurity/trufflehog) is external and required by funes push and funes scrub."
+  },
+  "security_audit": {
+    "status": "clean",
+    "audited_files": 167,
+    "notes": [
+      "0 findings from scripts/security-lint-skills.py across all 167 files (163 text, 4 binary) at 3d02a042.",
+      "0 LeaderboardCoup IOCs, 0 Telegram/Discord/Slack/webhook exfiltration endpoints, 0 credential/SSH/AWS/browser-cookie/wallet exfiltration, 0 hidden Unicode Tag/BiDi/zero-width controls, and 0 native OS binaries.",
+      "All 4 binary files are visual docs assets (docs/img/logo.png, docs/img/ask.gif, docs/img/recall.gif, docs/img/cross-agents.gif); src/inference/cuda/kernels.ptx is ASCII PTX verified against kernels.cu SHA-256.",
+      "Defense-in-depth verified: fail-closed TruffleHog egress gate on funes push (exit 2 when all rows withheld), funes scrub local version sweep, read-only stdio funes mcp with deny_unknown_fields, UID/mode 0o022 & 16 MiB archive checks in src/agents/registry.rs, private-by-default Hub repos, explicit non-fallback on funes export --memory, and DO_NOT_TRACK=1 / FUNES_NO_TELEMETRY=1 opt-out.",
+      "Version provenance: Cargo.toml declares 1.15.0+dev at main HEAD 3d02a042 (24 commits ahead of / 0 behind latest release v1.15.0 at aab6d52d).",
+      "Zero upstream source code, binaries, models, or assets are vendored into jeo-skills."
+    ]
+  },
+  "files": [
+    {
+      "path": "LICENSE",
+      "size": 11350,
+      "sha256": "d71eb18c003b74daec4f43e0836be13590b3448f38ebf07c0d0911eed8fcc6a7",
+      "url": "https://github.com/huggingface/funes/blob/3d02a042dc17d7af27f290b11220755cc63b2824/LICENSE"
+    },
+    {
+      "path": "README.md",
+      "size": 11221,
+      "sha256": "fd5d3b709fdf028076a6cfd76761f492b5264528205417543d9f01109d034fa5",
+      "url": "https://github.com/huggingface/funes/blob/3d02a042dc17d7af27f290b11220755cc63b2824/README.md"
+    },
+    {
+      "path": "SECURITY.md",
+      "size": 3091,
+      "sha256": "a477bed86154e906b8f196d175dbaaff9c0ae57398a1884fe78a76b78298327a",
+      "url": "https://github.com/huggingface/funes/blob/3d02a042dc17d7af27f290b11220755cc63b2824/SECURITY.md"
+    },
+    {
+      "path": "AGENTS.md",
+      "size": 6907,
+      "sha256": "319b01486c8b740cea6fd5f9534e735a9fa689686a2ac6a2d3afc7ed4692dd39",
+      "url": "https://github.com/huggingface/funes/blob/3d02a042dc17d7af27f290b11220755cc63b2824/AGENTS.md"
+    },
+    {
+      "path": "Cargo.toml",
+      "size": 9466,
+      "sha256": "a74e154f3c967555b094343d83b76747278e0a1ed755367f4aa246bf07152602",
+      "url": "https://github.com/huggingface/funes/blob/3d02a042dc17d7af27f290b11220755cc63b2824/Cargo.toml"
+    },
+    {
+      "path": "rust-toolchain.toml",
+      "size": 283,
+      "sha256": "f46e97d27beb76f256eae35541d5ef1c139787a4b312be8f5816c2d7e210b31d",
+      "url": "https://github.com/huggingface/funes/blob/3d02a042dc17d7af27f290b11220755cc63b2824/rust-toolchain.toml"
+    },
+    {
+      "path": "build.rs",
+      "size": 1287,
+      "sha256": "3c141d7094cdba5fd945ebf2729e9970c9d4a34f519f55895c6ad91ec0cfde21",
+      "url": "https://github.com/huggingface/funes/blob/3d02a042dc17d7af27f290b11220755cc63b2824/build.rs"
+    },
+    {
+      "path": "src/main.rs",
+      "size": 23542,
+      "sha256": "206ef1ebcb7684f9b015f77886f4264e687c43c757532c3359ac601cf1efd2f0",
+      "url": "https://github.com/huggingface/funes/blob/3d02a042dc17d7af27f290b11220755cc63b2824/src/main.rs"
+    },
+    {
+      "path": "src/commands/mcp.rs",
+      "size": 19531,
+      "sha256": "0285d36128036403ffb0d5d098d218979dc72328eab611aab283a9b3d0808653",
+      "url": "https://github.com/huggingface/funes/blob/3d02a042dc17d7af27f290b11220755cc63b2824/src/commands/mcp.rs"
+    },
+    {
+      "path": "src/scan.rs",
+      "size": 24964,
+      "sha256": "36d3478daa7aed80d3e7910222e8d5cd3e4c5aa1fd7719e4fb440b2450e2b0c5",
+      "url": "https://github.com/huggingface/funes/blob/3d02a042dc17d7af27f290b11220755cc63b2824/src/scan.rs"
+    },
+    {
+      "path": "src/inference.rs",
+      "size": 16970,
+      "sha256": "485de82bf4a0692c3b196a1f00e91d665e9497a7b01a3e7d3b61f253a9cbdfe4",
+      "url": "https://github.com/huggingface/funes/blob/3d02a042dc17d7af27f290b11220755cc63b2824/src/inference.rs"
+    },
+    {
+      "path": "src/agents/registry.rs",
+      "size": 87761,
+      "sha256": "156359dc4ddff55e83d7b5975670b1695aec289894b0be56af434aaf25195b0d",
+      "url": "https://github.com/huggingface/funes/blob/3d02a042dc17d7af27f290b11220755cc63b2824/src/agents/registry.rs"
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    },
+    {
+      "name": "cargo"
+    },
+    {
+      "name": "rustc"
+    },
+    {
+      "name": "funes"
+    },
+    {
+      "name": "trufflehog"
+    },
+    {
+      "name": "hf"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

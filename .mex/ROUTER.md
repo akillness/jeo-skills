@@ -16,7 +16,7 @@ edges:
     condition: when checking code-to-knowledge pairings, query history links, or active work memory
   - target: patterns/INDEX.md
     condition: when starting a task — check the pattern index for a matching pattern file
-last_updated: 2026-12-26
+last_updated: 2026-12-27
 ---
 
 # Session Bootstrap
@@ -28,6 +28,7 @@ Then read this file fully before doing anything else in this session.
 ## Current Project State
 
 **Working:**
+  - 2026-12-27 `funes` 크로스 에이전트 세션 메모리 오퍼레이터 추가 (629 스킬 카탈로그; `bcfebf7b0` 기준 628→629): [`huggingface/funes`](https://github.com/huggingface/funes) `3d02a042dc17d7af27f290b11220755cc63b2824`(`2026-12-16T08:52:58Z`, `Cargo.toml` `1.15.0+dev`, 최신 릴리스 `v1.15.0` `aab6d52d` 대비 +24커밋, `Apache-2.0`) 167개 파일 보안 감사 완료(`security-lint-skills.py` 0건, IOC/웹훅/숨김 Unicode/네이티브 OS 바이너리 0건; 시각 문서 자산 4개; 업스트림 코드·모델 미내장) 후 [`funes`](../.agent-skills/funes/SKILL.md)(`ai-agents/memory`) 추가 + `knowledge-and-agent-memory` 관계 그룹 확장·12개 SHA-256 해시·`scripts/test_funes_skill.py`·CI·문서 동기화.
   - 2026-12-26 `freefall` 음성·화면 데스크톱 에이전트 오퍼레이터 추가 (628 스킬 카탈로그; `f2dc45fb1` 기준 627→628): [`walidboulanouar/freefall`](https://github.com/walidboulanouar/freefall) `855d3eeb535fd69f07bb223c2dac695e5e71addf`(`2026-12-26T11:36:10Z`, 소스 `0.3.1`, 최신 릴리스 `v0.3.2` 분기 커밋 `23c2f77a`, `MIT`) 1,155개 파일 보안 감사 완료(`security-lint-skills.py` 0건, IOC/웹훅/숨김 Unicode/네이티브 OS 바이너리 0건; 시각 자산 21개 + `.wav` 픽스처 16개; 업스트림 코드·모델 미내장) 후 [`freefall`](../.agent-skills/freefall/SKILL.md)(`ai-agents/agent-frameworks`) 추가 + `computer-use-agents` 관계 그룹 확장·12개 SHA-256 해시·`scripts/test_freefall_skill.py`·CI·문서 동기화.
   - 2026-12-25 트렌딩 10종 보안 필터 오퍼레이터 `alma`·`lokospace` 추가 (627 스킬 카탈로그; `e1b64929a` 기준 625→627): 10개 GitHub 후보 5-게이트 fail-closed 감사(`2`건 승인, `8`건 반려 — `uncensored-ai-photo-video-generators`, `ai-pentest`, `deepseek-pojia`, `AI-Image-Video-Generator`, `PawMuse`, `ai-model-access-guide`, `awesome-geo-benchmarks`, `fuckAIGC` 제외; 업스트림 코드·바이너리 미내장) 후 [`alma`](../.agent-skills/alma/SKILL.md)(`utilities/workspace`, `yetone/alma` @ `ffd0e558`, `v0.4.3041`, `MIT` + 제3자 고지, 14,819개 파일 감사) 및 [`lokospace`](../.agent-skills/lokospace/SKILL.md)(`ai-agents/orchestration`, `xingrui7878-crypto/LokoSpace-AI-Desktop` @ `46dc68ce`, `@lokospace/sdk` v`3.9.0`, `MIT` SDK 한정·폐쇄형 바이너리/호스팅 `mcp.sheverai.com` 분리, 194개 파일 감사) 추가 + `trending-10-security-filtered-operators` 번들·`multi-agent-desktop-workspaces` 그룹·`coding-agent-worktree-orchestrators` 확장·각 12개 SHA-256·`scripts/test_trending_10_security_filtered_skills.py`·CI·문서 동기화.
   - 2026-12-24 `spannercg` 엔터프라이즈 코드 그래프 오퍼레이터 추가 (625 스킬 카탈로그; `b15b03a8c` 기준 624→625): [`cloudspannerecosystem/spannercg`](https://github.com/cloudspannerecosystem/spannercg) `e647ecc3732369f3ac5bdcbfcb592a780374b997`(`2026-12-22T22:48:43Z`, `@google-cloud/spannercg` v`0.1.19`, `MIT` — Google LLC & Colby Mchenry) 652개 파일 보안 감사 완료(IOC/숨김 Unicode/BiDi/난독화 로더/네이티브 OS 바이너리 0건; PNG 3장 + tree-sitter `.wasm` 29개; 코드·플러그인 미내장) 후 [`spannercg`](../.agent-skills/spannercg/SKILL.md)(`engineering/code-navigation`) 추가 + `code-graph-navigation` 관계 그룹 신설·`ontology-and-code-graphs` 확장·12개 파일 SHA-256·`scripts/test_spannercg_skill.py`·CI·문서 동기화.

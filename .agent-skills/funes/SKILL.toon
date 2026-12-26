@@ -1,0 +1,18 @@
+N:funes
+D:Operate huggingface/funes (Apache-2.0, 1.15.0+dev at 3d02a042, latest release v1.15.0), the single-binary Rust cross-agent verbatim session memory over append-only Lance datasets with local BLAS/Metal/CUDA embeddings (BA
+G:funes ai-agents memory huggingface agent-memory session-recall lance mcp rust trufflehog atif cross-agent
+U[5]:
+  Cross-agent verbatim session recall: index past transcripts from multiple coding agents into a single append-o
+  Verified installation and source builds: inspect prebuilt release artifacts (SHA256SUMS) or build the pinned R
+  Safe publishing, scrubbing, and trajectory export: publish selected or all embedded chunks to a private-by-def
+  Read-only MCP and one-shot grounding: expose recall, get, sessions, scan, sketch, and status over stdio (funes
+  Sibling & Overlap Disambiguation
+S[6]{n,action}:
+  1,Run offline preflight first
+  2,Install safely without remote pipe-to-shell scripts
+  3,Do not execute remote pipe-to-shell or PowerShell download-and-execute one-liners
+  4,For prebuilt releases (funes-x86_64-linux; funes-aarch64-linux; funes-arm64-apple-darwin; funes-x86_64-windows
+  5,For reproducible provenance; build from source at the audited commit (rust-toolchain.toml pins Rust 1.99.1): c
+  6,Manage local memory isolation; embedding models; and --memory precedence
+R[1]:
+  Pinned upstream commit 3d02a042dc17d7af27f290b11220755cc63b2824

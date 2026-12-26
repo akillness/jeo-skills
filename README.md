@@ -366,7 +366,7 @@ node ~/.agents/jev/jev-harness.mjs --profile "${JEV_PROFILE:?Select the current 
 
 ## 📚 Skills List
 
-> Generated from `.agent-skills/skills.json` · 628 skills · expand a category to see its skills.
+> Generated from `.agent-skills/skills.json` · 629 skills · expand a category to see its skills.
 
 ### 🌐 Web (95)
 
@@ -771,9 +771,9 @@ Subcategories: `developer-cli` (14), `ai-cli` (26), `media-cli` (1), `automation
 
 </details>
 
-### 🤖 AI & Agents (113)
+### 🤖 AI & Agents (114)
 
-Subcategories: `orchestration` (36), `agent-frameworks` (29), `skill-authoring` (7), `evaluation` (10), `memory` (10), `planning-review` (13), `discovery` (6), `prompting` (2)
+Subcategories: `orchestration` (36), `agent-frameworks` (29), `skill-authoring` (7), `evaluation` (10), `memory` (11), `planning-review` (13), `discovery` (6), `prompting` (2)
 
 <details>
 <summary>Show AI &amp; Agents skills</summary>
@@ -893,6 +893,7 @@ Subcategories: `orchestration` (36), `agent-frameworks` (29), `skill-authoring` 
 | `openbot` |
 | `lokospace` |
 | `freefall` |
+| `funes` |
 
 </details>
 
@@ -1152,6 +1153,12 @@ The manifest `.agent-skills/skills.json` is authoritative. Edit metadata there, 
 
 <!-- WHATS-NEW:START -->
 
+## 🆕 What's New in v2026-12-27
+
+| Change | Details |
+|--------|---------|
+| **Funes cross-agent session memory operator (`funes`, `629 skills total`)** | Audited all 167 files (`163` text, `4` visual docs assets) of [`huggingface/funes`](https://github.com/huggingface/funes) at `3d02a042dc17d7af27f290b11220755cc63b2824` (`2026-12-16T08:52:58Z`, `Cargo.toml` `1.15.0+dev`, `24` commits ahead of `v1.15.0` at `aab6d52d`, `Apache-2.0`; `0` `security-lint-skills.py` findings, `0` IOCs/webhooks/credential exfil/hidden Unicode/native OS binaries; zero vendored code/models) and added [`funes`](.agent-skills/funes/SKILL.md) (`ai-agents` / `memory`, `628 -> 629`). Covers manual `SHA256SUMS` verification and pinned Rust `1.99.1` source builds without pipe-to-shell, single-binary Lance verbatim recall with local BLAS/Metal/CUDA embeddings & reranking, fail-closed TruffleHog push gate (exit `2`) / local-only `funes scrub` / unredacted local vs redacted remote `funes export`, read-only stdio `funes mcp` (`deny_unknown_fields`), untrusted third-party memory prompt-injection hygiene, `DO_NOT_TRACK=1`/`FUNES_NO_TELEMETRY=1`, extended `knowledge-and-agent-memory`, 12 SHA-256 digests in `references/source.json`, and `scripts/test_funes_skill.py`. |
+
 ## 🆕 What's New in v2026-12-26
 
 | Change | Details |
@@ -1176,13 +1183,6 @@ The manifest `.agent-skills/skills.json` is authoritative. Edit metadata there, 
 | Change | Details |
 |--------|---------|
 | **Design studio 15 operators (`design-studio-15`, `618 skills total`)** | Audited all 15 design-studio repositories (`0` IOCs/Unicode tag/malicious loaders). Preserved 4 already-covered skills untouched (`design-taste-frontend` pinned `ccbc156` vs HEAD `bada7b7`, +1,957 commits behind; `open-design` unpinned / legacy `MIT` vs live `Apache-2.0`; `superdesign` `superdesigndev/superdesign-skill` @ `f9f05cd` up-to-date, superseding unmaintained AGPL-3.0+Enterprise `superdesigndev/superdesign`; `react-bits` unpinned / live `MIT + Commons Clause v1.0`) and added 11 missing source-pinned operator skills (`607 -> 618`): [`frontend-design`](.agent-skills/frontend-design/SKILL.md) (`anthropics/skills` subpath `skills/frontend-design` @ `719bc4d`, `Apache-2.0`), [`magicui`](.agent-skills/magicui/SKILL.md) (`magicuidesign/magicui` @ `1371278`, `MIT`), [`scroll-craft`](.agent-skills/scroll-craft/SKILL.md) (`nateherkai/scroll-craft` @ `75d81f7`, `MIT`), [`threeui`](.agent-skills/threeui/SKILL.md) (`MengTo/threeui` @ `68802d5`, `MIT` Community only; Pro/Beta excluded; `OFL-1.1` fonts), [`morphicons`](.agent-skills/morphicons/SKILL.md) (`guillermolg00/morphicons` @ `8c3e3c7`, `MIT`), [`pattern-craft`](.agent-skills/pattern-craft/SKILL.md) (`megh-bari/pattern-craft` @ `1550af7`, `MIT`, JSX + Tailwind only), [`flexoki`](.agent-skills/flexoki/SKILL.md) (`kepano/flexoki` @ `8d723ba`, `MIT`), [`departure-mono`](.agent-skills/departure-mono/SKILL.md) (`rektdeckard/departure-mono` @ `75152a3`, `MIT AND OFL-1.1`), [`fluentui-emoji`](.agent-skills/fluentui-emoji/SKILL.md) (`microsoft/fluentui-emoji` @ `1ffb34c`, `MIT`, sparse-checkout/CDN only), [`app-store-screenshots`](.agent-skills/app-store-screenshots/SKILL.md) (`ParthJadhav/app-store-screenshots` @ `6c45ef6`, `MIT`, `capture-iphone-duo.sh` eval/Accessibility caveat), and [`figma-to-code`](.agent-skills/figma-to-code/SKILL.md) (`bernaferrari/FigmaToCode` @ `d279a71`, `GPL-3.0-only` strict copyleft, zero code vendored). Adds `design-studio-stack` relationship group, appends `frontend-design` to `web-design`, keeps `bundles["ui-design-repositories"]` at 10 members, and adds `scripts/test_design_studio_15_skills.py`. |
-
-## 🆕 What's New in v2026-12-22
-
-| Change | Details |
-|--------|---------|
-| **Ontology stack operators (`ontology-stack-operators`, `607 skills total`)** | Adds the 3 missing source-pinned ontology operator skills from the 6-repo ontology stack (`604 -> 607`), keeping existing [`auto-ontology`](.agent-skills/auto-ontology/SKILL.md), [`helix-foundry`](.agent-skills/helix-foundry/SKILL.md), and [`open-ontologies`](.agent-skills/open-ontologies/SKILL.md) intact (stale vs upstream HEAD: +66, +3,581, and +484 commits respectively): [`ontology-anything`](.agent-skills/ontology-anything/SKILL.md) (`web` / `data`, [`gogoymh/ontology-anything`](https://github.com/gogoymh/ontology-anything) @ `70ed464b4562df8495e65836a2cafdcfa81c1747`, `v0.1.0`, `Apache-2.0`, Korean HWP/multimodal provenance extraction), [`ontology-playground`](.agent-skills/ontology-playground/SKILL.md) (`web` / `data`, [`microsoft/Ontology-Playground`](https://github.com/microsoft/Ontology-Playground) @ `7bf7acb427424ce68f917fa26f484fb06ca42051`, Preview, `MIT`, visual browser designer & RDF/XML export; no Turtle input), and [`unity-ontology`](.agent-skills/unity-ontology/SKILL.md) (`infrastructure` / `cloud-data`, [`unitycatalog/unitycatalog`](https://github.com/unitycatalog/unitycatalog/tree/ontology) branch **`ontology`** @ `b71d00c6a4ce56a24d05c8c3d056de25d1f749cf`, `0.9.0-SNAPSHOT`, `Apache-2.0`, experimental catalog governance & MCP; auth OFF by default). Adds the `ontology-stack-operators` bundle and `ontology-six-stage-lifecycle` relationship group, extends `ontology-and-code-graphs`, includes verified SHA-256 digests in `references/source.json`, `<=1536B` `SKILL.toon`, `references/upstream.md`, `evals/evals.json`, offline `scripts/preflight.py`, and `scripts/test_ontology_stack_operators.py`. |
-| **`cinetic` operator skill (`604 skills total`)** | Adds source-pinned [`cinetic`](.agent-skills/cinetic/SKILL.md) (`creative-media` / `video`, [`Leonxlnx/cinetic`](https://github.com/Leonxlnx/cinetic) @ `3f7836b6b7b49f09c4b9768d8930b1ca8004164b`, `v3.0.0`, `MIT`), covering Cinetic Studio v3 (renderer-agnostic directing, kinetic lettering, compositing effects, pace review, local mix comparison) and the legacy Cinetic 2 Remotion kit (with Remotion dual-tier license and third-party audio/catalog caveats). Adds the `cinetic-video-production` relationship group, 7 SHA-256 digests in `references/source.json`, `<=1536B` `SKILL.toon`, `references/upstream.md`, `evals/evals.json`, and offline `scripts/preflight.py`. |
 
 > 📜 Older entries: [`changelog/en/`](changelog/en/) (monthly files, newest first).
 

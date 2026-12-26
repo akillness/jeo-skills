@@ -492,3 +492,11 @@ These two accepted source-pinned operator skills form the `trending-10-security-
 | `freefall` | [walidboulanouar/freefall @ 855d3eeb](https://github.com/walidboulanouar/freefall/tree/855d3eeb535fd69f07bb223c2dac695e5e71addf) (source `0.3.1`; latest release `v0.3.2` on diverged commit `23c2f77a`) | MIT (`Copyright (c) 2026 Freefall contributors`); optional on-device ONNX STT models are not bundled (NVIDIA Parakeet/Canary `CC-BY-4.0`, OpenAI Whisper `MIT`, pinned by HF revision + SHA-256); optional Dexter-1 0.8B pointer lane (`Apache-2.0`, Steelman Labs) is not bundled; Rust `clients/deny.toml` allows `MIT`, `Apache-2.0`, `Unicode-3.0`, `Unlicense`, and `IJG` only |
 
 This source-pinned operator skill (`ai-agents` / `agent-frameworks`) extends the `computer-use-agents` relationship group alongside `agent-s`, `typesafe-computer-use`, `agent-desktop`, `anydive`, and `stardive`. Zero upstream source code, binaries, models, or assets are vendored; 12 verified upstream file SHA-256 digests are recorded in `.agent-skills/freefall/references/source.json`.
+
+## Funes cross-agent session memory operator
+
+| Component | Source | License / Terms |
+|-----------|--------|-----------------|
+| `funes` | [huggingface/funes @ 3d02a042](https://github.com/huggingface/funes/tree/3d02a042dc17d7af27f290b11220755cc63b2824) (`Cargo.toml` `1.15.0+dev`, 24 commits ahead of `v1.15.0` at `aab6d52d`) | Apache-2.0 (`LICENSE`, 11,350 bytes); optional on-demand HF models are not bundled (`BAAI/bge-small-en-v1.5`, `intfloat/multilingual-e5-small`, `Alibaba-NLP/gte-reranker-modernbert-base`); maintained agent integrations live separately in `huggingface/funes-integrations`; external secret scanner `trufflehog` (`github.com/trufflesecurity/trufflehog`) is required for `funes push` and `funes scrub` |
+
+This source-pinned operator skill (`ai-agents` / `memory`) extends the `knowledge-and-agent-memory` relationship group alongside `memmachine`, `memori`, `memsearch`, `okf-agent-memory`, `obsidian-second-brain`, `rowboat`, `ai-knowledge-management-platform`, `knowledge-catalog`, `agent-beacon`, and `mirabase`. Zero upstream source code, binaries, models, or assets are vendored; 12 verified upstream file SHA-256 digests are recorded in `.agent-skills/funes/references/source.json`.
