@@ -366,7 +366,7 @@ node ~/.agents/jev/jev-harness.mjs --profile "${JEV_PROFILE:?Select the current 
 
 ## 📚 Skills List
 
-> Generated from `.agent-skills/skills.json` · 627 skills · expand a category to see its skills.
+> Generated from `.agent-skills/skills.json` · 628 skills · expand a category to see its skills.
 
 ### 🌐 Web (95)
 
@@ -771,9 +771,9 @@ Subcategories: `developer-cli` (14), `ai-cli` (26), `media-cli` (1), `automation
 
 </details>
 
-### 🤖 AI & Agents (112)
+### 🤖 AI & Agents (113)
 
-Subcategories: `orchestration` (36), `agent-frameworks` (28), `skill-authoring` (7), `evaluation` (10), `memory` (10), `planning-review` (13), `discovery` (6), `prompting` (2)
+Subcategories: `orchestration` (36), `agent-frameworks` (29), `skill-authoring` (7), `evaluation` (10), `memory` (10), `planning-review` (13), `discovery` (6), `prompting` (2)
 
 <details>
 <summary>Show AI &amp; Agents skills</summary>
@@ -892,6 +892,7 @@ Subcategories: `orchestration` (36), `agent-frameworks` (28), `skill-authoring` 
 | `lowb` |
 | `openbot` |
 | `lokospace` |
+| `freefall` |
 
 </details>
 
@@ -1151,6 +1152,12 @@ The manifest `.agent-skills/skills.json` is authoritative. Edit metadata there, 
 
 <!-- WHATS-NEW:START -->
 
+## 🆕 What's New in v2026-12-26
+
+| Change | Details |
+|--------|---------|
+| **Freefall voice-and-screen desktop agent operator (`freefall`, `628 skills total`)** | Audited all 1,155 files (`1,118` text, `37` binary) of [`walidboulanouar/freefall`](https://github.com/walidboulanouar/freefall) at `855d3eeb535fd69f07bb223c2dac695e5e71addf` (`2026-12-26T11:36:10Z`, source `0.3.1`, latest release `v0.3.2` on diverged commit `23c2f77a`, `MIT` — `Copyright (c) 2026 Freefall contributors`; `0` `security-lint-skills.py` findings, `0` IOCs/webhooks/credential exfil/hidden Unicode in non-test files/native OS binaries; 21 visual assets + 16 `.wav` voice fixtures; zero vendored code/models) and added [`freefall`](.agent-skills/freefall/SKILL.md) (`ai-agents` / `agent-frameworks`, `627 -> 628`). Covers official-release `SHA256SUMS` + `gh attestation verify` and look-alike rejection, Apple silicon / ad-hoc signing / OS permission targets, Private mode / local ONNX & `whisper-local` STT / password-blackout gaps / `CWD_CONFIG_UNTRUSTED` / double-Esc kill switch, loopback bearer-authenticated `freefall mcp`, extended `computer-use-agents`, 12 SHA-256 digests in `references/source.json`, and `scripts/test_freefall_skill.py`. |
+
 ## 🆕 What's New in v2026-12-25
 
 | Change | Details |
@@ -1176,12 +1183,6 @@ The manifest `.agent-skills/skills.json` is authoritative. Edit metadata there, 
 |--------|---------|
 | **Ontology stack operators (`ontology-stack-operators`, `607 skills total`)** | Adds the 3 missing source-pinned ontology operator skills from the 6-repo ontology stack (`604 -> 607`), keeping existing [`auto-ontology`](.agent-skills/auto-ontology/SKILL.md), [`helix-foundry`](.agent-skills/helix-foundry/SKILL.md), and [`open-ontologies`](.agent-skills/open-ontologies/SKILL.md) intact (stale vs upstream HEAD: +66, +3,581, and +484 commits respectively): [`ontology-anything`](.agent-skills/ontology-anything/SKILL.md) (`web` / `data`, [`gogoymh/ontology-anything`](https://github.com/gogoymh/ontology-anything) @ `70ed464b4562df8495e65836a2cafdcfa81c1747`, `v0.1.0`, `Apache-2.0`, Korean HWP/multimodal provenance extraction), [`ontology-playground`](.agent-skills/ontology-playground/SKILL.md) (`web` / `data`, [`microsoft/Ontology-Playground`](https://github.com/microsoft/Ontology-Playground) @ `7bf7acb427424ce68f917fa26f484fb06ca42051`, Preview, `MIT`, visual browser designer & RDF/XML export; no Turtle input), and [`unity-ontology`](.agent-skills/unity-ontology/SKILL.md) (`infrastructure` / `cloud-data`, [`unitycatalog/unitycatalog`](https://github.com/unitycatalog/unitycatalog/tree/ontology) branch **`ontology`** @ `b71d00c6a4ce56a24d05c8c3d056de25d1f749cf`, `0.9.0-SNAPSHOT`, `Apache-2.0`, experimental catalog governance & MCP; auth OFF by default). Adds the `ontology-stack-operators` bundle and `ontology-six-stage-lifecycle` relationship group, extends `ontology-and-code-graphs`, includes verified SHA-256 digests in `references/source.json`, `<=1536B` `SKILL.toon`, `references/upstream.md`, `evals/evals.json`, offline `scripts/preflight.py`, and `scripts/test_ontology_stack_operators.py`. |
 | **`cinetic` operator skill (`604 skills total`)** | Adds source-pinned [`cinetic`](.agent-skills/cinetic/SKILL.md) (`creative-media` / `video`, [`Leonxlnx/cinetic`](https://github.com/Leonxlnx/cinetic) @ `3f7836b6b7b49f09c4b9768d8930b1ca8004164b`, `v3.0.0`, `MIT`), covering Cinetic Studio v3 (renderer-agnostic directing, kinetic lettering, compositing effects, pace review, local mix comparison) and the legacy Cinetic 2 Remotion kit (with Remotion dual-tier license and third-party audio/catalog caveats). Adds the `cinetic-video-production` relationship group, 7 SHA-256 digests in `references/source.json`, `<=1536B` `SKILL.toon`, `references/upstream.md`, `evals/evals.json`, and offline `scripts/preflight.py`. |
-
-## 🆕 What's New in v2026-12-21
-
-| Change | Details |
-|--------|---------|
-| **Web motion & 3D operators (`web-motion-3d-operators`, `603 skills total`) + 6 enriched references & 3 cross-notes** | Adds 3 source-pinned operator skills expanding the catalog from 600 to 603 skills: [`react-three-fiber`](.agent-skills/react-three-fiber/SKILL.md) (`web` / `graphics`, [`pmndrs/react-three-fiber`](https://github.com/pmndrs/react-three-fiber) @ `d23a8b4b6415ba8df3516a37d379c076c5343e28`, `v9.8.1`, `MIT`), [`pixijs`](.agent-skills/pixijs/SKILL.md) (`web` / `graphics`, [`pixijs/pixijs`](https://github.com/pixijs/pixijs) @ `faa85b9db4656c4cfcca7ad21a2d0049b18ff85b`, `v8.24.0`, `MIT`), and [`theatre-js`](.agent-skills/theatre-js/SKILL.md) (`creative-media` / `motion`, [`theatre-js/theatre`](https://github.com/theatre-js/theatre) @ `6ea82b938ea49609489f6377ded693ccc6ee8f5b`, `v0.7.0`, `@theatre/core` & `@theatre/r3f` `Apache-2.0` / `@theatre/studio` `AGPL-3.0-only`, last commit `2024-04-11`). Adds the `web-2d-3d-renderers` and `web-motion-3d-choreography` relationship groups, enriches `motion-primitives/references/web-animation-libraries.md` (`barba.js` `MIT`, `typed.js` `GPL-3.0-or-later`, `aos` `MIT`, `swiper` `MIT`, plus cross-notes for `GSAP` Standard license, `lenis` `MIT`, and `matter-js` `MIT`), adds `threejs-fundamentals/references/creative-coding-2d-libraries.md` (`paper.js` `MIT`, `p5.js` `LGPL-2.1`), and adds `scripts/test_web_motion_3d_option_a.py`. |
 
 > 📜 Older entries: [`changelog/en/`](changelog/en/) (monthly files, newest first).
 

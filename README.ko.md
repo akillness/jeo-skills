@@ -371,7 +371,7 @@ node ~/.agents/jev/jev-harness.mjs \
 
 ## 📚 스킬 목록
 
-> `.agent-skills/skills.json`에서 생성 · 627개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
+> `.agent-skills/skills.json`에서 생성 · 628개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
 
 ### 🌐 웹 (95개)
 
@@ -776,9 +776,9 @@ node ~/.agents/jev/jev-harness.mjs \
 
 </details>
 
-### 🤖 AI 및 에이전트 (112개)
+### 🤖 AI 및 에이전트 (113개)
 
-하위 분류: `orchestration` (36), `agent-frameworks` (28), `skill-authoring` (7), `evaluation` (10), `memory` (10), `planning-review` (13), `discovery` (6), `prompting` (2)
+하위 분류: `orchestration` (36), `agent-frameworks` (29), `skill-authoring` (7), `evaluation` (10), `memory` (10), `planning-review` (13), `discovery` (6), `prompting` (2)
 
 <details>
 <summary>스킬 보기</summary>
@@ -897,6 +897,7 @@ node ~/.agents/jev/jev-harness.mjs \
 | `lowb` |
 | `openbot` |
 | `lokospace` |
+| `freefall` |
 
 </details>
 
@@ -1159,6 +1160,12 @@ PYTHONDONTWRITEBYTECODE=1 python3 scripts/changelog.py check
 
 <!-- WHATS-NEW:START -->
 
+## 🆕 v2026-12-26 업데이트
+
+| 변경 사항 | 상세 내용 |
+|--------|---------|
+| **Freefall 음성·화면 데스크톱 에이전트 오퍼레이터 (`freefall`, 총 628개 스킬)** | [`walidboulanouar/freefall`](https://github.com/walidboulanouar/freefall) `855d3eeb535fd69f07bb223c2dac695e5e71addf`(`2026-12-26T11:36:10Z`, 소스 `0.3.1`, 최신 릴리스 `v0.3.2` 분기 커밋 `23c2f77a`, `MIT` — `Copyright (c) 2026 Freefall contributors`)의 1,155개 파일(`1,118` 텍스트, `37` 바이너리) 전수 보안 감사(`security-lint-skills.py` `0`건, IOC·웹훅·자격증명 유출·비테스트 숨김 Unicode·네이티브 OS 바이너리 `0`건; 시각 자산 21개 + `.wav` 픽스처 16개; 업스트림 코드·모델 미내장)를 마치고 [`freefall`](.agent-skills/freefall/SKILL.md)(`ai-agents` / `agent-frameworks`)를 추가해 카탈로그를 627→628개로 확장했습니다. 공식 릴리스 `SHA256SUMS` + `gh attestation verify` 및 사칭 도메인 차단, Apple silicon / ad-hoc 서명 / OS 권한 대상, Private 모드 / 로컬 ONNX·`whisper-local` STT / 비밀번호 마스킹 한계 / `CWD_CONFIG_UNTRUSTED` / Esc 두 번 긴급 정지, 루프백 토큰 인증 `freefall mcp`, `computer-use-agents` 관계 그룹 확장, `references/source.json` SHA-256 해시 12건, `scripts/test_freefall_skill.py` 회귀 테스트를 포함합니다. |
+
 ## 🆕 v2026-12-25 업데이트
 
 | 변경 사항 | 상세 내용 |
@@ -1184,12 +1191,6 @@ PYTHONDONTWRITEBYTECODE=1 python3 scripts/changelog.py check
 |--------|---------|
 | **온톨로지 스택 오퍼레이터 (`ontology-stack-operators`, 총 607개 스킬)** | 6개 온톨로지 저장소 목록 중 기존 [`auto-ontology`](.agent-skills/auto-ontology/SKILL.md)·[`helix-foundry`](.agent-skills/helix-foundry/SKILL.md)·[`open-ontologies`](.agent-skills/open-ontologies/SKILL.md) 3종은 중복·덮어쓰기 없이 유지하고(업스트림 HEAD 대비 각 +66·+3,581·+484 커밋 뒤처짐 확인), 누락된 3종을 소스 고정 오퍼레이터 스킬로 추가해 카탈로그를 604→607개로 확장했습니다: [`ontology-anything`](.agent-skills/ontology-anything/SKILL.md)(`web` / `data`, [`gogoymh/ontology-anything`](https://github.com/gogoymh/ontology-anything) @ `70ed464b4562df8495e65836a2cafdcfa81c1747`, `v0.1.0`, `Apache-2.0`, 한국어 HWP/멀티모달 출처 근거 추출), [`ontology-playground`](.agent-skills/ontology-playground/SKILL.md)(`web` / `data`, [`microsoft/Ontology-Playground`](https://github.com/microsoft/Ontology-Playground) @ `7bf7acb427424ce68f917fa26f484fb06ca42051`, Preview, `MIT`, 브라우저 시각 설계·RDF/XML 내보내기·Turtle 입력 미지원), [`unity-ontology`](.agent-skills/unity-ontology/SKILL.md)(`infrastructure` / `cloud-data`, [`unitycatalog/unitycatalog`](https://github.com/unitycatalog/unitycatalog/tree/ontology) **`ontology` 브랜치** @ `b71d00c6a4ce56a24d05c8c3d056de25d1f749cf`, `0.9.0-SNAPSHOT`, `Apache-2.0`, 실험적 카탈로그 거버넌스·MCP·기본 인증 비활성 주의). `ontology-stack-operators` 번들, `ontology-six-stage-lifecycle` 관계 그룹, `ontology-and-code-graphs` 확장, `references/source.json` SHA-256 해시, `<=1536B` `SKILL.toon`, `references/upstream.md`, `evals/evals.json`, 오프라인 `scripts/preflight.py`, `scripts/test_ontology_stack_operators.py`를 포함합니다. |
 | **`cinetic` 오퍼레이터 스킬 추가 (총 604개 스킬)** | [`Leonxlnx/cinetic`](https://github.com/Leonxlnx/cinetic)(`3f7836b6b7b49f09c4b9768d8930b1ca8004164b`, `v3.0.0`, `MIT`)에 소스 고정된 [`cinetic`](.agent-skills/cinetic/SKILL.md)(`creative-media` / `video`)를 추가했습니다. Cinetic Studio v3(렌더러 무관 연출, 키네틱 타이포그래피, 컴포지팅 효과, 페이싱 리뷰, 로컬 믹스 비교)와 레거시 Cinetic 2 Remotion 키트(Remotion 이중 라이선스 및 외부 오디오 카탈로그 주의 포함)를 다루며 `cinetic-video-production` 관계 그룹, 7개 파일 SHA-256 해시(`references/source.json`), `<=1536B` `SKILL.toon`, `references/upstream.md`, `evals/evals.json`, 오프라인 `scripts/preflight.py`를 포함합니다. |
-
-## 🆕 v2026-12-21 업데이트
-
-| 변경 사항 | 상세 내용 |
-|--------|---------|
-| **웹 모션·3D 오퍼레이터 번들 (`web-motion-3d-operators`, 총 603개 스킬) + 레퍼런스 6종 보강 및 교차 메모 3종** | 600→603개 카탈로그 확장을 위해 소스 고정 오퍼레이터 스킬 3종을 추가했습니다: [`react-three-fiber`](.agent-skills/react-three-fiber/SKILL.md)(`web` / `graphics`, [`pmndrs/react-three-fiber`](https://github.com/pmndrs/react-three-fiber) @ `d23a8b4b6415ba8df3516a37d379c076c5343e28`, `v9.8.1`, `MIT`), [`pixijs`](.agent-skills/pixijs/SKILL.md)(`web` / `graphics`, [`pixijs/pixijs`](https://github.com/pixijs/pixijs) @ `faa85b9db4656c4cfcca7ad21a2d0049b18ff85b`, `v8.24.0`, `MIT`), [`theatre-js`](.agent-skills/theatre-js/SKILL.md)(`creative-media` / `motion`, [`theatre-js/theatre`](https://github.com/theatre-js/theatre) @ `6ea82b938ea49609489f6377ded693ccc6ee8f5b`, `v0.7.0`, `@theatre/core`·`@theatre/r3f` `Apache-2.0` / `@theatre/studio` `AGPL-3.0-only`, 마지막 커밋 `2024-04-11`). `web-2d-3d-renderers`·`web-motion-3d-choreography` 관계 그룹 신설, `motion-primitives/references/web-animation-libraries.md`(`barba.js` `MIT`, `typed.js` `GPL-3.0-or-later`, `aos` `MIT`, `swiper` `MIT` + 로컬 확장 스킬 `GSAP` Standard 라이선스·`lenis` `MIT`·`matter-js` `MIT` 교차 메모), `threejs-fundamentals/references/creative-coding-2d-libraries.md`(`paper.js` `MIT`, `p5.js` `LGPL-2.1`) 보강 및 회귀 테스트 `scripts/test_web_motion_3d_option_a.py`를 추가했습니다. |
 
 > 📜 이전 기록: [`changelog/ko/`](changelog/ko/) (월별 파일, 최신순).
 

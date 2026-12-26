@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "skill": "freefall",
+  "repository": "walidboulanouar/freefall",
+  "branch": "main",
+  "commit": "855d3eeb535fd69f07bb223c2dac695e5e71addf",
+  "commit_date": "2026-12-26T11:36:10Z",
+  "package": "freefall",
+  "package_version": "0.3.1",
+  "latest_release_tag": "v0.3.2",
+  "latest_release_commit": "23c2f77a6c980ef8a0a006e224c8325723bce5bb",
+  "pinned_at": "2026-12-26",
+  "license": "MIT",
+  "license_notes": {
+    "repository": "Root LICENSE is MIT (Copyright (c) 2026 Freefall contributors).",
+    "optional_local_stt_models": "Not bundled; downloaded on demand from Hugging Face pinned by revision and SHA-256 (NVIDIA Parakeet/Canary CC-BY-4.0, OpenAI Whisper MIT; ONNX exports by istupakov and onnx-community).",
+    "optional_pointer_lane": "Dexter-1 0.8B model and server code (Steelman Labs) are Apache-2.0; neither is bundled.",
+    "rust_clients": "clients/deny.toml allows only permissive licenses (MIT, Apache-2.0, Unicode-3.0, Unlicense, IJG) and crates.io sources only."
+  },
+  "security_audit": {
+    "status": "clean",
+    "audited_files": 1155,
+    "notes": [
+      "0 findings from scripts/security-lint-skills.py across all 1,155 files (1,118 text, 37 binary) at 855d3eeb.",
+      "0 LeaderboardCoup IOCs, 0 Telegram/Discord/Slack/webhook exfiltration endpoints, 0 credential/SSH/AWS/browser-cookie/wallet exfiltration, and 0 hidden Unicode Tag/BiDi controls in non-test files (invisible marks appear only in safety-gate test fixtures and INVISIBLE_MARKS stripping regexes).",
+      "0 native OS binaries in repository; all 37 binary files are 21 PNG/GIF/JPG/ICNS assets and 16 16kHz PCM .wav voice fixtures.",
+      "Defense-in-depth verified: exact pinned Python and Rust deps (pyproject.toml, Cargo.lock, cargo-deny), CWD_CONFIG_UNTRUSTED ignoring security-sensitive keys in ./freefall.toml, loopback-only 127.0.0.1 MCP HTTP requiring >=32-char FREEFALL_MCP_TOKEN with hmac.compare_digest, owner-only 0o600 scrubbed runs/*.jsonl, locked-down codex adapter for chatgpt:, Ed25519/HTTPS/SHA-256 updater (update_keys.json has keys: [] and fails closed), password manager blackout, and double-Esc kill switch.",
+      "Version provenance: source manifests declare 0.3.1 at main HEAD 855d3eeb; latest GitHub Release v0.3.2 (annotated tag 7320e58b) points to diverged commit 23c2f77a (1 ahead, 18 behind main HEAD).",
+      "Zero upstream source code, binaries, models, or assets are vendored into jeo-skills."
+    ]
+  },
+  "files": [
+    {
+      "path": "LICENSE",
+      "size": 1078,
+      "sha256": "88609e5af51d7179633b2f967375596b4d99dc9f3c58d713d3be57b23ba9d9ad",
+      "url": "https://github.com/walidboulanouar/freefall/blob/855d3eeb535fd69f07bb223c2dac695e5e71addf/LICENSE"
+    },
+    {
+      "path": "README.md",
+      "size": 61213,
+      "sha256": "60cc581651cf9aa40691d305d09bc38dba6dbba1c6d939665c35f726686c1b41",
+      "url": "https://github.com/walidboulanouar/freefall/blob/855d3eeb535fd69f07bb223c2dac695e5e71addf/README.md"
+    },
+    {
+      "path": "SECURITY.md",
+      "size": 5699,
+      "sha256": "7a93b860b8c4fd554b581f2ec5d371ba022dc431682e14cf9d6e3415adacec73",
+      "url": "https://github.com/walidboulanouar/freefall/blob/855d3eeb535fd69f07bb223c2dac695e5e71addf/SECURITY.md"
+    },
+    {
+      "path": "pyproject.toml",
+      "size": 5790,
+      "sha256": "571da40e5e6f51ad83c36213336866a5c5b858edc2bf566080fc8e184e63ab58",
+      "url": "https://github.com/walidboulanouar/freefall/blob/855d3eeb535fd69f07bb223c2dac695e5e71addf/pyproject.toml"
+    },
+    {
+      "path": "Makefile",
+      "size": 16098,
+      "sha256": "eacf87fae8412466557e363480ea6a9218b8b6b18518f452acd7145e6a8babff",
+      "url": "https://github.com/walidboulanouar/freefall/blob/855d3eeb535fd69f07bb223c2dac695e5e71addf/Makefile"
+    },
+    {
+      "path": "protocol/freefall-protocol.v1.json",
+      "size": 46607,
+      "sha256": "d65ce23313e5ef891f8b9efc3860284a67c55321f89754769332f3a0d8b48a8e",
+      "url": "https://github.com/walidboulanouar/freefall/blob/855d3eeb535fd69f07bb223c2dac695e5e71addf/protocol/freefall-protocol.v1.json"
+    },
+    {
+      "path": "src/freefall/config.py",
+      "size": 34720,
+      "sha256": "03e5d813866b11eeed69f8d2e4e0fcb660cf0f5534a90b0a06b1019c0538a6fc",
+      "url": "https://github.com/walidboulanouar/freefall/blob/855d3eeb535fd69f07bb223c2dac695e5e71addf/src/freefall/config.py"
+    },
+    {
+      "path": "src/freefall/mcp/__init__.py",
+      "size": 10570,
+      "sha256": "6902e847d6a3d0067491aaf47ebf7cf928250344192833304a0b86e581ea1cef",
+      "url": "https://github.com/walidboulanouar/freefall/blob/855d3eeb535fd69f07bb223c2dac695e5e71addf/src/freefall/mcp/__init__.py"
+    },
+    {
+      "path": "src/freefall/safety/gate.py",
+      "size": 182098,
+      "sha256": "db0fc4714a6d203927aa46f95b8c74909cd1ad9d3fcfe18562fd131431b5415b",
+      "url": "https://github.com/walidboulanouar/freefall/blob/855d3eeb535fd69f07bb223c2dac695e5e71addf/src/freefall/safety/gate.py"
+    },
+    {
+      "path": "app/Package.swift",
+      "size": 4071,
+      "sha256": "172209ed001e2556884991570e9c2b45000f6806455e36ae98af83db449bf696",
+      "url": "https://github.com/walidboulanouar/freefall/blob/855d3eeb535fd69f07bb223c2dac695e5e71addf/app/Package.swift"
+    },
+    {
+      "path": "clients/Cargo.toml",
+      "size": 2035,
+      "sha256": "ad9536501a6293c84a3e4b07648ebc630d732b0e7cb6b9b62db3469bd3f35f06",
+      "url": "https://github.com/walidboulanouar/freefall/blob/855d3eeb535fd69f07bb223c2dac695e5e71addf/clients/Cargo.toml"
+    },
+    {
+      "path": "clients/deny.toml",
+      "size": 1617,
+      "sha256": "8a7613052a6b84ce31730464127a5a5172840a3df32122a652acb5d7b5b1c1ec",
+      "url": "https://github.com/walidboulanouar/freefall/blob/855d3eeb535fd69f07bb223c2dac695e5e71addf/clients/deny.toml"
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    },
+    {
+      "name": "uv"
+    },
+    {
+      "name": "swift"
+    },
+    {
+      "name": "cargo"
+    },
+    {
+      "name": "freefall"
+    },
+    {
+      "name": "gh"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

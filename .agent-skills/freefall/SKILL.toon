@@ -1,0 +1,18 @@
+N:freefall
+D:Operate walidboulanouar/freefall (MIT, source 0.3.1 at 855d3eeb, latest release v0.3.2), the open-source model-agnostic voice-and-screen desktop agent for macOS 14+ Apple silicon (native Swift 6 menu-bar app) plus Window
+G:freefall ai-agents agent-frameworks computer-use voice-agent screen-agent macos mcp safety-gate desktop-automation
+U[5]:
+  Verified installation and source builds: verify official release downloads (Freefall-macOS.dmg, Freefall-windo
+  Voice-and-screen desktop agent configuration: select vendor:model planner providers (openai:, anthropic:, gemi
+  Safety, diagnostics, and local MCP integration: run freefall doctor, inspect ~/Library/Application Support/Fre
+  Sibling & Overlap Disambiguation
+  anydive: desktop, AndroidWorld, and Isaac Sim 5.1 robot-use (LIBERO/RoboDojo/ROSWorld) interruptible voice-age
+S[6]{n,action}:
+  1,Run offline preflight first
+  2,Use official sources only and avoid remote pipe-to-shell installers
+  3,Accept downloads only from https://github.com/walidboulanouar/freefall/releases and documentation at https://f
+  4,Do not execute remote pipe-to-shell installers. Download release artifacts manually alongside SHA256SUMS from 
+  5,For source builds; clone cleanly; checkout the audited commit 855d3eeb535fd69f07bb223c2dac695e5e71addf (or tag
+  6,Respect platform; signing; and OS permission boundaries
+R[1]:
+  Pinned upstream commit 855d3eeb535fd69f07bb223c2dac695e5e71addf

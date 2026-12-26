@@ -1,7 +1,7 @@
 {
   "version": "2.1.0",
   "generated": "2026-10-21",
-  "skill_count": 627,
+  "skill_count": 628,
   "taxonomy": {
     "web": {
       "subcategories": [
@@ -593,7 +593,8 @@
       "anydive",
       "lowb",
       "openbot",
-      "lokospace"
+      "lokospace",
+      "freefall"
     ],
     "engineering": [
       "audit-reference-originality",
@@ -1286,7 +1287,8 @@
         "gemini-pro-engine",
         "how-agentic",
         "vlx-decide",
-        "anydive"
+        "anydive",
+        "freefall"
       ],
       "skill-authoring": [
         "article-prompts-to-skills",
@@ -2656,9 +2658,10 @@
         "typesafe-computer-use",
         "agent-desktop",
         "anydive",
-        "stardive"
+        "stardive",
+        "freefall"
       ],
-      "note": "Distinct desktop, mobile, and robotics computer-use agents with different trust models: agent-s executes pyautogui from screenshots, typesafe-computer-use uses deterministic OCR and accessibility checks with a TypeSafe decision step, agent-desktop exposes OS accessibility-tree JSON refs via CLI/C library, anydive unifies interruptible real-time voice control across desktop/AndroidWorld CUA and simulated LIBERO/RoboDojo/ROSWorld RUA benchmarks, and stardive runs directly on iPhone (iOS 27+) via a paired iCTRL runner."
+      "note": "Distinct desktop, mobile, and robotics computer-use agents with different trust models: agent-s executes pyautogui from screenshots, typesafe-computer-use uses deterministic OCR and accessibility checks with a TypeSafe decision step, agent-desktop exposes OS accessibility-tree JSON refs via CLI/C library, anydive unifies interruptible real-time voice control across desktop/AndroidWorld CUA and simulated LIBERO/RoboDojo/ROSWorld RUA benchmarks, stardive runs directly on iPhone (iOS 27+) via a paired iCTRL runner, and freefall provides a model-agnostic MIT voice-and-screen desktop agent (native Swift 6 macOS 14+ menu-bar app, Windows/Linux preview Rust clients, Python/Rust parity safety gate, local ONNX/whisper-local STT, and local MCP server)."
     },
     "structured-delivery-methods": {
       "mode": "adjacent",
@@ -20565,6 +20568,24 @@
         "sop-orchestration",
         "multi-agent",
         "mcp"
+      ]
+    },
+    {
+      "name": "freefall",
+      "category": "ai-agents",
+      "subcategory": "agent-frameworks",
+      "description": "Operate walidboulanouar/freefall (MIT, source 0.3.1 at 855d3eeb, latest release v0.3.2), the open-source model-agnostic voice-and-screen desktop agent for macOS 14+ Apple silicon (native Swift 6 menu-bar app) plus Windows and Linux preview Rust clients, Python WebSocket brain, Python/Rust parity safety gate, local ONNX and whisper-local STT, and local MCP server (freefall mcp). Use when installing or verifying official Freefall releases (SHA256SUMS and gh attestation verify), building from source (make app, make brain-only), configuring providers/deciders/Private mode/local STT, or integrating freefall_observe/run_task/act/decide/point MCP tools. Differentiate from anydive (desktop/Android/Isaac Sim RUA benchmarks), stardive (iPhone iOS 27+ iCTRL voice agent), agent-desktop (headless accessibility-tree CLI/C library), typesafe-computer-use, and agent-s. Triggers on: freefall, walidboulanouar/freefall, freefall mcp, freefall serve, freefall doctor, open-source skydive alternative.",
+      "interface": "hybrid",
+      "path": "freefall/SKILL.md",
+      "tags": [
+        "freefall",
+        "computer-use",
+        "voice-agent",
+        "screen-agent",
+        "macos",
+        "mcp",
+        "safety-gate",
+        "desktop-automation"
       ]
     }
   ],
