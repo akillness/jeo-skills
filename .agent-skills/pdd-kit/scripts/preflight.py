@@ -142,11 +142,17 @@ def discover_tools() -> dict[str, dict[str, bool]]:
     }
 
 
-def _record_escape(escapes: list[str], rel_posix: str, entry_name: str) -> None:
+def _record_escape(
+    escape_paths: set[str],
+    escape_labels: set[str],
+    rel_posix: str,
+    entry_name: str,
+) -> None:
+    escape_paths.add(rel_posix)
     if is_sensitive_name(entry_name) or any(is_sensitive_name(p) for p in rel_posix.split("/")):
-        escapes.append("<sensitive-symlink>")
+        escape_labels.add("<sensitive-symlink>")
     else:
-        escapes.append(rel_posix)
+        escape_labels.add(rel_posix)
 
 
 def inspect_project_metadata(raw_project_dir: str) -> tuple[dict, list[dict]]:
@@ -165,12 +171,14 @@ def inspect_project_metadata(raw_project_dir: str) -> tuple[dict, list[dict]]:
         raise PreflightError("project_dir_not_directory", 2)
 
     project_root = Path(os.path.realpath(check_path))
-    escapes: list[str] = []
+    escape_paths: set[str] = set()
+    escape_labels: set[str] = set()
     candidate_backends: set[str] = set()
     plan_md_count = 0
     research_md_count = 0
     scanned_entries = 0
     scan_truncated = False
+    depth_limited = False
 
     def check_entry_symlink(full_path: Path, rel_posix: str, name: str) -> bool:
         """Return True if path is a symlink (never followed)."""
@@ -178,7 +186,7 @@ def inspect_project_metadata(raw_project_dir: str) -> tuple[dict, list[dict]]:
             return False
         resolved = Path(os.path.realpath(full_path))
         if not resolved.is_relative_to(project_root):
-            _record_escape(escapes, rel_posix, name)
+            _record_escape(escape_paths, escape_labels, rel_posix, name)
         return True
 
     def exists_regular_nonsymlink(*parts: str) -> bool:
@@ -215,7 +223,7 @@ def inspect_project_metadata(raw_project_dir: str) -> tuple[dict, list[dict]]:
     if git_is_link:
         resolved_git = Path(os.path.realpath(git_entry))
         if not resolved_git.is_relative_to(project_root):
-            _record_escape(escapes, ".git", ".git")
+            _record_escape(escape_paths, escape_labels, ".git", ".git")
         git_repo = False
     else:
         git_info = safe_lstat(git_entry)
@@ -238,10 +246,10 @@ def inspect_project_metadata(raw_project_dir: str) -> tuple[dict, list[dict]]:
                     rel_posix = f"{rel_prefix}/{name}" if rel_prefix else name
                     full_path = cur_dir / name
 
-                    if name in SKIP_DIRS:
+                    if check_entry_symlink(full_path, rel_posix, name):
                         continue
 
-                    if check_entry_symlink(full_path, rel_posix, name):
+                    if name in SKIP_DIRS:
                         continue
 
                     if is_sensitive_name(name):
@@ -259,6 +267,8 @@ def inspect_project_metadata(raw_project_dir: str) -> tuple[dict, list[dict]]:
                             candidate_backends.add("tla")
                         if depth < MAX_SCAN_DEPTH:
                             stack.append((full_path, rel_posix, depth + 1))
+                        else:
+                            depth_limited = True
                         continue
 
                     if not is_reg:
@@ -299,7 +309,14 @@ def inspect_project_metadata(raw_project_dir: str) -> tuple[dict, list[dict]]:
     progress_state = exists_regular_nonsymlink(".pdd-kit", "state", "progress.json")
     trust_gate = exists_regular_nonsymlink(".github", "pdd-kit", "trust-gate.mjs")
 
-    unique_escapes = sorted(set(escapes))
+    escape_count = len(escape_paths)
+    sorted_labels = sorted(escape_labels)
+    if escape_count > 0:
+        containment_status = "blocked"
+    elif depth_limited or scan_truncated:
+        containment_status = "partial"
+    else:
+        containment_status = "ok"
     initialized = any((plans_index, research_index, backends_config, progress_state, trust_gate))
 
     project_info = {
@@ -316,10 +333,11 @@ def inspect_project_metadata(raw_project_dir: str) -> tuple[dict, list[dict]]:
         "progress_state": progress_state,
         "trust_gate": trust_gate,
         "candidate_backends": sorted(candidate_backends),
-        "symlink_escapes_detected": len(unique_escapes),
-        "symlink_escape_labels": unique_escapes,
+        "symlink_escapes_detected": escape_count,
+        "symlink_escape_labels": sorted_labels,
         "scan_entries_inspected": scanned_entries,
         "scan_truncated": scan_truncated,
+        "depth_limited": depth_limited,
     }
 
     checks = [
@@ -331,8 +349,10 @@ def inspect_project_metadata(raw_project_dir: str) -> tuple[dict, list[dict]]:
         {"name": "project:trust_gate", "status": "present" if trust_gate else "missing"},
         {
             "name": "project:symlink_containment",
-            "status": "blocked" if unique_escapes else "ok",
-            "escapes": len(unique_escapes),
+            "status": containment_status,
+            "escapes": escape_count,
+            "depth_limited": depth_limited,
+            "scan_truncated": scan_truncated,
         },
     ]
     return project_info, checks
@@ -396,7 +416,9 @@ def main(argv: list[str] | None = None) -> int:
             return 1
 
         if project_info["scan_truncated"]:
-            result["warnings"].append(f"Directory scan capped at {MAX_SCAN_ENTRIES} entries (depth {MAX_SCAN_DEPTH}).")
+            result["warnings"].append(f"Directory scan capped at {MAX_SCAN_ENTRIES} entries (depth {MAX_SCAN_DEPTH}); symlink containment is partial.")
+        if project_info["depth_limited"]:
+            result["warnings"].append(f"Directory scan reached max depth {MAX_SCAN_DEPTH}; symlink containment is partial.")
 
         result["status"] = "ok"
         emit(result, as_json)

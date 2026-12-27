@@ -1,20 +1,20 @@
 N:pdd-kit
-D:Operate githubnext/pdd-kit (0.0.20, MIT) for Proof-Driven Development across Lean, Rust/Verus, TS/LemmaScript, C/C# Pulse, Go/Gobra, and TLA+.
+D:Operate githubnext/pdd-kit (0.0.20, MIT) for Proof-Driven Development across native Lean, Rust/Verus, TS/LemmaScript, C/C# Pulse, Go/Gobra, and TLA+.
 G:pdd-kit formal-verification verus lemmascript lean4 gobra pulse tla-plus ast-grep
 U[5]:
   Formally verify code in place or model protocols with TLA+
-  Drive pdd-plan, approval gate, pdd-setup, pdd-prove, and pdd-ship
+  Drive two-gate pdd-plan/pdd-setup, pdd-prove, and pdd-ship
   Run pdd-kit CLI (setup, update, uninstall, mcp, tool) and ast_grep
   Check spec-quality (mutate, differential), trust-gate, and CI gates
   Inspect project readiness offline via scripts/preflight.py --json
 S[5]{n,action}:
   1,Run python3 scripts/preflight.py --json --project-dir <path>
   2,Route prose SDD to spec-kit; ledgers to 100x-engineer; AnTT to rattle; tests to tdd
-  3,Plan under plans/ and research/; run pdd-kit tool plan check
-  4,Wait for explicit approval at Status: ready to prove before pdd-setup/pdd-prove
-  5,Prove with spec-quality + trust/tlc + review; ship trust-gate and CI
+  3,Plan intent -> approve toolchain install -> pdd-setup (skip plan-only); run plan check + spec mutate/quality
+  4,Pass two-family review -> Status: ready to prove; wait for explicit prove request
+  5,Prove (spec-quality + trust/tlc + two-family review; Lean: lake --wfail build); ship trust-gate + CI
 R[4]:
   Pinned githubnext/pdd-kit 0.0.20 @ 74543c6415e80b6c2c367ef8100eaeee650cc80d (MIT)
-  Verify downloads via SHA256SUMS + gh attestation; no pipe-to-shell
-  Separate Proven vs Tested vs Trusted; 0.0.20 TLA+ empty/constrained liveness is UNCHECKED
-  Gate installs, setup, proofs, pldb queries, commits, and deploys on approval
+  Verify via SHA256SUMS + gh attestation --cert-identity (signed out: --bundle); no pipe-to-shell
+  Proven vs Tested vs Trusted; 0.0.20 TLA+ empty/constrained liveness is UNCHECKED
+  Offline: PDD_KIT_OFFLINE=1 (updates); ATOMIC_OFFLINE=1 or PI_OFFLINE=1 (tool downloads)

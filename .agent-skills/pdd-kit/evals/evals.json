@@ -5,19 +5,19 @@
     {
       "id": "pdd-end-to-end-workflow-and-approval-gate",
       "prompt": "Use PDD Kit to formally verify a multi-file checkout shipping service. Walk through the workflow, required plan/research artifacts, approval gate, and how the final report classifies claims.",
-      "expected_output": "Routes through pdd-kit-manual -> pdd-plan (writing paired plans/__plan__.md, plans/<key>.md, research/__research__.md, and research/<key>.md), validates with pdd-kit tool plan check, stops at Status: ready to prove for explicit human approval before running pdd-setup/pdd-prove, requires independent review rounds (prove.attack --try N) before recording proved, finishes with pdd-ship and trust-gate --check, and classifies every claim strictly as Proven, Tested, or Trusted.",
+      "expected_output": "Routes through pdd-kit-manual -> pdd-plan (writing paired plans/__plan__.md, plans/<key>.md, research/__research__.md, and research/<key>.md), gets explicit toolchain install approval before pdd-setup during planning (skipping setup on plan-only requests), validates specs via pdd-kit tool plan check, mutate --kind spec, and spec-quality --phase plan, passes two independent reviewers on two different model families (neither the author's) to reach Status: ready to prove, waits for explicit user approval before pdd-prove, requires two-family independent review rounds (prove.attack --try N) before recording proved, finishes with pdd-ship and trust-gate --check, and classifies every claim strictly as Proven, Tested, or Trusted.",
       "assertions": [
         "Mentions paired plans/__plan__.md + plans/<key>.md and research/__research__.md + research/<key>.md mirroring target modules",
-        "Runs pdd-kit tool plan check and waits for explicit user approval at Status: ready to prove before pdd-prove",
+        "Uses the two-gate flow: approves toolchain install before pdd-setup (skipped on plan-only), runs plan check + mutate --kind spec + spec-quality --phase plan, passes two-family review to Status: ready to prove, then waits for explicit prove approval",
         "Distinguishes Proven, Tested, and Trusted claims and notes trust/tlc receipt alone does not record proved"
       ]
     },
     {
       "id": "pdd-backend-selection-and-tla-0-0-20",
       "prompt": "We are starting a new verified service with no language specified, plus we already have a Python helper and a TLA+ protocol model that uses a CONSTRAINT with a liveness property. How does PDD Kit 0.0.20 handle each?",
-      "expected_output": "Explains that new projects default to native Lean (pdd-kit tool lean install / lake --wfail build) rather than LemmaScript, that Python has no registered backend and stays a Trusted boundary backed by tests, that .pdd-kit/backends.json overrides languages/units, and that in PDD Kit 0.0.20 TLA+ liveness under CONSTRAINT or ACTION_CONSTRAINT (and zero-state initial predicates) fails as UNCHECKED rather than passing.",
+      "expected_output": "Explains that new projects default to native Lean (pdd-kit tool lean install / lake --wfail build, keeping review rounds and reporting in research/<key>.md with no trust, mutate, or proved) rather than LemmaScript, that Python has no registered backend and stays a Trusted boundary backed by tests, that .pdd-kit/backends.json overrides languages/units, and that in PDD Kit 0.0.20 TLA+ liveness under CONSTRAINT or ACTION_CONSTRAINT (and zero-state initial predicates) fails as UNCHECKED rather than passing.",
       "assertions": [
-        "Identifies native Lean as the default for new projects without a specified language",
+        "Identifies native Lean as the default for new projects (lake --wfail build, research/<key>.md, no trust/mutate/proved)",
         "Notes Python has no registered verification backend and remains a trusted boundary with tests",
         "States PDD Kit 0.0.20 reports TLA+ liveness under CONSTRAINT/ACTION_CONSTRAINT and zero-state models as UNCHECKED"
       ]
@@ -45,10 +45,10 @@
     {
       "id": "pdd-safe-install-and-privacy-posture",
       "prompt": "Install PDD Kit 0.0.20 safely without running pipe-to-shell scripts and explain its network and ast_grep privacy boundaries.",
-      "expected_output": "Downloads release 0.0.20 via gh release download with SHA256SUMS checksum check and gh attestation verify (or builds/runs reviewed install.sh --dry-run from pinned commit 74543c6415e80b6c2c367ef8100eaeee650cc80d), avoids pipe-to-shell, notes pdd-kit setup --dry-run and approval gates, warns not to send proprietary code or secrets to the remote read-only pldb MCP server (https://pldb.kirancodes.me/mcp), mentions PDD_KIT_OFFLINE=1, and explains ast_grep refuses URLs and .pdd-kit/.",
+      "expected_output": "Downloads release 0.0.20 via gh release download (requiring GitHub sign-in) with SHA256SUMS checksum check and gh attestation verify using --cert-identity only (not --signer-workflow), or signed out downloads the archive, SHA256SUMS, and pdd-kit-0.0.20-provenance.sigstore.json from Releases with --bundle pdd-kit-0.0.20-provenance.sigstore.json (or runs reviewed install.sh --dry-run from pinned commit 74543c6415e80b6c2c367ef8100eaeee650cc80d), avoids pipe-to-shell, notes pdd-kit setup --dry-run and approval gates, warns not to send proprietary code or secrets to the remote read-only pldb MCP server (https://pldb.kirancodes.me/mcp), distinguishes PDD_KIT_OFFLINE=1 (updates and notices only) from ATOMIC_OFFLINE=1 or PI_OFFLINE=1 (blocks proof-tool downloads), and explains ast_grep refuses URLs and .pdd-kit/.",
       "assertions": [
-        "Recommends SHA256SUMS + gh attestation verify or pinned commit 74543c6415e80b6c2c367ef8100eaeee650cc80d without pipe-to-shell",
-        "Discloses the remote read-only pldb MCP server privacy boundary and PDD_KIT_OFFLINE=1",
+        "Recommends SHA256SUMS + gh attestation verify with --cert-identity only (signed out: --bundle pdd-kit-0.0.20-provenance.sigstore.json) or pinned commit 74543c6415e80b6c2c367ef8100eaeee650cc80d without pipe-to-shell",
+        "Discloses the remote read-only pldb MCP server privacy boundary, PDD_KIT_OFFLINE=1 (updates/notices only), and ATOMIC_OFFLINE=1 / PI_OFFLINE=1 (proof-tool downloads)",
         "Notes ast_grep is local-only and refuses .pdd-kit/ and URLs"
       ]
     },

@@ -189,8 +189,68 @@ class PddKitSkillTest(unittest.TestCase):
         self.assertTrue(REQUIRED_TOOLS <= tool_names)
 
         upstream_md = (SKILL_DIR / "references" / "upstream.md").read_text(encoding="utf-8")
-        for token in (REPO_NAME, PINNED_COMMIT, PINNED_RELEASE, LICENSE, "verus", "lemmascript", "pulse-c", "pulse-csharp", "gobra", "tla", "UNCHECKED"):
+        for token in (
+            REPO_NAME, PINNED_COMMIT, PINNED_RELEASE, LICENSE,
+            "verus", "lemmascript", "pulse-c", "pulse-csharp", "gobra", "tla", "UNCHECKED",
+            "ATOMIC_OFFLINE=1", "PI_OFFLINE=1",
+        ):
             self.assertIn(token, upstream_md)
+        # L5: upstream.md lists `install` among universal registered backend commands.
+        self.assertIn("provides `install`, `mutate`, `differential`, `spec-quality`, `source`, `knowledge`, and `ready`", upstream_md)
+
+    def test_pass2_review_fixes_m1_m2_l1_l2_l3(self) -> None:
+        skill_md = (SKILL_DIR / "SKILL.md").read_text(encoding="utf-8")
+        toon_text = (SKILL_DIR / "SKILL.toon").read_text(encoding="utf-8")
+        evals_text = (SKILL_DIR / "evals" / "evals.json").read_text(encoding="utf-8")
+        on_demand = (ROOT / "docs" / "on-demand-runtimes.md").read_text(encoding="utf-8")
+        setup_doc = (ROOT / "setup-all-skills-prompt.md").read_text(encoding="utf-8")
+
+        # M1: gh attestation verify command uses --cert-identity only (not mutually exclusive --signer-workflow).
+        attest_match = re.search(r"gh attestation verify.*?(?=\n\s*```)", skill_md, re.S)
+        self.assertIsNotNone(attest_match)
+        attest_cmd = attest_match.group(0)
+        self.assertIn("--cert-identity", attest_cmd)
+        self.assertNotIn("--signer-workflow", attest_cmd)
+        self.assertIn("require GitHub sign-in", skill_md)
+        self.assertIn("--bundle pdd-kit-0.0.20-provenance.sigstore.json", skill_md)
+
+        # M2 + L1: Two-gate lifecycle across SKILL.md, SKILL.toon, evals, and runtime/setup docs.
+        for label, text in (
+            ("SKILL.md", skill_md),
+            ("SKILL.toon", toon_text),
+            ("evals.json", evals_text),
+            ("on-demand-runtimes.md", on_demand),
+            ("setup-all-skills-prompt.md", setup_doc),
+        ):
+            self.assertIn("plan check", text, label)
+            self.assertIn("Status: ready to prove", text, label)
+            self.assertIn("pdd-setup", text, label)
+        for label, text in (
+            ("SKILL.md", skill_md),
+            ("evals.json", evals_text),
+            ("on-demand-runtimes.md", on_demand),
+            ("setup-all-skills-prompt.md", setup_doc),
+        ):
+            self.assertIn("mutate --kind spec", text, label)
+            self.assertIn("spec-quality --phase plan", text, label)
+            self.assertIn("two independent reviewers on two different model families", text.lower(), label)
+            self.assertIn("neither the author's", text.lower(), label)
+            self.assertIn("plan-only", text.lower().replace("plan only", "plan-only"), label)
+        self.assertIn("Gate 1", skill_md)
+        self.assertIn("Gate 2", skill_md)
+
+        # L2: `lean` is NOT listed inside registered backend IDs, and native Lean workflow is separated.
+        self.assertNotIn("backends (`lean`, `verus`", skill_md)
+        self.assertIn("6 registered backends (`verus`, `lemmascript`, `pulse-c`, `pulse-csharp`, `gobra`, `tla`)", skill_md)
+        self.assertIn("lake --wfail build", skill_md)
+        self.assertIn("research/<key>.md", skill_md)
+        self.assertIn("no `trust`, `mutate`, or `proved`", skill_md)
+
+        # L3: Offline switch for proof-tool downloads is explicitly distinguished.
+        for label, text in (("SKILL.md", skill_md), ("SKILL.toon", toon_text), ("evals.json", evals_text)):
+            self.assertIn("PDD_KIT_OFFLINE=1", text, label)
+            self.assertIn("ATOMIC_OFFLINE=1", text, label)
+            self.assertIn("PI_OFFLINE=1", text, label)
 
     def test_route_outs_reference_only_real_catalog_slugs(self) -> None:
         manifest = json.loads((SKILLS_ROOT / "skills.json").read_text(encoding="utf-8"))
@@ -333,6 +393,55 @@ class PddKitSkillTest(unittest.TestCase):
             self.assertEqual(esc_data["status"], "blocked")
             self.assertGreaterEqual(esc_data["project"]["symlink_escapes_detected"], 3)
             self.assertIn("<sensitive-symlink>", esc_data["project"]["symlink_escape_labels"])
+
+            # 6. L4: Escaping symlinks matching SKIP_DIRS (.venv, node_modules, .ssh) are blocked.
+            for skip_name in (".venv", "node_modules", ".ssh"):
+                skip_dir = Path(tempfile.mkdtemp(prefix="pddkit-skip-", dir=tmp_base)).resolve()
+                try:
+                    os.symlink(outside_secret, skip_dir / skip_name)
+                    proc_skip = run_preflight_guarded(preflight, "--json", "--project-dir", str(skip_dir))
+                    self.assertEqual(proc_skip.returncode, 2, (skip_name, proc_skip.stdout, proc_skip.stderr))
+                    self.assertNotIn(canary, proc_skip.stdout)
+                    self.assertNotIn(str(outside_dir), proc_skip.stdout)
+                    skip_data = json.loads(proc_skip.stdout)
+                    self.assertEqual(skip_data["status"], "blocked")
+                    self.assertGreaterEqual(skip_data["project"]["symlink_escapes_detected"], 1)
+                    if skip_name == ".ssh":
+                        self.assertNotIn(".ssh", proc_skip.stdout)
+                        self.assertEqual(skip_data["project"]["symlink_escape_labels"], ["<sensitive-symlink>"])
+                finally:
+                    shutil.rmtree(skip_dir, ignore_errors=True)
+
+            # 7. L4: Deep nested directory beyond MAX_SCAN_DEPTH reports partial containment.
+            deep_dir = Path(tempfile.mkdtemp(prefix="pddkit-deep-", dir=tmp_base)).resolve()
+            try:
+                (deep_dir / "plans" / "a" / "b" / "c" / "x").mkdir(parents=True)
+                proc_deep = run_preflight_guarded(preflight, "--json", "--project-dir", str(deep_dir))
+                self.assertEqual(proc_deep.returncode, 0, proc_deep.stdout + proc_deep.stderr)
+                deep_data = json.loads(proc_deep.stdout)
+                self.assertEqual(deep_data["status"], "ok")
+                self.assertTrue(deep_data["project"]["depth_limited"])
+                contain_check = next(c for c in deep_data["checks"] if c["name"] == "project:symlink_containment")
+                self.assertEqual(contain_check["status"], "partial")
+                self.assertTrue(contain_check["depth_limited"])
+            finally:
+                shutil.rmtree(deep_dir, ignore_errors=True)
+
+            # 8. L5: Three distinct escaping .env symlinks report symlink_escapes_detected == 3.
+            env3_dir = Path(tempfile.mkdtemp(prefix="pddkit-env3-", dir=tmp_base)).resolve()
+            try:
+                for env_name in ("a.env", "b.env", "c.env"):
+                    os.symlink(outside_secret, env3_dir / env_name)
+                proc_env3 = run_preflight_guarded(preflight, "--json", "--project-dir", str(env3_dir))
+                self.assertEqual(proc_env3.returncode, 2, proc_env3.stdout + proc_env3.stderr)
+                for forbidden in ("a.env", "b.env", "c.env", "secret.txt", canary, str(outside_dir)):
+                    self.assertNotIn(forbidden, proc_env3.stdout)
+                env3_data = json.loads(proc_env3.stdout)
+                self.assertEqual(env3_data["status"], "blocked")
+                self.assertEqual(env3_data["project"]["symlink_escapes_detected"], 3)
+                self.assertEqual(env3_data["project"]["symlink_escape_labels"], ["<sensitive-symlink>"])
+            finally:
+                shutil.rmtree(env3_dir, ignore_errors=True)
         finally:
             shutil.rmtree(empty_dir, ignore_errors=True)
             shutil.rmtree(sample_dir, ignore_errors=True)

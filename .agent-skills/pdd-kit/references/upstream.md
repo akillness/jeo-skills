@@ -42,7 +42,7 @@ Original clean-room synthesis grounded strictly in commit `74543c6415e80b6c2c367
 | `pdd-kit --version` (`-v`) | Print version (`0.0.20` release archive; `0.0.0` source checkout). |
 | `pdd-kit help [<command>]` | Help for root CLI or `tool`, `mcp`, `update`. |
 | `pdd-kit setup [--agents LIST] [--status-line yes\|no] [--dry-run]` | Configure supported agent CLIs (`atomic`, `pi`, `claude`, `codex`, `copilot`, `droid`, `gemini`, `kiro`, `opencode`, `amp`). |
-| `pdd-kit update` | Update to latest stable release (never prereleases or downgrades); blocked by `PDD_KIT_OFFLINE=1`. |
+| `pdd-kit update` | Update to latest stable release (never prereleases or downgrades); blocked by `PDD_KIT_OFFLINE=1` (updates/notices only; use `ATOMIC_OFFLINE=1` or `PI_OFFLINE=1` to block proof-tool downloads). |
 | `pdd-kit uninstall [--dry-run] [--purge] [--yes\|-y]` | Remove installed integrations/app; `--purge` also removes setup record and marked `~/.pdd-kit/tools` / Verus build dirs (interactive confirmation `purge` unless `--yes`). |
 | `pdd-kit mcp` | Stdio MCP server exposing `ast_grep` (no CLI arguments). |
 | `pdd-kit tool <command\|backend> ...` | Dispatch core tool utilities and proof-backend commands. |
@@ -63,7 +63,7 @@ Original clean-room synthesis grounded strictly in commit `74543c6415e80b6c2c367
 
 ### Registered Proof Backends (`packages/core/src/backends/registry.ts`)
 
-Every registered backend (`verus`, `lemmascript`, `pulse-c`, `pulse-csharp`, `gobra`, `tla`) provides `mutate`, `differential`, `spec-quality`, `source`, `knowledge`, and `ready`. Every in-place backend also provides `trust` and `trust-gate` (supporting `--check`).
+Every registered backend (`verus`, `lemmascript`, `pulse-c`, `pulse-csharp`, `gobra`, `tla`) provides `install`, `mutate`, `differential`, `spec-quality`, `source`, `knowledge`, and `ready`. Every in-place backend also provides `trust` and `trust-gate` (supporting `--check`).
 
 | Backend ID | Extra commands |
 |---|---|
