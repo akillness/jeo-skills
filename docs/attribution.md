@@ -500,3 +500,11 @@ This source-pinned operator skill (`ai-agents` / `agent-frameworks`) extends the
 | `funes` | [huggingface/funes @ 3d02a042](https://github.com/huggingface/funes/tree/3d02a042dc17d7af27f290b11220755cc63b2824) (`Cargo.toml` `1.15.0+dev`, 24 commits ahead of `v1.15.0` at `aab6d52d`) | Apache-2.0 (`LICENSE`, 11,350 bytes); optional on-demand HF models are not bundled (`BAAI/bge-small-en-v1.5`, `intfloat/multilingual-e5-small`, `Alibaba-NLP/gte-reranker-modernbert-base`); maintained agent integrations live separately in `huggingface/funes-integrations`; external secret scanner `trufflehog` (`github.com/trufflesecurity/trufflehog`) is required for `funes push` and `funes scrub` |
 
 This source-pinned operator skill (`ai-agents` / `memory`) extends the `knowledge-and-agent-memory` relationship group alongside `memmachine`, `memori`, `memsearch`, `okf-agent-memory`, `obsidian-second-brain`, `rowboat`, `ai-knowledge-management-platform`, `knowledge-catalog`, `agent-beacon`, and `mirabase`. Zero upstream source code, binaries, models, or assets are vendored; 12 verified upstream file SHA-256 digests are recorded in `.agent-skills/funes/references/source.json`.
+
+## CVE MCP Server vulnerability and threat-intelligence operator
+
+| Component | Source | License / Terms |
+|-----------|--------|-----------------|
+| `cve-mcp-server` | [mukul975/cve-mcp-server @ d666bac3](https://github.com/mukul975/cve-mcp-server/tree/d666bac3743574cecc98bcbf524558c2bf0d8e61) (`pyproject.toml` `0.2.0`, 6 commits ahead of `v0.2.0` at `8aa997e1`) | Apache-2.0 (authoritative root `LICENSE`, 11,333 bytes; `pyproject.toml` classifier and `README.md` badge/footer still list `MIT`); external APIs queried at runtime over HTTPS under their own terms and rate limits |
+
+This source-pinned operator skill (`infrastructure` / `security`) introduces the `vulnerability-and-threat-intel` relationship group alongside `agentic-attack-detections`, `safe-anything`, `security-audit-skill`, `snyk-agent-scan`, and `security-best-practices`. Zero upstream source code, binaries, or secrets are vendored; 12 verified upstream file SHA-256 digests are recorded in `.agent-skills/cve-mcp-server/references/source.json`.

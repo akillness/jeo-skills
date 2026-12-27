@@ -1,7 +1,7 @@
 {
   "version": "2.1.0",
   "generated": "2026-10-21",
-  "skill_count": 629,
+  "skill_count": 630,
   "taxonomy": {
     "web": {
       "subcategories": [
@@ -263,7 +263,8 @@
       "gembridge",
       "gggateway",
       "security-audit-skill",
-      "unity-ontology"
+      "unity-ontology",
+      "cve-mcp-server"
     ],
     "game": [
       "implement-fog-of-war",
@@ -926,7 +927,8 @@
         "snyk-agent-scan",
         "agentic-attack-detections",
         "claude-bughunter",
-        "security-audit-skill"
+        "security-audit-skill",
+        "cve-mcp-server"
       ],
       "cloud-data": [
         "firebase-cli",
@@ -2862,6 +2864,18 @@
         "happy"
       ],
       "note": "Distinct multi-agent desktop and remote surfaces: alma (yetone/alma, MIT with disclosed third-party notices) is the native Go+Mygo/WASM/mobile GUI client and alma-server harness for herdr; lokospace (xingrui7878-crypto/LokoSpace-AI-Desktop, MIT SDK/starter only; desktop binary and hosted mcp.sheverai.com are proprietary) is the seven-axis Dual-Face TypeScript plugin SDK and AppBlueprint v1 toolkit; herdr is the Rust terminal multiplexer daemon; orca manages Git-worktree agent fleets; openbot is the self-hostable AG-UI/MCP/Kubernetes coworker workspace; openmausbot runs Electron chat-room bot VMs; and happy provides TweetNaCl E2E mobile/web control for Claude Code and Codex."
+    },
+    "vulnerability-and-threat-intel": {
+      "mode": "adjacent",
+      "members": [
+        "cve-mcp-server",
+        "agentic-attack-detections",
+        "safe-anything",
+        "security-audit-skill",
+        "snyk-agent-scan",
+        "security-best-practices"
+      ],
+      "note": "Distinct defensive security contracts: cve-mcp-server (mukul975/cve-mcp-server at d666bac3743574cecc98bcbf524558c2bf0d8e61, Apache-2.0) provides read-only FastMCP CVE triage and threat-intelligence enrichment across 28 tools and 21 wired plus 2 unwired APIs, distinct from static detection rules (agentic-attack-detections), Rust SAST (safe-anything), Cloudflare multi-phase code audits (security-audit-skill), MCP/agent supply-chain scanning (snyk-agent-scan), and web/API hardening (security-best-practices)."
     }
   },
   "model_policies": {
@@ -20609,6 +20623,26 @@
         "trufflehog",
         "atif",
         "cross-agent"
+      ]
+    },
+    {
+      "name": "cve-mcp-server",
+      "path": "cve-mcp-server/SKILL.md",
+      "category": "infrastructure",
+      "subcategory": "security",
+      "description": "Operate mukul975/cve-mcp-server (Apache-2.0, 0.2.0 at d666bac3, 6 commits ahead of v0.2.0), the read-only Python/FastMCP defensive CVE triage and threat-intelligence MCP server exposing 28 tools (led by triage_cve with NVD/VulnCheck/EPSS/KEV/PoC fan-out, KEV hard-override >=76 CRITICAL, and SSVC v2 deep mode), 3 resources (including manifest://tool-hash), and 3 prompts across 21 wired plus 2 unwired upstream APIs. Includes zero-key core triage, optional local env-var API keys, stdio default vs loopback-only HTTP guidance, audited SSRF/IP/load_dotenv caveats, and independent-verification guardrails. Differentiate from agentic-attack-detections, safe-anything, security-audit-skill, snyk-agent-scan, skillspector, strix, claude-bughunter, and security-best-practices. Triggers on: cve-mcp-server, mukul975/cve-mcp-server, cve-mcp, triage_cve, CISA KEV, EPSS, NVD MCP.",
+      "interface": "hybrid",
+      "tags": [
+        "cve",
+        "cve-mcp-server",
+        "vulnerability-triage",
+        "threat-intelligence",
+        "nvd",
+        "epss",
+        "cisa-kev",
+        "ssvc",
+        "mcp",
+        "security"
       ]
     }
   ],

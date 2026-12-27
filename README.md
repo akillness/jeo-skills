@@ -366,7 +366,7 @@ node ~/.agents/jev/jev-harness.mjs --profile "${JEV_PROFILE:?Select the current 
 
 ## 📚 Skills List
 
-> Generated from `.agent-skills/skills.json` · 629 skills · expand a category to see its skills.
+> Generated from `.agent-skills/skills.json` · 630 skills · expand a category to see its skills.
 
 ### 🌐 Web (95)
 
@@ -475,9 +475,9 @@ Subcategories: `frontend` (19), `backend` (4), `design` (22), `api` (2), `auth` 
 
 </details>
 
-### 🏗 Infrastructure (38)
+### 🏗 Infrastructure (39)
 
-Subcategories: `deployment` (3), `environment` (2), `observability` (4), `security` (12), `cloud-data` (10), `automation` (0), `tooling` (7)
+Subcategories: `deployment` (3), `environment` (2), `observability` (4), `security` (13), `cloud-data` (10), `automation` (0), `tooling` (7)
 
 <details>
 <summary>Show Infrastructure skills</summary>
@@ -522,6 +522,7 @@ Subcategories: `deployment` (3), `environment` (2), `observability` (4), `securi
 | `gggateway` |
 | `security-audit-skill` |
 | `unity-ontology` |
+| `cve-mcp-server` |
 
 </details>
 
@@ -1157,6 +1158,7 @@ The manifest `.agent-skills/skills.json` is authoritative. Edit metadata there, 
 
 | Change | Details |
 |--------|---------|
+| **CVE MCP Server vulnerability & threat-intelligence operator (`cve-mcp-server`, `630 skills total`)** | Audited all 66 tracked files (`65` text/empty, `1` PNG `assets/banner.png`) of [`mukul975/cve-mcp-server`](https://github.com/mukul975/cve-mcp-server) at `d666bac3743574cecc98bcbf524558c2bf0d8e61` (`2026-06-22T18:51:48+02:00`, `pyproject.toml` `0.2.0`, `6` commits ahead of `v0.2.0` at `8aa997e1`, `Apache-2.0` per root `LICENSE` vs stale `MIT` classifier/README metadata; `0` `security-lint-skills.py` findings, `0` IOCs/hidden Unicode/native OS binaries/subprocess/eval/exec/telemetry; zero vendored code or secrets) and added [`cve-mcp-server`](.agent-skills/cve-mcp-server/SKILL.md) (`infrastructure` / `security`, `629 -> 630`). Documents AST-verified `28` `@mcp.tool()` tools (led by `triage_cve`), `3` resources (incl. `manifest://tool-hash`), `3` prompts, and `21` wired + `2` unwired v0.2.0 APIs (`23` implemented vs README's `24`), README tool/env-var drift, zero MCP `sampling/createMessage`, stdio default vs loopback-only HTTP (`HOST=127.0.0.1`), local env-var key hygiene and `load_dotenv()` CWD trust, partial `validate_ip_address` / unwired SSRF helper caveats, independent-verification guardrails for risk scores and SSVC v2, new `vulnerability-and-threat-intel` relationship group, 12 SHA-256 digests in `references/source.json`, and `scripts/test_cve_mcp_server_skill.py`. |
 | **Funes cross-agent session memory operator (`funes`, `629 skills total`)** | Audited all 167 files (`163` text, `4` visual docs assets) of [`huggingface/funes`](https://github.com/huggingface/funes) at `3d02a042dc17d7af27f290b11220755cc63b2824` (`2026-12-16T08:52:58Z`, `Cargo.toml` `1.15.0+dev`, `24` commits ahead of `v1.15.0` at `aab6d52d`, `Apache-2.0`; `0` `security-lint-skills.py` findings, `0` IOCs/webhooks/credential exfil/hidden Unicode/native OS binaries; zero vendored code/models) and added [`funes`](.agent-skills/funes/SKILL.md) (`ai-agents` / `memory`, `628 -> 629`). Covers manual `SHA256SUMS` verification and pinned Rust `1.99.1` source builds without pipe-to-shell, single-binary Lance verbatim recall with local BLAS/Metal/CUDA embeddings & reranking, fail-closed TruffleHog push gate (exit `2`) / local-only `funes scrub` / unredacted local vs redacted remote `funes export`, read-only stdio `funes mcp` (`deny_unknown_fields`), untrusted third-party memory prompt-injection hygiene, `DO_NOT_TRACK=1`/`FUNES_NO_TELEMETRY=1`, extended `knowledge-and-agent-memory`, 12 SHA-256 digests in `references/source.json`, and `scripts/test_funes_skill.py`. |
 
 ## 🆕 What's New in v2026-12-26

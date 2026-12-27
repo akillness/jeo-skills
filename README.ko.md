@@ -371,7 +371,7 @@ node ~/.agents/jev/jev-harness.mjs \
 
 ## 📚 스킬 목록
 
-> `.agent-skills/skills.json`에서 생성 · 629개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
+> `.agent-skills/skills.json`에서 생성 · 630개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
 
 ### 🌐 웹 (95개)
 
@@ -480,9 +480,9 @@ node ~/.agents/jev/jev-harness.mjs \
 
 </details>
 
-### 🏗 인프라 (38개)
+### 🏗 인프라 (39개)
 
-하위 분류: `deployment` (3), `environment` (2), `observability` (4), `security` (12), `cloud-data` (10), `automation` (0), `tooling` (7)
+하위 분류: `deployment` (3), `environment` (2), `observability` (4), `security` (13), `cloud-data` (10), `automation` (0), `tooling` (7)
 
 <details>
 <summary>스킬 보기</summary>
@@ -527,6 +527,7 @@ node ~/.agents/jev/jev-harness.mjs \
 | `gggateway` |
 | `security-audit-skill` |
 | `unity-ontology` |
+| `cve-mcp-server` |
 
 </details>
 
@@ -1165,6 +1166,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 scripts/changelog.py check
 
 | 변경 사항 | 상세 내용 |
 |--------|---------|
+| **CVE MCP Server 취약점·위협 인텔리전스 오퍼레이터 (`cve-mcp-server`, 총 630개 스킬)** | [`mukul975/cve-mcp-server`](https://github.com/mukul975/cve-mcp-server) `d666bac3743574cecc98bcbf524558c2bf0d8e61`(`2026-06-22T18:51:48+02:00`, `pyproject.toml` `0.2.0`, 최신 릴리스 `v0.2.0` `8aa997e1` 대비 `6`커밋 앞섬, 루트 `LICENSE` 기준 `Apache-2.0`·`pyproject.toml`/`README.md` 구버전 `MIT` 불일치)의 추적 파일 66개(`65` 텍스트/빈 파일, `1` PNG `assets/banner.png`) 전수 보안 감사(`security-lint-skills.py` `0`건, IOC·숨김 Unicode·네이티브 OS 바이너리·`subprocess`/`eval`/`exec`·텔레메트리 `0`건; 업스트림 코드·비밀정보 미내장)를 마치고 [`cve-mcp-server`](.agent-skills/cve-mcp-server/SKILL.md)(`infrastructure` / `security`)를 추가해 카탈로그를 629→630개로 확장했습니다. AST 검증된 `@mcp.tool()` 28개(`triage_cve` 포함)·리소스 3개(`manifest://tool-hash` 포함)·프롬프트 3개·연결된 API 21개 + 미연결 v0.2.0 모듈 2개(총 23개 vs README 24개 주장)·README 도구/환경변수명 드리프트·MCP `sampling/createMessage` 차단·stdio 기본 및 루프백 전용 HTTP(`HOST=127.0.0.1`)·로컬 환경변수 키 위생과 `load_dotenv()` CWD 신뢰·부분 `validate_ip_address`/미연결 SSRF 헬퍼 주의·위험도/SSVC v2 독립 검증 가드레일·신규 `vulnerability-and-threat-intel` 관계 그룹·`references/source.json` SHA-256 해시 12건·`scripts/test_cve_mcp_server_skill.py` 회귀 테스트를 포함합니다. |
 | **Funes 크로스 에이전트 세션 메모리 오퍼레이터 (`funes`, 총 629개 스킬)** | [`huggingface/funes`](https://github.com/huggingface/funes) `3d02a042dc17d7af27f290b11220755cc63b2824`(`2026-12-16T08:52:58Z`, `Cargo.toml` `1.15.0+dev`, 최신 릴리스 `v1.15.0` `aab6d52d` 대비 `24`커밋 앞섬, `Apache-2.0`)의 167개 파일(`163` 텍스트, `4` 시각 문서 자산) 전수 보안 감사(`security-lint-skills.py` `0`건, IOC·웹훅·자격증명 유출·숨김 Unicode·네이티브 OS 바이너리 `0`건; 업스트림 코드·모델 미내장)를 마치고 [`funes`](.agent-skills/funes/SKILL.md)(`ai-agents` / `memory`)를 추가해 카탈로그를 628→629개로 확장했습니다. pipe-to-shell 없는 수동 `SHA256SUMS` 검증 및 Rust `1.99.1` 소스 빌드, append-only Lance 원문 회상과 로컬 BLAS/Metal/CUDA 임베딩·리랭킹, fail-closed TruffleHog 푸시 게이트(종료코드 `2`)·로컬 전용 `funes scrub`·미마스킹 로컬 대비 마스킹 원격 `funes export`, 읽기 전용 stdio `funes mcp`(`deny_unknown_fields`), 제3자 메모리 프롬프트 인젝션 주의, `DO_NOT_TRACK=1`/`FUNES_NO_TELEMETRY=1`, `knowledge-and-agent-memory` 관계 그룹 확장, `references/source.json` SHA-256 해시 12건, `scripts/test_funes_skill.py` 회귀 테스트를 포함합니다. |
 
 ## 🆕 v2026-12-26 업데이트

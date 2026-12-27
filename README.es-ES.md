@@ -369,7 +369,7 @@ Consulta la [guía de instalación](setup-all-skills-prompt.md#jev-control-plane
 
 ## 📚 Lista de Habilidades
 
-> Generado desde `.agent-skills/skills.json` · 629 habilidades · despliega una categoría para ver sus habilidades.
+> Generado desde `.agent-skills/skills.json` · 630 habilidades · despliega una categoría para ver sus habilidades.
 
 ### 🌐 Web (95)
 
@@ -478,9 +478,9 @@ Subcategorías: `frontend` (19), `backend` (4), `design` (22), `api` (2), `auth`
 
 </details>
 
-### 🏗 Infraestructura (38)
+### 🏗 Infraestructura (39)
 
-Subcategorías: `deployment` (3), `environment` (2), `observability` (4), `security` (12), `cloud-data` (10), `automation` (0), `tooling` (7)
+Subcategorías: `deployment` (3), `environment` (2), `observability` (4), `security` (13), `cloud-data` (10), `automation` (0), `tooling` (7)
 
 <details>
 <summary>Ver habilidades</summary>
@@ -525,6 +525,7 @@ Subcategorías: `deployment` (3), `environment` (2), `observability` (4), `secur
 | `gggateway` |
 | `security-audit-skill` |
 | `unity-ontology` |
+| `cve-mcp-server` |
 
 </details>
 
