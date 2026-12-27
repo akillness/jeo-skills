@@ -3494,7 +3494,7 @@
     },
     {
       "name": "web-design",
-      "description": "Route web design, motion, WebGL, and visual-styling requests into the narrowest matching sub-skill of the 79-skill MengTo/Skills web-design family — Style/Design-System Packs, Full-Site Quality & Direction, Motion & Scroll Systems, WebGL/3D Backgrounds & Shaders, Library Embeds & Integrations, Component & State Effects, and CSS Technique Primitives. Use when picking and fetching the right visual recipe for a marketing site, landing page, portfolio, or dashboard shell, then combining layers in direction → layout → background → motion → component-state → polish order. Triggers on: web design, landing page, awwwards, GSAP, Lenis, scroll animation, WebGL background, shader, glass UI, dark mode design system, editorial layout, cursor trail, progressive blur, gradient border, three.js background, vanta, globe.gl, unicorn studio, marketing site polish.",
+      "description": "Route web design, motion, WebGL, and visual-styling requests into the narrowest matching sub-skill of the 79-skill MengTo/Skills web-design family — Style/Design-System Packs, Full-Site Quality & Direction, Motion & Scroll Systems, WebGL/3D Backgrounds & Shaders, Library Embeds & Integrations, Component & State Effects, and CSS Technique Primitives — or ground builds in Apple HIG, Material Design 3, Fluent 2, and IBM Carbon via DESIGN.md tokens and a desktop/tablet/mobile render-audit loop. Use when picking and fetching the right visual recipe for a marketing site, landing page, portfolio, or dashboard shell, then combining layers in direction → layout → background → motion → component-state → polish order. Triggers on: web design, landing page, awwwards, GSAP, Lenis, scroll animation, WebGL background, shader, glass UI, dark mode design system, editorial layout, cursor trail, progressive blur, gradient border, three.js background, vanta, globe.gl, unicorn studio, marketing site polish.",
       "category": "web",
       "subcategory": "design",
       "interface": "library",
@@ -3509,7 +3509,10 @@
         "landing-page",
         "skill-routing",
         "skill-pack",
-        "mengto-skills"
+        "mengto-skills",
+        "design-tokens",
+        "enterprise-design-systems",
+        "visual-audit"
       ],
       "platforms": [],
       "allowed_tools": [
@@ -3522,7 +3525,7 @@
         "WebFetch"
       ],
       "keyword": "web-design",
-      "version": "1.0",
+      "version": "2.0",
       "source": "https://github.com/MengTo/Skills/tree/main/agent-skills/web-design"
     },
     {

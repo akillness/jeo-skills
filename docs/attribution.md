@@ -529,3 +529,15 @@ Reference-only absorptions (no new standalone skill directories):
 Blocked candidates excluded from packaging: `anthropics/claude-code` (proprietary Commercial Terms), `modelcontextprotocol/servers` (non-production educational reference servers; MIT→Apache-2.0 transition), and `Tencent-Hunyuan/Hunyuan3D-2` (Tencent Hunyuan 3D 2.0 Community License Agreement explicitly excludes **South Korea, the European Union, and the United Kingdom**, plus 1M MAU commercial cap and non-improvement restriction).
 
 The 5 new operator skills form the `m4lkxx-3d-game-studio` bundle and introduce the `web-3d-game-engines`, `rust-3d-and-physics`, and `procedural-web-audio-and-vfx` relationship groups. Zero upstream source code, binaries, or model weights are vendored; verified upstream SHA-256 digests live in each skill's `references/source.json`.
+
+## Web Design enterprise design-system references (`web-design` refresh)
+
+| Component | Source | License / Terms |
+|-----------|--------|-----------------|
+| `web-design` upstream recipe pack | [MengTo/Skills `agent-skills/web-design` @ e822e1e](https://github.com/MengTo/Skills/tree/e822e1e038c94172ed35ecf986c81249795bb7a8/agent-skills/web-design) | MIT (fetched on demand via `scripts/fetch-upstream-skills.sh`; zero sub-skill source vendored) |
+| Apple Human Interface Guidelines (reference only) | [developer.apple.com/design/human-interface-guidelines/layout](https://developer.apple.com/design/human-interface-guidelines/layout) | Apple documentation & trademarks; clean-room engineering synthesis only |
+| Google Material Design 3 (reference only) | [m3.material.io/foundations/layout/canonical-layouts](https://m3.material.io/foundations/layout/canonical-layouts) / [breakpoints](https://m3.material.io/foundations/layout/breakpoints) | Google documentation & trademarks; clean-room engineering synthesis only |
+| Microsoft Fluent 2 (reference only) | [fluent2.microsoft.design/layout](https://fluent2.microsoft.design/layout) | Microsoft documentation & trademarks; clean-room engineering synthesis only |
+| IBM Carbon Design System (reference only) | [carbondesignsystem.com/building-blocks/foundations/spacing/overview](https://carbondesignsystem.com/building-blocks/foundations/spacing/overview) | IBM documentation & trademarks; clean-room engineering synthesis only |
+
+Zero verbatim prose from third-party documentation or social posts, and zero proprietary assets, icons, or fonts are vendored under `.agent-skills/web-design/`.

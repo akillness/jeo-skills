@@ -91,3 +91,51 @@ Both packs come from MengTo/Skills and both touch Three.js. The line is purpose:
 `perfectpixel` generates character sprite sheets, animation sets, and engine bundles from a text
 prompt. Nothing in the web-design family generates raster game assets — route there instead of
 improvising.
+
+## `design-md` (via `stitch-skills`) & `impeccable` — spec synthesis and detector workflows
+
+- Route to `stitch-skills` (`design-md`) when generating or maintaining a `.stitch/DESIGN.md`
+  through Stitch MCP screen generation workflows.
+- Route to `impeccable` when the user invokes `/impeccable` or `$impeccable` commands, the
+  Impeccable CLI, its design hook, its 62-rule anti-slop detector, or its `PRODUCT.md`/`DESIGN.md`
+  command flow.
+- Stay in `web-design` when grounding a direct code build in the 4 enterprise systems (Apple HIG,
+  Material Design 3, Fluent 2, IBM Carbon), the starter `DESIGN.md` + token blueprint, the
+  localhost multi-viewport visual verification loop, or MengTo visual recipes.
+
+## `frontend-design` & `ui-ux-pro-max` — creative direction and BM25 palette/system lookup
+
+- Route to `frontend-design` when establishing bespoke, anti-template visual direction from
+  `anthropics/skills` (`skills/frontend-design`) — custom palette voice, expressive font pairings,
+  and hero composition.
+- Route to `ui-ux-pro-max` when querying its local CSV/BM25 database (`search.py --design-system`,
+  `--tokens`, `--stack`) to generate `MASTER.md` recommendations across curated styles and palettes.
+- Stay in `web-design` for enterprise design-system selection (HIG/M3/Fluent 2/Carbon), closed-loop
+  live render auditing, or MengTo recipe routing.
+
+## `audit-ai-design-slop` & `design-taste-frontend` — anti-slop critique and removal
+
+- Route to `audit-ai-design-slop` (expanded workflow under `mengto-game-skills`) for a formal,
+  evidence-backed critique listing generic AI-design clichés and removal-first cleanup steps
+  without performing a speculative redesign.
+- Route to `design-taste-frontend` for explicit `DESIGN_VARIANCE` / `MOTION_INTENSITY` /
+  `VISUAL_DENSITY` anti-generic rulesets on marketing pages, portfolios, and editorial redesigns.
+- Stay in `web-design` for token-grounded implementation and multi-viewport DOM/visual defect fixes.
+
+## `modern-web-guidance` — HTML/CSS/JS platform APIs and Core Web Vitals
+
+- Route to `modern-web-guidance` for standards-based HTML/CSS/client-side JS platform guidance
+  (modals, popovers, dialogs, anchor positioning, view transitions, form validation, Core Web
+  Vitals LCP/INP/CLS, sanitization, passkeys, WebAssembly).
+- Stay in `web-design` for visual system choice, token contracts, recipe routing, and visual QA.
+
+## Browser capture execution (`playwright`, `browser-harness`, `agent-browser`)
+
+`web-design` defines *what* to capture and audit (`1440×900`, `768×1024`, `390×844`, DOM checks,
+exit criteria, and localhost-only guardrails), while browser skills execute *how* to drive the
+browser:
+
+- Route repeatable multi-viewport screenshot + DOM evaluation scripts to `playwright`.
+- Route clean Chrome CDP autonomous multi-step control to `browser-harness`.
+- Route shell-driven accessibility-tree snapshot/screenshot automation to `agent-browser`.
+- Route blank/lazy-loaded scroll-animation screenshot stitching to `stitched-full-page-capture`.

@@ -2,17 +2,17 @@ N:web-design
 D:Route web design, motion, WebGL, and visual-styling requests into the narrowest matching sub-skill of the 79-skill MengTo/Skills web-design family — Style/Design-System Packs, Full-Site Quality & Direction, Motion & Scro
 G:web-design web design motion webgl gsap threejs css landing-page skill-routing skill-pack mengto-skills
 U[5]:
-  The task is designing or upgrading the visual layer of a marketing site, landing page
-  You need to choose between two or more upstream web-design sub-skills and are not sure
-  The request names a specific effect (cursor trail, laser background, progressive blur
-  The request names a library (GSAP, Three.js, Vanta, globe.gl, Unicorn Studio) and you need
-  Several visual layers must be combined for one page and you need a safe application order
+  Building or refactoring a web page, marketing site, portfolio, product app, or dashboard shell grounded in App
+  Creating or enforcing DESIGN.md and CSS/JSON Design Tokens (--font-, --color-, --space-, --grid-, --radius-, -
+  Executing a closed-loop localhost live render → desktop/tablet/mobile screenshot → DOM/visual audit → auto-fix
+  Choosing between two or more upstream MengTo/Skills web-design sub-skills (style pack, scroll choreography, We
+  Sequencing multi-layer visual work safely in direction → layout → background → motion → component-state → poli
 S[6]{n,action}:
-  1,Direction / style pack — fixes color; type; and structural rules
-  2,Layout — grids; containers; split layouts
-  3,Background / 3D — WebGL; shader; or particle layer sized against final layout
-  4,Motion — scroll and reveal systems once DOM structure is stable
-  5,Component states — hover/loading/selected/focus on real components
-  6,Polish — CSS Technique Primitives as the final additive pass
+  1,Serve the project locally (http://localhost:<port> or http://127.0.0.1:<port> only — never authenticated produ
+  2,Capture all three mandatory viewports via playwright; browser-harness; or agent-browser
+  3,Desktop: 1440×900
+  4,Tablet: 768×1024
+  5,Mobile: 390×844
+  6,Run both quantitative DOM checks and screenshot review
 R[1]:
   Follow repository conventions and verify changes

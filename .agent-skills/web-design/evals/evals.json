@@ -1,5 +1,6 @@
 {
   "skill_name": "web-design",
+  "execution_status": "not-run",
   "evals": [
     {
       "id": 1,
@@ -55,6 +56,46 @@
         "Output keeps only the ambient/decorative menu background in the web-design families",
         "Output states the decorative-vs-gameplay boundary rather than treating all Three.js as one domain",
         "Output does not apply a site style pack to gameplay camera or enemy behavior"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "We are building a dense enterprise observability and billing web console with filter bars, KPI strips, and multi-column alert tables. Which design system should anchor our UI?",
+      "expected_output": "Evaluates the 4 enterprise design systems (Apple HIG, Material Design 3, Fluent 2, IBM Carbon) and selects IBM Carbon as the single primary foundation, citing its 2x 16-column grid (32px gutter / narrow mode), breakpoints (320/672/1056/1312/1584px), Productive -01 14px fixed typography, and Gray 10/90 layer tokens rather than mixing incompatible grids.",
+      "assertions": [
+        "Output recommends IBM Carbon as the primary design system and explains why it beats HIG, M3, and Fluent 2 for high-density data consoles",
+        "Output cites concrete Carbon specs including the 16-column 2x Grid, Productive typography (14px), and layer tokens or Gray themes",
+        "Output explicitly advises picking one primary grid foundation instead of mixing incompatible grids"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Let's redesign our checkout page right now—just start editing the React components directly so it feels cleaner and less cramped.",
+      "expected_output": "Enforces the mandatory spec-first pre-edit gate: runs `scripts/preflight.py --json --project <dir>`, requires creating or reading `DESIGN.md` plus CSS/JSON Design Tokens (`--font-*`, `--color-*`, `--space-*`, `--grid-*`, `--radius-*`, `--shadow-*`, `--size-*`, breakpoints) with light/dark themes and WCAG AA contrast targets before modifying component files.",
+      "assertions": [
+        "Output runs or instructs running `scripts/preflight.py --json --project` before editing components",
+        "Output requires authoring or reading `DESIGN.md` and token files before component changes",
+        "Output covers the required token namespaces (`--font-*`, `--color-*`, `--space-*`, `--grid-*`, `--radius-*`, `--shadow-*`, `--size-*`) and contrast targets (`4.5:1` / `3:1`)"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "The new settings page code is done. Verify that the layout actually looks clean and fix any defects before wrapping up.",
+      "expected_output": "Executes the closed-loop visual verification workflow on localhost only: delegates capture to `playwright`, `browser-harness`, or `agent-browser` across Desktop 1440×900, Tablet 768×1024, and Mobile 390×844, runs quantitative DOM checks (`scrollWidth <= innerWidth`, broken images, touch target minimums >= 44px/48px, console/pageerror) plus visual inspection (alignment, spacing rhythm, hierarchy, clipping, contrast, focus states), proactively patches defects, and re-verifies all affected viewports until zero defects remain.",
+      "assertions": [
+        "Output mandates capturing all three viewports: Desktop `1440×900`, Tablet `768×1024`, and Mobile `390×844`",
+        "Output delegates browser capture to `playwright`, `browser-harness`, or `agent-browser` and enforces localhost-only / zero-secret guardrails",
+        "Output checks `scrollWidth <= innerWidth`, alignment, spacing, clipping, contrast, touch targets, and focus states, then auto-fixes and re-verifies"
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "We need a Stitch `.stitch/DESIGN.md`, a cross-app token contract across 4 products, a WCAG screen-reader audit, an anti-slop critique of our marketing hero, and polish on one landing page card shadow.",
+      "expected_output": "Applies strict cross-routing discipline: routes `.stitch/DESIGN.md` to `stitch-skills` (`design-md`), cross-app token governance to `design-system`, WCAG/screen-reader conformance to `web-accessibility`, formal AI-slop critique to `audit-ai-design-slop` (or `impeccable` if invoked), and keeps only the single card-shadow polish / localhost visual check in `web-design`.",
+      "assertions": [
+        "Output routes Stitch `.stitch/DESIGN.md` to `stitch-skills` (`design-md`) and cross-app token governance to `design-system`",
+        "Output routes WCAG/screen-reader auditing to `web-accessibility` and formal AI-slop critique to `audit-ai-design-slop` or `impeccable`",
+        "Output keeps only the narrow visual polish and multi-viewport verification in `web-design`"
       ]
     }
   ]
