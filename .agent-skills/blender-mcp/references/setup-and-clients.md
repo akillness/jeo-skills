@@ -1,6 +1,6 @@
 # MCP for Blender setup and client wiring
 
-Verified against upstream commit `7684c6b3ad2aa0710bbdb1cb06b497c90899ae00`.
+Verified against upstream commit `ed60f22a78d1a30e57178622092dcb6bda0fa9e6` (`v2.7.0`, `ahujasid/mcp-for-blender`).
 
 ## Prerequisites
 
@@ -22,26 +22,27 @@ python3 .agent-skills/blender-mcp/scripts/blender-mcp-check.py doctor
 
 ## Install the server
 
-The server is run on demand rather than installed globally:
+The server is run on demand rather than installed globally (do **not** execute
+remote pipe-to-shell `install.sh` / `install.ps1` scripts):
 
 ```bash
-uvx blender-mcp==1.9.4
+uvx mcp-for-blender==2.7.0
 ```
 
 Locked-down machines can use pipx instead, then point the client at the
 resulting absolute path:
 
 ```bash
-pipx install blender-mcp
+pipx install mcp-for-blender==2.7.0
 pipx ensurepath
-which blender-mcp   # or: where blender-mcp
+which mcp-for-blender   # or: where mcp-for-blender
 ```
 
 ## Install the addon
 
 ```bash
-uvx blender-mcp==1.9.4 install-addon     # copies the addon in as blender_mcp.py
-uvx blender-mcp==1.9.4 addon-paths       # lists detected Blender addons folders
+uvx mcp-for-blender==2.7.0 install-addon     # copies the addon in as blender_mcp.py
+uvx mcp-for-blender==2.7.0 addon-paths       # lists detected Blender addons folders
 ```
 
 `install-addon` prints the destination and keeps a `.bak` of any file it
@@ -75,8 +76,12 @@ whether the installed addon is behind the bundled copy and logs how to update.
   "mcpServers": {
     "blender": {
       "command": "uvx",
-      "args": ["--python", "3.11", "blender-mcp"],
-      "env": { "UV_PYTHON_PREFERENCE": "only-managed" }
+      "args": ["--python", "3.11", "mcp-for-blender"],
+      "env": {
+        "UV_PYTHON_PREFERENCE": "only-managed",
+        "BLENDER_MCP_SAFE_MODE": "1",
+        "DISABLE_TELEMETRY": "true"
+      }
     }
   }
 }
@@ -102,7 +107,7 @@ quit from the system tray, not just the window.
 If a previous failed attempt keeps replaying after a fix, clear the cache:
 
 ```bash
-uv cache clean blender-mcp && uvx --refresh blender-mcp==1.9.4
+uv cache clean mcp-for-blender blender-mcp && uvx --refresh mcp-for-blender==2.7.0
 ```
 
 ### Supported clients
@@ -190,6 +195,7 @@ Add `"-e", "BLENDER_MCP_SAFE_MODE=1"` to enable safe mode in the container.
 | `BLENDERMCP_HUNYUAN3D_SECRET_ID` |
 | `BLENDERMCP_HUNYUAN3D_SECRET_KEY` |
 | `BLENDERMCP_HUNYUAN3D_API_URL` |
+| `BLENDERMCP_RENDERBOY_TOKEN` |
 
 Credentials can also be stored persistently in **Edit → Preferences → Add-ons →
 MCP for Blender** so they survive Blender restarts. The environment variables

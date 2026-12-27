@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "skill": "babylonjs",
+  "repository": "BabylonJS/Babylon.js",
+  "commit": "4da6161ea459fd813a16fb5abd1f38a89e61c02e",
+  "pinned_at": "2026-12-27",
+  "license": "Apache-2.0",
+  "files": [
+    {
+      "path": "readme.md",
+      "sha256": "26d07948acd808d5e28e409d5925355d9cb7e18f9c608c360c2ca9b6407c5ce6",
+      "size": 6514,
+      "url": "https://github.com/BabylonJS/Babylon.js/blob/4da6161ea459fd813a16fb5abd1f38a89e61c02e/readme.md"
+    },
+    {
+      "path": "license.md",
+      "sha256": "9362ea9ea17cb221a20cbbd63f404710834cc273d2a9a7b60314fd68ab702cd6",
+      "size": 9226,
+      "url": "https://github.com/BabylonJS/Babylon.js/blob/4da6161ea459fd813a16fb5abd1f38a89e61c02e/license.md"
+    },
+    {
+      "path": "NOTICE.md",
+      "sha256": "225463efd81558f120a6e0cdd7f4c1007ed486006d1228c4849fee0c49715823",
+      "size": 46,
+      "url": "https://github.com/BabylonJS/Babylon.js/blob/4da6161ea459fd813a16fb5abd1f38a89e61c02e/NOTICE.md"
+    },
+    {
+      "path": "package.json",
+      "sha256": "e67ff1dfe9ead7425626c0975fb2d6113194e0f8c1c11ca346600ecb655fbdee",
+      "size": 11308,
+      "url": "https://github.com/BabylonJS/Babylon.js/blob/4da6161ea459fd813a16fb5abd1f38a89e61c02e/package.json"
+    },
+    {
+      "path": "readme-es6.md",
+      "sha256": "a9e979808070f2687045184dec5019289ad4f33ecbdb44a6f78d52bdaaff712c",
+      "size": 5668,
+      "url": "https://github.com/BabylonJS/Babylon.js/blob/4da6161ea459fd813a16fb5abd1f38a89e61c02e/readme-es6.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "node"
+    },
+    {
+      "name": "npm"
+    },
+    {
+      "name": "npx"
+    },
+    {
+      "name": "git"
+    }
+  ],
+  "project_deps": [
+    "@babylonjs/core",
+    "@babylonjs/loaders",
+    "@babylonjs/gui",
+    "@babylonjs/inspector",
+    "@babylonjs/havok"
+  ]
+}

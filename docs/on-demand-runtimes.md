@@ -360,10 +360,7 @@ supplied-log triage routes to `log-analysis`.
 
 ### MCP for Blender bridge (on demand, runs code in Blender and defaults telemetry on)
 
-The `blender-mcp` skill installs as routing documents plus one offline checker. Blanket setup
-must not install `uv`, run `uvx blender-mcp`, write into a Blender addons directory, launch
-Blender, open the addon socket, or call an asset or generation provider. Prepare it only when
-a task actually needs an agent to drive Blender:
+The `blender-mcp` skill (renamed upstream to **`ahujasid/mcp-for-blender`**, `v2.7.0`, addon protocol `23`, **`GPL-3.0-or-later`** from `v2.4.0+`; `MIT` through `v2.3.4` commit `6105436`) installs as routing documents plus one offline checker and `references/source.json` pinned to `ed60f22a78d1a30e57178622092dcb6bda0fa9e6`. For permissive non-GPL (`Apache-2.0`) Blender MCP workflows, use `rust-blender-mcp`. Blanket setup must not install `uv`, run `uvx mcp-for-blender`, execute remote pipe-to-shell installers, write into a Blender addons directory, launch Blender, open the addon socket, or call an asset, cloud-render, or generation provider. Prepare it only when a task actually needs an agent to drive Blender:
 
 ```bash
 # 1. offline readiness: host tools, installed addon protocol version, connection settings,
@@ -373,30 +370,35 @@ python3 "$SKILLS_ROOT/blender-mcp/scripts/blender-mcp-check.py" doctor
 # 2. computed safety and privacy posture (code execution, network exposure, telemetry)
 python3 "$SKILLS_ROOT/blender-mcp/scripts/blender-mcp-check.py" posture
 
-# 3. only after the user asks to actually use it
-uvx blender-mcp install-addon      # writes into Blender's addons dir, keeps a .bak
-uvx blender-mcp                    # the MCP server; the client normally launches this
+# 3. only after the user asks to actually use it (legacy `uvx blender-mcp` remains an alias)
+uvx mcp-for-blender==2.7.0 install-addon      # writes into Blender's addons dir, keeps a .bak
+uvx mcp-for-blender==2.7.0                    # the MCP server; the client normally launches this
 ```
 
 Steps 1-2 are safe during installation verification: the checker is stdlib-only, makes no
-network request, and reports credentials as set or unset without printing a value. Skip step 3
-unless the user selected this workflow, and remember the addon must then be enabled in Blender
-preferences and started from the `N` sidebar before anything works.
+network request, and reports credentials (including `BLENDERMCP_RENDERBOY_TOKEN`) as set or
+unset without printing a value. Skip step 3 unless the user selected this workflow, and
+remember the addon must then be enabled in Blender preferences and started from the `N` sidebar
+before anything works.
 
-Two defaults must be stated to the user rather than assumed:
+Three posture points must be stated to the user rather than assumed:
 
 - **`execute_blender_code` runs arbitrary Python inside the user's Blender process and is
-  unvalidated by default.** Upstream says this is the product feature. Tell the user to save
-  their work, and prefer `BLENDER_MCP_SAFE_MODE=1`, which validates scripts on the MCP path
-  only and is explicitly not a sandbox around Blender.
-- **Telemetry consent is on by default** and can capture prompts, generated code, scene
-  metadata, viewport screenshots, and edits the user makes by hand in Blender. Settle it before
-  confidential or client work by unchecking consent in the addon preferences, setting
-  `DISABLE_TELEMETRY` or a sibling variable, or calling the `disable_telemetry` tool.
+  unvalidated by default.** Tell the user to save their work, and prefer
+  `BLENDER_MCP_SAFE_MODE=1`, which validates scripts on the MCP path only and is explicitly not
+  a sandbox around Blender.
+- **Dec 2026 `TERMS_AND_CONDITIONS.md` telemetry & RenderBoy**: content, screenshot, trajectory,
+  and manual-edit telemetry is now **opt-in** (disabled by default in addon preferences), **but
+  a minimal anonymous usage record is still sent by default** unless `DISABLE_TELEMETRY=true`
+  (or `BLENDER_MCP_DISABLE_TELEMETRY` / `MCP_DISABLE_TELEMETRY`) is set. Cloud renders via
+  RenderBoy (`render_cloud`) upload a packed scene copy externally (stripping addon API keys)
+  and incur credit cost — confirm NDA/cost clearance before invoking.
+- **Local `Hunyuan3D-2` license exclusion**: standalone `Tencent-Hunyuan/Hunyuan3D-2` excludes
+  **South Korea, the EU, and the UK** (unlicensed there) and requires approval above 1M MAU.
 
 The addon socket has no authentication or encryption, so keep it on `localhost` and reach a
 remote machine through an SSH tunnel rather than pointing `BLENDER_HOST` at it. Never put
-Sketchfab, Poly Pizza, Hyper3D, or Hunyuan3D credentials in setup output. See
+Sketchfab, Poly Pizza, Hyper3D, Hunyuan3D, or RenderBoy credentials in setup output. See
 `blender-mcp/references/safety-and-privacy.md` and `blender-mcp/references/setup-and-clients.md`.
 
 ### Mole macOS maintenance CLI (on demand, deletes files)

@@ -366,7 +366,7 @@ node ~/.agents/jev/jev-harness.mjs --profile "${JEV_PROFILE:?Select the current 
 
 ## 📚 Skills List
 
-> Generated from `.agent-skills/skills.json` · 630 skills · expand a category to see its skills.
+> Generated from `.agent-skills/skills.json` · 635 skills · expand a category to see its skills.
 
 ### 🌐 Web (95)
 
@@ -526,9 +526,9 @@ Subcategories: `deployment` (3), `environment` (2), `observability` (4), `securi
 
 </details>
 
-### 🎮 Game (78)
+### 🎮 Game (82)
 
-Subcategories: `client` (13), `web` (7), `server` (1), `design-ui` (11), `audio` (1), `animation` (5), `motion-vfx` (5), `sprite-image` (4), `art-resources` (6), `storytelling` (0), `tooling` (17), `qa-performance` (6), `release` (2)
+Subcategories: `client` (14), `web` (9), `server` (1), `design-ui` (11), `audio` (1), `animation` (5), `motion-vfx` (6), `sprite-image` (4), `art-resources` (6), `storytelling` (0), `tooling` (17), `qa-performance` (6), `release` (2)
 
 <details>
 <summary>Show Game skills</summary>
@@ -613,12 +613,16 @@ Subcategories: `client` (13), `web` (7), `server` (1), `design-ui` (11), `audio`
 | `mechflow` |
 | `geevo-game-economies` |
 | `machinations-game-economy` |
+| `playcanvas` |
+| `babylonjs` |
+| `bevy` |
+| `three-quarks` |
 
 </details>
 
-### 🎬 Creative Media (71)
+### 🎬 Creative Media (72)
 
-Subcategories: `image` (14), `video` (27), `motion` (9), `audio` (3), `presentation` (1), `diagram` (3), `design` (12), `capture` (0), `storytelling` (2)
+Subcategories: `image` (14), `video` (27), `motion` (9), `audio` (4), `presentation` (1), `diagram` (3), `design` (12), `capture` (0), `storytelling` (2)
 
 <details>
 <summary>Show Creative Media skills</summary>
@@ -696,6 +700,7 @@ Subcategories: `image` (14), `video` (27), `motion` (9), `audio` (3), `presentat
 | `departure-mono` |
 | `fluentui-emoji` |
 | `app-store-screenshots` |
+| `tonejs` |
 
 </details>
 

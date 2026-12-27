@@ -33,6 +33,8 @@ Source-pinned operator guide for `michaelheina/threejs-cinematic-skill-for-agent
 ## References
 
 - Pinned upstream summary and concepts: [references/upstream.md](references/upstream.md)
+- Three.js `r187`/`r188` API migration & deterministic still notes: [../threejs-fundamentals/references/r187-r188-migration-notes.md](../threejs-fundamentals/references/r187-r188-migration-notes.md)
+- Deterministic motion QA & loudness contract: [../video-production/references/deterministic-motion-qa.md](../video-production/references/deterministic-motion-qa.md)
 - Pinned source provenance and file digests: [references/source.json](references/source.json)
 - Offline manifest preflight helper: [scripts/preflight.py](scripts/preflight.py)
 - Eval suite: [evals/evals.json](evals/evals.json)

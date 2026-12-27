@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "skill": "playcanvas",
+  "repository": "playcanvas/engine",
+  "commit": "c76b6ff5c608484d46be0047803697ef97634b68",
+  "pinned_at": "2026-12-27",
+  "license": "MIT",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "38bf6c78ed085021a19b90c14b3c3bcefcec3715a3e23fd72b8844ea0f1c0d37",
+      "size": 9583,
+      "url": "https://github.com/playcanvas/engine/blob/c76b6ff5c608484d46be0047803697ef97634b68/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "42fa51ddd556be151a29f381fb97ee975825dcc454e805ea3ea9c079cca04d34",
+      "size": 1064,
+      "url": "https://github.com/playcanvas/engine/blob/c76b6ff5c608484d46be0047803697ef97634b68/LICENSE"
+    },
+    {
+      "path": "package.json",
+      "sha256": "11ca5fb390ace3ab49f32d401301cad380605966d570618f7344f14c7ccd28cb",
+      "size": 5338,
+      "url": "https://github.com/playcanvas/engine/blob/c76b6ff5c608484d46be0047803697ef97634b68/package.json"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "0bf2ce8228d0b579c8fe403a46c8cfe17d4012425b43fdfb7cd8f56fec78d42a",
+      "size": 18277,
+      "url": "https://github.com/playcanvas/engine/blob/c76b6ff5c608484d46be0047803697ef97634b68/AGENTS.md"
+    },
+    {
+      "path": "CLAUDE.md",
+      "sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      "size": 11,
+      "url": "https://github.com/playcanvas/engine/blob/c76b6ff5c608484d46be0047803697ef97634b68/CLAUDE.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "node"
+    },
+    {
+      "name": "npm"
+    },
+    {
+      "name": "npx"
+    },
+    {
+      "name": "git"
+    }
+  ],
+  "project_deps": [
+    "playcanvas"
+  ]
+}

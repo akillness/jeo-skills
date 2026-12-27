@@ -42,6 +42,8 @@ Source-pinned operator guide for `pmndrs/react-three-fiber` (`@react-three/fiber
 ## References
 
 - [references/upstream.md](references/upstream.md) — pinned commit coordinates, React 18/19 matrix, ecosystem pointers, and differentiation from `threejs-fundamentals`.
+- [references/drei-helpers.md](references/drei-helpers.md) — `@react-three/drei` (`pmndrs/drei` `v10.7.9`, `MIT`) version alignment, staging/loader hygiene, and `<Environment preset="...">` remote CDN/CSP warning.
 - [references/source.json](references/source.json) — audited SHA-256 digests and GitHub blob URLs for selected upstream files.
 - [evals/evals.json](evals/evals.json) — authored routing and safety scenarios (not executed runtime benchmarks).
 - [scripts/preflight.py](scripts/preflight.py) — offline tool-discovery, `package.json` inspection, and selected-file pin checker.
+- [`pmndrs/postprocessing` Reference](../threejs-postprocessing/references/pmndrs-postprocessing.md) — `EffectPass` merging, `ACES_FILMIC`, and `@react-three/postprocessing` pairing details.

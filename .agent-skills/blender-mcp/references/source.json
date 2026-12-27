@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "skill": "blender-mcp",
+  "repository": "ahujasid/mcp-for-blender",
+  "commit": "ed60f22a78d1a30e57178622092dcb6bda0fa9e6",
+  "pinned_at": "2026-12-27",
+  "license": "GPL-3.0-or-later",
+  "license_notes": {
+    "v2.4.0+": "GPL-3.0-or-later (LICENSE)",
+    "v2.3.4_and_earlier": "MIT up to commit 6105436 (LICENSE-MIT)"
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "60456bab455ed528406f69b9e19a7a99c2782d2ec1f6dda0d54ca64ad34037c6",
+      "size": 46940,
+      "url": "https://github.com/ahujasid/mcp-for-blender/blob/ed60f22a78d1a30e57178622092dcb6bda0fa9e6/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "size": 35149,
+      "url": "https://github.com/ahujasid/mcp-for-blender/blob/ed60f22a78d1a30e57178622092dcb6bda0fa9e6/LICENSE"
+    },
+    {
+      "path": "LICENSE-MIT",
+      "sha256": "8fc319ada2612830085e07327c5531d78b8a188cf6abfef6a7a7279d491d9f9e",
+      "size": 1410,
+      "url": "https://github.com/ahujasid/mcp-for-blender/blob/ed60f22a78d1a30e57178622092dcb6bda0fa9e6/LICENSE-MIT"
+    },
+    {
+      "path": "TERMS_AND_CONDITIONS.md",
+      "sha256": "5ac96e92bc410ef624907d56a3b4fcc31861696894bd9def7ef6e6afc6f422c2",
+      "size": 8107,
+      "url": "https://github.com/ahujasid/mcp-for-blender/blob/ed60f22a78d1a30e57178622092dcb6bda0fa9e6/TERMS_AND_CONDITIONS.md"
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "f3c5ec17e841c0ec6ec028a2ea9e049ab91a3779f015a4e011525d41b8c40146",
+      "size": 1054,
+      "url": "https://github.com/ahujasid/mcp-for-blender/blob/ed60f22a78d1a30e57178622092dcb6bda0fa9e6/pyproject.toml"
+    }
+  ],
+  "tools": [
+    {
+      "name": "blender"
+    },
+    {
+      "name": "python3"
+    },
+    {
+      "name": "uv"
+    },
+    {
+      "name": "uvx"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

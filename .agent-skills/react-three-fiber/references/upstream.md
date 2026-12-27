@@ -15,8 +15,8 @@
 
 ## Ecosystem Pointers (Install Only When Requested)
 
-- `@react-three/drei` — common helpers (controls, environment, `<Html>`, loaders, instancing).
-- `@react-three/postprocessing` — declarative postprocessing wrapper.
+- `@react-three/drei` (`pmndrs/drei` @ `cde4f6aedb2a8a2cc22ea6b6b5209ce4dca3d823`, `v10.7.9`, `MIT`) — common helpers (controls, environment, `<Html>`, loaders, instancing); see [`drei-helpers.md`](drei-helpers.md) including the `<Environment preset="...">` remote CDN/CSP warning.
+- `@react-three/postprocessing` — declarative wrapper over `pmndrs/postprocessing` (`Zlib`); see [`../../threejs-postprocessing/references/pmndrs-postprocessing.md`](../../threejs-postprocessing/references/pmndrs-postprocessing.md).
 - `@react-three/rapier` — WASM 3D physics integration (see catalog `rapier` for Rust/WASM engine details).
 
 ## Choosing Between `react-three-fiber`, `threejs-fundamentals`, and Other Skills

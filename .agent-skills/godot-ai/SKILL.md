@@ -32,6 +32,7 @@ Source-pinned operator guide for `hi-godot/godot-ai` (MIT), providing verified w
 ## References
 
 - Pinned upstream summary and concepts: [references/upstream.md](references/upstream.md)
+- Legacy / pluginless Godot MCP comparison (`Coding-Solo/godot-mcp`): [references/godot-mcp-alternatives.md](references/godot-mcp-alternatives.md)
 - Pinned source provenance and file digests: [references/source.json](references/source.json)
 - Offline manifest preflight helper: [scripts/preflight.py](scripts/preflight.py)
 - Eval suite: [evals/evals.json](evals/evals.json)

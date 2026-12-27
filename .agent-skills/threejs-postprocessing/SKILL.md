@@ -123,3 +123,4 @@ Declare time, resolution, and texture uniforms explicitly and update them throug
 - [Three.js Post-Processing source coverage](https://github.com/CloudAI-X/threejs-skills/tree/main/skills/threejs-postprocessing)
 - [Three.js manual: post-processing](https://threejs.org/manual/#en/post-processing)
 - [EffectComposer documentation](https://threejs.org/docs/#examples/en/postprocessing/EffectComposer)
+- [`pmndrs/postprocessing` (`EffectPass`) Reference](references/pmndrs-postprocessing.md) — `Zlib`, `v6.39.6` (`v7.0.0-beta.16`), HalfFloat `EffectPass` merging, mipmap bloom, `ACES_FILMIC`, WebGL2 MSAA, and `@react-three/postprocessing` pairing

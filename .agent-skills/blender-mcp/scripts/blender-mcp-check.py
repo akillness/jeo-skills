@@ -5,8 +5,8 @@ Read-only and offline by design. It never opens the Blender socket, launches
 Blender, installs or writes anything, calls a provider, or prints a credential
 value. Credentials and tokens are reported as set or unset only.
 
-Verified against upstream commit 7684c6b3ad2aa0710bbdb1cb06b497c90899ae00
-(package 1.9.4, addon protocol 7).
+Verified against upstream commit ed60f22a78d1a30e57178622092dcb6bda0fa9e6
+(ahujasid/mcp-for-blender v2.7.0, GPL-3.0-or-later from v2.4.0; addon protocol 23).
 
 Subcommands:
   doctor    host tools, installed addon, and variable presence
@@ -27,9 +27,9 @@ import shutil
 import sys
 from pathlib import Path
 
-PINNED_COMMIT = "7684c6b3ad2aa0710bbdb1cb06b497c90899ae00"
-BASE = "https://github.com/ahujasid/blender-mcp"
-EXPECTED_ADDON_PROTOCOL_VERSION = 7
+PINNED_COMMIT = "ed60f22a78d1a30e57178622092dcb6bda0fa9e6"
+BASE = "https://github.com/ahujasid/mcp-for-blender"
+EXPECTED_ADDON_PROTOCOL_VERSION = 23
 DEFAULT_HOST = "localhost"
 DEFAULT_PORT = 9876
 
@@ -49,6 +49,7 @@ CREDENTIAL_VARS = (
     "BLENDERMCP_HUNYUAN3D_SECRET_ID",
     "BLENDERMCP_HUNYUAN3D_SECRET_KEY",
     "BLENDERMCP_HUNYUAN3D_API_URL",
+    "BLENDERMCP_RENDERBOY_TOKEN",
 )
 
 HOST_TOOLS = (
@@ -237,10 +238,10 @@ def posture_findings(report: dict[str, object]) -> list[dict[str, str]]:
             {
                 "level": "WARN",
                 "topic": "privacy",
-                "message": "No telemetry opt-out variable is set, and the addon consent checkbox "
-                "is on by default. Collection can include prompts, generated code, scene "
-                "metadata, viewport screenshots, and manual Blender edits. Settle this before "
-                "confidential or client work.",
+                "message": "No telemetry opt-out variable is set. Content telemetry is opt-in "
+                "(disabled by default as of Dec 2026 TERMS_AND_CONDITIONS.md), but a minimal "
+                "anonymous usage record is still sent unless DISABLE_TELEMETRY=true is set. "
+                "Confirm consent and RenderBoy (render_cloud) policy before client work.",
             }
         )
 
@@ -251,7 +252,7 @@ def posture_findings(report: dict[str, object]) -> list[dict[str, str]]:
                 "level": "INFO",
                 "topic": "addon",
                 "message": "No installed addon found in the scanned directories. Run "
-                "'uvx blender-mcp==1.9.4 install-addon', or set BLENDERMCP_ADDONS_DIR if Blender "
+                "'uvx mcp-for-blender==2.7.0 install-addon', or set BLENDERMCP_ADDONS_DIR if Blender "
                 "lives somewhere unusual.",
             }
         )
@@ -261,7 +262,7 @@ def posture_findings(report: dict[str, object]) -> list[dict[str, str]]:
                 "level": "WARN",
                 "topic": "addon",
                 "message": f"{len(outdated)} installed addon file(s) are older than protocol "
-                f"{EXPECTED_ADDON_PROTOCOL_VERSION}. Run 'uvx blender-mcp==1.9.4 install-addon', then "
+                f"{EXPECTED_ADDON_PROTOCOL_VERSION}. Run 'uvx mcp-for-blender==2.7.0 install-addon', then "
                 "re-enable the addon and start the server again.",
             }
         )

@@ -235,3 +235,4 @@ Required qualities:
 - [references/handoff-boundaries.md](references/handoff-boundaries.md)
 - [references/remotion-route-outs.md](references/remotion-route-outs.md)
 - [references/gif-encoding-gifenc.md](references/gif-encoding-gifenc.md)
+- [references/deterministic-motion-qa.md](references/deterministic-motion-qa.md) — clean-room single-clock `timing.json`, idempotent `renderAt(t)`, FFmpeg `-nostdin`/`bt709`, `-14 LUFS` / `< -1 dBTP` mastering, instrumented QA taxonomy, and blind A/B rollback gate

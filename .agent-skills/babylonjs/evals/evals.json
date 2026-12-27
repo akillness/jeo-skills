@@ -1,0 +1,41 @@
+{
+  "skill_name": "babylonjs",
+  "evals": [
+    {
+      "id": "route-babylonjs-vs-threejs-playcanvas",
+      "prompt": "We are setting up a modular TypeScript web game using @babylonjs/core, @babylonjs/loaders, @babylonjs/inspector-v2, and Smart Filters with WebGPU. Should we use babylonjs, threejs-fundamentals, or playcanvas?",
+      "expected_output": "Routes to babylonjs (v9.40.0, Apache-2.0), covers scoped ES6 packages, inspector-v2 dev-only import, and distinguishes Three.js and PlayCanvas.",
+      "assertions": [
+        "Selects babylonjs (Apache-2.0, v9.40.0) and lists scoped @babylonjs/* ES6 modules.",
+        "Warns against mixing legacy UMD babylonjs with scoped @babylonjs/* packages and routes Three.js/PlayCanvas separately."
+      ]
+    },
+    {
+      "id": "webgpu-initasync-and-fallback",
+      "prompt": "Our Babylon.js WebGPU scene renders a blank canvas and throws errors on Safari/older GPUs. What initialization pattern should we enforce?",
+      "expected_output": "Checks await WebGPUEngine.IsSupportedAsync, calls await engine.initAsync() before creating scenes or starting runRenderLoop, and falls back to WebGL2 Engine.",
+      "assertions": [
+        "Calls await engine.initAsync() on WebGPUEngine before first render/scene loop.",
+        "Includes WebGL2 Engine fallback and explicit scene.dispose()/engine.dispose() cleanup."
+      ]
+    },
+    {
+      "id": "havok-license-and-playground-snippet-gate",
+      "prompt": "Add @babylonjs/havok physics and dynamically load user-submitted Babylon Playground snippets by ID directly in our production app.",
+      "expected_output": "Flags @babylonjs/havok's separate WASM binary license boundary outside Babylon.js Apache-2.0 core and refuses unreviewed execution of remote Babylon Playground snippets.",
+      "assertions": [
+        "Distinguishes @babylonjs/havok WASM license terms from BabylonJS/Babylon.js Apache-2.0 core.",
+        "Treats remote Babylon Playground snippets as untrusted executable code and gates their loading/execution."
+      ]
+    },
+    {
+      "id": "offline-preflight-and-pin",
+      "prompt": "Inspect our Babylon.js app dependencies offline before touching node_modules.",
+      "expected_output": "Uses python3 scripts/preflight.py --json --project /abs/path/to/app citing commit 4da6161ea459fd813a16fb5abd1f38a89e61c02e and Apache-2.0.",
+      "assertions": [
+        "Uses offline preflight.py --json with --project or --repo and notes runtime_verified=false.",
+        "Cites commit 4da6161ea459fd813a16fb5abd1f38a89e61c02e and Apache-2.0 license."
+      ]
+    }
+  ]
+}

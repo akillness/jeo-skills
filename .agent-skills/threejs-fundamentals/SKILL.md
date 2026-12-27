@@ -152,3 +152,4 @@ left/right/top/bottom from aspect ratio on resize, then call `updateProjectionMa
 - [Three.js manual: creating a scene](https://threejs.org/manual/#en/creating-a-scene)
 - [Web 2D & Declarative 3D Renderers](references/web-2d-3d-renderers.md) — decision matrix, MIT license table, and snippets for Two.js, Konva, and Lume alongside Three.js
 - [Creative Coding & Vector 2D Libraries](references/creative-coding-2d-libraries.md) — verified pins, license notes (`MIT` / `LGPL-2.1`), and selection guide for `paper.js` and `p5.js` vs `two.js`, `konva`, `pixijs`, and `three.js` / `react-three-fiber`
+- [Three.js `r187`/`r188` Migration & Still Notes](references/r187-r188-migration-notes.md) — `THREE.Timer`, `PCFShadowMap`, WebGPU `await renderer.init()`, and deterministic `?t=`/`?pass=clay|wire` preview contract

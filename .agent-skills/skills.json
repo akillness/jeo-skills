@@ -1,7 +1,7 @@
 {
   "version": "2.1.0",
   "generated": "2026-10-21",
-  "skill_count": 630,
+  "skill_count": 635,
   "taxonomy": {
     "web": {
       "subcategories": [
@@ -344,7 +344,11 @@
       "headless-game-balance",
       "mechflow",
       "geevo-game-economies",
-      "machinations-game-economy"
+      "machinations-game-economy",
+      "playcanvas",
+      "babylonjs",
+      "bevy",
+      "three-quarks"
     ],
     "creative-media": [
       "aura-asset-images",
@@ -417,7 +421,8 @@
       "cinetic",
       "departure-mono",
       "fluentui-emoji",
-      "app-store-screenshots"
+      "app-store-screenshots",
+      "tonejs"
     ],
     "cli-tools": [
       "context7",
@@ -967,7 +972,8 @@
         "mengto-game-skills",
         "godot",
         "unreal-engine-skills",
-        "rapier"
+        "rapier",
+        "bevy"
       ],
       "web": [
         "agentic-gamedev-skills",
@@ -976,7 +982,9 @@
         "video-to-game",
         "isometric-voxel-builder",
         "phaser",
-        "dsh-game-studio"
+        "dsh-game-studio",
+        "playcanvas",
+        "babylonjs"
       ],
       "server": [
         "multiplayer-game-architecture"
@@ -1009,7 +1017,8 @@
         "game-vfx",
         "effekseer",
         "threejs-ability-casting",
-        "pixelfx"
+        "pixelfx",
+        "three-quarks"
       ],
       "sprite-image": [
         "perfectpixel",
@@ -1118,7 +1127,8 @@
       "audio": [
         "elevenlabs-tts",
         "voicestudio",
-        "ace-step"
+        "ace-step",
+        "tonejs"
       ],
       "presentation": [
         "presentation-builder"
@@ -1924,6 +1934,13 @@
     "trending-10-security-filtered-operators": [
       "alma",
       "lokospace"
+    ],
+    "m4lkxx-3d-game-studio": [
+      "playcanvas",
+      "babylonjs",
+      "bevy",
+      "three-quarks",
+      "tonejs"
     ]
   },
   "retired_skills": {
@@ -2876,6 +2893,36 @@
         "security-best-practices"
       ],
       "note": "Distinct defensive security contracts: cve-mcp-server (mukul975/cve-mcp-server at d666bac3743574cecc98bcbf524558c2bf0d8e61, Apache-2.0) provides read-only FastMCP CVE triage and threat-intelligence enrichment across 28 tools and 21 wired plus 2 unwired APIs, distinct from static detection rules (agentic-attack-detections), Rust SAST (safe-anything), Cloudflare multi-phase code audits (security-audit-skill), MCP/agent supply-chain scanning (snyk-agent-scan), and web/API hardening (security-best-practices)."
+    },
+    "web-3d-game-engines": {
+      "description": "Browser 3D rendering and game engine operators across PlayCanvas, Babylon.js, Three.js, and React Three Fiber.",
+      "members": [
+        "playcanvas",
+        "babylonjs",
+        "threejs-fundamentals",
+        "react-three-fiber",
+        "threejs-game-skills"
+      ]
+    },
+    "rust-3d-and-physics": {
+      "description": "Rust 3D engine, physics, headless CAD, and native Blender MCP operators.",
+      "members": [
+        "bevy",
+        "rapier",
+        "sculta",
+        "rust-blender-mcp"
+      ]
+    },
+    "procedural-web-audio-and-vfx": {
+      "description": "Browser procedural synthesis, GPU particle VFX, and game audio/VFX operators.",
+      "members": [
+        "tonejs",
+        "three-quarks",
+        "rfxgen",
+        "ace-step",
+        "game-vfx",
+        "effekseer"
+      ]
     }
   },
   "model_policies": {
@@ -5959,7 +6006,7 @@
     },
     {
       "name": "blender-mcp",
-      "description": "Operate ahujasid/blender-mcp, the MIT-licensed MCP server plus Blender addon that lets an AI client drive Blender for scene inspection, modeling, materials, rendering, asset import, and GLB or FBX export. Route one request to one mode: fit-check the project; preflight the host, addon, and port; install and wire a client such as Claude Desktop, Cursor, VS Code, Codex, or OpenCode; harden the arbitrary-code path with safe mode; control telemetry and privacy before touching client work; source or generate 3D assets under their licences; export to disk; or troubleshoot a broken connection. Use when a user wants an AI agent to control Blender. Triggers on: blender-mcp, MCP for Blender, control Blender with Claude, execute_blender_code, BLENDER_MCP_SAFE_MODE, Poly Haven, Hyper3D Rodin, Hunyuan3D, Sketchfab import, Poly Pizza, Blender addon port 9876.",
+      "description": "Operate ahujasid/mcp-for-blender (renamed from ahujasid/blender-mcp; GPL-3.0-or-later from v2.4.0, MIT-licensed through v2.3.4; v2.7.0), the MCP server plus Blender addon that lets an AI client drive Blender for scene inspection, modeling, materials, rendering, asset import, and GLB or FBX export. Route one request to one mode: fit-check the project (use rust-blender-mcp for Apache-2.0 non-GPL work); preflight host, addon, and port; install and wire a client such as Claude Desktop, Cursor, VS Code, Codex, or OpenCode; harden the arbitrary-code path with safe mode; control telemetry and privacy before touching client work; source or generate 3D assets under their licences; export to disk; or troubleshoot a broken connection. Use when a user wants an AI agent to control Blender. Triggers on: blender-mcp, mcp-for-blender, MCP for Blender, control Blender with Claude, execute_blender_code, BLENDER_MCP_SAFE_MODE, Poly Haven, Hyper3D Rodin, Hunyuan3D, Sketchfab import, Poly Pizza, Blender addon port 9876.",
       "category": "creative-media",
       "subcategory": "design",
       "interface": "mcp",
@@ -5974,7 +6021,9 @@
         "polyhaven",
         "sketchfab",
         "hyper3d",
-        "telemetry"
+        "telemetry",
+        "mcp-for-blender",
+        "gpl-3.0"
       ],
       "platforms": [
         "Claude",
@@ -5991,8 +6040,8 @@
         "Grep"
       ],
       "keyword": "blender-mcp",
-      "version": "1.0",
-      "source": "https://github.com/ahujasid/blender-mcp"
+      "version": "2.0",
+      "source": "https://github.com/ahujasid/mcp-for-blender"
     },
     {
       "name": "webtoon-harness",
@@ -20643,6 +20692,89 @@
         "ssvc",
         "mcp",
         "security"
+      ]
+    },
+    {
+      "name": "playcanvas",
+      "category": "game",
+      "subcategory": "web",
+      "description": "Operate playcanvas/engine (v2.25.0, MIT), the open-source WebGPU and WebGL2 3D game and graphics engine SDK. Use when building or debugging PlayCanvas AppBase/Entity/Component browser games, 3D Gaussian Splatting (3DGS/.ply/.sog) viewers, glTF asset pipelines, WebXR scenes, or esbuild/Vite PlayCanvas bundles with explicit resource disposal and CSP asset provenance gates. Scope strictly to the playcanvas engine SDK (separate from PlayCanvas Editor cloud workflows). Route declarative React Three.js scenes to react-three-fiber and imperative Three.js to threejs-fundamentals. Triggers on: playcanvas, playcanvas/engine, pc.Application, pc.AppBase, PlayCanvas WebGPU, PlayCanvas 3DGS, playcanvas.d.ts.",
+      "interface": "library",
+      "path": "playcanvas/SKILL.md",
+      "tags": [
+        "playcanvas",
+        "webgpu",
+        "webgl2",
+        "3d-engine",
+        "3dgs",
+        "webxr",
+        "game-engine"
+      ]
+    },
+    {
+      "name": "babylonjs",
+      "category": "game",
+      "subcategory": "web",
+      "description": "Operate BabylonJS/Babylon.js (v9.40.0, Apache-2.0), the modular TypeScript 3D web game and rendering engine. Use when wiring tree-shakeable ES6 @babylonjs/core, @babylonjs/loaders, @babylonjs/gui, @babylonjs/materials, @babylonjs/post-processes, @babylonjs/inspector-v2, and Smart Filters, initializing WebGPUEngine.initAsync() with WebGL2 fallback, integrating Havok WASM physics under its separate @babylonjs/havok license boundary, or gating external Babylon Playground snippets. Do not mix legacy UMD babylonjs with scoped @babylonjs/* packages. Route Three.js scenes to threejs-fundamentals. Triggers on: babylonjs, Babylon.js, @babylonjs/core, WebGPUEngine, babylon inspector-v2, babylon smartFilters.",
+      "interface": "library",
+      "path": "babylonjs/SKILL.md",
+      "tags": [
+        "babylonjs",
+        "webgpu",
+        "webgl2",
+        "3d-engine",
+        "typescript",
+        "havok",
+        "game-engine"
+      ]
+    },
+    {
+      "name": "bevy",
+      "category": "game",
+      "subcategory": "client",
+      "description": "Operate bevyengine/bevy (v0.20.1 / main 0.20.0-dev, dual-licensed MIT OR Apache-2.0; Rust edition 2024, MSRV 1.101.0), the data-driven Rust ECS 2D/3D game engine. Use when structuring Bevy App, Plugin, Schedule, Query, SystemSet, States, 3D PBR/WebGPU/WASM builds, Bevy 0.20 migration fixes, or fast dev iteration with dynamic_linking (development-only, never release builds) and lld/mold linkers, while gating Cargo proc-macro and build.rs compile-time execution. Route standalone Rapier crate physics details to rapier and Godot projects to godot. Triggers on: bevy, bevyengine, bevy ecs, bevy 0.20, bevy dynamic_linking, bevy_rapier, rust bevy game.",
+      "interface": "library",
+      "path": "bevy/SKILL.md",
+      "tags": [
+        "bevy",
+        "rust",
+        "ecs",
+        "game-engine",
+        "3d",
+        "webgpu",
+        "wasm"
+      ]
+    },
+    {
+      "name": "three-quarks",
+      "category": "game",
+      "subcategory": "motion-vfx",
+      "description": "Operate Alchemist0823/three.quarks (v0.18.0, MIT), the TypeScript batched GPU particle and VFX engine for Three.js across its 6-package monorepo (three.quarks, quarks.core, quarks.nodes, quarks.r3f, quarks.examples, quarks.playground). Use when wiring BatchedRenderer, ParticleSystem emitters, QuarksLoader JSON effects from quarks.art, instanced billboards/meshes/trails, sub-UV texture atlases, peer-dependency alignment with three, and GPU buffer disposal. Route engine-neutral VFX budgeting to game-vfx, .efkefc runtime effects to effekseer, and custom GLSL skillshots to threejs-ability-casting. Triggers on: three.quarks, three-quarks, BatchedRenderer, QuarksLoader, quarks.r3f, quarks.core.",
+      "interface": "library",
+      "path": "three-quarks/SKILL.md",
+      "tags": [
+        "three-quarks",
+        "three.js",
+        "particles",
+        "vfx",
+        "gpu-particles",
+        "quarks-r3f"
+      ]
+    },
+    {
+      "name": "tonejs",
+      "category": "creative-media",
+      "subcategory": "audio",
+      "description": "Operate Tonejs/Tone.js (release 15.1.22 / dev 15.5.89, MIT), the Web Audio TypeScript framework for interactive browser synthesis, adaptive game soundtracks, and scheduled musical audio. Use when gating Web Audio autoplay with await Tone.start(), scheduling events on Tone.Transport, building synth/Tone.Sampler/effects graphs, rendering deterministic offline WAV stems via Tone.Offline synced to timing.json, enforcing node .dispose() cleanup, and restricting external CDN audio sample fetches. Route retro chiptune .rfx SFX to rfxgen, local AI music models to ace-step, and TTS to elevenlabs-tts. Triggers on: tonejs, Tone.js, Tone.Transport, Tone.Offline, Tone.Sampler, Tone.PolySynth, web audio synth.",
+      "interface": "library",
+      "path": "tonejs/SKILL.md",
+      "tags": [
+        "tonejs",
+        "web-audio",
+        "synth",
+        "procedural-audio",
+        "game-music",
+        "transport"
       ]
     }
   ],

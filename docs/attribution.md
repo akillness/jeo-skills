@@ -508,3 +508,24 @@ This source-pinned operator skill (`ai-agents` / `memory`) extends the `knowledg
 | `cve-mcp-server` | [mukul975/cve-mcp-server @ d666bac3](https://github.com/mukul975/cve-mcp-server/tree/d666bac3743574cecc98bcbf524558c2bf0d8e61) (`pyproject.toml` `0.2.0`, 6 commits ahead of `v0.2.0` at `8aa997e1`) | Apache-2.0 (authoritative root `LICENSE`, 11,333 bytes; `pyproject.toml` classifier and `README.md` badge/footer still list `MIT`); external APIs queried at runtime over HTTPS under their own terms and rate limits |
 
 This source-pinned operator skill (`infrastructure` / `security`) introduces the `vulnerability-and-threat-intel` relationship group alongside `agentic-attack-detections`, `safe-anything`, `security-audit-skill`, `snyk-agent-scan`, and `security-best-practices`. Zero upstream source code, binaries, or secrets are vendored; 12 verified upstream file SHA-256 digests are recorded in `.agent-skills/cve-mcp-server/references/source.json`.
+
+## 3D Game Studio operators & Blender MCP refresh (`playcanvas`, `babylonjs`, `bevy`, `three-quarks`, `tonejs`, `blender-mcp`)
+
+| Component | Source | License / Terms |
+|-----------|--------|-----------------|
+| `playcanvas` | [playcanvas/engine @ c76b6ff5](https://github.com/playcanvas/engine/tree/c76b6ff5c608484d46be0047803697ef97634b68) (`v2.25.0`) | MIT (`LICENSE`); PlayCanvas Editor/cloud services excluded |
+| `babylonjs` | [BabylonJS/Babylon.js @ 4da6161e](https://github.com/BabylonJS/Babylon.js/tree/4da6161ea459fd813a16fb5abd1f38a89e61c02e) (`9.40.0`) | Apache-2.0 (`license.md` + `NOTICE.md`); optional `@babylonjs/havok` WASM carries separate license terms |
+| `bevy` | [bevyengine/bevy @ 58afec7a](https://github.com/bevyengine/bevy/tree/58afec7ae93e6e62f3ab800e1e5ce98e77446655) (`v0.20.1` / `main` `0.20.0-dev`) | `MIT OR Apache-2.0` (`Cargo.toml`, `LICENSE-MIT`, `LICENSE-APACHE`; GitHub API surfaces `Apache-2.0` only) |
+| `three-quarks` | [Alchemist0823/three.quarks @ 9d0445c5](https://github.com/Alchemist0823/three.quarks/tree/9d0445c5949c7da570f412ad7007efecd0357886) (`v0.18.0`) | MIT (`LICENSE`) |
+| `tonejs` | [Tonejs/Tone.js @ 92135cae](https://github.com/Tonejs/Tone.js/tree/92135cae10d5f9791a65f7fdccd069f8a83f38a0) (release `15.1.22` / `dev` `15.5.89`) | MIT (`LICENSE.md`) |
+| `blender-mcp` (refresh) | [ahujasid/mcp-for-blender @ ed60f22a](https://github.com/ahujasid/mcp-for-blender/tree/ed60f22a78d1a30e57178622092dcb6bda0fa9e6) (`v2.7.0`, addon protocol `23`; renamed from `ahujasid/blender-mcp`) | `GPL-3.0-or-later` from `v2.4.0` onward (`LICENSE`); `MIT` only through `v2.3.4` commit `6105436` (`LICENSE-MIT`); route non-GPL workflows to `rust-blender-mcp` (`Apache-2.0`) |
+
+Reference-only absorptions (no new standalone skill directories):
+- `pmndrs/drei` ([`cde4f6ae`](https://github.com/pmndrs/drei/tree/cde4f6aedb2a8a2cc22ea6b6b5209ce4dca3d823), `v10.7.9`, `MIT`) → `.agent-skills/react-three-fiber/references/drei-helpers.md`
+- `pmndrs/postprocessing` ([`a1f10355`](https://github.com/pmndrs/postprocessing/tree/a1f103559d15cf56cbcbb15d4373711b09418f3f), `v6.39.6`, `Zlib`) → `.agent-skills/threejs-postprocessing/references/pmndrs-postprocessing.md`
+- `Coding-Solo/godot-mcp` ([`1209744f`](https://github.com/Coding-Solo/godot-mcp/tree/1209744fad78f3998f98c7394fd0f6ef50da5281), `0.1.1`, `MIT`, stale since `2026-04-16`) → `.agent-skills/godot-ai/references/godot-mcp-alternatives.md`
+- Clean-room engineering notes (zero verbatim prose/code/links copied from any proprietary article) → `.agent-skills/video-production/references/deterministic-motion-qa.md`, `.agent-skills/threejs-fundamentals/references/r187-r188-migration-notes.md`, `.agent-skills/blender-gamedev-skills/references/blender-52-lts-api-notes.md`
+
+Blocked candidates excluded from packaging: `anthropics/claude-code` (proprietary Commercial Terms), `modelcontextprotocol/servers` (non-production educational reference servers; MIT→Apache-2.0 transition), and `Tencent-Hunyuan/Hunyuan3D-2` (Tencent Hunyuan 3D 2.0 Community License Agreement explicitly excludes **South Korea, the European Union, and the United Kingdom**, plus 1M MAU commercial cap and non-improvement restriction).
+
+The 5 new operator skills form the `m4lkxx-3d-game-studio` bundle and introduce the `web-3d-game-engines`, `rust-3d-and-physics`, and `procedural-web-audio-and-vfx` relationship groups. Zero upstream source code, binaries, or model weights are vendored; verified upstream SHA-256 digests live in each skill's `references/source.json`.

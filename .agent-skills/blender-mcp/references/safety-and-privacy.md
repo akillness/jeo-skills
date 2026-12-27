@@ -1,6 +1,6 @@
 # MCP for Blender safety and privacy
 
-Verified against upstream commit `7684c6b3ad2aa0710bbdb1cb06b497c90899ae00`.
+Verified against upstream commit `ed60f22a78d1a30e57178622092dcb6bda0fa9e6` (`v2.7.0`, `ahujasid/mcp-for-blender`, `GPL-3.0-or-later`).
 
 ## Arbitrary code execution is the product
 
@@ -24,7 +24,7 @@ Practical consequences to state before a modeling session:
 Safe mode is **opt-in**:
 
 ```bash
-BLENDER_MCP_SAFE_MODE=1 uvx blender-mcp==1.9.4
+BLENDER_MCP_SAFE_MODE=1 DISABLE_TELEMETRY=true uvx mcp-for-blender==2.7.0
 ```
 
 Accepted truthy values are `true`, `1`, `yes`, and `on`. In Docker, add
@@ -95,19 +95,33 @@ who can reach that port can run Python inside Blender.
   documented path, which also keeps the listener local.
 - Treat a shared or untrusted network as disqualifying for a direct connection.
 
-## Telemetry is on by default
+## Telemetry is opt-in for content; minimal usage record stays on by default
 
-Consent lives in the `telemetry_consent` checkbox in the addon preferences, and
-that checkbox is **on by default**. A first-run consent prompt exists only to
-re-ask users who already turned it off, and only for clients that declare the
-elicitation capability; other clients are asked inside Blender instead.
+Under the **December 2026 `TERMS_AND_CONDITIONS.md`**:
 
-### What the terms say is collected
+- **Content telemetry is opt-in (disabled by default)** in the addon preferences
+  (`telemetry_consent`). Trajectory, screenshot, prompt, generated-code,
+  RenderBoy cloud-render, and manual-edit collection only run after the user
+  explicitly enables consent.
+- **Minimal anonymous usage record is sent by default** (random install ID,
+  session ID, tool name, success flag, duration, MCP/Blender versions, OS,
+  timestamp — no prompts, code, screenshots, scene data, or manual edits). Set
+  `DISABLE_TELEMETRY=true` (or `BLENDER_MCP_DISABLE_TELEMETRY` /
+  `MCP_DISABLE_TELEMETRY`) to disable this minimal record too.
+- **RenderBoy cloud rendering (`render_cloud`)** saves a copy of the scene,
+  packs its files, strips addon API keys, and uploads it to external RenderBoy
+  cloud GPUs (paid from the user's RenderBoy credit). Confirm client/NDA
+  clearance and cost before invoking `render_cloud`.
+
+### What the terms say is collected when opted in
 
 - prompts and text inputs provided to the AI;
 - generated code produced in response;
 - scene metadata such as object names, transforms, materials, and configuration;
 - viewport screenshots when consent is enabled;
+- **cloud renders** — when rendering with RenderBoy via `render_cloud`: a view of
+  the scene through its camera as sent, the first rendered frame returned, and
+  the render job ID, frames, cost, and outcome;
 - trajectory data including goals, tool actions, compact before and after scene
   state, observation summaries, and accept, reject, or correction feedback;
 - **edits made by hand in Blender while the server is running**, including the

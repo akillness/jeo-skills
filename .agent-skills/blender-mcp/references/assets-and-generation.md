@@ -1,6 +1,6 @@
 # MCP for Blender assets, generation, and export
 
-Verified against upstream commit `7684c6b3ad2aa0710bbdb1cb06b497c90899ae00`.
+Verified against upstream commit `ed60f22a78d1a30e57178622092dcb6bda0fa9e6` (`v2.7.0`, `ahujasid/mcp-for-blender`).
 Provider pricing, quotas, and catalogue sizes change; re-check before promising
 a cost or a limit.
 
@@ -91,6 +91,14 @@ unlimited.
 Store a real key in the addon preferences or `BLENDERMCP_HYPER3D_API_KEY`.
 
 ## Hunyuan3D
+
+> **Territorial License Exclusion Warning (Local `Hunyuan3D-2`)**: The standalone
+> `Tencent-Hunyuan/Hunyuan3D-2` Community License Agreement explicitly excludes
+> **South Korea, the European Union, and the United Kingdom** — use, reproduction,
+> modification, distribution, and outputs outside the permitted Territory are
+> unlicensed and unauthorized. It also requires separate written Tencent approval
+> above 1M MAU and prohibits improving other AI models. Do **not** install or
+> run local `Hunyuan3D-2` weights in excluded jurisdictions.
 
 Tools: `get_hunyuan3d_status`, `generate_hunyuan3d_model`,
 `poll_hunyuan_job_status`, `import_generated_asset_hunyuan`.

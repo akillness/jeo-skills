@@ -371,7 +371,7 @@ node ~/.agents/jev/jev-harness.mjs \
 
 ## 📚 스킬 목록
 
-> `.agent-skills/skills.json`에서 생성 · 630개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
+> `.agent-skills/skills.json`에서 생성 · 635개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
 
 ### 🌐 웹 (95개)
 
@@ -531,9 +531,9 @@ node ~/.agents/jev/jev-harness.mjs \
 
 </details>
 
-### 🎮 게임 (78개)
+### 🎮 게임 (82개)
 
-하위 분류: `client` (13), `web` (7), `server` (1), `design-ui` (11), `audio` (1), `animation` (5), `motion-vfx` (5), `sprite-image` (4), `art-resources` (6), `storytelling` (0), `tooling` (17), `qa-performance` (6), `release` (2)
+하위 분류: `client` (14), `web` (9), `server` (1), `design-ui` (11), `audio` (1), `animation` (5), `motion-vfx` (6), `sprite-image` (4), `art-resources` (6), `storytelling` (0), `tooling` (17), `qa-performance` (6), `release` (2)
 
 <details>
 <summary>스킬 보기</summary>
@@ -618,12 +618,16 @@ node ~/.agents/jev/jev-harness.mjs \
 | `mechflow` |
 | `geevo-game-economies` |
 | `machinations-game-economy` |
+| `playcanvas` |
+| `babylonjs` |
+| `bevy` |
+| `three-quarks` |
 
 </details>
 
-### 🎬 크리에이티브 미디어 (71개)
+### 🎬 크리에이티브 미디어 (72개)
 
-하위 분류: `image` (14), `video` (27), `motion` (9), `audio` (3), `presentation` (1), `diagram` (3), `design` (12), `capture` (0), `storytelling` (2)
+하위 분류: `image` (14), `video` (27), `motion` (9), `audio` (4), `presentation` (1), `diagram` (3), `design` (12), `capture` (0), `storytelling` (2)
 
 <details>
 <summary>스킬 보기</summary>
@@ -701,6 +705,7 @@ node ~/.agents/jev/jev-harness.mjs \
 | `departure-mono` |
 | `fluentui-emoji` |
 | `app-store-screenshots` |
+| `tonejs` |
 
 </details>
 

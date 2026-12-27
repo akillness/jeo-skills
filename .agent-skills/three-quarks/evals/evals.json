@@ -1,0 +1,41 @@
+{
+  "skill_name": "three-quarks",
+  "evals": [
+    {
+      "id": "route-three-quarks-vs-vfx-siblings",
+      "prompt": "We want batched GPU particles, trails, and JSON-authored effects loaded via QuarksLoader in a Three.js + R3F game. Should we use three-quarks, game-vfx, effekseer, or threejs-ability-casting?",
+      "expected_output": "Routes to three-quarks (v0.18.0, MIT) covering BatchedRenderer, QuarksLoader, and quarks.r3f while distinguishing game-vfx, effekseer, and threejs-ability-casting.",
+      "assertions": [
+        "Selects three-quarks and cites BatchedRenderer, QuarksLoader, and the 6-package monorepo (including quarks.r3f).",
+        "Explicitly differentiates game-vfx (engine-neutral budgeting), effekseer (.efkefc), and threejs-ability-casting (pure GLSL)."
+      ]
+    },
+    {
+      "id": "single-batched-renderer-and-disposal",
+      "prompt": "Every explosion effect spawns a new BatchedRenderer and leaks VRAM after five minutes of gameplay. How should we fix it?",
+      "expected_output": "Shares one BatchedRenderer per scene, registers ParticleSystem instances onto it, clamps delta, and calls dispose/removal on completion and unmount.",
+      "assertions": [
+        "Recommends one shared BatchedRenderer per scene updated once per frame with clamped delta.",
+        "Calls explicit cleanup/disposal for completed systems and owned GPU textures/buffers."
+      ]
+    },
+    {
+      "id": "untrusted-quarks-json-and-caps",
+      "prompt": "Let players paste arbitrary quarks.art JSON URLs straight into QuarksLoader with unlimited particle counts.",
+      "expected_output": "Gates external JSON/texture URLs via origin allowlist or self-hosting under CSP and enforces explicit particle/emitter caps.",
+      "assertions": [
+        "Treats external QuarksLoader JSON and texture URLs as untrusted inputs requiring provenance/CSP checks.",
+        "Enforces particle-count and emitter caps to protect GPU budgets."
+      ]
+    },
+    {
+      "id": "offline-preflight-and-pin",
+      "prompt": "Check our app's three and three.quarks package declarations offline against the pinned upstream commit.",
+      "expected_output": "Runs python3 scripts/preflight.py --json --project /abs/path/to/app citing commit 9d0445c5949c7da570f412ad7007efecd0357886 and MIT.",
+      "assertions": [
+        "Uses offline preflight.py --json with --project or --repo and notes runtime_verified=false.",
+        "Cites commit 9d0445c5949c7da570f412ad7007efecd0357886 and MIT license."
+      ]
+    }
+  ]
+}

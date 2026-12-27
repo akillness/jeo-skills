@@ -32,6 +32,7 @@ Source-pinned operator guide for `arjun988/blender-skills` (MIT), providing veri
 ## References
 
 - Pinned upstream summary and concepts: [references/upstream.md](references/upstream.md)
+- Blender 5.2 LTS Python API migration notes: [references/blender-52-lts-api-notes.md](references/blender-52-lts-api-notes.md)
 - Pinned source provenance and file digests: [references/source.json](references/source.json)
 - Offline manifest preflight helper: [scripts/preflight.py](scripts/preflight.py)
 - Eval suite: [evals/evals.json](evals/evals.json)

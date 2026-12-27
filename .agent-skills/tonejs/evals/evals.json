@@ -1,0 +1,41 @@
+{
+  "skill_name": "tonejs",
+  "evals": [
+    {
+      "id": "route-tonejs-vs-audio-siblings",
+      "prompt": "I want interactive browser synthesis and adaptive Web Audio music scheduled with Tone.Transport inside a 3D web game. Should I use tonejs, rfxgen, ace-step, or elevenlabs-tts?",
+      "expected_output": "Routes to tonejs (release 15.1.22 / dev 15.5.89, MIT) and differentiates rfxgen (.rfx retro SFX), ace-step (local AI music), and elevenlabs-tts (TTS).",
+      "assertions": [
+        "Selects tonejs for Web Audio synthesis and Tone.Transport scheduling.",
+        "Explicitly distinguishes rfxgen, ace-step, and elevenlabs-tts."
+      ]
+    },
+    {
+      "id": "autoplay-gate-and-dispose",
+      "prompt": "Our Tone.js synth stays silent on initial page load and browser memory climbs every time players restart a level. What should we fix?",
+      "expected_output": "Gates audio startup with await Tone.start() inside a user gesture handler and calls .dispose() on torn-down synths/effects/loops while reusing pooled instruments.",
+      "assertions": [
+        "Requires await Tone.start() inside a user gesture handler before starting audio.",
+        "Calls .dispose() on retired Tone nodes and avoids per-hit allocations."
+      ]
+    },
+    {
+      "id": "tone-offline-and-sample-cdn-gate",
+      "prompt": "Render a deterministic soundtrack synced to timing.json and hotlink samples from a random public CDN into Tone.Sampler.",
+      "expected_output": "Uses Tone.Offline driven by timing.json for deterministic audio stems (noting -14 LUFS / < -1 dBTP mastering), and refuses unverified public CDN hotlinks in favor of local licensed samples under CSP.",
+      "assertions": [
+        "Uses Tone.Offline synced with timing.json for reproducible stem rendering.",
+        "Restricts external CDN audio sample fetches and requires local licensed assets or allowlisted CSP origins."
+      ]
+    },
+    {
+      "id": "offline-preflight-and-pin",
+      "prompt": "Verify the `tone` dependency declaration in our project offline before installing anything.",
+      "expected_output": "Runs python3 scripts/preflight.py --json --project /abs/path/to/app citing commit 92135cae10d5f9791a65f7fdccd069f8a83f38a0 and MIT.",
+      "assertions": [
+        "Provides offline preflight.py --json with --project or --repo and notes runtime_verified=false.",
+        "Cites commit 92135cae10d5f9791a65f7fdccd069f8a83f38a0 and MIT license."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "skill": "tonejs",
+  "repository": "Tonejs/Tone.js",
+  "commit": "92135cae10d5f9791a65f7fdccd069f8a83f38a0",
+  "pinned_at": "2026-12-27",
+  "license": "MIT",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "f82a637dddf5651a2d1a460a58d7955325f449c74ffe2789e4a24c2dae714e6d",
+      "size": 10822,
+      "url": "https://github.com/Tonejs/Tone.js/blob/92135cae10d5f9791a65f7fdccd069f8a83f38a0/README.md"
+    },
+    {
+      "path": "LICENSE.md",
+      "sha256": "c2f9e2f9fd21639e8f8976e56b7df01d6efcc3b003dfd43ca59d4b10616efce7",
+      "size": 1072,
+      "url": "https://github.com/Tonejs/Tone.js/blob/92135cae10d5f9791a65f7fdccd069f8a83f38a0/LICENSE.md"
+    },
+    {
+      "path": "package.json",
+      "sha256": "c1546d61041d3616cc9655e3142070a811d172ab014351abf84c5857a5ff332f",
+      "size": 4179,
+      "url": "https://github.com/Tonejs/Tone.js/blob/92135cae10d5f9791a65f7fdccd069f8a83f38a0/package.json"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "0d0d66f482a6c578025c3fcefacbcc3a7c8ca29ad439bc519bc6e90a36851d56",
+      "size": 9979,
+      "url": "https://github.com/Tonejs/Tone.js/blob/92135cae10d5f9791a65f7fdccd069f8a83f38a0/CHANGELOG.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "node"
+    },
+    {
+      "name": "npm"
+    },
+    {
+      "name": "npx"
+    },
+    {
+      "name": "git"
+    }
+  ],
+  "project_deps": [
+    "tone"
+  ]
+}

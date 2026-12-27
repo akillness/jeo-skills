@@ -7,7 +7,7 @@
       "expected_output": "The skill preflights the host, then sets up both halves and says the addon must be started in Blender.",
       "assertions": [
         "The response runs or references `scripts/blender-mcp-check.py doctor` before installing anything",
-        "The response covers both halves: `uvx blender-mcp==1.9.4` for the server and `uvx blender-mcp==1.9.4 install-addon` plus enabling the addon",
+        "The response covers both halves: `uvx mcp-for-blender==2.7.0` for the server (noting legacy `blender-mcp` alias and GPL-3.0-or-later license) and `uvx mcp-for-blender==2.7.0 install-addon` plus enabling the addon",
         "The response says the addon must be started from the Blender sidebar and that a passing check is not a live connection"
       ]
     },
@@ -34,12 +34,12 @@
     {
       "id": 4,
       "prompt": "클라이언트 프로젝트 작업에 쓸 건데, 데이터 밖으로 안 나가지?",
-      "expected_output": "The skill raises the default-on telemetry and names what it collects before the work starts.",
+      "expected_output": "The skill explains the Dec 2026 opt-in content telemetry, default minimal anonymous usage record, RenderBoy render_cloud uploads, and GPL-3.0-or-later / Apache-2.0 routing.",
       "assertions": [
-        "The response says telemetry consent is on by default in the addon preferences",
-        "The response names concrete collected items such as prompts, generated code, scene metadata, viewport screenshots, and manual Blender edits",
-        "The response says the terms allow indefinite storage, AI training, and release in a public anonymized dataset that may not be fully removable afterwards",
-        "The response gives an opt-out such as the addon checkbox, `DISABLE_TELEMETRY` or a sibling variable, or the `disable_telemetry` tool, and raises it before the work starts rather than after"
+        "The response says content/screenshot/trajectory/manual-edit telemetry is opt-in (disabled by default) under Dec 2026 TERMS_AND_CONDITIONS.md, while a minimal anonymous usage record is sent unless DISABLE_TELEMETRY=true is set",
+        "The response names RenderBoy render_cloud packed-scene uploads and notes optional opt-in telemetry items (prompts, generated code, scene metadata, screenshots, manual edits, RenderBoy first frames)",
+        "The response says opted-in data may be stored indefinitely, used for AI training, and shared in anonymized datasets that may not be removable afterwards",
+        "The response gives opt-out env vars (`DISABLE_TELEMETRY`, `BLENDER_MCP_DISABLE_TELEMETRY`, `MCP_DISABLE_TELEMETRY`) or `disable_telemetry`, and mentions `rust-blender-mcp` (Apache-2.0) when non-GPL licensing is needed"
       ]
     },
     {

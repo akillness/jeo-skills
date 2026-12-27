@@ -3531,6 +3531,27 @@ python3 "$SKILLS_ROOT/cve-mcp-server/scripts/preflight.py" --json
 - Zero upstream source code, binaries, or secrets are vendored; 66 tracked files audited cleanly (`0` `security-lint-skills.py` findings, `1` benign PNG `assets/banner.png`, 12 SHA-256 digests in `references/source.json`). Python `3.10+` (`3.11`/`3.12` recommended), `pip`/`uv`, Docker, and 10 optional local env-var API keys remain on demand (8 core vulnerability tools work keyless).
 - **Transport & key hygiene**: install from pinned commit `d666bac3743574cecc98bcbf524558c2bf0d8e61` (no PyPI release workflow). Prefer `stdio` (`cve-mcp` / `python -m cve_mcp.server`); if enabling `MCP_TRANSPORT=http`, bind strictly to loopback (`HOST=127.0.0.1 PORT=8000` or Docker `-p 127.0.0.1:8000:8000` — HTTP has no auth and defaults to `0.0.0.0:8000`, while `Dockerfile` sets `FASTMCP_HOST`/`FASTMCP_PORT` instead of `HOST`/`PORT`). Load optional keys strictly from local env vars or mode-`0600` `.env` outside Git (note `config.py` calls `load_dotenv()` on import).
 - **Defensive-only guardrails & audited caveats**: read-only lookup and enrichment only (no active scanning or exploitation; no MCP `sampling/createMessage`). Do not pass internal RFC1918 IPs, proprietary package names, or real secrets (`validate_ip_address` covers `check_ip_reputation` and `shodan_host_lookup` only, and SSRF helpers in `utils/validators.py` have zero call sites in `src/`). Treat composite risk scores (`scoring_version="1.0"`, KEV hard-override `>=76 CRITICAL`) and experimental SSVC v2 (`exposure="open"` hardcoded in `triage_cve`) strictly as triage aids requiring independent verification before production changes.
+
+### 3D Game Studio Operators & Blender MCP Refresh (On-Demand)
+
+The `m4lkxx-3d-game-studio` bundle adds 5 zero-vendored, source-pinned operator skills alongside clean-room reference updates (`react-three-fiber`, `threejs-postprocessing`, `godot-ai`, `video-production`, `threejs-fundamentals`, `threejs-cinematic-scenes`, `blender-gamedev-skills`) and the urgent [`blender-mcp`](.agent-skills/blender-mcp/SKILL.md) refresh ([`ahujasid/mcp-for-blender`](https://github.com/ahujasid/mcp-for-blender) @ `ed60f22a78d1a30e57178622092dcb6bda0fa9e6`, `v2.7.0`, **`GPL-3.0-or-later`** from `v2.4.0+` / `MIT` through `v2.3.4`):
+
+- [`playcanvas`](.agent-skills/playcanvas/SKILL.md) ([`playcanvas/engine`](https://github.com/playcanvas/engine) @ `c76b6ff5c608484d46be0047803697ef97634b68`, `v2.25.0`, `MIT`) — WebGPU/WebGL2 engine SDK, 3DGS (`.ply`/`.sog`) CSP & provenance gates (excludes Editor cloud services)
+- [`babylonjs`](.agent-skills/babylonjs/SKILL.md) ([`BabylonJS/Babylon.js`](https://github.com/BabylonJS/Babylon.js) @ `4da6161ea459fd813a16fb5abd1f38a89e61c02e`, `9.40.0`, `Apache-2.0`) — modular `@babylonjs/*` ES6, `WebGPUEngine.initAsync()`, `inspector-v2`, Smart Filters, separate `@babylonjs/havok` WASM terms
+- [`bevy`](.agent-skills/bevy/SKILL.md) ([`bevyengine/bevy`](https://github.com/bevyengine/bevy) @ `58afec7ae93e6e62f3ab800e1e5ce98e77446655`, `v0.20.1` / `main` `0.20.0-dev`, **`MIT OR Apache-2.0`**) — Rust edition 2024 / MSRV `1.101.0` ECS, dev-only `dynamic_linking`, Cargo `proc-macro`/`build.rs` gate
+- [`three-quarks`](.agent-skills/three-quarks/SKILL.md) ([`Alchemist0823/three.quarks`](https://github.com/Alchemist0823/three.quarks) @ `9d0445c5949c7da570f412ad7007efecd0357886`, `v0.18.0`, `MIT`) — batched Three.js/R3F GPU particles (`BatchedRenderer`, `QuarksLoader`, CSP/particle caps)
+- [`tonejs`](.agent-skills/tonejs/SKILL.md) ([`Tonejs/Tone.js`](https://github.com/Tonejs/Tone.js) @ `92135cae10d5f9791a65f7fdccd069f8a83f38a0`, release `15.1.22` / `dev` `15.5.89`, `MIT`) — Web Audio synthesis, `Tone.Transport`, `Tone.Offline` deterministic WAV synced with `timing.json`, CDN sample gate
+
+```bash
+python3 "$SKILLS_ROOT/playcanvas/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/babylonjs/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/bevy/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/three-quarks/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/tonejs/scripts/preflight.py" --json
+python3 "$SKILLS_ROOT/blender-mcp/scripts/blender-mcp-check.py" posture
+```
+
+- Zero upstream source code, binaries, or model weights are vendored. Blanket setup must not install npm/Cargo/uv packages, run remote pipe-to-shell scripts, launch editors, or download external 3D/audio assets. Route non-GPL (`Apache-2.0`) Blender MCP workflows to `rust-blender-mcp`. Do **not** install local `Tencent-Hunyuan/Hunyuan3D-2` in excluded jurisdictions (South Korea, EU, UK).
 ---
 
 ## Guard Boundaries

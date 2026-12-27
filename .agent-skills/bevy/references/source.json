@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "skill": "bevy",
+  "repository": "bevyengine/bevy",
+  "commit": "58afec7ae93e6e62f3ab800e1e5ce98e77446655",
+  "pinned_at": "2026-12-27",
+  "license": "MIT OR Apache-2.0",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "dd2327c348fe01e66f585fd00f8cf06b07396afaf9194c228a6291b87a314c2f",
+      "size": 7650,
+      "url": "https://github.com/bevyengine/bevy/blob/58afec7ae93e6e62f3ab800e1e5ce98e77446655/README.md"
+    },
+    {
+      "path": "Cargo.toml",
+      "sha256": "14ea27c05e5dec758f1f790dd7a16bce42252982c47181ca7af0cf689d295ece",
+      "size": 170192,
+      "url": "https://github.com/bevyengine/bevy/blob/58afec7ae93e6e62f3ab800e1e5ce98e77446655/Cargo.toml"
+    },
+    {
+      "path": "LICENSE-MIT",
+      "sha256": "508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1",
+      "size": 1036,
+      "url": "https://github.com/bevyengine/bevy/blob/58afec7ae93e6e62f3ab800e1e5ce98e77446655/LICENSE-MIT"
+    },
+    {
+      "path": "LICENSE-APACHE",
+      "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+      "size": 10173,
+      "url": "https://github.com/bevyengine/bevy/blob/58afec7ae93e6e62f3ab800e1e5ce98e77446655/LICENSE-APACHE"
+    },
+    {
+      "path": "SECURITY.md",
+      "sha256": "eb500a46e55ce1ccfbc299122acf46427e0daf885a971e59a9657f1c80c66a73",
+      "size": 1086,
+      "url": "https://github.com/bevyengine/bevy/blob/58afec7ae93e6e62f3ab800e1e5ce98e77446655/SECURITY.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "rustc"
+    },
+    {
+      "name": "cargo"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

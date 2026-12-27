@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "skill": "three-quarks",
+  "repository": "Alchemist0823/three.quarks",
+  "commit": "9d0445c5949c7da570f412ad7007efecd0357886",
+  "pinned_at": "2026-12-27",
+  "license": "MIT",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "06e59105e501226b9d3f0e99d1fa09713c78ca599f335058cdea2e4947c68495",
+      "size": 12082,
+      "url": "https://github.com/Alchemist0823/three.quarks/blob/9d0445c5949c7da570f412ad7007efecd0357886/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "4846c46a25cd0baab940d02389c40475cee79bfd4e06195c844a00c71663fbd1",
+      "size": 1068,
+      "url": "https://github.com/Alchemist0823/three.quarks/blob/9d0445c5949c7da570f412ad7007efecd0357886/LICENSE"
+    },
+    {
+      "path": "package.json",
+      "sha256": "84259c12bde95f1afe3a6a41828d7978148982f39dce426f3fe5aca91023faa2",
+      "size": 2673,
+      "url": "https://github.com/Alchemist0823/three.quarks/blob/9d0445c5949c7da570f412ad7007efecd0357886/package.json"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "3f20e482aaed8e04d3293deae20ba891781ed9e6534d7918c1337cdea042ddc0",
+      "size": 9568,
+      "url": "https://github.com/Alchemist0823/three.quarks/blob/9d0445c5949c7da570f412ad7007efecd0357886/CHANGELOG.md"
+    },
+    {
+      "path": "DEVELOPMENT_GUIDE.md",
+      "sha256": "3f55fe3b78bf6c639633d4bd2328b72231d4a789823d237b46ed7d29f033f5a0",
+      "size": 1890,
+      "url": "https://github.com/Alchemist0823/three.quarks/blob/9d0445c5949c7da570f412ad7007efecd0357886/DEVELOPMENT_GUIDE.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "node"
+    },
+    {
+      "name": "npm"
+    },
+    {
+      "name": "npx"
+    },
+    {
+      "name": "git"
+    }
+  ],
+  "project_deps": [
+    "three",
+    "three.quarks",
+    "quarks.core",
+    "quarks.r3f"
+  ]
+}
