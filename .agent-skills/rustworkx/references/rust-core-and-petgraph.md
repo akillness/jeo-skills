@@ -60,7 +60,7 @@ fn sample() -> Result<()> {
 
     // dijkstra(graph, start, goal, edge_cost, path)
     let mut paths: DictMap<NodeIndex, Vec<NodeIndex>> = DictMap::new();
-    let _dists: DictMap<NodeIndex, f64> = dijkstra(&g, a, Some(c), |e| Ok(*e.weight()), Some(&mut paths))?;
+    let _dists: DictMap<NodeIndex, f64> = dijkstra(&g, a, Some(c), |e| -> Result<f64> { Ok(*e.weight()) }, Some(&mut paths))?;
 
     // Extension trait on petgraph StableDiGraph
     let mut dag: StableDiGraph<&str, usize> = StableDiGraph::default();

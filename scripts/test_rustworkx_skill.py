@@ -185,7 +185,7 @@ class RustworkxSkillTest(unittest.TestCase):
 
     def test_manifest_registration_route_outs_and_attribution(self) -> None:
         self.assertEqual(self.manifest["skill_count"], len(self.manifest["skills"]))
-        self.assertGreaterEqual(self.manifest["skill_count"], 636)
+        self.assertGreaterEqual(self.manifest["skill_count"], 637)
         entry = next((s for s in self.manifest["skills"] if s["name"] == SKILL_NAME), None)
         self.assertIsNotNone(entry)
         self.assertEqual(entry["category"], "research")
@@ -235,6 +235,40 @@ class RustworkxSkillTest(unittest.TestCase):
             self.assertTrue(ev["expected_output"].strip())
             self.assertGreaterEqual(len(ev["assertions"]), 2)
 
+    def test_opus_review_doc_fixes_m1_m2_m3_l5_l6_l7(self) -> None:
+        rust_doc = (SKILL_DIR / "references" / "rust-core-and-petgraph.md").read_text(encoding="utf-8")
+        self.assertIn("|e| -> Result<f64> { Ok(*e.weight()) }", rust_doc)
+
+        py_doc = (SKILL_DIR / "references" / "python-api-and-migration.md").read_text(encoding="utf-8")
+        self.assertIn("TopologicalSorter(dag, /, check_cycle=True, *, reverse=False, initial=None, check_args=True)", py_doc)
+        self.assertIn("defaults to `True` at runtime", py_doc)
+        self.assertNotIn("first edge", py_doc)
+        self.assertIn("one of the parallel edges (do not rely on which)", py_doc)
+
+        evals_text = (SKILL_DIR / "evals" / "evals.json").read_text(encoding="utf-8")
+        self.assertNotIn("first edge", evals_text)
+        self.assertIn("one of the parallel edges (do not rely on which)", evals_text)
+
+        skill_md = (SKILL_DIR / "SKILL.md").read_text(encoding="utf-8")
+        self.assertNotIn("4,294,967,294", skill_md)
+
+        algo_doc = (SKILL_DIR / "references" / "algorithms-and-patterns.md").read_text(encoding="utf-8")
+        self.assertIn("for some generators", algo_doc)
+        self.assertIn("deletion holes", algo_doc)
+        self.assertIn("PyDiGraph", algo_doc)
+
+    def test_lexical_routing_exclusions_l8(self) -> None:
+        sys.path.insert(0, str(ROOT / "scripts"))
+        try:
+            import routing_harness
+        finally:
+            sys.path.pop(0)
+        catalog = routing_harness.load_catalog(SKILLS_ROOT / "skills.json")
+        self.assertNotEqual(routing_harness.route("codebase knowledge graph", catalog), SKILL_NAME)
+        self.assertNotEqual(routing_harness.route("RDF/OWL ontologies", catalog), SKILL_NAME)
+        self.assertNotEqual(routing_harness.route("LLM state graph", catalog), SKILL_NAME)
+        self.assertEqual(routing_harness.route("rustworkx PyDiGraph", catalog), SKILL_NAME)
+
     def test_preflight_empty_python_rust_symlink_and_secret_probes(self) -> None:
         tmp_base = "/private/tmp" if Path("/private/tmp").is_dir() else tempfile.gettempdir()
         base = Path(tempfile.mkdtemp(prefix="rx-preflight-test-", dir=tmp_base)).resolve()
@@ -251,6 +285,7 @@ class RustworkxSkillTest(unittest.TestCase):
             self.assertTrue(payload["read_only"])
             self.assertFalse(payload["runtime_verified"])
             self.assertEqual(payload["project"]["manifests_found"], [])
+            self.assertEqual(payload["project"]["entries_rejected"], [])
             self.assertEqual(payload["project"]["detected_tracks"], [])
             self.assertTrue(payload["bundle"]["all_files_present"])
             self.assertTrue(payload["bundle"]["toon_within_limit"])
@@ -259,7 +294,7 @@ class RustworkxSkillTest(unittest.TestCase):
             self.assertNotIn(str(empty_dir), proc.stdout)
             self.assertEqual(before_empty, snapshot_tree(empty_dir))
 
-            # 2. Python project with fake secrets in .env and comments
+            # 2. Python project with multi-clause specs (M5), fake secrets, and canary version tokens (L2)
             py_dir = base / "pyproj"
             py_dir.mkdir()
             secret_env = "FAKE_ENV_SECRET_VALUE_987654"
@@ -272,32 +307,70 @@ class RustworkxSkillTest(unittest.TestCase):
                 "[project]\n"
                 "name = 'demo'\n"
                 "dependencies = [\n"
-                "  'rustworkx>=0.18.0',\n"
-                "  'networkx>=3.2',\n"
-                "  'numpy>=1.26',\n"
+                "  'numpy>=1.16.0,<3',\n"
+                "  'rustworkx >= 0.18, < 0.19',\n"
+                "  'networkx~=3.2, !=3.3',\n"
+                "  'matplotlib (>=3.0)',\n"
                 "]\n"
                 "[project.optional-dependencies]\n"
-                "viz = ['matplotlib>=3.8', 'pillow>=10']\n",
+                "viz = ['pillow>=10']\n",
                 encoding="utf-8",
             )
             (py_dir / "requirements.txt").write_text(
-                f"# {secret_toml}\nrustworkx==0.18.1\n",
+                f"# {secret_toml}\nnumpy==CANARYsk-live-abc\n",
+                encoding="utf-8",
+            )
+            (py_dir / "setup.cfg").write_text(
+                "[options]\n"
+                "numpy=CANARY\n"
+                "install_requires = rustworkx>=0.18\n",
                 encoding="utf-8",
             )
             before_py = snapshot_tree(py_dir)
             proc = run_preflight_guarded("--json", "--project-dir", str(py_dir))
             self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
-            for sentinel in (secret_env, secret_toml, "TOP_SECRET_FILE_555666", "PRIVATE_KEY_SENTINEL_777888", str(py_dir)):
+            for sentinel in (
+                secret_env,
+                secret_toml,
+                "TOP_SECRET_FILE_555666",
+                "PRIVATE_KEY_SENTINEL_777888",
+                "CANARYsk-live-abc",
+                "CANARY",
+                str(py_dir),
+            ):
                 self.assertNotIn(sentinel, proc.stdout)
                 self.assertNotIn(sentinel, proc.stderr)
             payload = json.loads(proc.stdout)
             self.assertEqual(payload["project"]["detected_tracks"], ["python"])
-            self.assertTrue(payload["project"]["python_deps"]["rustworkx"]["declared"])
-            self.assertTrue(payload["project"]["python_deps"]["networkx"]["declared"])
-            self.assertTrue(payload["project"]["python_deps"]["matplotlib"]["declared"])
+            py_deps = payload["project"]["python_deps"]
+            self.assertIn(">=1.16.0,<3", py_deps["numpy"]["specs"])
+            self.assertIn(">=0.18,<0.19", py_deps["rustworkx"]["specs"])
+            self.assertIn(">=0.18", py_deps["rustworkx"]["specs"])
+            self.assertIn("setup.cfg", py_deps["rustworkx"]["sources"])
+            self.assertIn("~=3.2,!=3.3", py_deps["networkx"]["specs"])
+            self.assertIn(">=3.0", py_deps["matplotlib"]["specs"])
+            self.assertTrue(py_deps["pillow"]["declared"])
             self.assertEqual(before_py, snapshot_tree(py_dir))
 
-            # 3. Rust project
+            # 3. Poetry pyproject.toml (L3)
+            poetry_dir = base / "poetryproj"
+            poetry_dir.mkdir()
+            (poetry_dir / "pyproject.toml").write_text(
+                "[tool.poetry.dependencies]\n"
+                "python = '^3.11'\n"
+                "rustworkx = '^0.18.1'\n"
+                "networkx = { version = '>=3.2,<4.0' }\n",
+                encoding="utf-8",
+            )
+            proc = run_preflight_guarded("--json", "--project-dir", str(poetry_dir))
+            self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+            payload = json.loads(proc.stdout)
+            self.assertTrue(payload["project"]["python_deps"]["rustworkx"]["declared"])
+            self.assertIn("^0.18.1", payload["project"]["python_deps"]["rustworkx"]["specs"])
+            self.assertTrue(payload["project"]["python_deps"]["networkx"]["declared"])
+            self.assertIn(">=3.2,<4.0", payload["project"]["python_deps"]["networkx"]["specs"])
+
+            # 4. Rust project with renamed crate (L3) and canary Cargo version (L2)
             rs_dir = base / "rsproj"
             rs_dir.mkdir()
             rust_secret = "FAKE_RUST_SECRET_444555"
@@ -307,22 +380,77 @@ class RustworkxSkillTest(unittest.TestCase):
                 "name = 'demo-graph'\n"
                 "version = '0.1.0'\n"
                 "[dependencies]\n"
-                "rustworkx-core = '0.18.1'\n"
-                "petgraph = { version = '0.8' }\n",
+                "rxc = { package = 'rustworkx-core', version = '0.18.1' }\n"
+                "petgraph = 'CANARY-AKIAXXXX'\n",
                 encoding="utf-8",
             )
             before_rs = snapshot_tree(rs_dir)
             proc = run_preflight_guarded("--json", "--project-dir", str(rs_dir))
             self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
             self.assertNotIn(rust_secret, proc.stdout)
+            self.assertNotIn("CANARY-AKIAXXXX", proc.stdout)
             payload = json.loads(proc.stdout)
             self.assertEqual(payload["project"]["detected_tracks"], ["rust"])
             self.assertTrue(payload["project"]["rust_deps"]["rustworkx-core"]["declared"])
             self.assertIn("0.18.1", payload["project"]["rust_deps"]["rustworkx-core"]["specs"])
             self.assertTrue(payload["project"]["rust_deps"]["petgraph"]["declared"])
+            self.assertEqual(payload["project"]["rust_deps"]["petgraph"]["specs"], [])
             self.assertEqual(before_rs, snapshot_tree(rs_dir))
 
-            # 4. Symlink escape attempt inside --project-dir AND symlinked --project-dir
+            # 5. Deeply nested TOML (M4) and unknown ~user (M4)
+            nest_dir = base / "nested"
+            nest_dir.mkdir()
+            (nest_dir / "pyproject.toml").write_text("a=" + "[" * 50000, encoding="utf-8")
+            (nest_dir / "Cargo.toml").write_text("a=" + "[" * 20000 + "]" * 20000, encoding="utf-8")
+            proc = run_preflight_guarded("--json", "--project-dir", str(nest_dir))
+            self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+            self.assertEqual(proc.stderr, "")
+            self.assertNotIn(str(nest_dir), proc.stdout)
+            payload = json.loads(proc.stdout)
+            self.assertEqual(payload["project"]["manifests_found"], [])
+            rejected = {item["file"]: item["reason"] for item in payload["project"]["entries_rejected"]}
+            self.assertEqual(rejected.get("pyproject.toml"), "parse_error")
+            self.assertEqual(rejected.get("Cargo.toml"), "parse_error")
+            self.assertTrue(any("parse_error" in w or "Parse error" in w for w in payload["warnings"]))
+
+            proc = run_preflight_guarded("--json", "--project-dir", "~nosuchuser_zz/x")
+            self.assertEqual(proc.returncode, 2, proc.stdout + proc.stderr)
+            self.assertEqual(proc.stderr, "")
+            payload = json.loads(proc.stdout)
+            self.assertEqual(payload["status"], "error")
+            self.assertEqual(payload["error"], "invalid_project_dir")
+
+            # 6. Malformed & non-UTF-8 manifests (L1)
+            bad_dir = base / "badmanifest"
+            bad_dir.mkdir()
+            (bad_dir / "Cargo.toml").write_text("[dependencies\nrustworkx-core = '0.18.1'\n", encoding="utf-8")
+            (bad_dir / "pyproject.toml").write_bytes(b"\xff\xfe\x00\x01")
+            proc = run_preflight_guarded("--json", "--project-dir", str(bad_dir))
+            self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+            payload = json.loads(proc.stdout)
+            self.assertEqual(payload["project"]["manifests_found"], [])
+            rejected = {item["file"]: item["reason"] for item in payload["project"]["entries_rejected"]}
+            self.assertEqual(rejected, {"Cargo.toml": "parse_error", "pyproject.toml": "parse_error"})
+            self.assertTrue(any("non-UTF-8" in w for w in payload["warnings"]))
+
+            # 7. Unreadable mode-000 project dir (L1)
+            if os.geteuid() != 0:
+                unreadable_dir = base / "mode000"
+                unreadable_dir.mkdir()
+                os.chmod(unreadable_dir, 0o000)
+                try:
+                    proc = run_preflight_guarded("--json", "--project-dir", str(unreadable_dir))
+                    self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+                    payload = json.loads(proc.stdout)
+                    self.assertEqual(
+                        payload["project"]["entries_rejected"],
+                        [{"file": ".", "reason": "unreadable"}],
+                    )
+                    self.assertTrue(any("unreadable" in w.lower() for w in payload["warnings"]))
+                finally:
+                    os.chmod(unreadable_dir, 0o700)
+
+            # 8. Symlink escape attempt inside --project-dir AND symlinked --project-dir (L4)
             outside = base / "outside"
             outside.mkdir()
             outside_secret = "OUTSIDE_SYMLINK_SECRET_999000"
@@ -341,9 +469,10 @@ class RustworkxSkillTest(unittest.TestCase):
             payload = json.loads(proc.stdout)
             self.assertFalse(payload["project"]["rust_deps"]["rustworkx-core"]["declared"])
             self.assertEqual(
-                payload["project"]["symlinks_rejected"],
+                payload["project"]["entries_rejected"],
                 [{"file": "Cargo.toml", "reason": "symlink_rejected"}],
             )
+            self.assertNotIn("symlinks_rejected", payload["project"])
             self.assertEqual(before_esc, snapshot_tree(escape_dir))
 
             dir_link = base / "link-to-empty"

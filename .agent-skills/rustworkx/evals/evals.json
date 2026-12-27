@@ -14,7 +14,7 @@
     {
       "id": "networkx-migration-pitfalls",
       "prompt": "I am migrating a NetworkX DiGraph script to rustworkx using networkx_converter. Why did dag.predecessors(node) return strings instead of ints, and what happens with add_edge(u, v) or get_edge_data(u, v)?",
-      "expected_output": "Explains that PyDiGraph.predecessors() and successors() return node data payloads while predecessor_indices() and successor_indices() return integer NodeIndices; add_edge(u, v, edge) always requires 3 arguments; get_edge_data raises NoEdgeBetweenNodes when missing and returns only the first edge in multigraphs; and networkx_converter(..., keep_attributes=True) stores original keys under '__networkx_node__'.",
+      "expected_output": "Explains that PyDiGraph.predecessors() and successors() return node data payloads while predecessor_indices() and successor_indices() return integer NodeIndices; add_edge(u, v, edge) always requires 3 arguments; get_edge_data raises NoEdgeBetweenNodes when missing and returns only one of the parallel edges (do not rely on which) in multigraphs; and networkx_converter(..., keep_attributes=True) stores original keys under '__networkx_node__'.",
       "assertions": [
         "Distinguishes predecessors/successors (payloads) from predecessor_indices/successor_indices (NodeIndices).",
         "Notes add_edge(u, v, edge) requires 3 arguments and get_edge_data raises NoEdgeBetweenNodes on missing edges.",

@@ -14,6 +14,7 @@ Invariants:
 from __future__ import annotations
 
 import argparse
+import configparser
 import errno
 import importlib.metadata
 import json
@@ -54,14 +55,25 @@ REQUIRED_REFS = (
     "evals/evals.json",
 )
 
-VERSION_SPEC_RE = re.compile(r"^[0-9A-Za-z.,<>=!~^*+-]{1,48}$")
+PY_VERSION_SPEC_RE = re.compile(
+    r"^(?:\*|(?:===|[<>=!~]=|[<>^~])?[0-9][0-9A-Za-z.*+-]*)"
+    r"(?:,(?:===|[<>=!~]=|[<>^~])?[0-9][0-9A-Za-z.*+-]*)*$"
+)
+CARGO_VERSION_SPEC_RE = re.compile(
+    r"^(?:\*|[<>=~^]*\d[0-9A-Za-z.*+-]*)(?:,[<>=~^]*\d[0-9A-Za-z.*+-]*)*$"
+)
+DIST_VERSION_RE = re.compile(r"^[0-9][0-9A-Za-z.*+-]{0,47}$")
+
+_CLAUSE = r"(?:===|[<>=!~]=|[<>])\s*[0-9][^\s,;#\"')]*"
 REQ_LINE_RE = re.compile(
-    r"^\s*([A-Za-z0-9][A-Za-z0-9_.-]*)\s*(?:\[[^\]]*\])?\s*([<>=!~][^\s;#\"',)]*)?"
+    r"^\s*([A-Za-z0-9][A-Za-z0-9_.-]*)\s*(?:\[[^\]]*\])?\s*\(?\s*"
+    rf"({_CLAUSE}(?:\s*,\s*{_CLAUSE})*)?"
 )
 CARGO_KV_RE = re.compile(
     r"^\s*([A-Za-z0-9_-]+)\s*=\s*(?:\"([^\"]*)\"|'([^']*)'|\{([^}]*)\})"
 )
 CARGO_VER_FIELD_RE = re.compile(r"\bversion\s*=\s*[\"']([^\"']+)[\"']")
+CARGO_PKG_FIELD_RE = re.compile(r"\bpackage\s*=\s*[\"']([^\"']+)[\"']")
 DEP_HEADER_RE = re.compile(r"^\s*\[([^\]]+)\]\s*$")
 
 
@@ -76,11 +88,29 @@ class StrictParser(argparse.ArgumentParser):
         raise PreflightError("invalid_arguments", 2)
 
 
-def sanitize_version(raw: object) -> str | None:
+def sanitize_py_version(raw: object) -> str | None:
     if not isinstance(raw, str):
         return None
     cleaned = raw.strip().replace(" ", "")
-    if not cleaned or not VERSION_SPEC_RE.fullmatch(cleaned):
+    if not cleaned or len(cleaned) > 48 or not PY_VERSION_SPEC_RE.fullmatch(cleaned):
+        return None
+    return cleaned
+
+
+def sanitize_cargo_version(raw: object) -> str | None:
+    if not isinstance(raw, str):
+        return None
+    cleaned = raw.strip().replace(" ", "")
+    if not cleaned or len(cleaned) > 48 or not CARGO_VERSION_SPEC_RE.fullmatch(cleaned):
+        return None
+    return cleaned
+
+
+def sanitize_dist_version(raw: object) -> str | None:
+    if not isinstance(raw, str):
+        return None
+    cleaned = raw.strip()
+    if not cleaned or not DIST_VERSION_RE.fullmatch(cleaned):
         return None
     return cleaned
 
@@ -97,9 +127,13 @@ def read_regular_file_safe(project_root: Path, filename: str) -> tuple[bytes | N
     if filename not in ALLOWED_MANIFESTS:
         return None, "not_allowlisted"
     candidate = project_root / filename
-    if not os.path.lexists(candidate):
+    try:
+        st = os.lstat(candidate)
+    except FileNotFoundError:
         return None, None
-    if os.path.islink(candidate):
+    except OSError:
+        return None, "unreadable"
+    if stat.S_ISLNK(st.st_mode):
         return None, "symlink_rejected"
     try:
         resolved = candidate.resolve(strict=True)
@@ -115,7 +149,7 @@ def read_regular_file_safe(project_root: Path, filename: str) -> tuple[bytes | N
             return None, "symlink_rejected"
         if exc.errno == errno.ENOENT:
             return None, None
-        return None, "unreadable_file"
+        return None, "unreadable"
     try:
         info = os.fstat(fd)
         if not stat.S_ISREG(info.st_mode):
@@ -137,14 +171,33 @@ def read_regular_file_safe(project_root: Path, filename: str) -> tuple[bytes | N
 
 
 def _record_py_dep(target: dict[str, dict], dep_str: str, source: str) -> None:
-    match = REQ_LINE_RE.match(dep_str)
+    cleaned = dep_str.split("#", 1)[0].split(";", 1)[0].strip()
+    if not cleaned:
+        return
+    match = REQ_LINE_RE.match(cleaned)
     if not match:
         return
     name = normalize_py_name(match.group(1))
     if name not in PYTHON_PACKAGES:
         return
-    spec = sanitize_version(match.group(2)) if match.group(2) else None
+    spec = sanitize_py_version(match.group(2)) if match.group(2) else None
     entry = target[name]
+    entry["declared"] = True
+    if source not in entry["sources"]:
+        entry["sources"].append(source)
+    if spec and spec not in entry["specs"]:
+        entry["specs"].append(spec)
+
+
+def _record_poetry_dep(target: dict[str, dict], pkg: str, raw_spec: object, source: str) -> None:
+    norm = normalize_py_name(pkg)
+    if norm not in PYTHON_PACKAGES:
+        return
+    raw_ver = raw_spec if isinstance(raw_spec, str) else (
+        raw_spec.get("version") if isinstance(raw_spec, dict) else None
+    )
+    spec = sanitize_py_version(raw_ver)
+    entry = target[norm]
     entry["declared"] = True
     if source not in entry["sources"]:
         entry["sources"].append(source)
@@ -156,7 +209,7 @@ def _record_rust_dep(target: dict[str, dict], crate: str, raw_ver: object, sourc
     norm = crate.strip().lower().replace("_", "-")
     if norm not in RUST_CRATES:
         return
-    spec = sanitize_version(raw_ver)
+    spec = sanitize_cargo_version(raw_ver)
     entry = target[norm]
     entry["declared"] = True
     if source not in entry["sources"]:
@@ -165,13 +218,15 @@ def _record_rust_dep(target: dict[str, dict], crate: str, raw_ver: object, sourc
         entry["specs"].append(spec)
 
 
-def parse_pyproject_toml(text: str, py_deps: dict[str, dict]) -> None:
+def parse_pyproject_toml(text: str, py_deps: dict[str, dict]) -> str | None:
     if tomllib is not None:
         try:
             data = tomllib.loads(text)
-        except ValueError:
-            return
-        project = data.get("project") if isinstance(data, dict) else None
+        except (ValueError, RecursionError):
+            return "parse_error"
+        if not isinstance(data, dict):
+            return "parse_error"
+        project = data.get("project")
         if isinstance(project, dict):
             deps = project.get("dependencies")
             if isinstance(deps, list):
@@ -185,19 +240,55 @@ def parse_pyproject_toml(text: str, py_deps: dict[str, dict]) -> None:
                         for item in group_items:
                             if isinstance(item, str):
                                 _record_py_dep(py_deps, item, "pyproject.toml")
-        dep_groups = data.get("dependency-groups") if isinstance(data, dict) else None
+        dep_groups = data.get("dependency-groups")
         if isinstance(dep_groups, dict):
             for group_items in dep_groups.values():
                 if isinstance(group_items, list):
                     for item in group_items:
                         if isinstance(item, str):
                             _record_py_dep(py_deps, item, "pyproject.toml")
-        return
+        tool = data.get("tool")
+        poetry = tool.get("poetry") if isinstance(tool, dict) else None
+        if isinstance(poetry, dict):
+            for sec_name in ("dependencies", "dev-dependencies"):
+                sec = poetry.get(sec_name)
+                if isinstance(sec, dict):
+                    for pkg, spec in sec.items():
+                        _record_poetry_dep(py_deps, pkg, spec, "pyproject.toml")
+            groups = poetry.get("group")
+            if isinstance(groups, dict):
+                for grp in groups.values():
+                    gdeps = grp.get("dependencies") if isinstance(grp, dict) else None
+                    if isinstance(gdeps, dict):
+                        for pkg, spec in gdeps.items():
+                            _record_poetry_dep(py_deps, pkg, spec, "pyproject.toml")
+        return None
 
-    # Python 3.10 conservative fallback (quoted strings containing allowlisted pkg names only)
+    # Python 3.10 conservative fallback
+    in_poetry_deps = False
     for line in text.splitlines():
-        for quoted in re.findall(r"[\"']([^\"']{1,120})[\"']", line):
+        clean = line.split("#", 1)[0].strip()
+        hm = DEP_HEADER_RE.match(clean)
+        if hm:
+            hdr = hm.group(1).strip().lower()
+            in_poetry_deps = (
+                hdr in {"tool.poetry.dependencies", "tool.poetry.dev-dependencies"}
+                or (hdr.startswith("tool.poetry.group.") and hdr.endswith(".dependencies"))
+            )
+            continue
+        if in_poetry_deps:
+            m = CARGO_KV_RE.match(clean)
+            if m:
+                pkg = m.group(1)
+                ver = m.group(2) or m.group(3)
+                if ver is None and m.group(4):
+                    vm = CARGO_VER_FIELD_RE.search(m.group(4))
+                    ver = vm.group(1) if vm else None
+                _record_poetry_dep(py_deps, pkg, ver, "pyproject.toml")
+            continue
+        for quoted in re.findall(r"[\"']([^\"']{1,120})[\"']", clean):
             _record_py_dep(py_deps, quoted, "pyproject.toml")
+    return None
 
 
 def parse_requirements_text(text: str, source: str, py_deps: dict[str, dict]) -> None:
@@ -208,24 +299,38 @@ def parse_requirements_text(text: str, source: str, py_deps: dict[str, dict]) ->
         _record_py_dep(py_deps, stripped, source)
 
 
-def parse_setup_cfg(text: str, py_deps: dict[str, dict]) -> None:
-    for line in text.splitlines():
-        stripped = line.split("#", 1)[0].split(";", 1)[0].strip()
-        if not stripped or stripped.startswith("[") or "=" in stripped.split("<")[0].split(">")[0]:
-            # Only parse requirement entries, not arbitrary ini key=value settings.
-            if not re.match(r"^(?:rustworkx|networkx|numpy|matplotlib|pillow)\b", stripped, re.I):
-                continue
-        _record_py_dep(py_deps, stripped, "setup.cfg")
+def parse_setup_cfg(text: str, py_deps: dict[str, dict]) -> str | None:
+    parser = configparser.ConfigParser(interpolation=None)
+    try:
+        parser.read_string(text)
+    except (configparser.Error, RecursionError):
+        return "parse_error"
+
+    if parser.has_section("options"):
+        for key in ("install_requires", "setup_requires"):
+            if parser.has_option("options", key):
+                raw_val = parser.get("options", key)
+                for line in raw_val.splitlines():
+                    stripped = line.split("#", 1)[0].strip()
+                    if stripped:
+                        _record_py_dep(py_deps, stripped, "setup.cfg")
+    if parser.has_section("options.extras_require"):
+        for _key, raw_val in parser.items("options.extras_require"):
+            for line in raw_val.splitlines():
+                stripped = line.split("#", 1)[0].strip()
+                if stripped:
+                    _record_py_dep(py_deps, stripped, "setup.cfg")
+    return None
 
 
-def parse_cargo_toml(text: str, rust_deps: dict[str, dict]) -> None:
+def parse_cargo_toml(text: str, rust_deps: dict[str, dict]) -> str | None:
     if tomllib is not None:
         try:
             data = tomllib.loads(text)
-        except ValueError:
-            return
+        except (ValueError, RecursionError):
+            return "parse_error"
         if not isinstance(data, dict):
-            return
+            return "parse_error"
         sections: list[dict] = []
         for key in ("dependencies", "dev-dependencies", "build-dependencies"):
             sec = data.get(key)
@@ -244,9 +349,14 @@ def parse_cargo_toml(text: str, rust_deps: dict[str, dict]) -> None:
                             sections.append(sec)
         for sec in sections:
             for crate, spec in sec.items():
-                ver = spec if isinstance(spec, str) else (spec.get("version") if isinstance(spec, dict) else None)
-                _record_rust_dep(rust_deps, crate, ver, "Cargo.toml")
-        return
+                if isinstance(spec, dict):
+                    pkg_name = spec.get("package") if isinstance(spec.get("package"), str) else crate
+                    ver = spec.get("version")
+                else:
+                    pkg_name = crate
+                    ver = spec if isinstance(spec, str) else None
+                _record_rust_dep(rust_deps, pkg_name, ver, "Cargo.toml")
+        return None
 
     # Python 3.10 fallback
     in_dep_section = False
@@ -270,9 +380,13 @@ def parse_cargo_toml(text: str, rust_deps: dict[str, dict]) -> None:
         crate = m.group(1)
         ver = m.group(2) or m.group(3)
         if ver is None and m.group(4):
+            pm = CARGO_PKG_FIELD_RE.search(m.group(4))
+            if pm:
+                crate = pm.group(1)
             vm = CARGO_VER_FIELD_RE.search(m.group(4))
             ver = vm.group(1) if vm else None
         _record_rust_dep(rust_deps, crate, ver, "Cargo.toml")
+    return None
 
 
 def inspect_python_env(project_root: Path) -> dict[str, dict]:
@@ -296,7 +410,7 @@ def inspect_python_env(project_root: Path) -> dict[str, dict]:
                 continue
             norm = normalize_py_name(raw_name)
             if norm in PYTHON_PACKAGES and norm not in installed:
-                ver = sanitize_version(dist.version)
+                ver = sanitize_dist_version(dist.version)
                 installed[norm] = ver if ver is not None else "unknown"
     except OSError:
         pass
@@ -354,7 +468,10 @@ def inspect_bundle() -> dict:
 def resolve_project_dir(raw_arg: str) -> Path:
     if not raw_arg or "\x00" in raw_arg:
         raise PreflightError("invalid_project_dir", 2)
-    candidate = Path(raw_arg).expanduser()
+    try:
+        candidate = Path(raw_arg).expanduser()
+    except RuntimeError as exc:
+        raise PreflightError("invalid_project_dir", 2) from exc
     # Reject explicit symlinked --project-dir before resolving.
     if os.path.islink(raw_arg) or os.path.islink(candidate):
         raise PreflightError("project_dir_symlink_rejected", 2)
@@ -379,27 +496,56 @@ def run_preflight(project_dir_arg: str) -> dict:
         crate: {"declared": False, "sources": [], "specs": []} for crate in RUST_CRATES
     }
     manifests_found: list[str] = []
-    symlinks_rejected: list[dict[str, str]] = []
+    entries_rejected: list[dict[str, str]] = []
     warnings: list[str] = []
+    has_unusable_input = False
 
-    for filename in ALLOWED_MANIFESTS:
-        raw, reason = read_regular_file_safe(project_root, filename)
-        if reason is not None:
-            symlinks_rejected.append({"file": filename, "reason": reason})
-            warnings.append(f"Skipped {filename}: {reason}")
-            continue
-        if raw is None:
-            continue
-        manifests_found.append(filename)
-        text = raw.decode("utf-8", errors="replace")
-        if filename == "pyproject.toml":
-            parse_pyproject_toml(text, py_deps)
-        elif filename in ("requirements.txt", "requirements-dev.txt"):
-            parse_requirements_text(text, filename, py_deps)
-        elif filename == "setup.cfg":
-            parse_setup_cfg(text, py_deps)
-        elif filename == "Cargo.toml":
-            parse_cargo_toml(text, rust_deps)
+    dir_readable = True
+    try:
+        dir_fd = os.open(project_root, os.O_RDONLY | getattr(os, "O_DIRECTORY", 0))
+    except OSError:
+        dir_readable = False
+        has_unusable_input = True
+        entries_rejected.append({"file": ".", "reason": "unreadable"})
+        warnings.append("Project directory is unreadable; manifest inspection incomplete.")
+    else:
+        os.close(dir_fd)
+
+    if dir_readable:
+        for filename in ALLOWED_MANIFESTS:
+            raw, reason = read_regular_file_safe(project_root, filename)
+            if reason is not None:
+                entries_rejected.append({"file": filename, "reason": reason})
+                warnings.append(f"Skipped {filename}: {reason}")
+                if reason == "unreadable":
+                    has_unusable_input = True
+                continue
+            if raw is None:
+                continue
+            try:
+                text = raw.decode("utf-8")
+            except UnicodeDecodeError:
+                entries_rejected.append({"file": filename, "reason": "parse_error"})
+                warnings.append(f"Parse error in {filename}: non-UTF-8 encoding")
+                has_unusable_input = True
+                continue
+
+            parse_err: str | None = None
+            if filename == "pyproject.toml":
+                parse_err = parse_pyproject_toml(text, py_deps)
+            elif filename in ("requirements.txt", "requirements-dev.txt"):
+                parse_requirements_text(text, filename, py_deps)
+            elif filename == "setup.cfg":
+                parse_err = parse_setup_cfg(text, py_deps)
+            elif filename == "Cargo.toml":
+                parse_err = parse_cargo_toml(text, rust_deps)
+
+            if parse_err is not None:
+                entries_rejected.append({"file": filename, "reason": parse_err})
+                warnings.append(f"Parse error in {filename}: malformed syntax or excessive nesting")
+                has_unusable_input = True
+                continue
+            manifests_found.append(filename)
 
     toolchains = {name: (shutil.which(name) is not None) for name in TOOLCHAIN_BINS}
     py_env = inspect_python_env(project_root)
@@ -421,11 +567,13 @@ def run_preflight(project_dir_arg: str) -> dict:
     }
 
     next_steps: list[str] = []
-    if not py_env["rustworkx"]["installed"] and ("python" in detected_tracks or not detected_tracks):
+    if has_unusable_input:
+        next_steps.append("Resolve reported unreadable or parse_error warnings and re-run preflight.")
+    if not py_env["rustworkx"]["installed"] and ("python" in detected_tracks or (not detected_tracks and not has_unusable_input)):
         next_steps.append("Install Python package with pip install rustworkx or uv add rustworkx (requires Python >=3.10 and numpy>=1.16.0,<3).")
     if py_deps["networkx"]["declared"] or py_env["networkx"]["installed"]:
         next_steps.append("Review references/python-api-and-migration.md before migrating NetworkX code (multigraph=True default, integer indices, payload vs index methods).")
-    if "rust" in detected_tracks and not rust_deps["rustworkx-core"]["declared"]:
+    if "rust" in detected_tracks and not rust_deps["rustworkx-core"]["declared"] and not has_unusable_input:
         next_steps.append("Add rustworkx-core = \"0.18.1\" (edition 2024, MSRV 1.85; reuse rustworkx_core::petgraph; no optional Cargo features in 0.18.1).")
     if rust_deps["rustworkx-core"]["declared"] or rust_deps["petgraph"]["declared"]:
         next_steps.append("Review references/rust-core-and-petgraph.md and confirm petgraph 0.8 compatibility via rustworkx_core::petgraph re-export.")
@@ -453,7 +601,7 @@ def run_preflight(project_dir_arg: str) -> dict:
         "python_environment": py_env,
         "project": {
             "manifests_found": manifests_found,
-            "symlinks_rejected": symlinks_rejected,
+            "entries_rejected": entries_rejected,
             "python_deps": py_deps,
             "rust_deps": rust_deps,
             "detected_tracks": detected_tracks,
@@ -487,8 +635,8 @@ def main(argv: list[str] | None = None) -> int:
             print(f"rustworkx preflight: {result['status']} (offline=True, read_only=True, runtime_verified=False)")
             print(f"tracks: {', '.join(result['project']['detected_tracks']) or 'none'}")
             print(f"manifests: {', '.join(result['project']['manifests_found']) or 'none'}")
-            if result["project"]["symlinks_rejected"]:
-                print(f"rejected_entries: {len(result['project']['symlinks_rejected'])}")
+            if result["project"]["entries_rejected"]:
+                print(f"rejected_entries: {len(result['project']['entries_rejected'])}")
             for step in result["next_steps"]:
                 print(f"- {step}")
         return 0

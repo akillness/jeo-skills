@@ -28,12 +28,12 @@ Generic typing annotations are supported via `PyGraph[NodeData, EdgeData]` and `
 - Filtering & conversion: `find_node_by_weight(obj) -> int | None`, `filter_nodes(fn) -> NodeIndices`, `filter_edges(fn) -> EdgeIndices`, `subgraph(nodes, preserve_attrs=...)`, `subgraph_with_nodemap(nodes, preserve_attrs=...) -> tuple[Graph, NodeMap]`, `to_directed()` (`PyGraph`), `to_undirected(multigraph=..., weight_combo_fn=...)` (`PyDiGraph`).
 
 ### Incremental Topological Sorting
-`TopologicalSorter(dag, check_cycle, *, reverse=..., initial=..., check_args=...)` exposes:
+`TopologicalSorter(dag, /, check_cycle=True, *, reverse=False, initial=None, check_args=True)` exposes:
 - `is_active() -> bool`
 - `get_ready() -> list[int]`
 - `done(nodes: int | Sequence[int]) -> None`
 
-Note that `check_cycle` is a required positional-or-keyword argument on `TopologicalSorter.__init__` at `0.18.1`.
+`check_cycle` defaults to `True` at runtime; the `0.18.1` type stub omits the default, so type checkers may ask for it.
 
 ## NetworkX to Rustworkx Migration Pitfalls
 
@@ -44,7 +44,7 @@ Note that `check_cycle` is a required positional-or-keyword argument on `Topolog
 | Multigraph default | `Graph()` / `DiGraph()` disallow parallel edges | `PyGraph()` / `PyDiGraph()` / `PyDAG()` default to `multigraph=True` (immutable after init). Pass `multigraph=False` to match simple NetworkX graphs. |
 | `predecessors` / `successors` | Return neighbor node keys | On `PyDiGraph`/`PyDAG`, `predecessors(u)` and `successors(u)` return **node data payloads** (`list[_S]`). Use `predecessor_indices(u)` and `successor_indices(u)` for integer `NodeIndices`. |
 | `add_edge` arity | `G.add_edge(u, v)` (optional attributes) | `graph.add_edge(u, v, edge)` always takes 3 positional arguments (pass `None` for unweighted edges, or use `add_edges_from_no_data` / `extend_from_edge_list`). |
-| Missing/parallel edge lookup | `G.get_edge_data(u, v)` returns `None` or dict | `get_edge_data(u, v)` raises `NoEdgeBetweenNodes` when absent and returns only the first edge in a multigraph; use `get_all_edge_data(u, v)` or `get_edge_data_by_index(eidx)` for multigraphs. |
+| Missing/parallel edge lookup | `G.get_edge_data(u, v)` returns `None` or dict | `get_edge_data(u, v)` raises `NoEdgeBetweenNodes` when absent and returns only one of the parallel edges (do not rely on which) in a multigraph; use `get_all_edge_data(u, v)` or `get_edge_data_by_index(eidx)` for multigraphs. |
 | Cycle checking | Checked post-hoc via `is_directed_acyclic_graph` | `check_cycle=True` checks every `add_edge` / batch edge add and slows down with graph size. Prefer `add_child`/`add_parent` when adding a new node plus edge, or validate once via `is_directed_acyclic_graph`. |
 | Conversion helper | Manual node/edge copy | `networkx_converter(graph, keep_attributes=False)` requires NetworkX installed independently; preserves `is_directed()` and `is_multigraph()`. When `keep_attributes=True`, each node payload dict gets `"__networkx_node__": original_node`. |
 

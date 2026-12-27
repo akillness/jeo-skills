@@ -5,12 +5,11 @@ description: >
   for Python (PyGraph, PyDiGraph, PyDAG, integer-indexed petgraph backend, NumPy interop) and the Rust
   rustworkx-core crate (petgraph 0.8 algorithms, MSRV 1.85, edition 2024). Use when choosing PyGraph vs
   PyDiGraph/PyDAG, handling multigraph=True defaults and deletion index holes, migrating NetworkX code,
-  tuning Rayon parallelism, serializing safely, or calling rustworkx-core from Rust. Do not use for
-  codebase knowledge graphs (route to graphify or spannercg), RDF/OWL ontologies or GraphRAG (route to
-  open-ontologies, semantica, or agentic-graphrag-blueprint), LLM state graphs (route to
-  langgraph-fundamentals), or static diagramming (route to diagram-design or drawio). Triggers on:
-  rustworkx, PyGraph, PyDiGraph, PyDAG, rustworkx-core, petgraph algorithms, networkx_converter,
-  NetworkX to rustworkx, rustworkx DAG, rustworkx shortest path.
+  tuning Rayon parallelism, serializing safely, or calling rustworkx-core from Rust. Not for code
+  graphs (graphify, spannercg), RDF/OWL or GraphRAG (open-ontologies, semantica,
+  agentic-graphrag-blueprint), LangGraph (langgraph-fundamentals), or drawings (diagram-design,
+  drawio). Triggers on: rustworkx, PyGraph, PyDiGraph, PyDAG, rustworkx-core, petgraph algorithms,
+  networkx_converter, NetworkX to rustworkx, rustworkx DAG, rustworkx shortest path.
 allowed-tools: Read Glob Grep Bash
 compatibility: Offline preflight runs in Python 3.10+. Upstream rustworkx 0.18.1 requires Python >=3.10 and numpy>=1.16.0,<3 (optional rustworkx[mpl], rustworkx[graphviz] + Graphviz); rustworkx-core 0.18.1 requires Rust edition 2024 and MSRV 1.85 (re-exports petgraph 0.8).
 license: Apache-2.0
@@ -55,7 +54,7 @@ cargo add rustworkx-core@0.18.1
 ## Core index-based semantics
 
 - **Graph types**: `PyGraph` (undirected), `PyDiGraph` (directed), and `PyDAG` (backwards-compatibility subclass/alias of `PyDiGraph` defined in `rustworkx/__init__.py`).
-- **Integer indices & capacity**: nodes and edges are identified by integer indices up to `2^32 - 1` (4,294,967,294 each), storing arbitrary Python objects as payloads.
+- **Integer indices & capacity**: nodes and edges are identified by integer indices up to `2^32 - 1` each, storing arbitrary Python objects as payloads.
 - **`multigraph=True` by default**: both `PyGraph` and `PyDiGraph` allow parallel edges unless `multigraph=False` is passed at construction time (immutable after creation; when `False`, adding a parallel edge updates the existing edge payload).
 - **`check_cycle=False` by default**: on `PyDiGraph`/`PyDAG`, real-time cycle enforcement is off for speed. Enable `check_cycle=True` (at init or via attribute) only when strict DAG invariants are needed, and prefer `add_child`/`add_parent` to avoid repeated cycle scans.
 - **Stable indices with holes on deletion**: removing a node or edge leaves holes in `node_indices()` / `edge_indices()` rather than renumbering existing items; subsequent additions reuse freed indices. Never assume indices equal `range(len(graph))` after deletions.
@@ -70,7 +69,7 @@ cargo add rustworkx-core@0.18.1
    - Redirect immediately via [references/route-outs.md](references/route-outs.md) when the task is actually a knowledge graph, ontology, GraphRAG, LLM state graph, or diagramming request.
 3. **Apply verified `0.18.1` API patterns**: follow [references/python-api-and-migration.md](references/python-api-and-migration.md), [references/rust-core-and-petgraph.md](references/rust-core-and-petgraph.md), and [references/algorithms-and-patterns.md](references/algorithms-and-patterns.md). Pre-allocate with `node_count_hint`/`edge_count_hint`, prefer batch loaders (`add_nodes_from`, `add_edges_from`, `extend_from_weighted_edge_list`), and in Rust import `rustworkx_core::petgraph` rather than pinning a mismatched `petgraph` version.
 4. **Enforce security & data hygiene**:
-   - Never deserialize untrusted graphs with `pickle.loads`; prefer `node_link_json`/`parse_node_link_json`/`from_node_link_json_file`, `write_graphml`/`read_graphml`, or `write_matrix_market`/`read_matrix_market`.
+   - Never deserialize untrusted graphs with `pickle.loads`; prefer `node_link_json`/`parse_node_link_json`/`from_node_link_json_file` or `write_graphml`/`read_graphml` (see [references/algorithms-and-patterns.md](references/algorithms-and-patterns.md) for Matrix Market caveats).
    - Sanitize untrusted labels/attributes before calling `rustworkx.visualization.graphviz_draw` (note upstream README typo `graphviz_drawer`), which invokes external Graphviz.
    - Review `Cargo.toml`, `build.rs`, and procedural macros before running `cargo build` or source wheel builds on untrusted repositories.
 5. **Validate & benchmark**: verify parity against NetworkX when migrating, handle explicit exceptions (`DAGHasCycle`, `DAGWouldCycle`, `InvalidNode`, `NoEdgeBetweenNodes`, `NoPathFound`, `NegativeCycle`, `GraphNotBipartite`), and tune `parallel_threshold` / `RAYON_NUM_THREADS` using measured timings (route CLI benchmarking to `hyperfine-benchmarking`).
