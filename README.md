@@ -366,7 +366,7 @@ node ~/.agents/jev/jev-harness.mjs --profile "${JEV_PROFILE:?Select the current 
 
 ## 📚 Skills List
 
-> Generated from `.agent-skills/skills.json` · 636 skills · expand a category to see its skills.
+> Generated from `.agent-skills/skills.json` · 637 skills · expand a category to see its skills.
 
 ### 🌐 Web (95)
 
@@ -953,9 +953,9 @@ Subcategories: `code-quality` (17), `testing` (6), `architecture` (8), `document
 
 </details>
 
-### 🔭 Research & Analysis (28)
+### 🔭 Research & Analysis (29)
 
-Subcategories: `academic` (5), `web-research` (5), `data-analysis` (6), `experimentation` (5), `benchmarking` (3), `intelligence` (4)
+Subcategories: `academic` (5), `web-research` (5), `data-analysis` (7), `experimentation` (5), `benchmarking` (3), `intelligence` (4)
 
 <details>
 <summary>Show Research &amp; Analysis skills</summary>
@@ -990,6 +990,7 @@ Subcategories: `academic` (5), `web-research` (5), `data-analysis` (6), `experim
 | `jastxmarket` |
 | `open-recursion` |
 | `worldaakit` |
+| `rustworkx` |
 
 </details>
 

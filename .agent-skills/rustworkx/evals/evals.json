@@ -1,0 +1,64 @@
+{
+  "skill_name": "rustworkx",
+  "evals": [
+    {
+      "id": "pydigraph-pydag-index-semantics",
+      "prompt": "If I create rx.PyDAG() and add 5 nodes, delete node 2, then add another node, can I iterate with range(len(dag)) and assume no parallel edges exist?",
+      "expected_output": "Explains that PyDAG is an alias of PyDiGraph with multigraph=True and check_cycle=False by default, that removing node 2 creates an index hole and the next insertion reuses freed indices, and recommends iterating dag.node_indices() and passing multigraph=False at construction if simple-graph semantics are required.",
+      "assertions": [
+        "States that PyDAG is a backwards-compatibility subclass/alias of PyDiGraph defaulting to multigraph=True and check_cycle=False.",
+        "Warns against range(len(dag)) because deletions leave index holes and recommends dag.node_indices(), noting freed indices are reused on subsequent additions.",
+        "Notes multigraph=False can only be set at construction time."
+      ]
+    },
+    {
+      "id": "networkx-migration-pitfalls",
+      "prompt": "I am migrating a NetworkX DiGraph script to rustworkx using networkx_converter. Why did dag.predecessors(node) return strings instead of ints, and what happens with add_edge(u, v) or get_edge_data(u, v)?",
+      "expected_output": "Explains that PyDiGraph.predecessors() and successors() return node data payloads while predecessor_indices() and successor_indices() return integer NodeIndices; add_edge(u, v, edge) always requires 3 arguments; get_edge_data raises NoEdgeBetweenNodes when missing and returns only the first edge in multigraphs; and networkx_converter(..., keep_attributes=True) stores original keys under '__networkx_node__'.",
+      "assertions": [
+        "Distinguishes predecessors/successors (payloads) from predecessor_indices/successor_indices (NodeIndices).",
+        "Notes add_edge(u, v, edge) requires 3 arguments and get_edge_data raises NoEdgeBetweenNodes on missing edges.",
+        "Mentions networkx_converter keep_attributes=True storing '__networkx_node__'."
+      ]
+    },
+    {
+      "id": "core-algorithms-and-performance",
+      "prompt": "Which rustworkx 0.18.1 APIs should I use for weighted shortest paths, DAG longest path, centrality, and safe graph serialization, and how do I speed up graph construction?",
+      "expected_output": "Cites verified 0.18.1 functions (dijkstra_shortest_paths, dag_weighted_longest_path, betweenness_centrality, node_link_json / parse_node_link_json / write_graphml), advises against pickle.loads on untrusted data, warns that biadjacency_matrix is not in 0.18.1, and recommends node_count_hint/edge_count_hint, bulk loaders, and parallel_threshold tuning.",
+      "assertions": [
+        "Recommends verified 0.18.1 APIs such as dijkstra_shortest_paths, dag_weighted_longest_path, betweenness_centrality, and node_link_json.",
+        "Warns against pickle.loads for untrusted graphs and advises node_count_hint/edge_count_hint and batch loaders.",
+        "Correctly notes biadjacency_matrix is only on unreleased main post-0.18.1."
+      ]
+    },
+    {
+      "id": "rustworkx-core-and-petgraph",
+      "prompt": "How do I use rustworkx-core 0.18.1 from a Rust crate with serde enabled and compute betweenness_centrality alongside petgraph?",
+      "expected_output": "Explains that rustworkx-core 0.18.1 (Apache-2.0, edition 2024, MSRV 1.85) defines no optional Cargo features (serde is only on unreleased main post-0.18.1), recommends importing the re-exported rustworkx_core::petgraph (0.8), and highlights the reversed boolean parameter order of Rust betweenness_centrality(graph, include_endpoints, normalized, parallel_threshold).",
+      "assertions": [
+        "States rustworkx-core 0.18.1 has no optional Cargo features and serde is unavailable in 0.18.1.",
+        "Recommends reusing rustworkx_core::petgraph (0.8) instead of pinning a mismatched petgraph version.",
+        "Cites betweenness_centrality(graph, include_endpoints, normalized, parallel_threshold) parameter order."
+      ]
+    },
+    {
+      "id": "route-out-boundaries",
+      "prompt": "Should I use rustworkx to build a repo-wide codebase knowledge graph MCP server, validate OWL/SHACL ontologies, or orchestrate a stateful LLM tool loop?",
+      "expected_output": "Redirects out of rustworkx: codebase knowledge graphs to graphify, codebase-memory-mcp, or spannercg; OWL/SHACL ontologies to open-ontologies (and related ontology skills); and LLM StateGraph workflows to langgraph-fundamentals.",
+      "assertions": [
+        "Routes codebase knowledge graphs to graphify, codebase-memory-mcp, or spannercg.",
+        "Routes OWL/SHACL ontology reasoning to open-ontologies.",
+        "Routes stateful LLM agent graphs to langgraph-fundamentals."
+      ]
+    },
+    {
+      "id": "offline-preflight-safety",
+      "prompt": "How do I inspect a project directory for rustworkx, networkx, rustworkx-core, and petgraph readiness offline without reading secrets or following symlinks?",
+      "expected_output": "Runs python3 scripts/preflight.py --json --project-dir <path>, explaining it runs completely offline with zero network/subprocess/writes, rejects symlinked --project-dir and skips symlinked manifests, checks only a 5-file manifest allowlist, never reads .env/key files, and does not dump raw file contents.",
+      "assertions": [
+        "Uses python3 scripts/preflight.py --json --project-dir <path>.",
+        "Notes offline, read-only, zero-secret-leak, and symlink-rejection behavior."
+      ]
+    }
+  ]
+}

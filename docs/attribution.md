@@ -549,3 +549,11 @@ Zero verbatim prose from third-party documentation or social posts, and zero pro
 | `pdd-kit` (clean-room operator guide; zero upstream files vendored) | [githubnext/pdd-kit `0.0.20` @ 74543c64](https://github.com/githubnext/pdd-kit/tree/74543c6415e80b6c2c367ef8100eaeee650cc80d) · [LICENSE.md](https://github.com/githubnext/pdd-kit/blob/74543c6415e80b6c2c367ef8100eaeee650cc80d/LICENSE.md) · [THIRD_PARTY_NOTICES.md](https://github.com/githubnext/pdd-kit/blob/74543c6415e80b6c2c367ef8100eaeee650cc80d/THIRD_PARTY_NOTICES.md) | MIT (core; adapted upstream skills and separately downloaded proof toolchains retain their own Apache-2.0, MIT, MPL-2.0, GPL-2.0+Classpath, and LGPL terms per `THIRD_PARTY_NOTICES.md`) |
 
 Zero upstream code, prompts, templates, documentation, or binaries are vendored under `.agent-skills/pdd-kit/`. Twelve live-verified upstream SHA-256 digests are recorded in `.agent-skills/pdd-kit/references/source.json`.
+
+## Rustworkx high-performance graph library operator
+
+| Component | Source | License / Terms |
+|-----------|--------|-----------------|
+| `rustworkx` | [Qiskit/rustworkx @ 736a1bc3 (0.18.1)](https://github.com/Qiskit/rustworkx/tree/736a1bc382ef15a4c864b068d433436fb6dfaf5d) (release `0.18.1`, published `2026-07-29`; PyPI `rustworkx==0.18.1`, crates.io `rustworkx-core==0.18.1`) | Apache-2.0 (`LICENSE`, 10,143 bytes) |
+
+Clean-room operator and API guide (`research` / `data-analysis`) introducing the `graph-algorithms-and-scientific-compute` relationship group alongside `data-analysis`, `scientific-agent-skills`, `fast-anything`, and `performance-optimization`. Zero upstream source code, documentation, or binaries are vendored; 12 verified upstream file SHA-256 digests are recorded in `.agent-skills/rustworkx/references/source.json`.

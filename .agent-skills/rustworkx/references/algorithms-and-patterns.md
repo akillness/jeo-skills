@@ -1,0 +1,38 @@
+# Algorithms, Performance, and Safe Serialization Patterns
+
+All Python API names below are verified against `Qiskit/rustworkx` release `0.18.1` (`736a1bc382ef15a4c864b068d433436fb6dfaf5d`).
+
+## Verified Python Algorithm Catalog (`0.18.1`)
+
+| Domain | Verified top-level functions |
+|--------|------------------------------|
+| Shortest paths | `dijkstra_shortest_paths`, `dijkstra_shortest_path_lengths`, `all_pairs_dijkstra_shortest_paths`, `all_pairs_dijkstra_path_lengths`, `astar_shortest_path`, `bellman_ford_shortest_paths`, `bellman_ford_shortest_path_lengths`, `all_pairs_bellman_ford_shortest_paths`, `all_pairs_bellman_ford_path_lengths`, `find_negative_cycle`, `negative_edge_cycle`, `floyd_warshall`, `floyd_warshall_numpy`, `floyd_warshall_successor_and_distance`, `all_shortest_paths`, `single_source_all_shortest_paths`, `k_shortest_path_lengths`, `all_simple_paths`, `all_pairs_all_simple_paths`, `longest_simple_path`, `has_path`, `num_shortest_paths_unweighted`, `unweighted_average_shortest_path_length`, `distance_matrix` |
+| DAG algorithms | `is_directed_acyclic_graph`, `topological_sort`, `lexicographical_topological_sort`, `topological_generations`, `TopologicalSorter`, `dag_longest_path`, `dag_longest_path_length`, `dag_weighted_longest_path`, `dag_weighted_longest_path_length`, `layers`, `ancestors`, `descendants`, `collect_runs`, `collect_bicolor_runs`, `transitive_reduction`, `immediate_dominators`, `dominance_frontiers` |
+| Connectivity & cycles | `connected_components`, `number_connected_components`, `is_connected`, `node_connected_component`, `connected_subgraphs`, `strongly_connected_components`, `number_strongly_connected_components`, `is_strongly_connected`, `weakly_connected_components`, `number_weakly_connected_components`, `is_weakly_connected`, `is_semi_connected`, `condensation`, `articulation_points`, `bridges`, `biconnected_components`, `chain_decomposition`, `core_number`, `cycle_basis`, `digraph_find_cycle`, `simple_cycles`, `isolates`, `stoer_wagner_min_cut` |
+| Centrality & link analysis | `betweenness_centrality`, `edge_betweenness_centrality`, `closeness_centrality`, `newman_weighted_closeness_centrality`, `degree_centrality`, `in_degree_centrality`, `out_degree_centrality`, `eigenvector_centrality`, `katz_centrality`, `group_degree_centrality`, `group_closeness_centrality`, `group_betweenness_centrality`, `pagerank`, `hits` |
+| Matching, trees, coloring, isomorphism & specialized | `max_weight_matching`, `is_matching`, `is_maximal_matching`, `minimum_spanning_tree`, `minimum_spanning_edges`, `metric_closure`, `steiner_tree`, `is_bipartite`, `two_color`, `graph_greedy_color`, `graph_greedy_edge_color`, `graph_bipartite_edge_color`, `graph_misra_gries_edge_color`, `is_planar`, `is_isomorphic`, `is_isomorphic_node_match`, `is_subgraph_isomorphic`, `vf2_mapping`, `digraph_maximum_bisimulation`, `graph_line_graph`, `local_complement`, `graph_token_swapper`, `transitivity`, `union`, `complement`, `cartesian_product`, `tensor_product` |
+| Traversal & visitors | `bfs_search`, `dfs_search`, `dijkstra_search`, `bfs_layers`, `bfs_successors`, `bfs_predecessors`, `dfs_edges`, `generate_random_path`, plus `rustworkx.visit` (`BFSVisitor`, `DFSVisitor`, `DijkstraVisitor`, `StopSearch`, `PruneSearch`) |
+| Matrices & layouts | `adjacency_matrix`, `distance_matrix`, `floyd_warshall_numpy`, `PyGraph.from_adjacency_matrix`, `PyGraph.from_complex_adjacency_matrix`, `PyDiGraph.from_adjacency_matrix`, `PyDiGraph.from_complex_adjacency_matrix`, `spring_layout`, `kamada_kawai_layout`, `bipartite_layout`, `circular_layout`, `shell_layout`, `spiral_layout`, `random_layout` |
+| Generators (`rustworkx.generators` & random) | `complete_graph`, `cycle_graph`, `path_graph`, `star_graph`, `grid_graph`, `mesh_graph`, `heavy_hex_graph`, `heavy_square_graph`, `hexagonal_lattice_graph`, `karate_club_graph`, `barbell_graph`, `lollipop_graph`, `binomial_tree_graph`, `full_rary_tree`, `generalized_petersen_graph`, `dorogovtsev_goltsev_mendes_graph`, `empty_graph` (plus `directed_*` variants), and random generators `barabasi_albert_graph`, `directed_barabasi_albert_graph`, `undirected_gnp_random_graph`, `directed_gnp_random_graph`, `undirected_gnm_random_graph`, `directed_gnm_random_graph`, `undirected_sbm_random_graph`, `directed_sbm_random_graph`, `undirected_random_bipartite_graph`, `directed_random_bipartite_graph`, `random_geometric_graph`, `random_regular_graph`, `hyperbolic_random_graph`, `hyperbolic_greedy_routing`, `hyperbolic_greedy_success_rate` |
+
+> **Version delta note (`0.18.1` vs unreleased `main`)**: `biadjacency_matrix`, `graph_biadjacency_matrix`, and `digraph_biadjacency_matrix` exist on unreleased `main` after `0.18.1` and are **not** available in `0.18.1`.
+
+## Performance Patterns
+
+1. **Pre-allocate capacity**: pass `node_count_hint` and `edge_count_hint` to `PyGraph` / `PyDiGraph` when graph size is known ahead of time.
+2. **Batch mutations**: prefer `add_nodes_from`, `add_edges_from`, `add_edges_from_no_data`, `extend_from_edge_list`, and `extend_from_weighted_edge_list` over per-element Python loops.
+3. **Avoid unnecessary `weight_fn` callbacks**: passing `weight_fn=None` lets Rust skip acquiring the GIL per edge during unweighted traversals; when weights are floats, keep edge payloads numeric so callbacks stay trivial (e.g., `float`).
+4. **Tune Rayon parallelism**: algorithms like `betweenness_centrality` (`parallel_threshold=50`), `closeness_centrality` (`parallel_threshold=50`), `group_betweenness_centrality` (`parallel_threshold=50`), `edge_betweenness_centrality` (`parallel_threshold=50`), `distance_matrix` (`parallel_threshold=300`), `unweighted_average_shortest_path_length` (`parallel_threshold=300`), and `floyd_warshall_numpy` parallelize in Rust via Rayon. Tune `parallel_threshold` or `RAYON_NUM_THREADS` based on benchmark measurements (use `hyperfine-benchmarking` for reproducible CLI timings).
+5. **Drop to `rustworkx-core`**: when Python object construction or per-edge callbacks dominate runtime, move the graph construction and algorithm loop into Rust via `rustworkx-core`.
+6. **Use `rustworkx.visit` early exit**: raise `StopSearch` to terminate `bfs_search`/`dfs_search`/`dijkstra_search` early, or `PruneSearch` to skip subtrees.
+
+## Safe Serialization and I/O
+
+| Format | Verified functions (`0.18.1`) | Security & API notes |
+|--------|-------------------------------|----------------------|
+| Node-link JSON | `node_link_json(graph, path=None, graph_attrs=None, node_attrs=None, edge_attrs=None)`, `parse_node_link_json(data, ...)`, `from_node_link_json_file(path, ...)` | Recommended for untrusted or cross-language data. Attribute callbacks map payloads to/from `dict[str, str]`. |
+| GraphML | `write_graphml(graph, path, keys=None, compression=None)`, `read_graphml(path, compression=None) -> list[PyGraph \| PyDiGraph]` | Note `read_graphml` returns a **list** of graphs. |
+| Matrix Market | `write_matrix_market(graph, path=None)`, `read_matrix_market(contents)`, `read_matrix_market_file(path)` | Suitable for sparse numeric adjacency matrices. |
+| Graphviz DOT | `PyGraph.to_dot` / `PyDiGraph.to_dot`, `from_dot(dot_str)` | Sanitize untrusted attributes before invoking external Graphviz (`graphviz_draw`). |
+| Edge list | `write_edge_list(path, deliminator=None, weight_fn=None)`, `read_edge_list(path, comment=None, deliminator=None, labels=False, multigraph=True, allow_self_loops=True)` | Note the exact upstream keyword spelling **`deliminator=`** (not `delimiter=`). |
+| Python `pickle` | `__getstate__` / `__setstate__` | **Never** call `pickle.loads` on untrusted graph payloads (arbitrary code execution risk). Use node-link JSON or Matrix Market instead. |

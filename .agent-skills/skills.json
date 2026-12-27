@@ -1,7 +1,7 @@
 {
   "version": "2.1.0",
   "generated": "2026-10-21",
-  "skill_count": 636,
+  "skill_count": 637,
   "taxonomy": {
     "web": {
       "subcategories": [
@@ -671,7 +671,8 @@
       "es-ine-mcp",
       "jastxmarket",
       "open-recursion",
-      "worldaakit"
+      "worldaakit",
+      "rustworkx"
     ],
     "business": [
       "marketing-automation",
@@ -1437,7 +1438,8 @@
         "smartgrow-plant-monitor",
         "pokerwise-ai-trainer",
         "es-ine-mcp",
-        "jastxmarket"
+        "jastxmarket",
+        "rustworkx"
       ],
       "experimentation": [
         "autoresearch",
@@ -2929,6 +2931,17 @@
         "effekseer"
       ],
       "note": "Distinct browser synthesis, VFX, and audio contracts: tonejs (Web Audio synthesis/Tone.getTransport/Tone.Offline, MIT), three-quarks (batched Three.js GPU particles, MIT; experimental quarks.nodes at 0.15.2), rfxgen (retro chiptune .rfx SFX), ace-step (local AI music model), game-vfx (engine-neutral budgeting spec), and effekseer (.efkefc runtime effects)."
+    },
+    "graph-algorithms-and-scientific-compute": {
+      "mode": "adjacent",
+      "members": [
+        "rustworkx",
+        "data-analysis",
+        "scientific-agent-skills",
+        "fast-anything",
+        "performance-optimization"
+      ],
+      "note": "Distinct computational and analytical roles: rustworkx provides high-performance Rust-backed Python graph/DAG structures and the rustworkx-core petgraph crate; data-analysis covers tabular EDA and reporting; scientific-agent-skills routes K-Dense scientific domain packs; fast-anything ports arbitrary slow hot functions to Rust; performance-optimization runs measurement-led profiling."
     }
   },
   "model_policies": {
@@ -20805,6 +20818,35 @@
         "tla-plus",
         "ast-grep"
       ]
+    },
+    {
+      "name": "rustworkx",
+      "category": "research",
+      "subcategory": "data-analysis",
+      "interface": "library",
+      "path": "rustworkx/SKILL.md",
+      "description": "Build and migrate high-performance graph and DAG workloads with Qiskit/rustworkx (0.18.1, Apache-2.0) for Python (PyGraph, PyDiGraph, PyDAG, integer-indexed petgraph backend, NumPy interop) and the Rust rustworkx-core crate (petgraph 0.8 algorithms, MSRV 1.85, edition 2024). Use when choosing PyGraph vs PyDiGraph/PyDAG, handling multigraph=True defaults and deletion index holes, migrating NetworkX code, tuning Rayon parallelism, serializing safely, or calling rustworkx-core from Rust. Do not use for codebase knowledge graphs (route to graphify or spannercg), RDF/OWL ontologies or GraphRAG (route to open-ontologies, semantica, or agentic-graphrag-blueprint), LLM state graphs (route to langgraph-fundamentals), or static diagramming (route to diagram-design or drawio). Triggers on: rustworkx, PyGraph, PyDiGraph, PyDAG, rustworkx-core, petgraph algorithms, networkx_converter, NetworkX to rustworkx, rustworkx DAG, rustworkx shortest path.",
+      "tags": [
+        "rustworkx",
+        "graph-algorithms",
+        "dag",
+        "networkx-migration",
+        "petgraph",
+        "python",
+        "rust",
+        "rustworkx-core",
+        "shortest-path",
+        "centrality"
+      ],
+      "allowed_tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Bash"
+      ],
+      "keyword": "rustworkx",
+      "version": "1.0.0",
+      "source": "https://github.com/Qiskit/rustworkx"
     }
   ],
   "expanded_skills": [

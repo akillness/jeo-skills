@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "skill": "rustworkx",
+  "repository": "Qiskit/rustworkx",
+  "release_tag": "0.18.1",
+  "commit": "736a1bc382ef15a4c864b068d433436fb6dfaf5d",
+  "pinned_at": "2026-12-28",
+  "retrieved_at": "2026-12-28",
+  "license": "Apache-2.0",
+  "official_urls": {
+    "repository": "https://github.com/Qiskit/rustworkx",
+    "release": "https://github.com/Qiskit/rustworkx/releases/tag/0.18.1",
+    "docs": "https://www.rustworkx.org/",
+    "pypi": "https://pypi.org/project/rustworkx/",
+    "crates_io": "https://crates.io/api/v1/crates/rustworkx-core",
+    "security": "https://github.com/Qiskit/rustworkx/security/advisories"
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "c65f736500875346816e084ac0e4a709172d1aaae9ff636194df0e3b857c4236",
+      "size": 8537,
+      "url": "https://github.com/Qiskit/rustworkx/blob/736a1bc382ef15a4c864b068d433436fb6dfaf5d/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "5df2a0d87d6c562f0ea11c688ac52532aa28d744cabc7994ff0537f64b3b3320",
+      "size": 10143,
+      "url": "https://github.com/Qiskit/rustworkx/blob/736a1bc382ef15a4c864b068d433436fb6dfaf5d/LICENSE"
+    },
+    {
+      "path": "SECURITY.md",
+      "sha256": "c61c9fe56011a76c47885a71dc9b09356c928b0e6b34335f530305250c7daaaa",
+      "size": 789,
+      "url": "https://github.com/Qiskit/rustworkx/blob/736a1bc382ef15a4c864b068d433436fb6dfaf5d/SECURITY.md"
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "a8da8994e9e1c43f55de849bb9ccfe3cea748c97aff9f7b1af3aaf4a1d23e4da",
+      "size": 4599,
+      "url": "https://github.com/Qiskit/rustworkx/blob/736a1bc382ef15a4c864b068d433436fb6dfaf5d/pyproject.toml"
+    },
+    {
+      "path": "Cargo.toml",
+      "sha256": "e65e7231e6964b7d9738a1a2273e05538924df6d61ed28280ab3b4178428c0be",
+      "size": 2012,
+      "url": "https://github.com/Qiskit/rustworkx/blob/736a1bc382ef15a4c864b068d433436fb6dfaf5d/Cargo.toml"
+    },
+    {
+      "path": "rustworkx-core/Cargo.toml",
+      "sha256": "d01d8170643dd31a836ad5e7f1769e3bef96be23a82899901b2aee0ec17b1519",
+      "size": 1376,
+      "url": "https://github.com/Qiskit/rustworkx/blob/736a1bc382ef15a4c864b068d433436fb6dfaf5d/rustworkx-core/Cargo.toml"
+    },
+    {
+      "path": "rustworkx-core/README.md",
+      "sha256": "b0c30603083256c8693674f8c81bcdc501c55821ce3e1c1b23cbf80035c4aa39",
+      "size": 2086,
+      "url": "https://github.com/Qiskit/rustworkx/blob/736a1bc382ef15a4c864b068d433436fb6dfaf5d/rustworkx-core/README.md"
+    },
+    {
+      "path": "rustworkx-core/src/lib.rs",
+      "sha256": "31da75bf8dfc8d79b438d559c2db15d0cba80271bee334045879ab058a67903c",
+      "size": 4015,
+      "url": "https://github.com/Qiskit/rustworkx/blob/736a1bc382ef15a4c864b068d433436fb6dfaf5d/rustworkx-core/src/lib.rs"
+    },
+    {
+      "path": "rustworkx/__init__.py",
+      "sha256": "daaef045578f1f71f83a6f3d6abeb865eece49ea5fa1246789a4baf06b4a7b20",
+      "size": 108503,
+      "url": "https://github.com/Qiskit/rustworkx/blob/736a1bc382ef15a4c864b068d433436fb6dfaf5d/rustworkx/__init__.py"
+    },
+    {
+      "path": "rustworkx/__init__.pyi",
+      "sha256": "e496f1754c2c2dbf518c6e87d12b398475aa6263891cde1c9344855c57a7c900",
+      "size": 33089,
+      "url": "https://github.com/Qiskit/rustworkx/blob/736a1bc382ef15a4c864b068d433436fb6dfaf5d/rustworkx/__init__.pyi"
+    },
+    {
+      "path": "rustworkx/rustworkx.pyi",
+      "sha256": "04396ce7f953836c568d3d8b079b2d8c08758acecf44de4b11548a90877a3be5",
+      "size": 54720,
+      "url": "https://github.com/Qiskit/rustworkx/blob/736a1bc382ef15a4c864b068d433436fb6dfaf5d/rustworkx/rustworkx.pyi"
+    },
+    {
+      "path": "rustworkx/visualization/__init__.py",
+      "sha256": "c09279adf18e6e863ffb7545f101900a8f85715112095e539605dec8b7f7573f",
+      "size": 580,
+      "url": "https://github.com/Qiskit/rustworkx/blob/736a1bc382ef15a4c864b068d433436fb6dfaf5d/rustworkx/visualization/__init__.py"
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    },
+    {
+      "name": "pip"
+    },
+    {
+      "name": "uv"
+    },
+    {
+      "name": "rustc"
+    },
+    {
+      "name": "cargo"
+    },
+    {
+      "name": "dot"
+    }
+  ]
+}

@@ -371,7 +371,7 @@ node ~/.agents/jev/jev-harness.mjs \
 
 ## 📚 스킬 목록
 
-> `.agent-skills/skills.json`에서 생성 · 636개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
+> `.agent-skills/skills.json`에서 생성 · 637개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
 
 ### 🌐 웹 (95개)
 
@@ -958,9 +958,9 @@ node ~/.agents/jev/jev-harness.mjs \
 
 </details>
 
-### 🔭 연구 및 분석 (28개)
+### 🔭 연구 및 분석 (29개)
 
-하위 분류: `academic` (5), `web-research` (5), `data-analysis` (6), `experimentation` (5), `benchmarking` (3), `intelligence` (4)
+하위 분류: `academic` (5), `web-research` (5), `data-analysis` (7), `experimentation` (5), `benchmarking` (3), `intelligence` (4)
 
 <details>
 <summary>스킬 보기</summary>
@@ -995,6 +995,7 @@ node ~/.agents/jev/jev-harness.mjs \
 | `jastxmarket` |
 | `open-recursion` |
 | `worldaakit` |
+| `rustworkx` |
 
 </details>
 

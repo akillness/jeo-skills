@@ -369,7 +369,7 @@ Consulta la [guía de instalación](setup-all-skills-prompt.md#jev-control-plane
 
 ## 📚 Lista de Habilidades
 
-> Generado desde `.agent-skills/skills.json` · 636 habilidades · despliega una categoría para ver sus habilidades.
+> Generado desde `.agent-skills/skills.json` · 637 habilidades · despliega una categoría para ver sus habilidades.
 
 ### 🌐 Web (95)
 
@@ -956,9 +956,9 @@ Subcategorías: `code-quality` (17), `testing` (6), `architecture` (8), `documen
 
 </details>
 
-### 🔭 Investigación y Análisis (28)
+### 🔭 Investigación y Análisis (29)
 
-Subcategorías: `academic` (5), `web-research` (5), `data-analysis` (6), `experimentation` (5), `benchmarking` (3), `intelligence` (4)
+Subcategorías: `academic` (5), `web-research` (5), `data-analysis` (7), `experimentation` (5), `benchmarking` (3), `intelligence` (4)
 
 <details>
 <summary>Ver habilidades</summary>
@@ -993,6 +993,7 @@ Subcategorías: `academic` (5), `web-research` (5), `data-analysis` (6), `experi
 | `jastxmarket` |
 | `open-recursion` |
 | `worldaakit` |
+| `rustworkx` |
 
 </details>
 

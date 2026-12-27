@@ -1,0 +1,18 @@
+N:rustworkx
+D:Build and migrate high-performance graph and DAG workloads with Qiskit/rustworkx (0.18.1, Apache-2.0) for Python (PyGraph, PyDiGraph, PyDAG, NumPy interop) and Rust rustworkx-core (petgraph 0.8, MSRV 1.85, edition 2024).
+G:rustworkx research data-analysis graph-algorithms dag networkx-migration petgraph python rust rustworkx-core shortest-path centrality
+U[5]:
+  Choose PyGraph vs PyDiGraph/PyDAG with integer indices, multigraph=True default, and deletion holes
+  Migrate NetworkX scripts (networkx_converter, payload vs index methods, cycle checking)
+  Use rustworkx-core 0.18.1 directly from Rust via re-exported petgraph 0.8 (no optional features in 0.18.1)
+  Select verified shortest-path, DAG, connectivity, centrality, matching, and safe JSON/GraphML I/O APIs
+  Route knowledge graphs (graphify, spannercg), ontologies (open-ontologies), GraphRAG, and diagrams out
+S[5]{n,action}:
+  1,Run python3 scripts/preflight.py --json --project-dir . offline read-only inspector
+  2,Pick Python rustworkx or Rust rustworkx-core (or route out via references/route-outs.md)
+  3,Apply verified 0.18.1 APIs; pre-allocate hints; batch adds; reuse rustworkx_core::petgraph
+  4,Avoid pickle on untrusted data; sanitize graphviz_draw attrs; gate untrusted Cargo builds
+  5,Handle DAG/path exceptions and benchmark parallel_threshold / RAYON_NUM_THREADS
+R[2]:
+  Pinned upstream commit 736a1bc382ef15a4c864b068d433436fb6dfaf5d
+  Release 0.18.1 Apache-2.0; zero vendored upstream files
