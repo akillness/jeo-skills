@@ -81,11 +81,11 @@
     {
       "id": 8,
       "prompt": "The new settings page code is done. Verify that the layout actually looks clean and fix any defects before wrapping up.",
-      "expected_output": "Executes the closed-loop visual verification workflow on localhost only: delegates capture to `playwright`, `browser-harness`, or `agent-browser` across Desktop 1440×900, Tablet 768×1024, and Mobile 390×844, runs quantitative DOM checks (`scrollWidth <= innerWidth`, broken images, touch target minimums >= 44px/48px, console/pageerror) plus visual inspection (alignment, spacing rhythm, hierarchy, clipping, contrast, focus states), proactively patches defects, and re-verifies all affected viewports until zero defects remain.",
+      "expected_output": "Executes the closed-loop visual verification workflow on localhost only: delegates capture to `playwright`, `browser-harness`, or `agent-browser` across Desktop 1440×900, Tablet 768×1024, and Mobile 390×844, runs quantitative DOM checks (`scrollWidth <= document.documentElement.clientWidth` and requested viewport width — never `window.innerWidth`, which expands under Playwright `is_mobile=True` emulation and causes false passes — plus broken images, touch target minimums >= 44px/48px, console/pageerror) plus visual inspection (alignment, spacing rhythm, hierarchy, clipping, contrast, focus states), proactively patches defects, and re-verifies all affected viewports until zero defects remain.",
       "assertions": [
         "Output mandates capturing all three viewports: Desktop `1440×900`, Tablet `768×1024`, and Mobile `390×844`",
         "Output delegates browser capture to `playwright`, `browser-harness`, or `agent-browser` and enforces localhost-only / zero-secret guardrails",
-        "Output checks `scrollWidth <= innerWidth`, alignment, spacing, clipping, contrast, touch targets, and focus states, then auto-fixes and re-verifies"
+        "Output checks `scrollWidth <= document.documentElement.clientWidth` (noting why `window.innerWidth` gives false passes under Playwright `is_mobile=True`), alignment, spacing, clipping, contrast, touch targets, and focus states, then auto-fixes and re-verifies"
       ]
     },
     {

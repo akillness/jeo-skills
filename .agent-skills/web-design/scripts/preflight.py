@@ -3,9 +3,11 @@
 
 Checks without executing arbitrary commands, touching the network, or writing files:
   1. Skill bundle integrity (SKILL.md, SKILL.toon <= 1536B, evals.json >= 4 cases, 6 references).
+     Resolves only the skill's own script root so symlinked installs (e.g. ~/.claude/skills/web-design)
+     work cleanly while --project remains strictly O_NOFOLLOW with zero symlink traversal.
   2. Passive local tool discovery via PATH lookup (no execution, no version probing).
-  3. Optional --project <abs-nonsymlink-dir> inspection for DESIGN.md, CSS/JSON design tokens,
-     and responsive viewport/breakpoint configuration.
+  3. Optional --project <abs-nonsymlink-dir> inspection for valid DESIGN.md sections, CSS/JSON/Tailwind
+     design token categories, and responsive viewport/breakpoint configuration (incl. Next.js App Router).
 """
 from __future__ import annotations
 
@@ -21,6 +23,9 @@ import sys
 
 MAX_FILE_BYTES = 512 * 1024
 MAX_TOON_BYTES = 1536
+MAX_JSON_DEPTH = 32
+MAX_JSON_NODES = 10000
+
 REQUIRED_REFERENCES = (
     "enterprise-design-systems.md",
     "design-tokens-blueprint.md",
@@ -38,6 +43,7 @@ SENSITIVE_STEMS = {
     "credential", "credentials", "secret", "secrets", "password",
     "passwords", "token", "tokens", "api_key", "api-key", "apikey",
 }
+ALLOWED_DESIGN_TOKEN_FILENAMES = frozenset({"tokens.css", "tokens.json"})
 
 DESIGN_MD_CANDIDATES = (
     "DESIGN.md",
@@ -70,11 +76,32 @@ VIEWPORT_FILE_CANDIDATES = (
     "public/index.html",
     "src/index.html",
     "app/layout.tsx",
+    "app/layout.ts",
+    "app/layout.jsx",
+    "app/layout.js",
     "src/app/layout.tsx",
+    "src/app/layout.ts",
+    "src/app/layout.jsx",
+    "src/app/layout.js",
     "pages/_document.tsx",
+    "pages/_document.ts",
+    "pages/_document.jsx",
+    "pages/_document.js",
 )
+NEXTJS_APP_ROUTER_LAYOUTS = frozenset({
+    "app/layout.tsx",
+    "app/layout.ts",
+    "app/layout.jsx",
+    "app/layout.js",
+    "src/app/layout.tsx",
+    "src/app/layout.ts",
+    "src/app/layout.jsx",
+    "src/app/layout.js",
+})
 
-CSS_TOKEN_PREFIXES = ("font", "color", "space", "grid", "radius", "shadow", "size")
+REQUIRED_DESIGN_MD_SECTIONS = ("design_system", "typography", "color", "spacing", "breakpoints")
+REQUIRED_TOKEN_CATEGORIES = ("font", "color", "space")
+
 CSS_TOKEN_RE = re.compile(r"--(font|color|space|grid|radius|shadow|size)-[a-z0-9_-]+\s*:", re.I)
 JSON_TOKEN_KEYS = {
     "font": "font",
@@ -108,7 +135,7 @@ VIEWPORT_META_RE = re.compile(
     re.I,
 )
 RESPONSIVE_RULE_RE = re.compile(
-    r"(@media\s*\(|@container\b|\bbreakpoints?\b|\bscreens\s*:\s*\{|\b(390|600|672|768|840|1056|1440)px\b)",
+    r"(@media\s*\(|@container\b|\bbreakpoints?\b|\bscreens\s*:\s*\{|\b(390|480|600|640|672|768|840|1024|1056|1366|1440|1920)px\b)",
     re.I,
 )
 
@@ -126,9 +153,6 @@ class OutputError(Exception):
 class Parser(argparse.ArgumentParser):
     def error(self, message: str) -> None:
         raise CheckError("invalid_arguments", 2)
-
-
-ALLOWED_DESIGN_TOKEN_FILENAMES = frozenset({"tokens.css", "tokens.json"})
 
 
 def validate_safe_rel(value: str, *, allow_design_token_file: bool = False) -> tuple[str, ...]:
@@ -221,10 +245,61 @@ def read_regular_optional(
         os.close(fd)
 
 
+def check_json_nesting_depth(text: str, max_depth: int = MAX_JSON_DEPTH) -> None:
+    """Iteratively reject deeply nested JSON before json.loads can trigger RecursionError."""
+    depth = 0
+    in_string = False
+    escape = False
+    for ch in text:
+        if in_string:
+            if escape:
+                escape = False
+            elif ch == "\\":
+                escape = True
+            elif ch == '"':
+                in_string = False
+            continue
+        if ch == '"':
+            in_string = True
+        elif ch in "{[":
+            depth += 1
+            if depth > max_depth:
+                raise CheckError("json_depth_exceeded", 2)
+        elif ch in "}]":
+            if depth > 0:
+                depth -= 1
+
+
+def detect_json_token_categories(
+    data: object,
+    max_depth: int = MAX_JSON_DEPTH,
+    max_nodes: int = MAX_JSON_NODES,
+) -> set[str]:
+    """Iteratively collect token categories from parsed JSON with explicit depth and node caps."""
+    found: set[str] = set()
+    stack: list[tuple[object, int]] = [(data, 0)]
+    visited = 0
+    while stack:
+        current, depth = stack.pop()
+        if depth > max_depth:
+            raise CheckError("json_depth_exceeded", 2)
+        visited += 1
+        if visited > max_nodes:
+            raise CheckError("json_depth_exceeded", 2)
+        if isinstance(current, dict):
+            for key, value in current.items():
+                norm = str(key).lower().replace("-", "").replace("_", "")
+                if norm in JSON_TOKEN_KEYS:
+                    found.add(JSON_TOKEN_KEYS[norm])
+                if isinstance(value, dict) and norm in ("tokens", "design", "theme", "global", "semantic"):
+                    stack.append((value, depth + 1))
+    return found
+
+
 def check_bundle(skill_root: Path) -> tuple[list[dict], bool]:
     checks: list[dict] = []
     ok = True
-    root_fd = open_directory_fd(str(skill_root.absolute()))
+    root_fd = open_directory_fd(str(skill_root))
     try:
         skill_md = read_regular_optional(root_fd, "SKILL.md")
         if skill_md is None or not skill_md.startswith(b"---\n"):
@@ -249,13 +324,15 @@ def check_bundle(skill_root: Path) -> tuple[list[dict], bool]:
             ok = False
         else:
             try:
-                evals_data = json.loads(evals_raw.decode("utf-8"))
+                evals_text = evals_raw.decode("utf-8-sig")
+                check_json_nesting_depth(evals_text)
+                evals_data = json.loads(evals_text)
                 count = len(evals_data.get("evals", [])) if isinstance(evals_data, dict) else 0
                 status = "present" if count >= 4 else "incomplete"
                 if status != "present":
                     ok = False
                 checks.append({"name": "bundle:evals/evals.json", "status": status, "count": count})
-            except (ValueError, UnicodeError):
+            except (ValueError, UnicodeError, RecursionError):
                 checks.append({"name": "bundle:evals/evals.json", "status": "invalid"})
                 ok = False
 
@@ -271,63 +348,88 @@ def check_bundle(skill_root: Path) -> tuple[list[dict], bool]:
     return checks, ok
 
 
-def detect_json_token_categories(data: object) -> set[str]:
-    found: set[str] = set()
-    if isinstance(data, dict):
-        for key, value in data.items():
-            norm = str(key).lower().replace("-", "").replace("_", "")
-            if norm in JSON_TOKEN_KEYS:
-                found.add(JSON_TOKEN_KEYS[norm])
-            if isinstance(value, dict) and norm in ("tokens", "design", "theme", "global", "semantic"):
-                found.update(detect_json_token_categories(value))
-    return found
-
-
-def check_project(project_dir: str) -> tuple[list[dict], bool]:
+def check_project(project_dir: str) -> tuple[list[dict], bool, str, list[str]]:
     checks: list[dict] = []
+    warnings: list[str] = []
     root_fd = open_directory_fd(project_dir)
     try:
-        # 1. DESIGN.md check
+        # 1. DESIGN.md check (strict UTF-8, non-empty, required sections)
         design_files: list[str] = []
+        design_invalid_files: list[str] = []
         design_sections: set[str] = set()
         design_texts: list[str] = []
         for rel in DESIGN_MD_CANDIDATES:
             raw = read_regular_optional(root_fd, rel)
             if raw is None:
                 continue
-            text = raw.decode("utf-8", errors="replace")
+            try:
+                text = raw.decode("utf-8")
+            except UnicodeDecodeError:
+                design_invalid_files.append(rel)
+                continue
+            if not text.strip():
+                design_invalid_files.append(rel)
+                continue
             design_files.append(rel)
             design_texts.append(text)
             for section, pattern in DESIGN_MD_SECTION_PATTERNS.items():
                 if pattern.search(text):
                     design_sections.add(section)
-        design_status = "present" if design_files else "missing"
+
+        missing_sections = [s for s in REQUIRED_DESIGN_MD_SECTIONS if s not in design_sections]
+        if design_files and not missing_sections:
+            design_status = "present"
+        elif design_files:
+            design_status = "incomplete"
+        elif design_invalid_files:
+            design_status = "invalid"
+        else:
+            design_status = "missing"
         checks.append({
             "name": "project:design_md",
             "status": design_status,
             "files": design_files,
+            "invalid_files": design_invalid_files,
             "sections_found": sorted(design_sections),
+            "missing_sections": missing_sections if design_status != "missing" else list(REQUIRED_DESIGN_MD_SECTIONS),
         })
 
-        # 2. CSS / JSON / Tailwind Design Tokens check
+        # 2. CSS / JSON / Tailwind Design Tokens check (UTF-8 BOM supported for JSON; strict caps)
         token_files: list[str] = []
+        token_invalid_files: list[str] = []
+        malformed_json_files: list[str] = []
         token_categories: set[str] = set()
         style_texts: list[str] = []
         for rel in TOKEN_FILE_CANDIDATES:
             raw = read_regular_optional(root_fd, rel, allow_design_token_file=True)
             if raw is None:
                 continue
-            text = raw.decode("utf-8", errors="replace")
             if rel.endswith(".json"):
                 try:
+                    text = raw.decode("utf-8-sig")
+                except UnicodeDecodeError:
+                    token_invalid_files.append(rel)
+                    continue
+                check_json_nesting_depth(text)
+                try:
                     parsed = json.loads(text)
+                except RecursionError:
+                    raise CheckError("json_depth_exceeded", 2) from None
                 except ValueError:
+                    malformed_json_files.append(rel)
                     continue
                 cats = detect_json_token_categories(parsed)
                 if cats:
                     token_files.append(rel)
                     token_categories.update(cats)
+                else:
+                    token_invalid_files.append(rel)
             elif rel.endswith(".css"):
+                try:
+                    text = raw.decode("utf-8")
+                except UnicodeDecodeError:
+                    token_invalid_files.append(rel)
+                    continue
                 style_texts.append(text)
                 css_cats = {m.group(1).lower() for m in CSS_TOKEN_RE.finditer(text)}
                 if "@theme" in text:
@@ -336,8 +438,13 @@ def check_project(project_dir: str) -> tuple[list[dict], bool]:
                     token_files.append(rel)
                     token_categories.update(css_cats)
             else:
+                try:
+                    text = raw.decode("utf-8")
+                except UnicodeDecodeError:
+                    token_invalid_files.append(rel)
+                    continue
                 style_texts.append(text)
-                if "theme" in text and ("extend" in text or "screens" in text or "colors" in text or "spacing" in text):
+                if "theme" in text and any(k in text for k in ("extend", "screens", "colors", "spacing", "fontFamily")):
                     token_files.append(rel)
                     if "screens" in text:
                         token_categories.add("breakpoint")
@@ -345,25 +452,49 @@ def check_project(project_dir: str) -> tuple[list[dict], bool]:
                         token_categories.add("color")
                     if "spacing" in text:
                         token_categories.add("space")
-        tokens_status = "present" if token_files else "missing"
+                    if "fontFamily" in text:
+                        token_categories.add("font")
+
+        missing_categories = [c for c in REQUIRED_TOKEN_CATEGORIES if c not in token_categories]
+        if token_files and not missing_categories:
+            tokens_status = "present"
+        elif token_files:
+            tokens_status = "incomplete"
+        elif malformed_json_files or token_invalid_files:
+            tokens_status = "invalid"
+        else:
+            tokens_status = "missing"
         checks.append({
             "name": "project:design_tokens",
             "status": tokens_status,
             "files": token_files,
+            "invalid_files": token_invalid_files,
+            "malformed_json_files": malformed_json_files,
             "categories_found": sorted(token_categories),
+            "missing_categories": missing_categories if tokens_status != "missing" else list(REQUIRED_TOKEN_CATEGORIES),
         })
 
-        # 3. Responsive viewport & breakpoint configuration check
+        # 3. Responsive viewport & breakpoint configuration check (Next.js App Router aware)
         viewport_files: list[str] = []
         has_viewport_meta = False
         has_responsive_rules = False
+        viewport_mode = "missing"
         for rel in VIEWPORT_FILE_CANDIDATES:
             raw = read_regular_optional(root_fd, rel)
             if raw is None:
                 continue
-            text = raw.decode("utf-8", errors="replace")
+            try:
+                text = raw.decode("utf-8")
+            except UnicodeDecodeError:
+                continue
             if VIEWPORT_META_RE.search(text):
                 has_viewport_meta = True
+                viewport_mode = "explicit"
+                viewport_files.append(rel)
+            elif rel in NEXTJS_APP_ROUTER_LAYOUTS:
+                has_viewport_meta = True
+                if viewport_mode == "missing":
+                    viewport_mode = "nextjs-app-router-default"
                 viewport_files.append(rel)
             if RESPONSIVE_RULE_RE.search(text):
                 has_responsive_rules = True
@@ -383,16 +514,24 @@ def check_project(project_dir: str) -> tuple[list[dict], bool]:
             "name": "project:responsive_viewport",
             "status": vp_status,
             "files": viewport_files,
+            "viewport_mode": viewport_mode,
             "has_viewport_meta": has_viewport_meta,
             "has_responsive_rules": has_responsive_rules,
         })
 
-        ready = (
-            design_status == "present"
-            and tokens_status == "present"
-            and vp_status == "present"
-        )
-        return checks, ready
+        if vp_status != "present":
+            warnings.append(
+                f"project:responsive_viewport is {vp_status}; confirm viewport meta and responsive breakpoints manually."
+            )
+
+        ready = (design_status == "present" and tokens_status == "present")
+        if ready:
+            top_status = "ok"
+        elif design_status == "missing" and tokens_status == "missing":
+            top_status = "needs_spec"
+        else:
+            top_status = "incomplete_spec"
+        return checks, ready, top_status, warnings
     finally:
         os.close(root_fd)
 
@@ -437,7 +576,8 @@ def main(argv: list[str] | None = None) -> int:
     )
     try:
         args = parser.parse_args(argv)
-        skill_root = Path(__file__).absolute().parent.parent
+        # Resolve only the skill's own install directory so symlinked skill roots work.
+        skill_root = Path(__file__).resolve().parent.parent
         bundle_checks, bundle_ok = check_bundle(skill_root)
         result["checks"].extend(bundle_checks)
 
@@ -448,8 +588,9 @@ def main(argv: list[str] | None = None) -> int:
 
         exit_code = 0 if bundle_ok else 1
         if args.project is not None:
-            proj_checks, proj_ready = check_project(args.project)
+            proj_checks, proj_ready, proj_status, proj_warnings = check_project(args.project)
             result["checks"].extend(proj_checks)
+            result["warnings"].extend(proj_warnings)
             result["project_checked"] = True
             result["project_ready"] = proj_ready
             result["warnings"].append(
@@ -458,7 +599,7 @@ def main(argv: list[str] | None = None) -> int:
             if bundle_ok and proj_ready:
                 result["status"] = "ok"
             elif bundle_ok and not proj_ready:
-                result["status"] = "needs_spec"
+                result["status"] = proj_status
                 exit_code = 1
             else:
                 result["status"] = "blocked"
@@ -469,6 +610,11 @@ def main(argv: list[str] | None = None) -> int:
 
         emit(result, as_json)
         return exit_code
+    except RecursionError:
+        result["status"] = "error"
+        result["checks"].append({"name": "input", "status": "blocked", "code": "recursion_limit_exceeded"})
+        emit(result, as_json)
+        return 2
     except CheckError as exc:
         result["status"] = "blocked" if exc.exit_code == 1 else "error"
         result["checks"].append({"name": "input", "status": "blocked", "code": exc.code})

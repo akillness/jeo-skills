@@ -8,12 +8,12 @@ Official links were verified returning HTTP 200 on `2026-12-27`. Upstream URL re
 
 | Dimension | Apple HIG | Google Material Design 3 | Microsoft Fluent 2 | IBM Carbon Design System |
 | --- | --- | --- | --- | --- |
-| **Base spacing unit** | Points (`pt`), 4pt / 8pt spatial rhythm | `dp` (layout) / `sp` (type), 4dp micro / 8dp structural | 4px base unit (`px` web, `dp` Android, `pt` iOS) | 2x mini-unit geometric scale (`2px` step) |
-| **Spacing ramp** | Safe-area-aware 4/8/12/16/20/24/32pt rhythm | 4dp increments; 8/16/24/32dp layout gaps | `0, 2, 4, 8, 12, 16, 20, 24, 32, 40, 48px` | 13 tokens: `$spacing-01` (`2px`) to `$spacing-13` (`160px`) |
+| **Base spacing unit** | Points (`pt`), 4pt / 8pt spatial rhythm | `dp` (layout) / `sp` (type), 4dp micro / 8dp structural | 4px base unit (`px` web, `dp` Android, `pt` iOS) | **8px** mini-unit (2x Grid; scale uses 2, 4, and 8px multiples) |
+| **Spacing ramp** | Safe-area-aware 4/8/12/16/20/24/32pt rhythm | 4dp increments; 8/16/24/32dp layout gaps | `0, 2, 4, 6, 8, 10, 12, 16, 20, 24, 28, 32, 36, 40, 48, 52, 56` | 13 tokens: `$spacing-01` (`2px`) to `$spacing-13` (`160px`) |
 | **Grid & columns** | Adaptive stacks, safe-area guides, split views | Canonical 1–3 pane layouts (`24dp` pane spacer) | 12-column grid (fixed, stretch, or hybrid) | 2x Grid: 4 / 8 / 16 columns; `32px` standard gutter |
-| **Breakpoints / size classes** | Compact vs Regular horizontal/vertical traits | Compact `<600`, Medium `600–839`, Expanded `840–1199`, Large `1200–1599`, Extra-large `>=1600` (`dp`) | Reflow from `320px` (400% zoom) across medium/large ranges | `sm` `320`, `md` `672`, `lg` `1056`, `xlg` `1312`, `max` `1584` (`px`) |
-| **Minimum touch / pointer targets** | `44 × 44 pt` (iOS/iPadOS); `60 × 60 pt` (spatial) | `48 × 48 dp` minimum interactive hit region | Accessible hit area with WCAG AA contrast across states | Comfortable click/touch bounds scaled to container size |
-| **Typography model** | Dynamic Type; `17pt` body baseline; `20pt` Text/Display split | 5 roles × 3 sizes (`Display`, `Headline`, `Title`, `Body`, `Label`); `16sp`/`14sp` anchors | System-native ramp; `Body 1` `14px/20px`, `Caption 1` `12px/16px` | Dual sets: Productive (`-01`, `14px` fixed) vs Expressive (`-02`, `16px` fluid) |
+| **Breakpoints / size classes** | Compact vs Regular horizontal/vertical traits | Compact `<600`, Medium `600–839`, Expanded `840–1199`, Large `1200–1599`, Extra-large `>=1600` (`dp`) | 6 size classes: small `320`, medium `480`, large `640`, x-large `1024`, xx-large `1366`, xxx-large `1920` (`px`) | `sm` `320`, `md` `672`, `lg` `1056`, `xlg` `1312`, `max` `1584` (`px`) |
+| **Minimum touch / pointer targets** | `44 × 44 pt` (iOS/iPadOS); `60 × 60 pt` (spatial) | `48 × 48 dp` minimum interactive hit region | `44 × 44` (iOS / web); `48 × 48` (Android) | Comfortable click/touch bounds scaled to container size |
+| **Typography model** | Dynamic Type; `17pt` body baseline; dynamic optical sizes (looser tracking at small sizes) | 5 roles × 3 sizes (`Display`, `Headline`, `Title`, `Body`, `Label`); `16sp`/`14sp` anchors | System-native ramp; `Body 1` `14px/20px`, `Caption 1` `12px/16px` | Dual sets: Productive (`-01`, `14px` fixed) vs Expressive (`-02`, `16px` fluid) |
 | **Color / surface / elevation** | Semantic adaptive colors + translucent materials/vibrancy | Algorithmic color roles + 5 tonal surface containers + subtle Z-elevation | Paired key + ambient shadow ramp (`shadow2`–`shadow64`) + subtle strokes | 4 themes (White, Gray 10, Gray 90, Gray 100) + `layer-01/02/03` |
 | **Interactive states** | Subtle tint, highlight, press feedback, keyboard focus | State layers (hover, focus, pressed, dragged) | Progressive `Rest → Hover → Pressed → Selected`; focus stroke | Crisp border/background shifts + high-contrast 2px focus ring |
 | **Best-fit product & stack** | Consumer apps, editorial tools, calm productivity, macOS/iOS-aligned web | Cross-platform consumer/SaaS web, mobile-first apps, Android/Flutter/adaptive React | Enterprise productivity, workspace suites, M365/Azure/Windows-adjacent React apps | Complex B2B consoles, observability/analytics dashboards, high-density tables |
@@ -27,7 +27,7 @@ Official links were verified returning HTTP 200 on `2026-12-27`. Upstream URL re
 - **Margins & whitespace rhythm**: Use predictable 4pt/8pt multiples with generous breathing room (`16pt` compact edge margins, `20pt+` regular margins). Rely on whitespace, alignment, and progressive disclosure (menus, disclosure groups, nested panes) instead of nested borders to communicate structure.
 - **Visual hierarchy**: Place primary titles and actions at top/leading edges following reading order. Use alignment to signal peers and indentation to signal subordination.
 - **Minimum touch targets**: Keep interactive hit regions at least **`44 × 44 pt`** on iOS/iPadOS touch surfaces (expand invisible padding around smaller icons such as `24pt` glyphs). Spatial interfaces scale up to **`60 × 60 pt`**.
-- **Typography (Dynamic Type)**: Center iOS/iPadOS body text around **`17 pt`** with ~`22 pt` leading (`16 pt` on watchOS, `13 pt` on macOS). System sans-serif optics split around **`20 pt`** (compact Text tracking below `20 pt`; tighter Display styling at or above `20 pt`). Containers must wrap and grow vertically so scaled text never clips.
+- **Typography (Dynamic Type)**: Center iOS/iPadOS body text around **`17 pt`** with ~`22 pt` leading (`16 pt` on watchOS, `13 pt` on macOS). Current Apple system fonts (SF Pro) use **dynamic optical sizes** that automatically merge Text and Display across point sizes, so a fixed `20 pt` Text/Display split is no longer required; smaller text sizes use **looser tracking** to preserve legibility. Containers must wrap and grow vertically so scaled text never clips.
 - **Color, materials & elevation**: Use semantic adaptive color roles (primary/secondary/tertiary label, background, grouped background, separator) that switch cleanly between light and dark appearance. Separate floating bars and panels using subtle translucent materials and vibrancy instead of heavy drop shadows.
 
 ### Verified Official Links
@@ -51,9 +51,9 @@ Official links were verified returning HTTP 200 on `2026-12-27`. Upstream URL re
 | --- | --- | --- | --- |
 | **Compact** | `< 600` | `16 dp` | 1 pane; bottom navigation bar |
 | **Medium** | `600–839` | `24 dp` | 1–2 panes; navigation rail |
-| **Expanded** | `840–1199` | `24 dp` | 2 panes (`24 dp` spacer); rail or drawer |
-| **Large** | `1200–1599` | `24 dp` | 2 panes; persistent drawer or rail |
-| **Extra-large** | `>= 1600` | `24 dp` | 2–3 panes; wide desktop workspace |
+| **Expanded** | `840–1199` | `24 dp` | 2 panes (`24 dp` spacer); rail or **expanded navigation rail** |
+| **Large** | `1200–1599` | `24 dp` | 2 panes; **expanded navigation rail** (drawer only if legacy pattern requires it) |
+| **Extra-large** | `>= 1600` | `24 dp` | 2–3 panes; wide desktop workspace with **expanded navigation rail** |
 
 - **Canonical layouts**:
   - **List-Detail**: Master collection paired with item detail view (stacks on Compact; split side-by-side at Medium/Expanded+).
@@ -77,8 +77,9 @@ Official links were verified returning HTTP 200 on `2026-12-27`. Upstream URL re
 ## 3. Microsoft Fluent 2
 
 ### Key Quantified Rules
-- **Spacing ramp (`4px` base unit)**: Anchor padding and margins to a **`4px`** global unit (`px` web / `dp` Android / `pt` iOS), with a `2px` micro-step where tight alignment demands it (`0, 2, 4, 8, 12, 16, 20, 24, 32, 40, 48px`). Keep component-internal spacers distinct from page-level layout gutters.
-- **12-column grid & reflow**: Organize page layouts with a **12-column** grid defining columns, base-unit gutters, and fixed or percentage outer margins across fixed, stretch, or hybrid behaviors. Preserve readable layout reflow down to **`320px`** (equivalent to 400% zoom) without horizontal overflow.
+- **Spacing ramp (`4px` base unit)**: Anchor padding and margins to a **`4px`** global unit (`px` web / `dp` Android / `pt` iOS). The full official Fluent 2 spacing ramp is **`0, 2, 4, 6, 8, 10, 12, 16, 20, 24, 28, 32, 36, 40, 48, 52, 56`** (`px` / `dp` / `pt`). Keep component-internal spacers distinct from page-level layout gutters.
+- **12-column grid & 6 size classes**: Organize page layouts with a **12-column** grid defining columns, base-unit gutters, and fixed or percentage outer margins across fixed, stretch, or hybrid behaviors. Fluent 2 defines six responsive size classes: **small** (`320px`), **medium** (`480px`), **large** (`640px`), **x-large** (`1024px`), **xx-large** (`1366px`), and **xxx-large** (`1920px`). Preserve readable layout reflow down to **`320px`** (equivalent to 400% zoom) without horizontal overflow.
+- **Minimum touch / pointer targets**: Keep interactive hit targets at least **`44 × 44`** on **iOS and web**, and **`48 × 48`** on **Android**.
 - **Corner radius ramp**:
   - `None` (`0px`): top/nav bars, tab bars
   - `Small` (`2px`): compact badges and elements `< 32px`
@@ -87,7 +88,7 @@ Official links were verified returning HTTP 200 on `2026-12-27`. Upstream URL re
   - `X-Large` (`12px`): sheets, popovers, large containers
   - `Circular` (`50%`): avatars and presence badges
 - **Elevation & shadows**: Pair a crisp directional key shadow (edge definition) with a soft ambient shadow (depth separation) along blur-named steps (`shadow2` = `2px` blur through `shadow4`, `shadow8`, `shadow16`, `shadow28`, `shadow64` = `64px` blur). Flat/desktop-native surfaces may substitute a subtle `1px` neutral stroke for the key shadow.
-- **Typography ramp**: Favor system-native legibility (`Segoe UI Variable` / platform equivalents). Key anchors: `Caption 1` **`12px / 16px`**, `Body 1` **`14px / 20px`**, `Body 2` / `Subtitle 2` **`16px / 22px`**, `Subtitle 1` **`20px / 28px`**, `Title 3` **`24px / 32px`**, `Title 1` **`32px / 40px`**.
+- **Typography ramp**: Favor system-native legibility (`Segoe UI Variable` / platform equivalents). Key anchors: `Caption 1` **`12px / 16px`**, `Body 1` **`14px / 20px`**, `Body 2` / `Subtitle 2` **`16px / 22px`**, `Subtitle 1` **`20px / 26px`** per the Fluent 2 web typography documentation (note: the published `@fluentui/tokens` package sets `lineHeightBase500` to `28px` — record which source your project follows in `DESIGN.md`), `Title 3` **`24px / 32px`**, `Title 1` **`32px / 40px`**.
 - **Interactive states & contrast**: Progress controls visibly through `Rest → Hover → Pressed → Selected` (typically darkening subtly across active steps). Express keyboard focus with a dedicated thick outline stroke rather than a fill-only change. Maintain WCAG AA contrast (**`>= 4.5:1`** text, **`>= 3:1`** icons/UI boundaries) in every state.
 
 ### Verified Official Links
@@ -104,7 +105,7 @@ Official links were verified returning HTTP 200 on `2026-12-27`. Upstream URL re
 > **Verified URL note**: Legacy `/elements/...` paths 301-redirect to `https://www.carbondesignsystem.com/building-blocks/foundations/...`. Both the requested `/building-blocks/...` overview URL and its canonical `www.` destination return HTTP 200.
 
 ### Key Quantified Rules
-- **Spacing scale (`$spacing-01` to `$spacing-13`)**: Derived from the 2x mini-unit progression (`2px` and multiples of `4px`/`8px`):
+- **Spacing scale (`$spacing-01` to `$spacing-13`)**: Anchored to the **`8px` mini-unit** of the 2x Grid; the spacing scale uses multiples of **`2`, `4`, and `8` px**:
   - `$spacing-01`: `2px` (`0.125rem`)
   - `$spacing-02`: `4px` (`0.25rem`)
   - `$spacing-03`: `8px` (`0.5rem`)

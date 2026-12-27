@@ -10,8 +10,11 @@ Run the offline read-only preflight against the target project directory:
 python3 scripts/preflight.py --json --project /abs/path/to/project
 ```
 
-- If `DESIGN.md` and token files **already exist**: read them completely before editing UI code, and use only defined tokens rather than hard-coded hex values or arbitrary pixel offsets.
-- If `project_ready` is `false`: author `DESIGN.md`, `tokens.css`, and (when the project consumes structured tokens) `tokens.json` **first**, then build or refactor components against those tokens.
+- Inspect the individual check entries in the JSON report rather than overwriting existing files:
+  - If `project:design_md` is `missing`, `incomplete`, or `invalid` (empty/non-UTF-8): author or complete `DESIGN.md` with the required sections (`design_system`, `typography`, `color`, `spacing`, `breakpoints`).
+  - If `project:design_tokens` is `missing`, `incomplete`, or `invalid` (malformed JSON/non-UTF-8): author or complete `tokens.css` and (when structured tokens are consumed) `tokens.json` with at least `font`, `color`, and `space` categories.
+  - If `project:design_md` and `project:design_tokens` are both `present`, read them completely before editing UI code and use only defined tokens.
+  - `project:responsive_viewport` is reported separately as a warning when missing or partial (it never forces `project_ready: false` when `DESIGN.md` and tokens are valid). Next.js App Router layouts (`app/layout.{tsx,ts,jsx,js}` and `src/app/layout.{tsx,ts,jsx,js}`) inject `<meta name="viewport">` automatically and are recognized as `viewport_mode: "nextjs-app-router-default"`.
 - For multi-product token governance or shared primitive API contracts across several apps, route ownership to `design-system`. For Stitch MCP `.stitch/DESIGN.md` generation, route to `stitch-skills` (`design-md`). For Impeccable's `PRODUCT.md`/`DESIGN.md` commands, route to `impeccable`.
 
 ---
@@ -43,10 +46,10 @@ Save as `DESIGN.md` at the project root (or `docs/DESIGN.md` if repository conve
 - **Scale anchors**: Display / H1 / H2 / H3 / Body / Small / Caption
 
 ## 4. Semantic Color Roles (Light & Dark)
-- **Light surface roles**: `bg`, `surface-1`, `surface-2`, `border`, `text`, `text-muted`
-- **Dark surface roles**: `bg`, `surface-1`, `surface-2`, `border`, `text`, `text-muted`
-- **Accent & semantic feedback**: `accent`, `on-accent`, `danger`, `warning`, `success`, `focus`
-- **Contrast contract**: normal text `>= 4.5:1`; large text (`>= 24px` or `18.66px` bold) and UI boundaries/icons `>= 3.0:1`
+- **Light surface roles**: `bg`, `surface-1`, `surface-2`, `border` (decorative dividers only), `border-control` (interactive control outlines `>= 3.0:1`), `text`, `text-muted`
+- **Dark surface roles**: `bg`, `surface-1`, `surface-2`, `border` (decorative dividers only), `border-control` (interactive control outlines `>= 3.0:1`), `text`, `text-muted`
+- **Accent & semantic feedback**: `accent`, `accent-hover`, `on-accent`, `danger`, `warning`, `success`, `focus`
+- **Contrast contract**: normal text (including `accent`, `danger`, `warning`, `success` text on `bg`, `surface-1`, and `surface-2`) `>= 4.5:1`; large text (`>= 24px` or `18.66px` bold) and interactive boundaries (`border-control`, `focus`) `>= 3.0:1`
 
 ## 5. Spacing Scale (4px / 8px Base Rhythm)
 - **Base unit**: `4px` (with optional `2px` micro-step for Carbon/Fluent)
@@ -104,18 +107,22 @@ Adapt the values to your chosen primary system while preserving the 8 token name
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
 
-  /* --color-* (light theme; verify >= 4.5:1 text contrast, >= 3:1 UI/focus) */
+  /* --color-* (light theme; all text/semantic roles >= 4.5:1 on bg/surface-1/surface-2;
+     border-control & focus >= 3.0:1 on all 3 surfaces; --color-border is decorative only) */
   --color-bg: #ffffff;
   --color-surface-1: #f4f4f6;
   --color-surface-2: #e9eaee;
   --color-text: #16161a;
-  --color-text-muted: #52525b;
-  --color-border: #c8cbd2;
-  --color-accent: #0f62fe;
-  --color-accent-hover: #0043ce;
+  --color-text-muted: #4b4b55;
+  --color-border: #c8cbd2;         /* decorative dividers only */
+  --color-border-control: #6f7480; /* interactive input/button outlines (>= 3.89:1) */
+  --color-accent: #0050e6;         /* >= 5.31:1 on surface-2; 6.38:1 with white on-accent */
+  --color-accent-hover: #003db3;
   --color-on-accent: #ffffff;
-  --color-danger: #c62828;
-  --color-focus: #0f62fe;
+  --color-danger: #b71c1c;
+  --color-warning: #8a5300;
+  --color-success: #146c2e;
+  --color-focus: #0050e6;
 
   /* --space-* (strict 4px / 8px base rhythm; 2px micro-step optional) */
   --space-0-5: 0.125rem;  /* 2px */
@@ -166,12 +173,15 @@ Adapt the values to your chosen primary system while preserving the 8 token name
   --color-surface-2: #242833;
   --color-text: #f4f4f6;
   --color-text-muted: #b0b5c0;
-  --color-border: #3d4352;
-  --color-accent: #5291ff;
-  --color-accent-hover: #78a9ff;
+  --color-border: #3d4352;         /* decorative dividers only */
+  --color-border-control: #8b92a3; /* interactive input/button outlines (>= 4.72:1) */
+  --color-accent: #6aa3ff;
+  --color-accent-hover: #8cb8ff;
   --color-on-accent: #0b101b;
-  --color-danger: #ff6b6b;
-  --color-focus: #78a9ff;
+  --color-danger: #ff7a7a;
+  --color-warning: #f5b841;
+  --color-success: #4ade80;
+  --color-focus: #8cb8ff;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -181,12 +191,15 @@ Adapt the values to your chosen primary system while preserving the 8 token name
     --color-surface-2: #242833;
     --color-text: #f4f4f6;
     --color-text-muted: #b0b5c0;
-    --color-border: #3d4352;
-    --color-accent: #5291ff;
-    --color-accent-hover: #78a9ff;
+    --color-border: #3d4352;         /* decorative dividers only */
+    --color-border-control: #8b92a3; /* interactive input/button outlines (>= 4.72:1) */
+    --color-accent: #6aa3ff;
+    --color-accent-hover: #8cb8ff;
     --color-on-accent: #0b101b;
-    --color-danger: #ff6b6b;
-    --color-focus: #78a9ff;
+    --color-danger: #ff7a7a;
+    --color-warning: #f5b841;
+    --color-success: #4ade80;
+    --color-focus: #8cb8ff;
   }
 }
 
@@ -221,7 +234,7 @@ Adapt the values to your chosen primary system while preserving the 8 token name
 
 ## 4. JSON Design Tokens Blueprint (`tokens.json`)
 
-Use a DTCG-friendly structure mirroring all eight groups (`font`, `color`, `space`, `grid`, `radius`, `shadow`, `size`, `breakpoint`):
+Use a W3C DTCG-compatible structure mirroring all eight groups (`font`, `color`, `space`, `grid`, `radius`, `shadow` as composite objects, `size`, `breakpoint`) and matching every semantic role in `tokens.css`:
 
 ```json
 {
@@ -233,7 +246,9 @@ Use a DTCG-friendly structure mirroring all eight groups (`font`, `color`, `spac
       "sm": { "$value": "0.875rem", "$type": "dimension" },
       "base": { "$value": "1rem", "$type": "dimension" },
       "lg": { "$value": "1.0625rem", "$type": "dimension" },
-      "xl": { "$value": "1.25rem", "$type": "dimension" }
+      "xl": { "$value": "1.25rem", "$type": "dimension" },
+      "2xl": { "$value": "1.5rem", "$type": "dimension" },
+      "3xl": { "$value": "2rem", "$type": "dimension" }
     }
   },
   "color": {
@@ -242,11 +257,16 @@ Use a DTCG-friendly structure mirroring all eight groups (`font`, `color`, `spac
       "surface1": { "$value": "#f4f4f6", "$type": "color" },
       "surface2": { "$value": "#e9eaee", "$type": "color" },
       "text": { "$value": "#16161a", "$type": "color" },
-      "textMuted": { "$value": "#52525b", "$type": "color" },
-      "border": { "$value": "#c8cbd2", "$type": "color" },
-      "accent": { "$value": "#0f62fe", "$type": "color" },
+      "textMuted": { "$value": "#4b4b55", "$type": "color" },
+      "border": { "$value": "#c8cbd2", "$type": "color", "$description": "Decorative dividers only" },
+      "borderControl": { "$value": "#6f7480", "$type": "color", "$description": "Interactive control outlines (>= 3:1)" },
+      "accent": { "$value": "#0050e6", "$type": "color" },
+      "accentHover": { "$value": "#003db3", "$type": "color" },
       "onAccent": { "$value": "#ffffff", "$type": "color" },
-      "focus": { "$value": "#0f62fe", "$type": "color" }
+      "danger": { "$value": "#b71c1c", "$type": "color" },
+      "warning": { "$value": "#8a5300", "$type": "color" },
+      "success": { "$value": "#146c2e", "$type": "color" },
+      "focus": { "$value": "#0050e6", "$type": "color" }
     },
     "dark": {
       "bg": { "$value": "#111318", "$type": "color" },
@@ -254,10 +274,15 @@ Use a DTCG-friendly structure mirroring all eight groups (`font`, `color`, `spac
       "surface2": { "$value": "#242833", "$type": "color" },
       "text": { "$value": "#f4f4f6", "$type": "color" },
       "textMuted": { "$value": "#b0b5c0", "$type": "color" },
-      "border": { "$value": "#3d4352", "$type": "color" },
-      "accent": { "$value": "#5291ff", "$type": "color" },
+      "border": { "$value": "#3d4352", "$type": "color", "$description": "Decorative dividers only" },
+      "borderControl": { "$value": "#8b92a3", "$type": "color", "$description": "Interactive control outlines (>= 3:1)" },
+      "accent": { "$value": "#6aa3ff", "$type": "color" },
+      "accentHover": { "$value": "#8cb8ff", "$type": "color" },
       "onAccent": { "$value": "#0b101b", "$type": "color" },
-      "focus": { "$value": "#78a9ff", "$type": "color" }
+      "danger": { "$value": "#ff7a7a", "$type": "color" },
+      "warning": { "$value": "#f5b841", "$type": "color" },
+      "success": { "$value": "#4ade80", "$type": "color" },
+      "focus": { "$value": "#8cb8ff", "$type": "color" }
     }
   },
   "space": {
@@ -268,6 +293,7 @@ Use a DTCG-friendly structure mirroring all eight groups (`font`, `color`, `spac
     "4": { "$value": "16px", "$type": "dimension" },
     "6": { "$value": "24px", "$type": "dimension" },
     "8": { "$value": "32px", "$type": "dimension" },
+    "10": { "$value": "40px", "$type": "dimension" },
     "12": { "$value": "48px", "$type": "dimension" },
     "16": { "$value": "64px", "$type": "dimension" }
   },
@@ -287,10 +313,31 @@ Use a DTCG-friendly structure mirroring all eight groups (`font`, `color`, `spac
     "full": { "$value": "9999px", "$type": "dimension" }
   },
   "shadow": {
-    "none": { "$value": "none", "$type": "shadow" },
-    "sm": { "$value": "0 1px 2px rgba(0,0,0,0.08), 0 0 1px rgba(0,0,0,0.06)", "$type": "shadow" },
-    "md": { "$value": "0 4px 8px rgba(0,0,0,0.10), 0 0 2px rgba(0,0,0,0.06)", "$type": "shadow" },
-    "lg": { "$value": "0 12px 28px rgba(0,0,0,0.14), 0 0 2px rgba(0,0,0,0.08)", "$type": "shadow" }
+    "none": {
+      "$type": "shadow",
+      "$value": { "color": "rgba(0,0,0,0)", "offsetX": "0px", "offsetY": "0px", "blur": "0px", "spread": "0px" }
+    },
+    "sm": {
+      "$type": "shadow",
+      "$value": [
+        { "color": "rgba(0,0,0,0.08)", "offsetX": "0px", "offsetY": "1px", "blur": "2px", "spread": "0px" },
+        { "color": "rgba(0,0,0,0.06)", "offsetX": "0px", "offsetY": "0px", "blur": "1px", "spread": "0px" }
+      ]
+    },
+    "md": {
+      "$type": "shadow",
+      "$value": [
+        { "color": "rgba(0,0,0,0.10)", "offsetX": "0px", "offsetY": "4px", "blur": "8px", "spread": "0px" },
+        { "color": "rgba(0,0,0,0.06)", "offsetX": "0px", "offsetY": "0px", "blur": "2px", "spread": "0px" }
+      ]
+    },
+    "lg": {
+      "$type": "shadow",
+      "$value": [
+        { "color": "rgba(0,0,0,0.14)", "offsetX": "0px", "offsetY": "12px", "blur": "28px", "spread": "0px" },
+        { "color": "rgba(0,0,0,0.08)", "offsetX": "0px", "offsetY": "0px", "blur": "2px", "spread": "0px" }
+      ]
+    }
   },
   "size": {
     "touchMin": { "$value": "44px", "$type": "dimension" },

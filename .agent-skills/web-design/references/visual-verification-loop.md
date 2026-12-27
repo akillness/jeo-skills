@@ -42,7 +42,7 @@ Capture both the **above-the-fold viewport** and a **full-page screenshot** at e
 Evaluate both **quantitative DOM checks** and **visual screenshot inspection** at every viewport:
 
 ### Quantitative DOM Checks
-- **Zero horizontal overflow**: `document.documentElement.scrollWidth <= window.innerWidth` across `1440×900`, `768×1024`, and `390×844` (`0px` tolerance for unintended scrollbars).
+- **Zero horizontal overflow**: compare `document.documentElement.scrollWidth` against **`document.documentElement.clientWidth`** (and the requested viewport width, e.g., `390` on mobile) across `1440×900`, `768×1024`, and `390×844` (`0px` tolerance for unintended scrollbars). Do **not** compare against `window.innerWidth`: under Playwright mobile emulation (`is_mobile: true` / device presets), Chromium expands `window.innerWidth` to fit overflowing content, producing a false `0` overflow reading while the page actually overflows horizontally.
 - **No clipped text/cards**: inspect boxes with `overflow: hidden` / `overflow-x: clip` and verify key copy, badges, and buttons do not truncate (`scrollHeight <= clientHeight` and `scrollWidth <= clientWidth` where truncation is unintended).
 - **Loaded media**: every visible `<img>` reports `complete && naturalWidth > 0`; reserve aspect ratios to prevent layout shift.
 - **Minimum touch targets**: on touch/mobile viewports, interactive controls meet the chosen system floor (`>= 44×44px` HIG or `>= 48×48px` M3; never under `24×24px` WCAG 2.2 AA floor).
@@ -57,10 +57,14 @@ Evaluate both **quantitative DOM checks** and **visual screenshot inspection** a
 - **Empty/error/loading states**: cards and tables remain aligned when populated with long strings, short strings, or zero rows.
 
 ### Minimal DOM Probe Snippet (run via browser automation tool)
+Pass the requested viewport width explicitly (e.g., `1440`, `768`, or `390`) so mobile emulation (`is_mobile: true`) cannot mask horizontal overflow by inflating `window.innerWidth`:
+
 ```js
-(() => {
-  const vw = window.innerWidth;
-  const overflowX = document.documentElement.scrollWidth - vw;
+((expectedWidth) => {
+  const clientWidth = document.documentElement.clientWidth;
+  const scrollWidth = document.documentElement.scrollWidth;
+  const targetWidth = expectedWidth || clientWidth;
+  const overflowX = Math.max(scrollWidth - clientWidth, scrollWidth - targetWidth, 0);
   const brokenImages = [...document.querySelectorAll("img")]
     .filter((img) => !img.complete || img.naturalWidth === 0)
     .map((img) => img.getAttribute("src") || "<no-src>");
@@ -70,8 +74,8 @@ Evaluate both **quantitative DOM checks** and **visual screenshot inspection** a
       return r.width > 0 && r.height > 0 && (r.width < 44 || r.height < 44);
     })
     .map((el) => ({ tag: el.tagName, text: (el.innerText || "").trim().slice(0, 24), w: Math.round(el.getBoundingClientRect().width), h: Math.round(el.getBoundingClientRect().height) }));
-  return { vw, scrollWidth: document.documentElement.scrollWidth, overflowX, brokenImages, smallTargetCount: smallTargets.length, sampleSmallTargets: smallTargets.slice(0, 8) };
-})();
+  return { clientWidth, expectedWidth: targetWidth, scrollWidth, overflowX, brokenImages, smallTargetCount: smallTargets.length, sampleSmallTargets: smallTargets.slice(0, 8) };
+})(390);
 ```
 
 ---
@@ -93,7 +97,7 @@ If a page uses lazy-loaded or scroll-animated sections that leave blank regions 
 1. Log every defect found per viewport with `(viewport, element/region, defect class, concrete fix)`.
 2. Patch the root cause in **tokens or layout rules** (`tokens.css`, grid definitions, container queries, wrapping, padding, `min-width: 0` on flex/grid children) rather than applying fragile one-off negative margins.
 3. Re-capture **every affected viewport** after each fix — a mobile tweak frequently regresses tablet or desktop alignment.
-4. **Exit criteria**: Desktop `1440×900`, Tablet `768×1024`, and Mobile `390×844` all show `overflowX === 0`, zero broken media, zero unintended clipping, aligned grids/baselines, valid touch target sizing, clean console output, and readable contrast.
+4. **Exit criteria**: Desktop `1440×900`, Tablet `768×1024`, and Mobile `390×844` all show `scrollWidth <= document.documentElement.clientWidth` and `scrollWidth <= expectedWidth` (`overflowX === 0`, never relying on `window.innerWidth`), zero broken media, zero unintended clipping, aligned grids/baselines, valid touch target sizing, clean console output, and readable contrast.
 5. **Escalation threshold**: if the same layout defect survives **3 consecutive auto-fix iterations**, stop patching symptoms and escalate the root cause — systemic breakpoint/container architecture to `responsive-design`, or WCAG/ARIA/focus conformance issues to `web-accessibility`.
 
 ---

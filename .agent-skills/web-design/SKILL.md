@@ -36,11 +36,11 @@ Use two complementary tracks:
 
 ## When to use this skill
 
-- Building or refactoring a web page, marketing site, portfolio, product app, or dashboard shell grounded in Apple HIG, Material Design 3, Fluent 2, or IBM Carbon
-- Creating or enforcing `DESIGN.md` and CSS/JSON Design Tokens (`--font-*`, `--color-*`, `--space-*`, `--grid-*`, `--radius-*`, `--shadow-*`, `--size-*`, breakpoints) before editing components
-- Executing a closed-loop localhost live render → desktop/tablet/mobile screenshot → DOM/visual audit → auto-fix → re-verify workflow
-- Choosing between two or more upstream `MengTo/Skills` web-design sub-skills (style pack, scroll choreography, WebGL background, library embed, component state, CSS primitive)
-- Sequencing multi-layer visual work safely in direction → layout → background → motion → component-state → polish order
+- Build or refactor web UIs using HIG, M3, Fluent 2, or Carbon
+- Enforce `DESIGN.md` and CSS/JSON Design Tokens before edits
+- Run localhost 3-viewport render, audit, and auto-fix loops
+- Pick one narrowest `MengTo/Skills` visual, motion, or WebGL recipe
+- Sequence multi-layer styling safely without conflicting packs
 
 ## 4-System Enterprise Decision Matrix
 
@@ -48,10 +48,10 @@ Pick **one primary foundation** for grid structure, spacing multiples, density, 
 
 | Primary System | Product Positioning & Users | Platform / Stack Fit | Density & Typography Anchor | Grid, Spacing & Touch Floor |
 | --- | --- | --- | --- | --- |
-| **Apple HIG** | Consumer apps, editorial tools, calm productivity, macOS/iOS-aligned web | Web apps matching Apple craft, SwiftUI-companion web, serene marketing | Spacious; Dynamic Type (`17pt` body baseline, `20pt` Text/Display split) | Safe-area-aware stacks, 4pt/8pt rhythm, `44×44pt` touch target (`60×60pt` spatial) |
-| **Google Material Design 3** | Cross-platform consumer/SaaS web, mobile-first workflows, adaptive tools | Responsive React/Angular/Flutter web with mobile parity | Balanced; `Body Large` `16sp` / `Body Medium` `14sp` / `Label Large` `14sp` | 4dp/8dp grid, 5 Breakpoints (`<600` to `>=1600dp`), canonical List-Detail / Supporting Pane / Feed, `48×48dp` target |
-| **Microsoft Fluent 2** | Enterprise productivity suites, collaborative workspaces, office/admin tools | React/Fluent UI, M365/Azure/Windows-adjacent web apps | Balanced-dense; `Body 1` `14px/20px`, `Caption 1` `12px/16px` | `4px` base ramp, 12-column grid, reflow down to `320px`, `shadow2`–`shadow64` key+ambient elevation |
-| **IBM Carbon** | Complex B2B consoles, observability/analytics dashboards, data-heavy tables | Enterprise React consoles, telemetry/billing portals, dense forms | High-density; Productive (`-01`, `14px` fixed) vs Expressive (`-02`, `16px` fluid) | 2x Grid (`4/8/16` cols, `32px` gutter, `sm 320` / `md 672` / `lg 1056` / `xlg 1312` / `max 1584px`), `$spacing-01`–`$spacing-13` |
+| **Apple HIG** | Consumer apps, editorial tools, calm productivity, macOS/iOS-aligned web | Web apps matching Apple craft, SwiftUI-companion web, serene marketing | Spacious; Dynamic Type (`17pt` body baseline, dynamic optical sizes, looser small-text tracking) | Safe-area-aware stacks, 4pt/8pt rhythm, `44×44pt` touch target (`60×60pt` spatial) |
+| **Google Material Design 3** | Cross-platform consumer/SaaS web, mobile-first workflows, adaptive tools | Responsive React/Angular/Flutter web with mobile parity | Balanced; `Body Large` `16sp` / `Body Medium` `14sp` / `Label Large` `14sp` | 4dp/8dp grid, 5 Breakpoints (`<600` to `>=1600dp`), canonical List-Detail / Supporting Pane / Feed, expanded nav rail, `48×48dp` target |
+| **Microsoft Fluent 2** | Enterprise productivity suites, collaborative workspaces, office/admin tools | React/Fluent UI, M365/Azure/Windows-adjacent web apps | Balanced-dense; `Body 1` `14px/20px`, `Caption 1` `12px/16px` | `4px` base ramp (`0..56`), 12-col grid, 6 size classes (`320`–`1920px`), `44×44` iOS/web & `48×48` Android targets, `shadow2`–`shadow64` |
+| **IBM Carbon** | Complex B2B consoles, observability/analytics dashboards, data-heavy tables | Enterprise React consoles, telemetry/billing portals, dense forms | High-density; Productive (`-01`, `14px` fixed) vs Expressive (`-02`, `16px` fluid) | `8px` mini-unit 2x Grid (`4/8/16` cols, `32px` gutter, `320/672/1056/1312/1584px`), `$spacing-01`–`$spacing-13` |
 
 Full verified numeric tables, elevation/state rules, and official doc links: [references/enterprise-design-systems.md](references/enterprise-design-systems.md).
 
@@ -63,8 +63,11 @@ Before building or modifying any UI file, inspect the project with the offline r
 python3 scripts/preflight.py --json --project /abs/path/to/project
 ```
 
-- **If `DESIGN.md` and token files exist**: read them completely before editing components; prohibit raw hex values, off-scale pixel gaps, and ad-hoc radii in component markup.
-- **If `project_ready` is `false`**: author `DESIGN.md`, `tokens.css`, and (when structured tokens are consumed) `tokens.json` first, unifying all eight namespaces:
+- **Inspect individual preflight checks before editing**:
+  - When `project:design_md` and `project:design_tokens` are `present`, read them completely before editing components; prohibit raw hex values, off-scale pixel gaps, and ad-hoc radii in component markup.
+  - Only author or repair the check(s) reported `missing`, `incomplete`, or `invalid` — never overwrite existing valid `DESIGN.md` or token files.
+  - `project:responsive_viewport` emits a warning separately (it never blocks `project_ready` when specs and tokens are valid); Next.js App Router layouts (`app/layout.{tsx,ts,jsx,js}`, `src/app/layout.{tsx,ts,jsx,js}`) inject `<meta name="viewport">` automatically.
+- **When authoring tokens from scratch**, unify all eight namespaces:
   - `--font-*` (sans/mono stacks, scale sizes, line heights, weights, `45–75ch` measure)
   - `--color-*` (light & dark semantic roles; WCAG `>= 4.5:1` text, `>= 3:1` UI/large text)
   - `--space-*` (strict `4px`/`8px` rhythm; optional `2px` micro-step)
@@ -76,7 +79,7 @@ python3 scripts/preflight.py --json --project /abs/path/to/project
 
 Reusable `DESIGN.md` template, light/dark `tokens.css`, and DTCG-friendly `tokens.json` blueprint: [references/design-tokens-blueprint.md](references/design-tokens-blueprint.md).
 
-## Closed-Loop Visual Verification Workflow
+## Closed-Loop Visual Verification
 
 Never stop at theory or unrendered markup. After implementing or editing UI:
 
@@ -87,7 +90,7 @@ Never stop at theory or unrendered markup. After implementing or editing UI:
    - **Mobile**: `390×844`
    (Optional extras: `320×568` WCAG Reflow check and `prefers-color-scheme: dark` pass.)
 3. Run both quantitative DOM checks and screenshot review:
-   - Zero horizontal overflow (`document.documentElement.scrollWidth <= window.innerWidth`)
+   - Zero horizontal overflow (`document.documentElement.scrollWidth <= document.documentElement.clientWidth` and `<=` requested viewport width — never compare against `window.innerWidth`, which expands under Playwright `is_mobile: true` emulation and masks overflow)
    - Alignment & grid fidelity (edges, baselines, sibling card symmetry)
    - Whitespace rhythm (obeys `DESIGN.md` 4px/8px tokens; no cramped controls or voids)
    - Visual hierarchy & typography (clear scale progression, zero clipping or overlapping text)
@@ -113,12 +116,12 @@ Full 79-row table: [references/skill-catalog.md](references/skill-catalog.md). S
 
 ## Instructions
 
-1. **Run offline preflight and enforce the spec-first gate**: execute `python3 scripts/preflight.py --json` (add `--project /abs/path/to/project` when working inside an app), read existing `DESIGN.md` and token files, or create them first using [references/design-tokens-blueprint.md](references/design-tokens-blueprint.md).
-2. **Choose the primary enterprise system or narrowest MengTo sub-skill**: match product positioning, density, and stack against the 4-System Enterprise Decision Matrix ([references/enterprise-design-systems.md](references/enterprise-design-systems.md)); for bespoke visual effects, classify into one MengTo family ([references/family-routing.md](references/family-routing.md)) and pick the single narrowest sub-skill from [references/skill-catalog.md](references/skill-catalog.md).
-3. **Check installation and fetch missing MengTo sub-skills**: check `${SKILLS_ROOT:-$HOME/.agents/skills}` and use `scripts/fetch-upstream-skills.sh` only when a recipe is missing.
-4. **Sequence multi-layer visual work in strict order**: direction / style pack → layout (grids & containers) → background / 3D → motion & scroll → component states → polish (CSS technique primitives).
-5. **Live-render on localhost and capture all three viewports**: start the local dev/preview server and delegate Desktop (`1440×900`), Tablet (`768×1024`), and Mobile (`390×844`) capture + DOM probing to `playwright`, `browser-harness`, or `agent-browser` (or `stitched-full-page-capture` for lazy/scroll-animated pages).
-6. **Audit, auto-fix, and re-verify until zero defects remain**: inspect screenshots and DOM metrics against [references/visual-verification-loop.md](references/visual-verification-loop.md), patch root causes in tokens/layout rules, and re-verify all affected viewports before reporting completion.
+1. Run `preflight.py --json --project <dir>`; enforce `DESIGN.md` + tokens.
+2. Select HIG, M3, Fluent 2, or Carbon — or one narrowest MengTo recipe.
+3. Fetch missing MengTo recipes via `scripts/fetch-upstream-skills.sh`.
+4. Layer UI: direction → layout → background → motion → states → polish.
+5. Render localhost; capture `1440×900`, `768×1024`, `390×844` viewports.
+6. Audit (`scrollWidth <= clientWidth`), auto-fix, re-verify to 0 defects.
 
 ```bash
 # Check bundle integrity and project DESIGN.md/tokens readiness (strictly offline, read-only)
@@ -130,7 +133,7 @@ scripts/fetch-upstream-skills.sh --list
 scripts/fetch-upstream-skills.sh --skill gsap --skill animation-on-scroll
 ```
 
-## Cross-routing boundaries
+## Cross-routing & route-outs
 
 - **Multi-product token governance, shared primitive APIs, and cross-app consistency** → route to `design-system`
 - **Stitch MCP `.stitch/DESIGN.md` workflows or Impeccable CLI / 62-rule detector** → route to `stitch-skills` (`design-md`) or `impeccable`

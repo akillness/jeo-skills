@@ -2,17 +2,19 @@ N:web-design
 D:Route web design, motion, WebGL, and visual-styling requests into the narrowest matching sub-skill of the 79-skill MengTo/Skills web-design family — Style/Design-System Packs, Full-Site Quality & Direction, Motion & Scro
 G:web-design web design motion webgl gsap threejs css landing-page skill-routing skill-pack mengto-skills
 U[5]:
-  Building or refactoring a web page, marketing site, portfolio, product app, or dashboard shell grounded in App
-  Creating or enforcing DESIGN.md and CSS/JSON Design Tokens (--font-, --color-, --space-, --grid-, --radius-, -
-  Executing a closed-loop localhost live render → desktop/tablet/mobile screenshot → DOM/visual audit → auto-fix
-  Choosing between two or more upstream MengTo/Skills web-design sub-skills (style pack, scroll choreography, We
-  Sequencing multi-layer visual work safely in direction → layout → background → motion → component-state → poli
+  Build or refactor web UIs using HIG, M3, Fluent 2, or Carbon
+  Enforce DESIGN.md and CSS/JSON Design Tokens before edits
+  Run localhost 3-viewport render, audit, and auto-fix loops
+  Pick one narrowest MengTo/Skills visual, motion, or WebGL recipe
+  Sequence multi-layer styling safely without conflicting packs
 S[6]{n,action}:
-  1,Serve the project locally (http://localhost:<port> or http://127.0.0.1:<port> only — never authenticated produ
-  2,Capture all three mandatory viewports via playwright; browser-harness; or agent-browser
-  3,Desktop: 1440×900
-  4,Tablet: 768×1024
-  5,Mobile: 390×844
-  6,Run both quantitative DOM checks and screenshot review
-R[1]:
-  Follow repository conventions and verify changes
+  1,Run preflight.py --json --project <dir>; enforce DESIGN.md + tokens
+  2,Select HIG; M3; Fluent 2; or Carbon — or one narrowest MengTo recipe
+  3,Fetch missing MengTo recipes via scripts/fetch-upstream-skills.sh
+  4,Layer UI: direction → layout → background → motion → states → polish
+  5,Render localhost; capture 1440×900; 768×1024; 390×844 viewports
+  6,Audit (scrollWidth <= clientWidth); auto-fix; re-verify to 0 defects
+R[3]:
+  Multi-product token governance, shared primitive APIs, and cross-app consistency → route to design-system
+  Stitch MCP .stitch/DESIGN.md workflows or Impeccable CLI / 62-rule detector → route to stitch-skills (design-m
+  Bespoke anti-template art direction or local BM25 MASTER.md database lookup → route to frontend-design or ui-u
