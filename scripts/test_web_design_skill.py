@@ -196,6 +196,8 @@ class WebDesignSkillTest(unittest.TestCase):
             self.assertNotIn("scrollWidth <= innerWidth", content, label)
             self.assertIn("is_mobile", content, label)
         self.assertIn("const overflowX = Math.max(scrollWidth - clientWidth, scrollWidth - targetWidth, 0);", visual_doc)
+        self.assertIn("})();", visual_doc)
+        self.assertNotIn("})(390);", visual_doc)
 
     def test_reference_docs_official_urls_and_contrast_tokens(self) -> None:
         enterprise = (SKILL_DIR / "references/enterprise-design-systems.md").read_text(encoding="utf-8")
@@ -407,6 +409,33 @@ class WebDesignSkillTest(unittest.TestCase):
                     vp = next(c for c in data["checks"] if c["name"] == "project:responsive_viewport")
                     self.assertEqual(vp["status"], "present")
                     self.assertEqual(vp["viewport_mode"], "nextjs-app-router-default")
+                finally:
+                    shutil.rmtree(proj, ignore_errors=True)
+
+    def test_preflight_n2_tailwind_v4_spacing_tokens(self) -> None:
+        preflight = SKILL_DIR / "scripts/preflight.py"
+        tmp_base = "/private/tmp" if Path("/private/tmp").is_dir() else tempfile.gettempdir()
+        cases = (
+            ("app/globals.css", "@theme { --font-sans: system-ui, sans-serif; --color-bg: #fff; --spacing-4: 1rem; }\n"),
+            ("src/index.css", "@theme { --font-sans: system-ui, sans-serif; --color-bg: #fff; --spacing: 0.25rem; }\n"),
+        )
+        for css_rel, css_text in cases:
+            with self.subTest(css=css_rel):
+                proj = Path(tempfile.mkdtemp(prefix="wd-n2-", dir=tmp_base)).resolve()
+                try:
+                    (proj / "DESIGN.md").write_text(VALID_DESIGN_MD, encoding="utf-8")
+                    css_path = proj / css_rel
+                    css_path.parent.mkdir(parents=True, exist_ok=True)
+                    css_path.write_text(css_text, encoding="utf-8")
+                    res = _run_preflight(preflight, "--json", "--project", str(proj))
+                    self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+                    self.assertEqual(res.stderr, "")
+                    data = json.loads(res.stdout)
+                    self.assertEqual(data["status"], "ok")
+                    self.assertTrue(data["project_ready"])
+                    tok = next(c for c in data["checks"] if c["name"] == "project:design_tokens")
+                    self.assertEqual(tok["status"], "present")
+                    self.assertIn("space", tok["categories_found"])
                 finally:
                     shutil.rmtree(proj, ignore_errors=True)
 

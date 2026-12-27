@@ -102,7 +102,10 @@ NEXTJS_APP_ROUTER_LAYOUTS = frozenset({
 REQUIRED_DESIGN_MD_SECTIONS = ("design_system", "typography", "color", "spacing", "breakpoints")
 REQUIRED_TOKEN_CATEGORIES = ("font", "color", "space")
 
-CSS_TOKEN_RE = re.compile(r"--(font|color|space|grid|radius|shadow|size)-[a-z0-9_-]+\s*:", re.I)
+CSS_TOKEN_RE = re.compile(
+    r"--(?:(spacing)\s*:|(font|color|space|spacing|grid|radius|shadow|size)-[a-z0-9_-]+\s*:)",
+    re.I,
+)
 JSON_TOKEN_KEYS = {
     "font": "font",
     "fonts": "font",
@@ -431,7 +434,10 @@ def check_project(project_dir: str) -> tuple[list[dict], bool, str, list[str]]:
                     token_invalid_files.append(rel)
                     continue
                 style_texts.append(text)
-                css_cats = {m.group(1).lower() for m in CSS_TOKEN_RE.finditer(text)}
+                css_cats = {
+                    "space" if (m.group(1) or m.group(2)).lower() == "spacing" else (m.group(1) or m.group(2)).lower()
+                    for m in CSS_TOKEN_RE.finditer(text)
+                }
                 if "@theme" in text:
                     css_cats.add("theme")
                 if css_cats:

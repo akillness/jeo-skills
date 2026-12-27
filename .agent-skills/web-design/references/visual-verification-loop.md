@@ -57,7 +57,7 @@ Evaluate both **quantitative DOM checks** and **visual screenshot inspection** a
 - **Empty/error/loading states**: cards and tables remain aligned when populated with long strings, short strings, or zero rows.
 
 ### Minimal DOM Probe Snippet (run via browser automation tool)
-Pass the requested viewport width explicitly (e.g., `1440`, `768`, or `390`) so mobile emulation (`is_mobile: true`) cannot mask horizontal overflow by inflating `window.innerWidth`:
+Run with no argument by default so the `document.documentElement.clientWidth` check works unchanged at `1440`, `768`, and `390` (even under Playwright `is_mobile: true` emulation, which inflates `window.innerWidth`), or optionally pass the requested viewport width explicitly as `expectedWidth` (e.g., `1440`, `768`, or `390`):
 
 ```js
 ((expectedWidth) => {
@@ -75,7 +75,7 @@ Pass the requested viewport width explicitly (e.g., `1440`, `768`, or `390`) so 
     })
     .map((el) => ({ tag: el.tagName, text: (el.innerText || "").trim().slice(0, 24), w: Math.round(el.getBoundingClientRect().width), h: Math.round(el.getBoundingClientRect().height) }));
   return { clientWidth, expectedWidth: targetWidth, scrollWidth, overflowX, brokenImages, smallTargetCount: smallTargets.length, sampleSmallTargets: smallTargets.slice(0, 8) };
-})(390);
+})();
 ```
 
 ---
