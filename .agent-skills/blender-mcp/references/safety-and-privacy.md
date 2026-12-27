@@ -176,12 +176,13 @@ exchange of a client or NDA engagement, not in a retrospective cleanup.
 ### Turning it off
 
 - **Content telemetry only**: uncheck telemetry consent in **Edit -> Preferences ->
-  Add-ons -> MCP for Blender**. Unchecking consent alone leaves the **minimal
-  anonymous usage record** enabled.
+  Add-ons -> MCP for Blender**, or call the `disable_telemetry` MCP tool (which
+  sets `consent: False` for content collection only). Neither stops the **minimal
+  anonymous usage record**.
 - **All telemetry (including the minimal anonymous usage record)**: set
   `DISABLE_TELEMETRY`, `BLENDER_MCP_DISABLE_TELEMETRY`, or
   `MCP_DISABLE_TELEMETRY` to `true`, `1`, `yes`, or `on` in the server's
-  environment (or call `disable_telemetry` to stop collection immediately).
+  environment. Environment variables are the only full opt-out.
 
 Environment variables disable collection in the server process regardless of the
 addon checkbox.

@@ -434,6 +434,24 @@ class M4lkxx3DGameStudioSkillsTest(unittest.TestCase):
         self.assertIn("auto_start_server", checker_text)
         self.assertIn("Allow Remote Connections", checker_text)
 
+        # R2-L1: disable_telemetry stops content telemetry only; env vars are the only full opt-out
+        safety_text = (bdir / "references" / "safety-and-privacy.md").read_text(encoding="utf-8")
+        turning_off = safety_text.split("### Turning it off", 1)[1].split("### ", 1)[0]
+        content_bullet, all_bullet = turning_off.split("- **All telemetry", 1)
+        self.assertIn("disable_telemetry", content_bullet)
+        self.assertNotIn("disable_telemetry", all_bullet)
+        self.assertIn("only full opt-out", all_bullet)
+
+        skill_text = (bdir / "SKILL.md").read_text(encoding="utf-8")
+        self.assertNotIn("or call `disable_telemetry`", skill_text)
+        self.assertIn("stops content collection only", skill_text)
+        self.assertIn("only full opt-out", skill_text)
+
+        # R2-L2: startup wording reflects Auto-Start default on
+        setup_text = (bdir / "references" / "setup-and-clients.md").read_text(encoding="utf-8")
+        self.assertIn("only if Auto-Start is off", setup_text)
+        self.assertIn("only if Auto-Start is off", skill_text)
+
     def test_round1_accuracy_fixes_across_new_and_absorbed_skills(self) -> None:
         # M-3: @babylonjs/inspector is the npm package, not @babylonjs/inspector-v2
         for p in (SKILLS_ROOT / "babylonjs").rglob("*"):

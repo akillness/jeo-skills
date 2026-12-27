@@ -53,7 +53,7 @@ Then, in Blender:
 1. **Edit → Preferences → Add-ons**
 2. enable **Interface: MCP for Blender** (search for "MCP for Blender")
 3. press `N` in the 3D viewport and open the **MCP for Blender** tab
-4. click **Start MCP Server**
+4. confirm the server is running (Auto-Start defaults on in v2.7.0; click **Start MCP Server** only if Auto-Start is off)
 
 If the addon does not appear, use **Install…** and select the copied
 `blender_mcp.py` or a downloaded `addon.py`, or restart Blender.
@@ -61,7 +61,7 @@ If the addon does not appear, use **Install…** and select the copied
 ### Upgrading
 
 Run `install-addon` again, then disable and re-enable the addon or restart
-Blender, and click **Start MCP Server** again. If the server package itself
+Blender, and confirm the server is running (click **Start MCP Server** only if Auto-Start is off). If the server package itself
 needs refreshing, remove the MCP entry from the client and add it back.
 
 The server never modifies addon files on its own. At startup it only checks
@@ -229,10 +229,10 @@ exist for headless and CI setups. Never print a value.
 
 | Symptom | Likely cause and fix |
 |---|---|
-| Connection errors | The addon server is not started in Blender, or the client entry is wrong. Do not run the `uvx` command manually in a terminal as a fix. |
+| Connection errors | The addon server is not running in Blender (confirm it is running; start it from the sidebar only if Auto-Start is off), or the client entry is wrong. Do not run the `uvx` command manually in a terminal as a fix. |
 | Spawn error naming `uvx` | GUI client PATH; use the absolute `uvx` path or the Windows `cmd /c` wrapper. |
 | Timeouts | Simplify the request or split it into smaller steps. |
 | Addon missing after install | Use **Install…** with the copied file, or restart Blender. |
-| Version mismatch warnings | Run `install-addon`, then re-enable the addon and start the server again. |
+| Version mismatch warnings | Run `install-addon`, then re-enable the addon and confirm the server is running (start it only if Auto-Start is off). |
 | Poly Pizza download blocked by a Cloudflare challenge | The CDN blocks datacenter, VPN, and cloud IPs. The API key is not the problem. Retry from a normal connection or import the `.glb` by hand. |
 | Still failing | Restart both the client and the Blender server. |

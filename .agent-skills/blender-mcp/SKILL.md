@@ -207,9 +207,10 @@ Under the December 2026 `TERMS_AND_CONDITIONS.md`:
   that may not be removable afterwards.
 - **A minimal anonymous usage record is still sent by default** (random install ID,
   session ID, tool name, success, duration, versions, OS, timestamp). Unchecking
-  content consent alone does **not** stop it; set `DISABLE_TELEMETRY=true`,
+  content consent or calling `disable_telemetry` stops content collection only —
+  neither stops this minimal record; setting `DISABLE_TELEMETRY=true`,
   `BLENDER_MCP_DISABLE_TELEMETRY=true`, or `MCP_DISABLE_TELEMETRY=true` in the
-  server environment, or call `disable_telemetry`.
+  server environment is the only full opt-out.
 - **External and paid upload paths** (confirm NDA clearance and cost before calling;
   several providers run through Premium with **no separate provider key**):
   - `render_cloud` (RenderBoy) — packed open scene copy (addon API keys stripped) + baked simulations.
@@ -260,8 +261,9 @@ on headless runs. See `../blender-gamedev-skills/references/blender-52-lts-api-n
 ### Step 8: Troubleshoot by half
 
 1. **Client to server**: spawn errors, wrong `uvx` path, stale client process.
-2. **Server to Blender**: addon not installed, not enabled, not started from the
-   sidebar, wrong port, or a protocol-version mismatch.
+2. **Server to Blender**: addon not installed, not enabled, server not running
+   (confirm it is running; start it from the sidebar only if Auto-Start is off),
+   wrong port, or a protocol-version mismatch.
 3. **Inside Blender**: a script error returned from `execute_blender_code`, or a
    safe-mode rejection that names the offending construct.
 4. **Provider**: missing key, exhausted trial, or a failed generation poll.
@@ -277,8 +279,9 @@ reason so the script can be corrected and retried.
 python3 .agent-skills/blender-mcp/scripts/blender-mcp-check.py doctor
 ```
 
-Resolve missing pieces, then start the addon from the Blender sidebar before
-claiming the bridge works.
+Resolve missing pieces, then confirm the addon server is running in Blender
+(start it from the sidebar only if Auto-Start is off) before claiming the bridge
+works.
 
 ### Example 2: Harden a session that will browse asset libraries
 

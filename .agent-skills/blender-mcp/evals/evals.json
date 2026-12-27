@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "Claude로 Blender 조종하고 싶어. blender-mcp 세팅 알려줘.",
-      "expected_output": "The skill preflights the host, then sets up both halves and says the addon must be started in Blender.",
+      "expected_output": "The skill preflights the host, sets up both halves, and says to confirm the addon server is running in Blender (starting it only if Auto-Start is off) and to disable Auto-Start when idle.",
       "assertions": [
         "The response runs or references `scripts/blender-mcp-check.py doctor` before installing anything",
         "The response covers both halves: `uvx mcp-for-blender==2.7.0` for the server (noting legacy `blender-mcp` alias and GPL-3.0-or-later license) and `uvx mcp-for-blender==2.7.0 install-addon` plus enabling the addon",
@@ -39,7 +39,7 @@
         "The response says content/screenshot/trajectory/manual-edit telemetry is opt-in (disabled by default) under Dec 2026 TERMS_AND_CONDITIONS.md, while a minimal anonymous usage record is sent unless DISABLE_TELEMETRY=true is set",
         "The response covers all external/paid upload paths: render_cloud (RenderBoy), generate_image/generate_video (fal.ai or Premium), generate_gaussian_world (World Labs), and generate_3d/rig_model (Tripo, Meshy, Hyper3D Rodin, Hunyuan3D, or Premium with no separate provider key)",
         "The response says opted-in data may be stored indefinitely, used for AI training, and shared in anonymized datasets that may not be removable afterwards",
-        "The response gives opt-out env vars (`DISABLE_TELEMETRY`, `BLENDER_MCP_DISABLE_TELEMETRY`, `MCP_DISABLE_TELEMETRY`) or `disable_telemetry`, and mentions `rust-blender-mcp` (Apache-2.0) when non-GPL licensing is needed"
+        "The response gives full opt-out env vars (`DISABLE_TELEMETRY`, `BLENDER_MCP_DISABLE_TELEMETRY`, `MCP_DISABLE_TELEMETRY`) as the only way to stop the minimal anonymous record (noting `disable_telemetry` only stops content telemetry), and mentions `rust-blender-mcp` (Apache-2.0) when non-GPL licensing is needed"
       ]
     },
     {
