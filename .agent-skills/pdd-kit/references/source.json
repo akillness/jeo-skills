@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "skill": "pdd-kit",
+  "repository": "githubnext/pdd-kit",
+  "release": "0.0.20",
+  "commit": "74543c6415e80b6c2c367ef8100eaeee650cc80d",
+  "license": "MIT",
+  "retrieved_at": "2026-12-28",
+  "homepage": "https://github.com/githubnext/pdd-kit",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "49023b6f422e3d54f5a854e68ff98abae9069b5880445ebbee4fae0cfe25ff7f",
+      "size": 12290,
+      "url": "https://github.com/githubnext/pdd-kit/blob/74543c6415e80b6c2c367ef8100eaeee650cc80d/README.md"
+    },
+    {
+      "path": "LICENSE.md",
+      "sha256": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",
+      "size": 1059,
+      "url": "https://github.com/githubnext/pdd-kit/blob/74543c6415e80b6c2c367ef8100eaeee650cc80d/LICENSE.md"
+    },
+    {
+      "path": "SECURITY.md",
+      "sha256": "b2ad47e0633327a550d9c1c7035ff21a55bd165247318e28c102642b6b3196d3",
+      "size": 1730,
+      "url": "https://github.com/githubnext/pdd-kit/blob/74543c6415e80b6c2c367ef8100eaeee650cc80d/SECURITY.md"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "096e4d935108312aa34f057468fd40a06a5ccfbfdaca39b7705d7d39ef7ddb3a",
+      "size": 13021,
+      "url": "https://github.com/githubnext/pdd-kit/blob/74543c6415e80b6c2c367ef8100eaeee650cc80d/THIRD_PARTY_NOTICES.md"
+    },
+    {
+      "path": "package.json",
+      "sha256": "2599c729f26615b76bad8b3a6391c07864b22eb7a3cfbd101d579f9a7d016807",
+      "size": 1754,
+      "url": "https://github.com/githubnext/pdd-kit/blob/74543c6415e80b6c2c367ef8100eaeee650cc80d/package.json"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "11550f19abbbc3d0515d106953784e42f3f651607a59cc5400bbd7528a2f124c",
+      "size": 29111,
+      "url": "https://github.com/githubnext/pdd-kit/blob/74543c6415e80b6c2c367ef8100eaeee650cc80d/CHANGELOG.md"
+    },
+    {
+      "path": "docs/getting-started/how-it-works.md",
+      "sha256": "cf0e88c2ed2d549d2dfd67291c1c82c9a99072f180446e209069f0b6ecb310d9",
+      "size": 3660,
+      "url": "https://github.com/githubnext/pdd-kit/blob/74543c6415e80b6c2c367ef8100eaeee650cc80d/docs/getting-started/how-it-works.md"
+    },
+    {
+      "path": "docs/getting-started/installation.md",
+      "sha256": "9344d314b932f0aabbfbaf85bd3f83d74207ebc26e917353313d3c02dc086f02",
+      "size": 26280,
+      "url": "https://github.com/githubnext/pdd-kit/blob/74543c6415e80b6c2c367ef8100eaeee650cc80d/docs/getting-started/installation.md"
+    },
+    {
+      "path": "docs/agent-guides/architecture.md",
+      "sha256": "741b10e1e5e027d7a1012bbb16cf0cc4e999660d9ab537e0423e031e9547fc15",
+      "size": 4145,
+      "url": "https://github.com/githubnext/pdd-kit/blob/74543c6415e80b6c2c367ef8100eaeee650cc80d/docs/agent-guides/architecture.md"
+    },
+    {
+      "path": "packages/core/docs/proof-backends.md",
+      "sha256": "ffaeb1a4d7c672157cc61abd58083798c4054dd8100eba486c9d78007870414b",
+      "size": 28745,
+      "url": "https://github.com/githubnext/pdd-kit/blob/74543c6415e80b6c2c367ef8100eaeee650cc80d/packages/core/docs/proof-backends.md"
+    },
+    {
+      "path": "packages/core/docs/spec-quality.md",
+      "sha256": "33f414155b09875279cc7177f535027106b706e8805045117ef8801f3cca9a16",
+      "size": 18105,
+      "url": "https://github.com/githubnext/pdd-kit/blob/74543c6415e80b6c2c367ef8100eaeee650cc80d/packages/core/docs/spec-quality.md"
+    },
+    {
+      "path": "apps/skills/core/pdd-kit-manual/SKILL.md",
+      "sha256": "152a81103cfe39783dbf606a4550138aeebd2788e08d24681f2aab2af1ab3c70",
+      "size": 12744,
+      "url": "https://github.com/githubnext/pdd-kit/blob/74543c6415e80b6c2c367ef8100eaeee650cc80d/apps/skills/core/pdd-kit-manual/SKILL.md"
+    }
+  ],
+  "tools": [
+    {"name": "pdd-kit"},
+    {"name": "node"},
+    {"name": "npm"},
+    {"name": "git"},
+    {"name": "curl"},
+    {"name": "gh"},
+    {"name": "lake"},
+    {"name": "cargo"},
+    {"name": "go"},
+    {"name": "dotnet"},
+    {"name": "java"}
+  ]
+}

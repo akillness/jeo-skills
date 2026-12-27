@@ -541,3 +541,11 @@ The 5 new operator skills form the `m4lkxx-3d-game-studio` bundle and introduce 
 | IBM Carbon Design System (reference only) | [carbondesignsystem.com/building-blocks/foundations/spacing/overview](https://carbondesignsystem.com/building-blocks/foundations/spacing/overview) | IBM documentation & trademarks; clean-room engineering synthesis only |
 
 Zero verbatim prose from third-party documentation or social posts, and zero proprietary assets, icons, or fonts are vendored under `.agent-skills/web-design/`.
+
+## Proof-Driven Development Kit operator
+
+| Component | Source | License / Terms |
+|-----------|--------|-----------------|
+| `pdd-kit` (clean-room operator guide; zero upstream files vendored) | [githubnext/pdd-kit `0.0.20` @ 74543c64](https://github.com/githubnext/pdd-kit/tree/74543c6415e80b6c2c367ef8100eaeee650cc80d) · [LICENSE.md](https://github.com/githubnext/pdd-kit/blob/74543c6415e80b6c2c367ef8100eaeee650cc80d/LICENSE.md) · [THIRD_PARTY_NOTICES.md](https://github.com/githubnext/pdd-kit/blob/74543c6415e80b6c2c367ef8100eaeee650cc80d/THIRD_PARTY_NOTICES.md) | MIT (core; adapted upstream skills and separately downloaded proof toolchains retain their own Apache-2.0, MIT, MPL-2.0, GPL-2.0+Classpath, and LGPL terms per `THIRD_PARTY_NOTICES.md`) |
+
+Zero upstream code, prompts, templates, documentation, or binaries are vendored under `.agent-skills/pdd-kit/`. Twelve live-verified upstream SHA-256 digests are recorded in `.agent-skills/pdd-kit/references/source.json`.

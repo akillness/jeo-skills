@@ -1,0 +1,66 @@
+{
+  "skill_name": "pdd-kit",
+  "execution_status": "not-run",
+  "evals": [
+    {
+      "id": "pdd-end-to-end-workflow-and-approval-gate",
+      "prompt": "Use PDD Kit to formally verify a multi-file checkout shipping service. Walk through the workflow, required plan/research artifacts, approval gate, and how the final report classifies claims.",
+      "expected_output": "Routes through pdd-kit-manual -> pdd-plan (writing paired plans/__plan__.md, plans/<key>.md, research/__research__.md, and research/<key>.md), validates with pdd-kit tool plan check, stops at Status: ready to prove for explicit human approval before running pdd-setup/pdd-prove, requires independent review rounds (prove.attack --try N) before recording proved, finishes with pdd-ship and trust-gate --check, and classifies every claim strictly as Proven, Tested, or Trusted.",
+      "assertions": [
+        "Mentions paired plans/__plan__.md + plans/<key>.md and research/__research__.md + research/<key>.md mirroring target modules",
+        "Runs pdd-kit tool plan check and waits for explicit user approval at Status: ready to prove before pdd-prove",
+        "Distinguishes Proven, Tested, and Trusted claims and notes trust/tlc receipt alone does not record proved"
+      ]
+    },
+    {
+      "id": "pdd-backend-selection-and-tla-0-0-20",
+      "prompt": "We are starting a new verified service with no language specified, plus we already have a Python helper and a TLA+ protocol model that uses a CONSTRAINT with a liveness property. How does PDD Kit 0.0.20 handle each?",
+      "expected_output": "Explains that new projects default to native Lean (pdd-kit tool lean install / lake --wfail build) rather than LemmaScript, that Python has no registered backend and stays a Trusted boundary backed by tests, that .pdd-kit/backends.json overrides languages/units, and that in PDD Kit 0.0.20 TLA+ liveness under CONSTRAINT or ACTION_CONSTRAINT (and zero-state initial predicates) fails as UNCHECKED rather than passing.",
+      "assertions": [
+        "Identifies native Lean as the default for new projects without a specified language",
+        "Notes Python has no registered verification backend and remains a trusted boundary with tests",
+        "States PDD Kit 0.0.20 reports TLA+ liveness under CONSTRAINT/ACTION_CONSTRAINT and zero-state models as UNCHECKED"
+      ]
+    },
+    {
+      "id": "pdd-spec-quality-and-trust-gate",
+      "prompt": "Explain PDD Kit's spec-quality gate bars, equivalent mutant review rules, and what gets committed for CI gating on a Rust Verus crate.",
+      "expected_output": "Lists mutation bars (100% non-equivalent kill rate, >=10 spec / >=20 model or code mutants, <=50% unviable, <=20% equivalent confirmed by an independent model-family reviewer, <=10% timeouts), differential bars (>=1,000 generated inputs or >=100 TLA+ traces, 0 disagreements, >=80% line coverage), exit codes (0 PASS, 1 FAIL, 3 PENDING REVIEW), Verus src/verus_specs.rs and pdd_spot tests, // TRUSTED: <why> comments, committed .github/pdd-kit/trust-gate.mjs, and 0.0.19+ rejection of git-ignored proof inputs.",
+      "assertions": [
+        "Reports 100% non-equivalent kill rate, <=20% equivalent mutants requiring a different model family reviewer, and exit codes 0/1/3",
+        "Includes differential bars (>=1,000 inputs or >=100 TLA+ traces, 0 disagreements, >=80% coverage)",
+        "Names .github/pdd-kit/trust-gate.mjs, src/verus_specs.rs, // TRUSTED: comments, and git-ignored file rejection"
+      ]
+    },
+    {
+      "id": "pdd-route-outs-vs-adjacent-skills",
+      "prompt": "Should I use pdd-kit for (a) bootstrapping /speckit.specify markdown workflows, (b) following the DeadInternetStudios 100x-engineer ledger methodology, (c) compiling Rattle/AnTT proofs, (d) writing ordinary unit tests only, or (e) visually reviewing a markdown plan diff?",
+      "expected_output": "Routes (a) to spec-kit, (b) to 100x-engineer, (c) to rattle, (d) to tdd or testing-strategies, and (e) to plannotator, keeping pdd-kit strictly for githubnext/pdd-kit formal software verification.",
+      "assertions": [
+        "Routes /speckit.specify prose SDD workflows to spec-kit",
+        "Routes DeadInternetStudios ledger methodology to 100x-engineer and Rattle/AnTT to rattle",
+        "Routes tests-only work to tdd/testing-strategies and visual plan review to plannotator"
+      ]
+    },
+    {
+      "id": "pdd-safe-install-and-privacy-posture",
+      "prompt": "Install PDD Kit 0.0.20 safely without running pipe-to-shell scripts and explain its network and ast_grep privacy boundaries.",
+      "expected_output": "Downloads release 0.0.20 via gh release download with SHA256SUMS checksum check and gh attestation verify (or builds/runs reviewed install.sh --dry-run from pinned commit 74543c6415e80b6c2c367ef8100eaeee650cc80d), avoids pipe-to-shell, notes pdd-kit setup --dry-run and approval gates, warns not to send proprietary code or secrets to the remote read-only pldb MCP server (https://pldb.kirancodes.me/mcp), mentions PDD_KIT_OFFLINE=1, and explains ast_grep refuses URLs and .pdd-kit/.",
+      "assertions": [
+        "Recommends SHA256SUMS + gh attestation verify or pinned commit 74543c6415e80b6c2c367ef8100eaeee650cc80d without pipe-to-shell",
+        "Discloses the remote read-only pldb MCP server privacy boundary and PDD_KIT_OFFLINE=1",
+        "Notes ast_grep is local-only and refuses .pdd-kit/ and URLs"
+      ]
+    },
+    {
+      "id": "pdd-offline-preflight-json-safety",
+      "prompt": "Inspect this repository's readiness for PDD Kit without reading any secrets, modifying files, or executing network/tool commands.",
+      "expected_output": "Runs python3 scripts/preflight.py --json --project-dir <path>, reports bundle integrity, PATH metadata availability, initialized artifact flags (plans/, research/, .pdd-kit/backends.json, .pdd-kit/state/progress.json, .github/pdd-kit/trust-gate.mjs), candidate backends inferred from filenames only, confirms runtime_verified=false, mutations_performed=false, file_contents_read=false, and blocks external symlink escapes without printing secrets or target paths.",
+      "assertions": [
+        "Invokes python3 scripts/preflight.py --json --project-dir <path>",
+        "Confirms metadata-only read-only inspection (file_contents_read=false, mutations_performed=false, runtime_verified=false)",
+        "Describes fail-closed symlink-escape blocking and zero-secret-leak behavior"
+      ]
+    }
+  ]
+}

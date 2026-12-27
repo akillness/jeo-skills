@@ -1,7 +1,7 @@
 {
   "version": "2.1.0",
   "generated": "2026-10-21",
-  "skill_count": 635,
+  "skill_count": 636,
   "taxonomy": {
     "web": {
       "subcategories": [
@@ -640,7 +640,8 @@
       "keploy",
       "likec4",
       "rattle",
-      "spannercg"
+      "spannercg",
+      "pdd-kit"
     ],
     "research": [
       "academic-research",
@@ -1382,7 +1383,8 @@
         "rust-anything",
         "fast-anything",
         "100x-engineer",
-        "rattle"
+        "rattle",
+        "pdd-kit"
       ],
       "testing": [
         "scaffold-exercises",
@@ -2765,9 +2767,10 @@
       "mode": "adjacent",
       "members": [
         "100x-engineer",
-        "rattle"
+        "rattle",
+        "pdd-kit"
       ],
-      "note": "Distinct formal-verification scopes: 100x-engineer provides general formally verified coding-agent methodology across Lean/TLA+/SMT tools, while rattle operates Anthropic's research-preview Rattle dependently-typed language, AnTT cubical proof assistant, and formal x86-64/Linux model."
+      "note": "Distinct formal-verification scopes: 100x-engineer provides general formally verified coding-agent methodology across Lean/TLA+/SMT tools; rattle operates Anthropic's research-preview Rattle dependently-typed language, AnTT cubical proof assistant, and formal x86-64/Linux model; and pdd-kit operates githubnext/pdd-kit (0.0.20, MIT) for in-place formal verification across Lean, Rust/Verus, TypeScript/LemmaScript, C/Pulse, C#/Pulse, Go/Gobra, and TLA+ protocol models with spec-quality and trust-gate CI enforcement."
     },
     "programmatic-animation-engines": {
       "mode": "adjacent",
@@ -20781,6 +20784,26 @@
         "procedural-audio",
         "game-music",
         "transport"
+      ]
+    },
+    {
+      "name": "pdd-kit",
+      "category": "engineering",
+      "subcategory": "code-quality",
+      "description": "Operate githubnext/pdd-kit (0.0.20, MIT, research prototype) for Proof-Driven Development: formally verifying code in place across Lean (default), Rust/Verus, TypeScript/LemmaScript, C/Pulse, C#/Pulse, Go/Gobra, and TLA+ models via TLC/Apalache. Covers pdd-plan, approval gate (Status: ready to prove), pdd-setup, pdd-prove (mutate, differential, spec-quality, trust, cross-model-family review), pdd-ship (trust-gate, CI), pdd-kit CLI, and ast_grep. Do not use for prose SDD without proofs (spec-kit), methodology-only ledgers (100x-engineer), Rattle/AnTT (rattle), math proofs (pequalnp-proofs), unit tests (tdd), or general orchestration (superpowers, ooo, aidlc-workflows, plannotator). Triggers on: pdd-kit, githubnext/pdd-kit, proof-driven development, pdd-plan, pdd-prove, pdd-ship, pdd-setup, verus trust-gate, lemmascript lsc, gobra, pulse-c, pulse-csharp.",
+      "interface": "cli",
+      "path": "pdd-kit/SKILL.md",
+      "tags": [
+        "pdd-kit",
+        "proof-driven-development",
+        "formal-verification",
+        "verus",
+        "lemmascript",
+        "lean4",
+        "gobra",
+        "pulse",
+        "tla-plus",
+        "ast-grep"
       ]
     }
   ],

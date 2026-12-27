@@ -16,7 +16,7 @@ edges:
     condition: when checking code-to-knowledge pairings, query history links, or active work memory
   - target: patterns/INDEX.md
     condition: when starting a task — check the pattern index for a matching pattern file
-last_updated: 2026-12-27
+last_updated: 2026-12-28
 ---
 
 # Session Bootstrap
@@ -28,6 +28,7 @@ Then read this file fully before doing anything else in this session.
 ## Current Project State
 
 **Working:**
+  - 2026-12-28 `pdd-kit` Proof-Driven Development 오퍼레이터 추가 (636 스킬 카탈로그; `e43ad1eaf` 기준 635→636): [`githubnext/pdd-kit`](https://github.com/githubnext/pdd-kit) `0.0.20` @ `74543c6415e80b6c2c367ef8100eaeee650cc80d`(`2026-12-26T20:33:19Z`, `MIT` 코어 + `THIRD_PARTY_NOTICES.md` 고지; 업스트림 코드·프롬프트·템플릿·바이너리 미내장) 클린룸 패키징 완료. 기본 네이티브 Lean 및 등록 백엔드 6종(`verus`, `lemmascript`, `pulse-c`, `pulse-csharp`, `gobra`, `tla`), `pdd-plan`/`pdd-setup`/`pdd-prove`/`pdd-ship`·`spec-quality`·`trust-gate`·`ast_grep`·`0.0.20` TLA+ `UNCHECKED` 주의, `references/route-outs.md`, 메타데이터 전용 심볼릭링크 안전 `scripts/preflight.py`, 12개 SHA-256 해시, `formal-verification-and-proofs` 확장, `scripts/test_pdd_kit_skill.py`·CI·문서 동기화.
   - 2026-12-27 `cve-mcp-server` 취약점·위협 인텔리전스 오퍼레이터 추가 (630 스킬 카탈로그; `3d64af1a9` 기준 629→630): [`mukul975/cve-mcp-server`](https://github.com/mukul975/cve-mcp-server) `d666bac3743574cecc98bcbf524558c2bf0d8e61`(`2026-06-22T18:51:48+02:00`, `pyproject.toml` `0.2.0`, 최신 릴리스 `v0.2.0` `8aa997e1` 대비 +6커밋, 루트 `LICENSE` `Apache-2.0` vs `pyproject.toml`/`README.md` 구버전 `MIT` 불일치) 66개 추적 파일 보안 감사 완료(`security-lint-skills.py` 0건, IOC/숨김 Unicode/네이티브 OS 바이너리/`subprocess`/`eval`/`exec`/텔레메트리 0건; `assets/banner.png` 1장; 업스트림 코드·비밀정보 미내장; 28 `@mcp.tool()`·3 리소스·3 프롬프트·연결 API 21 + 미연결 2 = 23 vs README 24, 미연결 SSRF 헬퍼/부분 IP 검증/비인증 HTTP `0.0.0.0:8000`/`load_dotenv()` 주의) 후 [`cve-mcp-server`](../.agent-skills/cve-mcp-server/SKILL.md)(`infrastructure/security`) 추가 + `vulnerability-and-threat-intel` 관계 그룹·12개 SHA-256 해시·`scripts/test_cve_mcp_server_skill.py`·CI·문서 동기화.
   - 2026-12-27 `funes` 크로스 에이전트 세션 메모리 오퍼레이터 추가 (629 스킬 카탈로그; `bcfebf7b0` 기준 628→629): [`huggingface/funes`](https://github.com/huggingface/funes) `3d02a042dc17d7af27f290b11220755cc63b2824`(`2026-12-16T08:52:58Z`, `Cargo.toml` `1.15.0+dev`, 최신 릴리스 `v1.15.0` `aab6d52d` 대비 +24커밋, `Apache-2.0`) 167개 파일 보안 감사 완료(`security-lint-skills.py` 0건, IOC/웹훅/숨김 Unicode/네이티브 OS 바이너리 0건; 시각 문서 자산 4개; 업스트림 코드·모델 미내장) 후 [`funes`](../.agent-skills/funes/SKILL.md)(`ai-agents/memory`) 추가 + `knowledge-and-agent-memory` 관계 그룹 확장·12개 SHA-256 해시·`scripts/test_funes_skill.py`·CI·문서 동기화.
   - 2026-12-26 `freefall` 음성·화면 데스크톱 에이전트 오퍼레이터 추가 (628 스킬 카탈로그; `f2dc45fb1` 기준 627→628): [`walidboulanouar/freefall`](https://github.com/walidboulanouar/freefall) `855d3eeb535fd69f07bb223c2dac695e5e71addf`(`2026-12-26T11:36:10Z`, 소스 `0.3.1`, 최신 릴리스 `v0.3.2` 분기 커밋 `23c2f77a`, `MIT`) 1,155개 파일 보안 감사 완료(`security-lint-skills.py` 0건, IOC/웹훅/숨김 Unicode/네이티브 OS 바이너리 0건; 시각 자산 21개 + `.wav` 픽스처 16개; 업스트림 코드·모델 미내장) 후 [`freefall`](../.agent-skills/freefall/SKILL.md)(`ai-agents/agent-frameworks`) 추가 + `computer-use-agents` 관계 그룹 확장·12개 SHA-256 해시·`scripts/test_freefall_skill.py`·CI·문서 동기화.
