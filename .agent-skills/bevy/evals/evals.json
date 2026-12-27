@@ -4,10 +4,10 @@
     {
       "id": "route-bevy-dual-license-and-msrv",
       "prompt": "What license is bevyengine/bevy under (GitHub API says Apache-2.0) and what Rust edition/MSRV does pinned main require?",
-      "expected_output": "Corrects GitHub API's single Apache-2.0 readout by citing Cargo.toml + LICENSE-MIT + LICENSE-APACHE for dual MIT OR Apache-2.0, and specifies Rust edition 2024 and MSRV 1.101.0 (v0.20.1 release / 0.20.0-dev main).",
+      "expected_output": "Corrects GitHub API's single Apache-2.0 readout by citing Cargo.toml + LICENSE-MIT + LICENSE-APACHE for dual MIT OR Apache-2.0, and specifies Rust edition 2024 with MSRV 1.97.1 on release v0.20.1 and MSRV 1.101.0 on main (0.20.0-dev).",
       "assertions": [
         "States MIT OR Apache-2.0 dual license backed by Cargo.toml, LICENSE-MIT, and LICENSE-APACHE (explicitly correcting Apache-2.0-only).",
-        "Reports Rust edition 2024, MSRV 1.101.0, and distinguishes v0.20.1 release from main 0.20.0-dev."
+        "Reports Rust edition 2024 and distinguishes v0.20.1 release (MSRV 1.97.1) from main 0.20.0-dev (MSRV 1.101.0)."
       ]
     },
     {

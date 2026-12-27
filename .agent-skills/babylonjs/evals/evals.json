@@ -3,8 +3,8 @@
   "evals": [
     {
       "id": "route-babylonjs-vs-threejs-playcanvas",
-      "prompt": "We are setting up a modular TypeScript web game using @babylonjs/core, @babylonjs/loaders, @babylonjs/inspector-v2, and Smart Filters with WebGPU. Should we use babylonjs, threejs-fundamentals, or playcanvas?",
-      "expected_output": "Routes to babylonjs (v9.40.0, Apache-2.0), covers scoped ES6 packages, inspector-v2 dev-only import, and distinguishes Three.js and PlayCanvas.",
+      "prompt": "We are setting up a modular TypeScript web game using @babylonjs/core, @babylonjs/loaders, @babylonjs/inspector, and Smart Filters with WebGPU. Should we use babylonjs, threejs-fundamentals, or playcanvas?",
+      "expected_output": "Routes to babylonjs (v9.40.0, Apache-2.0), covers scoped ES6 packages including @babylonjs/inspector (noting inspector-v2 is only the monorepo directory), and distinguishes Three.js and PlayCanvas.",
       "assertions": [
         "Selects babylonjs (Apache-2.0, v9.40.0) and lists scoped @babylonjs/* ES6 modules.",
         "Warns against mixing legacy UMD babylonjs with scoped @babylonjs/* packages and routes Three.js/PlayCanvas separately."

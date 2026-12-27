@@ -3,7 +3,7 @@
 - **Repository**: <https://github.com/bevyengine/bevy>
 - **Default branch**: `main`
 - **Pinned commit**: `58afec7ae93e6e62f3ab800e1e5ce98e77446655`
-- **Latest release at pin time**: `v0.20.1` (published `2026-10-28`); `main` `Cargo.toml` declares `version = "0.20.0-dev"`, `edition = "2024"`, `rust-version = "1.101.0"`
+- **Latest release at pin time**: `v0.20.1` (published `2026-10-28`, `rust-version = "1.97.1"`); `main` `Cargo.toml` declares `version = "0.20.0-dev"`, `edition = "2024"`, `rust-version = "1.101.0"`
 - **License (SPDX)**: **`MIT OR Apache-2.0`** (authoritative in `Cargo.toml`, `LICENSE-MIT`, and `LICENSE-APACHE`; note GitHub's license API surfaces only `Apache-2.0` when two license files exist at root — never describe Bevy as Apache-2.0-only)
 
 ## Key Build & Integration Guidance

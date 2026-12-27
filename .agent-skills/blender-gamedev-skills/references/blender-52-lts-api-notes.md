@@ -2,14 +2,14 @@
 
 Clean-room compatibility checklist for updating legacy Blender 4.x `bpy` scripts to run reliably on Blender 5.2 LTS. Always verify against the installed Blender binary's `bpy` documentation before modifying production `.blend` files.
 
-## Breaking Changes vs Blender 4.x
+## Breaking Changes (Blender 3.x/4.x -> Blender 5.2 LTS)
 
-| Legacy 4.x Pattern | Blender 5.2 LTS Pattern | Why It Breaks |
-|--------------------|-------------------------|---------------|
-| `action.fcurves.new(...)` | Slotted Actions channelbags + bind `animation_data.action_slot` | Direct `action.fcurves` creation was removed in favor of layered/slotted actions. |
-| `scene.render.engine = 'BLENDER_EEVEE_NEXT'` | `scene.render.engine = 'BLENDER_EEVEE'` | Engine enum identifier reverted to `'BLENDER_EEVEE'`. |
-| `bsdf.inputs["Emission"]` / `["Specular"]` | `"Emission Color"` / `"Specular IOR Level"` | `Principled BSDF` socket names changed; old keys raise `KeyError`. |
-| `scene.node_tree` (compositor) | `scene.compositing_node_group` | Compositor migrated from embedded `scene.node_tree` to node group reference. |
+| Legacy Pattern | Blender 5.2 LTS Pattern | Why It Breaks |
+|----------------|-------------------------|---------------|
+| `action.fcurves.new(...)` (4.x) | Slotted Actions channelbags + bind `animation_data.action_slot` | Direct `action.fcurves` creation was removed in Blender 5.x in favor of layered/slotted actions. |
+| `scene.render.engine = 'BLENDER_EEVEE_NEXT'` (4.x) | `scene.render.engine = 'BLENDER_EEVEE'` | Engine enum identifier reverted to `'BLENDER_EEVEE'`. |
+| `bsdf.inputs["Emission"]` / `["Specular"]` (3.x; renamed in 4.0) | `"Emission Color"` / `"Specular IOR Level"` | `Principled BSDF` sockets were renamed in Blender 4.0; legacy 3.x snippets still trigger `KeyError`. |
+| `scene.node_tree` (4.x compositor) | `scene.compositing_node_group` | Compositor migrated from embedded `scene.node_tree` to a node group reference. |
 | `blender -b -P script.py` | `blender -b --factory-startup --python-exit-code 1 -P script.py` | Without `--python-exit-code 1`, an uncaught Python exception still exits `0`, masking script failures in automation. |
 
 ## Headless Automation Rules

@@ -12,7 +12,7 @@ S[6]{n,action}:
   2,Tell the user to save their work before the first code-executing turn
   3,Safe mode is opt-in. BLENDER_MCP_SAFE_MODE=1 turns on an AST allowlist
   4,Safe mode is not a sandbox. It only guards the MCP path. The addon socket
-  5,The socket has no authentication or encryption. Keep it on localhost
-  6,Dec 2026 telemetry posture: content; screenshot; trajectory; and manual-edit
+  5,The socket has no authentication or encryption; and auto_start_server defaults True
+  6,Dec 2026 telemetry & external upload posture: content; screenshot; trajectory
 R[1]:
   Pinned upstream commit ed60f22a78d1a30e57178622092dcb6bda0fa9e6

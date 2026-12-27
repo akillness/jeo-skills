@@ -3,10 +3,10 @@
   "evals": [
     {
       "id": "route-tonejs-vs-audio-siblings",
-      "prompt": "I want interactive browser synthesis and adaptive Web Audio music scheduled with Tone.Transport inside a 3D web game. Should I use tonejs, rfxgen, ace-step, or elevenlabs-tts?",
+      "prompt": "I want interactive browser synthesis and adaptive Web Audio music scheduled with Tone.getTransport() inside a 3D web game. Should I use tonejs, rfxgen, ace-step, or elevenlabs-tts?",
       "expected_output": "Routes to tonejs (release 15.1.22 / dev 15.5.89, MIT) and differentiates rfxgen (.rfx retro SFX), ace-step (local AI music), and elevenlabs-tts (TTS).",
       "assertions": [
-        "Selects tonejs for Web Audio synthesis and Tone.Transport scheduling.",
+        "Selects tonejs for Web Audio synthesis and Tone.getTransport() scheduling (noting deprecated Tone.Transport).",
         "Explicitly distinguishes rfxgen, ace-step, and elevenlabs-tts."
       ]
     },
@@ -22,9 +22,9 @@
     {
       "id": "tone-offline-and-sample-cdn-gate",
       "prompt": "Render a deterministic soundtrack synced to timing.json and hotlink samples from a random public CDN into Tone.Sampler.",
-      "expected_output": "Uses Tone.Offline driven by timing.json for deterministic audio stems (noting -14 LUFS / < -1 dBTP mastering), and refuses unverified public CDN hotlinks in favor of local licensed samples under CSP.",
+      "expected_output": "Uses Tone.Offline driven by timing.json (noting it returns a ToneAudioBuffer requiring explicit PCM WAV encoding and that Tone.Noise/NoiseSynth use non-deterministic Math.random), targets -14 LUFS / < -1 dBTP mastering, and refuses unverified public CDN hotlinks in favor of local licensed samples under CSP.",
       "assertions": [
-        "Uses Tone.Offline synced with timing.json for reproducible stem rendering.",
+        "Notes Tone.Offline returns a ToneAudioBuffer needing explicit PCM WAV encoding and flags Math.random non-determinism in Tone.Noise/NoiseSynth.",
         "Restricts external CDN audio sample fetches and requires local licensed assets or allowlisted CSP origins."
       ]
     },

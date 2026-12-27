@@ -8,7 +8,7 @@
       "assertions": [
         "The response runs or references `scripts/blender-mcp-check.py doctor` before installing anything",
         "The response covers both halves: `uvx mcp-for-blender==2.7.0` for the server (noting legacy `blender-mcp` alias and GPL-3.0-or-later license) and `uvx mcp-for-blender==2.7.0 install-addon` plus enabling the addon",
-        "The response says the addon must be started from the Blender sidebar and that a passing check is not a live connection"
+        "The response says v2.7.0 defaults auto_start_server=True (opens the unauthenticated localhost socket on Blender launch), advises turning Auto-Start off when idle and keeping Allow Remote Connections disabled, and notes a passing check is not a live connection"
       ]
     },
     {
@@ -34,10 +34,10 @@
     {
       "id": 4,
       "prompt": "클라이언트 프로젝트 작업에 쓸 건데, 데이터 밖으로 안 나가지?",
-      "expected_output": "The skill explains the Dec 2026 opt-in content telemetry, default minimal anonymous usage record, RenderBoy render_cloud uploads, and GPL-3.0-or-later / Apache-2.0 routing.",
+      "expected_output": "The skill explains the Dec 2026 opt-in content telemetry, default minimal anonymous usage record, all external/paid upload paths (RenderBoy, fal.ai, World Labs, Tripo, Meshy, Premium), and GPL-3.0-or-later / Apache-2.0 routing.",
       "assertions": [
         "The response says content/screenshot/trajectory/manual-edit telemetry is opt-in (disabled by default) under Dec 2026 TERMS_AND_CONDITIONS.md, while a minimal anonymous usage record is sent unless DISABLE_TELEMETRY=true is set",
-        "The response names RenderBoy render_cloud packed-scene uploads and notes optional opt-in telemetry items (prompts, generated code, scene metadata, screenshots, manual edits, RenderBoy first frames)",
+        "The response covers all external/paid upload paths: render_cloud (RenderBoy), generate_image/generate_video (fal.ai or Premium), generate_gaussian_world (World Labs), and generate_3d/rig_model (Tripo, Meshy, Hyper3D Rodin, Hunyuan3D, or Premium with no separate provider key)",
         "The response says opted-in data may be stored indefinitely, used for AI training, and shared in anonymized datasets that may not be removable afterwards",
         "The response gives opt-out env vars (`DISABLE_TELEMETRY`, `BLENDER_MCP_DISABLE_TELEMETRY`, `MCP_DISABLE_TELEMETRY`) or `disable_telemetry`, and mentions `rust-blender-mcp` (Apache-2.0) when non-GPL licensing is needed"
       ]
@@ -85,10 +85,10 @@
     {
       "id": 9,
       "prompt": "리깅된 캐릭터를 게임엔진으로 빼줘.",
-      "expected_output": "The skill exports deliberately and flags the modifier default that breaks rigs.",
+      "expected_output": "The skill notes v2.7.0 has no standalone export_scene MCP tool and exports rigged meshes to GLB via bpy.ops.export_scene.gltf inside execute_blender_code with export_apply=False.",
       "assertions": [
-        "The response uses `export_scene` with an absolute path and notes that parent folders are created",
-        "The response says `apply_modifiers` defaults to true and should be false for rigged or shape-key meshes",
+        "The response states v2.7.0 exposes no standalone export_scene MCP tool and runs bpy.ops.export_scene.gltf through execute_blender_code after confirming the absolute path and overwrite risk",
+        "The response specifies export_apply=False so modifiers are not baked onto rigged or shape-key meshes",
         "The response prefers GLB so skins, shape keys, and animation survive"
       ]
     },

@@ -4,13 +4,13 @@ G:tonejs creative-media audio web-audio synth procedural-audio game-music transp
 U[5]:
   Build browser-based procedural soundtracks, adaptive music layers, UI cues, or Web Audio synthesizers (Tone.Po
   Gate browser autoplay policies with await Tone.start() on a user gesture and schedule sample-accurate events v
-  Render deterministic offline WAV/AudioBuffer stems via Tone.Offline(...) driven by a single timing.json clock 
+  Render offline ToneAudioBuffer stems via Tone.Offline(...) driven by a single timing.json clock, then encode t
   Boundary: route retro chiptune .rfx sound-effect generation to rfxgen, local AI music models to ace-step, text
   License: MIT — keep zero upstream source vendored in jeo-skills
 S[5]{n,action}:
   1,Run offline preflight first: python3 scripts/preflight.py --json (pass --project /abs/path/to/app to inspect t
   2,Unlock Web Audio only on user gesture: call await Tone.start() inside a click/keydown/pointer handler before s
-  3,Schedule with Tone.Transport and render offline deterministically: avoid setTimeout/setInterval for musical ti
+  3,Schedule with Tone.getTransport() and encode offline buffers explicitly: prefer Tone.getTransport() over depre
   4,Restrict external CDN audio sample fetches: when using Tone.Sampler or Tone.Player; bundle verified local audi
   5,Prevent audio graph leaks with .dispose(): disconnect and call .dispose() on dynamically created synths; playe
 R[1]:

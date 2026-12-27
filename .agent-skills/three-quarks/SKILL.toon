@@ -9,7 +9,7 @@ U[5]:
   License: MIT — keep zero upstream source vendored in jeo-skills
 S[5]{n,action}:
   1,Run offline preflight first: python3 scripts/preflight.py --json (pass --project /abs/path/to/app to inspect t
-  2,Match packages cleanly across the 6-package monorepo: align three.quarks / quarks.core / quarks.nodes / quarks
+  2,Match packages cleanly across the monorepo: align three.quarks; quarks.core; and quarks.r3f at 0.18.0 with the
   3,Share one BatchedRenderer per scene: attach batchedRenderer to the Three.js scene once; register every Particl
   4,Gate QuarksLoader JSON and texture origins: treat external JSON effect presets (including third-party quarks.a
   5,Dispose systems and batches explicitly: call system.dispose() / remove systems from BatchedRenderer; dispose o

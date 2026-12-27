@@ -9,8 +9,8 @@
 ## Core Web Audio Workflow
 
 - **Autoplay gate**: call `await Tone.start()` from a user interaction handler before scheduling sound.
-- **Live scheduling**: use `Tone.getTransport()` / `Tone.Transport` rather than `setTimeout`/`setInterval`.
-- **Deterministic offline rendering**: use `Tone.Offline(callback, duration)` to bounce reproducible WAV stems from a shared `timing.json` timeline before muxing video (`-14 LUFS`, true peak `< -1 dBTP`).
+- **Live scheduling**: use `Tone.getTransport()` (preferring it over deprecated `Tone.Transport`) rather than `setTimeout`/`setInterval`.
+- **Offline stem rendering**: `Tone.Offline(callback, duration)` returns a `ToneAudioBuffer` (encode PCM frames to `.wav` explicitly before muxing at `-14 LUFS`, true peak `< -1 dBTP`). Note that `Tone.Noise` / `Tone.NoiseSynth` call `Math.random` internally and are not reproducible across renders — swap in seeded or pre-baked noise buffers when bit-exact determinism matters.
 - **Memory safety**: always call `.dispose()` on created synths, samplers, effects, and scheduled parts during teardown.
 
 ## Security & Supply-Chain Guardrails
@@ -22,7 +22,7 @@
 
 | Need | Route to |
 |------|----------|
-| Web Audio synthesis, adaptive music, `Tone.Transport`, `Tone.Offline` | **`tonejs`** |
+| Web Audio synthesis, adaptive music, `Tone.getTransport()`, `Tone.Offline` | **`tonejs`** |
 | Retro chiptune `.rfx` / sfxr sound effects | `rfxgen` |
 | Local AI music generation (`ACE-Step-1.5`) | `ace-step` |
 | Text-to-speech voiceovers | `elevenlabs-tts` |

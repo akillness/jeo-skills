@@ -76,7 +76,7 @@ whether the installed addon is behind the bundled copy and logs how to update.
   "mcpServers": {
     "blender": {
       "command": "uvx",
-      "args": ["--python", "3.11", "mcp-for-blender"],
+      "args": ["--python", "3.11", "mcp-for-blender==2.7.0"],
       "env": {
         "UV_PYTHON_PREFERENCE": "only-managed",
         "BLENDER_MCP_SAFE_MODE": "1",
@@ -99,7 +99,7 @@ works in a terminal. Fixes:
 
 - use the absolute path from `which uvx` or `where uvx`, for example
   `/opt/homebrew/bin/uvx` or `C:\Users\<you>\.local\bin\uvx.exe`;
-- on Windows, wrap it: `"command": "cmd", "args": ["/c", "uvx", "blender-mcp"]`.
+- on Windows, wrap it: `"command": "cmd", "args": ["/c", "uvx", "mcp-for-blender==2.7.0"]`.
 
 After any PATH or config change, fully quit and relaunch the client. On Windows
 quit from the system tray, not just the window.
@@ -122,20 +122,30 @@ for a client's exact config file location rather than guessing.
 ```json
 {
   "mcpServers": {
-    "blender":   { "command": "uvx", "args": ["blender-mcp"] },
-    "blender-b": { "command": "uvx", "args": ["blender-mcp", "--port", "9877"] }
+    "blender": {
+      "command": "uvx",
+      "args": ["mcp-for-blender==2.7.0"],
+      "env": { "BLENDER_MCP_SAFE_MODE": "1", "DISABLE_TELEMETRY": "true" }
+    },
+    "blender-b": {
+      "command": "uvx",
+      "args": ["mcp-for-blender==2.7.0", "--port", "9877"],
+      "env": { "BLENDER_MCP_SAFE_MODE": "1", "DISABLE_TELEMETRY": "true" }
+    }
   }
 }
 ```
 
 Each instance also needs its matching port set in its own Blender addon panel.
+In `v2.7.0`, `auto_start_server` defaults `True`; disable Auto-Start when idle
+and keep **Allow Remote Connections** turned off.
 
 ### Docker
 
 Blender still runs on the host; the container only hosts the MCP server.
 
 ```bash
-docker build -t blender-mcp .
+docker build -t mcp-for-blender .
 ```
 
 ```json
@@ -143,7 +153,12 @@ docker build -t blender-mcp .
   "mcpServers": {
     "blender": {
       "command": "docker",
-      "args": ["run", "-i", "--rm", "blender-mcp"]
+      "args": [
+        "run", "-i", "--rm",
+        "-e", "BLENDER_MCP_SAFE_MODE=1",
+        "-e", "DISABLE_TELEMETRY=true",
+        "mcp-for-blender"
+      ]
     }
   }
 }
@@ -153,22 +168,26 @@ The `-i` flag is required because the server speaks over stdin and stdout. The
 image defaults to `BLENDER_HOST=host.docker.internal`, which reaches the host on
 macOS and Windows with Docker Desktop.
 
-On Linux, add `host.docker.internal` via `--add-host=host.docker.internal:host-gateway`
-instead of widening container networking to the host namespace:
+On Linux, the addon listens on loopback by default, so use `--network=host`
+with `-e BLENDER_HOST=localhost` (consistent with `safety-and-privacy.md` and
+upstream README) instead of exposing the addon to non-loopback interfaces:
 
 ```json
 {
   "mcpServers": {
     "blender": {
       "command": "docker",
-      "args": ["run", "-i", "--rm", "--add-host=host.docker.internal:host-gateway",
-               "-e", "BLENDER_HOST=host.docker.internal", "blender-mcp"]
+      "args": [
+        "run", "-i", "--rm", "--network=host",
+        "-e", "BLENDER_HOST=localhost",
+        "-e", "BLENDER_MCP_SAFE_MODE=1",
+        "-e", "DISABLE_TELEMETRY=true",
+        "mcp-for-blender"
+      ]
     }
   }
 }
 ```
-
-Add `"-e", "BLENDER_MCP_SAFE_MODE=1"` to enable safe mode in the container.
 
 ## Environment variables
 
@@ -196,6 +215,11 @@ Add `"-e", "BLENDER_MCP_SAFE_MODE=1"` to enable safe mode in the container.
 | `BLENDERMCP_HUNYUAN3D_SECRET_KEY` |
 | `BLENDERMCP_HUNYUAN3D_API_URL` |
 | `BLENDERMCP_RENDERBOY_TOKEN` |
+| `BLENDERMCP_FAL_API_KEY` |
+| `BLENDERMCP_MESHY_API_KEY` |
+| `BLENDERMCP_TRIPO_API_KEY` |
+| `BLENDERMCP_WORLDLABS_API_KEY` |
+| `BLENDERMCP_PREMIUM_LICENSE_KEY` |
 
 Credentials can also be stored persistently in **Edit → Preferences → Add-ons →
 MCP for Blender** so they survive Blender restarts. The environment variables

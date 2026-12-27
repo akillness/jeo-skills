@@ -12,7 +12,7 @@
 |---------|------|
 | `three.quarks` | Main Three.js particle engine entry (`BatchedRenderer`, `ParticleSystem`, `QuarksLoader`) |
 | `quarks.core` | Core particle simulation math, shapes, emitters, behaviors |
-| `quarks.nodes` | Node-based shader / graph integrations |
+| `quarks.nodes` | Experimental node-based shader / graph integrations (npm `0.15.2`, not `0.18.0` — do not align to `0.18.0`) |
 | `quarks.r3f` | React Three Fiber bindings |
 | `quarks.examples` | Reference VFX scenes |
 | `quarks.playground` | Interactive playground package |

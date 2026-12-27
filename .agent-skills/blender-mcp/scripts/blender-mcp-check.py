@@ -50,6 +50,11 @@ CREDENTIAL_VARS = (
     "BLENDERMCP_HUNYUAN3D_SECRET_KEY",
     "BLENDERMCP_HUNYUAN3D_API_URL",
     "BLENDERMCP_RENDERBOY_TOKEN",
+    "BLENDERMCP_FAL_API_KEY",
+    "BLENDERMCP_MESHY_API_KEY",
+    "BLENDERMCP_TRIPO_API_KEY",
+    "BLENDERMCP_WORLDLABS_API_KEY",
+    "BLENDERMCP_PREMIUM_LICENSE_KEY",
 )
 
 HOST_TOOLS = (
@@ -241,7 +246,8 @@ def posture_findings(report: dict[str, object]) -> list[dict[str, str]]:
                 "message": "No telemetry opt-out variable is set. Content telemetry is opt-in "
                 "(disabled by default as of Dec 2026 TERMS_AND_CONDITIONS.md), but a minimal "
                 "anonymous usage record is still sent unless DISABLE_TELEMETRY=true is set. "
-                "Confirm consent and RenderBoy (render_cloud) policy before client work.",
+                "Confirm consent and external/paid upload paths (render_cloud, generate_image, "
+                "generate_video, generate_gaussian_world, generate_3d, rig_model) before client work.",
             }
         )
 
@@ -271,8 +277,9 @@ def posture_findings(report: dict[str, object]) -> list[dict[str, str]]:
             {
                 "level": "OK",
                 "topic": "addon",
-                "message": "An installed addon matches the expected protocol version. Starting it "
-                "from the Blender sidebar is still required.",
+                "message": "An installed addon matches the expected protocol version. Note v2.7.0 "
+                "defaults auto_start_server=True (opens localhost socket on Blender launch); "
+                "disable Auto-Start when idle and keep Allow Remote Connections off.",
             }
         )
 
@@ -308,7 +315,8 @@ def print_doctor(report: dict[str, object]) -> None:
     print("-- Connection --")
     print(f"  host  {conn['host']}   port {conn['port']} ({conn['port_source']})")
     print(f"  safe mode: {'on' if report['safe_mode_enabled'] else 'off (upstream default)'}")
-    print("  note  nothing was connected to; the addon must be started from the Blender sidebar")
+    print("  note  nothing was connected to; v2.7.0 defaults auto_start_server=True "
+          "(disable Auto-Start when idle; keep Allow Remote Connections off)")
 
     print("-- Provider credentials (names only, values never printed) --")
     for cred in report["credentials"]:  # type: ignore[union-attr]

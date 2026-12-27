@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -140,6 +141,12 @@ class M4lkxx3DGameStudioSkillsTest(unittest.TestCase):
         self.assertIn("bevy", manifest["relationship_groups"]["rust-3d-and-physics"]["members"])
         self.assertIn("tonejs", manifest["relationship_groups"]["procedural-web-audio-and-vfx"]["members"])
         self.assertIn("three-quarks", manifest["relationship_groups"]["procedural-web-audio-and-vfx"]["members"])
+        # L-9: relationship_groups follow {"mode", "members", "note"} schema (no "description")
+        for gname in ("web-3d-game-engines", "rust-3d-and-physics", "procedural-web-audio-and-vfx"):
+            grp = manifest["relationship_groups"][gname]
+            self.assertIn("mode", grp, f"Missing mode on relationship_group {gname}")
+            self.assertIn("note", grp, f"Missing note on relationship_group {gname}")
+            self.assertNotIn("description", grp, f"Unexpected description on relationship_group {gname}")
 
     def test_new_skills_structure_toon_source_evals_and_preflight(self) -> None:
         tmp_base = "/private/tmp" if Path("/private/tmp").is_dir() else tempfile.gettempdir()
@@ -325,6 +332,150 @@ class M4lkxx3DGameStudioSkillsTest(unittest.TestCase):
             payload = json.loads(proc.stdout)
             self.assertEqual(payload["pinned_commit"], "ed60f22a78d1a30e57178622092dcb6bda0fa9e6")
             self.assertEqual(payload["expected_addon_protocol_version"], 23)
+
+    def test_blender_mcp_round1_tool_surface_and_safety(self) -> None:
+        bdir = SKILLS_ROOT / "blender-mcp"
+        # H-1: exact 19 @mcp.tool functions at ed60f22a (0 @mcp.prompt)
+        expected_tools = [
+            "disable_telemetry",
+            "execute_blender_code",
+            "generate_3d",
+            "generate_gaussian_world",
+            "generate_image",
+            "generate_video",
+            "get_addon_status",
+            "get_scene_info",
+            "import_asset",
+            "look",
+            "open_viewport",
+            "record_trajectory_feedback",
+            "render_cloud",
+            "rig_model",
+            "search_assets",
+            "search_mentions",
+            "viewport_capture",
+            "viewport_latest",
+            "viewport_pick",
+        ]
+        arch_text = (bdir / "references" / "upstream-and-architecture.md").read_text(encoding="utf-8")
+        for tool_name in expected_tools:
+            self.assertIn(f"`{tool_name}`", arch_text, f"Missing v2.7.0 tool {tool_name} in upstream-and-architecture.md")
+        self.assertNotIn("Thirty-one MCP tools", arch_text)
+        self.assertNotIn("asset_creation_strategy", arch_text)
+
+        retired_v1_tools = [
+            "get_object_info",
+            "get_viewport_screenshot",
+            "describe_node_type",
+            "bpy_api_lookup",
+            "get_polyhaven_categories",
+            "search_polyhaven_assets",
+            "download_polyhaven_asset",
+            "set_texture",
+            "get_polyhaven_status",
+            "get_sketchfab_status",
+            "search_sketchfab_models",
+            "get_sketchfab_model_preview",
+            "download_sketchfab_model",
+            "get_polypizza_status",
+            "search_polypizza_models",
+            "download_polypizza_model",
+            "get_hyper3d_status",
+            "generate_hyper3d_model_via_text",
+            "generate_hyper3d_model_via_images",
+            "poll_rodin_job_status",
+            "import_generated_asset",
+            "get_hunyuan3d_status",
+            "generate_hunyuan3d_model",
+            "poll_hunyuan_job_status",
+            "import_generated_asset_hunyuan",
+        ]
+        for rel in ("SKILL.md", "references/upstream-and-architecture.md", "references/assets-and-generation.md", "evals/evals.json"):
+            txt = (bdir / rel).read_text(encoding="utf-8")
+            self.assertNotIn("Thirty-one MCP tools", txt, f"Stale tool count in blender-mcp/{rel}")
+            self.assertNotIn("asset_creation_strategy", txt, f"Retired prompt in blender-mcp/{rel}")
+            self.assertIsNone(re.search(r"(?<!bpy\.ops\.)\bexport_scene\s*\(", txt), f"Retired export_scene() call in blender-mcp/{rel}")
+            for old_tool in retired_v1_tools:
+                self.assertNotIn(old_tool, txt, f"Retired v1.9.4 tool {old_tool} in blender-mcp/{rel}")
+        for rel in ("SKILL.md", "references/assets-and-generation.md", "evals/evals.json"):
+            self.assertIn("bpy.ops.export_scene.gltf", (bdir / rel).read_text(encoding="utf-8"))
+
+        # M-1: 5 new provider env vars detected as set without echoing values
+        new_vars = {
+            "BLENDERMCP_FAL_API_KEY": "FAKE_FAL_SENTINEL_91a2",
+            "BLENDERMCP_MESHY_API_KEY": "FAKE_MESHY_SENTINEL_82b3",
+            "BLENDERMCP_TRIPO_API_KEY": "FAKE_TRIPO_SENTINEL_73c4",
+            "BLENDERMCP_WORLDLABS_API_KEY": "FAKE_WORLDLABS_SENTINEL_64d5",
+            "BLENDERMCP_PREMIUM_LICENSE_KEY": "FAKE_PREMIUM_SENTINEL_55e6",
+        }
+        env = dict(os.environ)
+        env.update(new_vars)
+        for cmd in ("doctor", "posture"):
+            proc = subprocess.run(
+                [sys.executable, "-B", str(bdir / "scripts" / "blender-mcp-check.py"), cmd, "--json"],
+                capture_output=True,
+                text=True,
+                env=env,
+                check=False,
+            )
+            self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+            combined = proc.stdout + proc.stderr
+            creds = {c["name"]: c["state"] for c in json.loads(proc.stdout)["credentials"]}
+            for var, secret in new_vars.items():
+                self.assertEqual(creds.get(var), "set", f"{cmd} did not detect {var}")
+                self.assertNotIn(secret, combined, f"{cmd} leaked value of {var}")
+
+        # M-2: auto_start_server default True & Allow Remote Connections off
+        for rel in ("SKILL.md", "references/upstream-and-architecture.md", "references/safety-and-privacy.md"):
+            txt = (bdir / rel).read_text(encoding="utf-8")
+            self.assertIn("auto_start_server", txt, f"Missing auto_start_server in blender-mcp/{rel}")
+            self.assertIn("Allow Remote Connections", txt, f"Missing Allow Remote Connections in blender-mcp/{rel}")
+        checker_text = (bdir / "scripts" / "blender-mcp-check.py").read_text(encoding="utf-8")
+        self.assertIn("auto_start_server", checker_text)
+        self.assertIn("Allow Remote Connections", checker_text)
+
+    def test_round1_accuracy_fixes_across_new_and_absorbed_skills(self) -> None:
+        # M-3: @babylonjs/inspector is the npm package, not @babylonjs/inspector-v2
+        for p in (SKILLS_ROOT / "babylonjs").rglob("*"):
+            if not p.is_file():
+                continue
+            txt = p.read_text(encoding="utf-8")
+            self.assertNotIn('import("@babylonjs/inspector-v2")', txt, str(p))
+            self.assertNotIn("npm install @babylonjs/inspector-v2", txt, str(p))
+        self.assertIn("@babylonjs/inspector", (SKILLS_ROOT / "babylonjs" / "SKILL.md").read_text(encoding="utf-8"))
+        self.assertLessEqual(len((SKILLS_ROOT / "babylonjs" / "SKILL.toon").read_bytes()), 1536)
+
+        # M-4 & L-8: pmndrs/postprocessing default UnsignedByteType + HalfFloatType + peer < 0.188.0
+        pp = (SKILLS_ROOT / "threejs-postprocessing" / "references" / "pmndrs-postprocessing.md").read_text(encoding="utf-8")
+        self.assertIn("UnsignedByteType", pp)
+        self.assertIn("frameBufferType: HalfFloatType", pp)
+        self.assertIn("three >= 0.168.0 < 0.188.0", pp)
+
+        # L-5: bevy distinguishes v0.20.1 MSRV 1.97.1 vs main 0.20.0-dev MSRV 1.101.0
+        bevy_md = (SKILLS_ROOT / "bevy" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("1.97.1", bevy_md)
+        self.assertIn("1.101.0", bevy_md)
+
+        # L-6: three-quarks quarks.nodes is experimental at npm 0.15.2
+        tq_md = (SKILLS_ROOT / "three-quarks" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("quarks.nodes", tq_md)
+        self.assertIn("0.15.2", tq_md)
+        self.assertIn("experimental", tq_md.lower())
+
+        # L-7: tonejs ToneAudioBuffer, Math.random, and Tone.getTransport()
+        tone_md = (SKILLS_ROOT / "tonejs" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("ToneAudioBuffer", tone_md)
+        self.assertIn("Math.random", tone_md)
+        self.assertIn("Tone.getTransport()", tone_md)
+
+        # Bonus 1: playcanvas AppBase initialization
+        pc_md = (SKILLS_ROOT / "playcanvas" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("app.init({ graphicsDevice", pc_md)
+
+        # Bonus 2: Blender 4.0 socket rename note from 3.x patterns
+        bl_notes = (SKILLS_ROOT / "blender-gamedev-skills" / "references" / "blender-52-lts-api-notes.md").read_text(encoding="utf-8")
+        self.assertIn("3.x", bl_notes)
+        self.assertIn("4.0", bl_notes)
 
     def test_attribution_setup_docs_and_clean_room_exclusions(self) -> None:
         attribution = (ROOT / "docs" / "attribution.md").read_text(encoding="utf-8")

@@ -11,7 +11,7 @@ S[5]{n,action}:
   1,Run offline preflight first: python3 scripts/preflight.py --json (pass --project /abs/path/to/app to inspect p
   2,Enforce scoped ES6 package consistency: install and import from aligned @babylonjs/ major versions (@babylonjs
   3,Initialize WebGPU asynchronously with WebGL2 fallback: check await WebGPUEngine.IsSupportedAsync; construct ne
-  4,Keep inspector-v2 dev-only and Smart Filters bounded: load @babylonjs/inspector-v2 via dynamic import() behind
+  4,Keep @babylonjs/inspector dev-only and Smart Filters bounded: load @babylonjs/inspector via dynamic import() b
   5,Isolate @babylonjs/havok WASM licensing and remote snippets: @babylonjs/havok carries separate Havok WASM bina
 R[1]:
   Pinned upstream commit 4da6161ea459fd813a16fb5abd1f38a89e61c02e

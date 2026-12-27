@@ -2251,9 +2251,9 @@ The `openexecutive` skill installs as routing documents plus a read-only inspect
 
 The `openocta` skill installs as routing and safety documents plus two offline, read-only validators. Blanket setup must not download or execute a DMG, EXE, DEB, RPM, or tar package; clone the upstream repository; install Go, npm, or Wails dependencies;... — full instructions: [`docs/on-demand-runtimes.md`](docs/on-demand-runtimes.md#openocta-aiops-desktop-and-service-agent-on-demand-can-operate-production).
 
-### MCP for Blender bridge (on demand, runs code in Blender and defaults telemetry on)
+### MCP for Blender bridge (on demand, runs code in Blender and auto-starts on launch)
 
-The `blender-mcp` skill installs as routing documents plus one offline checker. Blanket setup must not install `uv`, run `uvx blender-mcp`, write into a Blender addons directory, launch Blender, open the addon socket, or call an asset or generation... — full instructions: [`docs/on-demand-runtimes.md`](docs/on-demand-runtimes.md#mcp-for-blender-bridge-on-demand-runs-code-in-blender-and-defaults-telemetry-on).
+The `blender-mcp` skill (`ahujasid/mcp-for-blender` `v2.7.0`, `GPL-3.0-or-later` from `v2.4.0+`) installs as routing documents plus one offline checker. Blanket setup must not install `uv`, run `uvx mcp-for-blender`, write into a Blender addons directory, launch Blender, open the auto-starting addon socket, or call an asset, generation, or cloud-render provider... — full instructions: [`docs/on-demand-runtimes.md`](docs/on-demand-runtimes.md#mcp-for-blender-bridge-on-demand-runs-code-in-blender-and-auto-starts-on-launch).
 
 ### Mole macOS maintenance CLI (on demand, deletes files)
 
@@ -3537,10 +3537,10 @@ python3 "$SKILLS_ROOT/cve-mcp-server/scripts/preflight.py" --json
 The `m4lkxx-3d-game-studio` bundle adds 5 zero-vendored, source-pinned operator skills alongside clean-room reference updates (`react-three-fiber`, `threejs-postprocessing`, `godot-ai`, `video-production`, `threejs-fundamentals`, `threejs-cinematic-scenes`, `blender-gamedev-skills`) and the urgent [`blender-mcp`](.agent-skills/blender-mcp/SKILL.md) refresh ([`ahujasid/mcp-for-blender`](https://github.com/ahujasid/mcp-for-blender) @ `ed60f22a78d1a30e57178622092dcb6bda0fa9e6`, `v2.7.0`, **`GPL-3.0-or-later`** from `v2.4.0+` / `MIT` through `v2.3.4`):
 
 - [`playcanvas`](.agent-skills/playcanvas/SKILL.md) ([`playcanvas/engine`](https://github.com/playcanvas/engine) @ `c76b6ff5c608484d46be0047803697ef97634b68`, `v2.25.0`, `MIT`) — WebGPU/WebGL2 engine SDK, 3DGS (`.ply`/`.sog`) CSP & provenance gates (excludes Editor cloud services)
-- [`babylonjs`](.agent-skills/babylonjs/SKILL.md) ([`BabylonJS/Babylon.js`](https://github.com/BabylonJS/Babylon.js) @ `4da6161ea459fd813a16fb5abd1f38a89e61c02e`, `9.40.0`, `Apache-2.0`) — modular `@babylonjs/*` ES6, `WebGPUEngine.initAsync()`, `inspector-v2`, Smart Filters, separate `@babylonjs/havok` WASM terms
-- [`bevy`](.agent-skills/bevy/SKILL.md) ([`bevyengine/bevy`](https://github.com/bevyengine/bevy) @ `58afec7ae93e6e62f3ab800e1e5ce98e77446655`, `v0.20.1` / `main` `0.20.0-dev`, **`MIT OR Apache-2.0`**) — Rust edition 2024 / MSRV `1.101.0` ECS, dev-only `dynamic_linking`, Cargo `proc-macro`/`build.rs` gate
-- [`three-quarks`](.agent-skills/three-quarks/SKILL.md) ([`Alchemist0823/three.quarks`](https://github.com/Alchemist0823/three.quarks) @ `9d0445c5949c7da570f412ad7007efecd0357886`, `v0.18.0`, `MIT`) — batched Three.js/R3F GPU particles (`BatchedRenderer`, `QuarksLoader`, CSP/particle caps)
-- [`tonejs`](.agent-skills/tonejs/SKILL.md) ([`Tonejs/Tone.js`](https://github.com/Tonejs/Tone.js) @ `92135cae10d5f9791a65f7fdccd069f8a83f38a0`, release `15.1.22` / `dev` `15.5.89`, `MIT`) — Web Audio synthesis, `Tone.Transport`, `Tone.Offline` deterministic WAV synced with `timing.json`, CDN sample gate
+- [`babylonjs`](.agent-skills/babylonjs/SKILL.md) ([`BabylonJS/Babylon.js`](https://github.com/BabylonJS/Babylon.js) @ `4da6161ea459fd813a16fb5abd1f38a89e61c02e`, `9.40.0`, `Apache-2.0`) — modular `@babylonjs/*` ES6, `WebGPUEngine.initAsync()`, `@babylonjs/inspector`, Smart Filters, separate `@babylonjs/havok` WASM terms
+- [`bevy`](.agent-skills/bevy/SKILL.md) ([`bevyengine/bevy`](https://github.com/bevyengine/bevy) @ `58afec7ae93e6e62f3ab800e1e5ce98e77446655`, `v0.20.1` MSRV `1.97.1` / `main` `0.20.0-dev` MSRV `1.101.0`, **`MIT OR Apache-2.0`**) — Rust edition 2024 ECS, dev-only `dynamic_linking`, Cargo `proc-macro`/`build.rs` gate
+- [`three-quarks`](.agent-skills/three-quarks/SKILL.md) ([`Alchemist0823/three.quarks`](https://github.com/Alchemist0823/three.quarks) @ `9d0445c5949c7da570f412ad7007efecd0357886`, `v0.18.0`, `MIT`) — batched Three.js/R3F GPU particles (`BatchedRenderer`, `QuarksLoader`, CSP/particle caps; experimental `quarks.nodes` sits at npm `0.15.2`)
+- [`tonejs`](.agent-skills/tonejs/SKILL.md) ([`Tonejs/Tone.js`](https://github.com/Tonejs/Tone.js) @ `92135cae10d5f9791a65f7fdccd069f8a83f38a0`, release `15.1.22` / `dev` `15.5.89`, `MIT`) — Web Audio synthesis, `Tone.getTransport()`, `Tone.Offline` `ToneAudioBuffer` (explicit PCM WAV encoding; `Tone.Noise` uses `Math.random`), CDN sample gate
 
 ```bash
 python3 "$SKILLS_ROOT/playcanvas/scripts/preflight.py" --json

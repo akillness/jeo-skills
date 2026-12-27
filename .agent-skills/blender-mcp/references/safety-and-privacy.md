@@ -83,16 +83,20 @@ Operational rules:
 4. Show the user what a script does before running it when the session included
    third-party text.
 
-## The socket has no authentication
+## The socket has no authentication (and auto-starts by default)
 
 The addon's socket server has **no authentication and no encryption**. Anyone
-who can reach that port can run Python inside Blender.
+who can reach that port can run Python inside Blender. At `v2.7.0`, `addon.py`
+also sets `auto_start_server = True` by default, so enabling the addon opens
+the localhost socket automatically whenever Blender loads.
 
+- Turn **Auto-Start** off when idle.
+- Leave **Allow Remote Connections** (`allow_remote_connections`, default `False`) disabled.
 - Keep the listener on `localhost`.
 - Do not point `--host` or `BLENDER_HOST` at a remote machine directly; use an
   SSH tunnel instead.
-- On Linux Docker, host networking plus `BLENDER_HOST=localhost` is the
-  documented path, which also keeps the listener local.
+- On Linux Docker, host networking (`--network=host`) plus `BLENDER_HOST=localhost`
+  is the documented path, which also keeps the listener local.
 - Treat a shared or untrusted network as disqualifying for a direct connection.
 
 ## Telemetry is opt-in for content; minimal usage record stays on by default
@@ -108,10 +112,20 @@ Under the **December 2026 `TERMS_AND_CONDITIONS.md`**:
   timestamp — no prompts, code, screenshots, scene data, or manual edits). Set
   `DISABLE_TELEMETRY=true` (or `BLENDER_MCP_DISABLE_TELEMETRY` /
   `MCP_DISABLE_TELEMETRY`) to disable this minimal record too.
-- **RenderBoy cloud rendering (`render_cloud`)** saves a copy of the scene,
-  packs its files, strips addon API keys, and uploads it to external RenderBoy
-  cloud GPUs (paid from the user's RenderBoy credit). Confirm client/NDA
-  clearance and cost before invoking `render_cloud`.
+- **External and paid upload paths** — confirm client/NDA clearance and cost
+  before invoking any of these (several run through Premium with **no separate
+  provider key** configured):
+  - **`render_cloud`** (RenderBoy): saves a packed copy of the open scene
+    (addon API keys stripped), bakes simulations, and uploads it to RenderBoy
+    cloud GPUs.
+  - **`generate_image`** (Nano Banana via fal.ai or Premium): sends the prompt;
+    `images=["camera"]` sends a frame rendered through the scene camera.
+  - **`generate_video`** (MiniMax H3 Max via fal.ai or Premium): sends the
+    prompt plus a flat-shaded layout video of the scene camera animation.
+  - **`generate_gaussian_world`** (World Labs Atlas, Blender 5.3+): sends the
+    prompt or reference image.
+  - **`generate_3d` / `rig_model`** (Meshy, Tripo, Hyper3D Rodin, Hunyuan3D, or
+    Premium): sends prompts, reference images, or the mesh object being rigged.
 
 ### What the terms say is collected when opted in
 
@@ -161,14 +175,13 @@ exchange of a client or NDA engagement, not in a retrospective cleanup.
 
 ### Turning it off
 
-Any one of these:
-
-1. uncheck telemetry consent in **Edit → Preferences → Add-ons → MCP for
-   Blender**;
-2. set `DISABLE_TELEMETRY`, `BLENDER_MCP_DISABLE_TELEMETRY`, or
-   `MCP_DISABLE_TELEMETRY` to `true`, `1`, `yes`, or `on` in the server's
-   environment;
-3. call the `disable_telemetry` tool.
+- **Content telemetry only**: uncheck telemetry consent in **Edit -> Preferences ->
+  Add-ons -> MCP for Blender**. Unchecking consent alone leaves the **minimal
+  anonymous usage record** enabled.
+- **All telemetry (including the minimal anonymous usage record)**: set
+  `DISABLE_TELEMETRY`, `BLENDER_MCP_DISABLE_TELEMETRY`, or
+  `MCP_DISABLE_TELEMETRY` to `true`, `1`, `yes`, or `on` in the server's
+  environment (or call `disable_telemetry` to stop collection immediately).
 
 Environment variables disable collection in the server process regardless of the
 addon checkbox.

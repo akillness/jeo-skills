@@ -10,7 +10,7 @@
 
 Inspected workspace packages under `packages/dev/`: `addons`, `buildTools`, `core`, `gui`, `inspector`, `inspector-v2`, `loaders`, `materials`, `postProcesses`, `proceduralTextures`, `serializers`, `sharedUiComponents`, `smartFilterBlocks`, `smartFilters`.
 
-- Use scoped ES6 packages (`@babylonjs/core`, `@babylonjs/loaders`, `@babylonjs/gui`, `@babylonjs/materials`, `@babylonjs/post-processes`, `@babylonjs/inspector-v2`, Smart Filters) at matching versions.
+- Use scoped ES6 packages (`@babylonjs/core`, `@babylonjs/loaders`, `@babylonjs/gui`, `@babylonjs/materials`, `@babylonjs/post-processes`, `@babylonjs/inspector`, Smart Filters) at matching versions. Note that on npm the inspector package is **`@babylonjs/inspector`** (built from the upstream monorepo directory `packages/public/@babylonjs/inspector-v2/`); `@babylonjs/inspector-v2` does not exist on npm, and `@babylonjs/inspector-legacy` is the private old inspector.
 - Do not mix legacy UMD `babylonjs` packages with scoped `@babylonjs/*` packages — duplicate engine instances break `instanceof` checks and inflate bundle size.
 - Initialize WebGPU asynchronously via `await engine.initAsync()` after checking `await WebGPUEngine.IsSupportedAsync`, with a WebGL2 `Engine` fallback.
 
@@ -24,7 +24,7 @@ Inspected workspace packages under `packages/dev/`: `addons`, `buildTools`, `cor
 
 | Need | Route to |
 |------|----------|
-| Modular `@babylonjs/*`, `WebGPUEngine`, `inspector-v2`, Smart Filters | **`babylonjs`** |
+| Modular `@babylonjs/*`, `WebGPUEngine`, `@babylonjs/inspector`, Smart Filters | **`babylonjs`** |
 | PlayCanvas engine SDK (`AppBase`, WebGPU/WebGL2, 3DGS) | `playcanvas` |
 | Imperative Three.js scenes | `threejs-fundamentals` |
 | React component-tree Three.js scenes | `react-three-fiber` |
