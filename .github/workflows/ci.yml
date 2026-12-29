@@ -6,10 +6,23 @@ on:
   push:
     branches: [ "main" ]
   workflow_dispatch:
+    inputs:
+      run_macos:
+        description: "Also run installer regressions on hosted macos-latest (subject to GitHub macOS arm64 runner capacity)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
@@ -37,10 +50,16 @@ jobs:
         run: python3 flatten_skills.py --dry-run
 
   installer:
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        # Run full installer regressions on ubuntu-latest for every push/PR.
+        # Hosted macos-latest (arm64) runners frequently time out after 15m waiting
+        # for runner acquisition ("not acquired by Runner of type hosted"), failing
+        # main pushes with zero code regressions. Opt in via workflow_dispatch
+        # (`run_macos: true`) when macOS runner coverage is explicitly needed.
+        os: ${{ fromJSON(github.event_name == 'workflow_dispatch' && inputs.run_macos == true && '["ubuntu-latest", "macos-latest"]' || '["ubuntu-latest"]') }}
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v6
