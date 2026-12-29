@@ -1,0 +1,17 @@
+N:skylos
+D:Operate duriantaco/skylos (v5.14.0, Apache-2.0), a local-first static checker and coding-agent PR gate that catches dead code, security bugs, hard-coded secrets, vulnerable dependencies, AI-code mistakes, and deleted or 
+G:skylos engineering code-quality pr-gate sast dead-code secret-scanning sca coding-agent-guardrails test-tampering ai-code-verification owasp-llm
+U[5]:
+  Run local static checks for dead code (SKY-U), security flaws (SKY-D), hard-coded secrets (SKY-S), vulnerable 
+  Verify a coding-agent branch before merge with skylos done --base main (test runner + deleted/skipped/rigged t
+  Install real-time agent hooks (skylos agent install-hooks) to guard Claude Code, Codex, or Cursor edits, secre
+  Inventory LLM/agent integrations (skylos discover .) and score static OWASP LLM/Agentic guardrails (skylos def
+  Set up diff-scoped, local-only CI pull-request gates (skylos cicd init --no-upload, skylos cicd gate, GitHub a
+S[5]{n,action}:
+  1,Run offline preflight first
+  2,Select the narrowest Skylos workflow (requires pip install skylos; Python >=3.11; no account or LLM needed for
+  3,Local / diff scan: skylos . -a or skylos . -a --diff origin/main --gate (--format rich|pretty|json|json-ci|llm
+  4,Coding-agent done gate: skylos done --base main (auto-runs pytest; other runners need [tool.skylos.done] test_
+  5,Real-time hooks: skylos agent install-hooks (Claude Code); --codex; or --cursor; inspect blocked actions with 
+R[1]:
+  Pinned upstream commit 8cbb86e0b57f28d9bc816b64a18d501089c6f01c

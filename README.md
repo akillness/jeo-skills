@@ -366,7 +366,7 @@ node ~/.agents/jev/jev-harness.mjs --profile "${JEV_PROFILE:?Select the current 
 
 ## 📚 Skills List
 
-> Generated from `.agent-skills/skills.json` · 637 skills · expand a category to see its skills.
+> Generated from `.agent-skills/skills.json` · 638 skills · expand a category to see its skills.
 
 ### 🌐 Web (95)
 
@@ -903,9 +903,9 @@ Subcategories: `orchestration` (36), `agent-frameworks` (29), `skill-authoring` 
 
 </details>
 
-### 🧰 Engineering (38)
+### 🧰 Engineering (39)
 
-Subcategories: `code-quality` (17), `testing` (6), `architecture` (8), `documentation` (2), `code-navigation` (5)
+Subcategories: `code-quality` (18), `testing` (6), `architecture` (8), `documentation` (2), `code-navigation` (5)
 
 <details>
 <summary>Show Engineering skills</summary>
@@ -950,6 +950,7 @@ Subcategories: `code-quality` (17), `testing` (6), `architecture` (8), `document
 | `rattle` |
 | `spannercg` |
 | `pdd-kit` |
+| `skylos` |
 
 </details>
 

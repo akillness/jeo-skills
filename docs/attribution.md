@@ -557,3 +557,11 @@ Zero upstream code, prompts, templates, documentation, or binaries are vendored 
 | `rustworkx` | [Qiskit/rustworkx @ 736a1bc3 (0.18.1)](https://github.com/Qiskit/rustworkx/tree/736a1bc382ef15a4c864b068d433436fb6dfaf5d) (release `0.18.1`, published `2026-07-29`; PyPI `rustworkx==0.18.1`, crates.io `rustworkx-core==0.18.1`) | Apache-2.0 (`LICENSE`, 10,143 bytes) |
 
 Clean-room operator and API guide (`research` / `data-analysis`) introducing the `graph-algorithms-and-scientific-compute` relationship group alongside `data-analysis`, `scientific-agent-skills`, `fast-anything`, and `performance-optimization`. Zero upstream source code, documentation, or binaries are vendored; 12 verified upstream file SHA-256 digests are recorded in `.agent-skills/rustworkx/references/source.json`.
+
+## Skylos coding-agent PR gate, SAST, and dead-code operator
+
+| Component | Source | License / Terms |
+|-----------|--------|-----------------|
+| `skylos` | [duriantaco/skylos v5.14.0 @ 8cbb86e0](https://github.com/duriantaco/skylos/tree/8cbb86e0b57f28d9bc816b64a18d501089c6f01c) (published `2026-12-29T14:17:26Z`; PyPI `skylos==5.14.0`) | Apache-2.0 (`LICENSE`, 10,754 bytes; `pyproject.toml` `license = "Apache-2.0"`) |
+
+Source-pinned operator guide (`engineering` / `code-quality`) introducing the `coding-agent-pr-gates` relationship group (`skylos`, `code-review`, `open-code-review`, `safe-anything`, `security-audit-skill`, `promptfoo`) and extending `vulnerability-and-threat-intel`. Audited 5,804 tracked files cleanly (`0` IOCs, `1` BiDi control strictly inside test fixture `test/test_injection_stray_marks.py`, `1` compiled upstream Go analyzer binary `skylos/engines/go/skylos-go`). Zero upstream source code, binaries, or images are vendored; 12 verified upstream file SHA-256 digests are recorded in `.agent-skills/skylos/references/source.json`.

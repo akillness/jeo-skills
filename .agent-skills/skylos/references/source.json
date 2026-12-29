@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "skill": "skylos",
+  "repository": "duriantaco/skylos",
+  "branch": "main",
+  "release_tag": "v5.14.0",
+  "commit": "8cbb86e0b57f28d9bc816b64a18d501089c6f01c",
+  "commit_date": "2026-12-29T13:41:26Z",
+  "pinned_at": "2026-12-30",
+  "license": "Apache-2.0",
+  "official_urls": {
+    "repository": "https://github.com/duriantaco/skylos",
+    "release": "https://github.com/duriantaco/skylos/releases/tag/v5.14.0",
+    "docs": "https://docs.skylos.dev",
+    "homepage": "https://skylos.dev",
+    "pypi": "https://pypi.org/project/skylos/",
+    "mcp_docs": "https://docs.skylos.dev/mcp-server"
+  },
+  "license_notes": {
+    "repository": "Apache-2.0 (verified in LICENSE and pyproject.toml)."
+  },
+  "security_audit": {
+    "status": "clean",
+    "audited_files": 5804,
+    "notes": [
+      "Zero LeaderboardCoup IOCs and zero remote pipe-to-shell installers.",
+      "One BiDi control occurrence strictly inside test/test_injection_stray_marks.py (stray-mark detection regression fixture); zero hidden Unicode controls in non-test files.",
+      "One compiled upstream Go analyzer binary tracked at skylos/engines/go/skylos-go; zero upstream source files, binaries, or images are vendored into jeo-skills."
+    ]
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "size": 28158,
+      "sha256": "64a46e14118a83f04ddefab03581241ef549ac225c5d6176d230a798268aec71",
+      "url": "https://github.com/duriantaco/skylos/blob/8cbb86e0b57f28d9bc816b64a18d501089c6f01c/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "size": 10754,
+      "sha256": "be403053bcdc15e0be8c51f29331e1944de1eef7f4ef213f8933bfc2ce233014",
+      "url": "https://github.com/duriantaco/skylos/blob/8cbb86e0b57f28d9bc816b64a18d501089c6f01c/LICENSE"
+    },
+    {
+      "path": "SECURITY.md",
+      "size": 1885,
+      "sha256": "15ca766c9841580edbb0fefb693c2414c32a34b58f1f81d0248f90d52afe0945",
+      "url": "https://github.com/duriantaco/skylos/blob/8cbb86e0b57f28d9bc816b64a18d501089c6f01c/SECURITY.md"
+    },
+    {
+      "path": "pyproject.toml",
+      "size": 5516,
+      "sha256": "0ccd9872ac864d7dc44f92a1fa9a5ca2a586f53b66c5d383333e0ce0ba17e794",
+      "url": "https://github.com/duriantaco/skylos/blob/8cbb86e0b57f28d9bc816b64a18d501089c6f01c/pyproject.toml"
+    },
+    {
+      "path": "action.yml",
+      "size": 17874,
+      "sha256": "cbacdbd1be22c34a8d544783f2eac236343a7bed6b775bfa976f504ce1613d5a",
+      "url": "https://github.com/duriantaco/skylos/blob/8cbb86e0b57f28d9bc816b64a18d501089c6f01c/action.yml"
+    },
+    {
+      "path": "server.json",
+      "size": 1144,
+      "sha256": "00ee6be1d29879c65d47d319cd9ab6790c114b521b27e98465f6d34e8e308a21",
+      "url": "https://github.com/duriantaco/skylos/blob/8cbb86e0b57f28d9bc816b64a18d501089c6f01c/server.json"
+    },
+    {
+      "path": ".pre-commit-hooks.yaml",
+      "size": 412,
+      "sha256": "3194f3f2b364b50b6a24e90afe747614ed0c994d5ab9b8dafa90a80fa78426c8",
+      "url": "https://github.com/duriantaco/skylos/blob/8cbb86e0b57f28d9bc816b64a18d501089c6f01c/.pre-commit-hooks.yaml"
+    },
+    {
+      "path": "docs/commands.md",
+      "size": 18345,
+      "sha256": "b97079d50b74a50faee8867eedc673b58dd8627fb72ae614ef126e66778bf076",
+      "url": "https://github.com/duriantaco/skylos/blob/8cbb86e0b57f28d9bc816b64a18d501089c6f01c/docs/commands.md"
+    },
+    {
+      "path": "docs/configuration.md",
+      "size": 11014,
+      "sha256": "f56e9bbfaac013a8b43bf8224b0f08073a682caa5aba36146e9db4b0975e7a00",
+      "url": "https://github.com/duriantaco/skylos/blob/8cbb86e0b57f28d9bc816b64a18d501089c6f01c/docs/configuration.md"
+    },
+    {
+      "path": "docs/done-gate.md",
+      "size": 102978,
+      "sha256": "f89f225eb44f6aadfbeef18934461c146ab75dfdfbef20b549eb377f88ef9bd9",
+      "url": "https://github.com/duriantaco/skylos/blob/8cbb86e0b57f28d9bc816b64a18d501089c6f01c/docs/done-gate.md"
+    },
+    {
+      "path": "docs/privacy-and-network.md",
+      "size": 16094,
+      "sha256": "905488493190b3638c940701a261e22dae84e1fd19fcd86834db6a4a263a140c",
+      "url": "https://github.com/duriantaco/skylos/blob/8cbb86e0b57f28d9bc816b64a18d501089c6f01c/docs/privacy-and-network.md"
+    },
+    {
+      "path": "docs/dead-code-language-plan.md",
+      "size": 15174,
+      "sha256": "1470564e135d81ac06fec48d2db9b269bc4134e49fd3ea3ab8db7350e3137f31",
+      "url": "https://github.com/duriantaco/skylos/blob/8cbb86e0b57f28d9bc816b64a18d501089c6f01c/docs/dead-code-language-plan.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "skylos"
+    },
+    {
+      "name": "python3"
+    },
+    {
+      "name": "pip"
+    },
+    {
+      "name": "uv"
+    },
+    {
+      "name": "git"
+    },
+    {
+      "name": "docker"
+    },
+    {
+      "name": "go"
+    },
+    {
+      "name": "trivy"
+    }
+  ]
+}

@@ -3564,6 +3564,18 @@ python3 "$SKILLS_ROOT/blender-mcp/scripts/blender-mcp-check.py" posture
 ```
 
 - Zero upstream source code, binaries, or model weights are vendored. Blanket setup must not install npm/Cargo/uv packages, run remote pipe-to-shell scripts, launch editors, or download external 3D/audio assets. Route non-GPL (`Apache-2.0`) Blender MCP workflows to `rust-blender-mcp`. Do **not** install local `Tencent-Hunyuan/Hunyuan3D-2` in excluded jurisdictions (South Korea, EU, UK).
+
+### Skylos Coding-Agent PR Gate, SAST & Dead-Code Operator (On-Demand)
+
+The [`skylos`](.agent-skills/skylos/SKILL.md) ([`duriantaco/skylos`](https://github.com/duriantaco/skylos) `v5.14.0` @ `8cbb86e0b57f28d9bc816b64a18d501089c6f01c`, `Apache-2.0`) skill packages source-pinned operator guidance for local-first static analysis (dead code, SAST, secrets, SCA, AI-code defects), coding-agent guardrails (`skylos done`, `skylos verify`, real-time hooks), static AI-app defense checks (`skylos discover`, `skylos defend`), and diff-scoped CI PR gates (`skylos cicd init --no-upload`, `skylos cicd gate`):
+
+```bash
+python3 "$SKILLS_ROOT/skylos/scripts/preflight.py" --json
+```
+
+- Zero upstream source files, binaries, or images are vendored; 5,804 tracked files audited cleanly (`0` IOCs, `1` BiDi control strictly in test fixture `test/test_injection_stray_marks.py`, `1` compiled upstream Go binary `skylos/engines/go/skylos-go`, 12 SHA-256 digests in `references/source.json`). Python `>=3.11`, optional extras (`skylos[llm]`, `skylos[verdict]`, `skylos[dart]` requiring a C compiler with no wheels, `skylos[postgres]`), Go (only if building `skylos-go` outside prebuilt wheels), and Trivy (for `skylos image scan`) remain on demand.
+- **Privacy, egress & MCP auth boundaries**: core local scans require no account or LLM and send nothing to Skylos Cloud unless `skylos cloud` or `--upload` is invoked (exception: `skylos ingest claude-security` uploads by default unless `--no-upload`). Set `SKYLOS_NO_TELEMETRY=1` to disable PyPI upgrade notices, `--no-dependency-hallucinations` (or `unknown_imports = "off"`) to skip registry checks, and `SKYLOS_CUSTOM_RULES='[]'` to skip Cloud custom-rule sync when a token is present. In `skylos mcp`, without `SKYLOS_API_KEY`, only `analyze` (5 calls/day) and the 8 local graph/change-map tools work; `sse`/`streamable-http` require `SKYLOS_MCP_TOKEN` (`>=16` chars).
+- **Language-depth & gating boundaries**: Python is deepest; Rust dead code is experimental (`--confidence 40`), C++ is narrow file-local, and Shell has no dead-code engine. `skylos verify` local/workspace API proof supports Python, TS/JS, Go, and Java only (others return exit `2` incomplete); `skylos done` test-tampering inventory covers Python/JS/TS (full) and Go (deletions are advice). Confirm before `skylos clean --apply`, `skylos agent install-hooks`, `skylos agent harden --write`, `--allow-coverage-execution`, `skylos cloud`/`--upload`, or `skylos[llm]` / `TYPESAFE_API_KEY` calls.
 ---
 
 ## Guard Boundaries

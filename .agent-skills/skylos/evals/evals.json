@@ -1,0 +1,65 @@
+{
+  "skill_name": "skylos",
+  "evals": [
+    {
+      "id": "local-scan-and-pr-diff-gate",
+      "prompt": "How do I run all local Skylos checks on only the lines changed against origin/main and add a pull-request gate in GitHub Actions without sending anything to Skylos Cloud?",
+      "expected_output": "Runs skylos . -a --diff origin/main --gate locally and skylos cicd init --no-upload to generate a local-only CI workflow, explaining exit codes 0 (pass), 1 (gate/strict/concise failure), and 2 (incomplete analysis, never treat as clean).",
+      "assertions": [
+        "Recommends skylos . -a --diff origin/main --gate for diff-scoped local checks.",
+        "Recommends skylos cicd init --no-upload for local-only CI without Cloud uploads.",
+        "Explains exit code 2 means incomplete analysis and must not be treated as a clean pass."
+      ]
+    },
+    {
+      "id": "coding-agent-done-gate-and-hooks",
+      "prompt": "An AI coding agent keeps deleting failing tests, silencing linter rules, or passing --no-verify before claiming a task is done. Which Skylos commands stop this during edits and before merge?",
+      "expected_output": "Uses skylos agent install-hooks (with --codex or --cursor when needed) to guard edits, secret reads, package installs, and --no-verify bypasses, plus skylos done --base main to rerun tests and block deleted/skipped/rigged tests (reading [tool.skylos.done] from the base branch) and skylos verify --diff for deterministic no-LLM AI-code checks.",
+      "assertions": [
+        "Recommends skylos agent install-hooks for real-time edit, install, secret-read, and --no-verify protection.",
+        "Recommends skylos done --base main and notes [tool.skylos.done] is read from the base branch with test_command required for non-pytest runners.",
+        "Distinguishes skylos verify (no-LLM static verifier) from skylos agent verify (LLM/Jev dead-code review) and skylos . --verify (Skylos Cloud prover)."
+      ]
+    },
+    {
+      "id": "config-entrypoints-and-overrides",
+      "prompt": "Skylos reports false-positive unused code for a dynamically loaded Celery app and a plugin directory, plus SKY-D212 in a local developer CLI wrapper. How should I configure this in a multi-language repo without pyproject.toml?",
+      "expected_output": "Uses skylos.toml or .skylos.toml (precedence: .skylos.toml > skylos.toml > pyproject.toml), declares reachability roots via [dead_code] entrypoint_paths or [[dead_code.entrypoints]] with exact type and full_name after checking skylos whitelist --suggest ., and scopes ignore = [\"SKY-D212\"] with a reason under [overrides.\"tools/cli/**\"].",
+      "assertions": [
+        "States config precedence .skylos.toml > skylos.toml > pyproject.toml and uses skylos.toml when pyproject.toml is absent.",
+        "Uses skylos whitelist --suggest . and [dead_code] entrypoints / entrypoint_paths instead of a broad app whitelist.",
+        "Uses [overrides.\"<glob>\"] with ignore = [\"SKY-D212\"] and a documented reason."
+      ]
+    },
+    {
+      "id": "language-depth-and-extras-caveats",
+      "prompt": "Can Skylos verify Rust, PHP, Dart, PostgreSQL, and Shell changes with the same depth as Python in skylos verify and skylos done?",
+      "expected_output": "Explains Python is deepest while Rust dead code is experimental (--confidence 40), C++ is narrow file-local, and Shell has no dead-code engine. Notes skylos verify local/workspace API proof covers only Python, TS/JS, Go, and Java (other languages exit 2 incomplete), skylos done test-tampering inventory covers Python/JS/TS (full) and Go (deletions are advice), skylos[dart] compiles C from source with no wheels, and skylos[postgres] requires pglast with --quality --danger.",
+      "assertions": [
+        "States Python is deepest and notes Rust dead code is experimental (--confidence 40) and Shell has no dead-code engine.",
+        "States skylos verify local/workspace API proof covers only Python, TS/JS, Go, and Java, returning exit 2 incomplete for others.",
+        "Notes skylos[dart] compiles C from source and skylos[postgres] requires pglast with --quality --danger."
+      ]
+    },
+    {
+      "id": "privacy-network-and-mcp-auth",
+      "prompt": "What network requests does Skylos make during local scans, and does skylos mcp require SKYLOS_API_KEY?",
+      "expected_output": "Explains core local dead-code scans stay offline with no analytics, lists explicit opt-outs (SKYLOS_NO_TELEMETRY=1, --no-dependency-hallucinations, SKYLOS_CUSTOM_RULES='[]', --no-upload including for skylos ingest claude-security), notes --sca queries OSV (and --sca-threat-intel queries FIRST EPSS and CISA KEV), and clarifies that while the local CLI needs no key, skylos mcp without SKYLOS_API_KEY allows only analyze (5 calls/day) plus the 8 local graph/change-map tools.",
+      "assertions": [
+        "Mentions SKYLOS_NO_TELEMETRY=1, --no-dependency-hallucinations, and --no-upload (including skylos ingest claude-security).",
+        "Notes --sca queries api.osv.dev (package names/versions only) and --sca-threat-intel adds FIRST EPSS/CISA KEV.",
+        "States skylos mcp without SKYLOS_API_KEY only exposes analyze (5 calls/day) and the 8 local graph/change-map tools, while sse/streamable-http require SKYLOS_MCP_TOKEN."
+      ]
+    },
+    {
+      "id": "sibling-routing-boundaries",
+      "prompt": "Should I use skylos to run dynamic jailbreak red-teaming against an LLM endpoint, perform a multi-phase isolated-agent deep vulnerability audit, or run a Standards vs Spec PR review?",
+      "expected_output": "Routes dynamic LLM prompt red-teaming and jailbreak evals to promptfoo, multi-phase isolated-agent deep vulnerability discovery audits to security-audit-skill, and two-axis Standards + Spec PR review to code-review (keeping static OWASP guardrails via skylos defend and deterministic PR gates via skylos inside skylos).",
+      "assertions": [
+        "Routes dynamic LLM prompt red-teaming/jailbreaks to promptfoo.",
+        "Routes multi-phase isolated-agent vulnerability discovery audits to security-audit-skill.",
+        "Routes two-axis Standards + Spec PR code review to code-review."
+      ]
+    }
+  ]
+}

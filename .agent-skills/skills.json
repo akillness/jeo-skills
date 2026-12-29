@@ -1,7 +1,7 @@
 {
   "version": "2.1.0",
   "generated": "2026-10-21",
-  "skill_count": 637,
+  "skill_count": 638,
   "taxonomy": {
     "web": {
       "subcategories": [
@@ -641,7 +641,8 @@
       "likec4",
       "rattle",
       "spannercg",
-      "pdd-kit"
+      "pdd-kit",
+      "skylos"
     ],
     "research": [
       "academic-research",
@@ -1385,7 +1386,8 @@
         "fast-anything",
         "100x-engineer",
         "rattle",
-        "pdd-kit"
+        "pdd-kit",
+        "skylos"
       ],
       "testing": [
         "scaffold-exercises",
@@ -2895,9 +2897,10 @@
         "safe-anything",
         "security-audit-skill",
         "snyk-agent-scan",
-        "security-best-practices"
+        "security-best-practices",
+        "skylos"
       ],
-      "note": "Distinct defensive security contracts: cve-mcp-server (mukul975/cve-mcp-server at d666bac3743574cecc98bcbf524558c2bf0d8e61, Apache-2.0) provides read-only FastMCP CVE triage and threat-intelligence enrichment across 28 tools and 21 wired plus 2 unwired APIs, distinct from static detection rules (agentic-attack-detections), Rust SAST (safe-anything), Cloudflare multi-phase code audits (security-audit-skill), MCP/agent supply-chain scanning (snyk-agent-scan), and web/API hardening (security-best-practices)."
+      "note": "Distinct defensive security contracts: cve-mcp-server (mukul975/cve-mcp-server at d666bac3743574cecc98bcbf524558c2bf0d8e61, Apache-2.0) provides read-only FastMCP CVE triage and threat-intelligence enrichment across 28 tools and 21 wired plus 2 unwired APIs, distinct from static detection rules (agentic-attack-detections), Rust SAST (safe-anything), Cloudflare multi-phase code audits (security-audit-skill), MCP/agent supply-chain scanning (snyk-agent-scan), and web/API hardening (security-best-practices); and skylos provides local/CI static SAST, secrets, SCA, AI-defect, dead-code, and coding-agent PR gates."
     },
     "web-3d-game-engines": {
       "mode": "adjacent",
@@ -2942,6 +2945,18 @@
         "performance-optimization"
       ],
       "note": "Distinct computational and analytical roles: rustworkx provides high-performance Rust-backed Python graph/DAG structures and the rustworkx-core petgraph crate; data-analysis covers tabular EDA and reporting; scientific-agent-skills routes K-Dense scientific domain packs; fast-anything ports arbitrary slow hot functions to Rust; performance-optimization runs measurement-led profiling."
+    },
+    "coding-agent-pr-gates": {
+      "mode": "adjacent",
+      "members": [
+        "skylos",
+        "code-review",
+        "open-code-review",
+        "safe-anything",
+        "security-audit-skill",
+        "promptfoo"
+      ],
+      "note": "Distinct coding-agent verification, review, and security scopes: skylos runs deterministic local/CI dead-code, SAST, secrets, SCA, test-tampering done-gate, and AI-app defend checks; code-review and open-code-review perform standards/spec PR review; safe-anything runs single-binary Rust SAST and agent-config scans; security-audit-skill runs multi-phase isolated-agent deep vulnerability discovery; and promptfoo runs dynamic LLM red-teaming and prompt evals."
     }
   },
   "model_policies": {
@@ -20847,6 +20862,26 @@
       "keyword": "rustworkx",
       "version": "1.0.0",
       "source": "https://github.com/Qiskit/rustworkx"
+    },
+    {
+      "name": "skylos",
+      "category": "engineering",
+      "subcategory": "code-quality",
+      "interface": "hybrid",
+      "path": "skylos/SKILL.md",
+      "description": "Operate duriantaco/skylos (v5.14.0, Apache-2.0), a local-first static checker and coding-agent PR gate that catches dead code, security bugs, hard-coded secrets, vulnerable dependencies, AI-code mistakes, and deleted or skipped tests. Use when running skylos . -a, diff-scoped CI gates (skylos cicd init --no-upload, skylos cicd gate), coding-agent guardrails (skylos done --base main, skylos verify, skylos agent install-hooks), static AI-app defense checks (skylos discover, skylos defend), or skylos mcp. Do not use for dynamic LLM red teaming (promptfoo), multi-phase isolated-agent audits (security-audit-skill), Rust SAST (safe-anything), two-axis PR review (code-review), CVE lookups (cve-mcp-server), Snyk MCP scans (snyk-agent-scan), formal proofs (pdd-kit), or writing tests (tdd). Triggers on: skylos, duriantaco/skylos, skylos done, skylos verify, skylos defend, coding-agent PR gate, test tampering check, dead code scanner, hallucinated package check.",
+      "tags": [
+        "skylos",
+        "pr-gate",
+        "sast",
+        "dead-code",
+        "secret-scanning",
+        "sca",
+        "coding-agent-guardrails",
+        "test-tampering",
+        "ai-code-verification",
+        "owasp-llm"
+      ]
     }
   ],
   "expanded_skills": [
