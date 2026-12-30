@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "skill": "openmoonray",
+  "repository": "OpenMoonRay/openmoonray",
+  "branch": "main",
+  "release_tag": "v2026.51.0",
+  "commit": "4d9c3df7ef165d6251f52465ca39df384828fb82",
+  "commit_date": "2026-12-23T18:04:48Z",
+  "pinned_at": "2026-12-30",
+  "license": "Apache-2.0",
+  "official_urls": {
+    "repository": "https://github.com/OpenMoonRay/openmoonray",
+    "homepage": "https://openmoonray.org/",
+    "docs": "https://docs.openmoonray.org/"
+  },
+  "license_notes": {
+    "repository": "Apache-2.0 (verified in LICENSE; third-party notices in THIRD-PARTY.md)."
+  },
+  "security_audit": {
+    "status": "clean",
+    "notes": [
+      "Inspected read-only via GitHub API at pinned commit 4d9c3df7ef165d6251f52465ca39df384828fb82.",
+      "Zero upstream source files, binaries, submodules, or LFS assets are vendored into jeo-skills.",
+      "Zero remote pipe-to-shell installers referenced."
+    ]
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "size": 2722,
+      "sha256": "fed8d7aaeab4c606f4caeb0fde61aa3bbb0df953837c2ce70691d46e7321c9e5",
+      "url": "https://github.com/OpenMoonRay/openmoonray/blob/4d9c3df7ef165d6251f52465ca39df384828fb82/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "size": 10174,
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "url": "https://github.com/OpenMoonRay/openmoonray/blob/4d9c3df7ef165d6251f52465ca39df384828fb82/LICENSE"
+    },
+    {
+      "path": "SECURITY.md",
+      "size": 2396,
+      "sha256": "eec2d9b4a046ecbee1f3311e066234e9f3156abfd42d9a53e4aac693d5576e5d",
+      "url": "https://github.com/OpenMoonRay/openmoonray/blob/4d9c3df7ef165d6251f52465ca39df384828fb82/SECURITY.md"
+    },
+    {
+      "path": "CMakeLists.txt",
+      "size": 3478,
+      "sha256": "4ce7b621f39e14f2cdbfc1860487317cefca9940d500ea28585b4ad19b56d2cc",
+      "url": "https://github.com/OpenMoonRay/openmoonray/blob/4d9c3df7ef165d6251f52465ca39df384828fb82/CMakeLists.txt"
+    },
+    {
+      "path": "CMakePresets.json",
+      "size": 8675,
+      "sha256": "b78ba7ab85e82b9239c399f8d98d55d836c7c5249deb3867c0cdddc8a322871b",
+      "url": "https://github.com/OpenMoonRay/openmoonray/blob/4d9c3df7ef165d6251f52465ca39df384828fb82/CMakePresets.json"
+    },
+    {
+      "path": "building/README.md",
+      "size": 6211,
+      "sha256": "faf5cc82c6e9b9111777b371307c32915497366e64b7edefc8dcd64fbdb51b63",
+      "url": "https://github.com/OpenMoonRay/openmoonray/blob/4d9c3df7ef165d6251f52465ca39df384828fb82/building/README.md"
+    },
+    {
+      "path": "building/macOS/README.md",
+      "size": 6548,
+      "sha256": "6103359ebfc5e5c8ab1b4f8d150ac7e4c3664a422c4403369f963e1dd7d00e6a",
+      "url": "https://github.com/OpenMoonRay/openmoonray/blob/4d9c3df7ef165d6251f52465ca39df384828fb82/building/macOS/README.md"
+    },
+    {
+      "path": "building/Rocky9/README.md",
+      "size": 8565,
+      "sha256": "801ae6e97246865d60ac55ce6710bd40a9d11812c4014d77595fc115597e0235",
+      "url": "https://github.com/OpenMoonRay/openmoonray/blob/4d9c3df7ef165d6251f52465ca39df384828fb82/building/Rocky9/README.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "cmake"
+    },
+    {
+      "name": "git"
+    },
+    {
+      "name": "git-lfs"
+    },
+    {
+      "name": "moonray"
+    },
+    {
+      "name": "usdrecord"
+    },
+    {
+      "name": "xcodebuild"
+    }
+  ]
+}

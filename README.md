@@ -366,11 +366,11 @@ node ~/.agents/jev/jev-harness.mjs --profile "${JEV_PROFILE:?Select the current 
 
 ## 📚 Skills List
 
-> Generated from `.agent-skills/skills.json` · 638 skills · expand a category to see its skills.
+> Generated from `.agent-skills/skills.json` · 648 skills · expand a category to see its skills.
 
-### 🌐 Web (95)
+### 🌐 Web (98)
 
-Subcategories: `frontend` (19), `backend` (4), `design` (22), `api` (2), `auth` (1), `data` (16), `testing` (6), `accessibility` (1), `performance` (1), `graphics` (16), `capture` (7)
+Subcategories: `frontend` (19), `backend` (4), `design` (22), `api` (2), `auth` (1), `data` (16), `testing` (6), `accessibility` (1), `performance` (1), `graphics` (19), `capture` (7)
 
 <details>
 <summary>Show Web skills</summary>
@@ -472,6 +472,9 @@ Subcategories: `frontend` (19), `backend` (4), `design` (22), `api` (2), `auth` 
 | `pattern-craft` |
 | `flexoki` |
 | `figma-to-code` |
+| `three-geospatial` |
+| `spark` |
+| `open-3d-skills` |
 
 </details>
 
@@ -526,9 +529,9 @@ Subcategories: `deployment` (3), `environment` (2), `observability` (4), `securi
 
 </details>
 
-### 🎮 Game (82)
+### 🎮 Game (88)
 
-Subcategories: `client` (14), `web` (9), `server` (1), `design-ui` (11), `audio` (1), `animation` (5), `motion-vfx` (6), `sprite-image` (4), `art-resources` (6), `storytelling` (0), `tooling` (17), `qa-performance` (6), `release` (2)
+Subcategories: `client` (15), `web` (9), `server` (1), `design-ui` (11), `audio` (1), `animation` (6), `motion-vfx` (6), `sprite-image` (4), `art-resources` (9), `storytelling` (0), `tooling` (18), `qa-performance` (6), `release` (2)
 
 <details>
 <summary>Show Game skills</summary>
@@ -617,12 +620,18 @@ Subcategories: `client` (14), `web` (9), `server` (1), `design-ui` (11), `audio`
 | `babylonjs` |
 | `bevy` |
 | `three-quarks` |
+| `filament` |
+| `mesh2motion` |
+| `meshlab` |
+| `infinigen` |
+| `dream-textures` |
+| `polyhavenassets` |
 
 </details>
 
-### 🎬 Creative Media (72)
+### 🎬 Creative Media (73)
 
-Subcategories: `image` (14), `video` (27), `motion` (9), `audio` (4), `presentation` (1), `diagram` (3), `design` (12), `capture` (0), `storytelling` (2)
+Subcategories: `image` (14), `video` (27), `motion` (9), `audio` (4), `presentation` (1), `diagram` (3), `design` (13), `capture` (0), `storytelling` (2)
 
 <details>
 <summary>Show Creative Media skills</summary>
@@ -701,6 +710,7 @@ Subcategories: `image` (14), `video` (27), `motion` (9), `audio` (4), `presentat
 | `fluentui-emoji` |
 | `app-store-screenshots` |
 | `tonejs` |
+| `openmoonray` |
 
 </details>
 

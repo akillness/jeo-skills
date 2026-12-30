@@ -1,0 +1,18 @@
+N:mesh2motion
+D:Operate Mesh2Motion/mesh2motion-app (dual license: MIT code and CC0-1.0 core models, rigs, and animations; per-variation CC-BY licenses noted in the static API), an open-source web app for importing GLB/GLTF 3D models, f
+G:mesh2motion game animation rigging auto-rigging glb gltf skeleton mixamo-alternative cc0
+U[5]:
+  Import a GLB/GLTF 3D mesh, choose one of the 9 built-in skeleton rigs (human, fox, bird, dragon, kaiju, spider
+  Self-host Mesh2Motion with Node.js 24 (npm install && npm run dev) or Docker Compose (docker compose up)
+  Query or integrate the static read-only /api/*.json catalog (rigs.json, rigs/:rig_id.json, variations.json, an
+  Verify dual-license boundaries (MIT code vs CC0-1.0 core assets vs per-variation CC-BY attribution)
+  Sibling Routing
+S[6]{n,action}:
+  1,Run offline preflight first
+  2,Check dual license and per-variation attribution before redistributing assets
+  3,Application code and software (LICENSE-MIT.MD): MIT
+  4,Core 3D models; blend files; rigs; and animations (LICENSE-CC0.MD): CC0-1.0 public domain dedication. Source B
+  5,Model variations exception (API.md): individual variation entries in /api/rigs/:rig_id/variations.json carry p
+  6,Run the browser app locally or in Docker
+R[1]:
+  Pinned upstream commit 342da14956893dab0d2a4687588c2ce09f423e01

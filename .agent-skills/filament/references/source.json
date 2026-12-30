@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "skill": "filament",
+  "repository": "google/filament",
+  "branch": "main",
+  "release_tag": "v1.82.0",
+  "commit": "4ba9a34739acd325f3fad13cbd5fde3ca8b33eac",
+  "commit_date": "2026-12-29T19:24:21Z",
+  "pinned_at": "2026-12-30",
+  "license": "Apache-2.0",
+  "official_urls": {
+    "repository": "https://github.com/google/filament",
+    "homepage": "https://google.github.io/filament/",
+    "releases": "https://github.com/google/filament/releases"
+  },
+  "license_notes": {
+    "repository": "Apache-2.0 (verified in root LICENSE)."
+  },
+  "security_audit": {
+    "status": "clean",
+    "notes": [
+      "Inspected read-only via GitHub API at pinned commit 4ba9a34739acd325f3fad13cbd5fde3ca8b33eac.",
+      "Zero upstream source files, binaries, or images are vendored into jeo-skills.",
+      "Zero remote pipe-to-shell installers referenced."
+    ]
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "size": 15688,
+      "sha256": "c2d1ac0494b4de25f127870b73a51a1afe4fa792fc3059aa37aaf0780e019de2",
+      "url": "https://github.com/google/filament/blob/4ba9a34739acd325f3fad13cbd5fde3ca8b33eac/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "size": 11362,
+      "sha256": "02d70b593dd8e9355dd8e1ca8d13c303bee5bcaf3065b66ff6e4f534e1e6a2c1",
+      "url": "https://github.com/google/filament/blob/4ba9a34739acd325f3fad13cbd5fde3ca8b33eac/LICENSE"
+    },
+    {
+      "path": "BUILDING.md",
+      "size": 20778,
+      "sha256": "a40c29cdae2214e6a9460135c0aeca0752c19208bcae9c01ab8e0051437c5e82",
+      "url": "https://github.com/google/filament/blob/4ba9a34739acd325f3fad13cbd5fde3ca8b33eac/BUILDING.md"
+    },
+    {
+      "path": "SECURITY.md",
+      "size": 1858,
+      "sha256": "80887355a199729895fcd224b5dcee391bf67cc94d6954cc4ab5938a357d3a2a",
+      "url": "https://github.com/google/filament/blob/4ba9a34739acd325f3fad13cbd5fde3ca8b33eac/SECURITY.md"
+    },
+    {
+      "path": "CMakeLists.txt",
+      "size": 46219,
+      "sha256": "6c73d3fc48c13c5022a7c462e1f3f31399b2201a0a57fdb39b7287beee8a76d6",
+      "url": "https://github.com/google/filament/blob/4ba9a34739acd325f3fad13cbd5fde3ca8b33eac/CMakeLists.txt"
+    },
+    {
+      "path": "NEW_RELEASE_NOTES.md",
+      "size": 458,
+      "sha256": "3aae417c323a1b44926b6b3ce46db20f10da0850cebb042eec52a0786570046b",
+      "url": "https://github.com/google/filament/blob/4ba9a34739acd325f3fad13cbd5fde3ca8b33eac/NEW_RELEASE_NOTES.md"
+    },
+    {
+      "path": "web/README.md",
+      "size": 4066,
+      "sha256": "01304bac6e730327c6486a28cb052b9e2c5b31236c954bbbccb6e9f02d92ee78",
+      "url": "https://github.com/google/filament/blob/4ba9a34739acd325f3fad13cbd5fde3ca8b33eac/web/README.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "cmake"
+    },
+    {
+      "name": "ninja"
+    },
+    {
+      "name": "clang"
+    },
+    {
+      "name": "matc"
+    },
+    {
+      "name": "cmgen"
+    },
+    {
+      "name": "git"
+    },
+    {
+      "name": "python3"
+    },
+    {
+      "name": "emcc"
+    }
+  ]
+}

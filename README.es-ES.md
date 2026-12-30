@@ -369,11 +369,11 @@ Consulta la [guía de instalación](setup-all-skills-prompt.md#jev-control-plane
 
 ## 📚 Lista de Habilidades
 
-> Generado desde `.agent-skills/skills.json` · 638 habilidades · despliega una categoría para ver sus habilidades.
+> Generado desde `.agent-skills/skills.json` · 648 habilidades · despliega una categoría para ver sus habilidades.
 
-### 🌐 Web (95)
+### 🌐 Web (98)
 
-Subcategorías: `frontend` (19), `backend` (4), `design` (22), `api` (2), `auth` (1), `data` (16), `testing` (6), `accessibility` (1), `performance` (1), `graphics` (16), `capture` (7)
+Subcategorías: `frontend` (19), `backend` (4), `design` (22), `api` (2), `auth` (1), `data` (16), `testing` (6), `accessibility` (1), `performance` (1), `graphics` (19), `capture` (7)
 
 <details>
 <summary>Ver habilidades</summary>
@@ -475,6 +475,9 @@ Subcategorías: `frontend` (19), `backend` (4), `design` (22), `api` (2), `auth`
 | `pattern-craft` |
 | `flexoki` |
 | `figma-to-code` |
+| `three-geospatial` |
+| `spark` |
+| `open-3d-skills` |
 
 </details>
 
@@ -529,9 +532,9 @@ Subcategorías: `deployment` (3), `environment` (2), `observability` (4), `secur
 
 </details>
 
-### 🎮 Juego (82)
+### 🎮 Juego (88)
 
-Subcategorías: `client` (14), `web` (9), `server` (1), `design-ui` (11), `audio` (1), `animation` (5), `motion-vfx` (6), `sprite-image` (4), `art-resources` (6), `storytelling` (0), `tooling` (17), `qa-performance` (6), `release` (2)
+Subcategorías: `client` (15), `web` (9), `server` (1), `design-ui` (11), `audio` (1), `animation` (6), `motion-vfx` (6), `sprite-image` (4), `art-resources` (9), `storytelling` (0), `tooling` (18), `qa-performance` (6), `release` (2)
 
 <details>
 <summary>Ver habilidades</summary>
@@ -620,12 +623,18 @@ Subcategorías: `client` (14), `web` (9), `server` (1), `design-ui` (11), `audio
 | `babylonjs` |
 | `bevy` |
 | `three-quarks` |
+| `filament` |
+| `mesh2motion` |
+| `meshlab` |
+| `infinigen` |
+| `dream-textures` |
+| `polyhavenassets` |
 
 </details>
 
-### 🎬 Medios Creativos (72)
+### 🎬 Medios Creativos (73)
 
-Subcategorías: `image` (14), `video` (27), `motion` (9), `audio` (4), `presentation` (1), `diagram` (3), `design` (12), `capture` (0), `storytelling` (2)
+Subcategorías: `image` (14), `video` (27), `motion` (9), `audio` (4), `presentation` (1), `diagram` (3), `design` (13), `capture` (0), `storytelling` (2)
 
 <details>
 <summary>Ver habilidades</summary>
@@ -704,6 +713,7 @@ Subcategorías: `image` (14), `video` (27), `motion` (9), `audio` (4), `presenta
 | `fluentui-emoji` |
 | `app-store-screenshots` |
 | `tonejs` |
+| `openmoonray` |
 
 </details>
 

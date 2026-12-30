@@ -1,0 +1,41 @@
+{
+  "skill_name": "mesh2motion",
+  "evals": [
+    {
+      "id": "dual-license-and-ccby-variations",
+      "prompt": "What is the license for Mesh2Motion's code versus its 3D models, rigs, animations, and community variation models?",
+      "expected_output": "Distinguishes LICENSE-MIT.MD (MIT for application code/software), LICENSE-CC0.MD (CC0-1.0 for core 3D models, blend files, rigs, and animations), and per-variation license/attribution fields in /api/rigs/:rig_id/variations.json where non-CC0 items (such as CC-BY) require displaying attribution.",
+      "assertions": [
+        "States code is MIT (LICENSE-MIT.MD) and core models/rigs/animations are CC0-1.0 (LICENSE-CC0.MD).",
+        "Notes variation models in variations.json can carry CC-BY licenses requiring attribution."
+      ]
+    },
+    {
+      "id": "static-api-build-config",
+      "prompt": "How do I build Mesh2Motion so its static /api JSON endpoints return absolute URLs instead of root-relative paths?",
+      "expected_output": "Sets M2M_API_BASE_URL at build time (for example M2M_API_BASE_URL=https://app.mesh2motion.org npm run build) because src/api/StaticApi.ts writes static JSON into dist/api/ at build time.",
+      "assertions": [
+        "Recommends setting M2M_API_BASE_URL before running npm run build.",
+        "Notes the /api endpoints are read-only static JSON files generated into dist/api/."
+      ]
+    },
+    {
+      "id": "supported-rigs-and-formats",
+      "prompt": "Which mesh formats and built-in skeleton rigs does Mesh2Motion support?",
+      "expected_output": "States import/export uses GLB/GLTF and lists the 9 rig IDs: human, fox, bird, dragon, kaiju, spider, snake, fish, and horse.",
+      "assertions": [
+        "States GLB/GLTF import and export.",
+        "Lists the 9 rig IDs including human, fox, bird, dragon, kaiju, spider, snake, fish, and horse."
+      ]
+    },
+    {
+      "id": "sibling-routing-boundaries",
+      "prompt": "Should I use Mesh2Motion for C++ runtime skeletal playback or video-to-Mixamo motion capture?",
+      "expected_output": "Routes C++ runtime skeletal animation playback to ozz-animation and video-to-Mixamo body motion extraction to motion2mixamo, keeping browser GLB rigging/export in mesh2motion.",
+      "assertions": [
+        "Routes C++ runtime skeletal playback to ozz-animation.",
+        "Routes video-to-Mixamo capture to motion2mixamo."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "skill": "spark",
+  "repository": "sparkjsdev/spark",
+  "branch": "main",
+  "release_tag": "v2.5.0",
+  "commit": "6af54f082c6d11a39418e6ca50a17bccb45170c6",
+  "commit_date": "2026-12-25T18:38:07Z",
+  "pinned_at": "2026-12-30",
+  "license": "MIT",
+  "official_urls": {
+    "repository": "https://github.com/sparkjsdev/spark",
+    "homepage": "https://sparkjs.dev/",
+    "npm": "https://www.npmjs.com/package/@sparkjsdev/spark"
+  },
+  "license_notes": {
+    "repository": "MIT (verified in root LICENSE)."
+  },
+  "security_audit": {
+    "status": "clean",
+    "notes": [
+      "Inspected read-only via GitHub API at pinned commit 6af54f082c6d11a39418e6ca50a17bccb45170c6.",
+      "Zero upstream source files, binaries, WASM bundles, or images are vendored into jeo-skills.",
+      "Zero remote pipe-to-shell installers referenced."
+    ]
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "size": 6320,
+      "sha256": "02970041dd4aebe1d65fd52488118480fe6081a614b928966370c70a8a395d17",
+      "url": "https://github.com/sparkjsdev/spark/blob/6af54f082c6d11a39418e6ca50a17bccb45170c6/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "size": 1088,
+      "sha256": "51829693e5dccd9ca1daa093991faac3aaa93238eb8fd5f5cb4130af85791d64",
+      "url": "https://github.com/sparkjsdev/spark/blob/6af54f082c6d11a39418e6ca50a17bccb45170c6/LICENSE"
+    },
+    {
+      "path": "package.json",
+      "size": 3426,
+      "sha256": "0588e5c1b4f647a4987c8454cd5307d7b321011e2fd379c7a62718c0a1c803bc",
+      "url": "https://github.com/sparkjsdev/spark/blob/6af54f082c6d11a39418e6ca50a17bccb45170c6/package.json"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "size": 22904,
+      "sha256": "6befe0642f78a4b460fc4d8758ca4d41c5d7d6b2b0659b6e5b699872f774cf00",
+      "url": "https://github.com/sparkjsdev/spark/blob/6af54f082c6d11a39418e6ca50a17bccb45170c6/CHANGELOG.md"
+    },
+    {
+      "path": "mkdocs.yml",
+      "size": 1387,
+      "sha256": "a8edb25ddbae620895d6eb1ec04f4e4777bbf064dbeedbc6d4845177d08e86b9",
+      "url": "https://github.com/sparkjsdev/spark/blob/6af54f082c6d11a39418e6ca50a17bccb45170c6/mkdocs.yml"
+    },
+    {
+      "path": "src/index.ts",
+      "size": 2563,
+      "sha256": "a1447ad0e10c8f7c450a7d9bfed7d306619a059208dd045319f2f9f21e29501d",
+      "url": "https://github.com/sparkjsdev/spark/blob/6af54f082c6d11a39418e6ca50a17bccb45170c6/src/index.ts"
+    },
+    {
+      "path": "rust/Cargo.toml",
+      "size": 1749,
+      "sha256": "2c651272c8c9bd34d37467ac53dac4f7d0c71132f54539a0d936cf281b72a501",
+      "url": "https://github.com/sparkjsdev/spark/blob/6af54f082c6d11a39418e6ca50a17bccb45170c6/rust/Cargo.toml"
+    }
+  ],
+  "tools": [
+    {
+      "name": "node"
+    },
+    {
+      "name": "npm"
+    },
+    {
+      "name": "cargo"
+    },
+    {
+      "name": "rustc"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

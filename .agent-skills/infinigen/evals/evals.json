@@ -1,0 +1,41 @@
+{
+  "skill_name": "infinigen",
+  "evals": [
+    {
+      "id": "resource-and-minimal-install",
+      "prompt": "I only need single indoor objects in Infinigen on a 16 GB Apple Silicon Mac without compiling C++ terrain extensions. How should I install and what resource limits apply?",
+      "expected_output": "Recommends Python 3.11 with INFINIGEN_MINIMAL_INSTALL=True uv pip install -e . to skip native C++/terrain compilation, notes single Hello World scenes take ~10 min and 16 GB RAM on M1/Linux, single indoor rooms take ~8-13 min CPU with fast_solve.gin, and Terrain CUDA is unavailable on macOS.",
+      "assertions": [
+        "Recommends INFINIGEN_MINIMAL_INSTALL=True to skip C++/terrain compilation.",
+        "Mentions ~16 GB RAM / ~10 min runtime caveat and that Terrain CUDA is Linux-only."
+      ]
+    },
+    {
+      "id": "infinigen-v2-vs-v1-workflow",
+      "prompt": "How does installing and running Infinigen 2.0 differ from legacy Infinigen 1.0 nature generation?",
+      "expected_output": "Explains Infinigen 2.0 is a preview procfunc-based indoor subset exposing infinigen/infinigen2 CLIs installed via uv on Python 3.11, whereas Infinigen 1.0 requires git submodules, native build deps, and pip (not uv) for generate_nature, generate_indoors, and datagen.manage_jobs.",
+      "assertions": [
+        "Distinguishes infinigen2 CLI (2.0 preview) from 1.0 pipelines using pip and submodules.",
+        "States Python ==3.11.* and bpy==4.2.0."
+      ]
+    },
+    {
+      "id": "windows-and-docker-options",
+      "prompt": "Can I run full Infinigen Terrain and OpenGL ground-truth generation natively on Windows x86_64?",
+      "expected_output": "Explains Terrain (CPU/CUDA), OpenGL GT, and Fluid Simulation are unsupported on native Windows x86_64 (only Minimal is experimental), and recommends Linux or Docker (make docker-build / docker-run-no-gpu-opengl).",
+      "assertions": [
+        "States Terrain, OpenGL GT, and Fluid Simulation are unsupported natively on Windows.",
+        "Recommends Linux or Docker workflows."
+      ]
+    },
+    {
+      "id": "sibling-routing-boundaries",
+      "prompt": "Should I use Infinigen to interactively drive Blender via MCP or generate seamless textures inside Blender?",
+      "expected_output": "Routes interactive Blender MCP workflows to blender-mcp or rust-blender-mcp, and AI texture generation inside Blender to dream-textures.",
+      "assertions": [
+        "Routes interactive Blender MCP control to blender-mcp or rust-blender-mcp.",
+        "Routes Blender AI texture generation to dream-textures."
+      ]
+    }
+  ]
+}

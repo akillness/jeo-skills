@@ -1,0 +1,41 @@
+{
+  "skill_name": "openmoonray",
+  "evals": [
+    {
+      "id": "macos-apple-silicon-requirements",
+      "prompt": "What do I need to build OpenMoonRay on an Apple silicon Mac running macOS 26?",
+      "expected_output": "Requires full Xcode.app (Command Line Tools alone cannot compile Metal shaders), running xcodebuild -downloadComponent MetalToolchain on macOS 26, CMake >=3.24 and git-lfs, git clone --recurse-submodules, and profile macos-vfx2026 or macos-vfx2025 (Metal XPU is included automatically). Notes not to install deps via Homebrew because the superbuild builds them.",
+      "assertions": [
+        "States full Xcode.app is required and mentions xcodebuild -downloadComponent MetalToolchain for macOS 26.",
+        "Mentions git clone --recurse-submodules, git-lfs, and macos-vfx2026 with built-in Metal XPU."
+      ]
+    },
+    {
+      "id": "superbuild-work-root-and-rocky9",
+      "prompt": "How do building/CMakePresets.json and root CMakePresets.json relate, and what conflicts on Rocky Linux 9?",
+      "expected_output": "Explains building/CMakePresets.json runs the heavy CMake superbuild downloading and compiling VFX Reference Platform dependencies into MOONRAY_WORK_ROOT, while root presets reuse that dependency context for MoonRay-only rebuilds. Notes system tbb-devel headers conflict with OpenUSD on Rocky Linux 9.",
+      "assertions": [
+        "Distinguishes the superbuild in building/ from root developer presets reusing MOONRAY_WORK_ROOT.",
+        "Notes system tbb-devel conflicts with OpenUSD on Rocky Linux 9."
+      ]
+    },
+    {
+      "id": "smoke-test-and-hydra-cli",
+      "prompt": "How do I verify an installed standalone MoonRay build?",
+      "expected_output": "Runs bash building/scripts/smoke-test.sh against the installed release directory with modes scalar vectorized auto xpu, testing moonray (.rdla) and hdMoonray (via usdrecord).",
+      "assertions": [
+        "Includes building/scripts/smoke-test.sh with execution modes.",
+        "Mentions both moonray (.rdla) and hdMoonray (usdrecord)."
+      ]
+    },
+    {
+      "id": "sibling-routing-boundaries",
+      "prompt": "Should I use OpenMoonRay for a lightweight mobile PBR engine or WebGL2 Gaussian Splatting?",
+      "expected_output": "Routes lightweight real-time mobile/desktop/WASM PBR rendering to filament and browser Gaussian Splatting to spark, keeping production path tracing in openmoonray.",
+      "assertions": [
+        "Routes real-time mobile/WASM PBR to filament.",
+        "Routes browser Gaussian Splatting to spark."
+      ]
+    }
+  ]
+}

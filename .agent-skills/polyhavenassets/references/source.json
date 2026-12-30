@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "skill": "polyhavenassets",
+  "repository": "Poly-Haven/polyhavenassets",
+  "branch": "main",
+  "release_tag": "v1.2.4",
+  "commit": "014da32f2e3a3ac81782451c802efbdc5a00de93",
+  "commit_date": "2026-12-01T14:17:42Z",
+  "pinned_at": "2026-12-30",
+  "license": "GPL-3.0",
+  "official_urls": {
+    "repository": "https://github.com/Poly-Haven/polyhavenassets",
+    "docs": "https://docs.polyhaven.com/en/guides/blender-addon",
+    "migration": "https://phvn.io/extension-migration"
+  },
+  "substitution_note": "Official replacement for the dead HTTP 404 Poly-Haven/polyhaven-blender repository URL.",
+  "license_notes": {
+    "addon": "GPL-3.0 (verified in root LICENSE).",
+    "assets": "Poly Haven assets themselves are free CC0; packaged convenience downloads support funding on Superhive/Patreon."
+  },
+  "security_audit": {
+    "status": "clean",
+    "notes": [
+      "Inspected read-only via GitHub API at pinned commit 014da32f2e3a3ac81782451c802efbdc5a00de93.",
+      "Zero upstream source files, icons, or downloaded assets are vendored into jeo-skills.",
+      "Zero remote pipe-to-shell installers referenced."
+    ]
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "size": 5615,
+      "sha256": "62fb20f15da64ef9f89a6684a9910f317250a0d1d83f577955a8e7d9fd3a50b0",
+      "url": "https://github.com/Poly-Haven/polyhavenassets/blob/014da32f2e3a3ac81782451c802efbdc5a00de93/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "size": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "url": "https://github.com/Poly-Haven/polyhavenassets/blob/014da32f2e3a3ac81782451c802efbdc5a00de93/LICENSE"
+    },
+    {
+      "path": "__init__.py",
+      "size": 9302,
+      "sha256": "38a6e0927a25e599b3a3631bed0fe6a66acb5e8f78badbedd6247aca44ef7111",
+      "url": "https://github.com/Poly-Haven/polyhavenassets/blob/014da32f2e3a3ac81782451c802efbdc5a00de93/__init__.py"
+    },
+    {
+      "path": "constants.py",
+      "size": 2213,
+      "sha256": "4534ee476aac7b097d53100a0e269904fb7ae1bf86a72787678fb77d595a58f8",
+      "url": "https://github.com/Poly-Haven/polyhavenassets/blob/014da32f2e3a3ac81782451c802efbdc5a00de93/constants.py"
+    },
+    {
+      "path": "props.py",
+      "size": 14852,
+      "sha256": "d7f48ebf485534ee4c4cc4dab8ed4266b48aba6ed97d223f3a99e24b18d4bb03",
+      "url": "https://github.com/Poly-Haven/polyhavenassets/blob/014da32f2e3a3ac81782451c802efbdc5a00de93/props.py"
+    },
+    {
+      "path": "blender_assets.cats.txt",
+      "size": 5740,
+      "sha256": "31310a0bdadb325631e443f4ac9e3f0e2b3130449634cdc05b39899e710787b1",
+      "url": "https://github.com/Poly-Haven/polyhavenassets/blob/014da32f2e3a3ac81782451c802efbdc5a00de93/blender_assets.cats.txt"
+    },
+    {
+      "path": "utils/blender_support.py",
+      "size": 827,
+      "sha256": "0592a2f25c3635b5b92f9b456bcf8a6ac200896773ec02af986f417049de14ca",
+      "url": "https://github.com/Poly-Haven/polyhavenassets/blob/014da32f2e3a3ac81782451c802efbdc5a00de93/utils/blender_support.py"
+    }
+  ],
+  "tools": [
+    {
+      "name": "blender"
+    },
+    {
+      "name": "python3"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "skill": "open-3d-skills",
+  "repository": "Moh4696/open-3d-skills",
+  "branch": "main",
+  "release_tag": null,
+  "manifest_version": "1.1.0",
+  "commit": "abb53d2322de84e18c644c4fb43bbddd2cb6ca7e",
+  "commit_date": "2026-11-30T17:25:49Z",
+  "pinned_at": "2026-12-30",
+  "license": "MIT",
+  "official_urls": {
+    "repository": "https://github.com/Moh4696/open-3d-skills"
+  },
+  "license_notes": {
+    "repository": "MIT (verified in root LICENSE)."
+  },
+  "security_audit": {
+    "status": "clean-with-install-restriction",
+    "notes": [
+      "Inspected read-only via GitHub API at pinned commit abb53d2322de84e18c644c4fb43bbddd2cb6ca7e.",
+      "Upstream install.sh advertises a remote pipe-to-shell installer that fetches unpinned main; strictly excluded from jeo-skills docs in favor of pinned-commit manual checkout.",
+      "Zero upstream source files, scripts, or media are vendored into jeo-skills."
+    ]
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "size": 12104,
+      "sha256": "5e389cf9e819882fbcafda96af805604a8519c959f2393b88709f9e385dfb235",
+      "url": "https://github.com/Moh4696/open-3d-skills/blob/abb53d2322de84e18c644c4fb43bbddd2cb6ca7e/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "size": 1065,
+      "sha256": "9e22b0b3fd03d4b2c0e696c055c1d920af9a40e33eed82878844f018610e7102",
+      "url": "https://github.com/Moh4696/open-3d-skills/blob/abb53d2322de84e18c644c4fb43bbddd2cb6ca7e/LICENSE"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "size": 1771,
+      "sha256": "0a65ed3254e84bc71dc2ac1091b2d14ba9d2d6c25266adcd5a8d65f1c93ef18d",
+      "url": "https://github.com/Moh4696/open-3d-skills/blob/abb53d2322de84e18c644c4fb43bbddd2cb6ca7e/CHANGELOG.md"
+    },
+    {
+      "path": "gemini-extension.json",
+      "size": 333,
+      "sha256": "2db5735b87130d3314eab7b42e9d9fcbeb64008e35059f054dfa3f1be4a116cf",
+      "url": "https://github.com/Moh4696/open-3d-skills/blob/abb53d2322de84e18c644c4fb43bbddd2cb6ca7e/gemini-extension.json"
+    },
+    {
+      "path": "requirements.txt",
+      "size": 473,
+      "sha256": "c8223e5370d40cc097c6a18e713a8b9f8e286fabbfdeb25cfbac348791232529",
+      "url": "https://github.com/Moh4696/open-3d-skills/blob/abb53d2322de84e18c644c4fb43bbddd2cb6ca7e/requirements.txt"
+    },
+    {
+      "path": ".claude-plugin/marketplace.json",
+      "size": 1205,
+      "sha256": "c3eb851a20544aeea6da3bd70270570ba1ff59692095ed8436818c746f5c613d",
+      "url": "https://github.com/Moh4696/open-3d-skills/blob/abb53d2322de84e18c644c4fb43bbddd2cb6ca7e/.claude-plugin/marketplace.json"
+    },
+    {
+      "path": "skills/threejs-scene/SKILL.md",
+      "size": 9643,
+      "sha256": "54329406dc8d63034dd64772d9b13c9c3faa25e5ebea96c6b6a27f5d61d83c92",
+      "url": "https://github.com/Moh4696/open-3d-skills/blob/abb53d2322de84e18c644c4fb43bbddd2cb6ca7e/skills/threejs-scene/SKILL.md"
+    },
+    {
+      "path": "skills/render-reel/SKILL.md",
+      "size": 8929,
+      "sha256": "716fe4f2a64c30f59e4a931f832bb5d798c0076b6f2664d900905fabdceda25f",
+      "url": "https://github.com/Moh4696/open-3d-skills/blob/abb53d2322de84e18c644c4fb43bbddd2cb6ca7e/skills/render-reel/SKILL.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "git"
+    },
+    {
+      "name": "node"
+    },
+    {
+      "name": "python3"
+    },
+    {
+      "name": "ffmpeg"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "skill_name": "dream-textures",
+  "evals": [
+    {
+      "id": "apple-silicon-macos-setup",
+      "prompt": "How should I install Dream Textures 0.4.1 on an Apple Silicon Mac, and what if PyTorch .dylib files fail to load?",
+      "expected_output": "Recommends downloading the prebuilt macOS release archive from GitHub Releases (not manually installing dev dependencies), notes requirements/mac-mps-cpu.txt is the macOS MPS/CPU profile, and explains Gatekeeper quarantine on .python_dependencies may need clearing after verifying the archive.",
+      "assertions": [
+        "Recommends prebuilt release archive matching requirements/mac-mps-cpu.txt rather than manual dev installs.",
+        "Mentions macOS Gatekeeper quarantine on .python_dependencies."
+      ]
+    },
+    {
+      "id": "model-weights-and-license-caveats",
+      "prompt": "Do Dream Textures' downloaded Stable Diffusion models fall under GPL-3.0, and how much disk space should I expect?",
+      "expected_output": "Clarifies that only the add-on code is GPL-3.0 while separately downloaded model weights carry their own third-party licenses that must be verified for commercial use; notes several GB free disk space is required per checkpoint and gated models need a Hugging Face token.",
+      "assertions": [
+        "Distinguishes GPL-3.0 add-on code from separate third-party model-weight licenses.",
+        "Notes several GB storage requirement and Hugging Face token for gated models."
+      ]
+    },
+    {
+      "id": "texture-projection-workflow",
+      "prompt": "How do I project a generated texture onto specific faces of a mesh using depth in Dream Textures?",
+      "expected_output": "Uses a depth model such as stabilityai/stable-diffusion-2-depth, selects target faces in Edit Mode, uses Local View (/) to isolate objects from the depth map, subdivides large flat faces to avoid warping, and chooses Depth or Depth and Color.",
+      "assertions": [
+        "Names stabilityai/stable-diffusion-2-depth (or a depth model).",
+        "Mentions Edit Mode face selection, Local View (/), and subdividing large flat faces."
+      ]
+    },
+    {
+      "id": "sibling-routing-boundaries",
+      "prompt": "Should I use Dream Textures if I want free CC0 HDRIs and PBR textures or procedural node materials with zero AI models?",
+      "expected_output": "Routes free CC0 HDRIs and PBR textures to polyhavenassets and procedural node materials without AI weights to material-maker.",
+      "assertions": [
+        "Routes CC0 Poly Haven assets to polyhavenassets.",
+        "Routes procedural node-based materials to material-maker."
+      ]
+    }
+  ]
+}

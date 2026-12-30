@@ -1,0 +1,41 @@
+{
+  "skill_name": "three-geospatial",
+  "evals": [
+    {
+      "id": "package-selection-and-peer-deps",
+      "prompt": "Which @takram packages should I install to render precomputed atmospheric scattering and volumetric clouds in a React Three Fiber app, and what peer dependency versions are required?",
+      "expected_output": "Selects @takram/three-atmosphere (0.19.1, Beta) and @takram/three-clouds (0.7.6, Beta) plus optionally @takram/three-geospatial (0.9.1, Alpha), noting peer dependencies three >=0.170.0, react >=19.0, @react-three/fiber >=9.0.4, postprocessing >=6.36.7, @react-three/postprocessing >=3.0.4, and @react-three/drei >=10.0.2 (for atmosphere).",
+      "assertions": [
+        "Names @takram/three-atmosphere and @takram/three-clouds as the publishable packages.",
+        "Lists exact peer dependencies including three >=0.170.0, react >=19.0, and @react-three/fiber >=9.0.4."
+      ]
+    },
+    {
+      "id": "webgpu-vs-webgl-compatibility",
+      "prompt": "Can I mix the legacy shader-chunk @takram/three-geospatial-effects API with @takram/three-atmosphere/webgpu in the same project?",
+      "expected_output": "Explains that the WebGPU rewrite uses a node-based architecture that is API-incompatible with the shader-chunk WebGL post-processing API. Notes atmosphere and core WebGPU support are done, clouds is work in progress, and effects is planned to merge with core.",
+      "assertions": [
+        "States that the WebGPU node-based API is incompatible with the shader-chunk WebGL API.",
+        "Distinguishes package WebGPU status: atmosphere and core done, clouds WIP, effects merging with core."
+      ]
+    },
+    {
+      "id": "gis-library-pairing",
+      "prompt": "How is three-geospatial intended to work with 3D Tiles and sun positioning data?",
+      "expected_output": "Explains that three-geospatial is intentionally modular rather than a full Web GIS engine and is designed to pair with 3d-tiles-renderer (NASA-AMMOS/3DTilesRendererJS) and astronomy-engine.",
+      "assertions": [
+        "Recommends pairing with 3d-tiles-renderer (NASA-AMMOS/3DTilesRendererJS) and astronomy-engine.",
+        "Notes packages outside the 4 core directories are examples and not for production use."
+      ]
+    },
+    {
+      "id": "sibling-routing-boundaries",
+      "prompt": "Should I use three-geospatial to render a Gaussian Splatting scan or serve vector PMTiles?",
+      "expected_output": "Routes 3D Gaussian Splatting rendering to spark and PMTiles vector/raster tile archives to pmtiles, keeping general Three.js fundamentals in threejs-fundamentals.",
+      "assertions": [
+        "Routes 3D Gaussian Splatting to spark.",
+        "Routes PMTiles map archives to pmtiles."
+      ]
+    }
+  ]
+}

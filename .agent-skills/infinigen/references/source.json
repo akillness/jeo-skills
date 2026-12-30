@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "skill": "infinigen",
+  "repository": "princeton-vl/infinigen",
+  "branch": "main",
+  "release_tag": "2.0.0a5",
+  "commit": "3a33ea7191a9cece395eb572ee6136643b3c2a80",
+  "commit_date": "2026-12-09T18:07:43Z",
+  "pinned_at": "2026-12-30",
+  "license": "BSD-3-Clause",
+  "official_urls": {
+    "repository": "https://github.com/princeton-vl/infinigen",
+    "homepage": "https://infinigen.org",
+    "docs": "https://infinigen.cs.princeton.edu/docs/latest/index.html"
+  },
+  "license_notes": {
+    "repository": "BSD-3-Clause (verified in LICENSE and pyproject.toml)."
+  },
+  "security_audit": {
+    "status": "clean",
+    "notes": [
+      "Inspected read-only via GitHub API at pinned commit 3a33ea7191a9cece395eb572ee6136643b3c2a80.",
+      "Zero upstream source files, binaries, assets, or datasets are vendored into jeo-skills.",
+      "Upstream docs/source/Infinigen2.md remote pipe-to-shell uv install command intentionally omitted; use trusted package managers."
+    ]
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "size": 14329,
+      "sha256": "ff6802bfdbd3ce2f95d34480ade6cf98fa173b7383db1ce1b10ee93df6ff2bc8",
+      "url": "https://github.com/princeton-vl/infinigen/blob/3a33ea7191a9cece395eb572ee6136643b3c2a80/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "size": 1506,
+      "sha256": "e610a367a4cb695282366ffc5b669ed28e8b728ceac45e98f77aa77a7498559a",
+      "url": "https://github.com/princeton-vl/infinigen/blob/3a33ea7191a9cece395eb572ee6136643b3c2a80/LICENSE"
+    },
+    {
+      "path": "pyproject.toml",
+      "size": 6356,
+      "sha256": "3e887e438e23f601af14ed1777ba9dd0cbe9c156f7233cdbc1a22790fbb84be3",
+      "url": "https://github.com/princeton-vl/infinigen/blob/3a33ea7191a9cece395eb572ee6136643b3c2a80/pyproject.toml"
+    },
+    {
+      "path": "Makefile",
+      "size": 3288,
+      "sha256": "6d9f05b13263fa1ad9d1ce4dbe77cebe86e139ea6f29a4290edd6c5adda7d25d",
+      "url": "https://github.com/princeton-vl/infinigen/blob/3a33ea7191a9cece395eb572ee6136643b3c2a80/Makefile"
+    },
+    {
+      "path": "Dockerfile",
+      "size": 1102,
+      "sha256": "3333384722fe76d0181a4f34680a19c9527ccc1631d6aefacf7b38d26c3fdd86",
+      "url": "https://github.com/princeton-vl/infinigen/blob/3a33ea7191a9cece395eb572ee6136643b3c2a80/Dockerfile"
+    },
+    {
+      "path": "docs/source/Installation.md",
+      "size": 7322,
+      "sha256": "79791c7b4d6d874921ded39fe005c2864cd5b831b751249599c55a4d6d1def74",
+      "url": "https://github.com/princeton-vl/infinigen/blob/3a33ea7191a9cece395eb572ee6136643b3c2a80/docs/source/Installation.md"
+    },
+    {
+      "path": "docs/source/cli.md",
+      "size": 810,
+      "sha256": "ea20aa2fd326c31bcfdc711ada68f9e0ca3be2c8fcd60c9b87837e781034572a",
+      "url": "https://github.com/princeton-vl/infinigen/blob/3a33ea7191a9cece395eb572ee6136643b3c2a80/docs/source/cli.md"
+    },
+    {
+      "path": "docs/source/Infinigen2.md",
+      "size": 7154,
+      "sha256": "d7cd4cb486e9eaee58c460a8a7737b4078657833311dee88a5027ff52ecb0eb1",
+      "url": "https://github.com/princeton-vl/infinigen/blob/3a33ea7191a9cece395eb572ee6136643b3c2a80/docs/source/Infinigen2.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "python3"
+    },
+    {
+      "name": "uv"
+    },
+    {
+      "name": "pip"
+    },
+    {
+      "name": "cmake"
+    },
+    {
+      "name": "git"
+    },
+    {
+      "name": "docker"
+    },
+    {
+      "name": "blender"
+    }
+  ]
+}

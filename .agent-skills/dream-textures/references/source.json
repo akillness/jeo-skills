@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "skill": "dream-textures",
+  "repository": "carson-katri/dream-textures",
+  "branch": "main",
+  "release_tag": "0.4.1",
+  "commit": "5895fcb5cb20eab1885276145b4d6ecec3d5a191",
+  "commit_date": "2026-09-17T11:34:23Z",
+  "pinned_at": "2026-12-30",
+  "license": "GPL-3.0",
+  "official_urls": {
+    "repository": "https://github.com/carson-katri/dream-textures",
+    "releases": "https://github.com/carson-katri/dream-textures/releases"
+  },
+  "license_notes": {
+    "addon": "GPL-3.0 (verified in LICENSE; __init__.py header states GPL v3 or later).",
+    "model_weights": "Third-party downloaded model weights carry separate licenses from the add-on code."
+  },
+  "security_audit": {
+    "status": "clean",
+    "notes": [
+      "Inspected read-only via GitHub API at pinned commit 5895fcb5cb20eab1885276145b4d6ecec3d5a191.",
+      "Zero upstream source files, wheels, binaries, or model weights are vendored into jeo-skills.",
+      "Zero remote pipe-to-shell installers referenced."
+    ]
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "size": 5177,
+      "sha256": "e100c2920b940d609b7efdacdf9da72dfb9946a59d68355c5acd80b178a3f3ed",
+      "url": "https://github.com/carson-katri/dream-textures/blob/5895fcb5cb20eab1885276145b4d6ecec3d5a191/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "size": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "url": "https://github.com/carson-katri/dream-textures/blob/5895fcb5cb20eab1885276145b4d6ecec3d5a191/LICENSE"
+    },
+    {
+      "path": "__init__.py",
+      "size": 7900,
+      "sha256": "a9cdac944532ed5fec709e89a4b1a7b12012672fa889986fe65c692cc364f9b4",
+      "url": "https://github.com/carson-katri/dream-textures/blob/5895fcb5cb20eab1885276145b4d6ecec3d5a191/__init__.py"
+    },
+    {
+      "path": "version.py",
+      "size": 180,
+      "sha256": "ffca9a04856b3b1a0c84c8ae86360df76e49c4f0801e43e74381c76ad8a0fc44",
+      "url": "https://github.com/carson-katri/dream-textures/blob/5895fcb5cb20eab1885276145b4d6ecec3d5a191/version.py"
+    },
+    {
+      "path": "docs/SETUP.md",
+      "size": 4400,
+      "sha256": "590b34cc815d46885d68a0c248a4bd89d37a8f7a573ecb47f9808ff02534376c",
+      "url": "https://github.com/carson-katri/dream-textures/blob/5895fcb5cb20eab1885276145b4d6ecec3d5a191/docs/SETUP.md"
+    },
+    {
+      "path": "docs/TEXTURE_PROJECTION.md",
+      "size": 2620,
+      "sha256": "f27048c90d42906103137f80c191023c15640a181fe09c4f80aaad7e347a1890",
+      "url": "https://github.com/carson-katri/dream-textures/blob/5895fcb5cb20eab1885276145b4d6ecec3d5a191/docs/TEXTURE_PROJECTION.md"
+    },
+    {
+      "path": "requirements/mac-mps-cpu.txt",
+      "size": 278,
+      "sha256": "d6cc1d371a9eb595daf6a63cfe8f44ec412dbc21c852b8e1e564ee21ff2f2557",
+      "url": "https://github.com/carson-katri/dream-textures/blob/5895fcb5cb20eab1885276145b4d6ecec3d5a191/requirements/mac-mps-cpu.txt"
+    },
+    {
+      "path": "requirements/win-linux-cuda.txt",
+      "size": 339,
+      "sha256": "a4b09aeb7320da4efb7f1b413f1e6cac15536dad47d9c3549f798ed2fb3d63e1",
+      "url": "https://github.com/carson-katri/dream-textures/blob/5895fcb5cb20eab1885276145b4d6ecec3d5a191/requirements/win-linux-cuda.txt"
+    }
+  ],
+  "tools": [
+    {
+      "name": "blender"
+    },
+    {
+      "name": "python3"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

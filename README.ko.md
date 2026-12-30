@@ -371,11 +371,11 @@ node ~/.agents/jev/jev-harness.mjs \
 
 ## 📚 스킬 목록
 
-> `.agent-skills/skills.json`에서 생성 · 638개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
+> `.agent-skills/skills.json`에서 생성 · 648개 스킬 · 카테고리를 펼치면 스킬 목록이 보입니다.
 
-### 🌐 웹 (95개)
+### 🌐 웹 (98개)
 
-하위 분류: `frontend` (19), `backend` (4), `design` (22), `api` (2), `auth` (1), `data` (16), `testing` (6), `accessibility` (1), `performance` (1), `graphics` (16), `capture` (7)
+하위 분류: `frontend` (19), `backend` (4), `design` (22), `api` (2), `auth` (1), `data` (16), `testing` (6), `accessibility` (1), `performance` (1), `graphics` (19), `capture` (7)
 
 <details>
 <summary>스킬 보기</summary>
@@ -477,6 +477,9 @@ node ~/.agents/jev/jev-harness.mjs \
 | `pattern-craft` |
 | `flexoki` |
 | `figma-to-code` |
+| `three-geospatial` |
+| `spark` |
+| `open-3d-skills` |
 
 </details>
 
@@ -531,9 +534,9 @@ node ~/.agents/jev/jev-harness.mjs \
 
 </details>
 
-### 🎮 게임 (82개)
+### 🎮 게임 (88개)
 
-하위 분류: `client` (14), `web` (9), `server` (1), `design-ui` (11), `audio` (1), `animation` (5), `motion-vfx` (6), `sprite-image` (4), `art-resources` (6), `storytelling` (0), `tooling` (17), `qa-performance` (6), `release` (2)
+하위 분류: `client` (15), `web` (9), `server` (1), `design-ui` (11), `audio` (1), `animation` (6), `motion-vfx` (6), `sprite-image` (4), `art-resources` (9), `storytelling` (0), `tooling` (18), `qa-performance` (6), `release` (2)
 
 <details>
 <summary>스킬 보기</summary>
@@ -622,12 +625,18 @@ node ~/.agents/jev/jev-harness.mjs \
 | `babylonjs` |
 | `bevy` |
 | `three-quarks` |
+| `filament` |
+| `mesh2motion` |
+| `meshlab` |
+| `infinigen` |
+| `dream-textures` |
+| `polyhavenassets` |
 
 </details>
 
-### 🎬 크리에이티브 미디어 (72개)
+### 🎬 크리에이티브 미디어 (73개)
 
-하위 분류: `image` (14), `video` (27), `motion` (9), `audio` (4), `presentation` (1), `diagram` (3), `design` (12), `capture` (0), `storytelling` (2)
+하위 분류: `image` (14), `video` (27), `motion` (9), `audio` (4), `presentation` (1), `diagram` (3), `design` (13), `capture` (0), `storytelling` (2)
 
 <details>
 <summary>스킬 보기</summary>
@@ -706,6 +715,7 @@ node ~/.agents/jev/jev-harness.mjs \
 | `fluentui-emoji` |
 | `app-store-screenshots` |
 | `tonejs` |
+| `openmoonray` |
 
 </details>
 

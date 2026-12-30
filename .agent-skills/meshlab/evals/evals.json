@@ -1,0 +1,41 @@
+{
+  "skill_name": "meshlab",
+  "evals": [
+    {
+      "id": "source-build-requirements",
+      "prompt": "How do I clone and build MeshLab 2025.07 from source?",
+      "expected_output": "Uses git clone --recursive so src/vcglib is included, notes 64-bit Qt 5.15, CMake, gcc/clang/msvc, and Ninja (required on Windows), and runs cmake -GNinja .. && ninja while noting CMake auto-downloads missing external dependencies.",
+      "assertions": [
+        "Includes git clone --recursive for the src/vcglib submodule.",
+        "Mentions Qt 5.15 and cmake -GNinja .. && ninja."
+      ]
+    },
+    {
+      "id": "scan-repair-and-io-plugins",
+      "prompt": "Which MeshLab plugins cover scan cleanup, surface reconstruction, and glTF/E57 I/O?",
+      "expected_output": "Identifies filter_clean, filter_trioptimize, filter_screened_poisson, filter_mesh_alpha_wrap, filter_icp, io_gltf, io_3mf, and io_e57.",
+      "assertions": [
+        "Names filter_clean and filter_screened_poisson or filter_mesh_alpha_wrap.",
+        "Names io_gltf and io_e57."
+      ]
+    },
+    {
+      "id": "gpl-and-runtime-boundary",
+      "prompt": "Can I link MeshLab's GPL-3.0 C++ code directly inside a proprietary real-time game engine for LOD generation?",
+      "expected_output": "Warns against embedding GPL-3.0 code inside proprietary runtimes; recommends running MeshLab as an offline preprocessing tool or routing permissive MIT runtime optimization/LOD to meshoptimizer.",
+      "assertions": [
+        "Notes GPL-3.0 copyleft boundary against proprietary runtime embedding.",
+        "Routes MIT runtime mesh optimization to meshoptimizer."
+      ]
+    },
+    {
+      "id": "linux-intel-known-issue",
+      "prompt": "Why does MeshLab crash on right-click on a Linux laptop with Intel graphics?",
+      "expected_output": "Points to docs/known_issues.md noting the crash stems from the Intel iris / Mesa driver rather than MeshLab itself and recommends updating graphics drivers.",
+      "assertions": [
+        "Attributes the right-click crash to Intel iris / Mesa drivers.",
+        "Recommends updating graphics drivers."
+      ]
+    }
+  ]
+}

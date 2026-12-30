@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "skill": "meshlab",
+  "repository": "cnr-isti-vclab/meshlab",
+  "branch": "main",
+  "release_tag": "MeshLab-2025.07",
+  "commit": "71e7b0b53cd98f520f84cb17b31bac6f1ef947cc",
+  "commit_date": "2026-07-24T08:20:29Z",
+  "pinned_at": "2026-12-30",
+  "license": "GPL-3.0",
+  "official_urls": {
+    "repository": "https://github.com/cnr-isti-vclab/meshlab",
+    "homepage": "https://www.meshlab.net",
+    "releases": "https://github.com/cnr-isti-vclab/meshlab/releases"
+  },
+  "license_notes": {
+    "repository": "GPL-3.0 (verified in LICENSE.txt). Keep separate from closed-source runtimes."
+  },
+  "security_audit": {
+    "status": "clean",
+    "notes": [
+      "Inspected read-only via GitHub API at pinned commit 71e7b0b53cd98f520f84cb17b31bac6f1ef947cc.",
+      "Zero upstream source files, binaries, meshes, or textures are vendored into jeo-skills.",
+      "Zero remote pipe-to-shell installers referenced."
+    ]
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "size": 6109,
+      "sha256": "6d1a2825382145fcc89a14bb2fd872e84701a201c40973fe9c79728e7303c6c4",
+      "url": "https://github.com/cnr-isti-vclab/meshlab/blob/71e7b0b53cd98f520f84cb17b31bac6f1ef947cc/README.md"
+    },
+    {
+      "path": "LICENSE.txt",
+      "size": 35141,
+      "sha256": "589ed823e9a84c56feb95ac58e7cf384626b9cbf4fda2a907bc36e103de1bad2",
+      "url": "https://github.com/cnr-isti-vclab/meshlab/blob/71e7b0b53cd98f520f84cb17b31bac6f1ef947cc/LICENSE.txt"
+    },
+    {
+      "path": "ML_VERSION",
+      "size": 7,
+      "sha256": "52c46f729b482f25ad8fce27ac461511c4a837468fd8728ae467d8d1793f6cdf",
+      "url": "https://github.com/cnr-isti-vclab/meshlab/blob/71e7b0b53cd98f520f84cb17b31bac6f1ef947cc/ML_VERSION"
+    },
+    {
+      "path": "CMakeLists.txt",
+      "size": 1002,
+      "sha256": "f51ea0ae138946cd62648683f322a5250d15910b132166ddccf4a56da1172fd7",
+      "url": "https://github.com/cnr-isti-vclab/meshlab/blob/71e7b0b53cd98f520f84cb17b31bac6f1ef947cc/CMakeLists.txt"
+    },
+    {
+      "path": "src/README.md",
+      "size": 2626,
+      "sha256": "f3e25bd463051ba2c3b51713b2d06fb86484e55e527d799bf34a66ad14c86ccc",
+      "url": "https://github.com/cnr-isti-vclab/meshlab/blob/71e7b0b53cd98f520f84cb17b31bac6f1ef947cc/src/README.md"
+    },
+    {
+      "path": "docs/known_issues.md",
+      "size": 330,
+      "sha256": "960b65ecfddf8f8ab39c0fa54cced034b73ca2303f1a415ae2c426614f704520",
+      "url": "https://github.com/cnr-isti-vclab/meshlab/blob/71e7b0b53cd98f520f84cb17b31bac6f1ef947cc/docs/known_issues.md"
+    },
+    {
+      "path": "scripts/README.md",
+      "size": 6831,
+      "sha256": "f4d3a9dbb7d640ca4c96dc5ed48af23cbea4c7567693d5092994d9d992839daa",
+      "url": "https://github.com/cnr-isti-vclab/meshlab/blob/71e7b0b53cd98f520f84cb17b31bac6f1ef947cc/scripts/README.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "meshlab"
+    },
+    {
+      "name": "cmake"
+    },
+    {
+      "name": "ninja"
+    },
+    {
+      "name": "git"
+    },
+    {
+      "name": "python3"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "skill_name": "filament",
+  "evals": [
+    {
+      "id": "matc-runtime-version-lock",
+      "prompt": "My Android app uses filament-android:1.82.0, and I compiled .filamat shaders with an older local matc binary. Why does it fail?",
+      "expected_output": "Explains that host-side asset tools (especially matc) must come from the exact same Filament release as the runtime library (v1.82.0).",
+      "assertions": [
+        "States host-side tools including matc must match the exact runtime release version.",
+        "Mentions downloading or building tools from v1.82.0 alongside filament-android:1.82.0."
+      ]
+    },
+    {
+      "id": "platform-build-prerequisites",
+      "prompt": "What are the prerequisites to build Filament on macOS, Android, and Windows?",
+      "expected_output": "Lists CMake >=3.22.1, clang >=17.0 (Linux/macOS; MSVC on Windows), ninja >=1.10; macOS deployment target 11.0; Android NDK >=29, Java 21, and ANDROID_HOME; and notes MSYS2 is explicitly unsupported on Windows.",
+      "assertions": [
+        "Lists CMake >=3.22.1, clang >=17.0, ninja >=1.10, and Android NDK >=29 with Java 21.",
+        "Explicitly states MSYS2 is unsupported on Windows."
+      ]
+    },
+    {
+      "id": "wasm-build-workflow",
+      "prompt": "How do I build filament.wasm and filament.js web samples from source?",
+      "expected_output": "Activates the Emscripten SDK with EMSDK set and emsdk_env.sh sourced, then runs ./build.sh -p wasm release to output artifacts in out/cmake-wasm-release/examples/, served over HTTP for CORS.",
+      "assertions": [
+        "Mentions activating EMSDK and running ./build.sh -p wasm release.",
+        "Notes outputs land in out/cmake-wasm-release/examples/ and must be served over HTTP."
+      ]
+    },
+    {
+      "id": "sibling-routing-boundaries",
+      "prompt": "Should I use Filament for offline film path tracing or a Rust ECS game engine?",
+      "expected_output": "Routes offline production path tracing to openmoonray and Rust ECS game engine workflows to bevy, keeping real-time cross-platform PBR rendering in filament.",
+      "assertions": [
+        "Routes offline production path tracing to openmoonray.",
+        "Routes Rust ECS game engines to bevy."
+      ]
+    }
+  ]
+}

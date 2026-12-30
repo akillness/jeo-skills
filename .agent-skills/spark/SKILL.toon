@@ -1,0 +1,18 @@
+N:spark
+D:Operate sparkjsdev/spark (v2.5.0, MIT), World Labs' 3D Gaussian Splatting renderer for Three.js targeting WebGL2 browsers. Use when loading or rendering .PLY, .SPZ (including v4 streaming ZSTD via zrip), .SPLAT, .KSPLAT,
+G:spark web graphics gaussian-splatting 3dgs threejs webgl2 spz sog splat-mesh wasm
+U[5]:
+  Render 3D Gaussian Splatting scenes in Three.js (three >=0.180.0) across WebGL2 browsers, including multiple s
+  Load and transcode major splat formats: .PLY (including compressed PLY), .SPZ (v4 streaming ZSTD decode via zr
+  Dynamically animate, displace, recolor, or procedurally synthesize splats using dyno GPU shader graphs, SplatE
+  Tune performance and VRAM with v2.5.0 controls (sortPrecision float16 sorting, trimAccumulators) or build LOD 
+  Sibling Routing
+S[6]{n,action}:
+  1,Run offline preflight first
+  2,Install and initialize in Three.js (three >=0.180.0)
+  3,Install @sparkjsdev/spark (2.5.0) with three >=0.180.0
+  4,Add a SparkRenderer({ renderer }) to the THREE.Scene; then attach one or more SplatMesh({ url }) instances
+  5,Use exported primitives from src/index.ts: SparkRenderer; SplatMesh; SplatLoader; getSplatFileType; PackedSpla
+  6,Optimize formats; sorting; and VRAM (v2.5.0)
+R[1]:
+  Pinned upstream commit 6af54f082c6d11a39418e6ca50a17bccb45170c6

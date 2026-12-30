@@ -1,0 +1,41 @@
+{
+  "skill_name": "spark",
+  "evals": [
+    {
+      "id": "supported-formats-and-peer-version",
+      "prompt": "Which 3D Gaussian Splatting formats does @sparkjsdev/spark v2.5.0 support, and what minimum Three.js version is required?",
+      "expected_output": "Lists .PLY (including compressed PLY), .SPZ (with v4 streaming ZSTD via zrip), .SPLAT, .KSPLAT, and .SOG (including v3), and states peer dependency three >=0.180.0.",
+      "assertions": [
+        "Lists .PLY, .SPZ v4, .SPLAT, .KSPLAT, and .SOG v3.",
+        "States peer dependency three >=0.180.0."
+      ]
+    },
+    {
+      "id": "v250-memory-and-sorting-tuning",
+      "prompt": "My Spark v2.5.0 scene has 200 animated SplatMesh instances with high VRAM usage and slow CPU depth sorting. Which v2.5.0 features help?",
+      "expected_output": "Notes v2.5.0 packs SplatEditSdf data onto a single shared texture per frame, offers sortPrecision float16 (default 32) for faster CPU sorting, and adds trimAccumulators to reclaim oversized SplatAccumulator VRAM.",
+      "assertions": [
+        "Recommends trimAccumulators for VRAM reclamation and sortPrecision float16 (default 32) for CPU sorting.",
+        "Mentions shared SplatEditSdf texture packing in v2.5.0."
+      ]
+    },
+    {
+      "id": "rust-wasm-lod-workflow",
+      "prompt": "How do I rebuild Spark's WASM module or generate LOD data from the repository?",
+      "expected_output": "Uses npm run build:wasm (node rust/build_wasm.js), npm run build-lod (cargo run --manifest-path rust/build-lod/Cargo.toml --release --), and npm run test:rust.",
+      "assertions": [
+        "Mentions npm run build:wasm and npm run build-lod.",
+        "Mentions npm run test:rust for verifying the Rust workspace."
+      ]
+    },
+    {
+      "id": "sibling-routing-boundaries",
+      "prompt": "Should I use Spark to repair holes in a scanned triangular mesh or add atmospheric scattering clouds to a globe?",
+      "expected_output": "Routes triangular mesh repair to meshlab and geospatial atmosphere/clouds to three-geospatial, reserving Spark for 3D Gaussian Splatting.",
+      "assertions": [
+        "Routes triangular mesh repair to meshlab.",
+        "Routes geospatial atmosphere/clouds to three-geospatial."
+      ]
+    }
+  ]
+}

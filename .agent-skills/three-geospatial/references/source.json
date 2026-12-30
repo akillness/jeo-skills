@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "skill": "three-geospatial",
+  "repository": "takram-design-engineering/three-geospatial",
+  "branch": "main",
+  "release_tag": "core@0.9.1",
+  "commit": "b012ad06d858fc035d88aacfd73f092f93c994e4",
+  "commit_date": "2026-05-27T06:39:59Z",
+  "pinned_at": "2026-12-30",
+  "license": "MIT",
+  "official_urls": {
+    "repository": "https://github.com/takram-design-engineering/three-geospatial",
+    "homepage": "https://takram-design-engineering.github.io/three-geospatial",
+    "webgpu_storybook": "https://takram-design-engineering.github.io/three-geospatial-webgpu"
+  },
+  "license_notes": {
+    "repository": "MIT (verified in root LICENSE)."
+  },
+  "security_audit": {
+    "status": "clean",
+    "notes": [
+      "Inspected read-only via GitHub API at pinned commit b012ad06d858fc035d88aacfd73f092f93c994e4.",
+      "Zero upstream source files, binaries, shaders, or images are vendored into jeo-skills.",
+      "Zero remote pipe-to-shell installers referenced."
+    ]
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "size": 7046,
+      "sha256": "ed2c3b6d0b62159d62e5c3fddf055cd2006c90a352fb9dfb942d9d52d08c06e2",
+      "url": "https://github.com/takram-design-engineering/three-geospatial/blob/b012ad06d858fc035d88aacfd73f092f93c994e4/README.md"
+    },
+    {
+      "path": "LICENSE",
+      "size": 1081,
+      "sha256": "00846a358b3d0c38070523fc09e8bb2996d4515ca83b4cc18612e8a362398ffb",
+      "url": "https://github.com/takram-design-engineering/three-geospatial/blob/b012ad06d858fc035d88aacfd73f092f93c994e4/LICENSE"
+    },
+    {
+      "path": "package.json",
+      "size": 3254,
+      "sha256": "c4a89db3088c9e1dcc3ea655b5b7f982fbf6c97f794f4c78a11ec298b2f34dc5",
+      "url": "https://github.com/takram-design-engineering/three-geospatial/blob/b012ad06d858fc035d88aacfd73f092f93c994e4/package.json"
+    },
+    {
+      "path": "nx.json",
+      "size": 2426,
+      "sha256": "049ea628301edfa5e0d2ed2c7c97ff4b745850286224d8f6234bfe6b9bbcbe9a",
+      "url": "https://github.com/takram-design-engineering/three-geospatial/blob/b012ad06d858fc035d88aacfd73f092f93c994e4/nx.json"
+    },
+    {
+      "path": "packages/atmosphere/package.json",
+      "size": 2387,
+      "sha256": "b80d0bea9ab5f1c6cd9b8b53054b4ed0069754d906dacbc3735a8553f80032a2",
+      "url": "https://github.com/takram-design-engineering/three-geospatial/blob/b012ad06d858fc035d88aacfd73f092f93c994e4/packages/atmosphere/package.json"
+    },
+    {
+      "path": "packages/clouds/package.json",
+      "size": 1825,
+      "sha256": "7221b4450173bf980ef5e3cbcbcc94be241d9d63f115b548eed4cd62e46af512",
+      "url": "https://github.com/takram-design-engineering/three-geospatial/blob/b012ad06d858fc035d88aacfd73f092f93c994e4/packages/clouds/package.json"
+    },
+    {
+      "path": "packages/core/package.json",
+      "size": 1711,
+      "sha256": "44ae008307c45a70ed8176398c755a6932706435bfb46be2470b9ae4f597de8f",
+      "url": "https://github.com/takram-design-engineering/three-geospatial/blob/b012ad06d858fc035d88aacfd73f092f93c994e4/packages/core/package.json"
+    },
+    {
+      "path": "packages/effects/package.json",
+      "size": 1608,
+      "sha256": "c7f7cdcd93506c3a8f9382bf504b923f86e8695f598fccd49fa98377c501d8b6",
+      "url": "https://github.com/takram-design-engineering/three-geospatial/blob/b012ad06d858fc035d88aacfd73f092f93c994e4/packages/effects/package.json"
+    }
+  ],
+  "tools": [
+    {
+      "name": "node"
+    },
+    {
+      "name": "npm"
+    },
+    {
+      "name": "pnpm"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

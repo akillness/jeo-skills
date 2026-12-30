@@ -1,0 +1,18 @@
+N:meshlab
+D:Operate cnr-isti-vclab/meshlab (MeshLab-2025.07, GPL-3.0), the open-source C++/Qt desktop mesh-processing system built on VCGlib for inspecting, cleaning, repairing, aligning, remeshing, reconstructing, and converting la
+G:meshlab game tooling vcglib mesh-repair remeshing decimation poisson-reconstruction 3d-scanning cleanup
+U[5]:
+  Clean, heal, inspect, align, decimate, remesh, or convert unstructured 3D triangular meshes and 3D scans in Me
+  Select built-in plugin workflows (filter_clean, filter_meshing, filter_trioptimize, filter_screened_poisson, f
+  Build MeshLab 2025.07 from source on 64-bit Linux, macOS, or Windows with Qt 5.15 and CMake/Ninja
+  Evaluate GPL-3.0 copyleft boundaries before integrating mesh processing into a proprietary product pipeline
+  Sibling Routing
+S[6]{n,action}:
+  1,Run offline preflight first
+  2,Choose prebuilt release vs source build
+  3,For standard mesh cleanup/conversion; install the prebuilt 64-bit binary for macOS; Windows; or Linux from Git
+  4,Upstream branch policy: main holds the latest release (2025.07) plus post-release bugfixes; devel receives upc
+  5,Build from source when custom plugins or patches are needed (src/README.md)
+  6,Prerequisites: 64-bit OS; Qt 5.15; CMake; and gcc/clang/msvc (Ninja required on Windows)
+R[1]:
+  Pinned upstream commit 71e7b0b53cd98f520f84cb17b31bac6f1ef947cc

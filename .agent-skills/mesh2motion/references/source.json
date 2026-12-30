@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "skill": "mesh2motion",
+  "repository": "Mesh2Motion/mesh2motion-app",
+  "branch": "main",
+  "release_tag": null,
+  "commit": "342da14956893dab0d2a4687588c2ce09f423e01",
+  "commit_date": "2026-11-29T15:22:23Z",
+  "pinned_at": "2026-12-30",
+  "license": "MIT AND CC0-1.0",
+  "official_urls": {
+    "repository": "https://github.com/Mesh2Motion/mesh2motion-app",
+    "assets_repository": "https://github.com/Mesh2Motion/mesh2motion-assets",
+    "homepage": "https://mesh2motion.org/",
+    "app": "https://app.mesh2motion.org/",
+    "api_docs": "https://app.mesh2motion.org/api/"
+  },
+  "license_notes": {
+    "code": "MIT (verified in LICENSE-MIT.MD).",
+    "assets": "CC0-1.0 for core 3D models, blend files, rigs, and animations (verified in LICENSE-CC0.MD).",
+    "variations": "Check per-variation license and attribution fields in /api/rigs/:rig_id/variations.json (some variations are CC-BY)."
+  },
+  "security_audit": {
+    "status": "clean",
+    "notes": [
+      "Inspected read-only via GitHub API at pinned commit 342da14956893dab0d2a4687588c2ce09f423e01.",
+      "Zero upstream source files, binaries, models, rigs, or animations are vendored into jeo-skills.",
+      "Zero remote pipe-to-shell installers referenced."
+    ]
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "size": 4109,
+      "sha256": "ce4a2c0cbb3227fadd43de2c4d63226507da0a6241646fb2ef966309300867b5",
+      "url": "https://github.com/Mesh2Motion/mesh2motion-app/blob/342da14956893dab0d2a4687588c2ce09f423e01/README.md"
+    },
+    {
+      "path": "LICENSE-MIT.MD",
+      "size": 1120,
+      "sha256": "a40dbdb297466562778a58864f075415c1414778a19176bd85091d0434094b1d",
+      "url": "https://github.com/Mesh2Motion/mesh2motion-app/blob/342da14956893dab0d2a4687588c2ce09f423e01/LICENSE-MIT.MD"
+    },
+    {
+      "path": "LICENSE-CC0.MD",
+      "size": 294,
+      "sha256": "52fec1c484df708c16b4c27b2bf0d7f0d3994105c57adc4b9e6f95bcfd9de65f",
+      "url": "https://github.com/Mesh2Motion/mesh2motion-app/blob/342da14956893dab0d2a4687588c2ce09f423e01/LICENSE-CC0.MD"
+    },
+    {
+      "path": "API.md",
+      "size": 6556,
+      "sha256": "7b3fb12d3b2998296c468467c595db38a5a7e7f745306ed5fd69ad522ebb75ab",
+      "url": "https://github.com/Mesh2Motion/mesh2motion-app/blob/342da14956893dab0d2a4687588c2ce09f423e01/API.md"
+    },
+    {
+      "path": "TESTING.md",
+      "size": 902,
+      "sha256": "37c21163b9199b2c3c02fb8f7fc3b2eeffb1b03ed2f08afd85687a0d989374f1",
+      "url": "https://github.com/Mesh2Motion/mesh2motion-app/blob/342da14956893dab0d2a4687588c2ce09f423e01/TESTING.md"
+    },
+    {
+      "path": "package.json",
+      "size": 945,
+      "sha256": "c248410e1f83be2ed156b175c49e71a52a0f58c18d4e098d146ecdc8820e0edd",
+      "url": "https://github.com/Mesh2Motion/mesh2motion-app/blob/342da14956893dab0d2a4687588c2ce09f423e01/package.json"
+    },
+    {
+      "path": "Dockerfile",
+      "size": 427,
+      "sha256": "95d27cb5e730d10068f5bf4b5b347a3158862806e7f9dd2467a8ee5aae85334a",
+      "url": "https://github.com/Mesh2Motion/mesh2motion-app/blob/342da14956893dab0d2a4687588c2ce09f423e01/Dockerfile"
+    },
+    {
+      "path": "docker-compose.yaml",
+      "size": 137,
+      "sha256": "2ebd56584755feb49b4492da780ac4546d9be883917e16df59dfc95f96fe1932",
+      "url": "https://github.com/Mesh2Motion/mesh2motion-app/blob/342da14956893dab0d2a4687588c2ce09f423e01/docker-compose.yaml"
+    }
+  ],
+  "tools": [
+    {
+      "name": "node"
+    },
+    {
+      "name": "npm"
+    },
+    {
+      "name": "docker"
+    },
+    {
+      "name": "git"
+    }
+  ]
+}

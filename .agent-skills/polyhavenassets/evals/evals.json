@@ -1,0 +1,41 @@
+{
+  "skill_name": "polyhavenassets",
+  "evals": [
+    {
+      "id": "dead-url-substitution",
+      "prompt": "I found an old link to github.com/Poly-Haven/polyhaven-blender that returns HTTP 404. What is the official repository?",
+      "expected_output": "Identifies Poly-Haven/polyhavenassets as the official Poly Haven Blender Asset Browser repository replacing the dead HTTP 404 Poly-Haven/polyhaven-blender URL.",
+      "assertions": [
+        "States Poly-Haven/polyhavenassets replaces the dead HTTP 404 Poly-Haven/polyhaven-blender URL.",
+        "Notes GPL-3.0 add-on code vs free CC0 Poly Haven assets."
+      ]
+    },
+    {
+      "id": "blender-version-window-and-migration",
+      "prompt": "Can I use polyhavenassets v1.2.4 in Blender 5.4?",
+      "expected_output": "Explains v1.2.4 supports Blender 4.5.0 through 5.3 (frozen at LAST_SUPPORTED = (5, 3)) and Blender 5.4+ must migrate to the new Poly Haven extension at https://phvn.io/extension-migration.",
+      "assertions": [
+        "States the supported window is Blender 4.5.0 through 5.3.",
+        "Directs Blender 5.4+ users to the Poly Haven extension migration URL."
+      ]
+    },
+    {
+      "id": "proxy-properties-not-animatable",
+      "prompt": "Why can I not keyframe pha_hdri_rotation directly on a Poly Haven world datablock?",
+      "expected_output": "Explains that pha_* properties in props.py are non-stored proxy properties that read/write the underlying node tree (options=set()); operators must keyframe the shader node socket directly.",
+      "assertions": [
+        "Explains pha_* properties store no datablock state and are not animatable.",
+        "Recommends keyframing the underlying shader node socket instead."
+      ]
+    },
+    {
+      "id": "ssl-and-cycles-prereq",
+      "prompt": "Why does enabling polyhavenassets fail without Cycles, and should I turn on disable_ssl_verify?",
+      "expected_output": "Explains panel registration requires the Cycles add-on to be enabled first, and advises keeping disable_ssl_verify at False so TLS verification stays enabled.",
+      "assertions": [
+        "States Cycles must be enabled before registering the add-on.",
+        "Advises keeping disable_ssl_verify at False."
+      ]
+    }
+  ]
+}
