@@ -138,7 +138,7 @@ def inspect_repo(repo_arg: str, expected: str | None, checks: list[dict[str, Any
     })
     try:
         proc = subprocess.run(
-            [vcs, "-C", str(absolute), "rev-parse", "--show-toplevel", "HEAD"],
+            [vcs, "-c", "core.fsmonitor=false", "-c", "core.hooksPath=/dev/null", "-C", str(absolute), "rev-parse", "--show-toplevel", "HEAD"],
             capture_output=True,
             text=True,
             check=False,

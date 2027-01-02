@@ -1,17 +1,25 @@
 # -*- coding: utf-8 -*-
-"""E10：数一个 FBX 里四边形/三角形/N 边形各占多少。
-解析器直接复用 P2.0实测-20260911/_probe_fbx.py，不另写一份。
-用法: python3 e10_topology.py <a.fbx> [b.fbx ...]
-"""
-import struct, sys, os, collections
+"""E10: count quads/tris/n-gons in a binary FBX file.
 
-PROBE = os.path.expanduser(
-    "~/Documents/写作/03-视频创作/项目/2026.09-Tripo GPT-6 Astra商单/"
-    "调研/实测记录/P2.0实测-20260911/_probe_fbx.py")
-_src = open(PROBE, encoding="utf-8").read().split("path = sys.argv[1]")[0]
-_ns = {}
-exec(compile(_src, PROBE, "exec"), _ns)
-parse = _ns["parse"]
+Removed hardcoded personal path and dynamic `exec(compile(...))` loader.
+Supply a local FBX parser module via explicit import (e.g. `PYTHONPATH=...`)
+before running this inspection helper.
+"""
+import collections
+import os
+import struct
+import sys
+
+
+def load_parser():
+    try:
+        from _probe_fbx import parse  # type: ignore
+        return parse
+    except ImportError as exc:
+        raise RuntimeError(
+            "Missing local '_probe_fbx' module on PYTHONPATH. "
+            "Place your audited FBX parser on PYTHONPATH instead of executing external paths."
+        ) from exc
 
 
 def find_array(node, child_name):
@@ -23,9 +31,10 @@ def find_array(node, child_name):
     return None
 
 
-def report(path):
-    b = open(path, "rb").read()
-    assert b[:21] == b"Kaydara FBX Binary  \x00", "不是二进制 FBX"
+def report(path, parse):
+    with open(path, "rb") as fh:
+        b = fh.read()
+    assert b[:21] == b"Kaydara FBX Binary  \x00", "Not a binary FBX file"
     ver = struct.unpack_from("<I", b, 23)[0]
     root, _ = parse(b, 27, ver)
     objs = {n.name: n for n in root}.get("Objects")
@@ -48,18 +57,14 @@ def report(path):
     polys = sum(hist.values())
     tris_after = sum((k - 2) * v for k, v in hist.items())
     print("=== %s" % os.path.basename(path))
-    print("    文件 %s bytes | FBX %s" % (format(len(b), ","), ver))
-    print("    顶点 %s | 原生面 %s | 三角化后 %s"
-          % (format(verts, ","), format(polys, ","), format(tris_after, ",")))
+    print("    bytes=%s | FBX=%s | verts=%s | polys=%s | tris_after=%s" % (len(b), ver, verts, polys, tris_after))
     for k in sorted(hist):
-        label = {3: "三角形", 4: "四边形"}.get(k, "%d 边形" % k)
-        print("      %-8s %8s  %6.2f%%" % (label, format(hist[k], ","),
-                                           100.0 * hist[k] / polys))
-    return dict(path=path, verts=verts, polys=polys, tris_after=tris_after,
-                hist=dict(hist))
+        print("      %d-gon: %s (%.2f%%)" % (k, hist[k], 100.0 * hist[k] / polys))
+    return dict(path=path, verts=verts, polys=polys, tris_after=tris_after, hist=dict(hist))
 
 
 if __name__ == "__main__":
+    parser_fn = load_parser()
     for p in sys.argv[1:]:
-        report(p)
+        report(p, parser_fn)
         print()

@@ -93,7 +93,7 @@ else
 
   if command -v git &>/dev/null; then
     TMP_DIR=$(mktemp -d)
-    trap "rm -rf $TMP_DIR" EXIT
+    trap 'rm -rf -- "$TMP_DIR"' EXIT
 
     log "Cloning phuryn/pm-skills..."
     if git clone --depth 1 https://github.com/phuryn/pm-skills "$TMP_DIR/pm-skills" 2>/dev/null; then

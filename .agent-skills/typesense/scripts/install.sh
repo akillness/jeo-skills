@@ -17,9 +17,19 @@
 set -euo pipefail
 
 TYPESENSE_VERSION="${TYPESENSE_VERSION:-27.1}"
-TYPESENSE_API_KEY="${TYPESENSE_API_KEY:-dev-only-change-me}"
+TYPESENSE_API_KEY="${TYPESENSE_API_KEY:-}"
 TYPESENSE_PORT="${TYPESENSE_PORT:-8108}"
 TYPESENSE_DATA_DIR="${TYPESENSE_DATA_DIR:-$HOME/.typesense-data}"
+if [ -z "$TYPESENSE_API_KEY" ]; then
+  if command -v openssl >/dev/null 2>&1; then
+    TYPESENSE_API_KEY="$(openssl rand -hex 16)"
+  else
+    TYPESENSE_API_KEY="$(python3 -c 'import secrets; print(secrets.token_hex(16))')"
+  fi
+  GENERATED_API_KEY=1
+else
+  GENERATED_API_KEY=0
+fi
 
 echo "=== typesense installer ==="
 echo "version: ${TYPESENSE_VERSION}  port: ${TYPESENSE_PORT}  data: ${TYPESENSE_DATA_DIR}"
@@ -50,11 +60,11 @@ else
       echo "  ℹ️  a container named 'typesense' is already running — leaving it as-is (docker rm -f typesense to reset)"
     else
       docker run -d --name typesense \
-        -p "${TYPESENSE_PORT}:8108" \
+        -p "127.0.0.1:${TYPESENSE_PORT}:8108" \
         -v "${TYPESENSE_DATA_DIR}:/data" \
         "typesense/typesense:${TYPESENSE_VERSION}" \
         --data-dir /data --api-key="${TYPESENSE_API_KEY}" \
-        && echo "  ✅ typesense server up on http://localhost:${TYPESENSE_PORT}" \
+        && echo "  ✅ typesense server up on http://127.0.0.1:${TYPESENSE_PORT}" \
         || echo "  ⚠️  failed to start container (port in use? try TYPESENSE_PORT=8109)"
     fi
   fi
@@ -65,4 +75,8 @@ echo "Done. Verify + next steps:"
 echo "  curl http://localhost:${TYPESENSE_PORT}/health"
 echo "  python -c 'import typesense; print(\"client OK\")'"
 echo "  Then create a collection, import documents, and search (see references/commands.md)."
-echo "  Admin key (change for production): ${TYPESENSE_API_KEY}"
+  if [ "$GENERATED_API_KEY" -eq 1 ]; then
+    echo "  Admin key: generated randomly at runtime (inspect via TYPESENSE_API_KEY env if set explicitly)."
+  else
+    echo "  Admin key: provided via TYPESENSE_API_KEY (value redacted)."
+  fi

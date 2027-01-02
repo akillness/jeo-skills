@@ -3050,7 +3050,7 @@
       "constraints": {}
     }
   },
-  "expanded_skill_count": 444,
+  "expanded_skill_count": 400,
   "skills": [
     {
       "name": "ax",
@@ -21609,38 +21609,6 @@
       "description": "Use when designing or implementing product-grade web motion like Stripe, Linear, Apple, and Vercel. Covers motion principles, easing/duration defaults, choreography patterns, scroll/hover interactions, performance, accessibility (reduced motion), and implementation guidance."
     },
     {
-      "name": "api-recon",
-      "parent": "artex",
-      "category": "infrastructure",
-      "subcategory": "security",
-      "interface": "workflow",
-      "path": "api-recon/SKILL.md",
-      "source_path": "artex/skills/api-recon/SKILL.md",
-      "tags": [
-        "artex",
-        "expanded-skill",
-        "api",
-        "recon"
-      ],
-      "description": "Invoke this skill when collecting a website's API endpoints."
-    },
-    {
-      "name": "api-security",
-      "parent": "artex",
-      "category": "infrastructure",
-      "subcategory": "security",
-      "interface": "workflow",
-      "path": "api-security/SKILL.md",
-      "source_path": "artex/skills/api-security/SKILL.md",
-      "tags": [
-        "artex",
-        "expanded-skill",
-        "api",
-        "security"
-      ],
-      "description": "Invoke this skill when the task is authorized offensive testing of a REST, GraphQL, WebSocket, or SOAP API beyond recon: authentication and authorization flaws (BOLA, IDOR, BFLA), JWT and OAuth weaknesses, GraphQL-specific abuse, input validation, business logic, rate-limit trust confusion, and excessive data exposure."
-    },
-    {
       "name": "atmosphere-background",
       "parent": "mengto-game-skills",
       "category": "game",
@@ -21707,22 +21675,6 @@
         "webgl"
       ],
       "description": "Create a perspective WebGL background grid with fading lines, subtle particle haze, slow forward drift, and gentle camera parallax."
-    },
-    {
-      "name": "bbot-recon",
-      "parent": "artex",
-      "category": "infrastructure",
-      "subcategory": "security",
-      "interface": "workflow",
-      "path": "bbot-recon/SKILL.md",
-      "source_path": "artex/skills/bbot-recon/SKILL.md",
-      "tags": [
-        "artex",
-        "expanded-skill",
-        "bbot",
-        "recon"
-      ],
-      "description": "Invoke this skill when a hunt task needs breadth-first recon on an authorized target: subdomain enumeration, subdomain-takeover surface, archived URLs, parameter mining, IP/ASN enrichment, or when one-shot tools (subfinder, httpx, nuclei) would need manual piping between steps. Runs bbot (recursive event-graph scanner, installed in the image) under hard program-policy gates: passive zero-touch mode when scanners are banned, active modules only when the program allows them."
     },
     {
       "name": "beam-glow-states",
@@ -22441,22 +22393,6 @@
       "description": "Build, integrate, audit, or refactor rigged monsters for Three.js and web action games. Use for monster asset contracts, procedural or imported creature rigs, semantic joints and sockets, hurtboxes and attack volumes, combat animation states, enemy-runtime adapters, LODs, deterministic review fixtures, and validating that every monster follows one shared system."
     },
     {
-      "name": "build-gtk",
-      "parent": "unity-skills",
-      "category": "game",
-      "subcategory": "tooling",
-      "interface": "workflow",
-      "path": "build-gtk/SKILL.md",
-      "source_path": "unity-skills/skills/build-gtk/SKILL.md",
-      "tags": [
-        "unity-skills",
-        "expanded-skill",
-        "build",
-        "gtk"
-      ],
-      "description": "Builds graph tools with Unity Graph Toolkit (GTK) on 6.6+, state machines on 6.7+, and importers for runtime assets. Use this skill for graph, node or state machine editors, or GraphView migrations. Not for Shader Graph, VFX Graph or Animator."
-    },
-    {
       "name": "build-hybrid-game-assets",
       "parent": "mengto-game-skills",
       "category": "game",
@@ -22527,23 +22463,6 @@
       "description": "Add camera-space water drops, rain on glass and windshield beads that bend the live scene. Use for a rain-soaked driving camera, a wet intro lens, speed-responsive runoff or a performant WebGL refraction pass."
     },
     {
-      "name": "build-live-game",
-      "parent": "unity-skills",
-      "category": "game",
-      "subcategory": "tooling",
-      "interface": "workflow",
-      "path": "build-live-game/SKILL.md",
-      "source_path": "unity-skills/skills/build-live-game/SKILL.md",
-      "tags": [
-        "unity-skills",
-        "expanded-skill",
-        "build",
-        "live",
-        "game"
-      ],
-      "description": "Builds and operates a live game backend on Unity Gaming Services. Make sure to use this skill when the user wants sign-in or sign-in checks, trusted server-side game logic, player progress, remote config, achievements, battle passes or leaderboards."
-    },
-    {
       "name": "build-mobile-threejs-games",
       "parent": "mengto-game-skills",
       "category": "game",
@@ -22560,23 +22479,6 @@
         "games"
       ],
       "description": "Build, tune, or test a Three.js game for mobile web. Use for touch movement, action controls, target selection, touch inventory, safe areas, portrait/landscape layouts, responsive HUD, battery/performance budgets, and real mobile browser QA."
-    },
-    {
-      "name": "build-multiplayer-game",
-      "parent": "unity-skills",
-      "category": "game",
-      "subcategory": "tooling",
-      "interface": "workflow",
-      "path": "build-multiplayer-game/SKILL.md",
-      "source_path": "unity-skills/skills/build-multiplayer-game/SKILL.md",
-      "tags": [
-        "unity-skills",
-        "expanded-skill",
-        "build",
-        "multiplayer",
-        "game"
-      ],
-      "description": "Builds Unity online multiplayer, from matchmaking to gameplay sync. Make sure to use this skill when the user asks to add online play, host or join games, or fix lag, desync or connection failures. Not for voice chat or backend features."
     },
     {
       "name": "build-point-cloud-scan",
@@ -22773,21 +22675,6 @@
       "description": "Use when adding a lightweight interactive globe with cobe (canvas setup, markers, interaction, performance, integration with React/Next.js)."
     },
     {
-      "name": "codeaudit",
-      "parent": "artex",
-      "category": "infrastructure",
-      "subcategory": "security",
-      "interface": "workflow",
-      "path": "codeaudit/SKILL.md",
-      "source_path": "artex/skills/codeaudit/SKILL.md",
-      "tags": [
-        "artex",
-        "expanded-skill",
-        "codeaudit"
-      ],
-      "description": "Invoke this skill when the task is a white-box audit of source code the operator provided or fetched (a plugin, an application, a repository). Attacker-first forward analysis from every user-controllable input to dangerous sinks, adversarial verification, PoC with measured impact."
-    },
-    {
       "name": "codex-gpt-image-2-5-flare",
       "parent": "mengto-game-skills",
       "category": "game",
@@ -22840,24 +22727,6 @@
       "description": "Compose a Sylva-style botanical landing page as a six-chapter field guide, alternating light editorial spreads, dark participation cards and live woodland views."
     },
     {
-      "name": "configure-2d-pixel-perfect",
-      "parent": "unity-skills",
-      "category": "game",
-      "subcategory": "tooling",
-      "interface": "workflow",
-      "path": "configure-2d-pixel-perfect/SKILL.md",
-      "source_path": "unity-skills/skills/configure-2d-pixel-perfect/SKILL.md",
-      "tags": [
-        "unity-skills",
-        "expanded-skill",
-        "configure",
-        "2d",
-        "pixel",
-        "perfect"
-      ],
-      "description": "Sets up, diagnoses, and fixes pixel perfect 2D rendering with PixelPerfectCamera in URP or Built-in. Use when a retro-style or pixel art 2D game looks blurry, jittery, or misaligned. Not for HD 2D or high-resolution art."
-    },
-    {
       "name": "container-lines",
       "parent": "mengto-game-skills",
       "category": "game",
@@ -22906,40 +22775,6 @@
       "description": "Create a corner-anchored laser composition with thin beams, a bright emitter node, bloom, and atmospheric glow or fog."
     },
     {
-      "name": "craft-game-floors",
-      "parent": "unity-skills",
-      "category": "game",
-      "subcategory": "tooling",
-      "interface": "workflow",
-      "path": "craft-game-floors/SKILL.md",
-      "source_path": "unity-skills/skills/craft-game-floors/SKILL.md",
-      "tags": [
-        "unity-skills",
-        "expanded-skill",
-        "craft",
-        "game",
-        "floors"
-      ],
-      "description": "Makes a Unity game playable and finished: core loop, art style, lighting, juice, sound, menus, saves, look scoring. Use for a first playable version, or one with no goal or win state, programmer art, a flat or silent feel, or polish needs."
-    },
-    {
-      "name": "create-2d-physics",
-      "parent": "unity-skills",
-      "category": "game",
-      "subcategory": "tooling",
-      "interface": "workflow",
-      "path": "create-2d-physics/SKILL.md",
-      "source_path": "unity-skills/skills/create-2d-physics/SKILL.md",
-      "tags": [
-        "unity-skills",
-        "expanded-skill",
-        "create",
-        "2d",
-        "physics"
-      ],
-      "description": "Creates and fixes Unity 2D physics in both systems, 2D Physics Core and the legacy Rigidbody 2D system. Use when the user asks about any 2D physics task, even if neither system is named. Not for 3D physics."
-    },
-    {
       "name": "create-ai-avatar",
       "parent": "mengto-game-skills",
       "category": "game",
@@ -22972,56 +22807,6 @@
         "vfx"
       ],
       "description": "Create readable, performance-safe Three.js game visual effects. Use for attacks, impacts, damage feedback, status effects, spell trails, particles, shaders, telegraphs, quality tiers, and reduced-motion alternatives."
-    },
-    {
-      "name": "create-tile-palette-or-rule-tiles",
-      "parent": "unity-skills",
-      "category": "game",
-      "subcategory": "tooling",
-      "interface": "workflow",
-      "path": "create-tile-palette-or-rule-tiles/SKILL.md",
-      "source_path": "unity-skills/skills/create-tile-palette-or-rule-tiles/SKILL.md",
-      "tags": [
-        "unity-skills",
-        "expanded-skill",
-        "create",
-        "tile",
-        "palette",
-        "or"
-      ],
-      "description": "Creates a 2D tile palette from sprites or textures, or makes tiles change based on their neighbours. Use when the user wants a tile palette or tiles that connect to their neighbours as they paint, even when they don't name them."
-    },
-    {
-      "name": "create-ui",
-      "parent": "unity-skills",
-      "category": "game",
-      "subcategory": "tooling",
-      "interface": "workflow",
-      "path": "create-ui/SKILL.md",
-      "source_path": "unity-skills/skills/create-ui/SKILL.md",
-      "tags": [
-        "unity-skills",
-        "expanded-skill",
-        "create",
-        "ui"
-      ],
-      "description": "Creates, edits, and explains Unity game and editor UI in UI Toolkit, uGUI, or IMGUI, matching the framework the project already uses. Use when the user wants a menu, HUD, or editor window built, changed, styled, or explained."
-    },
-    {
-      "name": "create-xr",
-      "parent": "unity-skills",
-      "category": "game",
-      "subcategory": "tooling",
-      "interface": "workflow",
-      "path": "create-xr/SKILL.md",
-      "source_path": "unity-skills/skills/create-xr/SKILL.md",
-      "tags": [
-        "unity-skills",
-        "expanded-skill",
-        "create",
-        "xr"
-      ],
-      "description": "Sets up a Unity project for XR. Use when user asks for XR, OpenXR, Quest graphics or XR rig."
     },
     {
       "name": "css-alpha-masking",
@@ -23263,23 +23048,6 @@
       "description": "Blend editorial magazine composition with precision product-tech detailing using asymmetrical grids, cinematic media bands, mono utility labels, and restrained accent color."
     },
     {
-      "name": "edr-bypass-re",
-      "parent": "artex",
-      "category": "infrastructure",
-      "subcategory": "security",
-      "interface": "workflow",
-      "path": "edr-bypass-re/SKILL.md",
-      "source_path": "artex/skills/edr-bypass-re/SKILL.md",
-      "tags": [
-        "artex",
-        "expanded-skill",
-        "edr",
-        "bypass",
-        "re"
-      ],
-      "description": "Invoke this skill for authorized adversary-simulation work that must understand and evaluate endpoint defense telemetry: mapping what an EDR or AV actually monitors (user-mode hooks, kernel callbacks, ETW providers, AMSI), surveying installed hooks from memory, and evaluating countermeasure combinations in an isolated lab, mapped to MITRE ATT&CK T1562."
-    },
-    {
       "name": "falling-leaves",
       "parent": "mengto-game-skills",
       "category": "game",
@@ -23329,24 +23097,6 @@
         "vfx"
       ],
       "description": "Build the effects of a fire skill as one visual language in Three.js. Flames that read as fire, not as orange fog or cones: ray-marched flame volumes whose turbulence rises with buoyancy (slow at the root, accelerating and stretching as it climbs) instead of scrolling, a temperature ramp from a white-hot core a little above the fuel through yellow and orange to deep red tips, broad brighter licks inside, walls of fire broken into clumps of separate tongues of very different heights with notches between them and licks that detach and go out, a fire whirl wound in helical sheets with a waist and a blue root; charcoal smoke drawn premultiplied over the frame and lit only by the fire (cauliflower billows for a burst, a thin streaked curtain off a grass-fire front, fibrous wisps off small fires, ragged hot cracks inside a burst's smoke); embers and sparks that drift on a curl field, cool from white through orange to red and fall as ash; heat haze as refraction; firelight shared with the world; a world-space heat map that makes the ground's needles smoulder as hairlines and its pockets breathe; and gentle ink impact frames limited to three flashes a second. Use for fire or flame skills, fireballs, fire waves or breath, rings of fire, fire tornadoes or whirls, burning ground, wildfire fronts, smoke columns, embers, smouldering aftermath, \"fire and smoke\", \"realistic fire\", \"flame thrower\", \"inferno\", \"burning field\" or \"skill effects only\". Includes a reusable module and a five-beat demo on a scanned CC0 burned-ground floor with failure-mode switches."
-    },
-    {
-      "name": "fix-3d-physics-collisions",
-      "parent": "unity-skills",
-      "category": "game",
-      "subcategory": "tooling",
-      "interface": "workflow",
-      "path": "fix-3d-physics-collisions/SKILL.md",
-      "source_path": "unity-skills/skills/fix-3d-physics-collisions/SKILL.md",
-      "tags": [
-        "unity-skills",
-        "expanded-skill",
-        "fix",
-        "3d",
-        "physics",
-        "collisions"
-      ],
-      "description": "Diagnoses and fixes 3D PhysX collision, trigger, and raycast problems. Use when asked to fix OnCollisionEnter or OnTriggerEnter not firing, objects passing through each other, raycasts that miss, or a misbehaving MeshCollider."
     },
     {
       "name": "forest-floor-specimen",
@@ -23471,24 +23221,6 @@
         "skill"
       ],
       "description": "Score a game's combat skills and spells out of 10 with blind judges, then raise the weakest to a bar, for timing and readability (does a skill read as itself, does the blow land when it lands) and for art (detail, light, trails, impact, art direction, judged against a reference such as Diablo IV). Covers filming casts on a stopped, stepped clock, contact strips and close-ups, anonymised two-judge rounds, the levers that moved scores (hero props made from a painted concept with image-to-3D, own schedules and keyed moves, painted additive textures, camera-facing ribbons, light outside the body), the traps that cost points, asset and load budgets, and shipping each skill as its own version. Use when the user asks to score, review, improve, polish or rebuild combat skills, spells or attacks; says a skill \"doesn't make sense\", \"looks bad\" or should look like another game; names a target score; or starts a \"next skill\" thread. Project specifics (review hooks, harness settings, where each skill's code lives, scores so far) go in an optional local references/<project>.md next to this skill."
-    },
-    {
-      "name": "generate-editor-search-query",
-      "parent": "unity-skills",
-      "category": "game",
-      "subcategory": "tooling",
-      "interface": "workflow",
-      "path": "generate-editor-search-query/SKILL.md",
-      "source_path": "unity-skills/skills/generate-editor-search-query/SKILL.md",
-      "tags": [
-        "unity-skills",
-        "expanded-skill",
-        "generate",
-        "editor",
-        "search",
-        "query"
-      ],
-      "description": "Generates Unity Search queries and opens the Search window to find assets or scene objects. Use when the user asks to find, filter, or list assets, GameObjects, components, or references in the Editor, not on disk."
     },
     {
       "name": "generate-ledger-logo-register",
@@ -24000,76 +23732,6 @@
       "description": "Create an image-led grid design system with full-bleed photography, structural guide lines, anchored content blocks, and restrained technical overlays."
     },
     {
-      "name": "implement-in-app-purchases",
-      "parent": "unity-skills",
-      "category": "game",
-      "subcategory": "tooling",
-      "interface": "workflow",
-      "path": "implement-in-app-purchases/SKILL.md",
-      "source_path": "unity-skills/skills/implement-in-app-purchases/SKILL.md",
-      "tags": [
-        "unity-skills",
-        "expanded-skill",
-        "implement",
-        "in",
-        "app",
-        "purchases"
-      ],
-      "description": "Implements, configures, and debugs Unity In-App Purchases, including subscriptions, receipt validation, and direct-to-customer payments via Stripe or Coda. Use when asked about real-money purchases or microtransactions, or migrating from native store billing, RevenueCat, Adapty, Essential Kit, or UniPay."
-    },
-    {
-      "name": "import-and-optimize-cad-models",
-      "parent": "unity-skills",
-      "category": "game",
-      "subcategory": "tooling",
-      "interface": "workflow",
-      "path": "import-and-optimize-cad-models/SKILL.md",
-      "source_path": "unity-skills/skills/import-and-optimize-cad-models/SKILL.md",
-      "tags": [
-        "unity-skills",
-        "expanded-skill",
-        "import",
-        "and",
-        "optimize",
-        "cad"
-      ],
-      "description": "Imports and optimizes CAD models and point clouds with Asset Transformer Toolkit (Pixyz). Make sure to use this skill when the user wants to import CAD or point cloud files, or build RuleSets, Actions, or LODs for them."
-    },
-    {
-      "name": "initialize-ai-navigation",
-      "parent": "unity-skills",
-      "category": "game",
-      "subcategory": "tooling",
-      "interface": "workflow",
-      "path": "initialize-ai-navigation/SKILL.md",
-      "source_path": "unity-skills/skills/initialize-ai-navigation/SKILL.md",
-      "tags": [
-        "unity-skills",
-        "expanded-skill",
-        "initialize",
-        "ai",
-        "navigation"
-      ],
-      "description": "Sets up and configures Unity AI Navigation, including NavMesh surfaces, agents, obstacles, and links. Use when the user asks about navigation meshes, pathfinding, patrol routes, or obstacle avoidance."
-    },
-    {
-      "name": "instrument-game-telemetry",
-      "parent": "unity-skills",
-      "category": "game",
-      "subcategory": "tooling",
-      "interface": "workflow",
-      "path": "instrument-game-telemetry/SKILL.md",
-      "source_path": "unity-skills/skills/instrument-game-telemetry/SKILL.md",
-      "tags": [
-        "unity-skills",
-        "expanded-skill",
-        "instrument",
-        "game",
-        "telemetry"
-      ],
-      "description": "Adds telemetry events to a Unity game with the Insights Events package, covering retention, level difficulty and economy balance. Use to instrument, add, extend, retrofit or fix game analytics, telemetry or tracking, or to migrate from Firebase, GA4 or AppsFlyer. Not for querying or exporting data already collected."
-    },
-    {
       "name": "iterate-until-verified",
       "parent": "mengto-game-skills",
       "category": "game",
@@ -24101,23 +23763,6 @@
         "page"
       ],
       "description": "Use when designing or rewriting a high-converting landing page (single-offer page) for SaaS/apps/services. Covers structure, layout patterns, conversion strategies, copywriting, SEO/AEO, and common pitfalls."
-    },
-    {
-      "name": "levelplay-unity-integration",
-      "parent": "unity-skills",
-      "category": "game",
-      "subcategory": "tooling",
-      "interface": "workflow",
-      "path": "levelplay-unity-integration/SKILL.md",
-      "source_path": "unity-skills/skills/levelplay-unity-integration/SKILL.md",
-      "tags": [
-        "unity-skills",
-        "expanded-skill",
-        "levelplay",
-        "unity",
-        "integration"
-      ],
-      "description": "Integrates the LevelPlay ad mediation SDK (Ads Mediation package). Use for where ads belong in a game, rewarded, interstitial or banner ads, mediation or privacy setup, Android or iOS ad build failures, or migrating from Unity Ads or IronSource."
     },
     {
       "name": "light-mode-paper-technical",
@@ -24173,23 +23818,6 @@
       "description": "Add and tune animated liquid-metal WebGL borders with the React `metal-fx` package. Use when buttons, icon controls, chips, tabs, cards, or selected surfaces need a metallic active, selected, hover, focus, or premium border; when implementing the MetalFx component from metal.jakubantalik.com; or when troubleshooting its presets, themes, strength, glow, reflections, sizing, radius, animation, accessibility, SSR, or performance."
     },
     {
-      "name": "localize-unity-project",
-      "parent": "unity-skills",
-      "category": "game",
-      "subcategory": "tooling",
-      "interface": "workflow",
-      "path": "localize-unity-project/SKILL.md",
-      "source_path": "unity-skills/skills/localize-unity-project/SKILL.md",
-      "tags": [
-        "unity-skills",
-        "expanded-skill",
-        "localize",
-        "unity",
-        "project"
-      ],
-      "description": "Sets up Unity Localization, including locales, String and Asset Tables, and CJK fonts. Use when the user wants to add languages or translate UI text."
-    },
-    {
       "name": "making-of-film",
       "parent": "mengto-game-skills",
       "category": "game",
@@ -24205,40 +23833,6 @@
         "film"
       ],
       "description": "Make Meng To's 4–5 minute \"how I made X\" YouTube film from a finished project or a brief, as the Greymourn Castle tutorial was made (Nov 2026). Reads what was built and adapts the film's look to it (its palette, frames, holographic glass UI, its own 4K captures, no invented UI); script in his voice, every claim checked; cold open, hook, promise with chapter times, stack, numbered steps, where it falls short, cost, what I'd keep, end card; every cut on the voice's words; his HeyGen Kimi twin at key places only (~25 %); 4K60 render; blind judges; Fil edit; release hand-off. Use whenever Meng wants a tutorial, making-of, build log or \"how I made this\" video of his project, \"a video like the Greymourn tutorial\", or any stage of one (script, scenes, camera, twin, render, judging), even if he only says \"make the tutorial video\". Not for a 1-minute explainer (html-explainer-video), a reel (html-reel), clips of him alone (meng-digital-twin) or upload and covers (youtube-video-release)."
-    },
-    {
-      "name": "manage-cloud-build",
-      "parent": "unity-skills",
-      "category": "game",
-      "subcategory": "tooling",
-      "interface": "workflow",
-      "path": "manage-cloud-build/SKILL.md",
-      "source_path": "unity-skills/skills/manage-cloud-build/SKILL.md",
-      "tags": [
-        "unity-skills",
-        "expanded-skill",
-        "manage",
-        "cloud",
-        "build"
-      ],
-      "description": "Sets up Unity Build Automation build targets and diagnoses failed cloud builds. Make sure to use this skill when the user wants to set up cloud builds for a project or asks why a cloud build failed, but not for local builds or Pipeline Automation."
-    },
-    {
-      "name": "manage-sprite-atlas",
-      "parent": "unity-skills",
-      "category": "game",
-      "subcategory": "tooling",
-      "interface": "workflow",
-      "path": "manage-sprite-atlas/SKILL.md",
-      "source_path": "unity-skills/skills/manage-sprite-atlas/SKILL.md",
-      "tags": [
-        "unity-skills",
-        "expanded-skill",
-        "manage",
-        "sprite",
-        "atlas"
-      ],
-      "description": "Manages SpriteAtlas assets through a prebuild pipeline, covering master and variant atlases, packing settings, and platform overrides. Use when asked to create or optimize sprite atlases."
     },
     {
       "name": "marquee-loop",
@@ -24304,24 +23898,6 @@
         "blue"
       ],
       "description": "Create a futuristic, premium, clean dark-blue mesh-gradient design system across background rendering, hero shell, navigation, floating nodes, framed sections, CTAs, and motion. Use when the interface needs a near-black navy foundation, procedural blue mesh atmosphere, disciplined minimal structure, and infrastructural or planetary depth."
-    },
-    {
-      "name": "migrate-birp-to-urp",
-      "parent": "unity-skills",
-      "category": "game",
-      "subcategory": "tooling",
-      "interface": "workflow",
-      "path": "migrate-birp-to-urp/SKILL.md",
-      "source_path": "unity-skills/skills/migrate-birp-to-urp/SKILL.md",
-      "tags": [
-        "unity-skills",
-        "expanded-skill",
-        "migrate",
-        "birp",
-        "to",
-        "urp"
-      ],
-      "description": "Plans, executes, and troubleshoots migration from the Built-in Render Pipeline to URP. Use when asked to convert a project, scene, material, or shader to URP, or to fix visuals broken by the change."
     },
     {
       "name": "moss-glass-controls",
@@ -24393,23 +23969,6 @@
       "description": "Create a container-in-container layout system using nested frames. Use an outer centered container with visible vertical boundary lines and corner markers. Inside, place inner containers inset from the edges, each with its own background and rounded frame. Technique: outer container defines global bounds, inner containers use padding to create inset spacing, layered frames (border + background) to separate levels, and consistent spacing between outer frame and inner blocks."
     },
     {
-      "name": "new-unity-project",
-      "parent": "unity-skills",
-      "category": "game",
-      "subcategory": "tooling",
-      "interface": "workflow",
-      "path": "new-unity-project/SKILL.md",
-      "source_path": "unity-skills/skills/new-unity-project/SKILL.md",
-      "tags": [
-        "unity-skills",
-        "expanded-skill",
-        "new",
-        "unity",
-        "project"
-      ],
-      "description": "Guides creating a new Unity project, from concept, platforms, and monetization to source control and packages. Use when the user asks to start a new game or prototype. Runs an opinionated paved path by default."
-    },
-    {
       "name": "no-ai-design-slop",
       "parent": "mengto-game-skills",
       "category": "game",
@@ -24461,40 +24020,6 @@
       "description": "Create or redesign enterprise AI, automation, security, and operations product pages that explain system boundaries, approvals, auditability, exceptions, and rollback. Use for dark cinematic heroes, hairline grids, metric pauses, expandable solution rows, case-study evidence, security proof, and qualified demo or waitlist handoffs."
     },
     {
-      "name": "optimize-audio",
-      "parent": "unity-skills",
-      "category": "game",
-      "subcategory": "tooling",
-      "interface": "workflow",
-      "path": "optimize-audio/SKILL.md",
-      "source_path": "unity-skills/skills/optimize-audio/SKILL.md",
-      "tags": [
-        "unity-skills",
-        "expanded-skill",
-        "optimize",
-        "audio"
-      ],
-      "description": "Optimizes audio memory, CPU cost, and playback quality through import settings and mixer configuration. Use when asked to reduce audio memory or Audio Mixer CPU cost, change clip Load Types, sample rates or codecs, or force 3D audio to mono."
-    },
-    {
-      "name": "optimize-text-mesh-pro",
-      "parent": "unity-skills",
-      "category": "game",
-      "subcategory": "tooling",
-      "interface": "workflow",
-      "path": "optimize-text-mesh-pro/SKILL.md",
-      "source_path": "unity-skills/skills/optimize-text-mesh-pro/SKILL.md",
-      "tags": [
-        "unity-skills",
-        "expanded-skill",
-        "optimize",
-        "text",
-        "mesh",
-        "pro"
-      ],
-      "description": "Optimizes TextMeshPro rendering, memory, and font setup, including font asset stacks, fallback atlases, SDF quality, and worldspace text. Use when the user asks about TextMeshPro font assets, CJK font fallbacks, or TMP memory, build size, quality or performance, not about translating text."
-    },
-    {
       "name": "optimize-threejs-games",
       "parent": "mengto-game-skills",
       "category": "game",
@@ -24510,22 +24035,6 @@
         "games"
       ],
       "description": "Profile, diagnose, and improve Three.js or WebGL game performance without regressing gameplay. Use for frame-time drops, CPU/GPU pressure, draw calls, texture and geometry budgets, animation loops, adaptive quality, mobile performance, and browser performance verification."
-    },
-    {
-      "name": "optimize-web",
-      "parent": "unity-skills",
-      "category": "game",
-      "subcategory": "tooling",
-      "interface": "workflow",
-      "path": "optimize-web/SKILL.md",
-      "source_path": "unity-skills/skills/optimize-web/SKILL.md",
-      "tags": [
-        "unity-skills",
-        "expanded-skill",
-        "optimize",
-        "web"
-      ],
-      "description": "Optimizes Unity WebGL and WebGPU builds for smaller downloads, faster loading, and smoother browser performance. Use when asked to shrink a web build, speed up its load, or fix stutter, memory or battery problems in the browser."
     },
     {
       "name": "orange-clean-paper-saas",
@@ -24580,22 +24089,6 @@
       "description": "Change between pages, chapters or scenes with a paper-burn transition, a ragged ember line that sweeps across the frame, chars the old page ahead of it and reveals the next scene live behind it, written as one WebGL composite pass over a frozen frame and a scissored live scene. Covers the front's silhouette, the luminous ember gradient with a beading gold thread, torn porous charcoal that is alpha-masked, baked noise, finite-difference slopes, the 0.75-scale live scene, sweep direction, timing, reduced motion and visibility pausing. Use for a burn transition, paper burn, cinder wipe, chapter change by fire, charring page reveal, burn-away section change, ember dissolve, or when a fade, slide or generic dissolve between scenes reads as cheap."
     },
     {
-      "name": "patch-diff",
-      "parent": "artex",
-      "category": "infrastructure",
-      "subcategory": "security",
-      "interface": "workflow",
-      "path": "patch-diff/SKILL.md",
-      "source_path": "artex/skills/patch-diff/SKILL.md",
-      "tags": [
-        "artex",
-        "expanded-skill",
-        "patch",
-        "diff"
-      ],
-      "description": "Invoke this skill when the task is recovering a vulnerability from a vendor fix: a CVE with a patch but no public PoC, Patch Tuesday triage, a distribution backport gap, or a closed-source security patch that needs root-cause analysis. Diff the patched and unpatched builds, infer the bug class from the added guards, and verify with a PoC that crashes only the unpatched build."
-    },
-    {
       "name": "perching-butterfly",
       "parent": "mengto-game-skills",
       "category": "game",
@@ -24610,37 +24103,6 @@
         "butterfly"
       ],
       "description": "Animate a small 3D butterfly that banks in flight, approaches an actual plant surface, settles with hinged wings and takes off when disturbed."
-    },
-    {
-      "name": "php2shell",
-      "parent": "artex",
-      "category": "infrastructure",
-      "subcategory": "security",
-      "interface": "workflow",
-      "path": "php2shell/SKILL.md",
-      "source_path": "artex/skills/php2shell/SKILL.md",
-      "tags": [
-        "artex",
-        "expanded-skill",
-        "php2shell"
-      ],
-      "description": "Invoke this skill when a task holds an LFI/file-inclusion finding on a PHP target (or needs to assess one) and the target may run PHP 5.4-8.5.11 with default session.upload_progress settings: turns a read-only LFI into verified RCE via the session-file-injection chain (CVE-2026-109618/109619), lab-first and gated by program policy. Also covers passive detection of the vulnerable configuration."
-    },
-    {
-      "name": "playwright-cli",
-      "parent": "artex",
-      "category": "infrastructure",
-      "subcategory": "security",
-      "interface": "workflow",
-      "path": "playwright-cli/SKILL.md",
-      "source_path": "artex/skills/playwright-cli/SKILL.md",
-      "tags": [
-        "artex",
-        "expanded-skill",
-        "playwright",
-        "cli"
-      ],
-      "description": "Automate browser interactions, test web pages and work with Playwright tests."
     },
     {
       "name": "pointer-trail-emitter",
@@ -24726,23 +24188,6 @@
       "description": "Create a layered CSS progressive blur (top or bottom) using multiple backdrop-filter masks for depth and softness. Use when asked for “progressive blur”, “gradient blur overlay”, or stepped blur masks that fade from an edge of the viewport."
     },
     {
-      "name": "project-auditor-fixes",
-      "parent": "unity-skills",
-      "category": "game",
-      "subcategory": "tooling",
-      "interface": "workflow",
-      "path": "project-auditor-fixes/SKILL.md",
-      "source_path": "unity-skills/skills/project-auditor-fixes/SKILL.md",
-      "tags": [
-        "unity-skills",
-        "expanded-skill",
-        "project",
-        "auditor",
-        "fixes"
-      ],
-      "description": "Runs a Project Auditor scan on a Unity project and fixes the reported issues in small, reviewable batches. Use when asked to audit a Unity project and fix the code, asset or settings issues Project Auditor finds."
-    },
-    {
       "name": "publish-project-to-github",
       "parent": "mengto-game-skills",
       "category": "game",
@@ -24793,24 +24238,6 @@
         "effect"
       ],
       "description": "Build cursor-following spotlight reveals that expose a second aligned image through a soft radial mask. Use for hover-to-color, before-and-after, x-ray, material, texture, product-detail, and illustrated hero effects where a desaturated or embossed base image should remain visible while another treatment follows an eased pointer."
-    },
-    {
-      "name": "route-audio-to-mixer-groups",
-      "parent": "unity-skills",
-      "category": "game",
-      "subcategory": "tooling",
-      "interface": "workflow",
-      "path": "route-audio-to-mixer-groups/SKILL.md",
-      "source_path": "unity-skills/skills/route-audio-to-mixer-groups/SKILL.md",
-      "tags": [
-        "unity-skills",
-        "expanded-skill",
-        "route",
-        "audio",
-        "to",
-        "mixer"
-      ],
-      "description": "Routes Audio Sources into existing Audio Mixer Groups, classifying each source by what it plays. Use when the user asks about cleaning up mixer assignments, routing audio through a mixer, or which group a sound belongs in."
     },
     {
       "name": "scenario",
@@ -27759,21 +27186,6 @@
       "description": "Use when sculpting a stylized or cartoon character, bust, collectible or toy in ZBrush (Overwatch, Fortnite, Disney look), judging shape language (S and C curves, parallel lines, 70/30, silhouette read at a distance), exaggerating proportions on purpose, keeping stylized planes crisp through subdivision, sculpting stylized hair (chunky clumps, curve tube strands, ClayPolish), or designing a figure for toy production (articulation, wall thickness, scale)."
     },
     {
-      "name": "scopesentry",
-      "parent": "artex",
-      "category": "infrastructure",
-      "subcategory": "security",
-      "interface": "workflow",
-      "path": "scopesentry/SKILL.md",
-      "source_path": "artex/skills/scopesentry/SKILL.md",
-      "tags": [
-        "artex",
-        "expanded-skill",
-        "scopesentry"
-      ],
-      "description": "Manage the security scanning platform (projects, tasks, templates, assets, nodes) through the ScopeSentry MCP. Invoke this skill when the task needs ScopeSentry operations: creating scans, querying assets, or reading scan results."
-    },
-    {
       "name": "scroll-mesh-survey",
       "parent": "mengto-game-skills",
       "category": "game",
@@ -27896,42 +27308,6 @@
       "description": "Create an inset upper-right navigation dock with compact icon-and-label segments, a pale selected segment and a matching footer dock for an editorial landing page."
     },
     {
-      "name": "setup-vivox-voice-chat",
-      "parent": "unity-skills",
-      "category": "game",
-      "subcategory": "tooling",
-      "interface": "workflow",
-      "path": "setup-vivox-voice-chat/SKILL.md",
-      "source_path": "unity-skills/skills/setup-vivox-voice-chat/SKILL.md",
-      "tags": [
-        "unity-skills",
-        "expanded-skill",
-        "setup",
-        "vivox",
-        "voice",
-        "chat"
-      ],
-      "description": "Adds and configures in-game voice and text chat with Unity Vivox. Use when asked to add voice or text chat to a multiplayer game, such as team channels, proximity voice, mute controls or private messages."
-    },
-    {
-      "name": "shader-graph-create-custom-node",
-      "parent": "unity-skills",
-      "category": "game",
-      "subcategory": "tooling",
-      "interface": "workflow",
-      "path": "shader-graph-create-custom-node/SKILL.md",
-      "source_path": "unity-skills/skills/shader-graph-create-custom-node/SKILL.md",
-      "tags": [
-        "unity-skills",
-        "expanded-skill",
-        "shader",
-        "graph",
-        "create",
-        "custom"
-      ],
-      "description": "Generates custom Shader Graph nodes from HLSL code by reflection. Use when asked for a new Shader Graph node, or to make existing HLSL work as a reflected function node."
-    },
-    {
       "name": "shaders-cursor-ripples",
       "parent": "mengto-game-skills",
       "category": "game",
@@ -28014,39 +27390,6 @@
         "technical"
       ],
       "description": "Create a technical split-screen design system with dual panels, fine frame lines, mono metadata, quiet editorial typography, and premium inset surfaces."
-    },
-    {
-      "name": "sprite-editor",
-      "parent": "unity-skills",
-      "category": "game",
-      "subcategory": "tooling",
-      "interface": "workflow",
-      "path": "sprite-editor/SKILL.md",
-      "source_path": "unity-skills/skills/sprite-editor/SKILL.md",
-      "tags": [
-        "unity-skills",
-        "expanded-skill",
-        "sprite",
-        "editor"
-      ],
-      "description": "Edits sprite rectangles, names, borders, pivots, outlines, and slicing in a texture's import data by generating C# Editor scripts. Use when asked to slice a sprite sheet or change sprite pivots, borders, or outlines by script."
-    },
-    {
-      "name": "sprite-segment-3x3grid",
-      "parent": "unity-skills",
-      "category": "game",
-      "subcategory": "tooling",
-      "interface": "workflow",
-      "path": "sprite-segment-3x3grid/SKILL.md",
-      "source_path": "unity-skills/skills/sprite-segment-3x3grid/SKILL.md",
-      "tags": [
-        "unity-skills",
-        "expanded-skill",
-        "sprite",
-        "segment",
-        "3x3grid"
-      ],
-      "description": "Segments a Sprite texture into a 3x3 grid and outputs a pattern of cells matching the center cell's color. Use when asked to analyze, compare, or document a sprite's structure or color distribution."
     },
     {
       "name": "staggered-word-reveal",
@@ -28167,24 +27510,6 @@
         "orbs"
       ],
       "description": "Add accessible animated AI loading and agent-status indicators with the React thinking-orbs library. Use when a chat, copilot, voice, search, generation, or tool-running interface needs a semantic working, searching, solving, listening, composing, or shaping state; when replacing a generic spinner with an AI activity orb; or when implementing the library's size, theme, speed, pause, reduced-motion, and canvas behavior."
-    },
-    {
-      "name": "third-party-code-review",
-      "parent": "artex",
-      "category": "infrastructure",
-      "subcategory": "security",
-      "interface": "workflow",
-      "path": "third-party-code-review/SKILL.md",
-      "source_path": "artex/skills/third-party-code-review/SKILL.md",
-      "tags": [
-        "artex",
-        "expanded-skill",
-        "third",
-        "party",
-        "code",
-        "review"
-      ],
-      "description": "Mandatory before using any third-party code (public exploits/PoCs, GitHub raw files, gists, cloned repos, pip/npm/go packages, scripts piped to a shell). Read it whenever you are about to download, clone, install or run code you did not write yourself. Explains the operator-approval gate, how to pre-audit the code, and the SHA-256 blocklist."
     },
     {
       "name": "threejs",
@@ -28438,39 +27763,6 @@
       "description": "Use when embedding and customizing Unicorn Studio interactive animations on the web (embed, responsive sizing, performance, layering with UI, fallbacks)."
     },
     {
-      "name": "unity-package-management",
-      "parent": "unity-skills",
-      "category": "game",
-      "subcategory": "tooling",
-      "interface": "workflow",
-      "path": "unity-package-management/SKILL.md",
-      "source_path": "unity-skills/skills/unity-package-management/SKILL.md",
-      "tags": [
-        "unity-skills",
-        "expanded-skill",
-        "unity",
-        "package",
-        "management"
-      ],
-      "description": "Adds, removes, upgrades, and finds Unity (UPM) packages from outside the Editor. Use for package installs, checking package IDs and versions, or choosing which packages a game needs."
-    },
-    {
-      "name": "unity-pipeline",
-      "parent": "unity-skills",
-      "category": "game",
-      "subcategory": "tooling",
-      "interface": "workflow",
-      "path": "unity-pipeline/SKILL.md",
-      "source_path": "unity-skills/skills/unity-pipeline/SKILL.md",
-      "tags": [
-        "unity-skills",
-        "expanded-skill",
-        "unity",
-        "pipeline"
-      ],
-      "description": "Controls a Unity Editor or dev Player through the com.unity.pipeline package to compile, run tests, evaluate C#, method-reload code, enter Play Mode and capture screenshots. Make sure to use this skill when the user asks to drive, test, debug or inspect a running Unity Editor or Player from the command line."
-    },
-    {
       "name": "url-to-motion-design",
       "parent": "mengto-game-skills",
       "category": "game",
@@ -28487,40 +27779,6 @@
         "design"
       ],
       "description": "Turn a launch film, product video or post at a URL (an X or Twitter post, YouTube, Vimeo, a direct video link) into Fil HTML motion scenes. Captures the film's best 5 to 10 distinct motion-graphics shots as screenshots and clips, rebuilds each as an original Fil motion scene in its look with Fil's own words, polishes them with blind judges to 8/10, puts them in a section of the HTML motion scenes canvas, and shows them as a screening page and MP4s. Use when someone shares a video or a post and asks to capture its scenes, to get screenshots of its best shots, to add its scenes or style to the motion scenes library, or to make motion scenes like it, or says url to motion design, even if they only ask for the screenshots first."
-    },
-    {
-      "name": "urp-postprocessing",
-      "parent": "unity-skills",
-      "category": "game",
-      "subcategory": "tooling",
-      "interface": "workflow",
-      "path": "urp-postprocessing/SKILL.md",
-      "source_path": "unity-skills/skills/urp-postprocessing/SKILL.md",
-      "tags": [
-        "unity-skills",
-        "expanded-skill",
-        "urp",
-        "postprocessing"
-      ],
-      "description": "Sets up, configures, and debugs URP post-processing with the Volume framework. Use when asked to add or tune effects such as bloom, tonemapping, depth of field, or to fix Volume overrides that don't display."
-    },
-    {
-      "name": "validate-urp-render-graph-renderer-feature",
-      "parent": "unity-skills",
-      "category": "game",
-      "subcategory": "tooling",
-      "interface": "workflow",
-      "path": "validate-urp-render-graph-renderer-feature/SKILL.md",
-      "source_path": "unity-skills/skills/validate-urp-render-graph-renderer-feature/SKILL.md",
-      "tags": [
-        "unity-skills",
-        "expanded-skill",
-        "validate",
-        "urp",
-        "render",
-        "graph"
-      ],
-      "description": "Reviews a Unity 6 URP ScriptableRendererFeature that uses the Render Graph API, checking resource wiring, material binding, execution structure, and best practices. Use when asked to review a URP Render Graph renderer feature."
     },
     {
       "name": "vantajs",

@@ -187,8 +187,8 @@ def _inspect_commit(repo: Path, expected: str | None, checks: list[dict[str, Any
         checks.append(check("repo_commit", "blocked", "git is unavailable; checkout commit cannot be inspected"))
         return
     try:
-        process = subprocess.run(
-            [git_bin, "-C", str(repo), "rev-parse", "--show-toplevel", "HEAD"],
+        process = subprocess.run([
+            git_bin, "-c", "core.fsmonitor=false", "-c", "core.hooksPath=/dev/null", "-C", str(repo), "rev-parse", "--show-toplevel", "HEAD"],
             capture_output=True,
             text=True,
             errors="replace",

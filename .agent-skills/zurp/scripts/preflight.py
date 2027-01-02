@@ -87,7 +87,8 @@ def repo_checks(repo_arg: str, expected: str | None) -> list[dict[str, str]]:
     git_env = {key: os.environ[key] for key in ("PATH", "SystemRoot", "SYSTEMROOT", "WINDIR", "COMSPEC", "PATHEXT", "TEMP", "TMP", "TMPDIR") if key in os.environ}
     git_env.update({"GIT_TERMINAL_PROMPT": "0", "GIT_OPTIONAL_LOCKS": "0", "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": os.devnull, "GIT_ALLOW_PROTOCOL": ""})
     def run_git(*arguments: str) -> subprocess.CompletedProcess[str]:
-        return subprocess.run([git, "-C", str(repo), *arguments], env=git_env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, timeout=3, check=False)
+        return subprocess.run([
+            git, "-c", "core.fsmonitor=false", "-c", "core.hooksPath=/dev/null", "-C", str(repo), *arguments], env=git_env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, timeout=3, check=False)
     try:
         top = run_git("rev-parse", "--show-toplevel")
         if top.returncode != 0:

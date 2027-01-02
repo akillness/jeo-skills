@@ -71,8 +71,8 @@ def inspect_repo(repo: Path, expected: str | None, checks: list[dict[str, Any]])
             "GIT_CONFIG_GLOBAL": os.devnull,
             "GIT_ALLOW_PROTOCOL": "",
         })
-        result = subprocess.run(
-            [git, "-C", str(repo), "rev-parse", "--show-toplevel", "--verify", "HEAD"],
+        result = subprocess.run([
+            git, "-c", "core.fsmonitor=false", "-c", "core.hooksPath=/dev/null", "-C", str(repo), "rev-parse", "--show-toplevel", "--verify", "HEAD"],
             capture_output=True,
             text=True,
             timeout=3,

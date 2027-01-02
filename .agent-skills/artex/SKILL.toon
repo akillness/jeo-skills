@@ -1,17 +1,11 @@
 N:artex
 D:AI autonomous penetration testing and offensive security system using BaaRai/ARTEX. Coordinates reconnaissance, API security audits, patch diffing, code auditing, and exploit payload generation across automated…
 G:artex infrastructure security penetration-testing api-security recon code-audit patch-diff exploit-generation
-U[4]:
-  Authorized penetration testing and red/purple-team exercises with written scope
-  Coordinated reconnaissance, API security auditing, patch diffing, source code auditing, and evidence-backed…
-  Deploying or configuring a self-hosted ARTEX instance via Docker Compose or a local Go build
-  Routing focused tasks to the specialized sub-skills bundled under skills/
-S[5]{n,action}:
-  1,Confirm written authorization scope and isolated lab or container boundaries before touching any target
-  2,Inspect .env.example; docker-compose.yml; and Go (>=1.26) / Docker prerequisites before running install.sh…
-  3,Visit http://localhost:8787/setup using the one-time setup token from container logs (docker compose logs…
-  4,Dispatch specialized security workflows to the appropriate sub-skill under skills/
-  5,Bind every finding to captured HTTP traffic or reproducible lab evidence and verify before reporting
-R[2]:
-  Operate strictly in authorized engagements and isolated lab VMs; never target unowned or out-of-scope hosts
-  Gate Docker/Go builds, container launches, and lab PoC execution with explicit user confirmation
+U[2]:
+  Planning or operating authorized reconnaissance, API security audits, patch diffing, or code audits using an…
+  Checking local prerequisites and authorization gates before touching an external ARTEX checkout
+S[4]{n,action}:
+  1,Confirm written authorization; target scope; rate limits; and isolated environment before any testing
+  2,Run python3 -B scripts/preflight.py --json for offline readiness checks without executing upstream code
+  3,Clone https://github.com/BaaRai/ARTEX into an isolated workspace outside this catalog only when AGPL-3.0…
+  4,Keep TLS verification enabled unless testing an explicitly authorized self-signed lab target

@@ -168,8 +168,8 @@ def inspect_repo(repo_arg: str, expected: str | None, checks: list[dict[str, Any
         }
     )
     try:
-        proc = subprocess.run(
-            [git_bin, "-C", str(repo), "rev-parse", "--show-toplevel", "HEAD"],
+        proc = subprocess.run([
+            git_bin, "-c", "core.fsmonitor=false", "-c", "core.hooksPath=/dev/null", "-C", str(repo), "rev-parse", "--show-toplevel", "HEAD"],
             capture_output=True,
             text=True,
             check=False,

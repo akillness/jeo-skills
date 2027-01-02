@@ -3,7 +3,7 @@ set -euo pipefail
 
 SCRAPLING_BIN="${SCRAPLING_BIN:-scrapling}"
 HTTP_FLAG=""
-HOST="0.0.0.0"
+HOST="127.0.0.1"
 PORT="8000"
 
 while (($# > 0)); do

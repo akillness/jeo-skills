@@ -4,7 +4,6 @@
 #       HTML img is NOT a rule 7a target (7a covers markdown [..](..) / ![..](..) only),
 #       so its absence from the census is correct and must not be read as a census gap.
 .agent-skills/harness/references/upstream
-.agent-skills/unity-skills
 .agent-skills/blender-skills
 .agent-skills/scenario-skills
 .agent-skills/threejs-game-skills
@@ -25,7 +24,5 @@
 .agent-skills/vespa
 .agent-skills/mobile-agent-testers
 .agent-skills/langfuse
-.agent-skills/artex
 .agent-skills/vercel-agent-ui
-.agent-skills/mroffice
 .agent-skills/solid-glass

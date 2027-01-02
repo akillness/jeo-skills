@@ -50,7 +50,7 @@ else
     fi
 
     TMP_DIR=$(mktemp -d)
-    trap "rm -rf ${TMP_DIR}" EXIT
+    trap 'rm -rf -- "$TMP_DIR"' EXIT
 
     echo "  Cloning ${GITHUB_REPO}..."
     git clone --depth=1 "https://github.com/${GITHUB_REPO}.git" "${TMP_DIR}/repo" 2>/dev/null

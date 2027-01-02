@@ -131,6 +131,7 @@ def safe_git(repo: Path, *args: str) -> tuple[str | None, str | None]:
     )
     command = [
         git_bin,
+        "-c", "core.fsmonitor=false", "-c", "core.hooksPath=/dev/null",
         "-c",
         "protocol.allow=never",
         "-c",

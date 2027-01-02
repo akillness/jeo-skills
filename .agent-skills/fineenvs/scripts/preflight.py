@@ -42,7 +42,8 @@ def git_head(repo: Path) -> tuple[str | None, str | None]:
     env = {key: os.environ[key] for key in host_keys if key in os.environ}
     env.update({"GIT_TERMINAL_PROMPT": "0", "GIT_OPTIONAL_LOCKS": "0", "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": os.devnull, "GIT_ALLOW_PROTOCOL": ""})
     try:
-        result = subprocess.run([git, "-C", str(repo), "rev-parse", "--show-toplevel", "HEAD"], env=env,
+        result = subprocess.run([
+            git, "-c", "core.fsmonitor=false", "-c", "core.hooksPath=/dev/null", "-C", str(repo), "rev-parse", "--show-toplevel", "HEAD"], env=env,
                                 check=False, capture_output=True, text=True, timeout=5)
     except (OSError, subprocess.SubprocessError) as exc:
         return None, type(exc).__name__

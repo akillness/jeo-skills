@@ -53,7 +53,8 @@ def git_run(root: Path, args: list[str]) -> subprocess.CompletedProcess[str]:
     safe = ("PATH", "SystemRoot", "SYSTEMROOT", "WINDIR", "COMSPEC", "PATHEXT", "TEMP", "TMP", "TMPDIR")
     env = {key: os.environ[key] for key in safe if key in os.environ}
     env.update({"GIT_TERMINAL_PROMPT": "0", "GIT_OPTIONAL_LOCKS": "0", "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": os.devnull, "GIT_ALLOW_PROTOCOL": ""})
-    return subprocess.run([shutil.which("git") or "git", *args], cwd=str(root), env=env, capture_output=True, text=True, check=False, timeout=3)
+    return subprocess.run([
+            shutil.which("git") or "git", "-c", "core.fsmonitor=false", "-c", "core.hooksPath=/dev/null", *args], cwd=str(root), env=env, capture_output=True, text=True, check=False, timeout=3)
 
 def host(data: dict[str, Any]) -> None:
     system, machine = platform.system() or "unknown", platform.machine() or "unknown"

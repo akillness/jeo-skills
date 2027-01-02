@@ -152,8 +152,8 @@ def bounded_git(repo: Path) -> tuple[list[str] | None, str | None]:
     env.update({"GIT_TERMINAL_PROMPT": "0", "GIT_OPTIONAL_LOCKS": "0", "GIT_CONFIG_NOSYSTEM": "1",
                 "GIT_CONFIG_GLOBAL": os.devnull, "GIT_ALLOW_PROTOCOL": ""})
     try:
-        proc = subprocess.run(
-            [git_bin, "-C", str(repo), "rev-parse", "--show-toplevel", "HEAD"],
+        proc = subprocess.run([
+            git_bin, "-c", "core.fsmonitor=false", "-c", "core.hooksPath=/dev/null", "-C", str(repo), "rev-parse", "--show-toplevel", "HEAD"],
             capture_output=True, text=True, check=False, timeout=5, env=env,
         )
     except (OSError, subprocess.TimeoutExpired) as exc:

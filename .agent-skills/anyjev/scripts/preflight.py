@@ -73,7 +73,8 @@ def git(repo: Path, *args: str) -> tuple[str | None, str | None]:
         if value:
             env[key] = value
     try:
-        result = subprocess.run([git_bin, "-C", str(repo), *args], capture_output=True, text=True, check=False, timeout=5, env=env)
+        result = subprocess.run([
+            git_bin, "-c", "core.fsmonitor=false", "-c", "core.hooksPath=/dev/null", "-C", str(repo), *args], capture_output=True, text=True, check=False, timeout=5, env=env)
     except (OSError, subprocess.TimeoutExpired) as exc:
         return None, type(exc).__name__
     if result.returncode:

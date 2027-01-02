@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "skill": "unity-skills",
+  "repository": "Unity-Technologies/skills",
+  "url": "https://github.com/Unity-Technologies/skills",
+  "license": "Unity Companion License",
+  "vendored": false,
+  "notes": "De-vendored into a clean-room operator guide to preserve MIT catalog compliance."
+}

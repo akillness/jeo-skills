@@ -350,9 +350,8 @@ chmod +x "./$PROJECT_NAME/example_agent.py"
  * Usage with deep-agents-core or other frameworks.
  */
 
-const { spawn } = require("child_process");
 const util = require("util");
-const exec = util.promisify(require("child_process").exec);
+const execFile = util.promisify(require("child_process").execFile);
 
 class AxTool {
   constructor(config = {}) {
@@ -436,7 +435,9 @@ class AxTool {
 
   async _run(args) {
     try {
-      const { stdout } = await exec(args.join(" "));
+      const bin = args[0] === "ax" ? "ax" : args[0];
+      const argv = args[0] === "ax" ? args.slice(1) : args;
+      const { stdout } = await execFile(bin, argv, { timeout: this.timeout_ms });
       return stdout;
     } catch (error) {
       throw new Error(`ax failed: ${error.message}`);

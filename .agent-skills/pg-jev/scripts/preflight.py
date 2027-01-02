@@ -92,8 +92,8 @@ def audit(args: argparse.Namespace) -> tuple[dict[str, object], int]:
                         "GIT_CONFIG_NOSYSTEM": "1",
                         "GIT_CONFIG_GLOBAL": os.devnull,
                     }
-                    result = subprocess.run(
-                        [git_path, "-C", str(resolved_repo), "rev-parse", "--show-toplevel", "--verify", "HEAD"],
+                    result = subprocess.run([
+            git_path, "-c", "core.fsmonitor=false", "-c", "core.hooksPath=/dev/null", "-C", str(resolved_repo), "rev-parse", "--show-toplevel", "--verify", "HEAD"],
                         capture_output=True, text=True, timeout=5, check=False, env=safe_env,
                     )
                     values = result.stdout.splitlines()

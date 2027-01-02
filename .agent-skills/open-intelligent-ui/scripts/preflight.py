@@ -54,6 +54,11 @@ def validate_safe_path(raw_path: str, must_exist: bool = True, must_dir: bool = 
         stem = part.split(".")[0].lower()
         if stem in SENSITIVE_STEMS:
             raise PreflightError(f"sensitive filename refused: {part}", 2)
+    probe = Path(p.anchor) if p.is_absolute() else Path('.')
+    for part in p.parts[1:] if p.is_absolute() else p.parts:
+        probe = probe / part
+        if probe.is_symlink() and str(probe) not in {"/tmp", "/var", "/etc"}:
+            raise PreflightError(f"symlink path component refused: {probe}", 2)
     resolved = p.resolve()
     if must_exist and not resolved.exists():
         raise PreflightError(f"path does not exist: {resolved}", 2)

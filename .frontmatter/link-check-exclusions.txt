@@ -25,8 +25,6 @@
 # is syntax illustration, not a link.
 .agent-skills/codeflow/SKILL.md:57	7a	./relative.md
 .agent-skills/codeflow/references/features.md:18	7a	./relative.md
-# yuwen-publish-precheck case README shows a user-supplied rules path.
-.agent-skills/yuwen-publish-precheck/data/cases/README.md:16	7b	../my-rules.md
 
 # --- upstream repository artifacts ----------------------------------------
 # scientific-llm-benchmarks/references/benchmarks.md documents the UPSTREAM

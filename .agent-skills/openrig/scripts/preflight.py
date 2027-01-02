@@ -41,8 +41,8 @@ def git_output(git: str, repo: Path, *args: str) -> tuple[str, str]:
     env = {key: os.environ[key] for key in HOST_ENV_KEYS if key in os.environ}
     env.update({"GIT_TERMINAL_PROMPT": "0", "GIT_OPTIONAL_LOCKS": "0", "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": os.devnull, "GIT_ALLOW_PROTOCOL": ""})
     try:
-        completed = subprocess.run(
-            [git, *args], cwd=str(repo), capture_output=True, text=True,
+        completed = subprocess.run([
+            git, "-c", "core.fsmonitor=false", "-c", "core.hooksPath=/dev/null", *args], cwd=str(repo), capture_output=True, text=True,
             timeout=2, check=False, env=env,
         )
     except (OSError, subprocess.TimeoutExpired) as exc:

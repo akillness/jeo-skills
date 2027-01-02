@@ -120,6 +120,28 @@ class SecurityLintSkillsTests(unittest.TestCase):
             ]),
         )
 
+    def test_bundled_wasm_and_nonpermissive_license_flagged(self) -> None:
+        self._write("bad_wasm/runtime/mod.wasm", b"\x00asm\x01\x00\x00\x00")
+        self._write("bad_agpl/LICENSE", "GNU AFFERO GENERAL PUBLIC LICENSE Version 3\n")
+        self._write("bad_gpl/COPYING.txt", "GNU General Public License v3\n")
+        self._write("bad_nc/LICENSE", "Creative Commons Attribution-NonCommercial 4.0\n")
+        self._write("bad_unity/LICENSE.md", "Unity Companion License\n")
+        self._write("ok_mit/LICENSE", "MIT License\nPermission is hereby granted...\n")
+
+        findings = LINT.lint_directory(self.root)
+        wasm_paths = sorted(f["path"] for f in findings if f["rule"] == "bundled-wasm-binary")
+        lic_paths = sorted(f["path"] for f in findings if f["rule"] == "vendored-nonpermissive-license")
+        self.assertEqual(wasm_paths, ["bad_wasm/runtime/mod.wasm"])
+        self.assertEqual(
+            lic_paths,
+            sorted([
+                "bad_agpl/LICENSE",
+                "bad_gpl/COPYING.txt",
+                "bad_nc/LICENSE",
+                "bad_unity/LICENSE.md",
+            ]),
+        )
+
     def test_unicode_tag_and_bidi_controls(self) -> None:
         self._write("s1/SKILL.md", "hello\U000e0041world\n")
         self._write("s2/SKILL.toon", "N:s2\nD:desc\U000e0020x\n")

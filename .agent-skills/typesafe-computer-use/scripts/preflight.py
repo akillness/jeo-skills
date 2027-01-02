@@ -139,14 +139,16 @@ def main(argv=None):
             add(checks, "git_commit", "blocked", "git is not on PATH; no command executed")
         else:
             try:
-                root_proc = subprocess.run([git_bin, "rev-parse", "--show-toplevel"], cwd=str(repo_root),
+                root_proc = subprocess.run([
+            git_bin, "-c", "core.fsmonitor=false", "-c", "core.hooksPath=/dev/null", "rev-parse", "--show-toplevel"], cwd=str(repo_root),
                                            env=git_env, capture_output=True, text=True, check=False, timeout=5)
                 git_root = Path(root_proc.stdout.strip()).resolve() if root_proc.returncode == 0 else None
                 if git_root != repo_root:
                     add(checks, "git_commit", "blocked",
                         f"Git top-level {git_root or 'unavailable'} does not match --repo {repo_root}")
                 else:
-                    proc = subprocess.run([git_bin, "rev-parse", "--verify", "HEAD"], cwd=str(repo_root),
+                    proc = subprocess.run([
+            git_bin, "-c", "core.fsmonitor=false", "-c", "core.hooksPath=/dev/null", "rev-parse", "--verify", "HEAD"], cwd=str(repo_root),
                                           env=git_env, capture_output=True, text=True, check=False, timeout=5)
                     commit = proc.stdout.strip()
                     if proc.returncode or not re.fullmatch(r"[0-9a-fA-F]{40}", commit):

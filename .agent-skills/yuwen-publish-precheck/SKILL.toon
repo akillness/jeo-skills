@@ -1,11 +1,10 @@
 N:yuwen-publish-precheck
 D:国内自媒体发布前风险自审与保意修复：审口播稿、文章、图文笔记、字幕、封面文字能不能发抖音/小红书/微信视频号，给出具体位置、依据和可直接替换的改稿；被限流/删除/处罚后帮你复盘归因；你的行业敏感词、误报白名单和踩坑案例会沉淀成个人规则库，越用越准。Use when…
 G:yuwen-publish-precheck business publishing content-moderation social-media publish-precheck chinese-platforms
-U[1]:
-  用户只提供内容和一句话诉求。中间步骤、文件读写全部由你完成，不要求用户懂任何格式。 首次引导：用户问"能干嘛/怎么用"，或审核时发现 data/profile.md…
-S[5]{n,action}:
-  1,Publish Precheck｜发布前审
-  2,Outcome Contract
-  3,Best practices｜硬边界
-  4,When to use this skill｜用户怎么说，你怎么做
-  5,Instructions｜主流程
+U[2]:
+  중국 자미디어(Douyin / Xiaohongshu / WeChat Channels) 게시 전 민감어·컴플라이언스 자가 점검 또는 제재 후 복기 워크플로를 안내할 때 사용합니다
+  해외 플랫폼(X/YouTube) 콘텐츠 심의나 일반 글쓰기에는 사용하지 않습니다
+S[3]{n,action}:
+  1,Run python3 -B scripts/preflight.py --json for offline environment checks
+  2,Fetch https://github.com/yuwen-cool/yuwen-publish-precheck directly into a separate non-commercial workspace…
+  3,Review rule files and draft revisions locally before publishing; treat automated flags as advisory only

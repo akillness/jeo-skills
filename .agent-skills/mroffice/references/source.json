@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "skill": "mroffice",
+  "repository": "XinaTian/MROffice",
+  "url": "https://github.com/XinaTian/MROffice",
+  "license": "AGPL-3.0",
+  "vendored": false,
+  "notes": "De-vendored into a clean-room operator guide to preserve MIT catalog compliance."
+}

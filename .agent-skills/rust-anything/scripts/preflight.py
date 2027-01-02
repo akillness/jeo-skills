@@ -46,6 +46,11 @@ def validate_safe_path(raw_path: str, must_exist: bool = True, must_file: bool =
         lower = part.lower()
         if lower in BLOCKED_PARTS or lower in SENSITIVE_STEMS or lower.startswith(".env"):
             raise PreflightError(f"sensitive path component not allowed: {part}", exit_code=2)
+    _probe = Path(path.anchor) if path.is_absolute() else Path('.')
+    for _part in path.parts[1:] if path.is_absolute() else path.parts:
+        _probe = _probe / _part
+        if _probe.is_symlink() and str(_probe) not in {"/tmp", "/var", "/etc"}:
+            raise PreflightError(f"symlink path component not allowed: {_probe}", exit_code=2)
     if must_exist and not path.exists():
         raise PreflightError(f"target path not found: {path}", exit_code=2)
     if must_file and not path.is_file():

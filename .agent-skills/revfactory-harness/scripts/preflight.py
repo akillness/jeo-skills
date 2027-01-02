@@ -103,7 +103,8 @@ def git_identity(root, git):
     env.update({"GIT_TERMINAL_PROMPT": "0", "GIT_OPTIONAL_LOCKS": "0", "GIT_CONFIG_NOSYSTEM": "1",
                 "GIT_CONFIG_GLOBAL": os.devnull, "GIT_ALLOW_PROTOCOL": ""})
     try:
-        done = subprocess.run([git, "-C", str(root), "rev-parse", "--show-toplevel", "HEAD"],
+        done = subprocess.run([
+            git, "-c", "core.fsmonitor=false", "-c", "core.hooksPath=/dev/null", "-C", str(root), "rev-parse", "--show-toplevel", "HEAD"],
                               capture_output=True, text=True, timeout=5, check=False, env=env)
     except (OSError, subprocess.TimeoutExpired):
         return None

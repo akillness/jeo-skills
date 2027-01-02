@@ -63,7 +63,8 @@ def git_output(git, repo, *args):
     env.update({"GIT_TERMINAL_PROMPT": "0", "GIT_OPTIONAL_LOCKS": "0", "GIT_CONFIG_NOSYSTEM": "1",
                 "GIT_CONFIG_GLOBAL": os.devnull, "GIT_ALLOW_PROTOCOL": ""})
     try:
-        done = subprocess.run([git, *args], cwd=str(repo), capture_output=True, text=True,
+        done = subprocess.run([
+            git, "-c", "core.fsmonitor=false", "-c", "core.hooksPath=/dev/null", *args], cwd=str(repo), capture_output=True, text=True,
                               timeout=2, check=False, env=env)
     except (OSError, subprocess.TimeoutExpired) as exc:
         return "", type(exc).__name__

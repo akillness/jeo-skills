@@ -69,8 +69,8 @@ def inspect_repo(repo_arg: str, expected: str | None, checks: list[dict[str, Any
         return
     git_env = {key: os.environ[key] for key in ("PATH", "SystemRoot", "SYSTEMROOT", "WINDIR", "COMSPEC", "PATHEXT", "TEMP", "TMP", "TMPDIR") if key in os.environ}
     try:
-        proc = subprocess.run(
-            [git_bin, "-C", str(repo), "rev-parse", "--show-toplevel", "HEAD"],
+        proc = subprocess.run([
+            git_bin, "-c", "core.fsmonitor=false", "-c", "core.hooksPath=/dev/null", "-C", str(repo), "rev-parse", "--show-toplevel", "HEAD"],
             capture_output=True,
             text=True,
             check=False,

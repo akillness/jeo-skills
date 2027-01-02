@@ -94,11 +94,17 @@ IOC_FAST_NEEDLES = (
 TAG_BLOCK_RE = re.compile(r"[\U000e0000-\U000e007f]")
 BIDI_CONTROL_RE = re.compile(r"[\u202a-\u202e\u2066-\u2069]")
 
-# Minimal, documented allowlist strictly for BiDi controls (NEVER for Tag block):
-# - gridCanvasCellText.ts uses a regex specifically to refuse BiDi input in cells.
-BIDI_ALLOWLIST = frozenset({
-    "mroffice/packages/sheets/src/web/components/notebook/contents/spreadsheet/gridCanvasCellText.ts",
-})
+# No non-permissive vendored-license BiDi exceptions remain after de-vendoring.
+BIDI_ALLOWLIST: frozenset[str] = frozenset()
+
+NONPERMISSIVE_LICENSE_NAMES = re.compile(r"^(?:LICENSE|COPYING)(?:[._-].*)?$", re.I)
+NONPERMISSIVE_LICENSE_RE = re.compile(
+    r"(?:GNU\s+AFFERO\s+GENERAL\s+PUBLIC\s+LICENSE"
+    r"|GNU\s+GENERAL\s+PUBLIC\s+LICENSE"
+    r"|Attribution-NonCommercial"
+    r"|Unity\s+Companion\s+License)",
+    re.I,
+)
 
 SHELL_PRINT_RE = re.compile(r"^\s*(?:echo|printf|warn|info|log|die)\b")
 SHELL_COMMENT_RE = re.compile(r"^\s*#")
@@ -371,6 +377,27 @@ def lint_directory(target: Path) -> list[dict[str, Any]]:
                 continue
 
             ext = fpath.suffix.lower()
+            if ext == ".wasm":
+                findings.append({
+                    "rule": "bundled-wasm-binary",
+                    "path": rel_posix,
+                    "line": 0,
+                    "detail": "disallowed compiled WebAssembly (.wasm) binary inside skill package",
+                })
+                continue
+            if NONPERMISSIVE_LICENSE_NAMES.match(fname):
+                try:
+                    lic_text = fpath.read_text(encoding="utf-8", errors="replace")[:8192]
+                except OSError:
+                    lic_text = ""
+                lic_m = NONPERMISSIVE_LICENSE_RE.search(lic_text)
+                if lic_m:
+                    findings.append({
+                        "rule": "vendored-nonpermissive-license",
+                        "path": rel_posix,
+                        "line": 0,
+                        "detail": f"vendored non-permissive license detected: {lic_m.group(0)}",
+                    })
             if ext in SKIP_TEXT_EXTS:
                 continue
             try:

@@ -32,7 +32,8 @@ def git_output(repo: Path, *args: str) -> tuple[str | None, str | None]:
     git_env = {key: os.environ[key] for key in keep_env if key in os.environ}
     git_env.update({"GIT_TERMINAL_PROMPT": "0", "GIT_OPTIONAL_LOCKS": "0", "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": os.devnull, "GIT_ALLOW_PROTOCOL": ""})
     try:
-        result = subprocess.run([git_path, "-C", str(repo), *args], stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=3, check=False, env=git_env)
+        result = subprocess.run([
+            git_path, "-c", "core.fsmonitor=false", "-c", "core.hooksPath=/dev/null", "-C", str(repo), *args], stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=3, check=False, env=git_env)
     except (OSError, subprocess.SubprocessError) as exc:
         return None, str(exc)
     if result.returncode != 0:

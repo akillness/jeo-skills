@@ -582,3 +582,14 @@ Source-pinned operator guide (`engineering` / `code-quality`) introducing the `c
 | `polyhavenassets` | [Poly-Haven/polyhavenassets `v1.2.4` @ 014da32f](https://github.com/Poly-Haven/polyhavenassets/tree/014da32f2e3a3ac81782451c802efbdc5a00de93) | GPL-3.0 add-on code (`LICENSE`; fetched Poly Haven assets are CC0; official replacement for dead HTTP 404 `Poly-Haven/polyhaven-blender`) |
 
 These 10 source-pinned operator skills form the `jackmudr-3d-core-10` bundle (`638 -> 648`) and introduce the `web-3d-rendering-and-splatting`, `3d-rendering-and-mesh-pipelines`, and `blender-3d-asset-and-texture-addons` relationship groups. Zero upstream source code, binaries, shaders, models, or images are vendored; verified SHA-256 digests live in each skill's `references/source.json`. Excluded candidates were intentionally omitted: duplicates (`BabylonJS/Babylon.js`, `ahujasid/mcp-for-blender`, `EL4CTEO/blender-skills`), rejected/broken (`Tencent-Hunyuan/HunyuanWorld-1.0` excludes South Korea, `vvoovv/blosm` has no source code, `Poly-Haven/polyhaven-blender` returns HTTP 404, `facebookresearch/vggt` is non-commercial), and CUDA-only AI models (`microsoft/TRELLIS.2`, `VAST-AI-Research/TripoSG`, `ByteDance-Seed/Depth-Anything-3`, `nv-tlabs/kimodo`).
+
+## Clean-room de-vendored operator guides (license hygiene)
+
+| Component | Source | License / Terms |
+|-----------|--------|-----------------|
+| `mroffice` | [XinaTian/MROffice](https://github.com/XinaTian/MROffice) | AGPL-3.0 (plus nested GPL/LGPL/font third-party notices) |
+| `artex` | [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) | AGPL-3.0 |
+| `unity-skills` | [Unity-Technologies/skills](https://github.com/Unity-Technologies/skills) | Unity Companion License (prefer `unity-technologies-skills`) |
+| `yuwen-publish-precheck` | [yuwen-cool/yuwen-publish-precheck](https://github.com/yuwen-cool/yuwen-publish-precheck) | CC-BY-NC-4.0 (non-commercial) |
+
+Previously vendored upstream trees, WebAssembly binaries, exploit PoCs, and non-permissive license files were removed from `.agent-skills/` on `2027-01-02` so the catalog remains strictly MIT-compatible. Each entry now ships only clean-room operator documentation, `references/source.json` (`vendored: false`), behavioral evals, and an offline `scripts/preflight.py` checker.
