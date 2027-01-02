@@ -15,12 +15,14 @@ A curated, cross-platform catalog of categorized AI agent skills (current count:
 - Never create category subfolders under `.agent-skills/` — one flat `<name>/SKILL.md` per skill, enforced by `flatten_skills.py --dry-run`
 - Never hand-edit `.agent-skills/skills.toon` or the README category tables to "fix" a validation failure — they are projections of `skills.json`; fix the manifest instead
 - Never commit a new repository-root file or directory without adding its own `!/name` line to the root allowlist in `.gitignore` — everything at the root is ignored by default so local notes, agent state, and scratch files never reach GitHub; prefer putting new work under `.agent-skills/` or an existing allowlisted directory
+- Follow `.agents/rules/jeo-branch-workflow.md`: use Jev + subagents on every prompt, keep all active work on branch `work-brench`, keep `main` as the latest verified integrated branch synced with `origin/main` (never edit directly on `main`), merge `work-brench` into `main` on push only after mandatory verification gates + Jev `review`, create and push a versioned `backup/<버전명>` branch (never overwrite or force-delete `backup/*`), and fast-forward sync `work-brench` back to `main`
 
 ## Commands
 - Validate catalog: `python3 scripts/validate-catalog-projections.py`
 - Frontmatter audit: `python3 scripts/repair-skill-frontmatter.py --check`
 - Layout check: `python3 flatten_skills.py --dry-run`
 - Browse/install: `jeo-skill categories` / `jeo-skill install <names> --dry-run`
+- Merge & push with backup: `.agents/scripts/push-with-backup.sh [--version <버전명>] [--dry-run]`
 
 ## Code Graph
 - Use `mex-agent` (never bare `mex`, which resolves to TeX Live) or `npx mex-agent`.

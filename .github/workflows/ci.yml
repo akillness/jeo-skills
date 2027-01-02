@@ -157,4 +157,4 @@ jobs:
       - name: Isolated skill preflight contract regressions
         run: python3 -B -m unittest scripts/test_arnis_preflight.py scripts/test_canyonos_preflight.py scripts/test_elephant_goldfish_preflight.py scripts/test_fastmcp_preflight.py scripts/test_flide_preflight.py scripts/test_gamefactory_3a.py scripts/test_kagent_preflight.py scripts/test_minimind_preflight.py scripts/test_nvidia_skill_evaluator.py scripts/test_pmtiles_preflight.py scripts/test_trulens_preflight.py -v
       - name: Host context, symlink reconciliation, upgrade script, and zvec event regressions
-        run: python3 -B -m unittest scripts/test_host_context.py scripts/test_refresh_host_links.py scripts/test_skills_upgrade.py scripts/test_zvec_grep_helper.py scripts/test_zvec_host_events.py -v
+        run: python3 -B -m unittest scripts/test_host_context.py scripts/test_push_with_backup.py scripts/test_refresh_host_links.py scripts/test_skills_upgrade.py scripts/test_zvec_grep_helper.py scripts/test_zvec_host_events.py -v
