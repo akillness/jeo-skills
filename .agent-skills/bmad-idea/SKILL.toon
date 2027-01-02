@@ -1,12 +1,12 @@
 N:bmad-idea
-D:Turn raw ideas into one clear pre-planning concept artifact by choosing the right framing mode: problem framing, audience and value framing, concept shaping, game concept framing, or story packaging. Use when the user ne
+D:Turn raw ideas into one clear pre-planning concept artifact by choosing the right framing mode: problem framing, audience and value framing, concept shaping, game concept framing, or story packaging. Use when the user…
 G:bmad-idea ai-agents planning-review bmad ideation concept-design problem-framing positioning storytelling product-discovery game-concept creative-routing
 U[5]:
   The user has a rough idea and needs a clearer problem, audience, concept, or story before planning starts
-  The request is still ambiguous enough that jumping straight to a PRD, sprint plan, or launch plan would be pre
+  The request is still ambiguous enough that jumping straight to a PRD, sprint plan, or launch plan would be…
   A product, service, content, or GTM idea needs one concept brief, positioning brief, or narrative packet first
-  A game idea needs pillars, player fantasy, core loop, and first concept framing before bmad-gds or task decomp
-  The user explicitly mentions brainstorming, concept shaping, design thinking, positioning, JTBD-style framing,
+  A game idea needs pillars, player fantasy, core loop, and first concept framing before bmad-gds or task…
+  The user explicitly mentions brainstorming, concept shaping, design thinking, positioning, JTBD-style…
 S[5]{n,action}:
   1,problem brief
   2,positioning brief
@@ -16,5 +16,5 @@ S[5]{n,action}:
 R[4]:
   bmad → when the next job is phase routing and selecting PRD / tech spec / architecture / sprint-plan depth
   task-planning → when the concept is approved and needs backlog slices, milestones, or execution packets
-  marketing-automation → when the concept is sound and now needs launch, messaging operations, campaign structur
-  bmad-gds → when the game concept is strong enough to turn into milestones, GDD slices, playtest planning, or p
+  marketing-automation → when the concept is sound and now needs launch, messaging operations, campaign…
+  bmad-gds → when the game concept is strong enough to turn into milestones, GDD slices, playtest planning, or…

@@ -7,6 +7,7 @@ description: >
   `jev_choice`, `jev_score`, `jev_eval`, natural-language SQL filters, or asks to
   install, configure, query, cost-check, or troubleshoot this extension. Keep
   database mutation, provider calls, and secret handling explicitly approved.
+  Do not use for Jev control-plane profiles or harness routing; route to jev-control-plane.
 allowed-tools: Bash Read Grep Glob
 compatibility: >
   Requires a reachable PostgreSQL 14–17 server (CI-tested majors), `plpython3u`,

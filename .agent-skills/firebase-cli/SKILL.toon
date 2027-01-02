@@ -1,5 +1,5 @@
 N:firebase-cli
-D:Operate Firebase from the terminal with firebase-tools: install/auth the CLI, bootstrap firebase.json / .firebaserc, run the Emulator Suite, deploy Hosting / Functions / rules / App Hosting, manage preview channels, and 
+D:Operate Firebase from the terminal with firebase-tools: install/auth the CLI, bootstrap firebase.json / .firebaserc, run the Emulator Suite, deploy Hosting / Functions / rules / App Hosting, manage preview channels…
 G:firebase-cli infrastructure cloud-data firebase firebase-tools deploy hosting functions firestore database emulators auth
 U[5]:
   Install or update firebase-tools, choose an auth path, and verify the CLI can operate the target project
@@ -15,4 +15,4 @@ S[6]{n,action}:
   5,Check authentication path
   6,local interactive work → firebase login
 R[1]:
-  Follow repository conventions and verify changes
+  Route backend AI workflow orchestration to genkit and direct in-app SDK integration to genkit…

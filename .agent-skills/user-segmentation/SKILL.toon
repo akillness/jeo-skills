@@ -13,5 +13,3 @@ S[6]{n,action}:
   4,Clustering: Group users into distinct segments based on behavior and needs similarity
   5,Validation: Ensure segments are coherent; non-overlapping; and actionable
   6,Characterization: Develop rich profiles for each segment with representative quotes
-R[1]:
-  Follow repository conventions and verify changes

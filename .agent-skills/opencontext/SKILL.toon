@@ -1,9 +1,17 @@
 N:opencontext
-D:Route active project/repo memory requests into one honest packet: memory-layer choice, load-context, search-context, store-conclusions, setup-integration, or repo-packer route-out. Use when agents need searchable decisions, manifests, stable links, handoff notes, and small “read this first” packets across sessions. Route long-lived markdown knowledge bases to `llm-wiki`, structural graph memory to `graphify`, human-authored vault organization to note/vault skills, and one-shot repo packing to tools like Repomix, Gitingest, or Code2Prompt.
-G:opencontext|context-management|memory|project-memory|multi-agent|handoff|stable-links|manifests
+D:Route active project/repo memory requests into one honest packet: memory-layer choice, load-context, search-context, store-conclusions, setup-integration, or repo-packer route-out. Use when agents need searchable…
+G:opencontext utilities knowledge context-management memory project-memory multi-agent handoff stable-links manifests
 U[5]:
-  When the next agent should not start cold and needs a compact project-memory packet first
-  When decisions, pitfalls, or acceptance notes should be searchable across sessions
-  When a team needs manifests or stable links that say what to read now
-  When OpenContext setup, repo initialization, or search-depth choices are the real task
-  When the request might actually belong to llm-wiki, graphify, vault tools, or repo packers instead
+  The next agent should not start cold and needs a compact project-memory packet first
+  Repo or project decisions, pitfalls, acceptance notes, or constraints should be searchable across sessions
+  A team needs a durable cross-agent handoff that points to the right docs instead of pasting giant transcripts
+  The work needs manifests or stable links that say what to read now
+  OpenContext itself needs setup, repo initialization, or integration guidance
+S[5]{n,action}:
+  1,memory-layer-choice-packet — the user is deciding between OpenContext; wiki; graph; vault; or repo-packer…
+  2,load-context-packet — the next agent needs the smallest truthful read-first context before work starts
+  3,search-context-packet — the current task needs prior decisions; constraints; pitfalls; or acceptance notes
+  4,store-conclusions-packet — meaningful work finished and reusable outcomes should be saved
+  5,setup-integration-packet — OpenContext itself needs install/init/integration guidance
+R[1]:
+  Route long-lived markdown knowledge bases to llm-wiki, structural graph memory to graphify, human-authored…

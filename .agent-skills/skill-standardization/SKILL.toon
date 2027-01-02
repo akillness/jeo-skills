@@ -1,5 +1,5 @@
 N:skill-standardization
-D:Standardize and validate SKILL.md files against the Agent Skills specification (agentskills.io). Use when creating or rewriting a skill, auditing an existing skill for spec compliance, sharpening trigger descriptions, ca
+D:Standardize and validate SKILL.md files against the Agent Skills specification (agentskills.io). Use when creating or rewriting a skill, auditing an existing skill for spec compliance, sharpening trigger descriptions…
 G:skill-standardization ai-agents skill-authoring skill-management standardization validation agentskills-spec automation deduplication catalog-sync
 U[5]:
   Creating a new SKILL.md from scratch
@@ -13,5 +13,3 @@ S[5]{n,action}:
   3,canonicalize duplicates
   4,structural catalog / discovery sync
   5,derived-surface sync after a material rewrite
-R[1]:
-  Follow repository conventions and verify changes

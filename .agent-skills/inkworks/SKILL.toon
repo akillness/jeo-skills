@@ -1,6 +1,17 @@
 N:inkworks
-D:Generate interactive 3D how-it-works explainers styled like engineering drawings and blueprint sheets in Three.js.
-G:creative-media diagram prompt inkworks 3d-diagram threejs
-U[5]:blueprint-shader-prompting,3d-architecture-explainer,interactive-callouts,orbit-controls-setup,mechanical-exploded-view
-S[4]:scripts/preflight.py,references/source.json,references/upstream.md,evals/evals.json
-R[3]:diagram,threejs-fundamentals,web-design
+D:Guide coding agents with Moh4696/inkworks-skill to generate interactive 3D how-it-works visual explainers styled like an engineering blueprint or architectural schematic in Three.js. Use when creating interactive…
+G:inkworks creative-media diagram 3d-diagram threejs blueprint explainer technical-visualization
+U[3]:
+  Generate interactive 3D how-it-works explainers styled like engineering drawings and blueprint sheets in…
+  For complete trigger patterns: inkworks, 3d-diagram, threejs, blueprint, explainer, technical-visualization
+  Cross-routing boundaries: route out to diagram, threejs-fundamentals, web-design where appropriate
+S[6]{n,action}:
+  1,Run offline preflight first to confirm tool availability and pinned file integrity
+  2,Verify installation channels & environment prerequisites
+  3,Prompt instructions: PROMPT.md in repository root
+  4,Agent skill registration: .agents/ and .claude-plugin/
+  5,Three.js CDN/npm integration: npm install three
+  6,Execute verified workflows & operations
+R[2]:
+  Pinned upstream commit 8769b7d4191088a94448294d7bd28ae84d34906c
+  Do not use for standard 2D vector Mermaid/D2 diagrams (route to diagram) or pure video rendering (route to…

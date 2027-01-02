@@ -1,5 +1,5 @@
 N:pretext
-D:Fast, accurate, and comprehensive multiline text measurement and layout library for JavaScript/TypeScript — without DOM reflow. Use when the user needs to calculate paragraph heights, line counts, manual line layouts (te
+D:Fast, accurate, and comprehensive multiline text measurement and layout library for JavaScript/TypeScript — without DOM reflow. Use when the user needs to calculate paragraph heights, line counts, manual line layouts…
 G:pretext cli-tools developer-cli text-measurement text-layout typography canvas dom svg reflow multiline cjk
 U[5]:
   Calculate paragraph heights and line counts without measuring in the DOM

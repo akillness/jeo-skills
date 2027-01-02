@@ -1287,7 +1287,6 @@ function flattenRelationshipTerms(rel) {
         if (!g || typeof g !== 'object') continue;
         if (typeof g.group === 'string' && g.group) terms.add(g.group);
         if (typeof g.mode === 'string' && g.mode) terms.add(g.mode);
-        if (typeof g.note === 'string' && g.note) terms.add(g.note);
         if (!hasModeKeys && Array.isArray(g.peers)) {
           for (const p of g.peers) if (typeof p === 'string' && p) terms.add(p);
         }
@@ -1448,7 +1447,17 @@ async function readSkillAuxHeader(excerptRoot, skill) {
   } catch { return empty; }
 }
 
+const CATALOG_INFLIGHT = new Map();
+
 async function loadCatalog(preferredPath = null) {
+  const inflightKey = `${preferredPath || ''}\0${process.env.JEV_CATALOG_PATH ?? ''}\0${process.env.JEV_INCLUDE_EXPANDED ?? ''}`;
+  if (CATALOG_INFLIGHT.has(inflightKey)) return CATALOG_INFLIGHT.get(inflightKey);
+  const promise = loadCatalogUncached(preferredPath).finally(() => CATALOG_INFLIGHT.delete(inflightKey));
+  CATALOG_INFLIGHT.set(inflightKey, promise);
+  return promise;
+}
+
+async function loadCatalogUncached(preferredPath = null) {
   const errors = [];
   const baseCandidates = process.env.JEV_CATALOG_PATH !== undefined
     ? [process.env.JEV_CATALOG_PATH]
@@ -2418,13 +2427,24 @@ const GENERIC_NAME_TERMS = new Set(['game', 'games', 'skill', 'skills', 'scenari
 // score clears 4.5), so a degraded pick must also be named by the prompt: one distinctive
 // term of the skill name appears as a word in it ("semble로" -> semble, "jeo-skills" -> jeo-skill).
 function promptNamesSkill(task, name) {
+  const taskLower = String(task).toLowerCase();
+  const nameLower = String(name).toLowerCase();
+  if (nameLower.includes('-') && taskLower.includes(nameLower)) return true;
   const words = new Set();
-  for (const w of String(task).toLowerCase().match(/[a-z0-9]+/g) || []) {
+  for (const w of taskLower.match(/[a-z0-9]+/g) || []) {
     words.add(w);
     if (w.length > 3 && w.endsWith('s')) words.add(w.slice(0, -1));
   }
-  return String(name).toLowerCase().split(/[^a-z0-9]+/)
-    .some(term => term.length >= 3 && !GENERIC_NAME_TERMS.has(term) && words.has(term));
+  const distinctiveParts = [...new Set(
+    nameLower.split(/[^a-z0-9]+/)
+      .filter(term => term.length >= 3 && !GENERIC_NAME_TERMS.has(term)),
+  )];
+  if (nameLower.includes('-') && distinctiveParts.length >= 2) {
+    let matches = 0;
+    for (const term of distinctiveParts) if (words.has(term)) matches++;
+    return matches >= 2;
+  }
+  return distinctiveParts.some(term => words.has(term));
 }
 
 async function selectHybridUnified(catalog, task, backend, kind, topK, { priorBoosts = null, fast = false, denseOnly = false, qevOnly = false, allowReranker = true, hasFallback = false } = {}) {
@@ -2518,6 +2538,7 @@ async function selectHybridUnified(catalog, task, backend, kind, topK, { priorBo
     qevAnswers,
     topK,
     catalogRoot,
+    task,
   });
   const toEntry = c => ({
     name: c.name,
@@ -2568,8 +2589,10 @@ export async function routeSkills(task, { mock = false, topK = null, override = 
   const fastRoute = fast !== null && fast !== undefined
     ? Boolean(fast)
     : /^(?:true|1|yes)$/i.test(cfg(null, 'JEV_FAST_ROUTE') || '');
-  const openspaceEnabled = useOpenspacePrior && !(fastRoute && !openspaceHints);
   const hasSuppliedHints = openspaceHints !== null && openspaceHints !== undefined;
+  const routingIndexFile = process.env.JEV_ROUTING_INDEX_PATH || join(homedir(), '.agents', 'jev', 'routing-index.v1.json');
+  const forceOpenspacePrior = /^(?:true|1|yes)$/i.test(process.env.JEV_USE_OPENSPACE_PRIOR || '');
+  const openspaceEnabled = useOpenspacePrior && !(fastRoute && !hasSuppliedHints) && (hasSuppliedHints || forceOpenspacePrior || !existsSync(routingIndexFile));
   let catalog;
   let prior;
   if (localOnly) {

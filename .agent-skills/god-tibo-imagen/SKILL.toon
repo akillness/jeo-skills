@@ -1,5 +1,5 @@
 N:god-tibo-imagen
-D:Generate images using Codex's ChatGPT backend with zero production dependencies. Reuses existing local Codex authentication (~/.codex/auth.json) — no new credentials needed. Supports CLI (gti command), Node.js library, a
+D:Generate images using Codex's ChatGPT backend with zero production dependencies. Reuses existing local Codex authentication (~/.codex/auth.json) — no new credentials needed. Supports CLI (gti command), Node.js library…
 G:god-tibo-imagen creative-media image image-generation ai-image codex chatgpt gti cli npm python multimodal
 U[5]:
   Generate AI images without a separate API key — reuses Codex auth

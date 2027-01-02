@@ -1,5 +1,5 @@
 N:autoresearch
-D:Run Karpathy-style autonomous ML search on a real training repo: choose the right mode (setup, program.md, bounded loop, results interpretation, or constrained-hardware adaptation), preserve the immutable prepare.py / 30
+D:Run Karpathy-style autonomous ML search on a real training repo: choose the right mode (setup, program.md, bounded loop, results interpretation, or constrained-hardware adaptation), preserve the immutable prepare.py…
 G:autoresearch research experimentation ml-experiments autonomous-research karpathy gpu train val-bpb overnight ratcheting
 U[5]:
   Set up karpathy/autoresearch on a real GPU machine
@@ -15,7 +15,7 @@ S[6]{n,action}:
   5,verify GPU/CUDA/uv with scripts/check-hardware.sh
   6,run the first baseline experiment
 R[4]:
-  The user wants to optimize a SKILL.md, prompt, or repo-local workflow with frozen prompts/evals — use skill-au
-  The user wants app-level tracing, dataset-backed LLM evals, feedback review, or observability — use LangSmith,
-  The job does not involve a real training repo, program.md, train.py, fixed runtime budget, and val_bpb keep/re
-  The user is really asking for a paper survey, general benchmark scan, or literature review with no intention t
+  The user wants to optimize a SKILL.md, prompt, or repo-local workflow with frozen prompts/evals — use…
+  The user wants app-level tracing, dataset-backed LLM evals, feedback review, or observability — use…
+  The job does not involve a real training repo, program.md, train.py, fixed runtime budget, and val_bpb…
+  The user is really asking for a paper survey, general benchmark scan, or literature review with no intention…

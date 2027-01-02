@@ -1,20 +1,21 @@
 N:fastmcp
-D:Build, inspect, deploy, and evaluate MCP (Model Context Protocol) servers, clients, and agent skills with FastMCP 4.2+ (Python/TypeScript). Use when authoring tools, resources, and prompts with @mcp.tool, @mcp.resource, 
+D:Build, inspect, deploy, and evaluate MCP (Model Context Protocol) servers, clients, and agent skills with FastMCP 4.2+ (Python/TypeScript). Use when authoring tools, resources, and prompts with @mcp.tool…
 G:fastmcp ai-agents agent-frameworks mcp model-context-protocol mcp-server mcp-client agent-framework skills-extension tools prefect
 U[5]:
   Authoring MCP servers with callable tools, addressable resources, and message prompts
-  Serving and consuming Agent Skills over MCP using the SEP-2640 Skills extension (Skill, SkillCatalogProvider, 
+  Serving and consuming Agent Skills over MCP using the SEP-2640 Skills extension (Skill…
   Dependency injection with Annotated[T, Depends(...)] and CallArgument
   Multi-transport hosting across stdio, Server-Sent Events (SSE), and streamable HTTP
-  Command-line tool inspection and execution with fastmcp list, fastmcp call, fastmcp discover, fastmcp dev, and
+  Command-line tool inspection and execution with fastmcp list, fastmcp call, fastmcp discover, fastmcp dev…
 S[5]{n,action}:
   1,When to use this skill
   2,Route-outs
   3,Instructions
   4,1. Offline environment preflight
   5,2. FastMCP server authoring
-R[4]:
-  For wrapping an external REST API without the FastMCP framework or building general Anthropic tool evaluations
+R[5]:
+  Pinned upstream commit 5e71792d8daf499325e3b747cc44cb04d4544119
+  For wrapping an external REST API without the FastMCP framework or building general Anthropic tool…
   For linting Agent Skills frontmatter, YAML boundaries, or directory layouts, use skill-standardization
-  For raw OpenTelemetry export or streaming telemetry pipelines without MCP server logic, use agent-observabilit
+  For raw OpenTelemetry export or streaming telemetry pipelines without MCP server logic, use…
   For evaluating LLM generation quality and RAG Triad scores, use trulens

@@ -1,5 +1,5 @@
 N:unirig
-D:Automatically rig 3D models with UniRig (VAST-AI-Research, SIGGRAPH'25) — predict a skeleton, predict skinning weights, and merge the rig back onto the original mesh. Use when the user wants auto-rigging for .obj/.fbx/.g
+D:Automatically rig 3D models with UniRig (VAST-AI-Research, SIGGRAPH'25) — predict a skeleton, predict skinning weights, and merge the rig back onto the original mesh. Use when the user wants auto-rigging for…
 G:unirig game animation 3d-rigging auto-rigging skeleton-prediction skinning-weights blender fbx glb vrm character-animation
 U[5]:
   The user wants a static 3D character/creature/prop turned into a rigged asset

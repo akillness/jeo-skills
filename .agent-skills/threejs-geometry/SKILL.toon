@@ -1,8 +1,13 @@
 N:threejs-geometry
-D:Build and optimize Three.js geometry with primitives, BufferGeometry, BufferAttributes, indexed custom vertex data, lines/points, and InstancedMesh. Route surface appearance to threejs-materials and texture/UV assets to threejs-textures.
-G:three.js|geometry|buffergeometry|bufferattribute|instancing|meshes|webgl
+D:Build and optimize Three.js geometry with built-in primitives, BufferGeometry, BufferAttributes, indexed meshes, custom vertex data, lines and points, and instanced rendering. Use when creating meshes, editing vertices…
+G:threejs-geometry web graphics three.js geometry buffergeometry bufferattribute instancing meshes webgl
 U[4]:
-  Create primitive, path-based, text, or custom mesh geometry
-  Author or update positions, normals, UVs, colors, indices, and bounds safely
-  Diagnose winding, culling, broken normals, dynamic attribute, or geometry-memory issues
-  Evaluate InstancedMesh, points, or indexed geometry after measuring a draw-call bottleneck
+  Choose a built-in primitive, BufferGeometry, ShapeGeometry, or text geometry
+  Generate positions, normals, colors, UVs, and indices for a custom mesh
+  Update dynamic attributes safely or fix broken normals, winding, and culling
+  Replace repeated identical meshes with InstancedMesh after measuring draw-call cost
+S[4]{n,action}:
+  1,Start with a built-in geometry when its topology matches the feature
+  2,Use BufferGeometry for generated or imported vertex data; legacy Geometry is not a
+  3,Choose indexed geometry when vertices are genuinely shared. Do not index seams that
+  4,Treat one mesh's geometry as immutable shared data unless the feature explicitly owns

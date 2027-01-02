@@ -12,5 +12,3 @@ S[5]{n,action}:
   3,SKILL.md Format
   4,What Agents CAN Configure
   5,What Agents CANNOT Configure
-R[1]:
-  Follow repository conventions and verify changes

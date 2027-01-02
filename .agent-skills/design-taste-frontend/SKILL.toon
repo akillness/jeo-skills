@@ -1,5 +1,5 @@
 N:design-taste-frontend
-D:Apply anti-generic frontend design rules bundled from Leonxlnx/taste-skill, the MIT-licensed anti-slop ruleset for landing pages, portfolios, editorial pages, and redesigns. Use when output looks templated, AI-default, o
+D:Apply anti-generic frontend design rules bundled from Leonxlnx/taste-skill, the MIT-licensed anti-slop ruleset for landing pages, portfolios, editorial pages, and redesigns. Use when output looks templated, AI-default…
 G:design-taste-frontend web design taste-skill anti-slop frontend-design landing-page portfolio redesign ai-tells em-dash-ban design-variance
 U[5]:
   A landing page, portfolio, editorial page, or marketing site looks templated
@@ -10,5 +10,6 @@ U[5]:
 S[2]{n,action}:
   1,Design read and dials
   2,AI tells and pre-flight
-R[1]:
-  Follow repository conventions and verify changes
+R[2]:
+  Not for dashboards, data tables, wizards, or admin UI
+  Route shared token governance to design-system, layout adaptation to responsive-design, accessibility…

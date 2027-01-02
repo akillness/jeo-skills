@@ -1,14 +1,18 @@
 N:security-best-practices
-D:Routing-first web/application/API hardening. Use when the job is classifying one missing security layer — browser policy, cookies/CSRF, abuse controls, validation/unsafe execution, secrets/runtime config, or verification — and turning vague OWASP/security asks into one concrete hardening brief with route-outs.
-G:security|OWASP|CSP|CSRF|cookies|rate-limiting|secrets|verification|web-security|api-security
-U[4]:
-  **Layer unclear**: pick the missing security layer before tools
-  **Launch hardening**: web/app/API, marketing-site, or game-service security pass
-  **Scanner findings**: convert vague findings into one hardening brief
-  **Weak proof**: verification ladder and route-outs are unclear
-S[5]{n,action}:
-  1,Frame the surface and primary risk before naming tools
-  2,Choose one primary mode and keep other concerns as follow-up
-  3,Recommend one bounded first slice instead of a giant checklist
-  4,Pair every recommendation with verification evidence
-  5,Route auth/schema/code/env work to adjacent skills
+D:Routing-first skill for web/application/API hardening. Use when the main job is classifying which security layer is missing — browser/perimeter policy, session/cookie/CSRF, abuse controls, validation/unsafe execution…
+G:security-best-practices infrastructure security owasp appsec csp csrf secrets rate-limiting web-security api-security
+U[5]:
+  A team says “make this secure” and the missing security layer is still unclear
+  A web app, API, marketing-site flow, admin panel, or game-service surface needs a hardening pass before…
+  You need to decide whether the main problem is CSP/headers, cookies/CSRF, abuse controls, validation/unsafe…
+  Scanner findings, OWASP requests, or launch-review notes need to be converted into one prioritized hardening…
+  The current stack has some controls already, but trust is low and the next verification step is unclear
+S[6]{n,action}:
+  1,browser-perimeter-policy
+  2,session-cookie-csrf
+  3,abuse-controls
+  4,validation-unsafe-execution
+  5,secrets-runtime-config
+  6,review-verification
+R[1]:
+  Route auth-stack choice to authentication-setup, schema work to database-schema-design, code-level bug…

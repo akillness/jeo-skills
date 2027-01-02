@@ -1,5 +1,5 @@
 N:game-feel
-D:Diagnose and tune the response chain from player intent through input, simulation, visible motion, camera, animation, VFX, audio, haptics, UI, and recovery for an existing game mechanic. Use when movement, combat, jumpin
+D:Diagnose and tune the response chain from player intent through input, simulation, visible motion, camera, animation, VFX, audio, haptics, UI, and recovery for an existing game mechanic. Use when movement, combat…
 G:game-feel game design-ui juice responsiveness input-latency impact-feedback camera animation vfx audio haptics
 U[5]:
   diagnose a mechanic that works but feels delayed, soft, weightless, slippery, or noisy
@@ -13,5 +13,3 @@ S[5]{n,action}:
   3,Instructions
   4,1. Freeze one mechanic and context
   5,2. Capture the baseline response chain
-R[1]:
-  Follow repository conventions and verify changes

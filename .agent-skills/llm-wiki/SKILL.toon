@@ -1,5 +1,5 @@
 N:llm-wiki
-D:Build and maintain a persistent markdown wiki that an LLM updates on the user's behalf, usually inside an Obsidian vault or git-tracked notes repo. Use when raw sources such as web articles, papers, meeting notes, transc
+D:Build and maintain a persistent markdown wiki that an LLM updates on the user's behalf, usually inside an Obsidian vault or git-tracked notes repo. Use when raw sources such as web articles, papers, meeting notes…
 G:llm-wiki utilities knowledge obsidian knowledge-base markdown research synthesis scrapling qmd notes wiki
 U[5]:
   Bootstrap a new Obsidian or markdown vault for long-lived knowledge work
@@ -14,5 +14,3 @@ S[6]{n,action}:
   4,wiki/entities/ and wiki/concepts/ for durable synthesis pages
   5,wiki/queries/ and wiki/reports/ for filed answers and higher-value outputs
   6,index.md; log.md; and AGENTS.md
-R[1]:
-  Follow repository conventions and verify changes

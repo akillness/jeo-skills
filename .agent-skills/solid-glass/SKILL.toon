@@ -1,18 +1,16 @@
 N:solid-glass
-D:Apply deeplethe/solid-glass, a physical, tactile, technical glass design system stylesheet and component registry for AI applications built on shadcn/ui (React 19, Tailwind CSS 4, Base UI). Use when installing solid-glas
+D:Apply deeplethe/solid-glass, a physical, tactile, technical glass design system stylesheet and component registry for AI applications built on shadcn/ui (React 19, Tailwind CSS 4, Base UI). Use when installing…
 G:solid-glass web design design-system glassmorphism physics-ui tactile-ui shaders tailwind
-U[4]:
-  For self-contained React 19 agent components with zero Tailwind/CSS dependencies, use affectui
-  For OpenUI Lang 1.0 generative UI streaming apps, use open-intelligent-ui
-  For broader multi-brand design token governance or non-shadcn systems, use design-system
-  For validating SKILL.md format or catalog metadata, use skill-standardization
+U[1]:
+  Use when styling an AI application built with React 19 + Tailwind CSS 4 + shadcn/ui (Base UI) using…
 S[5]{n,action}:
   1,Solid Glass
   2,When to use this skill
   3,Route-outs
   4,Instructions
   5,1. Run offline project preflight
-R[4]:
+R[5]:
+  Pinned upstream commit 6e8903e494a15491ceda38fafea5056c95a74d44
   For self-contained React 19 agent components with zero Tailwind/CSS dependencies, use affectui
   For OpenUI Lang 1.0 generative UI streaming apps, use open-intelligent-ui
   For broader multi-brand design token governance or non-shadcn systems, use design-system

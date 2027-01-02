@@ -1,10 +1,12 @@
 N:daily-ui-inspiration-capture
-D:Create a recurring daily UI inspiration capture. Use when the user asks to run, refresh, package, or validate dated UI inspiration bundles, especially for `articles/YYYY-MM-DD-ui-inspiration-capture/` outputs, Framer/Dribbble landing-page inspiration, motion-study screenshots/videos, AI-builder prompts, duplicate checking, or converting a project runbook into repeatable workflow.
-G:daily|inspiration|capture|mengto-skills|codex-workflow
-U[6]:
-  When the user asks to run, refresh, or package the recurring daily UI inspiration capture into articles/YYYY-MM-DD-ui-inspiration-capture/
-  When the task involves collecting exactly 5 live landing-page/product references with full-page screenshots, section crops, and motion frames
-  When the task requires building a manifest.json + content.md article bundle with AI-builder prompts, not a screenshot dump or README
-  When the user wants duplicate-checking against previous articles/*-ui-inspiration-capture/manifest.json runs before committing
-  When verifying an existing capture bundle against the output contract (item count, full-page/section evidence, motion frames, no README.md)
-  When the request is an ad-hoc one-off screenshot, unrelated content/article work, or README generation — route to the project's own conventions instead
+D:Create a recurring daily UI inspiration capture. Use when the user asks to run, refresh, package, or validate dated UI inspiration bundles, especially for articles/YYYY-MM-DD-ui-inspiration-capture/ outputs…
+G:daily-ui-inspiration-capture web design daily inspiration capture mengto-skills codex-workflow
+U[2]:
+  Run the current project's daily UI inspiration workflow as an article-ready bundle, not a screenshot dump or…
+  Treat the active project runbook as source of truth, but keep the contract below as the default unless the…
+S[5]{n,action}:
+  1,Daily UI Inspiration Capture
+  2,Overview
+  3,When to use this skill
+  4,Start
+  5,Output Contract

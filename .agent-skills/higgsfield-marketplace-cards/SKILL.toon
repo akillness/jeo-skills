@@ -1,8 +1,8 @@
 N:higgsfield-marketplace-cards
-D:Generate marketplace product image cards through Higgsfield: compliant main image, secondary product images, and A+ style content modules. Use when the user asks for marketplace listing images, product detail cards, seco
+D:Generate marketplace product image cards through Higgsfield: compliant main image, secondary product images, and A+ style content modules. Use when the user asks for marketplace listing images, product detail cards…
 G:higgsfield-marketplace-cards creative-media image higgsfield higgsfield-cli marketplace cards
 U[2]:
-  If higgsfield is not on $PATH, ask for approval and install via download-inspect-execute: download https://raw
+  If higgsfield is not on $PATH, ask for approval and install via download-inspect-execute: download…
   If higgsfield account status fails with authentication errors, ask the user to run higgsfield auth login
 S[5]{n,action}:
   1,Marketplace Cards
@@ -13,5 +13,5 @@ S[5]{n,action}:
 R[4]:
   Respond in the user's language
   Ask at most one concise confirmation question before running
-  Prefer a product image. If the user provides only text or a URL, proceed only when the product details are cle
+  Prefer a product image. If the user provides only text or a URL, proceed only when the product details are…
   Do not write final image-generation prompts yourself. Backend enhancement owns that

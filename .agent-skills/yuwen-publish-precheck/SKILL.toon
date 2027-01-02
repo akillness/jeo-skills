@@ -1,15 +1,11 @@
 N:yuwen-publish-precheck
-D:国内自媒体发布前风险自审与保意修复：审口播稿、文章、图文笔记、字幕、封面文字能不能发抖音/小红书/微信视频号，给出具体位置、依据和可直接替换的改稿；被限流/删除/处罚后帮你复盘归因；你的行业敏感词、误报白名单和踩坑案例会沉淀成个人规则库，越用越准。Use when 用户说"能不能发""审一下稿子""查违禁词/敏感词""会不会限流/被限流了""帮我改成能发的版本""发布前检查""被平台处罚/删除了""帮我盯着这个词""导入违禁词表"。No
+D:国内自媒体发布前风险自审与保意修复：审口播稿、文章、图文笔记、字幕、封面文字能不能发抖音/小红书/微信视频号，给出具体位置、依据和可直接替换的改稿；被限流/删除/处罚后帮你复盘归因；你的行业敏感词、误报白名单和踩坑案例会沉淀成个人规则库，越用越准。Use when…
 G:yuwen-publish-precheck business publishing content-moderation social-media publish-precheck chinese-platforms
-U[3]:
-  Outcome：对一份待发布内容给出逐平台结论（可发/改后可发/不建议发）、带原文位置和规则依据的问题清单、可直接替换的修复稿，以及发布前检查单。
-  Done when：词面预检已跑、候选逐条判定完、（改稿时）修复稿复检通过、报告已按输出模板给出并存档。
-  Evidence：每个"必改"项都引用原文位置和规则编号；规则文档中每条规则附官方来源引文与链接。
+U[1]:
+  用户只提供内容和一句话诉求。中间步骤、文件读写全部由你完成，不要求用户懂任何格式。 首次引导：用户问"能干嘛/怎么用"，或审核时发现 data/profile.md…
 S[5]{n,action}:
   1,Publish Precheck｜发布前审
   2,Outcome Contract
   3,Best practices｜硬边界
   4,When to use this skill｜用户怎么说，你怎么做
   5,Instructions｜主流程
-R[1]:
-  Follow repository conventions and verify changes

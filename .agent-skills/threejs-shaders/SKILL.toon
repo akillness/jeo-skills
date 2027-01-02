@@ -1,8 +1,15 @@
 N:threejs-shaders
-D:Create and debug Three.js GLSL with ShaderMaterial, RawShaderMaterial, uniforms, varyings, texture sampling, custom effects, onBeforeCompile extensions, shader chunks, instancing, and GPU performance checks. Route PBR surface choice to threejs-materials and full-screen effects to threejs-postprocessing.
-G:three.js|shaders|glsl|shadermaterial|rawshadermaterial|uniforms|webgl
-U[4]:
-  Write or debug custom vertex and fragment shaders with explicit data and coordinate spaces
-  Update uniforms without per-frame allocations and use attributes for per-instance variation
-  Extend a built-in PBR material narrowly through onBeforeCompile with version-aware tests
-  Diagnose GLSL compile errors, inverted spaces, precision issues, overdraw, and shader cost
+D:Create and debug Three.js shaders with ShaderMaterial, RawShaderMaterial, uniforms, varyings, GLSL vertex and fragment programs, texture sampling, procedural effects, onBeforeCompile extensions, shader chunks…
+G:threejs-shaders web graphics three.js shaders glsl shadermaterial rawshadermaterial uniforms webgl
+U[5]:
+  Write a ShaderMaterial or RawShaderMaterial vertex/fragment program
+  Pass time, colors, textures, transforms, or per-instance data through uniforms/varyings
+  Implement displacement, fresnel, dissolve, gradients, noise, rim lighting, or custom effects
+  Extend a built-in material with onBeforeCompile without replacing its PBR behavior
+  Diagnose GLSL compilation, coordinate-space, precision, or GPU-cost failures
+S[5]{n,action}:
+  1,Check browser shader compile logs and reduce to a minimal shader before debugging details
+  2,Validate at least one known coordinate/normal/UV case with a diagnostic color output
+  3,Test precision and derivatives on target mobile hardware if supported by the product
+  4,Measure fragment overdraw; texture samples; loops; and material variants before shipping
+  5,Dispose feature-owned custom materials and render targets at teardown

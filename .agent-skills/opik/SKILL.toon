@@ -1,17 +1,13 @@
 N:opik
-D:Comet Opik open-source LLM observability/evaluation/optimization — pick a server mode (Comet.com cloud, `./opik.sh` Docker Compose, Kubernetes/Helm), install + `opik configure` the Python SDK, trace via `@opik.track` or 50+ framework integrations, score with LLM-as-a-judge metrics, gate CI with Datasets/Experiments + PyTest, monitor production, and apply Agent Optimizer/Guardrails.
-T:Bash|Read|Write|Edit|Glob|Grep|WebFetch
-G:opik|comet opik|opik configure|opik.sh|llm observability|llm tracing|llm as a judge|hallucination metric|prompt evaluation|opik dashboard|opik guardrails|agent optimizer
-F:Claude|Gemini|Codex|OpenCode
-S:
-  1:Choose server mode — Comet.com cloud, local `./opik.sh` (--infra/--backend/--guardrails), or Kubernetes/Helm
-  2:Install + configure the SDK — `pip install opik` then `opik configure` (or `opik.configure(use_local=True)`)
-  3:Log traces — native integration first (LangChain/LangGraph/OpenAI/Anthropic/...), `@opik.track` as the generic decorator
-  4:Evaluate with LLM-as-a-judge metrics (Hallucination/Moderation/AnswerRelevance/ContextPrecision) — always pass context
-  5:Run Datasets/Experiments and gate CI via the PyTest integration
-  6:Production — dashboard, Online Evaluation Rules, Agent Optimizer, Guardrails
-R:
-  langsmith:Use when the observability stack is LangSmith
-  monitoring-observability:Use for non-LLM dashboards/alerts
-  data-analysis:Use for offline KPI/metric interpretation
-  log-analysis:Use for root-cause log forensics
+D:Run Comet's Opik — open-source LLM observability, evaluation, and optimization — from one routing-first skill: install the Python/TypeScript SDK, stand up a server (Comet.com cloud, Docker Compose via ./opik.sh, or…
+G:opik ai-agents evaluation comet llm-observability tracing llm-as-a-judge prompt-optimization guardrails monitoring plugin
+U[5]:
+  The user asks to install or configure Opik (pip install opik
+  The user wants tracing for LLM calls or agents — via @opik.track or a
+  The user wants LLM-as-a-judge metrics: hallucination detection, moderation
+  The user wants Datasets + Experiments evaluation, or PyTest-integrated
+  The user wants production LLM monitoring dashboards, online evaluation
+S[3]{n,action}:
+  1,Manage Datasets and run Experiments to compare prompt/model
+  2,Wire evaluations into CI/CD with the PyTest integration so regressions
+  3,Iterate on prompts/models in the Prompt Playground

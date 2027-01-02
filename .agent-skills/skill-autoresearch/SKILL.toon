@@ -1,17 +1,18 @@
 N:skill-autoresearch
-D:Route reusable skill-improvement work into one bounded repo-local ratcheting packet: ratchet eligibility, benchmark readiness, loop charter freeze, baseline scoring, one-change mutation, support-surface sync, or final ke
+D:Route reusable skill-improvement work into one bounded repo-local ratcheting packet: ratchet eligibility, benchmark readiness, loop charter freeze, baseline scoring, one-change mutation, support-surface sync, or final…
 G:skill-autoresearch ai-agents evaluation skill-optimization evals prompt-iteration benchmarking mutation-loop ratcheting karpathy
 U[5]:
   A reusable SKILL.md or workflow document works inconsistently and needs a bounded improvement loop
-  You need to decide whether the current artifact even deserves another ratchet, or whether no ratchet justified
+  You need to decide whether the current artifact even deserves another ratchet, or whether no ratchet…
   You want to tighten triggers, route-outs, or execution steps without moving the benchmark mid-run
-  You need to add or refresh references/, evals/, compact variants, or discovery wording only after the main bou
+  You need to add or refresh references/, evals/, compact variants, or discovery wording only after the main…
   You need append-only keep/revert history that survives in git and PR review
-S[5]{n,action}:
-  1,ratchet-eligibility — decide whether the run should stop as no ratchet justified; jump to support-sync; or con
+S[6]{n,action}:
+  1,ratchet-eligibility — decide whether the run should stop as no ratchet justified; jump to support-sync; or…
   2,benchmark-readiness — the loop cannot start until prompts/evals/scope are frozen
   3,charter-freeze — write the loop contract before any mutation
   4,baseline-score — snapshot the current artifact and record experiment 0
   5,one-change-mutation — make exactly one meaningful change; rerun; keep or revert
+  6,support-sync — update compact/docs/manifests only after the core ratchet is justified or when the main…
 R[1]:
   The user already knows the exact rewrite they want and does not need a benchmark loop

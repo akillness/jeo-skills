@@ -1212,6 +1212,7 @@ export function finalizeDynamicSelection({
   qevAnswers = null,
   topK = 10,
   catalogRoot = null,
+  task = '',
 }) {
   const { candidates, denseActive, isMultiIntent, hasKorean, subQueries, companionsBySkill, stats } = stage1;
   if (!candidates.length) {
@@ -1254,6 +1255,11 @@ export function finalizeDynamicSelection({
     }
 
     score = Math.max(0, score - c.vetoPenalty * 0.90);
+    const isExpandedEntry = Boolean(c.entry.expanded || (Array.isArray(c.entry.tags) && c.entry.tags.includes('expanded-skill')));
+    const taskLowForExp = String(task || stage1?.task || '').toLowerCase();
+    if (isExpandedEntry && !taskLowForExp.includes(String(c.entry.name || '').toLowerCase())) {
+      score = Math.max(0, score - 0.06);
+    }
 
     const rawSkillPath = String(c.entry.path || `${c.entry.name}/SKILL.md`).replace(/\\/g, '/');
     const sourceSkillPath = c.entry.sourcePath ? String(c.entry.sourcePath).replace(/\\/g, '/') : null;
@@ -1388,9 +1394,9 @@ export function finalizeDynamicSelection({
   const keptNames = new Set();
 
   if (rerankActive) {
-    const absFloor = isMultiIntent ? 0.34 : 0.32;
+    const absFloor = 0.35;
     const relRatio = isMultiIntent ? 0.48 : 0.45;
-    const logitFloor = isMultiIntent ? -3.4 : -3.8;
+    const logitFloor = isMultiIntent ? -3.0 : -2.4;
     const scoreCut = Math.max(absFloor, top1.score * relRatio);
     const top1Sibs = companionsBySkill?.get(top1.name) || null;
     const top1Logit = top1.rerankLogit ?? -10;
@@ -1403,7 +1409,7 @@ export function finalizeDynamicSelection({
       const hasStrongClause = isMultiIntent && Array.isArray(cand.subLogits)
         && cand.subLogits.some(sl => sl !== null && sl >= -2.5);
       // Relative logit cliff: keep complementary #2/#3 skills cleanly while pruning distant tail noise.
-      const minDeferred = isMultiIntent ? 3 : 2;
+      const minDeferred = isMultiIntent ? 2 : 1;
       const logitCliffFail = kept.length >= minDeferred
         && !isCompanion && !hasStrongClause
         && top1Logit >= 0.0

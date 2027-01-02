@@ -1,5 +1,5 @@
 N:codeflow
-D:Turn any GitHub repo, local folder, PR, or markdown/Obsidian vault into an interactive architecture map with CodeFlow — a zero-build single index.html browser app (React 18 + D3.js from pinned CDNs) that runs 100% client
+D:Turn any GitHub repo, local folder, PR, or markdown/Obsidian vault into an interactive architecture map with CodeFlow — a zero-build single index.html browser app (React 18 + D3.js from pinned CDNs) that runs 100%…
 G:codeflow cli-tools automation-cli codebase-visualization dependency-graph blast-radius code-ownership health-score pr-impact security-scanner wiki-link-graph plugin
 U[5]:
   The user opened an unfamiliar codebase and wants a fast architecture
@@ -11,5 +11,3 @@ S[3]{n,action}:
   1,Export after analysis: JSON (full data — health; files; functions
   2,Share: the Share button copies a link that re-runs the same analysis
   3,CodeFlow Card: a GitHub Action recomputes a health/scale/fragility SVG on
-R[1]:
-  Follow repository conventions and verify changes

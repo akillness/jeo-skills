@@ -1,5 +1,5 @@
 N:steam-store-launch-ops
-D:Turn Steam store-page, wishlist, demo, Next Fest, and launch-window ambiguity into one packet-first Steam launch brief. Use when an indie dev, small studio, founder-marketer, or publisher helper needs to decide whether t
+D:Turn Steam store-page, wishlist, demo, Next Fest, and launch-window ambiguity into one packet-first Steam launch brief. Use when an indie dev, small studio, founder-marketer, or publisher helper needs to decide whether…
 G:steam-store-launch-ops game release steam indie-games game-marketing launch-ops next-fest wishlists store-page demos
 U[5]:
   Review a Steam Coming Soon or live store page before a meaningful public beat
@@ -9,9 +9,9 @@ U[5]:
   Turn late-stage Steam launch stress into one checklist/runbook packet instead of a giant marketing rewrite
 S[5]{n,action}:
   1,page-promise-audit — the main risk is page conversion: capsule; screenshots; trailer; short description; tags
-  2,wishlist-signal-check — the user says wishlists are weak and you must separate traffic weakness from conversio
+  2,wishlist-signal-check — the user says wishlists are weak and you must separate traffic weakness from…
   3,demo-readiness-gate — the key question is whether the demo helps or hurts the current public beat
   4,event-timing-workback — the team needs a Next Fest / showcase / timing decision with readiness tradeoffs
-  5,launch-ops-runbook — the page is mostly set; but release timing; creator readiness; review/release controls; o
+  5,launch-ops-runbook — the page is mostly set; but release timing; creator readiness; review/release controls…
 R[1]:
   a pre-release public demo depends on the base game page already being visible as Coming Soon

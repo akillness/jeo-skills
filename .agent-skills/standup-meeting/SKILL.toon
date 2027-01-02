@@ -1,12 +1,18 @@
 N:standup-meeting
-D:Turn messy daily-sync requests into one honest coordination-cadence packet: decide whether live-daily, async-daily, hybrid-daily, less-frequent syncs, or no recurring standup is justified, then pick the lightest standup mode that still catches blockers and handoffs.
-G:standup|daily-scrum|async-standup|board-walk|blocker-triage|hybrid-teams|project-management
-U[4]:
-  **Cadence reset**: decide whether daily is still justified
-  **Remote or hybrid teams**: async or hybrid check-ins with escalation rules
-  **Blocker routing**: expose impediments without solving them in the room
-  **Ritual cleanup**: replace low-signal standups with lighter cadence or explicit no-meeting paths
-S[3]{n,action}:
-  1,Pick exactly one cadence decision first: live-daily async-daily hybrid-daily less-frequent-sync no-recurring-standup
-  2,Choose one standup mode only if cadence still justifies a recurring sync and gather one small coordination packet
-  3,Return a Coordination Cadence Brief with explicit blocker escalation follow-up huddles and PM-cluster route-outs
+D:Turn messy daily-sync requests into one honest coordination-cadence packet: decide whether live-daily, async-daily, hybrid-daily, less-frequent syncs, or no recurring standup is justified, then pick the lightest…
+G:standup-meeting utilities project-management standup daily-scrum async-standup blocker-triage agile delivery-sync hybrid-teams
+U[5]:
+  A user asks for a daily standup, daily scrum, daily sync, or async check-in format
+  A team needs to decide whether daily live cadence is still justified before choosing board-walk…
+  A daily ritual is running too long, drifting into status reporting, or generating too many side discussions
+  A remote or hybrid team needs a lighter way to coordinate blockers and handoffs
+  A launch / milestone / firefighting window may justify a temporary daily cadence even if the normal answer…
+S[6]{n,action}:
+  1,live-daily — a live daily sync is justified by current blocker / dependency pressure
+  2,async-daily — daily visibility still matters; but live attendance cost is too high
+  3,hybrid-daily — written updates are daily; live talk is exception-only
+  4,less-frequent-sync — a recurring checkpoint still helps; but daily is overkill
+  5,no-recurring-standup — board/doc visibility plus ad hoc escalation is a better fit than ritualized daily sync
+  6,board-walk — the board should drive the conversation
+R[1]:
+  Route backlog planning to task-planning, sizing to task-estimation, retrospective process repair to…

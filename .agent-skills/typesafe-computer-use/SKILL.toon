@@ -1,11 +1,11 @@
 N:typesafe-computer-use
-D:Operate or integrate awlevin/typesafe-computer-use (jev): inspect its deterministic OCR/accessibility and TypeSafe Choice loop, run clicker, clicker-inspect, clicker-bench, dry-run, replay, or fixture workflows, and gate
-G:typesafe-computer-use ai-agents orchestration jev computer-use desktop-automation ocr accessibility typesafe macos windows-experimental browser-cdp
+D:Operate or integrate awlevin/typesafe-computer-use (jev): inspect its deterministic OCR/accessibility and TypeSafe Choice loop, run clicker, clicker-inspect, clicker-bench, dry-run, replay, or fixture workflows, and…
+G:typesafe-computer-use ai-agents orchestration computer-use desktop-automation ocr accessibility typesafe macos windows-experimental browser-cdp safety
 U[4]:
-  Preflight offline first. Run the local helper; it checks Python >=3.12, uv, static Chrome
-  Classify authority. Dry-run, --image replay, and fixture-only browser loops are evidence
-  Gate egress separately from authority. A desktop classifier step sends goal-derived OCR
-  Require explicit takeover boundaries. Before --act, confirm goal, frontmost app/browser
+  Use this skill only for the pinned awlevin/typesafe-computer-use repository at commit…
+  It covers the repository's clicker, clicker-inspect, and clicker-bench contracts, adapters, decision loop…
+  It does not authorize action on a user's machine or replace generic browser/desktop automation
+  Read references/upstream.md before using command flags, endpoint variables, or source-specific contracts
 S[6]{n,action}:
   1,Preflight offline first. Run the local helper; it checks Python >=3.12; uv; static Chrome
   2,Classify authority. Dry-run; --image replay; and fixture-only browser loops are evidence
@@ -14,4 +14,4 @@ S[6]{n,action}:
   5,Apply source guards. Password fields are refused; type_email requires CLICKER_EMAIL
   6,Report performed state only. Prefer local fixture/replay evidence. For a run; inspect the
 R[1]:
-  Follow repository conventions and verify changes
+  Pinned upstream commit 44ca11f0935b021b73020825da054b5c92cc1288

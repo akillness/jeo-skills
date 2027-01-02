@@ -1,5 +1,5 @@
 N:scientific-agent-skills
-D:Audit, inventory, route, selectively install, and safely refresh the K-Dense-AI/scientific-agent-skills collection for scientific packages, databases, lab integrations, research methods, and publication workflows. Use wh
+D:Audit, inventory, route, selectively install, and safely refresh the K-Dense-AI/scientific-agent-skills collection for scientific packages, databases, lab integrations, research methods, and publication workflows. Use…
 G:scientific-agent-skills research academic k-dense science agent-skills skill-pack bioinformatics cheminformatics laboratory selective-install
 U[5]:
   Inspect, pin, route, selectively install, refresh, or troubleshoot the named
@@ -13,4 +13,4 @@ S[4]{n,action}:
   3,Verify the root MIT notice and inspect every selected skill's own license
   4,Run the bundled helper without executing any upstream skill script
 R[1]:
-  Follow repository conventions and verify changes
+  Route ordinary paper pipelines to academic-research, general web research to deep-research, figures to…

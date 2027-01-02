@@ -1,5 +1,5 @@
 N:higgsfield-websites
-D:Build, edit, and deploy full-stack websites, apps and games via the Higgsfield CLI (higgsfield website …). Each is a React 19 + TanStack Start SSR app in one Cloudflare Worker (D1/R2/KV/DO/Containers). THREE product type
+D:Build, edit, and deploy full-stack websites, apps and games via the Higgsfield CLI (higgsfield website …). Each is a React 19 + TanStack Start SSR app in one Cloudflare Worker (D1/R2/KV/DO/Containers). THREE product…
 G:higgsfield-websites web frontend higgsfield higgsfield-cli websites
 U[3]:
   --type website — a standalone product with NO Higgsfield integration

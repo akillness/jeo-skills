@@ -5,7 +5,7 @@ U[2]:
   Writing documents for agents
   Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md
 S[2]{n,action}:
-  1,Clarity: can the agent tell done from not-done? A vague bound ("understanding reached") invites premature comp
-  2,Demand: how much it requires. "Every modified model accounted for" forces thorough work where "produce a chang
+  1,Clarity: can the agent tell done from not-done? A vague bound ("understanding reached") invites premature…
+  2,Demand: how much it requires. "Every modified model accounted for" forces thorough work where "produce a…
 R[1]:
-  Follow repository conventions and verify changes
+  Pinned upstream commit 3cca18b368ae95cdbdebbff572ccafa662551015

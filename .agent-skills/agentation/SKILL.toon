@@ -11,5 +11,3 @@ S[3]{n,action}:
   1,Use browser-harness when you want a clean disposable verification browser
   2,Use playwriter when you must reuse the user's real browser session
   3,Use agentation once there is a rendered page that a human or loop should annotate precisely
-R[1]:
-  Follow repository conventions and verify changes

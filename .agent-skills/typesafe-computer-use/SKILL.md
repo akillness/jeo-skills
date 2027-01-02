@@ -4,9 +4,9 @@ description: >
   Operate or integrate awlevin/typesafe-computer-use (jev): inspect its deterministic OCR/accessibility
   and TypeSafe Choice loop, run clicker, clicker-inspect, clicker-bench, dry-run, replay, or fixture
   workflows, and gate desktop authority, screen capture, remote writer/model calls, egress, and spend.
-  Use when the request names typesafe-computer-use, jev, clicker, clicker-inspect, clicker-bench,
-  TypeSafe computer use, or this repository's run folders. This exact-project operator is not a
-  generic desktop-automation or TypeSafe SDK skill.
+  Use when the request names typesafe-computer-use, clicker, clicker-inspect, clicker-bench,
+  TypeSafe computer use, or this repository's run folders. Do not use for Jev control-plane
+  profiles, harness routing, or generic desktop automation; route Jev harness work to jev-control-plane.
 allowed-tools: Bash Read
 permissions: [env]
 compatibility: Python 3.12+ and uv; macOS 14+ is primary; Windows 10/11 support is experimental

@@ -1,18 +1,18 @@
 N:log-analysis
-D:Route runtime-log requests into one evidence packet before diagnosing anything. Use when the user shares app/server/container/browser/CI/JSON log output and wants the first actionable blocker, repeated signature, likely 
+D:Route runtime-log requests into one evidence packet before diagnosing anything. Use when the user shares app/server/container/browser/CI/JSON log output and wants the first actionable blocker, repeated signature…
 G:log-analysis infrastructure observability logs triage debugging incidents ci browser grep
 U[5]:
   The main job is read-only log triage, not code changes or monitoring design
   The user wants the first actionable blocker, not a paraphrase of every line
   The evidence is application, API, worker, proxy, container, pod, browser, CI, or JSON logs
   The user needs the repeated signature or blast radius summarized after the first failure is isolated
-  The prompt is really "which lines matter / what is the real error / where does the cascade start?" even if the
+  The prompt is really "which lines matter / what is the real error / where does the cascade start?" even if…
 S[6]{n,action}:
   1,Prefer app-runtime for plain text stack traces and server logs
   2,Prefer container-runtime when restart timing; pod identity; or env/deploy context matters
   3,Prefer browser-plus-api when frontend symptoms are not sufficient on their own
   4,Prefer ci-cascade when the visible failure may be generic abort noise
   5,Prefer structured-json when fields make grouping and correlation cheaper than free-text scanning
-  6,Prefer security-signal only when suspicious access/auth behavior is the main job; otherwise keep security-look
+  6,Prefer security-signal only when suspicious access/auth behavior is the main job; otherwise keep…
 R[1]:
-  Follow repository conventions and verify changes
+  Route engine-specific Unity/Unreal logs to game-build-log-triage, observability design to…

@@ -1,5 +1,5 @@
 N:dummy-dataset
-D:Generate realistic dummy datasets for testing with customizable columns, constraints, and output formats (CSV, JSON, SQL, Python script). Use when creating test data, building mock datasets, or generating sample data for
+D:Generate realistic dummy datasets for testing with customizable columns, constraints, and output formats (CSV, JSON, SQL, Python script). Use when creating test data, building mock datasets, or generating sample data…
 G:dummy-dataset business pm-execution pm-skills product-management dummy dataset
 U[4]:
   $PRODUCT: The product or system name
@@ -13,5 +13,3 @@ S[6]{n,action}:
   4,Select output format - CSV; JSON; SQL INSERT; or Python script
   5,Apply realistic patterns - Ensure data looks authentic and valid
   6,Add business constraints - Respect business logic and relationships
-R[1]:
-  Follow repository conventions and verify changes

@@ -1,5 +1,5 @@
 N:react-best-practices
-D:Run measurement-led React and Next.js performance audits for waterfalls, bundle size, RSC/server-client boundaries, hydration mismatch, rerender churn, script cost, and slow page interactions. Use when the user needs hel
+D:Run measurement-led React and Next.js performance audits for waterfalls, bundle size, RSC/server-client boundaries, hydration mismatch, rerender churn, script cost, and slow page interactions. Use when the user needs…
 G:react-best-practices web frontend react next.js performance optimization vercel waterfalls bundle-size rsc
 U[5]:
   Writing new React components or Next.js pages

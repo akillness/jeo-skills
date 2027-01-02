@@ -1,5 +1,5 @@
 N:jev-ultrafast
-D:Operate browser-use/jev-ultrafast, the MIT-licensed Python browser agent that combines TypeSafe Jev choices with Browser Harness. Use when inspecting or pinning its checkout, running offline tests and browser guards, lau
+D:Operate browser-use/jev-ultrafast, the MIT-licensed Python browser agent that combines TypeSafe Jev choices with Browser Harness. Use when inspecting or pinning its checkout, running offline tests and browser guards…
 G:jev-ultrafast ai-agents orchestration browser-agent browser-harness typesafe-jev python local-preflight cdp-browser
 U[4]:
   Operate the exact browser-use/jev-ultrafast project: inspect its source, check a pinned
@@ -12,5 +12,6 @@ S[5]{n,action}:
   3,Instructions
   4,1. Choose one route and pin the source
   5,2. Keep installation and credentials separate
-R[1]:
-  Follow repository conventions and verify changes
+R[2]:
+  Pinned upstream commit 1231850a0bf1a0c0341fe408ef1668dbbfdfac46
+  Route generic browser automation to browser-harness or playwriter, and hosted Jev API work to typesafe-ai

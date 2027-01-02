@@ -1,5 +1,5 @@
 N:zvec-grep
-D:Drive zvec-grep (zg), zvec-ai's local-first workspace search CLI and MCP server, to index code and documents, run hybrid, vector, BM25, or exhaustive managed ripgrep searches, configure agent integrations, and diagnose i
+D:Drive zvec-grep (zg), zvec-ai's local-first workspace search CLI and MCP server, to index code and documents, run hybrid, vector, BM25, or exhaustive managed ripgrep searches, configure agent integrations, and diagnose…
 G:zvec-grep cli-tools search-cli zvec workspace-search hybrid-search semantic-search bm25 ripgrep mcp cli local-first
 U[5]:
   The user wants to install, update, configure, or operate @zvec/zvec-grep
@@ -13,5 +13,3 @@ S[5]{n,action}:
   3,When not to use this skill
   4,Instructions
   5,1. Verify the current runtime before copying commands
-R[1]:
-  Follow repository conventions and verify changes

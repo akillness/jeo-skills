@@ -1,5 +1,5 @@
 N:playwriter
-D:Reuse a running Chrome session for browser automation via Playwriter CLI + MCP. Use when the task depends on the browser the user already has open — existing logins, cookies, extensions, passkey-friendly flows, or live-t
+D:Reuse a running Chrome session for browser automation via Playwriter CLI + MCP. Use when the task depends on the browser the user already has open — existing logins, cookies, extensions, passkey-friendly flows, or…
 G:playwriter web testing playwright browser-automation chrome-extension mcp authenticated stateful session-reuse
 U[5]:
   the browser the user already has open
@@ -14,4 +14,4 @@ S[5]{n,action}:
   4,Act once
   5,Observe again before the next action
 R[1]:
-  Follow repository conventions and verify changes
+  Route repeatable fresh-browser or CI-style checks to browser-harness instead

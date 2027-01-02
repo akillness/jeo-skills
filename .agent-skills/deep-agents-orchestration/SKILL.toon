@@ -11,5 +11,3 @@ S[5]{n,action}:
   3,Human-in-the-Loop (Approval Workflows)
   4,What Agents CAN Configure
   5,What Agents CANNOT Configure
-R[1]:
-  Follow repository conventions and verify changes

@@ -1,19 +1,17 @@
 N:affectui
-D:Integrate and customize flohoeller/affectui React 19 UI components for AI agents and web applications. Use when adding single-file zero-Tailwind TSX agent components (tool-call cards, decision inbox, thinking loaders, me
+D:Integrate and customize flohoeller/affectui React 19 UI components for AI agents and web applications. Use when adding single-file zero-Tailwind TSX agent components (tool-call cards, decision inbox, thinking loaders…
 G:affectui web frontend react-19 agent-ui shadcn mcp tool-call-card decision-inbox thinking-loader
-U[4]:
-  For Tailwind CSS 4 + shadcn/ui frosted glass design tokens and solid-glass.css, use solid-glass
-  For streaming OpenUI Lang 1.0 generative UI apps with $variable expressions and @functions, use open-intellige
-  For general token governance or multi-brand design system architecture, use design-system
-  For validating SKILL.md format or catalog metadata, use skill-standardization
+U[1]:
+  Use when building AI agent interfaces or React 19 app screens with flohoeller/affectui — a free…
 S[5]{n,action}:
   1,When to use this skill
   2,Route-outs
   3,Instructions
   4,1. Run offline project preflight
   5,2. Verify prerequisites and clean vs classic style choice
-R[4]:
+R[5]:
+  Pinned upstream commit 60308e4e42f1641ab65bb496637f02f3fb5918e3
   For Tailwind CSS 4 + shadcn/ui frosted glass design tokens and solid-glass.css, use solid-glass
-  For streaming OpenUI Lang 1.0 generative UI apps with $variable expressions and @functions, use open-intellige
+  For streaming OpenUI Lang 1.0 generative UI apps with $variable expressions and @functions, use…
   For general token governance or multi-brand design system architecture, use design-system
   For validating SKILL.md format or catalog metadata, use skill-standardization

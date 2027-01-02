@@ -1,6 +1,19 @@
 N:ccusage
-D:Run ccusage/ccusage CLI (daily, weekly, monthly, session, blocks, statusline) to analyze local JSONL token usage and costs across Claude Code, Codex, OpenCode, and siblings.
-G:cli-tools ai-cli cli ccusage cost-analytics
-U[5]:usage-report,live-blocks-monitor,multi-agent-apps,mcp-export,failure-triage
-S[4]:scripts/preflight.py,references/source.json,references/upstream.md,evals/evals.json
-R[3]:jarrodwatts-hud,codeburn,cc-switch
+D:Run ccusage/ccusage to analyze local coding-agent JSONL session logs and generate daily, weekly, monthly, per-session, and 5-hour billing block token and cost reports across Claude Code, Codex, OpenCode, Amp, Pi…
+G:ccusage cli-tools ai-cli token-usage cost-analytics billing-blocks jsonl
+U[5]:
+  Running daily, weekly, monthly, session, blocks, or beta statusline usage reports via npx ccusage@latest or…
+  Aggregating multi-agent usage across --sources claude,codex,opencode,amp,droid,pi,copilot,gemini,antigravity…
+  Exporting machine-readable --json metrics, per-model --breakdown tables, or --since/--until YYYYMMDD date…
+  Monitoring live 5-hour billing windows (ccusage blocks --live) or integrating @ccusage/mcp (apps/mcp)
+  Routing out: use jarrodwatts-hud for live HUD statuslines inside Claude Code, codeburn for dedicated…
+S[6]{n,action}:
+  1,Run offline preflight first to confirm node; npx; bunx; or installed ccusage
+  2,Choose the appropriate subcommand and source filter
+  3,Daily / weekly / monthly summaries
+  4,Per-session & project breakdown: npx ccusage@latest session --instances
+  5,5-hour billing window monitor: npx ccusage@latest blocks --active (or --live for real-time refresh)
+  6,Multi-agent unified view (v20+): npx ccusage@latest daily --sources claude;codex;opencode
+R[2]:
+  Pinned upstream commit 98b9dbd84a534b594e6bbd76f7511bed43a87771
+  Do not use for live in-session HUD rendering (route to jarrodwatts-hud) or provider switching (route to…

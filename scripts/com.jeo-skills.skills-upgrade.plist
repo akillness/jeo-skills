@@ -9,12 +9,14 @@
   <key>ProgramArguments</key>
   <array>
     <string>/bin/bash</string>
-    <string>/Users/jangyoung/orca/jeo-skills/scripts/skills-upgrade.sh</string>
+    <string>__REPO_DIR__/scripts/skills-upgrade.sh</string>
   </array>
   <key>EnvironmentVariables</key>
   <dict>
     <key>HOME</key>
-    <string>/Users/jangyoung</string>
+    <string>__HOME__</string>
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/usr/local/bin:__HOME__/.local/bin:/usr/bin:/bin</string>
   </dict>
   <key>StartCalendarInterval</key>
   <dict>
@@ -26,9 +28,9 @@
     <integer>30</integer>
   </dict>
   <key>StandardOutPath</key>
-  <string>/Users/jangyoung/.local/state/jeo-skill/upgrade.log</string>
+  <string>__HOME__/.local/state/jeo-skill/upgrade.log</string>
   <key>StandardErrorPath</key>
-  <string>/Users/jangyoung/.local/state/jeo-skill/upgrade.log.err</string>
+  <string>__HOME__/.local/state/jeo-skill/upgrade.log.err</string>
   <key>Nice</key>
   <integer>10</integer>
 </dict>

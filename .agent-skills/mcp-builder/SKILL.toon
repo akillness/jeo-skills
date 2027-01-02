@@ -1,5 +1,5 @@
 N:mcp-builder
-D:Build production MCP (Model Context Protocol) servers that let LLMs drive an external API through well-designed tools, in TypeScript (MCP SDK) or Python (FastMCP). Route one request to research and planning, tool design,
+D:Build production MCP (Model Context Protocol) servers that let LLMs drive an external API through well-designed tools, in TypeScript (MCP SDK) or Python (FastMCP). Route one request to research and planning, tool…
 G:mcp-builder ai-agents agent-frameworks model-context-protocol mcp-server fastmcp typescript-sdk tool-design stdio streamable-http mcp-evaluation anthropics
 U[5]:
   Wrap an external API or service as an MCP server
@@ -13,5 +13,6 @@ S[5]{n,action}:
   3,Concise descriptions: they are read by a model with limited context
   4,Filterable; paginated results: return focused data; not everything
   5,Actionable errors: an error must suggest the next step; not just report
-R[1]:
-  Follow repository conventions and verify changes
+R[2]:
+  Route one request to research and planning, tool design, transport choice, implementation, security review…
+  Route consuming an existing MCP server to that server's own skill, and generic API contract design to…

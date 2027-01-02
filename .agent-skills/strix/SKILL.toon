@@ -1,5 +1,5 @@
 N:strix
-D:Install, configure, and operate Strix for AI-driven application security testing. Use when you need to run authorized vulnerability scans against local codebases, GitHub repositories, staging URLs, domains, or CI pipelin
+D:Install, configure, and operate Strix for AI-driven application security testing. Use when you need to run authorized vulnerability scans against local codebases, GitHub repositories, staging URLs, domains, or CI…
 G:strix infrastructure security appsec pentest vulnerability-scan ci-cd docker llm security-testing bug-bounty browser-automation
 U[5]:
   Install Strix and verify Docker plus sandbox readiness
@@ -13,5 +13,3 @@ S[5]{n,action}:
   3,Ensure Docker is installed and the daemon is running
   4,Let the installer pull the sandbox image on first setup unless you intentionally skip it
   5,For manual installation alternatives and direct commands; see references/commands.md
-R[1]:
-  Follow repository conventions and verify changes

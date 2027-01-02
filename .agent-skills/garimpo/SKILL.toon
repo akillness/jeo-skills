@@ -1,6 +1,17 @@
 N:garimpo
-D:Automated B2B prospecting pipeline from Google Maps scraping to personalized websites and WhatsApp sales closing.
-G:business marketing cli garimpo prospecting google-maps-scraper
-U[5]:google-maps-scraping,preview-site-generation,whatsapp-outreach,payment-closing,agent-api-integration
-S[4]:scripts/preflight.py,references/source.json,references/upstream.md,evals/evals.json
-R[3]:marketing,google-maps-scraper,pm-growth
+D:Operate matheusmongarde/garimpo, an end-to-end open-source automated B2B prospecting and sales pipeline from Google Maps scraping, personalized preview website generation, WhatsApp conversational outreach, to…
+G:garimpo business marketing prospecting google-maps-scraper lead-generation whatsapp-agent sales-automation
+U[3]:
+  Automated B2B prospecting pipeline from Google Maps scraping to personalized websites and WhatsApp sales…
+  For complete trigger patterns: garimpo, prospecting, google-maps-scraper, lead-generation, whatsapp-agent…
+  Cross-routing boundaries: route out to marketing, google-maps-scraper, pm-growth where appropriate
+S[6]{n,action}:
+  1,Run offline preflight first to confirm tool availability and pinned file integrity
+  2,Verify installation channels & environment prerequisites
+  3,Docker launch: docker compose up -d
+  4,npm / Node.js: npm install && npm start
+  5,Agent API: built-in HTTP webhook / JSON endpoints for coding agents
+  6,Execute verified workflows & operations
+R[2]:
+  Pinned upstream commit ac28cde3b30506cf28926d813141cea757170a2b
+  Do not use for generic web scraping without merchant prospecting pipelines (route to search-cli) or email…

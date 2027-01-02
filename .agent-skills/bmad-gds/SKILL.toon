@@ -1,12 +1,12 @@
 N:bmad-gds
-D:AI-driven Game Development Studio (BMAD-GDS). Routes game projects through Pre-production, Design, Architecture, Production, and Game Testing phases using 6 specialized agents. Supports Unity, Unreal Engine, Godot, and c
+D:AI-driven Game Development Studio (BMAD-GDS). Routes game projects through Pre-production, Design, Architecture, Production, and Game Testing phases using 6 specialized agents. Supports Unity, Unreal Engine, Godot, and…
 G:bmad-gds game design-ui bmad gds game-development game-production gdd milestone-planning playtesting launch-ops orchestration
 U[5]:
   A game idea, prototype, or existing project needs to be turned into a milestone brief or production plan
   A small team needs help converting a GDD or design brief into epics, stories, and review checkpoints
   Playtest notes, bug lists, and milestone pressure need one cross-functional reprioritization pass
-  A public beat such as a demo, festival, playtest, or launch target is forcing design, QA, and production decis
-  The user needs one coordinating artifact first, then wants the skill to point toward the correct specialist fo
+  A public beat such as a demo, festival, playtest, or launch target is forcing design, QA, and production…
+  The user needs one coordinating artifact first, then wants the skill to point toward the correct specialist…
 S[6]{n,action}:
   1,Concept → milestone brief
   2,Use when the team has an idea; prototype; or vague direction
@@ -14,5 +14,3 @@ S[6]{n,action}:
   4,GDD → backlog slice
   5,Use when design intent exists but implementation slices are weak
   6,Goal: convert the GDD into epics; stories; acceptance checks; and review gates
-R[1]:
-  Follow repository conventions and verify changes

@@ -1,5 +1,5 @@
 N:godogen
-D:Drive Godogen (htdt/godogen), the MIT-licensed publish-time generator that turns a game description into an autonomous Claude Code or Codex build for Godot 4 C#, Bevy Rust, or Babylon.js TypeScript. Route one request to 
+D:Drive Godogen (htdt/godogen), the MIT-licensed publish-time generator that turns a game description into an autonomous Claude Code or Codex build for Godot 4 C#, Bevy Rust, or Babylon.js TypeScript. Route one request…
 G:godogen game tooling autonomous-game-development godot bevy babylonjs claude-code codex asset-generation tripo3d proof-video
 U[5]:
   Decide whether Godogen fits a game brief and choose Godot, Bevy, or Babylon.js
@@ -10,4 +10,4 @@ U[5]:
 S[1]{n,action}:
   1,Use a fresh; empty target by default. A nonempty target is eligible only when
 R[1]:
-  Follow repository conventions and verify changes
+  Route one request to one mode: preflight the toolchain and API keys

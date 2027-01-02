@@ -1,16 +1,21 @@
 N:environment-setup
-D:Configure and manage development, staging, and production environments. Use when setting up envir...
-G:environment configuration env-variables dotenv config-management
-U[3]:
-  **New Projects**: Initial environment setup
-  **Multiple Environments**: Separate dev, staging, production
-  **Team Collaboration**: Share consistent environments
-S[5]{n,action}:
-  1,Environment File Structure
-  2,Type-Safe Environment Variables (TypeScript)
-  3,Per-Environment Config Files
-  4,Environment-Specific Configuration Files
-  5,Docker Environment Variables
-R[2]:
-  DATABASE_URL=postgresql
-  REDIS_URL=redis
+D:Organize application environment configuration: .env files, env precedence, typed env validation, secret handoff, framework-specific env rules, and config drift between local, staging, CI, and production. Use when the…
+G:environment-setup infrastructure environment env-files dotenv env-validation config-management secrets-handoff
+U[5]:
+  Design .env.example, .env.local, or per-environment config structure
+  Explain env precedence and which values should or should not be committed
+  Validate required env vars with typed/runtime checks
+  Separate server-only vs client-exposed env values
+  Reduce drift between local, CI, staging, and production config
+S[6]{n,action}:
+  1,env-file-structure
+  2,Use when the main need is file layout; naming; and precedence
+  3,env-validation
+  4,Use when missing or malformed values are causing runtime/build pain
+  5,secret-handoff-boundary
+  6,Use when .env files are colliding with secret-manager or credential-delivery concerns
+R[4]:
+  Keep deploy-specific values out of source code and commit only safe templates
+  Separate committed templates from developer-local values
+  Make public/client-exposed env vars visually distinct from server-only values
+  Prefer typed validation when the app is large enough for env drift to be expensive

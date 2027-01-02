@@ -1,15 +1,20 @@
 N:technical-writing
-D:Write internal technical documentation for engineers and operators: technical specs, architecture docs, ADRs, runbooks, migration plans, and developer-facing implementation guides. Use when the main job is capturing a technical decision, system boundary, operating procedure, or rollout path for builders and maintainers. Triggers on: tech spec, design doc, architecture doc, ADR, runbook, migration guide, implementation guide, rollout doc, operational guide, and internal technical writing. End-user onboarding guides, tutorials, FAQs, and help-center flows belong here too. Route API portals to `api-documentation`, release notes to `changelog-maintenance`, decks to `presentation-builder`, and GTM messaging to `marketing-automation`.
-G:technical-writing docs spec architecture adr runbook migration developer-docs
-U[6]:
-  Technical specs before implementation
-  Architecture docs and ADRs
-  Runbooks and incident procedures
-  Migration and rollout guides
-  Internal developer guides
-  Boundary routing across documentation skills
-S[4]{n,action}:
-  1,Classify one primary mode
-  2,Gather technical evidence
-  3,Use the smallest fitting structure from references/mode-structures.md
-  4,Run the quality check and keep route-outs explicit
+D:Write internal technical documentation for engineers and operators: technical specs, architecture docs, ADRs, runbooks, migration plans, and developer-facing implementation guides. Use when the main job is capturing a…
+G:technical-writing engineering documentation specs architecture adr runbooks migration developer-docs docs-as-code
+U[5]:
+  A team needs a technical spec before implementation starts
+  An engineer needs an architecture document or ADR that records trade-offs and decisions
+  Ops needs a runbook, rollback guide, or incident response procedure
+  A migration or rollout needs a durable written path with validation and rollback notes
+  A developer-facing internal guide needs to explain how a system works and how to work on it safely
+S[6]{n,action}:
+  1,spec → planned change; goals; constraints; design; rollout; rollback; open questions
+  2,architecture → system structure; boundaries; interfaces; trade-offs; failure modes
+  3,adr → one material decision with options and rationale
+  4,runbook → operate; diagnose; recover; escalate
+  5,migration → move from old to new safely with validation and rollback
+  6,internal-guide → implementation-facing explanation for maintainers
+R[3]:
+  Who will act on this document?
+  What decision or action should it enable?
+  Which neighboring skills must stay out of scope?

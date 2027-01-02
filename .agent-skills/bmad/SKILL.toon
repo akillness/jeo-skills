@@ -1,16 +1,14 @@
 N:bmad
-D:Packet-first BMAD/BMM front door for idea notes, product briefs, PRDs, architecture drafts, review feedback, existing repo state, and milestone pressure. Use when the user wants to know what BMAD phase or artifact comes 
+D:Packet-first BMAD/BMM front door for idea notes, product briefs, PRDs, architecture drafts, review feedback, existing repo state, and milestone pressure. Use when the user wants to know what BMAD phase or artifact…
 G:bmad ai-agents orchestration workflow phased-development planning architecture implementation
 U[5]:
   The user wants to start or resume a BMAD/BMM-style workflow from mixed project state
-  The user asks what phase comes next after idea notes, a PRD, a tech spec, architecture work, or partial implem
-  The user has an existing repo, issue, review note, or brownfield status and needs the next artifact chosen tru
-  The user wants a vendor-neutral BMAD front door before dropping into Claude-, Codex-, or Gemini-specific runti
-  The user needs help deciding whether the next move is ideation, planning, architecture, approval, execution sl
+  The user asks what phase comes next after idea notes, a PRD, a tech spec, architecture work, or partial…
+  The user has an existing repo, issue, review note, or brownfield status and needs the next artifact chosen…
+  The user wants a vendor-neutral BMAD front door before dropping into Claude-, Codex-, or Gemini-specific…
+  The user needs help deciding whether the next move is ideation, planning, architecture, approval, execution…
 S[4]{n,action}:
   1,Pick one primary packet first; even if the user mentions several artifacts
   2,If the packet is obviously pre-planning; say so and route to bmad-idea early
   3,If the packet is mostly game-production coordination; route to bmad-gds early
-  4,If the request starts from an existing repo; issue; or partial implementation; prefer brownfield-resume-packet
-R[1]:
-  Follow repository conventions and verify changes
+  4,If the request starts from an existing repo; issue; or partial implementation; prefer…

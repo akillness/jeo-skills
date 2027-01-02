@@ -14674,14 +14674,13 @@
     },
     {
       "name": "typesafe-computer-use",
-      "description": "Operate or integrate awlevin/typesafe-computer-use (jev): inspect its deterministic OCR/accessibility and TypeSafe Choice loop, run clicker, clicker-inspect, clicker-bench, dry-run, replay, or fixture workflows, and gate desktop authority, screen capture, remote writer/model calls, egress, and spend. Use when the request names typesafe-computer-use, jev, clicker, clicker-inspect, clicker-bench, TypeSafe computer use, or this repository's run folders. This exact-project operator is not a generic desktop-automation or TypeSafe SDK skill.",
+      "description": "Operate or integrate awlevin/typesafe-computer-use (jev): inspect its deterministic OCR/accessibility and TypeSafe Choice loop, run clicker, clicker-inspect, clicker-bench, dry-run, replay, or fixture workflows, and gate desktop authority, screen capture, remote writer/model calls, egress, and spend. Use when the request names typesafe-computer-use, clicker, clicker-inspect, clicker-bench, TypeSafe computer use, or this repository's run folders. Do not use for Jev control-plane profiles, harness routing, or generic desktop automation; route Jev harness work to jev-control-plane.",
       "category": "ai-agents",
       "subcategory": "orchestration",
       "interface": "cli",
       "path": "typesafe-computer-use/SKILL.md",
       "tags": [
         "typesafe-computer-use",
-        "jev",
         "computer-use",
         "desktop-automation",
         "ocr",
@@ -14951,7 +14950,7 @@
     },
     {
       "name": "pg-jev",
-      "description": "Operate realZachi/pg-jev, the `jev` PostgreSQL extension for plain-language row predicates, probabilities, choices, and scores backed by TypeSafe Jev. Use when a user mentions pg-jev, pgjev, `CREATE EXTENSION jev`, `jev()`, `jev_prob`, `jev_choice`, `jev_score`, `jev_eval`, natural-language SQL filters, or asks to install, configure, query, cost-check, or troubleshoot this extension. Keep database mutation, provider calls, and secret handling explicitly approved.",
+      "description": "Operate realZachi/pg-jev, the `jev` PostgreSQL extension for plain-language row predicates, probabilities, choices, and scores backed by TypeSafe Jev. Use when a user mentions pg-jev, pgjev, `CREATE EXTENSION jev`, `jev()`, `jev_prob`, `jev_choice`, `jev_score`, `jev_eval`, natural-language SQL filters, or asks to install, configure, query, cost-check, or troubleshoot this extension. Keep database mutation, provider calls, and secret handling explicitly approved. Do not use for Jev control-plane profiles or harness routing; route to jev-control-plane.",
       "category": "web",
       "subcategory": "data",
       "interface": "library",
@@ -14963,7 +14962,6 @@
         "extension",
         "plpython3u",
         "typesafe",
-        "jev",
         "natural-language-sql",
         "database-operator"
       ],

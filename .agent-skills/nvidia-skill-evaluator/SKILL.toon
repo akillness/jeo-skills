@@ -1,16 +1,14 @@
 N:nvidia-skill-evaluator
-D:Use when operating NVIDIA/SkillEvaluator: choose keyless quality checks or scanner-backed Tier 1, inspect Tier 2 overlap and provider egress, plan paired Tier 3 skill-impact runs, interpret incomplete reports, or prepare
+D:Use when operating NVIDIA/SkillEvaluator: choose keyless quality checks or scanner-backed Tier 1, inspect Tier 2 overlap and provider egress, plan paired Tier 3 skill-impact runs, interpret incomplete reports, or…
 G:nvidia-skill-evaluator ai-agents evaluation skill-management skill-evaluation nvidia quality-check security-scanning skill-impact ci cli
-U[4]:
-  Installing/upgrading the evaluator, Python, extras, scanners, agent CLIs or downloaded images changes the envi
-  Tier 1 can download checksum-verified SkillSpector and Gitleaks without prompting. --no-llm is not a no-networ
-  Tier 2 embeddings and chat, rubric checks, dataset generation, live agents and judges can transmit skill/task 
-  Tier 3 executes task/skill code and can pull/build Docker images or consume a managed sandbox. Experimental lo
+U[1]:
+  Use for this named evaluator's setup, tier selection, report diagnosis, paired skill-impact measurements or…
 S[5]{n,action}:
   1,NVIDIA SkillEvaluator
   2,When to use this skill
   3,Instructions
   4,1. Choose the smallest evidence lane
   5,2. Start with the offline package helper
-R[1]:
-  Follow repository conventions and verify changes
+R[2]:
+  Pinned upstream commit 12b387f7a62b5f3e0de9eff392a3f6b7e952f2c2
+  For format-only compliance, generic skill revision or product-neutral agent benchmarks, use the route-outs…

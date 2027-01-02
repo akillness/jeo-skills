@@ -1,6 +1,17 @@
 N:pequalnp-proofs
-D:Verify and contribute machine-checked Lean 4 computational complexity proofs from the public AI P vs NP initiative.
-G:research academic cli pequalnp lean4 formal-verification
-U[5]:lake-build-verification,lean4-lemma-formalization,proof-gap-audit,complexity-reduction-check,mathlib-integration
-S[4]:scripts/preflight.py,references/source.json,references/upstream.md,evals/evals.json
-R[3]:academic,data-analysis,experimentation
+D:Inspect, check, and contribute to open-goat/pequalnp-proofs, a machine-checked Lean 4 formal verification repository formalizing computational complexity theorems and proof gaps from the public AI P vs NP project…
+G:pequalnp-proofs research academic pequalnp lean4 formal-verification complexity-theory math-proofs p-vs-np
+U[3]:
+  Verify and contribute machine-checked Lean 4 computational complexity proofs from the public AI P vs NP…
+  For complete trigger patterns: pequalnp, lean4, formal-verification, complexity-theory, math-proofs, p-vs-np
+  Cross-routing boundaries: route out to academic, data-analysis, experimentation where appropriate
+S[6]{n,action}:
+  1,Run offline preflight first to confirm tool availability and pinned file integrity
+  2,Verify installation channels & environment prerequisites
+  3,Lean version manager: elan default leanprover/lean4:v4.16.0
+  4,Build system: lake build
+  5,Verification report: lake exe check-proofs
+  6,Execute verified workflows & operations
+R[2]:
+  Pinned upstream commit 3c12bb097bb91b6c3cfc4ffd278d63aed0093195
+  Do not use for general software model checking (route to testing) or Coq/Isabelle theorem provers without…

@@ -1,5 +1,5 @@
 N:ab-test-analysis
-D:Analyze A/B test results with statistical significance, sample size validation, confidence intervals, and ship/extend/stop recommendations. Use when evaluating experiment results, checking if a test reached significance,
+D:Analyze A/B test results with statistical significance, sample size validation, confidence intervals, and ship/extend/stop recommendations. Use when evaluating experiment results, checking if a test reached…
 G:ab-test-analysis business pm-analytics pm-skills product-management test analysis
 U[4]:
   Understand the experiment
@@ -13,5 +13,3 @@ S[6]{n,action}:
   4,What is the primary metric? Any guardrail metrics?
   5,How long did the test run?
   6,What is the traffic split?
-R[1]:
-  Follow repository conventions and verify changes

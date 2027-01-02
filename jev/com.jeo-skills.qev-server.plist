@@ -16,9 +16,7 @@
     <string>--port</string>
     <string>__PORT__</string>
     <string>-c</string>
-    <string>32768</string>
-    <string>--cache-reuse</string>
-    <string>256</string>
+    <string>12288</string>
     <string>-np</string>
     <string>1</string>
     <string>--no-kv-unified</string>

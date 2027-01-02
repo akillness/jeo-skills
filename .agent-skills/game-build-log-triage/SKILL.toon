@@ -1,12 +1,12 @@
 N:game-build-log-triage
-D:Triage Unity and Unreal Engine editor, build, package, cook, compile, and CI logs into the first actionable failure, likely subsystem, and next debugging steps. Use when a game project fails to build, cook, package, impo
+D:Triage Unity and Unreal Engine editor, build, package, cook, compile, and CI logs into the first actionable failure, likely subsystem, and next debugging steps. Use when a game project fails to build, cook, package…
 G:game-build-log-triage game qa-performance game-development unity unreal logs debugging build-failures ci triage
 U[5]:
   Unity build, import, compile, package, or play-mode startup failures
   Unreal build, UBT/UHT, cook, package, shader, plugin, or module failures
   CI logs from game projects where the raw output is long and noisy
   Asset moves, redirectors, missing references, .meta/GUID, module, or plugin breakages
-  Users who provide Editor.log, package output, BuildCookRun logs, stack traces, or console excerpts and want th
+  Users who provide Editor.log, package output, BuildCookRun logs, stack traces, or console excerpts and want…
 S[6]{n,action}:
   1,Detect whether the material is mainly Unity; Unreal; or mixed/unknown
   2,Record the log source when visible
@@ -14,5 +14,3 @@ S[6]{n,action}:
   4,Unreal: UBT/UHT output; cook/package logs; Output Log; Message Log; crash log; CI transcript
   5,Identify the time window or failing command if present
   6,If the log is huge; focus first on
-R[1]:
-  Follow repository conventions and verify changes

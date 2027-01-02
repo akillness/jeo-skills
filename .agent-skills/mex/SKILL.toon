@@ -1,5 +1,5 @@
 N:mex
-D:Drive mex (mex-agent), persistent project memory and code graphs for AI coding agents. One command scaffolds a living wiki, builds a deterministic code graph, and installs a project anchor file (CLAUDE.md, root AGENTS.md
+D:Drive mex (mex-agent), persistent project memory and code graphs for AI coding agents. One command scaffolds a living wiki, builds a deterministic code graph, and installs a project anchor file (CLAUDE.md, root…
 G:mex ai-agents memory mex-agent project-memory code-graphs drift-detection documentation agent-memory living-wiki tree-sitter sqlite
 U[5]:
   Setting up a new project scaffold for an AI-assisted codebase (mex-agent setup)
@@ -13,5 +13,3 @@ S[5]{n,action}:
   3,When not to use this skill
   4,Instructions
   5,Step 1: One-shot auto-install (recommended)
-R[1]:
-  Follow repository conventions and verify changes

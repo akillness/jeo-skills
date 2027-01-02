@@ -1,5 +1,5 @@
 N:typesense
-D:Stand up a self-hostable, typo-tolerant search environment with Typesense — the open-source Algolia / ElasticSearch alternative (single C++ binary, <50ms instant search, no runtime deps). One routing-first skill: pick a 
+D:Stand up a self-hostable, typo-tolerant search environment with Typesense — the open-source Algolia / ElasticSearch alternative (single C++ binary, <50ms instant search, no runtime deps). One routing-first skill: pick…
 G:typesense web data search-engine typo-tolerant algolia-alternative elasticsearch-alternative instantsearch faceted-search geo-search self-hosted plugin
 U[5]:
   The user wants to stand up a search backend for a site, app, catalog
@@ -11,5 +11,3 @@ S[3]{n,action}:
   1,UI: the InstantSearch.js adapter
   2,Multi-tenant: generate scoped API keys that restrict access to
   3,HA: run a Raft-based cluster (typically 3 nodes) for high
-R[1]:
-  Follow repository conventions and verify changes

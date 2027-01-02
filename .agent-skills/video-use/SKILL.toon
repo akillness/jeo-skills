@@ -1,5 +1,5 @@
 N:video-use
-D:Drive browser-use/video-use, the open-source conversational video editor for Claude Code, Codex, and coding agents. Drop raw footage into a directory and edit by natural language chat: transcribe and build packed phrase-
+D:Drive browser-use/video-use, the open-source conversational video editor for Claude Code, Codex, and coding agents. Drop raw footage into a directory and edit by natural language chat: transcribe and build packed…
 G:video-use creative-media video video-editing conversational-video claude-code ffmpeg elevenlabs transcript subtitles color-grading overlays
 U[5]:
   Editing raw multi-take footage through natural conversation with Claude Code or Codex
@@ -15,5 +15,5 @@ S[4]{n,action}:
 R[4]:
   Rule 1 (Subtitles Last): Subtitles are burned LAST in the filter chain after all overlays
   Rule 2 (Lossless Concat): Per-segment extract with grading → lossless -c copy concat
-  Rule 3 (Audio Fades): Add 30ms audio fades at every segment boundary (afade=t=in:st=0:d=0.03,afade=t=out:st={d
+  Rule 3 (Audio Fades): Add 30ms audio fades at every segment boundary…
   Rule 4 (Overlay PTS): Shift overlay start via setpts=PTS-STARTPTS+T/TB

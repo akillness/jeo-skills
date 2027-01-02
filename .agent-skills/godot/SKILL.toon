@@ -1,15 +1,16 @@
 N:godot
-D:Operate godotengine/godot, the MIT cross-platform 2D and 3D game engine whose plain-text .tscn/.tres scenes and GDScript files are directly inspectable and editable by AI coding agents. Use when checking project scenes/s
+D:Operate godotengine/godot, the MIT cross-platform 2D and 3D game engine whose plain-text .tscn/.tres scenes and GDScript files are directly inspectable and editable by AI coding agents. Use when checking project…
 G:godot game client game-engine gdscript tscn 2d-3d scons headless-export
 U[2]:
-  Operate godotengine/godot, the MIT cross-platform 2D and 3D game engine whose plain-text .tscn/.tres scenes an
-  Boundary: Gate Godot binary/export-template downloads, C++ SCons builds, and release exports with explicit use
+  Operate godotengine/godot, the MIT cross-platform 2D and 3D game engine whose plain-text .tscn/.tres scenes…
+  Boundary: Gate Godot binary/export-template downloads, C++ SCons builds, and release exports with explicit…
 S[6]{n,action}:
   1,Run offline preflight first: python3 scripts/preflight.py --json
   2,Inspect Godot binary (godot / godot4) and SCons availability before cloning or running project commands
-  3,Edit or audit plain-text .tscn; .tres; project.godot; and .gd scripts directly while preserving node UIDs and 
+  3,Edit or audit plain-text .tscn; .tres; project.godot; and .gd scripts directly while preserving node UIDs…
   4,Run headless validation before opening the editor or exporting: godot --headless --path . --quit
-  5,For source engine builds; follow SConstruct presets (scons platform=macos|linuxbsd|windows) only when custom C
-  6,Gate binary downloads; export template installs; SCons compiles; and --export-release builds with explicit use
-R[1]:
+  5,For source engine builds; follow SConstruct presets (scons platform=macos|linuxbsd|windows) only when custom…
+  6,Gate binary downloads; export template installs; SCons compiles; and --export-release builds with explicit…
+R[2]:
   Pinned upstream commit 300b860be5d5fed0432169c1e11aad66e3b73500
+  Do not use for live Godot 4 editor MCP control (route to godot-ai), voxel terrain modules (route to…

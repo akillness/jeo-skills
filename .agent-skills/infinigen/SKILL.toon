@@ -1,18 +1,19 @@
 N:infinigen
-D:Operate princeton-vl/infinigen (2.0.0a5, BSD-3-Clause), a Blender-based (bpy==4.2.0, Python 3.11) procedural generator for photorealistic nature worlds, indoor rooms, and articulated robotics simulation assets. Use when 
+D:Operate princeton-vl/infinigen (2.0.0a5, BSD-3-Clause), a Blender-based (bpy==4.2.0, Python 3.11) procedural generator for photorealistic nature worlds, indoor rooms, and articulated robotics simulation assets. Use…
 G:infinigen game art-resources procedural-generation blender bpy synthetic-data indoor-scenes nature-scenes robotics-sim
 U[5]:
-  Generate photorealistic synthetic 3D scenes, indoor rooms, or articulated simulation assets for computer visio
-  Choose between Infinigen 2.0 (preview procfunc-based API, infinigen / infinigen2 CLI) and Infinigen 1.0 (full 
-  Plan hardware capacity, disk budgets, Docker runs, and native C++/OpenGL dependency builds before committing t
-  Run minimal object/indoor-only installs (INFINIGEN_MINIMAL_INSTALL=True) without compiling C++ terrain extensi
+  Generate photorealistic synthetic 3D scenes, indoor rooms, or articulated simulation assets for computer…
+  Choose between Infinigen 2.0 (preview procfunc-based API, infinigen / infinigen2 CLI) and Infinigen 1.0…
+  Plan hardware capacity, disk budgets, Docker runs, and native C++/OpenGL dependency builds before committing…
+  Run minimal object/indoor-only installs (INFINIGEN_MINIMAL_INSTALL=True) without compiling C++ terrain…
   Sibling Routing
 S[6]{n,action}:
   1,Run offline preflight first
   2,Check honest resource; platform; and build requirements first
-  3,Memory & runtime: docs/source/HelloWorld.md documents approximately 10 minutes and 16 GB of memory for a singl
-  4,Disk & scale: multi-scene dataset generation with ground-truth renders consumes tens to hundreds of GB dependi
+  3,Memory & runtime: docs/source/HelloWorld.md documents approximately 10 minutes and 16 GB of memory for a…
+  4,Disk & scale: multi-scene dataset generation with ground-truth renders consumes tens to hundreds of GB…
   5,Platform matrix (docs/source/Installation.md)
   6,Linux x86_64: Minimal; Terrain (CPU and CUDA); OpenGL GT; Fluid Simulation supported
-R[1]:
+R[2]:
   Pinned upstream commit 3a33ea7191a9cece395eb572ee6136643b3c2a80
+  Do not use for interactive Blender AI control (blender-mcp, rust-blender-mcp), Blender AI texture generation…

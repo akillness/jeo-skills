@@ -1,6 +1,17 @@
 N:opengame
-D:Operate nexu-io/opengame AI game studio to remix, test, and publish 3D/mini-games across 20+ coding agents.
-G:game tooling cli opengame game-generator threejs
-U[5]:template-scaffolding,mechanic-generation,threejs-pipeline,wechat-export,multimodal-preview
-S[4]:scripts/preflight.py,references/source.json,references/upstream.md,evals/evals.json
-R[3]:game-client,game-art,threejs-fundamentals
+D:Operate nexu-io/opengame, an open-source super game agent and full-stack AI game studio for remixing, generating, and publishing 3D and 9:16 mini-games (WeChat, TikTok, Douyin, Telegram, itch.io) across 20+ coding…
+G:opengame game tooling game-generator threejs mini-games wechat-minigame ai-game-studio
+U[3]:
+  Operate nexu-io/opengame AI game studio to remix, test, and publish 3D/mini-games across 20+ coding agents
+  For complete trigger patterns: opengame, game-generator, threejs, mini-games, wechat-minigame, ai-game-studio
+  Cross-routing boundaries: route out to game-client, game-art, threejs-fundamentals where appropriate
+S[6]{n,action}:
+  1,Run offline preflight first to confirm tool availability and pinned file integrity
+  2,Verify installation channels & environment prerequisites
+  3,Official repository: git clone https://github.com/nexu-io/opengame
+  4,npm / npx runner: npx opengame init
+  5,Agent integration: native Claude Code; Codex; and DeepSeek harness MCP plugins (.agents/; .mcp.json)
+  6,Execute verified workflows & operations
+R[2]:
+  Pinned upstream commit f17151f3cc7838ddbe13d9b94392e0f983fc341b
+  Do not use for native Unity/Unreal C++ engine compilation (route to game-client) or pure 2D sprite…

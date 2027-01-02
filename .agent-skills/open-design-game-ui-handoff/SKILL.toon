@@ -1,5 +1,5 @@
 N:open-design-game-ui-handoff
-D:Build and validate Open Design handoffs from the real Darkbone Archer runtime — game UI (upgrade-only preservation contracts) AND VFX/skill/RIG design packages. Use whenever Codex must prepare, regenerate, or audit an Op
+D:Build and validate Open Design handoffs from the real Darkbone Archer runtime — game UI (upgrade-only preservation contracts) AND VFX/skill/RIG design packages. Use whenever Codex must prepare, regenerate, or audit an…
 G:open-design-game-ui-handoff game design-ui open-design game-design handoff preservation-contract game-development
 U[4]:
   DESIGN.md — aspiration-first creative cover (identity, craft bar, what gorgeous looks like), pointing to

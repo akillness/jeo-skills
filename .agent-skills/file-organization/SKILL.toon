@@ -1,13 +1,16 @@
 N:file-organization
-D:Design or refactor project structure around the right boundary unit: feature, shared layer, route segment, or workspace package. Use when a repo feels scattered, a team needs naming/import conventions, or the user must choose between type-based, feature-based, framework-colocated, and workspace layouts. Triggers on: file organization, folder structure, project structure, reorganize repo, feature folders, shared vs feature code, where should this file live, apps/packages split, and project layout refactor.
-G:file-organization project-structure folder-structure feature-folders shared-vs-feature apps-packages naming-conventions
-U[3]:
-  Starter-tree cleanup before a small app calcifies into scattered technical folders
-  Feature/shared/route/package boundary decisions for growing repos
-  Migration audits for risky reorganizations, import cleanup, and staged moves
-S[5]{n,action}:
-  1,Classify the structure pressure and choose one primary organization mode
-  2,Pick the smallest boundary unit that solves the problem
-  3,Define naming, import, and public-API guardrails
-  4,Plan a staged migration with verification steps
-  5,Return a file-organization brief with route-outs
+D:Design or refactor project structure around the right boundary unit: feature, shared layer, route segment, or workspace package. Use when a repo feels scattered, a team needs naming/import conventions, or the user must…
+G:file-organization utilities files project-structure folder-structure feature-based-architecture naming-conventions monorepo migration
+U[5]:
+  Choose a maintainable folder strategy for a new repo or app
+  Refactor a repo whose components/, hooks/, utils/, and store/ folders no longer match business boundaries
+  Decide whether code belongs in a feature module, shared layer, route segment, or workspace package
+  Review structure drift before a large reorganization or migration
+  Standardize naming, import paths, and ownership rules across a growing team
+S[6]{n,action}:
+  1,starter cleanup
+  2,Use when a type-based starter tree is still small enough to fix before it calcifies
+  3,feature modularization
+  4,Use when business areas are spread across technical folders and need feature ownership
+  5,framework colocation
+  6,Use when Next.js / similar router conventions should guide route-segment placement

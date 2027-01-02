@@ -1,10 +1,18 @@
 N:html-to-interaction-prompts
-D:Convert a supplied HTML page or generated HTML reference into a screenshot-backed article containing multiple reusable interaction prompts. Use when the user provides an HTML file, exported page, generated-page.html, or local/live reference and asks to extract animation/interactions, create prompts, capture screenshots for each prompt, add them to an article, or commit the resulting article/assets.
-G:html|interaction|prompts|mengto-skills|codex-workflow
-U[6]:
-  When the user provides an HTML file, exported page, generated-page.html, or a local/live reference and asks to extract its animations/interactions
-  When the goal is a screenshot-backed article containing multiple reusable, brand-agnostic interaction prompts
-  When running the daily UI inspiration capture workflow needing exactly 5 inspirations with stills, MP4s, motion frames, and detailed AI-builder prompts
-  When capturing and organizing screenshots/videos per prompt, including full-page scroll screenshots with contiguous section crops
-  When deciding which animation library/API to recommend in a prompt, or creating/updating the target article and committing only intended assets
-  When the request is general web development, unrelated content authoring, or repo-wide commit work instead
+D:Convert a supplied HTML page or generated HTML reference into a screenshot-backed article containing multiple reusable interaction prompts. Use when the user provides an HTML file, exported page, generated-page.html…
+G:html-to-interaction-prompts web design html interaction prompts mengto-skills codex-workflow
+U[5]:
+  Use when the user provides an HTML file, exported page, generated-page.html, or a local/live reference and…
+  Use when the goal is a screenshot-backed article containing multiple reusable, brand-agnostic interaction…
+  Use for the daily UI inspiration capture workflow that requires exactly 5 inspirations, each with a still…
+  Use when capturing and organizing screenshots/videos per prompt, including full-page scroll screenshots with…
+  Use when deciding which animation library or API (CSS, IntersectionObserver, Framer Motion, GSAP…
+S[6]{n,action}:
+  1,Inspect the real source first
+  2,Read the HTML; CSS; and scripts. Search for interaction terms such as mousemove; pointermove; canvas; webgl…
+  3,Treat source behavior as truth. Do not infer exact effects from a screenshot alone when the HTML is available
+  4,Check the current git status before editing. Dirty worktrees are normal; keep staging narrow
+  5,Decide the prompt list
+  6,Split prompts by reusable interaction idea; not by implementation line count
+R[1]:
+  Do not use this skill for general web development, unrelated content authoring, or repo-wide commit work…

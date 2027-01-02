@@ -1,14 +1,15 @@
 N:data-analysis
-D:Analyze datasets to extract insights, identify patterns, and generate reports. Use when exploring...
-G:data analysis pandas statistics visualization
-U[4]:
-  **Data exploration**: Understand a new dataset
-  **Report generation**: Derive data-driven insights
-  **Quality validation**: Check data consistency
-  **Decision support**: Make data-driven recommendations
+D:Analyze datasets to extract insights, identify patterns, and generate reports.
+G:data-analysis research csv sql notebooks telemetry experimentation analytics
+U[5]:
+  The user has a dataset, export, report extract, query result, or shaped event / telemetry table and wants…
+  The task is to understand what changed, compare segments, summarize performance, or explain anomalies in…
+  The request mentions CSV, JSON, SQL tables, retention, cohorts, funnels, conversion, spend, telemetry, event…
+  The work needs data-quality checks before conclusions
+  The user needs a concise analysis narrative, not just raw code snippets
 S[5]{n,action}:
-  1,Load and explore data
-  2,Data cleaning
-  3,Statistical analysis
-  4,Visualization
-  5,Derive insights
+  1,Decision to support — what action or judgment depends on this analysis?
+  2,Primary metric(s) — conversion; retention; revenue; latency; churn; balance; spend efficiency; etc
+  3,Dimensions / segments — time; channel; cohort; region; plan; device; feature flag; player segment
+  4,Comparison mode — before/after; control/treatment; top vs bottom segments; expected vs actual
+  5,Time window — day/week/month/release/experiment period

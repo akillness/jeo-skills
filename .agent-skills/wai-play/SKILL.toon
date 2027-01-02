@@ -1,5 +1,5 @@
 N:wai-play
-D:Route web-game auto-playtesting with WAI Play (waiterve/wai-play): decide whether the next move is a testability check, authoring or repairing the GameFlowAgentAPI bridge, running a real browser playtest, reading the fiv
+D:Route web-game auto-playtesting with WAI Play (waiterve/wai-play): decide whether the next move is a testability check, authoring or repairing the GameFlowAgentAPI bridge, running a real browser playtest, reading the…
 G:wai-play game qa-performance web-game-testing auto-playtest game-qa playwright streamlit gameflow-agent-api evidence game-scoring html5-game
 U[5]:
   A vibe-coded web game needs an automated play-through before a demo, jam
@@ -14,4 +14,4 @@ S[5]{n,action}:
   4,Source availability — an optional ZIP matching the deployed version
   5,Key availability — DeepSeek and Kimi keys; or the honest keyless path
 R[1]:
-  Follow repository conventions and verify changes
+  Route Unity/Unreal frame-time work to game-performance-profiler, engine build failures to…

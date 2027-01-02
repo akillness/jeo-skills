@@ -1,8 +1,12 @@
 N:threejs-postprocessing
-D:Build and optimize Three.js screen-space pipelines with EffectComposer, RenderPass, bloom, anti-aliasing, SSAO, depth of field, outlines, custom ShaderPasses, render targets, resize handling, and frame budgets. Route mesh shaders to threejs-shaders and renderer foundations to threejs-fundamentals.
-G:three.js|postprocessing|effectcomposer|bloom|antialiasing|render-target|webgl
+D:Build and optimize Three.js post-processing with EffectComposer, RenderPass, bloom, anti-aliasing, SSAO, depth of field, outlines, color correction, custom ShaderPasses, render targets, resize handling, and…
+G:threejs-postprocessing web graphics three.js postprocessing effectcomposer bloom antialiasing render-target webgl
 U[4]:
-  Add or fix EffectComposer pass order, bloom, AA, SSAO, DOF, outlines, or color effects
-  Write a focused custom full-screen ShaderPass with explicit uniform ownership
-  Keep composer size, renderer size, pixel ratio, and color pipeline in sync
-  Diagnose missing effects, blur, double renders, render-target leaks, or GPU-cost regressions
+  Add bloom, anti-aliasing, ambient occlusion, depth of field, outlines, or color grading
+  Configure EffectComposer and resolve pass ordering or double-rendering bugs
+  Write a custom full-screen ShaderPass or manage offscreen render targets
+  Fix blur, incorrect resolution, missing effects, overly expensive passes, or teardown leaks
+S[3]{n,action}:
+  1,Make the unprocessed renderer.render(scene; camera) view correct before adding passes
+  2,Decide whether the effect is a material/scene concern or genuinely screen-space. Do not
+  3,Keep composer ownership with the canvas/render-loop owner; use either renderer render

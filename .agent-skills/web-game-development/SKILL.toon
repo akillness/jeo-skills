@@ -1,5 +1,5 @@
 N:web-game-development
-D:Route Three.js and browser game-development requests into the narrowest matching sub-skill of the 19-skill MengTo/Skills game-development family — level authoring, map editing, cameras, enemy systems and AI, monster rigs
+D:Route Three.js and browser game-development requests into the narrowest matching sub-skill of the 19-skill MengTo/Skills game-development family — level authoring, map editing, cameras, enemy systems and AI, monster…
 G:web-game-development game web game-development three.js webgl browser-games skill-routing skill-pack mengto-skills
 U[5]:
   The task is building, extending, or auditing a Three.js/browser action game
@@ -14,4 +14,4 @@ S[5]{n,action}:
   4,When not to use this skill
   5,Instructions
 R[1]:
-  Follow repository conventions and verify changes
+  Route Unity/C# engine work to unity-gamedev-skill-pack instead

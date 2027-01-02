@@ -1,17 +1,16 @@
 N:uzu
-D:Operate trymirai/uzu, Mirai's Rust-native local inference engine, on supported Apple Silicon or CPU-oriented source targets. Use when a user needs Uzu preflight, the mirai CLI, a pinned source checkout, local model acqui
+D:Operate trymirai/uzu, Mirai's Rust-native local inference engine, on supported Apple Silicon or CPU-oriented source targets. Use when a user needs Uzu preflight, the mirai CLI, a pinned source checkout, local model…
 G:uzu cli-tools ai-cli trymirai local-inference apple-silicon metal rust openai-compatible benchmarking model-licenses
-U[4]:
-  Run the side-effect-free helper before choosing a path
-  Prefer the published mirai path on Apple Silicon macOS when it is already available and the user has a confirm
-  Read references/upstream.md for the pinned command, benchmark, target, model/license, and resource matrices be
-  Keep source and model actions separate. cargo tools setup can install rustup, uv, pnpm, targets, and Metal too
+U[3]:
+  Use this skill for trymirai/uzu operations: host/tool availability checks, the published mirai CLI, a source…
+  It is not a generic local-LLM router
+  If the request names llama.cpp or LM Studio, route to that product's skill; if it asks for arbitrary GGUF…
 S[6]{n,action}:
   1,Run the side-effect-free helper before choosing a path
-  2,Prefer the published mirai path on Apple Silicon macOS when it is already available and the user has a confirm
-  3,Read references/upstream.md for the pinned command; benchmark; target; model/license; and resource matrices be
-  4,Keep source and model actions separate. cargo tools setup can install rustup; uv; pnpm; targets; and Metal too
-  5,Keep serving loopback-bound (127.0.0.1) by default. Check /v1/models before one chat-completions request. Expo
-  6,State platform uncertainty plainly: Apple Silicon macOS is the primary Metal path; Intel macOS; Linux; Windows
+  2,Prefer the published mirai path on Apple Silicon macOS when it is already available and the user has a…
+  3,Read references/upstream.md for the pinned command; benchmark; target; model/license; and resource matrices…
+  4,Keep source and model actions separate. cargo tools setup can install rustup; uv; pnpm; targets; and Metal…
+  5,Keep serving loopback-bound (127.0.0.1) by default. Check /v1/models before one chat-completions request.…
+  6,State platform uncertainty plainly: Apple Silicon macOS is the primary Metal path; Intel macOS; Linux…
 R[1]:
-  Follow repository conventions and verify changes
+  Pinned upstream commit d76d468a1898cacc9c4920accf8f5ff099967107

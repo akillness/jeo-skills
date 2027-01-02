@@ -1,10 +1,9 @@
 N:smartgrow-plant-monitor
-D:Operate LucasValimPereira/smartgrow-ai-plant-monitor, an AI-based desktop monitoring and computer vision system for tracking plant growth, leaf health, and environmental conditions. Use when analyzing time-lapse plant ph
+D:Operate LucasValimPereira/smartgrow-ai-plant-monitor, an AI-based desktop monitoring and computer vision system for tracking plant growth, leaf health, and environmental conditions. Use when analyzing time-lapse plant…
 G:smartgrow-plant-monitor research data-analysis smartgrow plant-monitor computer-vision agritech iot-camera
-U[3]:
-  Operate LucasValimPereira/smartgrow-ai-plant-monitor, an AI-based desktop monitoring and computer vision syste
+U[2]:
+  Operate LucasValimPereira/smartgrow-ai-plant-monitor, an AI-based desktop monitoring and computer vision…
   Triggers on: smartgrow, plant-monitor, computer-vision, agritech, iot-camera
-  Route out where appropriate to specialized ecosystem tools
 S[6]{n,action}:
   1,Run offline preflight first to confirm tool availability and pinned file integrity
   2,Verify installation channels & environment prerequisites
@@ -12,5 +11,6 @@ S[6]{n,action}:
   4,Upstream commit pin: fb917104cca24a636cddd67d105b5556a56030b8 (2026-11-28)
   5,Upstream license: MIT
   6,Execute verified workflows & operations
-R[1]:
-  Follow repository conventions and verify changes
+R[2]:
+  Pinned upstream commit fb917104cca24a636cddd67d105b5556a56030b8
+  Route out where appropriate to specialized ecosystem tools

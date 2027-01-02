@@ -1,5 +1,5 @@
 N:mi-orchestration
-D:Design, audit, and safely resume mobile-game market-intelligence pipelines across licensed collection, immutable raw snapshots, normalized core, analytical marts, health gates, candidate signals, report rendering, and hu
+D:Design, audit, and safely resume mobile-game market-intelligence pipelines across licensed collection, immutable raw snapshots, normalized core, analytical marts, health gates, candidate signals, report rendering, and…
 G:mi-orchestration research intelligence market-intelligence mobile-games sensor-tower playliner data-lineage reproducibility health-gates backfill human-decisions
 U[4]:
   주간 MI 리포트의 raw → core → mart → health → signals → render/inbox 계보를 설계·감사한다
@@ -13,4 +13,4 @@ S[5]{n,action}:
   4,1. 작업 한 묶음을 고정한다
   5,2. 수집 권한을 먼저 분리한다
 R[1]:
-  Follow repository conventions and verify changes
+  Route Agent Pulse itself to agent-pulse, general dataset interpretation to data-analysis, and generic…

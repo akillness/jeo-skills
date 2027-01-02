@@ -1,11 +1,14 @@
 N:payloadcms
-D:Operate Payload CMS in repo workflows: bootstrap a Payload app, evolve collection/global schemas, debug admin/API runtime issues, and prepare migration-safe releases with rollback notes. Use when the task mentions Payload CMS, payload config, collection models, admin panel behavior, or Next.js + headless CMS integration.
-G:payload payloadcms headless-cms nextjs cms content-model migration admin-panel
-
-S[6]{n,action,details}:
-  1,Choose one operating mode,Classify as bootstrap modeling runtime-debug or release-prep before making edits.
-  2,Run preflight checks,Confirm node/toolchain locate payload.config and model files verify env vars and inspect migration history.
-  3,Apply bounded changes,Change one schema unit at a time and record blast radius for collections API output and admin forms.
-  4,Verify runtime behavior,Confirm server start plus at least one affected API endpoint and admin page behavior.
-  5,Capture release safety,Document migration order rollback steps and risk notes for production-bound diffs.
-  6,Route out when out of scope,Use api-design authentication-setup database-schema-design or deployment-automation for non-Payload primary tasks.
+D:Operate Payload CMS (Next.js-native headless CMS) in repo workflows: bootstrap a Payload app, configure collections/globals, run local dev + migrations, and ship safe content-model changes. Use when the request…
+G:payloadcms web data payload cms headless-cms nextjs backend content-model migration
+U[5]:
+  Set up a new Payload project (or add Payload into an existing Next.js app)
+  Define or evolve collections, globals, access control, and field schemas
+  Run/dev/test Payload locally and verify admin/API behavior
+  Plan safe content-model migrations and rollback strategy
+  Prepare production-ready Payload changes with explicit validation checks
+S[4]{n,action}:
+  1,Verify runtime/toolchain in repo (node; package manager; framework layout)
+  2,Locate Payload config (payload.config.*) and model files
+  3,Confirm environment/secrets shape (DATABASE_URI; storage/auth keys)
+  4,Inspect existing migration history before schema edits

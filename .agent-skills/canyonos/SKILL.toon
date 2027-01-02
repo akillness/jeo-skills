@@ -1,10 +1,10 @@
 N:canyonos
-D:Deploy, observe, and scale multi-agent Python applications without decorators or SDK modifications using CanyonOS (v0.2.2). Use when converting plain Python, LangChain, or LangGraph projects into containerized agent repl
+D:Deploy, observe, and scale multi-agent Python applications without decorators or SDK modifications using CanyonOS (v0.2.2). Use when converting plain Python, LangChain, or LangGraph projects into containerized agent…
 G:canyonos ai-agents orchestration multi-agent agent-deployment scaling observability containerization opentelemetry python
 U[5]:
   Non-invasively converting an existing agent repository into a CanyonOS deployment using prepare.py and .canyon
   Defining agent adapter contracts, callable functions, and the primary serving endpoint in workflow_config.yaml
-  Configuring stateful versus stateless replica boundaries, autoscaling rules in scaling.yaml, and LLM cost caps
+  Configuring stateful versus stateless replica boundaries, autoscaling rules in scaling.yaml, and LLM cost…
   Extracting hardcoded LLM system instructions into managed, versioned prompts.yaml
   Inspecting runtime health, logs, OpenTelemetry traces, and GPU utilization (nvidia-smi / --gpus all)
 S[5]{n,action}:
@@ -14,7 +14,7 @@ S[5]{n,action}:
   4,1. Offline environment preflight
   5,2. Scaffold or convert an existing Python agent project
 R[4]:
-  For managing declarative Kubernetes agent CRDs, controller reconcile loops, or gRPC A2A sessions directly, use
+  Pinned upstream commit 49e9bd042735aa88e694c9e1fc5069223ba19820
+  For managing declarative Kubernetes agent CRDs, controller reconcile loops, or gRPC A2A sessions directly…
   For building, hosting, or consuming Model Context Protocol (MCP) servers and tools, use fastmcp or mcp-builder
-  For authoring in-process LangGraph state graphs or checkpoint persistence without container orchestration, use
-  For raw OpenTelemetry collector pipelines or Prometheus scrapers without CanyonOS, use agent-observability
+  For authoring in-process LangGraph state graphs or checkpoint persistence without container orchestration…

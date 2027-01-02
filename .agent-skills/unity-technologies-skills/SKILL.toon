@@ -1,5 +1,5 @@
 N:unity-technologies-skills
-D:Audit, selectively install, route, and maintain the official Unity-Technologies/skills collection for Unity Editor, CLI, UI, rendering, physics, localization, multiplayer, UGS, IAP, and LevelPlay workflows. Use when the 
+D:Audit, selectively install, route, and maintain the official Unity-Technologies/skills collection for Unity Editor, CLI, UI, rendering, physics, localization, multiplayer, UGS, IAP, and LevelPlay workflows. Use when…
 G:unity-technologies-skills game client unity official-unity agent-skills skill-pack unity-cli unity-editor upm ugs iap
 U[5]:
   Inspect, pin, install, refresh, remove, or troubleshoot the official Unity
@@ -13,4 +13,4 @@ S[4]{n,action}:
   3,Verify LICENSE.md contains the Unity Companion License and keep use scoped
   4,Run the bundled read-only audit without executing upstream code
 R[1]:
-  Follow repository conventions and verify changes
+  Route generic third-party Unity pack curation to unity-gamedev-skill-pack, CLI-only work to unity-cli, build…

@@ -1,5 +1,5 @@
 N:deep-research
-D:Routing front door for a structured, human-in-the-loop deep-research workflow (Weizhena/Deep-Research-skills) — turn a topic into an extensible outline, fan out parallel web-search agents to investigate each item into va
+D:Routing front door for a structured, human-in-the-loop deep-research workflow (Weizhena/Deep-Research-skills) — turn a topic into an extensible outline, fan out parallel web-search agents to investigate each item into…
 G:deep-research research web-research structured-research research-outline web-search literature-review benchmark competitor-analysis due-diligence parallel-agents report-generation
 U[3]:
   The user wants to research a set of comparable things (models, papers
@@ -10,5 +10,3 @@ S[4]{n,action}:
   2,Human-in-the-loop: confirm with the user at each AskUserQuestion gate
   3,Evidence-first: every supplemented item/field and every per-item JSON must
   4,Validate before done: a deep-phase item is complete only after
-R[1]:
-  Follow repository conventions and verify changes

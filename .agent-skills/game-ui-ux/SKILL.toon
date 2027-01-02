@@ -1,5 +1,5 @@
 N:game-ui-ux
-D:Design and review an engine-neutral game UI/UX contract for HUDs, menus, inventories, shops, maps, settings, overlays, tutorials, notifications, and controller flows. Use when a game interface must define player decision
+D:Design and review an engine-neutral game UI/UX contract for HUDs, menus, inventories, shops, maps, settings, overlays, tutorials, notifications, and controller flows. Use when a game interface must define player…
 G:game-ui-ux game design-ui game-ui game-ux hud menu controller-navigation focus-management safe-area responsive-layout localization
 U[5]:
   design or review a HUD, menu, inventory, shop, map, settings screen, or overlay
@@ -13,5 +13,3 @@ S[5]{n,action}:
   3,Instructions
   4,1. Inventory real screens and states
   5,2. Define information hierarchy
-R[1]:
-  Follow repository conventions and verify changes

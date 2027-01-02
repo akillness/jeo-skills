@@ -1,12 +1,12 @@
 N:devup-ui
-D:[devup-ui] Routing-first front door for Devup UI — a zero-runtime CSS-in-JS library whose Rust + WebAssembly preprocessor extracts every style at build time, so no styling JavaScript ships at runtime. Use to adopt/integr
+D:[devup-ui] Routing-first front door for Devup UI — a zero-runtime CSS-in-JS library whose Rust + WebAssembly preprocessor extracts every style at build time, so no styling JavaScript ships at runtime. Use to…
 G:devup-ui web design css-in-js zero-runtime build-time-extraction styled theming react nextjs vite rust
 U[5]:
   The user wants to add Devup UI to a project and needs the right bundler plugin wired in
   The user is choosing between Next.js / Vite / Rsbuild / Webpack / Bun integration
-  The user wants to write styles with Box/css props or the styled() API and isn't sure how the shorthand props (
-  The user wants type-safe theming with devup.json (colors, typography, dynamic theme switching via CSS variable
-  The user wants to migrate from styled-components / Emotion / Tailwind / Panda / vanilla-extract to a zero-runt
+  The user wants to write styles with Box/css props or the styled() API and isn't sure how the shorthand props…
+  The user wants type-safe theming with devup.json (colors, typography, dynamic theme switching via CSS…
+  The user wants to migrate from styled-components / Emotion / Tailwind / Panda / vanilla-extract to a…
 S[5]{n,action}:
   1,Bundler — Next.js; Vite; Rsbuild; Webpack; or Bun (this decides the plugin package)
   2,React mode — App Router / RSC vs. client-only (RSC needs no Provider; do not add one)

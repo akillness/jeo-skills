@@ -1,5 +1,5 @@
 N:fineenvs
-D:Inspect and run the source-verified adithya-s-k/FineEnvs environment and dataset projects, including OpenEnv, ORS, NeMo Gym, Verifiers, SkyRL Gym, and GEM dialects. Use when the user names FineEnvs, supplies a checkout, 
+D:Inspect and run the source-verified adithya-s-k/FineEnvs environment and dataset projects, including OpenEnv, ORS, NeMo Gym, Verifiers, SkyRL Gym, and GEM dialects. Use when the user names FineEnvs, supplies a…
 G:fineenvs research experimentation reinforcement-learning rl-environments openenv openreward nemo-gym verifiers smoldataenvs grpo hugging-face
 U[4]:
   Inspect or pin a FineEnvs checkout and select one environment/project path
@@ -13,5 +13,6 @@ S[6]{n,action}:
   4,Choose the smallest path. Wordle Verifiers is the low-cost local route
   5,Preserve evidence. Report the pinned commit; project path; resolved versions or commits
   6,Author safely. Keep one framework-independent domain module; gather goal/action/state/
-R[1]:
-  Follow repository conventions and verify changes
+R[2]:
+  Pinned upstream commit 5e0b46e96bfd20105976e50a06a3b79c9c62f076
+  Route generic training, RL algorithms, serving, and provider operations to their owning skills

@@ -80,6 +80,26 @@ def parse_sections(body: str) -> list[tuple[str, list[str]]]:
     return sections
 
 
+NEGATIVE_BULLET_RE = re.compile(
+    r"^(?:not\s+for|do\s+not\s+use|don['’]t\s+use|never\s+use|avoid\s+using|skip\s+when|"
+    r"outside\s+scope|route\s+.+\s+to\s+|for\s+.+,\s*use\s+[a-z0-9-]+)\b",
+    re.I,
+)
+
+
+def truncate_words(text: str, limit: int) -> str:
+    s = normalize_ws(text)
+    if len(s) <= limit:
+        return s
+    cut = s[: max(1, limit - 1)]
+    # Prefer cutting cleanly at a sentence or word boundary.
+    sp = cut.rfind(" ")
+    if sp >= int(limit * 0.55):
+        cut = cut[:sp]
+    cut = cut.rstrip(" ,;:-—–/")
+    return f"{cut}…" if cut else s[:limit]
+
+
 def extract_bullets(lines: list[str], limit: int = 6) -> list[str]:
     items: list[str] = []
     for line in lines:
@@ -88,10 +108,24 @@ def extract_bullets(lines: list[str], limit: int = 6) -> list[str]:
         if m:
             cleaned = strip_md(m.group(1)).rstrip(".,;:")
             if cleaned and len(cleaned) >= 3:
-                items.append(cleaned[:110])
+                items.append(truncate_words(cleaned, 110))
         if len(items) >= limit:
             break
     return items
+
+
+def extract_prose_sentences(lines: list[str], limit: int = 4) -> list[str]:
+    joined = strip_md(" ".join(ln.strip() for ln in lines if ln.strip() and not ln.strip().startswith(("|", ">"))))
+    if not joined:
+        return []
+    out: list[str] = []
+    for part in re.split(r"(?<=[.!?])\s+", joined):
+        p = part.strip().rstrip(".,;:")
+        if len(p) >= 12:
+            out.append(truncate_words(p, 110))
+        if len(out) >= limit:
+            break
+    return out
 
 
 def load_catalog_meta() -> dict[str, dict]:
@@ -113,7 +147,7 @@ def build_toon(skill_dir: Path, catalog_meta: dict[str, dict]) -> str:
     raw = skill_md.read_text(encoding="utf-8", errors="replace")
     fm, body = parse_frontmatter(raw)
     name = fm.get("name") or skill_dir.name
-    desc = strip_md(fm.get("description") or f"Skill {name}")[:220]
+    desc = truncate_words(strip_md(fm.get("description") or f"Skill {name}"), 220)
 
     meta = catalog_meta.get(name, {})
     kw_tokens: list[str] = []
@@ -140,7 +174,13 @@ def build_toon(skill_dir: Path, catalog_meta: dict[str, dict]) -> str:
     for heading, lines in sections:
         hl = heading.lower()
         if not u_items and re.search(r"\b(when to use|triggers?|use when|capabilit|overview)\b", hl):
-            u_items.extend(extract_bullets(lines, 5))
+            raw_u = extract_bullets(lines, 6) or extract_prose_sentences(lines, 4)
+            for item in raw_u:
+                if NEGATIVE_BULLET_RE.search(item):
+                    if item not in r_items and len(r_items) < 4:
+                        r_items.append(item)
+                elif len(u_items) < 5:
+                    u_items.append(item)
         elif not s_items and re.search(r"\b(workflow|steps?|process|how to|procedure|instructions?)\b", hl):
             s_items.extend(extract_bullets(lines, 6))
         elif not r_items and re.search(r"\b(rules?|constraints?|boundar|route-?outs?|non-?goals?|do not|anti-?patterns?)\b", hl):
@@ -148,15 +188,30 @@ def build_toon(skill_dir: Path, catalog_meta: dict[str, dict]) -> str:
 
     if not u_items:
         for _, lines in sections:
-            u_items = extract_bullets(lines, 4)
+            for item in extract_bullets(lines, 6):
+                if NEGATIVE_BULLET_RE.search(item):
+                    if item not in r_items and len(r_items) < 4:
+                        r_items.append(item)
+                elif len(u_items) < 4:
+                    u_items.append(item)
             if u_items:
                 break
     if not u_items:
-        u_items = [desc[:100]]
+        u_items = [truncate_words(desc, 100)]
 
     if not s_items:
         headings = [h for h, _ in sections if h and h.lower() != name.lower()]
-        s_items = [h[:90] for h in headings[:5]] or ["Analyze task and apply skill"]
+        s_items = [truncate_words(h, 90) for h in headings[:5]] or ["Analyze task and apply skill"]
+
+    # Also harvest explicit negative/route-out sentences from frontmatter description if R[] is empty.
+    if not r_items:
+        full_desc = strip_md(fm.get("description") or "")
+        for part in re.split(r"(?<=[.!?;])\s+", full_desc):
+            p = part.strip().rstrip(".,;:")
+            if p and NEGATIVE_BULLET_RE.search(p):
+                r_items.append(truncate_words(p, 110))
+                if len(r_items) >= 3:
+                    break
 
     upstream_commit = fm.get("upstream_commit", "").strip()
     if upstream_commit:
@@ -164,7 +219,7 @@ def build_toon(skill_dir: Path, catalog_meta: dict[str, dict]) -> str:
         if pin_line not in r_items:
             r_items = [pin_line] + r_items
     elif not r_items:
-        r_items = ["Follow repository conventions and verify changes"]
+        r_items = []
 
     def render(u_list: list[str], s_list: list[str], r_list: list[str], d_str: str, g_str: str) -> str:
         out = [f"N:{name}", f"D:{d_str}", f"G:{g_str}"]
@@ -172,8 +227,9 @@ def build_toon(skill_dir: Path, catalog_meta: dict[str, dict]) -> str:
         out.extend(f"  {item}" for item in u_list)
         out.append(f"S[{len(s_list)}]{{n,action}}:")
         out.extend(f"  {idx},{item.replace(',', ';')}" for idx, item in enumerate(s_list, 1))
-        out.append(f"R[{len(r_list)}]:")
-        out.extend(f"  {item}" for item in r_list)
+        if r_list:
+            out.append(f"R[{len(r_list)}]:")
+            out.extend(f"  {item}" for item in r_list)
         return "\n".join(out) + "\n"
 
     text = render(u_items, s_items, r_items, desc, g_line)
@@ -185,18 +241,18 @@ def build_toon(skill_dir: Path, catalog_meta: dict[str, dict]) -> str:
         elif len(u_items) > 1:
             u_items.pop()
         elif len(desc) > 80:
-            desc = desc[: len(desc) - 20].rstrip()
+            desc = truncate_words(desc.rstrip("…"), max(80, len(desc) - 20))
         elif any(len(x) > 48 and not x.startswith("Pinned upstream commit ") for x in u_items + s_items + r_items):
-            u_items = [x[:48].rstrip() for x in u_items]
-            s_items = [x[:48].rstrip() for x in s_items]
-            r_items = [x if x.startswith("Pinned upstream commit ") else x[:48].rstrip() for x in r_items]
+            u_items = [truncate_words(x, 48) for x in u_items]
+            s_items = [truncate_words(x, 48) for x in s_items]
+            r_items = [x if x.startswith("Pinned upstream commit ") else truncate_words(x, 48) for x in r_items]
         else:
             if "|" in g_line:
                 g_line = "|".join(g_line.split("|")[:4])
             elif len(g_line) > 32:
-                g_line = g_line[:32].rstrip()
+                g_line = truncate_words(g_line, 32).rstrip("…")
             if len(desc) > 24:
-                desc = desc[: max(24, len(desc) - 20)].rstrip()
+                desc = truncate_words(desc.rstrip("…"), max(24, len(desc) - 20))
             text = render(u_items, s_items, r_items, desc, g_line)
             while len(text.encode("utf-8")) > MAX_BYTES:
                 if r_items:

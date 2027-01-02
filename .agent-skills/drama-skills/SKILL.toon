@@ -1,5 +1,5 @@
 N:drama-skills
-D:Install, route, and operate zenstory-ai/drama-skills, the MIT-licensed 10-skill creator-first suite for Chinese short dramas and motion comics. Use when the user wants to import or troubleshoot the suite; initialize or r
+D:Install, route, and operate zenstory-ai/drama-skills, the MIT-licensed 10-skill creator-first suite for Chinese short dramas and motion comics. Use when the user wants to import or troubleshoot the suite; initialize or…
 G:drama-skills creative-media storytelling short-drama motion-comic screenwriting storyboard image-prompts video-prompts novel-adaptation creator-first agent-skills
 U[5]:
   Install, pin, update, inspect, or troubleshoot zenstory-ai/drama-skills
@@ -13,5 +13,6 @@ S[5]{n,action}:
   3,If using main; record the current commit before work and review changes
   4,Read only the selected upstream SKILL.md and the references needed for the
   5,Use the bundled read-only helper before installing or diagnosing
-R[1]:
-  Follow repository conventions and verify changes
+R[2]:
+  Route each request to the correct short-drama-* owner while preserving the five-document episode contract
+  Route generic programmable-video work to video-production, webtoon panel production to webtoon-harness, and…

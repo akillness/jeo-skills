@@ -3,7 +3,7 @@ D:Generate a Business Model Canvas with all 9 building blocks. Use when creating
 G:business-model business pm-strategy pm-skills product-management model
 U[3]:
   Name: business-model
-  Description: Generate a Business Model Canvas with all 9 building blocks. Use when creating a business model, 
+  Description: Generate a Business Model Canvas with all 9 building blocks. Use when creating a business…
   Triggers: business model canvas, BMC, business model, how we make money
 S[6]{n,action}:
   1,Identify and profile customer segments
@@ -12,5 +12,3 @@ S[6]{n,action}:
   4,List key activities and resources
   5,Identify key partners
   6,Outline cost structure
-R[1]:
-  Follow repository conventions and verify changes

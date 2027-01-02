@@ -1,19 +1,18 @@
 N:minimind
-D:Use when training, fine-tuning, evaluating, or exporting small language models from scratch with MiniMind. Covers compact PyTorch Transformer and MoE model architectures (26M to 104M parameters), causal pretraining, full
+D:Use when training, fine-tuning, evaluating, or exporting small language models from scratch with MiniMind. Covers compact PyTorch Transformer and MoE model architectures (26M to 104M parameters), causal pretraining…
 G:minimind research experimentation llm-from-scratch pytorch pretraining sft lora dpo moe small-language-models model-training
-U[4]:
-  For validating Agent Skills specification format, frontmatter, or directory structure, use skill-standardizati
-  For RAG Triad evaluation, feedback function tracking, and LLM benchmarking dashboards, use trulens
-  For serving models via cloud inference endpoints or Kubernetes clusters, use deployment-automation or kagent
-  For agent workflow planning or high-level reasoning task design, use planning-with-reasoning
+U[2]:
+  Use when designing, training, fine-tuning, evaluating, or deploying lightweight language models from scratch…
+  MiniMind provides a minimalistic, transparent, and modular codebase for training 26M–104M parameter dense…
 S[5]{n,action}:
   1,When to use this skill
   2,Route-outs
   3,Instructions
   4,1. Offline environment and configuration preflight
   5,2. Configure model architecture (LMConfig)
-R[4]:
-  For validating Agent Skills specification format, frontmatter, or directory structure, use skill-standardizati
+R[5]:
+  Pinned upstream commit 233d00fa068ec2b8c0d4f07b703934d6391a5a73
+  For validating Agent Skills specification format, frontmatter, or directory structure, use…
   For RAG Triad evaluation, feedback function tracking, and LLM benchmarking dashboards, use trulens
   For serving models via cloud inference endpoints or Kubernetes clusters, use deployment-automation or kagent
   For agent workflow planning or high-level reasoning task design, use planning-with-reasoning

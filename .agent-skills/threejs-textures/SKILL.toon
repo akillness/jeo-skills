@@ -1,8 +1,12 @@
 N:threejs-textures
-D:Load, configure, and optimize Three.js textures: color space, wrapping, filtering, mipmaps, UV transforms, PBR maps, cube/HDR environments, dynamic textures, render targets, memory, and disposal. Route transport/decoder setup to threejs-loaders and material semantics to threejs-materials.
-G:three.js|textures|uv|color-space|hdr|environment-map|render-target|webgl
+D:Load, configure, and optimize Three.js textures: color space, wrapping, filtering, mipmaps, UV transforms, normal/AO/PBR maps, cube and HDR environments, data/canvas/video textures, render targets, texture memory, and…
+G:threejs-textures web graphics three.js textures uv color-space hdr environment-map render-target webgl
 U[4]:
-  Configure base-color, normal, roughness, metalness, AO, emissive, alpha, or video textures
-  Fix color-space, UV seam/repeat, blur/filtering, cubemap/HDR, or render-target behavior
-  Set memory, mipmap, anisotropy, compression, and sharing policies from target-device evidence
-  Dispose feature-owned textures, dynamic media, and render targets without breaking shared assets
+  Load and configure base-color, normal, roughness, metalness, AO, emissive, or alpha maps
+  Fix color mismatch, blurry/distant images, seams, bad repeats, incorrect UVs, or missing AO
+  Use HDR/cubemap environments, canvas/video/data textures, or render targets
+  Reduce texture memory, resolution, sampling, or duplicated GPU allocations
+S[3]{n,action}:
+  1,Identify whether the texture stores visible color or non-color data
+  2,Use the renderer/version's documented color-space settings for visible color textures
+  3,Confirm the mesh has the UV channel the material map expects. Ambient occlusion often

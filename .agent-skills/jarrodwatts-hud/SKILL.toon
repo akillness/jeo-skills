@@ -1,6 +1,19 @@
 N:jarrodwatts-hud
-D:Configure jarrodwatts/claude-hud live Claude Code statusline plugin (context %, git status, tools, subagents, hud.mjs doctor/schema/preview/set).
-G:cli-tools ai-cli cli claude-hud statusline
-U[5]:install-plugin,configure-preset,diagnose-doctor,custom-layout,failure-triage
-S[4]:scripts/preflight.py,references/source.json,references/upstream.md,evals/evals.json
-R[3]:ccusage,codeburn,cc-switch
+D:Configure jarrodwatts/claude-hud, a live statusline HUD plugin for Claude Code displaying context window %, active model/usage limits, git dirty/ahead/behind status, running tools, subagents, todos, and session speed…
+G:jarrodwatts-hud cli-tools ai-cli claude-hud statusline hud context-monitor git-status
+U[5]:
+  Installing claude-hud in Claude Code (/plugin marketplace add jarrodwatts/claude-hud, /plugin install…
+  Configuring HUD presets (minimal, essential, full), layout options (compact, expanded), git status…
+  Running hud.mjs maintenance commands (doctor, schema, preview, set, install, report) documented in upstream…
+  Troubleshooting why the HUD fails to render when node is missing or only bun is installed
+  Routing out: use ccusage for daily/weekly/monthly token & cost JSONL reports, codeburn for interactive cost…
+S[6]{n,action}:
+  1,Run offline preflight first to confirm node; git; and claude are available on PATH
+  2,Install and initialize the plugin in Claude Code
+  3,/plugin marketplace add jarrodwatts/claude-hud
+  4,/plugin install claude-hud
+  5,/claude-hud:setup
+  6,Inspect; preview; and update HUD settings safely via hud.mjs
+R[2]:
+  Pinned upstream commit 5fc08cbb610a7439993e40124637cbe193d60ea3
+  Do not use for historical cost reports (route to ccusage or codeburn)

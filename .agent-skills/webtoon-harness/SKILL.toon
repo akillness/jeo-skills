@@ -1,9 +1,9 @@
 N:webtoon-harness
-D:Run an end-to-end webtoon production harness — a 27-agent / 4-phase Claude Code agent team that takes a single episode from trend research to a finished vertical-scroll viewer. Use when the user wants to produce a webtoo
+D:Run an end-to-end webtoon production harness — a 27-agent / 4-phase Claude Code agent team that takes a single episode from trend research to a finished vertical-scroll viewer. Use when the user wants to produce a…
 G:webtoon-harness creative-media storytelling webtoon agent-team multi-agent content-production codex-image panel-render trend-research scrapling vertical-scroll
 U[5]:
   Produce a full webtoon episode from trend research to a finished vertical-scroll viewer
-  Research webtoon trends: genre/trope momentum, platform rankings, reader reactions, hook/twist reverse-enginee
+  Research webtoon trends: genre/trope momentum, platform rankings, reader reactions, hook/twist…
   Write a dialogue-heavy, high-tension scenario with a twist every episode and a 50+ panel beat sheet
   Render character reference sheets first (the single source of truth for cross-episode consistency)
   Batch-render 50+ panels with in-image Korean speech bubbles baked in, then validate and regenerate
@@ -13,5 +13,3 @@ S[5]{n,action}:
   3,Install (plugin)
   4,Execution mode: phase-rebuilt agent teams
   5,The 27 agents (4 teams)
-R[1]:
-  Follow repository conventions and verify changes

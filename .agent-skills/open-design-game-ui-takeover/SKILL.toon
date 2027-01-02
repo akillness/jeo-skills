@@ -1,5 +1,5 @@
 N:open-design-game-ui-takeover
-D:Take over an approved Open Design artifact (game UI, VFX, skill, RIG, enemy/boss) into Darkbone Archer without degrading the runtime. Use whenever Codex must analyze, port, integrate, or review an Open Design standalone;
+D:Take over an approved Open Design artifact (game UI, VFX, skill, RIG, enemy/boss) into Darkbone Archer without degrading the runtime. Use whenever Codex must analyze, port, integrate, or review an Open Design…
 G:open-design-game-ui-takeover game design-ui open-design game-development integration fidelity-gate phaser
 U[4]:
   Artifact intake: instead of a returned zip, bind the OD project's immutable revision — record
@@ -13,5 +13,3 @@ S[6]{n,action}:
   4,Classify every standalone omission as unspecified-preserve-runtime. Never infer deletion
   5,Build the runtime diff one component at a time
   6,port Open Design-owned layout or visual axes
-R[1]:
-  Follow repository conventions and verify changes

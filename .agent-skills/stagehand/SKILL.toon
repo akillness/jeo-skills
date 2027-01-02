@@ -1,5 +1,5 @@
 N:stagehand
-D:Operate Browserbase Stagehand, the MIT-licensed browser-agent SDK and browse CLI for local or Browserbase Chromium automation, natural-language act, observe, and extract, typed WebMCP calls, cloud Search/Fetch, Playwrigh
+D:Operate Browserbase Stagehand, the MIT-licensed browser-agent SDK and browse CLI for local or Browserbase Chromium automation, natural-language act, observe, and extract, typed WebMCP calls, cloud Search/Fetch…
 G:stagehand web testing browserbase browser-agents browser-automation act observe extract webmcp mcp typescript
 U[5]:
   Build or maintain a Stagehand v4 SDK flow in TypeScript, Python, or Go

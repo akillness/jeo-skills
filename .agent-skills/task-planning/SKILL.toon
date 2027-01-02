@@ -1,15 +1,19 @@
 N:task-planning
-D:Turn vague features, bug clusters, roadmap items, launch work, or playtest findings into one execution-ready planning packet by choosing the right packet type, separating discovery from delivery, and making blockers, dependencies, and the next move explicit. Use when the user needs backlog cleanup, feature slicing, sprint or milestone prep, release planning, or roadmap-to-delivery translation across developer workflow, web/fullstack, product/ops, marketing/GTM, or game work. Route sizing to `task-estimation`, issue-state governance to `triage`, plan review to `plannotator`, daily syncs to `standup-meeting`, retros to `sprint-retrospective`, and pre-planning concept framing to `bmad`, `bmad-idea`, or `bmad-gds`.
-G:task-planning backlog-grooming sprint-planning milestone-planning roadmap-slicing feature-breakdown launch-planning game-development
-U[6]:
-  Backlog cleanup and ready-vs-not-ready triage
-  Feature and bug-cluster decomposition
-  Sprint-candidate preparation
-  Release and launch packet shaping
-  Cross-discipline milestone planning
-  Boundary routing across planning, boards, review, and ceremonies
-S[4]{n,action}:
-  1,Choose one intake packet
-  2,Gather the minimum credible evidence
-  3,Split discovery from delivery and choose the smallest packet shape
-  4,Run the route-out check and end with one next move
+D:Turn vague features, bug clusters, roadmap items, launch work, or playtest findings into one execution-ready planning packet by choosing the right packet type, separating discovery from delivery, and making blockers…
+G:task-planning utilities project-management backlog-grooming sprint-planning milestone-planning roadmap-slicing feature-breakdown launch-planning game-development
+U[5]:
+  The request is too vague, too large, or too mixed to hand straight to implementation
+  A backlog needs to be cleaned into ready vs not-ready work
+  A roadmap item, feature, bug cluster, launch beat, or playtest finding needs execution slices
+  A team needs one compact packet that names dependencies, blockers, and acceptance criteria
+  The packet spans multiple disciplines: frontend/backend, PM/ops, GTM/content, or code/content/build/playtest…
+S[6]{n,action}:
+  1,backlog-cleanup — clarify; dedupe; and separate ready from not-ready work
+  2,feature-slice — turn one feature or bug cluster into assignable slices
+  3,sprint-candidate — prepare the next iteration's ready work
+  4,release-packet — shape launch; rollout; campaign; or go-live work
+  5,milestone-packet — coordinate cross-discipline milestone or demo work; especially for games
+  6,discovery-first — expose unknowns before pretending implementation is ready
+R[2]:
+  The chosen packet matches the real planning job
+  Discovery is separated from implementation when confidence is low

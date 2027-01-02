@@ -1,5 +1,5 @@
 N:web-design
-D:Route web design, motion, WebGL, and visual-styling requests into the narrowest matching sub-skill of the 79-skill MengTo/Skills web-design family — Style/Design-System Packs, Full-Site Quality & Direction, Motion & Scro
+D:Route web design, motion, WebGL, and visual-styling requests into the narrowest matching sub-skill of the 79-skill MengTo/Skills web-design family — Style/Design-System Packs, Full-Site Quality & Direction, Motion &…
 G:web-design web design motion webgl gsap threejs css landing-page skill-routing skill-pack mengto-skills
 U[5]:
   Build or refactor web UIs using HIG, M3, Fluent 2, or Carbon
@@ -16,5 +16,5 @@ S[6]{n,action}:
   6,Audit (scrollWidth <= clientWidth); auto-fix; re-verify to 0 defects
 R[3]:
   Multi-product token governance, shared primitive APIs, and cross-app consistency → route to design-system
-  Stitch MCP .stitch/DESIGN.md workflows or Impeccable CLI / 62-rule detector → route to stitch-skills (design-m
-  Bespoke anti-template art direction or local BM25 MASTER.md database lookup → route to frontend-design or ui-u
+  Stitch MCP .stitch/DESIGN.md workflows or Impeccable CLI / 62-rule detector → route to stitch-skills…
+  Bespoke anti-template art direction or local BM25 MASTER.md database lookup → route to frontend-design or…

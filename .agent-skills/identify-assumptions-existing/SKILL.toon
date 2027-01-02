@@ -1,5 +1,5 @@
 N:identify-assumptions-existing
-D:Identify risky assumptions for a feature idea in an existing product across Value, Usability, Viability, and Feasibility. Uses multi-perspective devil's advocate thinking. Use when stress-testing a feature idea, doing ri
+D:Identify risky assumptions for a feature idea in an existing product across Value, Usability, Viability, and Feasibility. Uses multi-perspective devil's advocate thinking. Use when stress-testing a feature idea, doing…
 G:identify-assumptions-existing business pm-discovery pm-skills product-management identify assumptions
 U[4]:
   Think from three perspectives about why this feature might fail
@@ -13,5 +13,3 @@ S[6]{n,action}:
   4,Engineer perspective: Technical feasibility; performance; integration challenges
   5,Identify assumptions across four risk areas
   6,Value: Will it create value for customers? Does it solve a real problem?
-R[1]:
-  Follow repository conventions and verify changes

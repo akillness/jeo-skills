@@ -1,5 +1,5 @@
 N:goalflow
-D:Route goalflow (wanmol/goal-flow) work — a LangGraph framework that combines workflow graphs with agent loops — into exactly one mode: fit check, transpiling a Dify DSL export into runnable LangGraph Python, authoring wo
+D:Route goalflow (wanmol/goal-flow) work — a LangGraph framework that combines workflow graphs with agent loops — into exactly one mode: fit check, transpiling a Dify DSL export into runnable LangGraph Python, authoring…
 G:goalflow ai-agents agent-frameworks goal-flow langgraph dify dify2langgraph transpiler agent-loop agent-kit middleware hitl
 U[5]:
   Converting a Dify flow into version-controlled LangGraph code without
@@ -13,4 +13,4 @@ S[4]{n,action}:
   3,Client protocol — Dify-native (default); OpenAI-compatible; or custom
   4,Environment reality — is Redis and MySQL actually available? MySQL
 R[1]:
-  Follow repository conventions and verify changes
+  Route plain graph-API questions to langgraph-fundamentals

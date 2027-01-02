@@ -1,8 +1,12 @@
 N:threejs-lighting
-D:Design and debug Three.js direct lights, shadows, image-based lighting, HDR environments, helpers, and performance budgets. Route PBR surface settings to threejs-materials and HDR/environment assets to threejs-textures.
-G:three.js|lighting|shadows|environment-map|ibl|hdr|pbr|webgl
+D:Design and debug Three.js lighting with directional, point, spot, hemisphere, and area lights, shadow maps, image-based lighting, environment maps, light helpers, and performance budgets. Use when lighting a 3D scene…
+G:threejs-lighting web graphics three.js lighting shadows environment-map ibl hdr pbr webgl
 U[4]:
-  Choose directional, point, spot, hemisphere, area, or environment lighting for a visual goal
-  Configure shadow maps, caster/receiver flags, bias, frustum bounds, and quality budgets
-  Set up HDR image-based illumination for PBR reflections and diffuse response
-  Diagnose dark, flat, overexposed, artifact-prone, or expensive Three.js lighting
+  Light a scene with physically meaningful direct and ambient/environment contribution
+  Configure directional, point, or spot shadows without uncontrolled quality cost
+  Set up an HDR environment for PBR reflections and diffuse illumination
+  Diagnose black, flat, overexposed, acne-prone, or performance-heavy lighting
+S[3]{n,action}:
+  1,Confirm the mesh uses a light-reactive material such as MeshStandardMaterial; an
+  2,Establish renderer color/tone settings before compensating with arbitrary light values
+  3,Decide whether the scene needs direct lights; image-based lighting; or both. A single

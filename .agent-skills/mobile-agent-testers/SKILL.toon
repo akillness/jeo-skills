@@ -1,5 +1,5 @@
 N:mobile-agent-testers
-D:Set up and run parallel AI testers for an iOS/Android app (Flutter, React Native, Expo, native, KMP, Capacitor, MAUI) - one headless Claude Code agent per iOS Simulator or Android emulator, each with a persona and a diff
+D:Set up and run parallel AI testers for an iOS/Android app (Flutter, React Native, Expo, native, KMP, Capacitor, MAUI) - one headless Claude Code agent per iOS Simulator or Android emulator, each with a persona and a…
 G:mobile-agent-testers engineering testing mobile-qa ios-simulator android-emulator claude-code parallel-testing github-actions react-native flutter expo
 U[4]:
   Runners are free only for public repos (about 20 jobs at once, 5 on

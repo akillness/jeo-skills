@@ -1,5 +1,5 @@
 N:solo-skills
-D:Audit, selectively adapt, install, route, and maintain the Korean solopreneur skill pack from bam-bam-2/solo-skills. Use when the user names solo-skills, bam-bam-2/solo-skills, its 26-skill collection, or fleet.md; wants
+D:Audit, selectively adapt, install, route, and maintain the Korean solopreneur skill pack from bam-bam-2/solo-skills. Use when the user names solo-skills, bam-bam-2/solo-skills, its 26-skill collection, or fleet.md…
 G:solo-skills utilities productivity bam-bam-2 korean solopreneur agent-skills skill-pack discord notion naver threads
 U[5]:
   Inspect, pin, selectively install, refresh, remove, or troubleshoot
@@ -13,4 +13,4 @@ S[4]{n,action}:
   3,Do not treat main; the README's "latest"; or a commit count as a release
   4,Run the standard-library-only helper
 R[1]:
-  Follow repository conventions and verify changes
+  Route generic agent-team design to the catalog's harness2 and reusable skill authoring to…

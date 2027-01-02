@@ -1,5 +1,5 @@
 N:eli5
-D:Explain a topic, codebase, document, concept, or error at a specific audience's knowledge level and decision context. Use for ELI5, explain like I'm five, explain this to my manager, parent, child, partner, or team, brea
+D:Explain a topic, codebase, document, concept, or error at a specific audience's knowledge level and decision context. Use for ELI5, explain like I'm five, explain this to my manager, parent, child, partner, or team…
 G:eli5 utilities general explain plain-language audience teaching communication analogy simplify
 U[5]:
   The user says ELI5, "explain like I'm five," "break this down," "dumb it
@@ -12,5 +12,6 @@ S[4]{n,action}:
   2,Goal: understand; decide; teach; debug; collaborate; or summarize
   3,Prior knowledge: terms and mental models the audience already has
   4,Depth: quick intuition; practical working model; or nuanced explanation
-R[1]:
-  Follow repository conventions and verify changes
+R[2]:
+  Route requests that first require auditing or verifying a claim, change, fix, or test result to…
+  route tutorials, runbooks, and help-center content to technical-writing

@@ -1,18 +1,17 @@
 N:paperbanana
-D:Route academic-figure work into the lightest workable PaperBanana mode instead of jumping straight to a full multi-agent generation run. Use when the user needs publication-quality methodology diagrams, statistical plots
+D:Route academic-figure work into the lightest workable PaperBanana mode instead of jumping straight to a full multi-agent generation run. Use when the user needs publication-quality methodology diagrams, statistical…
 G:paperbanana creative-media image academic-figures diagram-generation statistical-plots multi-agent vlm-as-judge mcp cli publication python
 U[5]:
-  The user wants a methodology/architecture diagram from a .txt, .md, or .pdf and you must pick the lightest gen
-  The user has tabular results (CSV/JSON) and wants a chart — cheaper than a diagram because no image-gen provid
+  The user wants a methodology/architecture diagram from a .txt, .md, or .pdf and you must pick the lightest…
+  The user has tabular results (CSV/JSON) and wants a chart — cheaper than a diagram because no image-gen…
   The user already has a figure and wants it judged (evaluate) or improved (polish) rather than re-created
   The user needs many figures (a manifest batch, a parameter sweep, or a whole-paper figure package)
   The user wants PaperBanana exposed to an agent/IDE via the MCP server or Claude Code skills
-S[6]{n,action}:
-  1,Artifact class: a methodology diagram; a statistical plot; an existing figure to fix/judge; many figures; or a
+S[5]{n,action}:
+  1,Artifact class: a methodology diagram; a statistical plot; an existing figure to fix/judge; many figures; or…
   2,Source: raw method text; a paper (.pdf/.md); a data file (CSV/JSON); or an existing image
   3,Budget/keys: which provider key is available (VLM-only vs image-gen); and any USD cap
   4,Quality need: quick draft vs auto-refine to critic satisfaction vs multi-candidate fan-out
   5,Data → chart? Use plot / plot-batch (VLM-generated matplotlib; no image-gen key)
-  6,One diagram from text/PDF? Use generate
 R[1]:
-  Follow repository conventions and verify changes
+  Route academic-figure work into the lightest workable PaperBanana mode instead of jumping straight to a full…

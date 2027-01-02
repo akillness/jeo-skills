@@ -1,19 +1,18 @@
 N:rust-anything
-D:Use when incrementally rewriting, porting, or migrating applications and libraries from TypeScript, Python, C, Go, Ruby, or Java into memory-safe, idiomatic Rust with rust-anything. Covers dependency graph decomposition,
+D:Use when incrementally rewriting, porting, or migrating applications and libraries from TypeScript, Python, C, Go, Ruby, or Java into memory-safe, idiomatic Rust with rust-anything. Covers dependency graph…
 G:rust-anything engineering code-quality rust rewrite code-migration differential-testing ffi refactoring transpilation pyo3 napi-rs
-U[4]:
-  For validating Agent Skills specification format, frontmatter, or directory structure, use skill-standardizati
-  For general refactoring, clean code patterns, or code deduplication within the existing language, use code-ref
-  For high-level system architecture and domain boundary redesign, use improve-codebase-architecture
-  For performance profiling and bottleneck localization prior to rewriting, use performance-profiling
+U[2]:
+  Use when modernizing, accelerating, or securing legacy codebases by incrementally porting them to Rust
+  Rather than risking a high-failure "big-bang" rewrite, rust-anything decomposes applications into manageable…
 S[5]{n,action}:
   1,Rust Anything
   2,When to use this skill
   3,Route-outs
   4,Instructions
   5,1. Offline environment and workspace preflight
-R[4]:
-  For validating Agent Skills specification format, frontmatter, or directory structure, use skill-standardizati
-  For general refactoring, clean code patterns, or code deduplication within the existing language, use code-ref
+R[5]:
+  Pinned upstream commit 075335cf4b05f51c82fcf389acd3003266a32fc6
+  For validating Agent Skills specification format, frontmatter, or directory structure, use…
+  For general refactoring, clean code patterns, or code deduplication within the existing language, use…
   For high-level system architecture and domain boundary redesign, use improve-codebase-architecture
   For performance profiling and bottleneck localization prior to rewriting, use performance-profiling

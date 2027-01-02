@@ -1,15 +1,16 @@
 N:promptfoo
-D:Operate promptfoo/promptfoo, an industry-standard AI red teaming, vulnerability pentesting, and prompt evaluation framework. Use when testing LLM prompts, agent workflows, and RAG pipelines for prompt injection, jailbrea
+D:Operate promptfoo/promptfoo, an industry-standard AI red teaming, vulnerability pentesting, and prompt evaluation framework. Use when testing LLM prompts, agent workflows, and RAG pipelines for prompt injection…
 G:promptfoo infrastructure security ai-red-teaming prompt-injection vulnerability-scanning llm-eval jailbreak-testing
 U[3]:
-  Operate promptfoo/promptfoo, an industry-standard AI red teaming, vulnerability pentesting, and prompt evaluat
-  Triggers on: promptfoo, ai-red-teaming, prompt-injection, vulnerability-scanning, llm-eval, security, jailbrea
-  Boundary: Gate all mutating system commands, network egress, and irreversible file removals with user confirma
+  Operate promptfoo/promptfoo, an industry-standard AI red teaming, vulnerability pentesting, and prompt…
+  Triggers on: promptfoo, ai-red-teaming, prompt-injection, vulnerability-scanning, llm-eval, security…
+  Boundary: Gate all mutating system commands, network egress, and irreversible file removals with user…
 S[5]{n,action}:
   1,Run offline preflight first: python3 scripts/preflight.py --json
   2,Verify installation channels: npm install -g promptfoo or npx promptfoo@latest init
   3,Run declarative red-teaming evaluations via promptfoo eval or CI/CD pipelines
   4,Compare LLM provider outputs against safety benchmarks and scoring plugins
   5,Gate production automated penetration runs against external APIs with cost and rate-limit guardrails
-R[1]:
-  Follow repository conventions and verify changes
+R[2]:
+  Pinned upstream commit 7f3ed47c5243434d8c5b0fdcdb8a1f97a1f9bd91
+  Do not use for basic unit test assertions (route to testing)

@@ -1492,6 +1492,38 @@ const EXTENSION_HOSTS = new Set(['jeopi', 'omp', 'pi', 'gjc']);
 const EXTENSION_FILE = 'jev-control-plane.js';
 const HOOK_INSTALL_HOSTS = new Set(['codex', 'claude', 'agy', 'cursor', 'jeopi', 'jeo', 'omp', 'pi', 'gjc']);
 
+function agyInjectedMarkerPath(event, profile) {
+  const sessionKey = typeof event?.session_id === 'string' && event.session_id
+    ? event.session_id
+    : typeof event?.conversationId === 'string' && event.conversationId
+      ? event.conversationId
+      : null;
+  if (!sessionKey) return null;
+  const key = createHash('sha256').update(JSON.stringify(['agy-injected', profile, sessionKey])).digest('hex');
+  return join(homes().jev, 'sessions', `agy-${key}.json`);
+}
+
+function readAgyInjectedHash(path, ttlMs = 1_800_000) {
+  if (!path || !existsSync(path)) return null;
+  try {
+    ensureRegular(path);
+    const saved = JSON.parse(readText(path) || '{}');
+    if (typeof saved.time === 'number' && saved.time > Date.now() - ttlMs && typeof saved.hash === 'string') {
+      return saved.hash;
+    }
+  } catch { /* Treat corrupt marker as miss. */ }
+  return null;
+}
+
+function writeAgyInjectedHash(path, hash) {
+  if (!path || !hash) return;
+  try {
+    ensureParent(path);
+    ensureRegular(path);
+    atomicWrite(path, JSON.stringify({ hash, time: Date.now() }));
+  } catch { /* Best-effort per-turn dedupe marker. */ }
+}
+
 function sessionTaskPath(event, profile) {
   if (typeof event.session_id !== 'string' || !event.session_id || typeof event.turn_id !== 'string' || !event.turn_id) return null;
   const key = createHash('sha256').update(JSON.stringify([profile, event.session_id, event.turn_id])).digest('hex');
@@ -2073,7 +2105,7 @@ async function hook(flags, suppliedEvent, options = {}) {
     }
     const models = routeModels.join(', ');
     const lead = `Jev advisory only (profile ${ctx.profile}): suggested skills: ${names}${models ? `; host model candidates: ${models}` : ''}. This does not change host permissions or the host model.`;
-    const deferredLines = validPicks.length && typeof harness.formatDeferredAdvisoryContext === 'function'
+    const deferredLines = mode === 'advisory' && validPicks.length && typeof harness.formatDeferredAdvisoryContext === 'function'
       ? harness.formatDeferredAdvisoryContext(validPicks, { header: 'Deferred skill candidates (load SKILL.toon/SKILL.md on demand):' })
       : '';
     advice = deferredLines ? `${lead}\n${deferredLines}` : lead;
@@ -2449,7 +2481,17 @@ async function codexHook(flags) {
     mode = reviewMode(ctx);
     const eventName = isAgy ? agyEventName : (event.hook_event_name || null);
     if (eventName === 'UserPromptSubmit' || eventName === 'PreInvocation') {
-      const promptText = typeof event.prompt === 'string' ? event.prompt : typeof event.lastUserInput === 'string' ? event.lastUserInput : null;
+      const promptText = typeof event.prompt === 'string' ? event.prompt : typeof event.userPrompt === 'string' ? event.userPrompt : typeof event.lastUserInput === 'string' ? event.lastUserInput : null;
+      const agyMarkerPath = ctx.agent === 'agy' && eventName === 'PreInvocation' && typeof promptText === 'string'
+        ? agyInjectedMarkerPath(event, ctx.profile)
+        : null;
+      const agyCleanText = agyMarkerPath ? stripWrapperEchoes(promptText).trim() : '';
+      const agyPromptHash = agyMarkerPath && agyCleanText
+        ? createHash('sha256').update(agyCleanText).digest('hex')
+        : null;
+      if (agyPromptHash && readAgyInjectedHash(agyMarkerPath) === agyPromptHash) {
+        return {};
+      }
       if (mode !== 'off' && typeof promptText === 'string') {
         const path = sessionTaskPath(event, ctx.profile);
         if (path) saveSessionTask(path, promptText);
@@ -2459,6 +2501,7 @@ async function codexHook(flags) {
       const savedInCodexHook = mode !== 'off' && typeof promptText === 'string' && promptText.length > 0;
       const result = await hook(flags, { ...event, ...(promptText !== null ? { prompt: promptText } : {}) }, { skipSaveTask: savedInCodexHook });
       const combined = result.hookSpecificOutput?.additionalContext || [result.context, result.runtime?.skillContext].filter(Boolean).join('\n\n');
+      if (agyPromptHash) writeAgyInjectedHash(agyMarkerPath, agyPromptHash);
       if (ctx.agent === 'agy') {
         return combined ? { injectSteps: [{ ephemeralMessage: combined }] } : {};
       }

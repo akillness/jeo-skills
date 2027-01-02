@@ -1,5 +1,5 @@
 N:soup
-D:Drive Soup (soup-cli), a CLI-first tool for fine-tuning and post-training LLMs with one YAML config and one command — SFT, DPO/GRPO/ORPO/SimPO/KTO, QLoRA/DoRA/LoRA+, layer streaming for 4-8 GB GPUs, eval-gated training, 
+D:Drive Soup (soup-cli), a CLI-first tool for fine-tuning and post-training LLMs with one YAML config and one command — SFT, DPO/GRPO/ORPO/SimPO/KTO, QLoRA/DoRA/LoRA+, layer streaming for 4-8 GB GPUs, eval-gated…
 G:soup cli-tools ai-cli soup-cli llm-fine-tuning post-training sft dpo grpo qlora lora layer-streaming
 U[5]:
   Standing up a new fine-tuning run (soup init, soup train) instead of
@@ -13,5 +13,3 @@ S[5]{n,action}:
   3,When not to use this skill
   4,Instructions
   5,Step 1: Install the right profile
-R[1]:
-  Follow repository conventions and verify changes

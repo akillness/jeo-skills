@@ -1,16 +1,15 @@
 N:obsidian-second-brain
-D:Route obsidian-second-brain installation and self-rewriting wiki operations. Use when creating a consented new Obsidian vault, capturing sources, reconciling claims, synthesizing knowledge or reviewing its scheduled main
+D:Route obsidian-second-brain installation and self-rewriting wiki operations. Use when creating a consented new Obsidian vault, capturing sources, reconciling claims, synthesizing knowledge or reviewing its scheduled…
 G:obsidian-second-brain utilities knowledge obsidian second-brain llm-wiki knowledge-vault note-taking self-rewriting contradiction-reconciliation synthesis research-toolkit
 U[5]:
   The user wants an Obsidian vault that maintains itself instead of a static filing cabinet
-  The user wants to capture work into the vault: save a conversation, ingest supported text, or use reviewed com
+  The user wants to capture work into the vault: save a conversation, ingest supported text, or use reviewed…
   The user wants the vault to reconcile contradictions and synthesize cross-source patterns automatically
-  The user wants thinking tools that push back: challenge a decision against their own history, convene a perspe
-  The user wants research pulled into the vault: deep-read an X post, scan X trends, web research with citations
-S[4]{n,action}:
+  The user wants thinking tools that push back: challenge a decision against their own history, convene a…
+  The user wants research pulled into the vault: deep-read an X post, scan X trends, web research with…
+S[5]{n,action}:
   1,Each note opens with a ## For future Claude preamble (what this note is; why it matters; how to use it)
   2,Frontmatter is for LLM retrieval; not human review (type; tags; recency markers; sources verbatim)
   3,Rewrite; don't append: when a source adds depth or contradicts a page; rewrite that page and record why
-  4,Bi-temporal facts: track when a fact was true AND when the vault learned it ("You believed X on Tuesday; after
-R[1]:
-  Follow repository conventions and verify changes
+  4,Bi-temporal facts: track when a fact was true AND when the vault learned it ("You believed X on Tuesday…
+  5,Dual-Output Policy is interactive guidance: file relevant knowledge alongside the answer when authorized; it…

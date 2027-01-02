@@ -1,6 +1,18 @@
 N:wshobson-agents
-D:Operate wshobson/agents selective 73-plugin / 112-agent marketplace (claude-code-workflows) with Makefile cross-host adapters and plugin-eval.
-G:ai-agents orchestration workflow wshobson-agents plugins
-U[5]:marketplace-browse,plugin-install,cross-platform-export,orchestration-patterns,plugin-eval
-S[4]:scripts/preflight.py,references/source.json,references/upstream.md,evals/evals.json
-R[4]:gstack,superpowers,donchitos-game-studios,nvidia-skill-evaluator
+D:Operate wshobson/agents, a modular plugin marketplace organizing 73 focused plugins, 112 specialized agents, 16 orchestrators, 146 skills, and 79 tools across 24 engineering categories with cross-platform adapters for…
+G:wshobson-agents ai-agents orchestration wshobson plugins multi-agent marketplace adapters
+U[4]:
+  Adding the wshobson/agents marketplace (/plugin marketplace add wshobson/agents) and choosing 2-5…
+  Exporting wshobson/agents plugins into OpenCode, Codex, Cursor, or Gemini CLI formats using upstream…
+  Evaluating plugin quality/trigger efficiency with upstream tools/plugin-eval or reviewing its 3-tier…
+  Routing out: use gstack for founder/CEO/design/QA browser sprints, superpowers for Socratic TDD workflows…
+S[6]{n,action}:
+  1,Run offline preflight first
+  2,Install selectively — NEVER bulk-install all 73 plugins
+  3,Register marketplace
+  4,Install only the 2-5 plugins matching the active repository stack (for example: /plugin install…
+  5,Bulk-enabling dozens of plugins balloons context budgets; triggers conflicting hooks; and degrades tool…
+  6,Export cross-platform adapters via Makefile when targeting non-Claude hosts
+R[2]:
+  Pinned upstream commit c96b5f6552dba32e4492307493ee613581430715
+  Do not use for bulk installing all 73 plugins or for role-based browser QA sprints (route to gstack)

@@ -1,14 +1,17 @@
 N:responsive-design
-D:Routing-first responsive layout strategy and verification for web interfaces. Use when the main job is classifying whether the failure is page-shell adaptation, reusable component/container behavior, dense-data or toolbar pressure, responsive media, or reflow verification — then turning vague “breaks on mobile” requests into one concrete strategy packet. Route component API design and system-wide breakpoint/token governance to `design-system`, and accessibility remediation plus broad UI audit work to `web-accessibility`.
-G:responsive mobile-first layout container-queries breakpoints overflow reflow frontend css
-U[4]:
-  Fix page-shell, dashboard, form, nav, card-grid, or table behavior that breaks across widths
-  Choose between intrinsic layout, viewport queries, container queries, dense-data fallbacks, and responsive media behavior
-  Define zoom/reflow, overflow, wrapping, and long-copy verification before release
-  Route component API design to design-system, accessibility-heavy remediation to web-accessibility, and system-wide breakpoint policy to design-system
+D:Routing-first responsive layout strategy and verification for web interfaces. Use when the main job is classifying whether the failure is page-shell adaptation, reusable component/container behavior, dense-data or…
+G:responsive-design web design responsive mobile-first layout container-queries breakpoints frontend css reflow
+U[5]:
+  A team says “this page breaks on mobile” and the real responsive surface is still unclear
+  A dashboard, nav, form, card grid, pricing page, table, or embed needs a responsive strategy before more…
+  You need to decide whether the fix belongs in viewport layout rules, container queries, intrinsic layout…
+  A launch-readiness pass uncovered overflow, wrapping, density, or zoom/reflow failures and someone needs one…
+  The request mixes page-level adaptation, component reuse, and dense-data pressure and needs routing before…
 S[5]{n,action}:
-  1,Frame the responsive job before naming CSS
-  2,Choose exactly one primary responsive packet
-  3,Keep the invariants visible
-  4,Build the responsive strategy packet
-  5,Route adjacent work explicitly
+  1,page-layout
+  2,component-slot
+  3,dense-data
+  4,media-behavior
+  5,verification-reflow
+R[1]:
+  Route component API design and system-wide breakpoint/token governance to design-system, and accessibility…

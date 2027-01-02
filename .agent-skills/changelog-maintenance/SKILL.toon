@@ -1,11 +1,19 @@
 N:changelog-maintenance
-D:Write and maintain release-history artifacts for shipped changes: `CHANGELOG.md` updates, release notes, migration/deprecation updates, and lightweight game patch notes. Use when the main job is turning shipped evidence into the smallest truthful release-writing packet for developers, customers, internal stakeholders, or players. Triggers on: changelog, release notes, patch notes, migration update, deprecation notice, version notes, what shipped, what changed, and what's new. Route internal specs/runbooks to `technical-writing`, API portals to `api-documentation`, end-user tutorials to `technical-writing`, rollout execution to `deployment-automation`, and launch messaging to `marketing-automation`.
-G:changelog release-notes patch-notes migration-update deprecation what's-new release-history
-U[4]:
-  **CHANGELOG.md refresh**: update durable repo history from shipped work
-  **Customer or developer release notes**: summarize impact and link deeper docs
-  **Breaking-change notice**: publish migration/deprecation update with deadlines
-  **Game patch notes**: keep player-facing update concise and truthful
-S[2]{n,action}:
-  1,Classify one primary mode plus the smallest output packet
-  2,Verify shipped evidence and route deeper docs to neighboring skills
+D:Write and maintain release-history artifacts for shipped changes: CHANGELOG.md updates, release notes, migration/deprecation updates, and lightweight game patch notes. Use when the main job is turning shipped evidence…
+G:changelog-maintenance engineering documentation changelog release-notes patch-notes migration semantic-versioning release-communication
+U[5]:
+  A repo needs a durable changelog entry or Unreleased refresh based on shipped work
+  A release needs audience-appropriate notes for developers, customers, internal stakeholders, or players
+  A breaking change, deprecation, or compatibility shift needs a migration update linked from release history
+  Release automation drafted notes, but the output still needs truthful grouping, clearer wording, or better…
+  A game update needs concise patch notes without collapsing into marketing copy, deployment runbooks, or full…
+S[4]{n,action}:
+  1,changelog → durable repo history in CHANGELOG.md
+  2,release-notes → audience-facing summary of what changed and why it matters
+  3,migration-update → changed behavior; required actions; deadlines; and compatibility notes
+  4,game-patch-notes → concise player-facing update summary
+R[4]:
+  Who reads this first?
+  What action should they take after reading it?
+  Which shipped evidence proves each headline claim?
+  Which deeper artifact should carry the rest?

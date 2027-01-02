@@ -1,19 +1,16 @@
 N:debugging
-D:Run a reproduce → isolate → verify debugging workflow for concrete bugs, regressions, flaky failures, and environment-specific behavior. Use when the user already has a failing command, test, request, UI flow, or narrowed symptom and needs root-cause diagnosis or fix verification rather than raw log-line selection, broad test-policy design, PR review, or generic performance tuning.
-G:debugging regression-isolation reproduction flaky-tests git-bisect root-cause env-diff
-U[6]:
-  Concrete failing command/test/request/UI flow that needs diagnosis
-  Reproducible or near-reproducible bug that needs narrowing before patching
-  Regression with a last-known-good state or suspect change window
-  Flaky failure that needs repeated-run evidence and stabilization of one case
-  CI/staging/prod-only behavior that now has enough evidence for env/config comparison
-  Requests to reproduce, isolate, bisect, confirm, or verify a bug fix
-S[8]{n,action}:
-  1,Freeze the failure definition
-  2,Choose the right first evidence source
-  3,Build the smallest reliable reproducer
-  4,Isolate the boundary before proposing fixes
-  5,Run one discriminating check per hypothesis
-  6,Use the right mode packet
-  7,Fix the cause then prove it
-  8,Escalate honestly when evidence is still weak
+D:Run a reproduce → isolate → verify debugging workflow for concrete bugs, regressions, flaky failures, and environment-specific behavior. Use when the user already has a failing command, test, request, UI flow, or…
+G:debugging engineering code-quality regression-isolation reproduction flaky-tests git-bisect root-cause
+U[5]:
+  A command, test, request, or UI flow fails and the user needs a root-cause workflow
+  A bug is reproducible or close to reproducible and needs narrowing before patching
+  A regression has a likely change window or last-known-good state
+  A flaky failure needs repeated-run evidence, isolation, and stabilization of one concrete case
+  CI/staging/prod-only behavior now has enough evidence to compare environment or config differences
+S[6]{n,action}:
+  1,expected behavior
+  2,actual behavior
+  3,exact trigger; input; or state
+  4,environment: local / CI / staging / production / browser / mobile / runtime
+  5,deterministic vs flaky vs unknown
+  6,last-known-good state if this may be a regression

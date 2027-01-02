@@ -1,5 +1,5 @@
 N:drawio
-D:Turn natural-language descriptions into editable .drawio diagrams and export them to PNG / SVG / PDF / JPG via the native draw.io desktop CLI, or turn an existing codebase (Python / JS-TS / Go / Rust) into an auto-laid-o
+D:Turn natural-language descriptions into editable .drawio diagrams and export them to PNG / SVG / PDF / JPG via the native draw.io desktop CLI, or turn an existing codebase (Python / JS-TS / Go / Rust) into an…
 G:drawio creative-media diagram erd uml flowchart architecture-diagram sequence-diagram code-visualization shape-search ai-logos export
 U[5]:
   The user wants a polished, precise diagram — architecture, network
@@ -13,5 +13,3 @@ S[5]{n,action}:
   3,When not to use this skill
   4,Prerequisites
   5,Instructions
-R[1]:
-  Follow repository conventions and verify changes

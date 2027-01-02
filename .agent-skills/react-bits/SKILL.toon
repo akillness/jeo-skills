@@ -1,13 +1,11 @@
 N:react-bits
-D:Integrate, customize, and contribute to react-bits (github.com/DavidHDev/react-bits) — the largest and most creative library of animated React components. It covers Vite, Tailwind CSS v4, Three.js/Fiber, GSAP, and Framer
+D:Integrate, customize, and contribute to react-bits (github.com/DavidHDev/react-bits) — the largest and most creative library of animated React components. It covers Vite, Tailwind CSS v4, Three.js/Fiber, GSAP, and…
 G:react-bits web frontend animated-components gsap three-js framer-motion tailwind-v4 jsrepo react vite
 U[3]:
-  When you need to integrate highly creative, animated React components (text animations, background effects, in
-  When you need to customize or debug existing react-bits components (e.g., adjusting GSAP timelines, Three.js c
-  When contributing new animated components to the react-bits repository under the feat/<feature-name> branch co
+  When you need to integrate highly creative, animated React components (text animations, background effects…
+  When you need to customize or debug existing react-bits components (e.g., adjusting GSAP timelines, Three.js…
+  When contributing new animated components to the react-bits repository under the feat/<feature-name> branch…
 S[3]{n,action}:
   1,Identify the desired component from the react-bits catalog (e.g.; Text Animations; Backgrounds; UI Components)
-  2,Install the required peer dependencies in the target project (e.g.; gsap; motion; @react-three/fiber; lucide-r
+  2,Install the required peer dependencies in the target project (e.g.; gsap; motion; @react-three/fiber…
   3,Copy the component source code or use jsrepo if configured in the target project
-R[1]:
-  Follow repository conventions and verify changes

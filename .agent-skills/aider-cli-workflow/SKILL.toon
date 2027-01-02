@@ -9,5 +9,3 @@ S[3]{n,action}:
   1,저장소 루트 확인: git rev-parse --show-toplevel
   2,Aider 설치 확인: aider --version
   3,기본 검증 명령 확인: 테스트/린트 명령 1개 이상 확보
-R[1]:
-  Follow repository conventions and verify changes

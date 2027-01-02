@@ -1,5 +1,5 @@
 N:ghgrab
-D:Search and download specific files/folders from GitHub repositories directly from terminal using ghgrab, without full clone. Covers install, interactive browsing, release asset download, and automation-safe usage pattern
+D:Search and download specific files/folders from GitHub repositories directly from terminal using ghgrab, without full clone. Covers install, interactive browsing, release asset download, and automation-safe usage…
 G:ghgrab cli-tools developer-cli github cli file-download developer-productivity
 U[4]:
   "GitHub에서 파일 몇 개만 가져오고 싶다"
@@ -11,5 +11,3 @@ S[4]{n,action}:
   2,Select only required files/folders
   3,Download into current working directory (or tool prompt target)
   4,Prefer small; explicit selections over bulk pulls
-R[1]:
-  Follow repository conventions and verify changes

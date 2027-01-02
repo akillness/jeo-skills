@@ -1,5 +1,5 @@
 N:backend-testing
-D:Turn backend test ambiguity into one practical backend test packet. Use when the user needs API/service/repository/auth-flow coverage design, fixture or seed/reset strategy, container-vs-mock dependency choices, contract
+D:Turn backend test ambiguity into one practical backend test packet. Use when the user needs API/service/repository/auth-flow coverage design, fixture or seed/reset strategy, container-vs-mock dependency choices…
 G:backend-testing web testing backend api-test integration-test contract-test testcontainers ci
 U[5]:
   Add or repair backend coverage for APIs, services, repositories, workers, integrations, or auth flows
@@ -13,5 +13,3 @@ S[5]{n,action}:
   3,contract-and-api-checks — how to protect response/event/schema compatibility once the interface already exists
   4,flake-stabilization — how to stabilize CI-only or intermittent backend failures
   5,execution-lane-split — how to divide local-fast; PR; nightly; and release-only backend checks
-R[1]:
-  Follow repository conventions and verify changes

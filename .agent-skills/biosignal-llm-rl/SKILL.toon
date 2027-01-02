@@ -1,10 +1,9 @@
 N:biosignal-llm-rl
-D:Operate brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning, an experimental research framework for biosignal-guided reinforcement learning in LLM agents using organoid neural recordings and EEG feedback loops. Use 
+D:Operate brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning, an experimental research framework for biosignal-guided reinforcement learning in LLM agents using organoid neural recordings and EEG feedback loops.…
 G:biosignal-llm-rl research experimentation biosignal eeg organoid-intelligence reinforcement-learning llm-alignment
-U[3]:
-  Operate brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning, an experimental research framework for biosi
+U[2]:
+  Operate brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning, an experimental research framework for…
   Triggers on: biosignal, eeg, organoid-intelligence, reinforcement-learning, llm-alignment
-  Route out where appropriate to specialized ecosystem tools
 S[6]{n,action}:
   1,Run offline preflight first to confirm tool availability and pinned file integrity
   2,Verify installation channels & environment prerequisites
@@ -12,5 +11,6 @@ S[6]{n,action}:
   4,Upstream commit pin: e7890b441cced4b923e2acba20e1b61e56d363d5 (2026-11-24)
   5,Upstream license: MIT
   6,Execute verified workflows & operations
-R[1]:
-  Follow repository conventions and verify changes
+R[2]:
+  Pinned upstream commit e7890b441cced4b923e2acba20e1b61e56d363d5
+  Route out where appropriate to specialized ecosystem tools

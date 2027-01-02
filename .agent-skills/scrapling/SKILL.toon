@@ -1,18 +1,18 @@
 N:scrapling
-D:Route web-scraping work into the lightest workable Scrapling mode instead of defaulting to a browser. Use when the user needs HTML extraction, JS-rendered page retrieval, protected-target escalation, quick CLI scraping, 
+D:Route web-scraping work into the lightest workable Scrapling mode instead of defaulting to a browser. Use when the user needs HTML extraction, JS-rendered page retrieval, protected-target escalation, quick CLI…
 G:scrapling cli-tools search-cli web-scraping crawling adaptive-scraping mcp cli playwright cloudflare spiders python
 U[5]:
-  The user needs one page or a few pages extracted and you must decide between parser-only, HTTP fetch, browser 
-  The user wants to prototype with scrapling extract, scrapling shell, or wrapper scripts instead of writing Pyt
+  The user needs one page or a few pages extracted and you must decide between parser-only, HTTP fetch…
+  The user wants to prototype with scrapling extract, scrapling shell, or wrapper scripts instead of writing…
   The user wants adaptive selector recovery because the target DOM changes over time
   The user wants Scrapling exposed to an agent via MCP
-  The user is about to turn repeated fetches into a site crawl and needs to know when Scrapling spiders are just
+  The user is about to turn repeated fetches into a site crawl and needs to know when Scrapling spiders are…
 S[6]{n,action}:
   1,Target class: raw HTML; normal web page; JS-rendered app; protected site; or many-page crawl
   2,Desired output: CSS/XPath extraction; Markdown/text file; structured records; or long-running crawl output
   3,Operational need: quick probe; repeated session reuse; agent/MCP access; or resumable crawling
-  4,Constraint: install budget; browser availability; auth/proxy limits; and whether direct API/JSON access may be
+  4,Constraint: install budget; browser availability; auth/proxy limits; and whether direct API/JSON access may…
   5,If HTML is already available; start with Selector
   6,If a live page is needed; start with Fetcher
 R[1]:
-  Follow repository conventions and verify changes
+  Route web-scraping work into the lightest workable Scrapling mode instead of defaulting to a browser

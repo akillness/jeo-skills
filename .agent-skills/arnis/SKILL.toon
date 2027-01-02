@@ -1,19 +1,18 @@
 N:arnis
-D:Use when generating, converting, inspecting, or troubleshooting Minecraft worlds and schematics from real-world OpenStreetMap (OSM) and elevation data with Arnis. Covers bounding-box queries, digital elevation models (DE
+D:Use when generating, converting, inspecting, or troubleshooting Minecraft worlds and schematics from real-world OpenStreetMap (OSM) and elevation data with Arnis. Covers bounding-box queries, digital elevation models…
 G:arnis game tooling minecraft world-generation openstreetmap osm voxel dem elevation procedural-generation schematic
-U[4]:
-  For validating Agent Skills specification format, frontmatter, or directory structure, use skill-standardizati
-  For cloud-native map tile archiving and vector tile hosting, use pmtiles
-  For general voxel engine terrain systems in Godot, use godot-voxel-tools
-  For game engine physics or collision geometry, use jolt-physics
+U[2]:
+  Use when procedurally generating real-world cities, landscapes, or architectural landmarks inside Minecraft…
+  Arnis builds 3D voxel environments at 1:1 scale, reconstructing building heights, roof slopes, road…
 S[5]{n,action}:
   1,When to use this skill
   2,Route-outs
   3,Instructions
   4,1. Offline environment and bounding box preflight
   5,2. Configure geographic bounding box
-R[4]:
-  For validating Agent Skills specification format, frontmatter, or directory structure, use skill-standardizati
+R[5]:
+  Pinned upstream commit 95594dbb5164d67d9a25a410a74c16f3c99b0d0d
+  For validating Agent Skills specification format, frontmatter, or directory structure, use…
   For cloud-native map tile archiving and vector tile hosting, use pmtiles
   For general voxel engine terrain systems in Godot, use godot-voxel-tools
   For game engine physics or collision geometry, use jolt-physics

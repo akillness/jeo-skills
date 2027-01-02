@@ -1,18 +1,16 @@
 N:open-intelligent-ui
-D:Build, customize, and benchmark ChatGPT-style Generative UI applications with thesysdev/open-intelligent-ui and OpenUI Lang 1.0 (@openuidev/intelligent-ui-library). Use when streaming interactive UI (maps, photos, charts
+D:Build, customize, and benchmark ChatGPT-style Generative UI applications with thesysdev/open-intelligent-ui and OpenUI Lang 1.0 (@openuidev/intelligent-ui-library). Use when streaming interactive UI (maps, photos…
 G:open-intelligent-ui web frontend openui generative-ui intelligent-ui react nextjs ollama
-U[4]:
-  For standalone React 19 agent UI components installed via shadcn without OpenUI Lang streaming, use affectui
-  For Tailwind CSS 4 + Base UI frosted glass CSS theme tokens, use solid-glass
-  For general token governance or component API design systems, use design-system
-  For validating SKILL.md format or catalog metadata, use skill-standardization
+U[1]:
+  Use when operating, extending, or self-hosting thesysdev/open-intelligent-ui — an MIT-licensed Next.js 16…
 S[5]{n,action}:
   1,Open Intelligent UI
   2,When to use this skill
   3,Route-outs
   4,Instructions
   5,1. Run offline project preflight
-R[4]:
+R[5]:
+  Pinned upstream commit dd45370b3ca785692c4c761cbafe4242421275f6
   For standalone React 19 agent UI components installed via shadcn without OpenUI Lang streaming, use affectui
   For Tailwind CSS 4 + Base UI frosted glass CSS theme tokens, use solid-glass
   For general token governance or component API design systems, use design-system

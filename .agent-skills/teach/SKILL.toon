@@ -12,4 +12,4 @@ S[5]{n,action}:
   4,Philosophy
   5,Lessons
 R[1]:
-  Follow repository conventions and verify changes
+  Pinned upstream commit 3cca18b368ae95cdbdebbff572ccafa662551015

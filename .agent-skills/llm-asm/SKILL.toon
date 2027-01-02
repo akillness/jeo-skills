@@ -1,6 +1,17 @@
 N:llm-asm
-D:Assemble and inspect 100% pure x86-64 NASM Qwen3-0.6B inference, bare-metal OS, and Mini-GPT trainer with zero libc.
-G:engineering architecture cli llm-asm nasm assembly
-U[5]:nasm-assembly,avx2-gemm-audit,qwen3-inference,bare-metal-boot,zero-libc-linking
-S[4]:scripts/preflight.py,references/source.json,references/upstream.md,evals/evals.json
-R[3]:architecture,compilers,system-environment-setup
+D:Inspect, assemble, and run alesha-pro/llm.asm, a pure x86-64 NASM assembly implementation of Qwen3-0.6B inference (12 KB), bare-metal bootable OS (22 KB), and Mini-GPT trainer with live Braille TUI (32 KB) with zero C…
+G:llm-asm engineering architecture nasm assembly qwen3 bare-metal avx2 zero-dependency
+U[3]:
+  Assemble and inspect 100% pure x86-64 NASM Qwen3-0.6B inference, bare-metal OS, and Mini-GPT trainer with…
+  For complete trigger patterns: llm-asm, nasm, assembly, qwen3, bare-metal, avx2, zero-dependency
+  Cross-routing boundaries: route out to architecture, compilers, system-environment-setup where appropriate
+S[6]{n,action}:
+  1,Run offline preflight first to confirm tool availability and pinned file integrity
+  2,Verify installation channels & environment prerequisites
+  3,Source build: nasm -f elf64 -o qwen3.o qwen3.asm && ld -o qwen3 qwen3.o
+  4,QEMU emulation: qemu-system-x86_64 -kernel os.bin -m 512M -serial stdio
+  5,Makefile targets: make inference; make os; make train
+  6,Execute verified workflows & operations
+R[2]:
+  Pinned upstream commit e7d48837421da791cb9468fd518e22e0b996d1ad
+  Do not use for high-throughput CUDA/ROCm cluster inference (route to vllm) or PyTorch model training (route…

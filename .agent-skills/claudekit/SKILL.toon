@@ -12,5 +12,3 @@ S[6]{n,action}:
   4,.claude/rules/
   5,.claude/modes/
   6,.claude/hooks/ + settings.local.json
-R[1]:
-  Follow repository conventions and verify changes

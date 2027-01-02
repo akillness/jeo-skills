@@ -1,10 +1,9 @@
 N:agentnative-v2
-D:Operate agentnativeinc/v2, a specialized version control and diffing system for video projects created with coding agents. Use when branching video timelines, tracking asset variations across iterations, hashing render o
+D:Operate agentnativeinc/v2, a specialized version control and diffing system for video projects created with coding agents. Use when branching video timelines, tracking asset variations across iterations, hashing render…
 G:agentnative-v2 creative-media video agentnative video-vcs agent-video version-control video-projects
-U[3]:
-  Operate agentnativeinc/v2, a specialized version control and diffing system for video projects created with co
+U[2]:
+  Operate agentnativeinc/v2, a specialized version control and diffing system for video projects created with…
   Triggers on: agentnative, video-vcs, agent-video, version-control, video-projects
-  Route out where appropriate to specialized ecosystem tools
 S[6]{n,action}:
   1,Run offline preflight first to confirm tool availability and pinned file integrity
   2,Verify installation channels & environment prerequisites
@@ -12,5 +11,6 @@ S[6]{n,action}:
   4,Upstream commit pin: 66a323be7a4f3afea20e4d14f3dd99b68d5aea07 (2026-11-25)
   5,Upstream license: MIT
   6,Execute verified workflows & operations
-R[1]:
-  Follow repository conventions and verify changes
+R[2]:
+  Pinned upstream commit 66a323be7a4f3afea20e4d14f3dd99b68d5aea07
+  Route out where appropriate to specialized ecosystem tools

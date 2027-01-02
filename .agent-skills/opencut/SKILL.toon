@@ -1,18 +1,11 @@
 N:opencut
-D:Work with the OpenCut open-source video editor repo (OpenCut-app/OpenCut) — clone/setup, run web/desktop dev servers, understand the Rust/WASM core, and follow current contribution focus areas. Use when the user asks about OpenCut, the "open-source CapCut alternative", opencut-classic, or contributing a PR to OpenCut.
-G:opencut|video-editor|capcut-alternative|rust|wasm|nextjs|bun|moonrepo|open-source
+D:Work with the OpenCut open-source video editor repo (github.com/OpenCut-app/OpenCut) — clone/setup, run the web/desktop dev servers, understand the Rust/WASM compositor core, and follow current contribution focus…
+G:opencut creative-media video video-editor capcut-alternative rust wasm nextjs bun moonrepo open-source
 U[4]:
-  Clone and run OpenCut locally (rewrite or classic)
-  Explain project structure (apps/web, apps/desktop, rust/, docs/)
-  Give current contribution focus/avoid areas before proposing a PR
-  Distinguish the active rewrite from the archived-but-live classic app
-S[5]{n,action}:
-  1,Confirm which repo the user means: rewrite (OpenCut-app/OpenCut) or classic (opencut-app/opencut-classic)
-  2,Install the matching toolchain (proto/moon for rewrite; Bun/Docker for classic)
-  3,Orient using references/project-structure.md
-  4,Check references/contributing-focus.md before proposing PR work
-  5,Re-fetch README/CONTRIBUTING via scripts/fetch-docs.sh before quoting specifics
-R[3]:
-  clone and run OpenCut
-  OpenCut project structure
-  OpenCut contribution focus areas
+  The user wants to clone, set up, or run OpenCut locally
+  The user asks about OpenCut's project structure, dev tooling, or Rust/WASM core
+  The user wants to contribute a PR and needs current focus areas / off-limits areas
+  The user is confused about "OpenCut" (active rewrite) vs "opencut-classic" (the version that actually runs…
+S[2]{n,action}:
+  1,Rewrite (OpenCut-app/OpenCut): install proto; then proto use from repo root; then moon run web:dev…
+  2,Classic (opencut-app/opencut-classic): install Bun and optionally Docker; see references/classic-setup.md…

@@ -9,5 +9,3 @@ S[3]{n,action}:
   1,Node.js 20+
   2,Python 3.10+ (for automation features)
   3,Chromium (for Playwright automation; optional)
-R[1]:
-  Follow repository conventions and verify changes

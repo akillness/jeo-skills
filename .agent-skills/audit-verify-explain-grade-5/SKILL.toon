@@ -1,10 +1,17 @@
 N:audit-verify-explain-grade-5
-D:Audit work, verify claims with concrete evidence, and explain the result in simple grade-5 language. Use when the user asks to review, audit, check, verify, explain a change, explain a fix, summarize test results, validate whether something works, or translate technical findings into plain language for non-technical readers.
-G:audit|verify|explain|grade|mengto-skills|codex-workflow
-U[6]:
-  When the user asks to review, audit, or check a change, fix, or claim before it is trusted
-  When results need verifying with concrete evidence (tests, running the app, logs, screenshots, artifacts) instead of assumption
-  When the user asks to summarize test results or validate whether something actually works
-  When a technical finding, diff, or fix needs explaining in simple grade-5 language for a non-technical reader
-  When a performance or improvement claim needs checking against measured evidence instead of being assumed
-  When the task is pure new code/content authoring or wants a jargon-heavy expert explanation instead — route to a standard implementation or writing workflow
+D:Audit work, verify claims with concrete evidence, and explain the result in simple grade-5 language. Use when the user asks to review, audit, check, verify, explain a change, explain a fix, summarize test results…
+G:audit-verify-explain-grade-5 engineering code-quality audit verify explain grade mengto-skills codex-workflow
+U[5]:
+  The user asks you to review, audit, or check a change, fix, or claim before it is trusted
+  The user wants you to verify results with concrete evidence (tests, running the app, logs, screenshots, or…
+  The user asks you to summarize test results or validate whether something actually works
+  The user wants a technical finding, diff, or fix explained in simple, grade-5 language for a non-technical…
+  Performance or improvement claims need to be checked against measured evidence instead of assumed
+S[5]{n,action}:
+  1,Audit; Verify; Explain
+  2,When to use this skill
+  3,Core Rule
+  4,Workflow
+  5,1. Audit
+R[1]:
+  Do NOT use this skill for tasks that are purely about writing new code or content with no…

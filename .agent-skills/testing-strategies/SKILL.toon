@@ -1,24 +1,17 @@
 N:testing-strategies
-D:Turn test-policy ambiguity into one packet-first validation brief. Use when the main job is deciding which gate is actually being shaped (merge, release, or scheduled), what evidence a change needs, how flaky or expensive suites should be handled, and whether the next owner is `backend-testing`, `debugging`, `code-review`, `deployment-automation`, `steam-store-launch-ops`, `game-ci-cd-pipeline`, `web-accessibility`, or `performance-optimization` instead of absorbing all test work here. Triggers on: test strategy, merge gate, required status checks, release gate, flaky-suite policy, regression policy, validation brief, release confidence, and what should we test.
-G:testing test-strategy regression-policy flaky-tests release-confidence
+D:Turn test-policy ambiguity into one packet-first validation brief. Use when the main job is deciding which gate is actually being shaped (merge, release, or scheduled), what evidence a change needs, how flaky or…
+G:testing-strategies engineering testing test-strategy risk-based-testing regression-policy flaky-tests release-confidence
 U[5]:
-  Choose the right validation packet
-  Pick one primary policy mode
-  Separate local, PR, release, and scheduled gates
-  Define flaky-suite / quarantine / exception policy
-  Route implementation, debugging, review, accessibility, or performance work out
-S[8]{n,action}:
-  1,Start from the policy packet already in hand
-  2,Choose one primary policy mode
-  3,Classify the risk tier and critical path
-  4,Choose the smallest convincing layer mix
-  5,Separate local PR release and scheduled expectations
-  6,Write explicit exception and flake rules
-  7,Route the next owner immediately
-  8,Produce one concise validation brief
-R[5]:
-  backend-testing
-  debugging
-  code-review
-  web-accessibility
-  performance-optimization
+  The team needs one change-based validation brief instead of vague “add more tests” advice
+  A developer or reviewer is asking what should run locally, on PR, before release, or on scheduled/nightly…
+  You need to decide whether unit, integration, contract, smoke, exploratory, or manual checks are actually…
+  A flaky or expensive suite problem is really a gate-policy problem
+  An escaped bug or incident needs the right regression ratchet without blindly expanding broad E2E coverage
+S[5]{n,action}:
+  1,change-risk-packet — a feature; bugfix; migration; API change; auth change; UI flow change; config/deploy…
+  2,gate-design-packet — the team is arguing about what belongs in local; PR; release; or scheduled gates
+  3,flake-cost-packet — the suite is slow; noisy; brittle; or expensive and policy is unclear
+  4,release-readiness-packet — staging smoke; signoff; rollout; or checklist work is present but layer ownership…
+  5,incident-ratchet-packet — an escaped bug or outage fix needs the smallest lasting regression protection
+R[1]:
+  which checks are blocking vs informational

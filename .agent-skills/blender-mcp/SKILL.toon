@@ -1,5 +1,5 @@
 N:blender-mcp
-D:Operate ahujasid/mcp-for-blender (renamed from ahujasid/blender-mcp; GPL-3.0-or-later from v2.4.0, MIT-licensed through v2.3.4; v2.7.0), the MCP server plus Blender addon that lets an AI client drive Blender for scene in
+D:Operate ahujasid/mcp-for-blender (renamed from ahujasid/blender-mcp; GPL-3.0-or-later from v2.4.0, MIT-licensed through v2.3.4; v2.7.0), the MCP server plus Blender addon that lets an AI client drive Blender for scene…
 G:blender-mcp creative-media design blender mcp model-context-protocol 3d-modeling generative-3d polyhaven sketchfab hyper3d telemetry
 U[5]:
   Decide whether blender-mcp fits a 3D request and what it cannot do
@@ -14,5 +14,6 @@ S[6]{n,action}:
   4,Safe mode is not a sandbox. It only guards the MCP path. The addon socket
   5,The socket has no authentication or encryption; and auto_start_server defaults True
   6,Dec 2026 telemetry & external upload posture: content; screenshot; trajectory
-R[1]:
+R[2]:
   Pinned upstream commit ed60f22a78d1a30e57178622092dcb6bda0fa9e6
+  Route one request to one mode: fit-check the project (use rust-blender-mcp for Apache-2.0 non-GPL work)

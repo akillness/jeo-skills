@@ -1,18 +1,19 @@
 N:polyhavenassets
-D:Operate Poly-Haven/polyhavenassets (v1.2.4, GPL-3.0), the official Poly Haven Blender Asset Browser add-on replacing the dead HTTP 404 Poly-Haven/polyhaven-blender repository URL. Integrates CC0 Poly Haven HDRIs, PBR tex
+D:Operate Poly-Haven/polyhavenassets (v1.2.4, GPL-3.0), the official Poly Haven Blender Asset Browser add-on replacing the dead HTTP 404 Poly-Haven/polyhaven-blender repository URL. Integrates CC0 Poly Haven HDRIs, PBR…
 G:polyhavenassets game art-resources polyhaven blender asset-browser hdri pbr-textures cc0-assets 3d-models
 U[5]:
-  Browse and import Poly Haven HDRIs, PBR textures, and 3D models directly inside Blender's native Asset Browser
-  Swap asset resolutions post-import (up to 8K+), adjust real-world texture scale, enable adaptive displacement,
+  Browse and import Poly Haven HDRIs, PBR textures, and 3D models directly inside Blender's native Asset…
+  Swap asset resolutions post-import (up to 8K+), adjust real-world texture scale, enable adaptive…
   Work with non-stored node-tree proxy properties (pha_hdri_, pha_tiling, pha_surface_mode, pha_model_)
   Verify the supported Blender version window (4.5–5.3) vs Blender 5.4+ extension migration
   Sibling Routing
 S[6]{n,action}:
   1,Run offline preflight first
   2,Verify the official repository and Blender version window
-  3,Dead URL substitution: older guides cite Poly-Haven/polyhaven-blender; which returns HTTP 404. Use Poly-Haven/
-  4,Version window (__init__.py; utils/blender_support.py): requires Blender >= 4.5.0 with the Cycles add-on enabl
+  3,Dead URL substitution: older guides cite Poly-Haven/polyhaven-blender; which returns HTTP 404. Use…
+  4,Version window (__init__.py; utils/blender_support.py): requires Blender >= 4.5.0 with the Cycles add-on…
   5,Blender 5.4+: migrate to the new Poly Haven Blender extension (https://phvn.io/extension-migration)
   6,Blender 5.2 UI note: Asset Libraries moved from USERPREF_PT_file_paths_asset_libraries to USERPREF_PT_assets
-R[1]:
+R[2]:
   Pinned upstream commit 014da32f2e3a3ac81782451c802efbdc5a00de93
+  Do not use for AI texture generation (dream-textures), Blender MCP control (blender-mcp, rust-blender-mcp)…

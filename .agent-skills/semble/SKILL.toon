@@ -1,5 +1,5 @@
 N:semble
-D:Fast, accurate code search for AI agents using ~98% fewer tokens than grep+read. Indexes any local or remote repository in under a second (~250ms on CPU, no GPU or API key needed). Supports natural-language and symbol qu
+D:Fast, accurate code search for AI agents using ~98% fewer tokens than grep+read. Indexes any local or remote repository in under a second (~250ms on CPU, no GPU or API key needed). Supports natural-language and symbol…
 G:semble cli-tools search-cli code-search semantic-search mcp token-efficient agent-tools python cli codebase-navigation
 U[5]:
   Search a codebase by describing behavior in natural language ("how is rate limiting handled")

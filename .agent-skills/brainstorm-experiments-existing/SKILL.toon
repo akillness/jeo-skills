@@ -1,5 +1,5 @@
 N:brainstorm-experiments-existing
-D:Design experiments to test assumptions for an existing product — prototypes, A/B tests, spikes, and other low-effort validation methods. Use when validating assumptions, testing feature ideas cheaply, or planning product
+D:Design experiments to test assumptions for an existing product — prototypes, A/B tests, spikes, and other low-effort validation methods. Use when validating assumptions, testing feature ideas cheaply, or planning…
 G:brainstorm-experiments-existing business pm-discovery pm-skills product-management brainstorm experiments
 U[4]:
   Clarify the idea and assumptions: Confirm what the team wants to build and what they need to validate
@@ -13,5 +13,3 @@ S[6]{n,action}:
   4,Feature stubs or fake door tests
   5,Technical spikes
   6,A/B tests on production (with risk mitigation)
-R[1]:
-  Follow repository conventions and verify changes

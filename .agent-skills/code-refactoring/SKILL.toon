@@ -1,15 +1,19 @@
 N:code-refactoring
-D:Turn a cleanup packet into one behavior-preserving refactor brief. Use when simplifying a messy function/component/service, freezing behavior before touching fragile legacy code, splitting a cleanup-heavy diff into reviewable slices, or planning a repeated migration / codemod without changing intended behavior. Route diagnosis to debugging, review judgment to code-review, validation-program design to testing-strategies, bottleneck-led tuning to performance-optimization, and pure symbol inventory to codebase-search.
-G:refactoring code-quality behavior-preservation cleanup codemod migration legacy-code technical-debt
+D:Turn a cleanup packet into one behavior-preserving refactor brief. Use when simplifying a messy function/component/service, freezing behavior before touching fragile legacy code, splitting a cleanup-heavy diff into…
+G:code-refactoring engineering code-quality refactoring behavior-preservation cleanup codemod migration technical-debt legacy-code
 U[5]:
-  messy function/component/service that needs structural cleanup
-  fragile legacy area that needs freeze-first cleanup
-  repeated API or naming migration across many files
-  cleanup-heavy diff that needs reshaping before review
-  requests to refactor, decompose, deduplicate, rename safely, or stage cleanup
+  A function, component, service, script, or module is too tangled and needs structural cleanup without a…
+  A legacy area needs a freeze-first cleanup because the current behavior is fragile or poorly understood
+  The same API, naming, or structure change repeats across many files and needs a codemod / migration brief
+  A diff mixes cleanup with too much semantic work and needs to be split into smaller reviewable slices
+  The user asks to refactor, decompose, deduplicate, rename safely, stage a cleanup, or plan a…
 S[5]{n,action}:
-  1,Start from the cleanup packet already available
-  2,Choose one primary refactor mode
-  3,Freeze the behavior guardrail
-  4,Build the smallest credible cleanup plan
-  5,Verify and route remaining work honestly
+  1,one messy file / component / service
+  2,a fragile legacy area with weak confidence in current behavior
+  3,a repeated migration pattern across many files
+  4,a cleanup-heavy diff that needs reshaping before review
+  5,only a vague desire to “find all the places first”
+R[3]:
+  route the primary task to codebase-search
+  do not present a full refactor plan as the main answer
+  keep code-refactoring positioned as the cleanup lane after the impact map exists

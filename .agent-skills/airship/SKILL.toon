@@ -1,5 +1,5 @@
 N:airship
-D:Drive Airship (@airshiplabs/cli), a CLI that puts a visual, pannable design canvas in front of a running dev server so an engineer can click an element, describe a change, and have Claude Code, Codex, or OpenCode edit th
+D:Drive Airship (@airshiplabs/cli), a CLI that puts a visual, pannable design canvas in front of a running dev server so an engineer can click an element, describe a change, and have Claude Code, Codex, or OpenCode edit…
 G:airship web frontend visual-editor design-canvas dev-server claude-code codex opencode cli frontend-tooling ui-editing
 U[5]:
   Launching the visual editor against a local dev server (`npx
@@ -10,5 +10,3 @@ U[5]:
 S[2]{n,action}:
   1,claude (default); codex; opencode differ on cost display
   2,--safe is not equally strong on all three: only codex gets a real OS
-R[1]:
-  Follow repository conventions and verify changes

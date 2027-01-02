@@ -1,5 +1,5 @@
 N:trickle-ui
-D:Inspect and integrate akaieuan/trickle-UI-kit text animations through its shadcn-style registry, or review TextRoot and Typewriter lifecycle behavior. Use when the user names Trickle UI Kit, tricklekit.dev, its registry 
+D:Inspect and integrate akaieuan/trickle-UI-kit text animations through its shadcn-style registry, or review TextRoot and Typewriter lifecycle behavior. Use when the user names Trickle UI Kit, tricklekit.dev, its…
 G:trickle-ui web frontend ui-design source-pinned
 U[4]:
   “Install Trickle Typewriter without motion libraries.” → Stateful branch; inspect
@@ -13,4 +13,4 @@ S[5]{n,action}:
   4,2. Freeze the integration packet
   5,3. Choose the authorized delivery path
 R[1]:
-  Follow repository conventions and verify changes
+  Route unrelated React Bits components to react-bits and page-wide animation profiling to…

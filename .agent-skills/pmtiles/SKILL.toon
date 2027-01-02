@@ -1,19 +1,18 @@
 N:pmtiles
-D:Use when creating, inspecting, extracting, serving, or troubleshooting PMTiles single-file map tile archives on cloud storage or local disk. Covers PMTiles v3 specification, header inspection (min/max zoom, bounds, clust
+D:Use when creating, inspecting, extracting, serving, or troubleshooting PMTiles single-file map tile archives on cloud storage or local disk. Covers PMTiles v3 specification, header inspection (min/max zoom, bounds…
 G:pmtiles infrastructure cloud-data protomaps geospatial map-tiles cloud-storage vector-tiles raster-tiles s3 mvt maplibre
-U[4]:
-  For validating Agent Skills specification format, frontmatter, or directory structure, use skill-standardizati
-  For raw infrastructure provisioning of cloud buckets, DNS, or CDN distributions, use deployment-automation
-  For WebGL canvas rendering, pixel shaders, or paper texture effects, use paper-shaders or canvas-ui
-  For general vector tile schema styling rules, use web-design or design-taste-frontend
+U[2]:
+  Use when designing, generating, validating, or deploying PMTiles single-file map tile archives for…
+  PMTiles allows entire pyramids of vector (MVT) or raster (PNG, JPEG, WEBP, AVIF) map tiles to be stored in a…
 S[5]{n,action}:
   1,When to use this skill
   2,Route-outs
   3,Instructions
   4,1. Offline environment and archive preflight
   5,2. Converting MBTiles to PMTiles v3
-R[4]:
-  For validating Agent Skills specification format, frontmatter, or directory structure, use skill-standardizati
+R[5]:
+  Pinned upstream commit aec8fa1341222fdddb3318e9ffa8e18e19b312f7
+  For validating Agent Skills specification format, frontmatter, or directory structure, use…
   For raw infrastructure provisioning of cloud buckets, DNS, or CDN distributions, use deployment-automation
   For WebGL canvas rendering, pixel shaders, or paper texture effects, use paper-shaders or canvas-ui
   For general vector tile schema styling rules, use web-design or design-taste-frontend

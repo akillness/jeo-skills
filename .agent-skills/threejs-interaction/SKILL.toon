@@ -1,8 +1,12 @@
 N:threejs-interaction
-D:Implement and debug Three.js interaction with Raycaster, pointer/touch coordinate conversion, hover/selection state, camera controls, dragging, keyboard input, and world-to-screen projection. Route semantic accessible UI to web-accessibility and game-input architecture to web-game-development.
-G:three.js|interaction|raycaster|picking|controls|pointer-events|touch|webgl
+D:Implement and debug Three.js interaction with Raycaster, pointer and touch coordinate conversion, hover/selection state, camera controls, dragging, keyboard input, and world-to-screen projection. Use when picking…
+G:threejs-interaction web graphics three.js interaction raycaster picking controls pointer-events touch webgl
 U[4]:
-  Raycast a canvas-relative pointer against explicit selectable objects
-  Add OrbitControls, pointer lock, transform handles, or controlled dragging
-  Implement stable hover/selection behavior across nested meshes and pointer transitions
-  Fix missed clicks, stale selection, canvas-offset mapping, listener leaks, or expensive raycasts
+  Raycast a pointer/touch against selectable scene objects
+  Add or repair camera controls, object dragging, transform handles, or pointer lock
+  Convert coordinates between client, normalized device, world, and screen space
+  Fix missed clicks, stale hover state, pointer capture issues, or excessive raycasting
+S[3]{n,action}:
+  1,Identify the canvas element and its getBoundingClientRect(); never normalize pointer
+  2,Define an explicit pickable collection or layer. Raycasting scene.children without
+  3,Separate input events from visual state changes so a hover/selection can be tested and

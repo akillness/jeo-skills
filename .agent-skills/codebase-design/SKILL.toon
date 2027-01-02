@@ -1,9 +1,9 @@
 N:codebase-design
-D:Shared vocabulary for designing deep modules. Use when the user wants to design or improve a module's interface, find deepening opportunities, decide where a seam goes, make code more testable or AI-navigable, or when an
+D:Shared vocabulary for designing deep modules. Use when the user wants to design or improve a module's interface, find deepening opportunities, decide where a seam goes, make code more testable or AI-navigable, or when…
 G:codebase-design engineering architecture deep-modules seams testability interface-design design-it-twice
 U[2]:
   Shared vocabulary for designing deep modules
-  Use when the user wants to design or improve a module's interface, find deepening opportunities, decide where 
+  Use when the user wants to design or improve a module's interface, find deepening opportunities, decide…
 S[5]{n,action}:
   1,Codebase Design — Deep Modules
   2,When to use this skill
@@ -11,4 +11,4 @@ S[5]{n,action}:
   4,Codebase Design
   5,Glossary
 R[1]:
-  Follow repository conventions and verify changes
+  Pinned upstream commit 3cca18b368ae95cdbdebbff572ccafa662551015

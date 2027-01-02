@@ -1,15 +1,17 @@
 N:performance-optimization
-D:Route performance work from the artifact people already have into one measurement-led tuning brief. Use when the main job is locating the tightest latency, throughput, memory, bundle-size, or frame-budget bottleneck; choosing the right trace, query plan, load-test result, profiler capture, or CWV report; naming one bottleneck; and recommending one or two bounded optimizations with before/after verification. Route telemetry rollout to monitoring-observability, correctness diagnosis to debugging, structural cleanup to code-refactoring, validation-policy design to testing-strategies, and engine-specific capture interpretation to game-performance-profiler.
-G:performance optimization profiling bottleneck-analysis latency throughput memory bundle-size frame-budget query-plans web-vitals flamegraphs
-U[5]:
-  performance complaint arrives as trace/report/plan/profiler packet
-  bottleneck not yet isolated
-  need one or two bounded tuning moves
-  need before/after verification packet
-  need route-out to observability/debugging/refactoring/game profiler
+D:Route performance work from the artifact people already have into one measurement-led tuning brief. Use when the main job is locating the tightest latency, throughput, memory, bundle-size, or frame-budget bottleneck…
+G:performance-optimization engineering code-quality performance profiling bottleneck-analysis latency throughput memory bundle-size query-plans web-vitals
+U[4]:
+  Slow interactions, page loads, route transitions, API hot paths, query plans, memory growth, bundle…
+  Performance packets that arrive as traces, Lighthouse/CWV reports, flamegraphs, query plans, load-test…
+  Cross-domain performance asks spanning CLI/dev workflow, web/fullstack, product/ops, marketing/content…
+  Situations where you need one bounded tuning brief instead of a generic performance tip dump
 S[5]{n,action}:
-  1,Frame the complaint and decision target
-  2,Start from the intake packet already available
-  3,Choose one primary tuning mode
-  4,Name one bottleneck and recommend at most two changes
-  5,Verify before/after impact and route remaining work
+  1,surface: CLI/dev | frontend/page-load | API/service | database | async/capacity | report/dashboard |…
+  2,symptom: high latency | low throughput | memory growth | CPU saturation | slow query | large bundle | weak…
+  3,decision target: p50/p95/p99 latency; throughput; bundle size; memory ceiling; frame budget; CWV metric; or…
+  4,environment: local | CI benchmark | staging | production | target device/hardware | mixed/unknown
+  5,whether this is a regression; chronic hotspot; or vague complaint
+R[2]:
+  caching may improve latency but increase staleness or memory pressure
+  batching may improve throughput but hurt tail latency

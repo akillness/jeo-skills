@@ -939,13 +939,17 @@ test('High-frequency hook prefilters and deduplication caches suppress redundant
   assert.equal(strictBenign.flagged, false);
   assert.equal(f.calls().filter(c => c.op === 'moderate').length, 2);
 
-  // 2. Repeated AGY PreInvocation with identical lastUserInput hits prompt route cache without calling routeSkills twice.
+  // 2. Repeated AGY PreInvocation with identical lastUserInput deduplicates injected ephemeralMessage (returns {}) without calling routeSkills twice; a new prompt re-injects.
   const agy = createFixture({ agent: 'agy', profile: 'agy-dedupe', reviewMode: 'advisory' });
   const ev = { hook_event_name: 'PreInvocation', lastUserInput: 'Refactor module X', session_id: 'agy-s1' };
   const first = agy.invoke('codex-hook', ev, { targetAgent: 'agy' });
   const second = agy.invoke('codex-hook', ev, { targetAgent: 'agy' });
-  assert.deepEqual(second, first);
+  assert.ok(Array.isArray(first.injectSteps) && first.injectSteps.length === 1);
+  assert.deepEqual(second, {});
   assert.equal(agy.calls().filter(c => c.op === 'route-skills').length, 1);
+  const third = agy.invoke('codex-hook', { ...ev, lastUserInput: 'Debug module Y' }, { targetAgent: 'agy' });
+  assert.ok(Array.isArray(third.injectSteps) && third.injectSteps.length === 1);
+  assert.equal(agy.calls().filter(c => c.op === 'route-skills').length, 2);
 
   // Advisory PreToolUse also deduplicates identical repeated tool calls within TTL.
   const toolEv = { hookEventName: 'PreToolUse', conversationId: 'agy-s1', toolCall: { name: 'run_command', args: { CommandLine: 'git status' } } };
@@ -1036,7 +1040,7 @@ test('Korean prompt queries route to prompt-writing skills via scoreSkill and mo
   for (const s of [promptsChat, uiPrompting, gitingest]) assert.equal(scoreSkill(s, unrelated), 0);
   assert.deepEqual(await topNames(unrelated), []);
 });
-test('qev local backend defaults maxStateChars to 36000, honors JEV_QEV_MAX_STATE_CHARS, and plist uses 32768 ctx', async () => {
+test('qev local backend defaults maxStateChars to 36000, honors JEV_QEV_MAX_STATE_CHARS, and plist uses 12288 ctx', async () => {
   const root = mkdtempSync(join(tmpdir(), 'jev-qev-cap-'));
   fixtures.push(root);
   const prevHome = process.env.HOME;
@@ -1065,7 +1069,7 @@ test('qev local backend defaults maxStateChars to 36000, honors JEV_QEV_MAX_STAT
   assert.equal(JSON.parse(checkCustom.stdout).maxStateChars, 24000);
 
   const plistText = readFileSync(join(here, 'com.jeo-skills.qev-server.plist'), 'utf8');
-  assert.match(plistText, /<string>-c<\/string>\s*<string>32768<\/string>/);
+  assert.match(plistText, /<string>-c<\/string>\s*<string>12288<\/string>/);
   if (prevHome !== undefined) process.env.HOME = prevHome;
   if (prevProfile !== undefined) process.env.JEV_PROFILE = prevProfile;
   if (prevOverride !== undefined) process.env.JEV_QEV_MAX_STATE_CHARS = prevOverride;

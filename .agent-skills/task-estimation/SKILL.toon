@@ -1,12 +1,17 @@
 N:task-estimation
-D:Turn fuzzy work into one honest estimate packet by choosing the right sizing horizon, naming confidence and uncertainty, and separating discovery from delivery before anyone treats the number like a promise. Use for story points, t-shirt sizing, planning-poker prep, forecast-safe language, split-or-spike guidance, and cross-functional sizing across software, product/ops, GTM, or game work.
-G:task-estimation story-points t-shirt-sizing planning-poker forecasting uncertainty project-management game-development
-U[4]:
-  **Sprint candidate sizing**: relative estimate + anchors + handoff to planning
-  **Roadmap triage**: coarse bucket + uncertainty drivers + spike recommendation
-  **Forecast support**: range/assumptions note without converting the estimate into a promise
-  **Milestone or game work**: include QA/content/release burden instead of only code effort
-S[3]{n,action}:
-  1,Classify one primary mode
-  2,Choose the lightest honest estimate unit
-  3,Return one compact estimate packet with route-outs
+D:Turn fuzzy work into one honest estimate packet by choosing the right sizing horizon, naming confidence and uncertainty, and separating discovery from delivery before anyone treats the number like a promise. Use when…
+G:task-estimation utilities project-management story-points t-shirt-sizing planning-poker forecasting uncertainty game-development
+U[5]:
+  A user asks “how big is this?”, “how risky is this?”, or “how should we estimate this?”
+  A team needs story points, t-shirt sizing, planning-poker preparation, or confidence framing before a sprint…
+  A roadmap item, bug cluster, launch task, or game milestone needs an estimate without pretending it is…
+  Work is mixed enough that the first useful output is an estimate packet plus split/spike guidance
+  The estimate must surface dependencies, approvals, QA, release, content, or live-ops burden rather than only…
+S[5]{n,action}:
+  1,coarse-triage — rough sizing for intake; backlog cleanup; or roadmap comparison
+  2,sprint-candidate — relative sizing for near-term work
+  3,forecast-support — range-and-assumptions help for scope/date conversations
+  4,discovery-spike — estimate investigation/prototype work; not final delivery
+  5,milestone-cross-functional — work where engineering is only part of the burden
+R[1]:
+  Route decomposition to task-planning, daily coordination to standup-meeting, and retrospective process…

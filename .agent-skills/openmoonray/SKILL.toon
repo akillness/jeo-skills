@@ -1,18 +1,19 @@
 N:openmoonray
-D:Operate OpenMoonRay/openmoonray (v2026.51.0, Apache-2.0), the Academy Software Foundation production path-tracing renderer developed at DreamWorks with CPU and hybrid XPU rendering, the hdMoonray USD Hydra delegate, .rdl
+D:Operate OpenMoonRay/openmoonray (v2026.51.0, Apache-2.0), the Academy Software Foundation production path-tracing renderer developed at DreamWorks with CPU and hybrid XPU rendering, the hdMoonray USD Hydra delegate…
 G:openmoonray creative-media design moonray path-tracing hydra usd aswf vfx metal-xpu rendering
 U[5]:
-  Build or run DreamWorks/ASWF MoonRay (moonray, hdMoonray via usdrecord) using the CMake superbuild and VFX Ref
+  Build or run DreamWorks/ASWF MoonRay (moonray, hdMoonray via usdrecord) using the CMake superbuild and VFX…
   Prepare macOS (Apple silicon, macOS 14+) standalone or Houdini 21 builds with automatic Metal XPU support
   Prepare Rocky Linux 9 (x86_64) CPU, CUDA/OptiX XPU, or experimental Houdini 21 builds
-  Debug common environment traps (MOONRAY_WORK_ROOT, missing submodules/Git LFS, inherited DYLD_LIBRARY_PATH, Ke
+  Debug common environment traps (MOONRAY_WORK_ROOT, missing submodules/Git LFS, inherited DYLD_LIBRARY_PATH…
   Sibling Routing
 S[6]{n,action}:
   1,Run offline preflight first
   2,Plan for a heavy superbuild with submodules and Git LFS
-  3,The top-level repository is a super-repo; actual code lives across multiple git submodules and LFS assets. Clo
-  4,The CMake superbuild (building/CMakePresets.json) downloads and compiles the full VFX Reference Platform depen
+  3,The top-level repository is a super-repo; actual code lives across multiple git submodules and LFS assets.…
+  4,The CMake superbuild (building/CMakePresets.json) downloads and compiles the full VFX Reference Platform…
   5,Follow exact macOS (Apple silicon; macOS 14+) requirements (building/macOS/README.md)
-  6,Profiles: macos-vfx2026; macos-vfx2025; macos-vfx2025-houdini21 (Metal XPU is automatically enabled on Apple s
-R[1]:
+  6,Profiles: macos-vfx2026; macos-vfx2025; macos-vfx2025-houdini21 (Metal XPU is automatically enabled on Apple…
+R[2]:
   Pinned upstream commit 4d9c3df7ef165d6251f52465ca39df384828fb82
+  Do not use for real-time PBR engines (filament), browser Gaussian splatting (spark), or Blender procedural…

@@ -4,14 +4,12 @@ G:prioritize-features business pm-discovery pm-skills product-management priorit
 U[4]:
   Understand priorities: Confirm the product objective and success metrics
   Evaluate each feature against
-  Impact: How much does it move the needle on desired outcomes? Consider Opportunity Score if customer data is a
+  Impact: How much does it move the needle on desired outcomes? Consider Opportunity Score if customer data is…
   Effort: How much development, design, and coordination is required?
 S[6]{n,action}:
   1,Understand priorities: Confirm the product objective and success metrics
   2,Evaluate each feature against
-  3,Impact: How much does it move the needle on desired outcomes? Consider Opportunity Score if customer data is a
+  3,Impact: How much does it move the needle on desired outcomes? Consider Opportunity Score if customer data is…
   4,Effort: How much development; design; and coordination is required?
   5,Risk: How much uncertainty exists? What assumptions need testing?
   6,Strategic alignment: How well does it fit the product vision and current goals?
-R[1]:
-  Follow repository conventions and verify changes

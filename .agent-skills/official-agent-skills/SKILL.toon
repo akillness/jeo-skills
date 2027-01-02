@@ -1,6 +1,19 @@
 N:official-agent-skills
-D:Browse and install anthropics/skills official 19-skill catalog, marketplace plugins (document-skills, example-skills), Agent Skills spec pointer, and template.
-G:ai-agents skill-authoring workflow anthropics-skills
-U[5]:browse-catalog,install-plugin,spec-template-author,document-skills-route,license-audit
-S[4]:scripts/preflight.py,references/source.json,references/upstream.md,evals/evals.json
-R[3]:skill-standardization,write-a-skill,nvidia-skill-evaluator
+D:Browse, install, and reference anthropics/skills, the official Anthropic Agent Skills catalog and specification hosting 19 reference skills across documents (docx, pdf, pptx, xlsx, doc-coauthoring), design…
+G:official-agent-skills ai-agents skill-authoring anthropics-skills agent-skills document-skills example-skills catalog
+U[5]:
+  Adding the official anthropic-agent-skills marketplace (/plugin marketplace add anthropics/skills) and…
+  Consulting the Agent Skills specification pointer (spec/agent-skills-spec.md) or starter template/SKILL.md…
+  Mapping which of the 19 upstream skills/ directories already have local jeo-skills equivalents (pdf, docx…
+  Auditing THIRD_PARTY_NOTICES.md and per-skill LICENSE.txt files before vendoring or redistributing reference…
+  Routing out: use skill-standardization and write-a-skill for jeo-skills manifest/lint rules…
+S[6]{n,action}:
+  1,Run offline preflight first
+  2,Install selective plugins or individual skill directories
+  3,Claude Code marketplace
+  4,/plugin marketplace add anthropics/skills
+  5,/plugin install document-skills@anthropic-agent-skills
+  6,/plugin install example-skills@anthropic-agent-skills
+R[2]:
+  Pinned upstream commit e4bb5d960d87126ff3b3a8af1a104b7db67560ba
+  Do not use for jeo-skills catalog validation (route to skill-standardization) or quality scoring (route to…

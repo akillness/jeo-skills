@@ -1,5 +1,5 @@
 N:zeroshot
-D:Operate the-open-engine/zeroshot, the MIT-licensed agent orchestration system that routes a software task through a persistent graph of provider CLI agents, validators, worktree or Docker isolation, and optional PR deliv
+D:Operate the-open-engine/zeroshot, the MIT-licensed agent orchestration system that routes a software task through a persistent graph of provider CLI agents, validators, worktree or Docker isolation, and optional PR…
 G:zeroshot cli-tools ai-cli the-open-engine multi-agent coding-agents conductor worktree docker provider-routing pr-delivery auto-merge
 U[5]:
   Assess, install, update, or troubleshoot the-open-engine/zeroshot
@@ -13,5 +13,3 @@ S[5]{n,action}:
   3,Instructions
   4,1. Route one request to one mode
   5,2. Choose one product contract
-R[1]:
-  Follow repository conventions and verify changes

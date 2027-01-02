@@ -1,15 +1,20 @@
 N:database-schema-design
-D:Design storage-model and migration-safety packets for relational, document-heavy, and hybrid data systems. Use when the user needs entity ownership, constraints, indexes, staged schema changes, or queryable-vs-flexible field decisions across backend/fullstack products, internal ops tools, marketing/customer-data workflows, or game/live-ops systems. Route API contracts to api-design, auth-owned identity/session modeling to authentication-setup, verification to backend-testing, and reporting/telemetry follow-through to looker-studio-bigquery or monitoring-observability.
-G:database schema-design migrations indexing constraints relational nosql backend
-U[6]:
-  New schema design for product, ops, customer-data, or live-ops systems
-  Refactors with weak constraints, bad cardinality, or poor indexes
-  Queryable-vs-flexible field decisions for JSON/document metadata
-  Multi-tenant, audit-log, retention, and lifecycle boundary planning
-  Staged rollout / backfill / cleanup planning for live systems
-  Route-outs to API, auth, testing, reporting, and observability neighbors
-S[4]{n,action}:
-  1,Classify one primary storage-design packet
-  2,Gather the minimum credible evidence and choose the data lane
-  3,Model ownership, lifecycle, integrity, and query-critical fields
-  4,Plan rollout, route-outs, and one next move
+D:Design storage-model and migration-safety packets for relational, document-heavy, and hybrid data systems. Use when the user needs entity ownership, constraints, indexes, staged schema changes, or queryable-vs-flexible…
+G:database-schema-design web data database schema-design migrations indexing constraints relational nosql backend
+U[5]:
+  Design a new schema for a product feature, internal tool, admin workflow, customer-data surface, or…
+  Refactor an existing storage model with weak constraints, naming drift, poor cardinality modeling, or…
+  Decide which fields must be first-class columns or indexed document fields versus flexible metadata payloads
+  Plan multi-tenant, audit-log, entitlement, status-history, retention, or soft-delete boundaries
+  Review whether a migration is safe, staged realistically, and honest about backfills, compatibility windows…
+S[5]{n,action}:
+  1,What are the real business entities or aggregates?
+  2,Which reads; writes; filters; joins; or reports are highest value?
+  3,Is this greenfield design; live-system change; or schema cleanup?
+  4,Which rules are true business invariants versus temporary implementation convenience?
+  5,Which platform constraints already exist (database engine; ORM; hosted service; compliance; scale)?
+R[4]:
+  keys and ownership rules
+  uniqueness / nullability / defaults / state constraints
+  hottest reads, writes, filters, joins, or aggregate lookups
+  indexes and why each one exists

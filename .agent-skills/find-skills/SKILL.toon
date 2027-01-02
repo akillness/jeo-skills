@@ -1,5 +1,5 @@
 N:find-skills
-D:Discover and install Agent Skills from the public skills.sh ecosystem using the npx skills CLI. Route one request to search, quality triage, install, update, or authoring handoff. Use when the user asks "is there a skill
+D:Discover and install Agent Skills from the public skills.sh ecosystem using the npx skills CLI. Route one request to search, quality triage, install, update, or authoring handoff. Use when the user asks "is there a…
 G:find-skills ai-agents discovery npx-skills skills-sh agent-skills skill-discovery skill-registry skill-install vercel-labs
 U[5]:
   Check whether a published skill already solves the user's problem
@@ -12,5 +12,6 @@ S[4]{n,action}:
   2,-y / --yes skips confirmation prompts; including the CLI's own security
   3,--agent <runtime> targets one runtime instead of every detected one
   4,--copy vendors files instead of linking — the copy will not track upstream
-R[1]:
-  Follow repository conventions and verify changes
+R[2]:
+  Route one request to search, quality triage, install, update, or authoring handoff
+  Route browsing the local jeo-skills catalog to jeo-skill, in-repo skill retrieval and ranking to openspace…

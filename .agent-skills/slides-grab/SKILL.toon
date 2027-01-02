@@ -1,5 +1,5 @@
 N:slides-grab
-D:Generate, visually edit, and export beautiful HTML/CSS presentation decks with agents using slides-grab (NomaDamas, MIT) — the open-source Claude Design alternative and best harness + editor + linter for slides in Claude
+D:Generate, visually edit, and export beautiful HTML/CSS presentation decks with agents using slides-grab (NomaDamas, MIT) — the open-source Claude Design alternative and best harness + editor + linter for slides in…
 G:slides-grab web capture slide-generation presentation html-slides slide-editor pdf-export pptx-export card-news claude-design-alternative plugin
 U[5]:
   The user wants to generate a slide deck from a topic or source files and

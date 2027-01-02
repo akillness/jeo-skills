@@ -12,5 +12,3 @@ S[5]{n,action}:
   3,Nodes
   4,Edges
   5,Command
-R[1]:
-  Follow repository conventions and verify changes

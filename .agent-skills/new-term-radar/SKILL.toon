@@ -1,17 +1,16 @@
 N:new-term-radar
-D:Track newly emerging AI models, products, and breakout GitHub repositories and score downstream keyword opportunities using zhuyansen/new-term-radar (v0.6.1). Use when running daily/hourly AI term detection across X, Hug
+D:Track newly emerging AI models, products, and breakout GitHub repositories and score downstream keyword opportunities using zhuyansen/new-term-radar (v0.6.1). Use when running daily/hourly AI term detection across X…
 G:new-term-radar research intelligence ai-trends keyword-research seo google-trends mcp github-breakouts
-U[3]:
-  For broad source-catalog AI intelligence scouting unrelated to keyword/Trends scoring, use agent-pulse
-  For general market sizing or competitor teardowns without new-term-radar, use competitor-analysis or market-si
-  For validating SKILL.md format or catalog metadata, use skill-standardization
+U[1]:
+  Use when operating zhuyansen/new-term-radar (new-term-radar v0.6.1) to catch surging AI model/tool/repo…
 S[5]{n,action}:
   1,New Term Radar
   2,When to use this skill
   3,Route-outs
   4,Instructions
   5,1. Run offline environment and config preflight
-R[3]:
+R[4]:
+  Pinned upstream commit 6ae52fc0c978b77542ed4de268657804d8f8c669
   For broad source-catalog AI intelligence scouting unrelated to keyword/Trends scoring, use agent-pulse
-  For general market sizing or competitor teardowns without new-term-radar, use competitor-analysis or market-si
+  For general market sizing or competitor teardowns without new-term-radar, use competitor-analysis or…
   For validating SKILL.md format or catalog metadata, use skill-standardization

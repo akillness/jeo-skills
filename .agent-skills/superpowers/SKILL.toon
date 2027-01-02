@@ -1,6 +1,18 @@
 N:superpowers
-D:Run obra/superpowers 14-skill software engineering methodology (brainstorming, git worktrees, writing-plans, subagent TDD, two-stage code review, verification-before-completion).
-G:ai-agents orchestration workflow superpowers tdd
-U[5]:install-platform,brainstorm-design,plan-execute-tdd,review-verify,route-subskill
-S[4]:scripts/preflight.py,references/source.json,references/upstream.md,evals/evals.json
-R[3]:gstack,spec-kit,aidlc-workflows
+D:Run obra/superpowers, an agentic software engineering workflow suite enforcing Socratic brainstorming, git worktree isolation, micro-task planning, red-green-refactor TDD, two-stage code review, and fresh verification…
+G:superpowers ai-agents orchestration tdd brainstorming subagent-workflow worktrees code-review
+U[4]:
+  Installing or updating superpowers in Claude Code (/plugin install superpowers@claude-plugins-official or…
+  Executing the full disciplined development loop: brainstorming -> using-git-worktrees -> writing-plans ->…
+  Isolating root causes via systematic-debugging (4-phase cause tracing before edits) or dispatching…
+  Routing out: use gstack for founder/CEO/design/QA browser sprints, spec-kit for /speckit.* constitution…
+S[6]{n,action}:
+  1,Run offline preflight first to confirm host tools (git; claude; codex; gemini)
+  2,Install on the target coding agent platform
+  3,Claude Code (official marketplace): /plugin install superpowers@claude-plugins-official
+  4,Claude Code (Obra marketplace): /plugin marketplace add obra/superpowers-marketplace then /plugin install…
+  5,Gemini CLI: gemini extensions install https://github.com/obra/superpowers
+  6,Codex / OpenCode: Fetch .codex/INSTALL.md or .opencode/INSTALL.md directly from upstream pinned commit
+R[2]:
+  Pinned upstream commit 22f0b463e7a5e579904dd6211a520321035526f7
+  Do not use for role-based browser QA sprints (route to gstack) or Spec Kit CLI artifacts (route to spec-kit)

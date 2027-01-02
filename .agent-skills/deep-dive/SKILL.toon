@@ -1,16 +1,14 @@
 N:deep-dive
-D:Cross-runtime 2-stage pipeline for Claude Code, Codex/OMX, and Gemini/Antigravity/OMA: trace causal hypotheses, inject evidence into deep-interview style requirements crystallization, then hand off to the right runtime p
+D:Cross-runtime 2-stage pipeline for Claude Code, Codex/OMX, and Gemini/Antigravity/OMA: trace causal hypotheses, inject evidence into deep-interview style requirements crystallization, then hand off to the right runtime…
 G:deep-dive ai-agents orchestration
 U[4]:
-  User has a problem but doesn't know the root cause — needs investigation before requirements
+  User has a problem without a known root cause and needs investigation before defining requirements
   User says "deep dive", "deep-dive", "investigate deeply", "trace and interview"
-  User wants to understand existing system behavior before defining changes
-  Bug investigation: "Something broke and I need to figure out why, then plan the fix"
+  User wants to understand existing system behavior before planning changes (bug investigation or ambiguous…
+  The problem is ambiguous, causal, and evidence-heavy — jumping to code would waste cycles
 S[5]{n,action}:
   1,Phase 1: Initialize
   2,Phase 2: Lane Confirmation
   3,Phase 3: Trace Execution
-  4,Team Mode Orchestration
-  5,Trace Output Structure
-R[1]:
-  Follow repository conventions and verify changes
+  4,Phase 4: Interview with Trace Injection
+  5,Architecture: Reference-not-Copy

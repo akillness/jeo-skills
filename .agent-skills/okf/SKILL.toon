@@ -1,5 +1,5 @@
 N:okf
-D:Create, validate, and consume Google Open Knowledge Format (OKF) v0.1 bundles — YAML-frontmatter Markdown knowledge atoms for portable, interoperable AI-agent sharing. Routes: use okf-agent-memory for the separate OKF v0
+D:Create, validate, and consume Google Open Knowledge Format (OKF) v0.1 bundles — YAML-frontmatter Markdown knowledge atoms for portable, interoperable AI-agent sharing. Routes: use okf-agent-memory for the separate OKF…
 G:okf cli-tools automation-cli open-knowledge-format knowledge-bundle llm-wiki knowledge-graph metadata context-engineering interoperability yaml-frontmatter google
 U[5]:
   You need to create structured knowledge documents an AI agent can parse —

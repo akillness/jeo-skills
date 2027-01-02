@@ -446,7 +446,11 @@ if [ "$ACTION" = stop ]; then
   if [ "$(uname -s)" = Darwin ]; then
     real_home="$(eval echo ~"$(id -un)")"
     if [ "$HOME" = "$real_home" ]; then
-      for plist in "$HOME/Library/LaunchAgents/com.jeo-skills.qev-gateway.plist" "$HOME/Library/LaunchAgents/com.jeo-skills.qev-server.plist"; do
+          for plist in \
+        "$HOME/Library/LaunchAgents/com.jeo-skills.qev-gateway.plist" \
+        "$HOME/Library/LaunchAgents/com.jeo-skills.qev-server.plist" \
+        "$HOME/Library/LaunchAgents/com.jeo-skills.bge-m3-embed.plist" \
+        "$HOME/Library/LaunchAgents/com.jeo-skills.bge-reranker-v2-m3.plist"; do
         if [ -f "$plist" ]; then
           launchctl bootout "gui/$(id -u)" "$plist" >/dev/null 2>&1 || true
         fi
@@ -762,7 +766,7 @@ if [ "$STANDALONE_SETUP" = true ] && [ ! -f "$SCRIPT_DIR/jev-plugin.mjs" ] && [ 
   PUBLISH_FILES+=(jev-plugin.mjs)
 fi
 if [ "$STANDALONE_SETUP" = true ] && [ "$CONFIG_ONLY" != true ]; then
-  for opt_file in jev-gateway.mjs com.jeo-skills.qev-server.plist com.jeo-skills.qev-gateway.plist; do
+  for opt_file in jev-gateway.mjs routing-engine.mjs com.jeo-skills.qev-server.plist com.jeo-skills.qev-gateway.plist com.jeo-skills.bge-m3-embed.plist com.jeo-skills.bge-reranker-v2-m3.plist; do
     if [ ! -f "$SCRIPT_DIR/$opt_file" ] && curl -fsSL "$RAW_BASE/$opt_file" -o "$SETUP_STAGE/files/$opt_file" 2>/dev/null; then
       PUBLISH_FILES+=("$opt_file")
     fi

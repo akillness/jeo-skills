@@ -1,6 +1,18 @@
 N:serena
-D:Operate oraios/serena SolidLSP semantic code retrieval and symbol-level editing toolkit and MCP server (30+ languages, serena-agent).
-G:engineering code-navigation mcp serena solidlsp
-U[5]:install-setup,project-index,mcp-serving,symbol-edit,failure-triage
-S[4]:scripts/preflight.py,references/source.json,references/upstream.md,evals/evals.json
-R[4]:semble,codebase-search,codebase-memory-mcp,graphify
+D:Operate oraios/serena, a semantic coding agent toolkit and MCP server backed by SolidLSP language servers for symbol-level retrieval and editing across 30+ programming languages. Use when installing serena-agent with…
+G:serena engineering code-navigation solidlsp lsp symbol-editing mcp semantic-search
+U[4]:
+  Installing serena-agent properly via uv (uv tool install -p 3.13 serena-agent) or Docker…
+  Indexing repositories (serena project index), verifying language servers (serena project health-check), or…
+  Launching serena start-mcp-server for Claude Code, Codex, IDEs, or JetBrains (serena init -b JetBrains)
+  Routing out: use semble or codebase-search for zero-daemon fast search, codebase-memory-mcp for persistent…
+S[6]{n,action}:
+  1,Run offline preflight first to inspect uv; serena; serena-agent; and Python tools
+  2,Install via the upstream-recommended uv path (not marketplace shortcuts)
+  3,Upstream explicitly warns against installing Serena via MCP or plugin marketplaces because those wrappers…
+  4,Preferred installation
+  5,Verify Python version compatibility (>=3.11; <3.15 in pyproject.toml)
+  6,Initialize; index; and health-check the target repository
+R[2]:
+  Pinned upstream commit 23c06ff715409b2e9dc9be7ca26b7b2fbf356b7c
+  Do not use for lightweight AST/ripgrep search without LSP daemons (route to semble) or document+code…

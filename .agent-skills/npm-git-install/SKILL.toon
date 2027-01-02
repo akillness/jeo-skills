@@ -1,17 +1,15 @@
 N:npm-git-install
-D:Route Node package-delivery ambiguity into one install packet: temporary Git bridge, SHA-pinned shared bridge, private-auth Git path, tarball / npm pack artifact, workspace / file: inner-loop, or publish-first registry h
+D:Route Node package-delivery ambiguity into one install packet: temporary Git bridge, SHA-pinned shared bridge, private-auth Git path, tarball / npm pack artifact, workspace / file: inner-loop, or publish-first registry…
 G:npm-git-install cli-tools automation-cli npm pnpm yarn bun git github package-management node monorepo
 U[5]:
   The user wants to install a Node package from GitHub or another Git host
   The package is unpublished, forked, branch-pinned, tag-pinned, commit-pinned, or private
-  The package lives in a monorepo and the user is unsure whether Git install, workspace linking, tarball, or pub
-  The user asks about git+ssh, git+https, github:owner/repo, tarball installs, npm pack, or file: / workspace li
-  A shared dependency is still being treated like a temporary Git shortcut and someone needs to decide whether t
+  The package lives in a monorepo and the user is unsure whether Git install, workspace linking, tarball, or…
+  The user asks about git+ssh, git+https, github:owner/repo, tarball installs, npm pack, or file: / workspace…
+  A shared dependency is still being treated like a temporary Git shortcut and someone needs to decide whether…
 S[5]{n,action}:
   1,temporary-bridge-packet — unpublished fix; fork; PR branch; or short-lived bridge to unblock work now
   2,shared-bridge-packet — teammates or CI need the bridge too; so branch drift and lockfile stability matter
   3,private-auth-packet — the install path is private and the real risk is credential parity across local and CI
-  4,artifact-fallback-packet — raw Git source installs are too brittle; but a full registry workflow is still too 
-  5,workspace-inner-loop-packet — both the app and package are being developed together locally or inside a monore
-R[1]:
-  Follow repository conventions and verify changes
+  4,artifact-fallback-packet — raw Git source installs are too brittle; but a full registry workflow is still…
+  5,workspace-inner-loop-packet — both the app and package are being developed together locally or inside a…

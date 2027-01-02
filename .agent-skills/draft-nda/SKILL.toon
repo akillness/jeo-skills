@@ -1,5 +1,5 @@
 N:draft-nda
-D:Draft a detailed Non-Disclosure Agreement between two parties covering information types, jurisdiction, and clauses needing legal review. Use when creating confidentiality agreements or preparing an NDA for a partnership
+D:Draft a detailed Non-Disclosure Agreement between two parties covering information types, jurisdiction, and clauses needing legal review. Use when creating confidentiality agreements or preparing an NDA for a…
 G:draft-nda business pm-toolkit pm-skills product-management draft nda
 U[4]:
   $COMPANY_ONE_NAME: Name of the first party/company
@@ -12,5 +12,3 @@ S[5]{n,action}:
   3,Is this one-way (only one party shares) or mutual (both parties share)?
   4,What is the geographic jurisdiction?
   5,What is the intended duration of the NDA?
-R[1]:
-  Follow repository conventions and verify changes

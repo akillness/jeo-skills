@@ -10,5 +10,3 @@ S[4]{n,action}:
   2,Follow the workflow steps in this skill from top to bottom
   3,Validate outputs before moving to the next step
   4,Capture blockers and fallback path if any step fails
-R[1]:
-  Follow repository conventions and verify changes

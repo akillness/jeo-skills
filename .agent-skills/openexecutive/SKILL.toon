@@ -1,5 +1,5 @@
 N:openexecutive
-D:Operate SenteLabsAI/OpenExecutive, the Apache-2.0 self-hosted virtual executive team that answers business questions through one Executive persona backed by eight specialist Claude agents over FastAPI, Next.js, ChromaDB,
+D:Operate SenteLabsAI/OpenExecutive, the Apache-2.0 self-hosted virtual executive team that answers business questions through one Executive persona backed by eight specialist Claude agents over FastAPI, Next.js…
 G:openexecutive ai-agents agent-frameworks sentelabs multi-agent virtual-executive anthropic-claude fastapi nextjs chromadb rag self-hosted
 U[5]:
   Decide whether Open Executive fits a request, and pick local, Docker, or Fly.io
@@ -15,4 +15,4 @@ S[6]{n,action}:
   5,Keep company data out of Git. packages/core/company/ and .env are
   6,Never print secret or personal values. Report provider keys; tokens; and
 R[1]:
-  Follow repository conventions and verify changes
+  Route one request to one mode: fit-check the project

@@ -1,5 +1,5 @@
 N:game-design-theory
-D:Turn a game-design question into one falsifiable theory packet instead of a framework collage. Use when a designer must explain why a mechanic may create a player experience, analyze mechanics-dynamics-aesthetics, test a
+D:Turn a game-design question into one falsifiable theory packet instead of a framework collage. Use when a designer must explain why a mechanic may create a player experience, analyze mechanics-dynamics-aesthetics, test…
 G:game-design-theory game design-ui game-design mda mechanics-dynamics-aesthetics player-motivation core-loop design-hypothesis resource-loops decision-design playtesting
 U[5]:
   trace a mechanic through runtime behavior to a desired player experience
@@ -13,5 +13,3 @@ S[5]{n,action}:
   3,Instructions
   4,1. Freeze one design question
   5,2. Choose one primary lens
-R[1]:
-  Follow repository conventions and verify changes

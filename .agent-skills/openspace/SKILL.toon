@@ -1,11 +1,11 @@
 N:openspace
-D:Install OpenSpace, the skill management layer for AI agents, on its own and use it as the skill router for every host and model: a prompt-time hook ranks the installed catalog with OpenSpace's local BM25 (no LLM, no netw
+D:Install OpenSpace, the skill management layer for AI agents, on its own and use it as the skill router for every host and model: a prompt-time hook ranks the installed catalog with OpenSpace's local BM25 (no LLM, no…
 G:openspace ai-agents discovery skill-management skill-discovery skill-routing prompt-hook skill-retrieval skill-evaluation skill-evolution mcp agent-skills
 U[5]:
   The user wants to install OpenSpace so a host agent can act as a skill-finder over an existing skill catalog
   The user wants skill routing that works with any model: a prompt hook that picks skills before the model runs
   The user (or an agent) needs to retrieve/rank the best-fit skill for a task out of many installed skills
-  The user wants to know which installed skills actually work based on real execution outcomes, not just descrip
+  The user wants to know which installed skills actually work based on real execution outcomes, not just…
   The user wants controlled skill evolution (FIX / DERIVED / CAPTURED) driven by evidence from real runs
 S[6]{n,action}:
   1,install-as-skill-finder — install OpenSpace and wire it into host agents
@@ -14,5 +14,3 @@ S[6]{n,action}:
   4,evaluate-skill-quality — judge whether an installed skill is trustworthy from execution records
   5,evolve-skills — apply evidence-driven FIX / DERIVED / CAPTURED updates
   6,share-import-hub — publish a trusted skill or pull one from the local-first cloud hub
-R[1]:
-  Follow repository conventions and verify changes

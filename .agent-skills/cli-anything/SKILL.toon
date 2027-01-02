@@ -1,5 +1,5 @@
 N:cli-anything
-D:Make any software agent-native with HKUDS CLI-Anything — four routed modes: install ready-made harnesses via CLI-Hub (cli-hub list/search/info/install/launch), give agents the cli-hub-meta-skill for autonomous discovery,
+D:Make any software agent-native with HKUDS CLI-Anything — four routed modes: install ready-made harnesses via CLI-Hub (cli-hub list/search/info/install/launch), give agents the cli-hub-meta-skill for autonomous…
 G:cli-anything cli-tools developer-cli cli-hub agent-native computer-use cli-generation harness click repl json-output hkuds
 U[5]:
   The user wants an agent to control real software (image/video/audio
@@ -13,5 +13,3 @@ S[5]{n,action}:
   3,When not to use this skill
   4,Prerequisites
   5,Instructions
-R[1]:
-  Follow repository conventions and verify changes

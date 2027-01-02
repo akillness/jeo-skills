@@ -3,14 +3,12 @@ D:Identify 3-5 potential customer segments with demographics, JTBD, and product 
 G:market-segments business pm-market-research pm-skills product-management market segments
 U[4]:
   Market Exploration: Consider the full addressable market for $ARGUMENTS
-  Segmentation Criteria: Identify logical segmentation dimensions (behavioral, demographic, firmographic, needs-
+  Segmentation Criteria: Identify logical segmentation dimensions (behavioral, demographic, firmographic…
   Segment Definition: Create 3-5 distinct, non-overlapping customer segments
   Characterization: For each segment, synthesize profiles and validate distinctness
 S[5]{n,action}:
   1,Market Exploration: Consider the full addressable market for $ARGUMENTS
-  2,Segmentation Criteria: Identify logical segmentation dimensions (behavioral; demographic; firmographic; needs-
+  2,Segmentation Criteria: Identify logical segmentation dimensions (behavioral; demographic; firmographic…
   3,Segment Definition: Create 3-5 distinct; non-overlapping customer segments
   4,Characterization: For each segment; synthesize profiles and validate distinctness
   5,Opportunity Assessment: Evaluate market size; growth potential; and competitive intensity per segment
-R[1]:
-  Follow repository conventions and verify changes

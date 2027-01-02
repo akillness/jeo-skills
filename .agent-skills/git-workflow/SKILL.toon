@@ -1,22 +1,18 @@
 N:git-workflow
-D:Route local Git work into the safest next move: branch hygiene, selective staging, commit cleanup, merge-vs-rebase choice, conflict resolution, lease-safe pushes, and recovery from resets or bad history edits.
-G:git version-control branching commits rebasing conflicts recovery collaboration force-with-lease reflog
-U[6]:
-  preparing a branch for review
-  cleaning up commits safely
-  deciding merge vs rebase
-  resolving local Git conflicts
-  pushing rewritten history safely
-  recovering from resets or lost commits
+D:Route local Git work into the safest next move: branch hygiene, selective staging, commit cleanup, merge-vs-rebase choice, conflict resolution, lease-safe pushes, and recovery from resets or bad history edits. Use when…
+G:git-workflow utilities git version-control branching commits rebasing conflict-resolution recovery collaboration
+U[5]:
+  Create, rename, or clean up a branch before coding or review
+  Stage changes selectively and shape reviewable commits
+  Decide whether to merge or rebase onto an updated base branch
+  Resolve merge/rebase conflicts safely
+  Push a branch, set upstream, or update rewritten history with --force-with-lease
 S[6]{n,action}:
-  1,branch-and-stage hygiene
-  2,commit-shaping
-  3,sync-with-base
-  4,conflict-resolution
-  5,push-safety
-  6,undo-and-recovery
-R[4]:
-  `git status`
-  `git add -p`
-  `git push` with `--force-with-lease` (never unguarded force push)
-  `git reflog`
+  1,identify the current local Git state quickly
+  2,choose one safe workflow mode
+  3,recommend the smallest reversible fix that solves the problem
+  4,keep boundaries to review; debugging; planning; and hosted PR workflows explicit
+  5,references/collaboration-boundaries.md
+  6,references/mode-selection-and-command-packets.md
+R[1]:
+  Not for hosted PR review, repo administration, or sprint planning

@@ -1,6 +1,19 @@
 N:orca
-D:Operate stablyai/orca Git-worktree parallel coding-agent orchestration workspace and CLI (orca open, status --json, worktree create, orchestration, bots, server).
-G:utilities workspace cli orca worktree
-U[5]:worktree-isolation,agent-orchestration,daemon-remote-server,integration-dispatch,failure-triage
-S[4]:scripts/preflight.py,references/source.json,references/upstream.md,evals/evals.json
-R[3]:happy,ruflo,git-workflow
+D:Operate stablyai/orca, an agent orchestration workspace and CLI managing isolated Git worktrees, embedded terminals, multi-agent orchestration runs, Slack/Linear/Jira bot dispatches, and remote servers for Claude Code…
+G:orca utilities workspace git-worktree multi-agent orchestration terminals automation
+U[5]:
+  Installing Orca (brew install --cask orca) or launching the workspace (orca open, orca status --json)
+  Creating isolated Git worktrees bound to specific coding agents and prompts (orca worktree create --name ...…
+  Inspecting or orchestrating parallel agent runs (orca orchestration ..., orca agents ..., orca dispatch ...…
+  Wiring or troubleshooting Slack/Linear/Jira bot integrations (orca bots ...), automations (orca automations…
+  Routing out: use happy for encrypted mobile session handoff (happy claude), ruflo for swarm memory/hooks…
+S[6]{n,action}:
+  1,Run offline preflight first to confirm orca; git; node; and pnpm availability
+  2,Inspect workspace state before mutating worktrees
+  3,Check running app/CLI state with machine-readable JSON
+  4,Open or focus the desktop workspace when needed: orca open
+  5,Create isolated Git worktrees and launch parallel agents
+  6,Use orca worktree create with explicit repo; branch/name; agent; and prompt flags
+R[2]:
+  Pinned upstream commit 687383b94b9453d52e3dc368a87465a7ce5ebc58
+  Do not use for mobile E2E encrypted session relay (route to happy) or swarm memory frameworks (route to ruflo)

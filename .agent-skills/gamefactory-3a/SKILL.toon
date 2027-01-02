@@ -1,12 +1,11 @@
 N:gamefactory-3a
-D:Inspect, adopt, and operate OpenDCAI/GameFactory-3A at a pinned source revision. Use when building or improving games with 3AGameFactory across Unreal Engine 5, Unity, Godot 4, Blender, or Three.js; generating and verify
+D:Inspect, adopt, and operate OpenDCAI/GameFactory-3A at a pinned source revision. Use when building or improving games with 3AGameFactory across Unreal Engine 5, Unity, Godot 4, Blender, or Three.js; generating and…
 G:gamefactory-3a game tooling game-development 3a-game-generation multi-engine ue5 unity godot asset-qa
-U[5]:
+U[4]:
   Plan and structure new 3A game generation tasks using the 5-step lifecycle
   Generate or verify 3D objects, 3D scenes, skeletons/motion, concept images, audio, VFX, and CG videos
   Integrate generated assets and gameplay mechanics into UE5, Unity, Godot 4, Blender, or Three.js
-  Enforce the playability anti-cheat review gate (verifying recorded gameplay against 7 structural failure modes
-  Route tasks to upstream child skills (game-design, game-feel, game-cg-director, create-vfx-effects)
+  Enforce the playability anti-cheat review gate (verifying recorded gameplay against 7 structural failure…
 S[6]{n,action}:
   1,Clarify the Brief
   2,Identify: target engine; game genre; player loop; deliverables; visual style; budget; and acceptance criteria
@@ -14,5 +13,6 @@ S[6]{n,action}:
   4,Plan the Game
   5,Consult agent_skills/game_design/SKILL.md
   6,Structure narrative flow and chapter goals
-R[1]:
-  Follow repository conventions and verify changes
+R[2]:
+  Pinned upstream commit f9e927c04ed6abd1dd6f805d52638f1ffe884798
+  Route tasks to upstream child skills (game-design, game-feel, game-cg-director, create-vfx-effects)

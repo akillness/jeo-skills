@@ -1,6 +1,17 @@
 N:rollerskate-robot
-D:Simulate and control Xiaoxiaobai, an open-source 30cm 20-DOF humanoid robot with MuJoCo RL rollerskating policies and LLM interactions.
-G:ai-agents agent-frameworks cli rollerskate-robot xiaoxiaobai humanoid-robot
-U[5]:mujoco-simulation,reinforcement-learning-policy,hardware-bom-audit,esp32-motor-control,llm-voice-interaction
-S[4]:scripts/preflight.py,references/source.json,references/upstream.md,evals/evals.json
-R[3]:agent-frameworks,orchestration,experimentation
+D:Inspect, simulate, and control AI-FanGe/A-MicroRobot-that-can-Rollerskate (Xiaoxiaobai), an open-source 30cm desktop humanoid robot featuring 20 degrees of freedom, reinforcement learning locomotion/rollerskating…
+G:rollerskate-robot ai-agents agent-frameworks xiaoxiaobai humanoid-robot mujoco reinforcement-learning esp32 physical-agent
+U[3]:
+  Simulate and control Xiaoxiaobai, an open-source 30cm 20-DOF humanoid robot with MuJoCo RL rollerskating…
+  For complete trigger patterns: rollerskate-robot, xiaoxiaobai, humanoid-robot, mujoco…
+  Cross-routing boundaries: route out to agent-frameworks, orchestration, experimentation where appropriate
+S[6]{n,action}:
+  1,Run offline preflight first to confirm tool availability and pinned file integrity
+  2,Verify installation channels & environment prerequisites
+  3,Simulation setup: pip install mujoco mjlab
+  4,Model inspection: load hardware/ 3D STL/STEP and mjlab_xiaoxiaobai/ MJCF files
+  5,Policy runner: python -m mjlab_xiaoxiaobai.eval --policy rollerskate
+  6,Execute verified workflows & operations
+R[2]:
+  Pinned upstream commit f4de92baffe394cd82d5d7140f3a48c4ed7282d4
+  Do not use for purely simulated game agents (route to opengame) or industrial multi-axis robotic arms

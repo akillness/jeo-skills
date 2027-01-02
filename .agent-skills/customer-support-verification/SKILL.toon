@@ -1,5 +1,5 @@
 N:customer-support-verification
-D:Verify customer support work against the selected customer-case flow, full-thread evidence, account and canonical-thread matching, authority, financial approval, customer communication, eligible optional Trustpilot revie
+D:Verify customer support work against the selected customer-case flow, full-thread evidence, account and canonical-thread matching, authority, financial approval, customer communication, eligible optional Trustpilot…
 G:customer-support-verification business support customer verification mengto-skills codex-workflow
 U[5]:
   Before reporting completion of a SaaS support triage, account/access
@@ -14,4 +14,4 @@ S[5]{n,action}:
   4,Verify the universal flow
   5,Verify the selected scenario
 R[1]:
-  Follow repository conventions and verify changes
+  Not for performing the underlying support scenario itself — load

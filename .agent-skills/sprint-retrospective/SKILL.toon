@@ -1,9 +1,17 @@
 N:sprint-retrospective
-D:Facilitate sprint retrospectives, milestone postmortems, or iteration reviews by picking one retrospective mode, reviewing prior actions first, and turning completed work into a few owned process improvements. Use when the user needs remote/hybrid retro facilitation, action-item follow-through recovery, or post-sprint/post-milestone reflection. Route planning to task-planning, sizing to task-estimation, and daily coordination to standup-meeting.
-G:retrospective agile scrum postmortem facilitation follow-through
-U[3]:
-  **Sprint or milestone reflection**: after a sprint, release, launch slice, or demo milestone
-  **Remote or hybrid retro**: when participation or distributed facilitation needs a better mode
-  **Dead action items**: when retros keep generating actions that never land
-S[1]{n,action}:
-  1,Retrospective-Brief
+D:Facilitate sprint retrospectives, milestone postmortems, or iteration reviews that turn completed work into a few owned process improvements instead of another stale template ritual. Use when the user needs a…
+G:sprint-retrospective utilities project-management retrospective sprint-retro postmortem async-retro hybrid-retro agile game-development
+U[5]:
+  Run a sprint retrospective after a completed sprint, release slice, milestone, or rough iteration
+  Facilitate a retro for a remote, hybrid, or cross-functional team
+  Convert repeated team complaints into a few concrete process experiments
+  Review which retro actions are done, stale, blocked, or worth dropping
+  Pick a better retrospective mode instead of reusing a stale template
+S[5]{n,action}:
+  1,live-facilitated-retro
+  2,async-first-retro
+  3,hybrid-retro
+  4,milestone-postmortem
+  5,action-review-reset
+R[1]:
+  Route backlog planning to task-planning, sizing to task-estimation, daily coordination to standup-meeting…

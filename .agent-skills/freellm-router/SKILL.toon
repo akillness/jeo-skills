@@ -1,6 +1,17 @@
 N:freellm-router
-D:Self-host a single OpenAI-compatible /v1 endpoint aggregating free-tier LLM providers with automatic failover and quota tracking.
-G:ai-agents orchestration cli freellm llm-router gateway
-U[5]:gateway-deployment,rate-limit-failover,key-encryption-setup,quota-tracking,openai-v1-proxy
-S[4]:scripts/preflight.py,references/source.json,references/upstream.md,evals/evals.json
-R[3]:orchestration,agent-frameworks,cc-switch
+D:Deploy and operate jaredfreellm/FREELLM_INSTALL, a self-hosted OpenAI-compatible gateway combining multiple free-tier LLM providers into a resilient /v1 endpoint with automated health checks, intelligent rate-limit…
+G:freellm-router ai-agents orchestration freellm llm-router gateway failover quota-management openai-proxy
+U[3]:
+  Self-host a single OpenAI-compatible /v1 endpoint aggregating free-tier LLM providers with automatic…
+  For complete trigger patterns: freellm, llm-router, gateway, failover, quota-management, openai-proxy
+  Cross-routing boundaries: route out to orchestration, agent-frameworks, cc-switch where appropriate
+S[6]{n,action}:
+  1,Run offline preflight first to confirm tool availability and pinned file integrity
+  2,Verify installation channels & environment prerequisites
+  3,Python/uv launch: uv run freellm --port 8000
+  4,Docker deployment: docker run -p 8000:8000 jaredfreellm/freellm
+  5,Client configuration: OPENAI_BASE_URL=http://localhost:8000/v1
+  6,Execute verified workflows & operations
+R[2]:
+  Pinned upstream commit 30471459fb792d45362bf3f2396cc83cddf333a2
+  Do not use for enterprise multi-cloud cost billing or Kubernetes LLM clusters (route to cloud-data)

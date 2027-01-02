@@ -13,5 +13,3 @@ S[6]{n,action}:
   4,Choose construction per object. Use the routing table below. Search for the missing decision
   5,Set quality targets and discover tools. State what the object must withstand at overview
   6,Build a convincing first view. Keep the user's stack. Reuse shared scripts; renderer setup
-R[1]:
-  Follow repository conventions and verify changes

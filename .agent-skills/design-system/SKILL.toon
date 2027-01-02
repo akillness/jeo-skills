@@ -1,17 +1,18 @@
 N:design-system
-D:Define or refactor a shared frontend UI system before polishing one screen at a time. Use when the user needs token governance, visual-language rules, primitive naming, page-system direction, cross-product consistency, o
+D:Define or refactor a shared frontend UI system before polishing one screen at a time. Use when the user needs token governance, visual-language rules, primitive naming, page-system direction, cross-product consistency…
 G:design-system web design frontend ui ux design-tokens governance visual-language accessibility
 U[5]:
   Define or refactor a shared design system for a product, product suite, or app + marketing surface
   Set token policy for color, typography, spacing, radius, elevation, motion, and breakpoint scales
   Choose primitive naming rules, contribution boundaries, and reusable visual-language conventions
-  Create a coherent system direction for landing pages, dashboards, forms, and component libraries that must fee
-  Turn vague requests like “our UI feels inconsistent” into a system-level direction packet instead of a one-off
+  Create a coherent system direction for landing pages, dashboards, forms, and component libraries that must…
+  Turn vague requests like “our UI feels inconsistent” into a system-level direction packet instead of a…
 S[5]{n,action}:
   1,Foundations mode — tokens; scales; naming; motion; density; breakpoint policy
-  2,Cross-surface alignment mode — landing page + dashboard + app-shell consistency; shared hierarchy; shared bran
-  3,Primitive governance mode — when the team needs rules for primitive naming; ownership; contribution boundaries
+  2,Cross-surface alignment mode — landing page + dashboard + app-shell consistency; shared hierarchy; shared…
+  3,Primitive governance mode — when the team needs rules for primitive naming; ownership; contribution…
   4,System handoff mode — package already-decided system rules into a concise artifact for design/dev execution
-  5,System review mode — assess whether inconsistency is really a design-system problem or should route to a neigh
-R[1]:
+  5,System review mode — assess whether inconsistency is really a design-system problem or should route to a…
+R[2]:
   show one token naming pattern
+  show one page-system contrast between landing and dashboard surfaces

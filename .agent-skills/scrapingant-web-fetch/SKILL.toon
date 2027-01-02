@@ -1,5 +1,5 @@
 N:scrapingant-web-fetch
-D:Fetch live web pages for agents through ScrapingAnt's hosted MCP server (https://api.scrapingant.com/mcp) with headless-Chrome rendering, rotating datacenter/residential proxies, Cloudflare and anti-bot handling, and LLM
+D:Fetch live web pages for agents through ScrapingAnt's hosted MCP server (https://api.scrapingant.com/mcp) with headless-Chrome rendering, rotating datacenter/residential proxies, Cloudflare and anti-bot handling, and…
 G:scrapingant-web-fetch cli-tools search-cli scrapingant mcp web-scraping markdown anti-bot cloudflare headless-chrome residential-proxy js-rendering
 U[5]:
   A normal fetch/WebFetch returns 403/429, a Cloudflare interstitial, or a
@@ -11,5 +11,3 @@ S[3]{n,action}:
   1,Sign up at scrapingant.com?ref=ztewzmv&tm_source=readme
   2,Export it in the shell profile — never commit it; never echo it; never paste
   3,Confirm the environment is ready (read-only; no network writes)
-R[1]:
-  Follow repository conventions and verify changes

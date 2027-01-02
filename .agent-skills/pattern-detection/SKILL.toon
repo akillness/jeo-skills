@@ -1,13 +1,16 @@
 N:pattern-detection
-D:Route repeated pattern, rule, and anomaly work into one detection packet before suggesting tools or fixes. Use when the user needs reusable scans, suspicious repeated shapes, grouped outlier candidates, or first-pass anomaly triage across code, logs/events, telemetry, and metric tables.
-G:patterns anomalies outliers structural-search telemetry detection routing
-U[4]:
-  **Code scanning**: Repeated risky code-shape hunting and rule drafts
-  **Log/event clustering**: Group noisy signatures before root-cause triage
-  **Metric anomaly triage**: Flag suspicious windows and cohorts before analysis
-  **Route-outs**: Hand diagnosis, reporting, remediation, and alert ops to adjacent skills
+D:Route repeated pattern, rule, and anomaly work into one detection packet before suggesting tools or fixes. Use when the user needs reusable scans, suspicious repeated shapes, grouped outlier candidates, or first-pass…
+G:pattern-detection research data-analysis patterns anomalies outliers structural-search telemetry detection routing
+U[5]:
+  The main job is finding repeated shapes or suspicious irregularities, not fully explaining or fixing them yet
+  The user needs a reusable scan, shortlist, grouped candidate set, or anomaly triage across code…
+  The prompt is really asking "what patterns keep showing up?", "what looks off?", or "what should we inspect…
+  The user needs confidence notes, false-positive risks, or the fastest validation step, not a raw wall of hits
+  The request mentions patterns, anomalies, outliers, repeated failures, suspicious spikes, odd cohorts, rule…
 S[4]{n,action}:
-  1,text-prefilter packet
-  2,structural-code-rule packet
-  3,log-event-pattern packet
-  4,metric-anomaly packet
+  1,Prefer text-prefilter when the fastest win is to narrow the search space cheaply
+  2,Prefer structural-code-rule when plain text matching is too noisy or misses true code shape
+  3,Prefer log-event-pattern when volume; spread; parser quality; or cohort grouping matters more than…
+  4,Prefer metric-anomaly when the user cares about spikes; drift; cohorts; or time-window irregularities
+R[1]:
+  Route root-cause incident work to log-analysis, KPI/business explanation to data-analysis, repo tracing to…

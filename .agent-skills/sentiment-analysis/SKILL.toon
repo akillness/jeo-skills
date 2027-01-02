@@ -1,5 +1,5 @@
 N:sentiment-analysis
-D:Analyze user feedback data to identify segments with sentiment scores, JTBD, and product satisfaction insights. Use when analyzing user feedback at scale, running sentiment analysis on reviews or surveys, or identifying 
+D:Analyze user feedback data to identify segments with sentiment scores, JTBD, and product satisfaction insights. Use when analyzing user feedback at scale, running sentiment analysis on reviews or surveys, or…
 G:sentiment-analysis business pm-market-research pm-skills product-management sentiment analysis
 U[4]:
   Data Ingestion: Read all feedback sources and create a working inventory
@@ -13,5 +13,3 @@ S[6]{n,action}:
   4,Sentiment Scoring: Assign sentiment scores (-1 to +1) for overall satisfaction per segment
   5,Impact Assessment: Prioritize insights by frequency; severity; and business impact
   6,Synthesis: Create segment profiles with consolidated insights
-R[1]:
-  Follow repository conventions and verify changes

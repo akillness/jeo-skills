@@ -1,24 +1,18 @@
 N:state-management
-D:Choose the smallest viable React/fullstack state owner before comparing libraries. Use when the user needs to classify local UI state, shared subtree/Context state, URL or form state, server-state caches, or client workflow stores such as Zustand / Redux Toolkit / Jotai. Triggers on: global state, prop drilling, Context vs Zustand, Redux Toolkit vs Zustand, server state vs client state, React Router state management, optimistic updates, URL state, form state, and too much state in one store.
-G:state-management react context zustand redux-toolkit jotai tanstack-query server-state client-state url-state form-state react-router optimistic-updates
+D:Choose the smallest viable React/fullstack state owner before comparing libraries. Use when the user needs to classify local UI state, shared subtree/Context state, URL or form state, server-state caches, or client…
+G:state-management web frontend react context redux-toolkit zustand jotai tanstack-query client-state server-state
 U[5]:
-  Pick one primary state packet before naming any tool
-  Separate URL/form/server/client-workflow ownership cleanly
-  Compare stores only after non-store packets are removed
-  Call out the tempting wrong owner explicitly
-  Produce a short ownership brief with route-outs
-S[7]{n,action}:
-  1,Pick one primary packet
-  2,Choose the smallest owner
-  3,Run the anti-pattern check
-  4,Compare client-store options only if a client-workflow packet remains
-  5,Name mixed architectures directly
-  6,Route adjacent work out immediately
-  7,Produce one ownership brief
-R[6]:
-  react-best-practices
-  api-design
-  debugging
-  design-system
-  design-system
-  responsive-design
+  Decide whether a frontend problem is local UI state, shared subtree state, URL/navigation state, form state…
+  Turn vague requests like “we need state management” into a concrete ownership recommendation
+  Choose between Context, Zustand, Redux Toolkit, Jotai, TanStack Query, or router-native ownership without…
+  Stop “one store for everything” proposals before implementation starts
+  Produce a short ownership brief for implementation or review
+S[6]{n,action}:
+  1,local-ui — toggles; open panels; inline edit state; active row; one-feature transient state
+  2,shared-subtree — theme; auth snapshot; locale; feature flags; moderate shell state
+  3,url-navigation — filters; sort order; pagination; selected tab; deep-linkable view state
+  4,form-lifecycle — dirty/touched state; validation; submission lifecycle; async submit errors
+  5,server-state — fetched data; caching; invalidation; revalidation; optimistic server updates
+  6,client-workflow — cross-page drafts; undo; multi-step coordination; offline edits; long-lived workflow state
+R[1]:
+  one universal store for unrelated lifecycles

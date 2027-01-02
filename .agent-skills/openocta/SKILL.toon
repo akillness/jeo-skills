@@ -1,5 +1,5 @@
 N:openocta
-D:Operate openocta/openocta, the Apache-2.0 desktop and service AIOps agent for natural-language inspection, alert analysis, data queries, remediation, local knowledge, Skills, MCP, channels, and webhooks. Route one reques
+D:Operate openocta/openocta, the Apache-2.0 desktop and service AIOps agent for natural-language inspection, alert analysis, data queries, remediation, local knowledge, Skills, MCP, channels, and webhooks. Route one…
 G:openocta infrastructure observability aiops itops sre desktop-agent gateway monitoring knowledge-vault mcp skills
 U[5]:
   Decide whether OpenOcta fits an IT operations, SRE, DBA, cloud, network, or
@@ -12,5 +12,6 @@ S[4]{n,action}:
   2,v1.0.8 also publishes Linux DEB; RPM; and tar archives. The package scripts
   3,Desktop mode binds the gateway to the local machine. Service mode can listen
   4,Building from source is a different path from installing a signed release
-R[1]:
-  Follow repository conventions and verify changes
+R[2]:
+  Route one request to fit check, release install or upgrade, gateway and model configuration, security…
+  Route generic observability design to monitoring-observability and raw log triage to log-analysis

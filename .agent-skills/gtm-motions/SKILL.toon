@@ -1,17 +1,12 @@
 N:gtm-motions
-D:Identify the best GTM motions and tools across 7 motion types: Inbound, Outbound, Paid Digital, Community, Partners, ABM, and PLG. Use when selecting marketing channels, choosing between inbound and outbound strategy, or
+D:Identify the best GTM motions and tools across 7 motion types: Inbound, Outbound, Paid Digital, Community, Partners, ABM, and PLG. Use when selecting marketing channels, choosing between inbound and outbound strategy…
 G:gtm-motions business pm-go-to-market pm-skills product-management gtm motions
-U[5]:
-  Selecting marketing channels for your product
-  Choosing between inbound vs outbound strategy
-  Building your GTM toolkit and tech stack
-  Evaluating PLG vs traditional sales motion
-  Planning cross-channel marketing campaigns
+U[2]:
+  Identify and evaluate the best go-to-market motions for your product
+  This skill analyzes seven proven GTM approaches with specific tools and tactics to help you build a balanced…
 S[5]{n,action}:
   1,Price point and ACV (contract value)
   2,Sales cycle length
   3,Buyer type and decision-making process
   4,Product complexity and learning curve
   5,Target market size and concentration
-R[1]:
-  Follow repository conventions and verify changes

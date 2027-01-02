@@ -1,5 +1,5 @@
 N:vox-director
-D:Turn ONE topic into a finished Vox-style paper-collage explainer / ad video, end to end on the Atlas Cloud API + local ffmpeg — script, collage keyframes, motion, voice-over, music, captions, all automated. Use this when
+D:Turn ONE topic into a finished Vox-style paper-collage explainer / ad video, end to end on the Atlas Cloud API + local ffmpeg — script, collage keyframes, motion, voice-over, music, captions, all automated. Use this…
 G:vox-director creative-media video vox-video collage-video motion-collage paper-collage explainer-video atlas-cloud ffmpeg
 U[2]:
   The look is born in the IMAGE step. Each beat is a finished collage poster made by a
@@ -11,5 +11,3 @@ S[6]{n,action}:
   4,Motion. python3 scripts/clips.py out/<project>
   5,Voice + music. python3 scripts/audio.py out/<project>
   6,Assemble. python3 scripts/assemble.py out/<project>
-R[1]:
-  Follow repository conventions and verify changes

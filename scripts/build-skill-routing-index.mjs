@@ -16,7 +16,7 @@
  */
 
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, realpathSync, renameSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, renameSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -40,11 +40,11 @@ const GENERIC_NON_ANCHOR_TOKENS = new Set([
 
 const NEGATIVE_SENTENCE_RE = new RegExp(
   [
-    '\\b(?:do not use|don\'t use|never use|not for|not meant for|avoid using|skip when|outside scope)\\b',
+    '\\b(?:do not use|don\'t use|never use|not for|not meant for|is not an?|avoid using|skip when|outside scope)\\b',
     '(?:^|[;:])\\s*(?:route|redirect|defer|hand off|delegate)\\b[^.]*\\bto\\b',
     '\\broute\\s+[^.;]{3,120}\\bto\\s+`?[a-z0-9][a-z0-9-]+`?',
     '\\buse\\s+`?[a-z0-9][a-z0-9-]+`?\\s+instead\\b',
-    '\\binstead of\\s+(?:using\\s+)?`?[a-z0-9][a-z0-9-]+`?',
+    '\\binstead of\\s+(?:using\\s+)?(?:`[a-z0-9][a-z0-9-]+`|[a-z0-9]+-[a-z0-9-]+)',
   ].join('|'),
   'i'
 );
@@ -238,8 +238,27 @@ function readToonTriggers(skillPath, sourcePath = null, catalogDir = join(REPO_R
         const toonPath = join(baseDir, toonRel);
         if (!existsSync(toonPath)) continue;
         const txt = readFileSync(toonPath, 'utf8');
-        const lines = txt.split('\n').filter(l => /^(?:D:|T:|W:|U:|triggers?:|when:)/i.test(l.trim())).slice(0, 4);
-        const cleaned = lines.join(' ').replace(/\s+/g, ' ').slice(0, 240);
+        const collected = [];
+        let inU = false;
+        for (const rawLine of txt.split('\n')) {
+          const trimmed = rawLine.trim();
+          if (/^U\[\d+\]:/i.test(trimmed)) { inU = true; continue; }
+          if (inU) {
+            if (/^[A-Z](?:\[\d+\])?[:{]/.test(trimmed)) {
+              inU = false;
+            } else if (trimmed && !/^(?:not for|do not use|don't use|never use|route\b.*\bto\b|avoid using)\b/i.test(trimmed)) {
+              collected.push(trimmed);
+              if (collected.length >= 6) break;
+              continue;
+            } else {
+              continue;
+            }
+          }
+          if (/^(?:G:|T:|W:|U:|triggers?:|when:)/i.test(trimmed)) {
+            collected.push(trimmed.replace(/^[A-Za-z]+:\s*/, ''));
+          }
+        }
+        const cleaned = collected.join(' ').replace(/\s+/g, ' ').trim().slice(0, 240);
         if (cleaned) return cleaned;
       } catch {
         /* continue */
@@ -338,8 +357,11 @@ function parseCliArgs(argv) {
     embedUrl: DEFAULT_EMBED_URL,
     embedModel: DEFAULT_EMBED_MODEL,
     batchSize: 16,
+    concurrency: 4,
     skipEmbed: false,
     includeExpanded: null,
+    includeLocalSkills: false,
+    forceFullEmbed: false,
   };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
@@ -348,11 +370,72 @@ function parseCliArgs(argv) {
     else if (a === '--embed-url') opts.embedUrl = argv[++i];
     else if (a === '--embed-model') opts.embedModel = argv[++i];
     else if (a === '--batch-size') opts.batchSize = Number(argv[++i]) || 16;
+    else if (a === '--concurrency') opts.concurrency = Math.max(1, Math.min(8, Number(argv[++i]) || 4));
     else if (a === '--skip-embed') opts.skipEmbed = true;
     else if (a === '--include-expanded') opts.includeExpanded = true;
     else if (a === '--no-expanded') opts.includeExpanded = false;
+    else if (a === '--include-local-skills') opts.includeLocalSkills = true;
+    else if (a === '--force-full-embed') opts.forceFullEmbed = true;
   }
   return opts;
+}
+
+function sha256Text(text) {
+  return createHash('sha256').update(String(text || '')).digest('hex').slice(0, 24);
+}
+
+function readLocalSkillEntry(skillDir, name) {
+  const mdPath = join(skillDir, 'SKILL.md');
+  const raw = readFileSync(mdPath, 'utf8');
+  if (!raw.startsWith('---')) return null;
+  const end = raw.indexOf('\n---', 3);
+  if (end <= 0) return null;
+  const fm = raw.slice(3, end);
+  let desc = '';
+  const lines = fm.split('\n');
+  for (let i = 0; i < lines.length; i++) {
+    const m = lines[i].match(/^description:\s*(.*)$/);
+    if (!m) continue;
+    const v = m[1].trim();
+    if (v === '>' || v === '|-' || v === '>-' || v === '|') {
+      const parts = [];
+      for (let j = i + 1; j < lines.length && /^[ \t]+/.test(lines[j]); j++) parts.push(lines[j].trim());
+      desc = parts.join(' ').trim();
+    } else {
+      desc = v.replace(/^['"]|['"]$/g, '').trim();
+    }
+    break;
+  }
+  if (!desc || desc.length < 15) return null;
+  return {
+    name,
+    category: 'local',
+    subcategory: 'installed',
+    path: `${name}/SKILL.md`,
+    tags: ['local-skill', ...name.split('-').filter(t => t.length >= 2).slice(0, 5)],
+    description: desc,
+    local: true,
+  };
+}
+
+async function embedDocsWithPool(endpoint, model, texts, batchSize, concurrency) {
+  const results = new Array(texts.length);
+  const chunks = [];
+  for (let i = 0; i < texts.length; i += batchSize) {
+    chunks.push({ start: i, items: texts.slice(i, i + batchSize) });
+  }
+  let cursor = 0;
+  async function worker() {
+    while (cursor < chunks.length) {
+      const idx = cursor++;
+      const chunk = chunks[idx];
+      const vecs = await embedBatch(endpoint, model, chunk.items);
+      for (let j = 0; j < vecs.length; j++) results[chunk.start + j] = vecs[j];
+    }
+  }
+  const workers = Array.from({ length: Math.min(concurrency, chunks.length) }, () => worker());
+  await Promise.all(workers);
+  return results;
 }
 
 async function main() {
@@ -369,9 +452,23 @@ async function main() {
       if (!exp || typeof exp.name !== 'string' || seenNames.has(exp.name)) continue;
       if (opts.includeExpanded === true || existsSync(join(sharedSkillsRoot, `${exp.name}/SKILL.md`))) {
         seenNames.add(exp.name);
-        baseSkills.push(exp);
+        baseSkills.push({ ...exp, expanded: true });
       }
     }
+  }
+  if (opts.includeLocalSkills && existsSync(sharedSkillsRoot)) {
+    try {
+      for (const dent of readdirSync(sharedSkillsRoot, { withFileTypes: true })) {
+        if (!dent.isDirectory() || dent.name.startsWith('.') || seenNames.has(dent.name)) continue;
+        const localMd = join(sharedSkillsRoot, dent.name, 'SKILL.md');
+        if (!existsSync(localMd)) continue;
+        const entry = readLocalSkillEntry(join(sharedSkillsRoot, dent.name), dent.name);
+        if (entry) {
+          seenNames.add(dent.name);
+          baseSkills.push(entry);
+        }
+      }
+    } catch { /* ignore unreadable shared root */ }
   }
   const skills = baseSkills;
   const validSkillSet = new Set(skills.map(s => s.name));
@@ -398,12 +495,16 @@ async function main() {
       toonHint,
     ].filter(Boolean).join('. ');
 
+    const posDocSha256 = sha256Text(posDoc);
     posDocs.push(posDoc);
 
     let negVecIndex = -1;
+    let negDocSha256 = null;
     if (negativeText) {
       negVecIndex = negJobs.length;
-      negJobs.push({ skillIndex: i, text: `${s.name} (${s.category || ''}/${s.subcategory || ''}): ${negativeText}` });
+      const negText = `${s.name} (${s.category || ''}/${s.subcategory || ''}): ${negativeText}`;
+      negDocSha256 = sha256Text(negText);
+      negJobs.push({ skillIndex: i, name: s.name, text: negText, sha256: negDocSha256 });
     }
 
     entries.push({
@@ -412,6 +513,8 @@ async function main() {
       subcategory: s.subcategory || '',
       path: String(s.path || `${s.name}/SKILL.md`).replace(/\\/g, '/'),
       ...(s.source_path ? { sourcePath: String(s.source_path).replace(/\\/g, '/') } : {}),
+      ...(s.expanded ? { expanded: true } : {}),
+      ...(s.local ? { local: true } : {}),
       tags,
       triggers,
       positiveText,
@@ -419,6 +522,8 @@ async function main() {
       redirects,
       capabilities,
       toonHint,
+      posDocSha256,
+      ...(negDocSha256 ? { negDocSha256 } : {}),
       posVecIndex: i,
       negVecIndex,
     });
@@ -430,36 +535,85 @@ async function main() {
   let posVecs = [];
   let negVecs = [];
 
-  if (!opts.skipEmbed) {
-    console.log(`Embedding ${posDocs.length} positive skill docs + ${negJobs.length} negative boundary clauses via ${opts.embedUrl}...`);
-    for (let i = 0; i < posDocs.length; i += opts.batchSize) {
-      const chunk = posDocs.slice(i, i + opts.batchSize);
-      const vecs = await embedBatch(opts.embedUrl, opts.embedModel, chunk);
-      posVecs.push(...vecs);
-      if ((i / opts.batchSize) % 8 === 0) {
-        process.stdout.write(`  pos ${Math.min(i + opts.batchSize, posDocs.length)}/${posDocs.length}\r`);
-      }
-    }
-    console.log(`  pos ${posDocs.length}/${posDocs.length} done.`);
-
-    const negTexts = negJobs.map(j => j.text);
-    for (let i = 0; i < negTexts.length; i += opts.batchSize) {
-      const chunk = negTexts.slice(i, i + opts.batchSize);
-      const vecs = await embedBatch(opts.embedUrl, opts.embedModel, chunk);
-      negVecs.push(...vecs);
-    }
-    console.log(`  neg ${negTexts.length}/${negTexts.length} done.`);
-    dim = posVecs[0]?.length || 0;
-  }
-
-  const { globalMeanHub, categoryCentroids } = computeHubScoresAndCentroids(entries, posVecs, dim);
-
-  // Pack float32 binary: [all posVecs..., all negVecs...]
   mkdirSync(opts.outDir, { recursive: true });
   const binFile = 'routing-index.v1.f32';
   const jsonFile = 'routing-index.v1.json';
   const binPath = join(opts.outDir, binFile);
   const jsonPath = join(opts.outDir, jsonFile);
+
+  if (!opts.skipEmbed) {
+    const prevPos = new Map();
+    const prevNeg = new Map();
+    let prevDim = 0;
+    if (!opts.forceFullEmbed && existsSync(jsonPath) && existsSync(binPath)) {
+      try {
+        const prevMeta = JSON.parse(readFileSync(jsonPath, 'utf8'));
+        if (prevMeta?.embedModel === opts.embedModel && prevMeta?.dim > 0 && Array.isArray(prevMeta?.skills)) {
+          const buf = readFileSync(binPath);
+          const f32 = new Float32Array(buf.buffer, buf.byteOffset, Math.floor(buf.byteLength / 4));
+          prevDim = prevMeta.dim;
+          const pOff = prevMeta.posOffset || 0;
+          const nOff = prevMeta.negOffset || prevMeta.skills.length;
+          for (const ps of prevMeta.skills) {
+            if (ps?.posDocSha256 && Number.isInteger(ps.posVecIndex) && (pOff + ps.posVecIndex + 1) * prevDim <= f32.length) {
+              const start = (pOff + ps.posVecIndex) * prevDim;
+              prevPos.set(`${ps.name}\0${ps.posDocSha256}`, f32.slice(start, start + prevDim));
+            }
+            if (ps?.negDocSha256 && Number.isInteger(ps.negVecIndex) && ps.negVecIndex >= 0 && (nOff + ps.negVecIndex + 1) * prevDim <= f32.length) {
+              const start = (nOff + ps.negVecIndex) * prevDim;
+              prevNeg.set(`${ps.name}\0${ps.negDocSha256}`, f32.slice(start, start + prevDim));
+            }
+          }
+        }
+      } catch {
+        prevPos.clear();
+        prevNeg.clear();
+        prevDim = 0;
+      }
+    }
+
+    posVecs = new Array(posDocs.length);
+    const missingPosIdx = [];
+    const missingPosTexts = [];
+    for (let i = 0; i < entries.length; i++) {
+      const hit = prevPos.get(`${entries[i].name}\0${entries[i].posDocSha256}`);
+      if (hit && prevDim > 0) {
+        posVecs[i] = hit;
+      } else {
+        missingPosIdx.push(i);
+        missingPosTexts.push(posDocs[i]);
+      }
+    }
+    negVecs = new Array(negJobs.length);
+    const missingNegIdx = [];
+    const missingNegTexts = [];
+    for (let i = 0; i < negJobs.length; i++) {
+      const hit = prevNeg.get(`${negJobs[i].name}\0${negJobs[i].sha256}`);
+      if (hit && prevDim > 0) {
+        negVecs[i] = hit;
+      } else {
+        missingNegIdx.push(i);
+        missingNegTexts.push(negJobs[i].text);
+      }
+    }
+
+    const reusedPos = posDocs.length - missingPosTexts.length;
+    const reusedNeg = negJobs.length - missingNegTexts.length;
+    console.log(`Embedding index: reused ${reusedPos}/${posDocs.length} pos, ${reusedNeg}/${negJobs.length} neg; embedding ${missingPosTexts.length} pos, ${missingNegTexts.length} neg via ${opts.embedUrl}...`);
+    if (missingPosTexts.length > 0) {
+      const newPosVecs = await embedDocsWithPool(opts.embedUrl, opts.embedModel, missingPosTexts, opts.batchSize, opts.concurrency);
+      for (let k = 0; k < missingPosIdx.length; k++) posVecs[missingPosIdx[k]] = newPosVecs[k];
+    }
+    if (missingNegTexts.length > 0) {
+      const newNegVecs = await embedDocsWithPool(opts.embedUrl, opts.embedModel, missingNegTexts, opts.batchSize, opts.concurrency);
+      for (let k = 0; k < missingNegIdx.length; k++) negVecs[missingNegIdx[k]] = newNegVecs[k];
+    }
+    dim = posVecs[0]?.length || prevDim || 0;
+  }
+
+  const { globalMeanHub, categoryCentroids } = computeHubScoresAndCentroids(entries, posVecs, dim);
+
+  // Pack float32 binary: [all posVecs..., all negVecs...]
 
   if (dim > 0) {
     const totalVecs = posVecs.length + negVecs.length;

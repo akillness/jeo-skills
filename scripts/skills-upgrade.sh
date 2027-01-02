@@ -44,21 +44,37 @@ while [[ $# -gt 0 ]]; do
 done
 
 export HOME="${HOME:-$(getent passwd "$(id -u)" 2>/dev/null | cut -d: -f6)}"
-# Cron/launchd-safe PATH: jeo-skill shells out to `npx`, which lives under nvm.
+# Cron/launchd-safe PATH: include Homebrew, ~/.local/bin, and nvm node bins.
+for EXTRA_BIN in /opt/homebrew/bin /usr/local/bin "$HOME/.local/bin"; do
+  [[ -d "$EXTRA_BIN" ]] && case ":$PATH:" in *":$EXTRA_BIN:"*) ;; *) export PATH="$EXTRA_BIN:$PATH" ;; esac
+done
 if ! command -v npx >/dev/null 2>&1; then
   for NODE_BIN in "$HOME"/.nvm/versions/node/*/bin; do
     [[ -x "$NODE_BIN/npx" ]] && export PATH="$NODE_BIN:$PATH"
   done
 fi
 JEO_SKILL_CMD="${JEO_SKILL_CMD:-jeo-skill}"
+JEO_SKILL_FALLBACK_WRAPPER=""
 if ! command -v "$JEO_SKILL_CMD" >/dev/null 2>&1; then
   if [[ -x "$HOME/.local/bin/jeo-skill" ]]; then
     JEO_SKILL_CMD="$HOME/.local/bin/jeo-skill"
+  elif [[ -f "$REPO_DIR/.agent-skills/jeo-skill/scripts/jeo-skill.py" ]]; then
+    JEO_SKILL_CMD="$REPO_DIR/.agent-skills/jeo-skill/scripts/jeo-skill.py"
+    if [[ ! -x "$JEO_SKILL_CMD" ]]; then
+      JEO_SKILL_FALLBACK_WRAPPER="python3"
+    fi
   else
     echo "skills-upgrade: jeo-skill not found (set JEO_SKILL_CMD)" >&2
     exit 3
   fi
 fi
+run_jeo_skill() {
+  if [[ -n "$JEO_SKILL_FALLBACK_WRAPPER" ]]; then
+    PYTHONDONTWRITEBYTECODE=1 "$JEO_SKILL_FALLBACK_WRAPPER" "$JEO_SKILL_CMD" "$@"
+  else
+    "$JEO_SKILL_CMD" "$@"
+  fi
+}
 
 DRY_FLAG=(); [[ "$DRY_RUN" -eq 1 ]] && DRY_FLAG=(--dry-run)
 
@@ -75,7 +91,7 @@ fi
 
 step "2/6 catalog doctor"
 # doctor is read-only and has no --dry-run flag; run it plainly in both modes.
-"$JEO_SKILL_CMD" doctor || true
+run_jeo_skill doctor || true
 
 step "3/6 shared-root refresh (never per-host copy targets)"
 if [[ "$FORCE_FULL" -eq 0 ]] && [[ -f "$REPO_DIR/.agent-skills/skills.json" ]] && [[ -f "$REPO_DIR/.agent-skills/jeo-skill/scripts/install_support.py" ]]; then
@@ -218,11 +234,11 @@ else:
     print(f"incremental sync: updated {len(changed)}/{len(skills)} catalog skill(s) (pruned {total_pruned_files} stale file(s) across {pruned_skills} skill(s))")
 PY
   if [[ "$DRY_RUN" -eq 0 ]] && [[ ! -d "$HOME/.agents/skills/context7" ]]; then
-    "$JEO_SKILL_CMD" install context7 --global --source "$REPO_DIR" --yes >/dev/null || true
+    run_jeo_skill install context7 --global --source "$REPO_DIR" --yes >/dev/null || true
   fi
 else
   SOURCE_FLAG=(); [[ -f "$REPO_DIR/.agent-skills/skills.json" ]] && SOURCE_FLAG=(--source "$REPO_DIR")
-  "$JEO_SKILL_CMD" install --all --global "${SOURCE_FLAG[@]+"${SOURCE_FLAG[@]}"}" --yes "${DRY_FLAG[@]+"${DRY_FLAG[@]}"}"
+  run_jeo_skill install --all --global "${SOURCE_FLAG[@]+"${SOURCE_FLAG[@]}"}" --yes "${DRY_FLAG[@]+"${DRY_FLAG[@]}"}"
 fi
 
 sync_file_if_changed() {
@@ -240,7 +256,7 @@ sync_file_if_changed() {
 
 if [[ -f "$REPO_DIR/.agent-skills/skills.json" ]] && [[ -f "$HOME/.agents/jev/skills.json" ]] && [[ ! -L "$HOME/.agents/jev/skills.json" ]]; then
   sync_file_if_changed "$REPO_DIR/.agent-skills/skills.json" "$HOME/.agents/jev/skills.json"
-  for JEV_ASSET in jev-harness.mjs routing-engine.mjs jev-plugin.mjs jev-gateway.mjs jev-setup.sh jev_local_server.py jev-control-plane.rule.md openspace-routing-bridge.mjs README.md com.jeo-skills.qev-server.plist com.jeo-skills.qev-gateway.plist com.jeo-skills.bge-m3-embed.plist com.jeo-skills.bge-reranker-v2-m3.plist; do
+  for JEV_ASSET in jev-harness.mjs routing-engine.mjs jev-plugin.mjs jev-gateway.mjs jev-setup.sh jev_local_server.py jev-control-plane.rule.md README.md com.jeo-skills.qev-server.plist com.jeo-skills.qev-gateway.plist com.jeo-skills.bge-m3-embed.plist com.jeo-skills.bge-reranker-v2-m3.plist; do
     sync_file_if_changed "$REPO_DIR/jev/$JEV_ASSET" "$HOME/.agents/jev/$JEV_ASSET"
   done
   if [[ -d "$REPO_DIR/jev/plugins" ]] && [[ ! -L "$HOME/.agents/jev/plugins" ]]; then
@@ -287,7 +303,7 @@ if [[ "${JEO_SKILLS_ROUTE_HOOKS:-}" != skip ]] && [[ -f "$HOME/.agents/hooks/ope
 fi
 
 step "4/6 prune retired catalog copies"
-"$JEO_SKILL_CMD" prune-retired --global "${DRY_FLAG[@]+"${DRY_FLAG[@]}"}"
+run_jeo_skill prune-retired --global "${DRY_FLAG[@]+"${DRY_FLAG[@]}"}"
 
 step "5/6 reconcile host symlinks"
 # refresh-host-links.py has no --dry-run; it is read-only without --apply.
@@ -369,6 +385,7 @@ if [[ "$DRY_RUN" -eq 0 ]]; then
       antigravity) ROOT="$HOME/.gemini/antigravity-cli/skills" ;;
       cursor) ROOT="$HOME/.cursor/skills" ;;
       jeo) ROOT="$HOME/.jeo/skills" ;;
+      jeobts) ROOT="$HOME/.jeobts/skills" ;;
       aside-user) ROOT="$HOME/.aside/u/0/skills/user" ;;
       opencode-config) ROOT="$HOME/.config/opencode/skills" ;;
       config-agents) ROOT="$HOME/.config/agents/skills" ;;

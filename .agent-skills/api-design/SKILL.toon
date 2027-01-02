@@ -1,25 +1,21 @@
 N:api-design
-D:Design or refactor API contracts for REST and GraphQL systems. Use when the user needs resou...
-G:api-design REST GraphQL OpenAPI contract-design versioning backend
-U[6]:
+D:Design or refactor API contracts for REST and GraphQL systems.
+G:api-design web api rest graphql openapi contract-design versioning backend
+U[5]:
   Design a new REST API, GraphQL schema, or internal service contract
   Refactor an existing API without breaking clients unnecessarily
-  Review naming, resource boundaries, status codes, pagination, filtering, or error models
+  Review naming, resource boundaries, status codes, pagination, filtering, idempotency, or error models
   Produce an OpenAPI or GraphQL SDL contract before implementation starts
   Evaluate versioning and backward-compatibility decisions
-  Prepare an implementation-ready contract packet for backend, frontend, QA, or partner teams
-S[7]{n,action}:
-  1,Frame the contract problem
-  2,Choose the interface style deliberately
-  3,Model resources, operations, and boundaries
-  4,Define the request/response contract
-  5,Design auth, errors, and compatibility rules
-  6,Produce the contract artifact
-  7,Review for breakage and handoff quality
-R[6]:
-  Contract-first boundary, not docs publishing
-  REST when resource-centric and conventional HTTP semantics matter
-  GraphQL when flexible client reads and schema-first design matter
-  Make auth/error/versioning explicit
-  Record open questions instead of faking certainty
-  Hand off docs, testing, auth, and storage work intentionally
+S[6]{n,action}:
+  1,users or systems calling the API
+  2,business action or job to be done
+  3,domain entities and ownership boundaries
+  4,existing clients or migrations that constrain compatibility
+  5,sensitivity/security requirements
+  6,expected scale patterns: reads; writes; fan-out; pagination; burstiness
+R[4]:
+  auth model expectations at the contract level (for example: bearer token required, role checks, tenant…
+  common status codes / error categories
+  machine-readable error codes
+  retry / idempotency expectations

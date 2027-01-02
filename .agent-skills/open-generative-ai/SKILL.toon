@@ -1,5 +1,5 @@
 N:open-generative-ai
-D:Operate Anil-matcha/Open-Generative-AI, the MIT-licensed Next.js and Electron studio that fronts MuAPI image, video, audio, lip sync, workflow, and agent models with optional local sd.cpp and Wan2GP inference. Route one 
+D:Operate Anil-matcha/Open-Generative-AI, the MIT-licensed Next.js and Electron studio that fronts MuAPI image, video, audio, lip sync, workflow, and agent models with optional local sd.cpp and Wan2GP inference. Route…
 G:open-generative-ai creative-media video muapi image-generation video-generation lipsync electron nextjs self-hosted local-inference sd-cpp
 U[5]:
   Decide whether Open Generative AI fits a media workflow before installing it
@@ -11,5 +11,6 @@ S[3]{n,action}:
   1,macOS: xattr -cr strips the quarantine flag from the app bundle. Confirm the
   2,Windows: SmartScreen "Run anyway" bypasses reputation checking for that installer
   3,Ubuntu 24.04+: the AppImage needs the user-namespace sandbox. Prefer the .deb
-R[1]:
-  Follow repository conventions and verify changes
+R[2]:
+  Route one request to fit check, desktop release install, source or Docker self-host, API key and provider…
+  Route provider-neutral programmatic video pipelines to video-production and local desktop video editing to…

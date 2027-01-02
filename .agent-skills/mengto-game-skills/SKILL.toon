@@ -4,8 +4,8 @@ G:mengto-game-skills game client combat animation enemy-ai level-design playtest
 U[4]:
   Do not guess whether AI made the design
   Do not assign a numeric slop score
-  Do not reject a visual technique in isolation. A gradient, serif, dark theme, glass effect, card, animation, o
-  Do not prescribe a new font, palette, layout, design system, or art direction unless the user explicitly asks 
+  Do not reject a visual technique in isolation. A gradient, serif, dark theme, glass effect, card, animation…
+  Do not prescribe a new font, palette, layout, design system, or art direction unless the user explicitly…
 S[5]{n,action}:
   1,Audit AI Design Slop
   2,Boundaries

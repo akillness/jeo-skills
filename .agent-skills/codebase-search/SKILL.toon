@@ -1,24 +1,18 @@
 N:codebase-search
-D:Route repo-navigation requests to one search packet before editing: exact-text, symbol/indexed, structural, config/content, hosted search, or graph/path trace. Use when the user asks where something is defined or referenced, which files own config/content surfaces, or what must be inspected before a change.
-G:codebase-search repo-navigation impact-analysis grep config-ownership call-sites
-U[8]:
-  Where is this defined?
-  Who uses this?
-  Find call sites before refactoring
-  Which files own this config?
-  Which pages/assets still reference this?
-  Entry-point and ownership discovery
-  Repo archaeology
-  Narrow a large repo before debugging
+D:Route repo-navigation requests to one search packet before editing: exact-text, symbol/indexed, structural, config/content, hosted search, or graph/path trace. Use when the user asks where something is defined or…
+G:codebase-search engineering code-navigation repo-triage impact-analysis grep ripgrep ast-grep
+U[5]:
+  The main job is repo navigation before edits
+  The user needs to find definitions, call sites, entry points, config owners, tests, templates, content…
+  The repo is large enough that random file reading will waste time
+  The request is really "where does this live / what uses it / what should I inspect first?" even if the user…
+  The repo may be app code, infra/config, content/templates, or game tooling/assets, and the first step is…
 S[6]{n,action}:
-  1,Normalize the request into one packet
-  2,Choose exact-text symbol structural config/content hosted or graph packet
-  3,Narrow scope by path package or file type
-  4,Read winners not the whole match list
-  5,Return a compact evidence map
-  6,Route out to debugging refactoring review or graphify when search is done
-R[4]:
-  exact-text
-  symbol-indexed
-  config-content
-  graph-path
+  1,Prefer exact-text when the user already has a concrete token
+  2,Prefer symbol-indexed for “where is this defined / referenced?”
+  3,Prefer structural only when regex would be too blunt
+  4,Prefer config-content when the real surface is not classic source code
+  5,Prefer hosted-search when local context is missing
+  6,Prefer graph-path only when ordinary search is no longer enough
+R[1]:
+  Route repo-navigation requests to one search packet before editing: exact-text, symbol/indexed, structural…

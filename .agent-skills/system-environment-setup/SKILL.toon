@@ -1,21 +1,18 @@
 N:system-environment-setup
-D:Configure development and production environments for consistent and reproducible setups. Use whe...
-G:environment-setup Docker-Compose dev-environment IaC configuration
-U[4]:
-  **New project**: Initial environment setup
-  **Team onboarding**: Standardizing new developer environments
-  **Multiple services**: Local execution of microservices
-  **Production replication**: Testing production environment locally
-S[5]{n,action}:
-  1,Docker Compose Configuration
-  2,Environment Variable Management
-  3,Dev Container (VS Code)
-  4,Makefile (Convenience Commands)
-  5,Infrastructure as Code (Terraform)
-R[6]:
-  "3000
-  DATABASE_URL=postgresql
-  REDIS_URL=redis
-  .
-  "5432
-  postgres_data
+D:Build reproducible developer environments for real projects: local toolchains, runtime versions, Docker Compose or dev containers, onboarding flows, local service parity, bootstrap scripts, and environment…
+G:system-environment-setup infrastructure environment environment-setup reproducibility devcontainers docker-compose onboarding toolchains local-parity
+U[5]:
+  Make a repo runnable on a fresh machine with consistent tooling
+  Standardize local dev setup across multiple contributors
+  Choose between local-host, Docker Compose, devcontainers, or hybrid workflows
+  Pin runtime/tool versions and reduce cross-machine drift
+  Set up local supporting services like databases, caches, queues, or search
+S[6]{n,action}:
+  1,bootstrap-and-onboarding
+  2,Use when the repo needs a clean first-run path for contributors
+  3,toolchain-reproducibility
+  4,Use when runtimes; CLIs; or package versions drift between machines
+  5,local-services-and-parity
+  6,Use when local DB/cache/queue/search or app-plus-service topology is the main challenge
+R[1]:
+  Route narrower .env and app-config questions to environment-setup

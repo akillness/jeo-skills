@@ -1,5 +1,5 @@
 N:open-code-review
-D:Run AI-powered code review through Alibaba's open-code-review (ocr) CLI instead of hand-reviewing diffs. Use when the user asks to review code, review a PR/MR, review staged/unstaged/untracked changes, review a single co
+D:Run AI-powered code review through Alibaba's open-code-review (ocr) CLI instead of hand-reviewing diffs. Use when the user asks to review code, review a PR/MR, review staged/unstaged/untracked changes, review a single…
 G:open-code-review cli-tools ai-cli ocr ai-code-review pull-request-review diff-review security-review cli plugin alibaba git
 U[5]:
   The user wants an automated review of working-copy changes, a commit, a branch range, or a PR/MR
@@ -11,5 +11,3 @@ S[3]{n,action}:
   1,High — obvious bugs; security issues; clear mistakes; or well-founded fixes with a precise proposal
   2,Medium — reasonable but context-dependent concerns; style/perf suggestions; manual-fix items
   3,Low — likely false positives; missing context; nitpicks — discard silently unless the user wants everything
-R[1]:
-  Follow repository conventions and verify changes

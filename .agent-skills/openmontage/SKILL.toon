@@ -1,5 +1,5 @@
 N:openmontage
-D:Operate calesthio/OpenMontage, the AGPL-3.0 agent-orchestrated video production repository where a coding agent reads YAML pipelines and Markdown directors, invokes Python tools, checkpoints JSON artifacts, and exposes r
+D:Operate calesthio/OpenMontage, the AGPL-3.0 agent-orchestrated video production repository where a coding agent reads YAML pipelines and Markdown directors, invokes Python tools, checkpoints JSON artifacts, and exposes…
 G:openmontage creative-media video agentic-video video-production pipeline backlot remotion hyperframes ffmpeg provider-routing checkpoints
 U[5]:
   Install, inspect, update, or troubleshoot a calesthio/OpenMontage checkout
@@ -15,4 +15,4 @@ S[6]{n,action}:
   5,Do not silently switch provider; model family; still-led versus motion-led treatment
   6,A manifest approval gate is binding. Write awaiting_human; present the artifact
 R[1]:
-  Follow repository conventions and verify changes
+  Route one request to one mode: assess and bootstrap a checkout

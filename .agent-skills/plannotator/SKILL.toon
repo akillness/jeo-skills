@@ -1,12 +1,12 @@
 N:plannotator
-D:Routing-first visual approval gate for AI agent plans, markdown specs, and diffs. Use when a human needs to review a concrete plan before execution, inspect a targeted diff in a browser, mark up a spec/PRD/architecture n
+D:Routing-first visual approval gate for AI agent plans, markdown specs, and diffs. Use when a human needs to review a concrete plan before execution, inspect a targeted diff in a browser, mark up a spec/PRD/architecture…
 G:plannotator ai-agents planning-review plan plan-review diff-review spec-review markdown-review claude-code codex gemini opencode
 U[5]:
-  A coding agent already produced an implementation plan and a human must approve or request changes before codi
+  A coding agent already produced an implementation plan and a human must approve or request changes before…
   A concrete git diff, commit range, or PR exists and the reviewer wants browser-based line-targeted feedback
-  A markdown artifact such as a spec, PRD, architecture note, or generated plan package needs visual review and 
-  The user needs to connect plannotator to Claude Code, Gemini CLI, Codex CLI, or OpenCode and the main job is s
-  The review flow exists but remote mode, stable URLs/ports, or platform-specific behavior is flaky and needs ta
+  A markdown artifact such as a spec, PRD, architecture note, or generated plan package needs visual review…
+  The user needs to connect plannotator to Claude Code, Gemini CLI, Codex CLI, or OpenCode and the main job is…
+  The review flow exists but remote mode, stable URLs/ports, or platform-specific behavior is flaky and needs…
 S[5]{n,action}:
   1,existing implementation plan → plan-review
   2,existing code changes / PR / commit range → diff-review
@@ -14,4 +14,4 @@ S[5]{n,action}:
   4,install/integration question → platform-setup
   5,flaky remote/browser/status issue → troubleshooting
 R[1]:
-  Follow repository conventions and verify changes
+  Route planning/spec creation to task-planning or ralph, broad PR-policy review to code-review, rendered-UI…

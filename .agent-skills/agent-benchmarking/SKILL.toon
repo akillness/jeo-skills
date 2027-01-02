@@ -1,11 +1,9 @@
 N:agent-benchmarking
-D:Map agent capabilities to standard benchmarks (SWE-bench, WebArena, OSWorld, GAIA, TauBench) plus custom regression packs. Use when you need defensible numbers on agent quality, not just vibes — before shipping, after ev
+D:Map agent capabilities to standard benchmarks (SWE-bench, WebArena, OSWorld, GAIA, TauBench) plus custom regression packs. Use when you need defensible numbers on agent quality, not just vibes — before shipping, after…
 G:agent-benchmarking ai-agents evaluation oh-my-gods agent-engineering agent benchmarking
-U[4]:
-  Choosing or upgrading a base model
-  Comparing your agent vs vendor agent
-  Catching capability regressions across releases
-  Defending agent quality to stakeholders with numbers
+U[2]:
+  Vibes don't survive production
+  This skill picks the right standard benchmark for the agent's domain, builds a custom regression pack from…
 S[5]{n,action}:
   1,Agent Benchmarking
   2,Overview

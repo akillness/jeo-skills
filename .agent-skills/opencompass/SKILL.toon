@@ -1,5 +1,5 @@
 N:opencompass
-D:Evaluate large language models and multimodal foundation models across 100+ standard benchmarks (MMLU, GSM8K, MATH, HumanEval, BBH, ARC) using open-compass/opencompass. Configures datasets, models (HuggingFace, vLLM, LMD
+D:Evaluate large language models and multimodal foundation models across 100+ standard benchmarks (MMLU, GSM8K, MATH, HumanEval, BBH, ARC) using open-compass/opencompass. Configures datasets, models (HuggingFace, vLLM…
 G:opencompass research benchmarking llm-evaluation mmlu gsm8k humaneval vllm lmdeploy leaderboard
 U[4]:
   Broad Benchmark Coverage
@@ -12,5 +12,3 @@ S[5]{n,action}:
   3,1. Environment & Setup
   4,2. Dataset Discovery
   5,3. Running an Evaluation
-R[1]:
-  Follow repository conventions and verify changes

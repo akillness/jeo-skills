@@ -1,8 +1,12 @@
 N:threejs-animation
-D:Implement and debug Three.js motion with AnimationMixer, clips/actions, GLTF animation playback, skeletal rigs, morph targets, cross-fades, and frame-rate-independent procedural animation. Route asset transport to threejs-loaders and game-system/lifecycle work to web-game-development.
-G:three.js|animation|animation-mixer|gltf|skeleton|morph-targets|webgl
+D:Implement and debug Three.js motion with AnimationMixer, clips and actions, GLTF animation playback, skeletal rigs, morph targets, cross-fades, and frame-rate-independent procedural animation. Use when playing or…
+G:threejs-animation web graphics three.js animation animation-mixer gltf skeleton morph-targets webgl
 U[4]:
-  Play, loop, seek, blend, or cross-fade AnimationClip actions
-  Attach named GLTF clips to a loaded scene and own mixer lifecycle correctly
-  Drive bones, morph target influences, or procedural motion without frame-rate drift
-  Diagnose missing clips, snapping transitions, action leaks, or CPU-heavy skinning
+  Play, pause, seek, loop, or blend AnimationClip data through AnimationMixer
+  Attach GLTF clips to a loaded scene and clean mixers up with the model lifecycle
+  Animate skeletal bones, morph target influences, or lightweight procedural movement
+  Fix actions that do not play, snap during transitions, speed up with frame rate, or leak
+S[3]{n,action}:
+  1,Inspect the model's gltf.animations; root object; and current render-loop owner
+  2,Create one mixer per animated root and advance it once per frame with elapsed delta
+  3,Preserve action references by semantic name; do not index an exported clip array

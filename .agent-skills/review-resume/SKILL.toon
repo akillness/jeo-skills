@@ -1,5 +1,5 @@
 N:review-resume
-D:Comprehensive PM resume review and tailoring against 10 best practices including XYZ+S formula, keyword optimization, job-specific tailoring, and structure. Use when reviewing a PM resume, preparing for job applications,
+D:Comprehensive PM resume review and tailoring against 10 best practices including XYZ+S formula, keyword optimization, job-specific tailoring, and structure. Use when reviewing a PM resume, preparing for job…
 G:review-resume business pm-toolkit pm-skills product-management review resume
 U[2]:
   $RESUME: The resume text or content to review
@@ -10,5 +10,3 @@ S[5]{n,action}:
   3,Input Arguments
   4,Response Structure
   5,1. Introduction
-R[1]:
-  Follow repository conventions and verify changes

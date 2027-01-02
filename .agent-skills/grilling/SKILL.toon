@@ -11,4 +11,4 @@ S[5]{n,action}:
   4,Examples
   5,Best practices
 R[1]:
-  Follow repository conventions and verify changes
+  Pinned upstream commit 3cca18b368ae95cdbdebbff572ccafa662551015

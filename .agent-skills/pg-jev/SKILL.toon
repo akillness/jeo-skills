@@ -1,15 +1,16 @@
 N:pg-jev
-D:Operate realZachi/pg-jev, the jev PostgreSQL extension for plain-language row predicates, probabilities, choices, and scores backed by TypeSafe Jev. Use when a user mentions pg-jev, pgjev, CREATE EXTENSION jev, jev(), je
-G:pg-jev web data pgjev postgresql extension plpython3u typesafe jev natural-language-sql database-operator
+D:Operate realZachi/pg-jev, the jev PostgreSQL extension for plain-language row predicates, probabilities, choices, and scores backed by TypeSafe Jev. Use when a user mentions pg-jev, pgjev, CREATE EXTENSION jev, jev()…
+G:pg-jev web data pgjev postgresql extension plpython3u typesafe natural-language-sql database-operator
 U[3]:
-  Name the target server/database, PostgreSQL major, installed extension version
-  Run the helper before live work; it opens no PostgreSQL/provider session
-  Treat CREATE/ALTER EXTENSION, package/PGXN/Docker installation, role/database
+  Use this skill for the exact realZachi/pg-jev extension: offline preflight, approved installation or…
+  Do not confuse it with the TypeSafe Jev decision harness: route Jev profile or decision-service work to…
+  Generic PostgreSQL schema, query-planning, or security work belongs in the relevant PostgreSQL skill
 S[5]{n,action}:
   1,pg-jev — PostgreSQL Jev extension operator
   2,When to use this skill
   3,Instructions
   4,1. Freeze scope and run the offline audit
   5,2. Keep the four hard safety boundaries inline
-R[1]:
-  Follow repository conventions and verify changes
+R[2]:
+  Pinned upstream commit e3450d44f7f6745aa2d728c9289b9ca4a6feda9a
+  Do not use for Jev control-plane profiles or harness routing

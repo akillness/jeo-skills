@@ -13,5 +13,3 @@ S[6]{n,action}:
   4,Prioritize the top 3 features based on
   5,Impact: Customer value and number of users affected
   6,Effort: Development and design resources required
-R[1]:
-  Follow repository conventions and verify changes

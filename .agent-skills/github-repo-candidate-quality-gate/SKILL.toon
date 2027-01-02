@@ -11,5 +11,3 @@ S[5]{n,action}:
   3,Minimum keep metadata
   4,Quality gate order
   5,Reporting contract
-R[1]:
-  Follow repository conventions and verify changes

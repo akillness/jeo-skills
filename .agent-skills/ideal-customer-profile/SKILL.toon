@@ -1,12 +1,9 @@
 N:ideal-customer-profile
 D:Identify the Ideal Customer Profile (ICP) from research data with demographics, behaviors, JTBD, and needs. Use when defining your ICP, analyzing PMF survey data, or understanding who your best customers are.
 G:ideal-customer-profile business pm-go-to-market pm-skills product-management ideal customer profile
-U[5]:
-  Defining ICP from product-market fit survey data
-  Targeting high-value customer segments
-  Analyzing customer success and expansion patterns
-  Prioritizing sales and marketing efforts
-  Evaluating new customer opportunities for fit
+U[2]:
+  Identify your Ideal Customer Profile (ICP) from research and survey data
+  This skill synthesizes customer research to define the customer most likely to find value, retain, and…
 S[6]{n,action}:
   1,Product-market fit survey responses
   2,Customer interview transcripts
@@ -14,5 +11,3 @@ S[6]{n,action}:
   4,Customer feedback and support tickets
   5,Churn analysis and customer lifecycle data
   6,Win/loss analysis from sales
-R[1]:
-  Follow repository conventions and verify changes

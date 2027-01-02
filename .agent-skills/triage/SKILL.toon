@@ -1,8 +1,8 @@
 N:triage
-D:Move issues and external PRs through a state machine of triage roles, categorise, verify, grill if needed, and write agent-ready briefs. Use when issues or external PRs need categorising, verifying, and turning into agen
+D:Move issues and external PRs through a state machine of triage roles, categorise, verify, grill if needed, and write agent-ready briefs. Use when issues or external PRs need categorising, verifying, and turning into…
 G:triage ai-agents planning-review triage-roles state-machine agent-brief issue-categorisation external-prs
 U[3]:
-  Move issues and external PRs through a state machine of triage roles, categorise, verify, grill if needed, and
+  Move issues and external PRs through a state machine of triage roles, categorise, verify, grill if needed…
   Use when issues or external PRs need categorising, verifying, and turning into agent-ready briefs
   Triggers on: triage, triage the backlog, review these issues
 S[5]{n,action}:
@@ -12,4 +12,4 @@ S[5]{n,action}:
   4,Roles
   5,Invocation
 R[1]:
-  Follow repository conventions and verify changes
+  Pinned upstream commit 3cca18b368ae95cdbdebbff572ccafa662551015

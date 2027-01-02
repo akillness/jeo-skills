@@ -9,5 +9,3 @@ U[4]:
 S[2]{n,action}:
   1,What Agents CAN Configure
   2,What Agents CANNOT Configure
-R[1]:
-  Follow repository conventions and verify changes

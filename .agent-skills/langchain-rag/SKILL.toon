@@ -12,5 +12,3 @@ S[5]{n,action}:
   3,Text Splitting
   4,Vector Stores
   5,Retrieval
-R[1]:
-  Follow repository conventions and verify changes

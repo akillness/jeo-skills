@@ -1,9 +1,14 @@
 N:agent-workflow
-D:Plan and improve day-to-day AI coding-agent workflow across Claude Code, Codex, Gemini CLI, and MCP-heavy repos. Use when the user needs a practical operating loop for session startup, context recovery, repo delivery, runtime verification, worktrees, or multi-agent handoffs.
-G:agent-workflow productivity session-management mcp worktree multi-agent runtime-verification
-U[6]:
-  Improve daily AI coding-agent workflow
-  Recover from context overload or stale sessions
-  Choose shell vs MCP vs browser execution surfaces
-  Set up repo delivery loops for edit, test, and PR work
-  Split bounded multi-agent lanes without coordination drift
+D:Plan and improve day-to-day AI coding-agent workflow across Claude Code, Codex, Gemini CLI, and MCP-heavy repos: session startup, context recovery, fast repo loops, runtime verification, worktree use, and multi-agent…
+G:agent-workflow ai-agents planning-review oh-my-gods agent-engineering productivity session-management mcp worktree multi-agent agent workflow
+U[5]:
+  Set up a clean daily workflow for Claude Code, Codex, Gemini CLI, or a
+  Recover from context overload, bad session hygiene, or tool sprawl
+  Decide how to split work across chat, shell, MCP, worktrees, and multiple
+  Choose a practical repo-delivery loop for edit, test, review, and PR work
+  Improve runtime verification habits, especially when a live browser or app
+S[4]{n,action}:
+  1,session-control: startup; context reset; prompt hygiene; resume; handoff
+  2,repo-delivery: inspect; edit; test; verify; commit; PR
+  3,tools-and-runtime: shell vs MCP vs browser vs extension surface
+  4,multi-agent: delegation; worktrees; role split; synthesis

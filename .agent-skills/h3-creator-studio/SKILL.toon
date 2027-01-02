@@ -1,6 +1,17 @@
 N:h3-creator-studio
-D:Local AI creator studio orchestrating MiniMax-H3 video, ACE-Step music, and AivisSpeech with low-VRAM GPU management.
-G:creative-media video cli h3-creator-studio minimax-h3 video-generation
-U[5]:music-video-generation,low-vram-orchestration,minimax-h3-video,ace-step-music,aivis-speech-voice
-S[4]:scripts/preflight.py,references/source.json,references/upstream.md,evals/evals.json
-R[3]:video,audio,media-video
+D:Operate animede/h3-creator-studio (YUZU Creator Studio), a local AI creative suite orchestrating text-to-video (MiniMax-H3), music generation (ACE-Step), voice synthesis (AivisSpeech), and image models with aggressive…
+G:h3-creator-studio creative-media video minimax-h3 video-generation ace-step music-video low-vram local-ai
+U[3]:
+  Local AI creator studio orchestrating MiniMax-H3 video, ACE-Step music, and AivisSpeech with low-VRAM GPU…
+  For complete trigger patterns: h3-creator-studio, minimax-h3, video-generation, ace-step, music-video…
+  Cross-routing boundaries: route out to video, audio, media-video where appropriate
+S[6]{n,action}:
+  1,Run offline preflight first to confirm tool availability and pinned file integrity
+  2,Verify installation channels & environment prerequisites
+  3,Python launch: python start.py
+  4,GUI / Agent: Web UI or local API daemon
+  5,Engine switching flag: [gpu] stop_on_switch = true for memory-constrained PCs
+  6,Execute verified workflows & operations
+R[2]:
+  Pinned upstream commit 6ef2167bbab80a1e3da7b79fee0c4b3a24481d61
+  Do not use for cloud commercial API video generation (route to media-video) or standalone audio mastering…

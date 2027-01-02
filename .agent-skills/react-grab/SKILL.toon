@@ -1,5 +1,5 @@
 N:react-grab
-D:Capture exact React element context from a live browser UI and hand it to an AI coding agent as component name, source file path, line number, and HTML. Use when the user wants react-grab, element-context copy, component
+D:Capture exact React element context from a live browser UI and hand it to an AI coding agent as component name, source file path, line number, and HTML. Use when the user wants react-grab, element-context copy…
 G:react-grab web capture grab element-context ai-agent clipboard component-inspector dev-tools react browser mcp
 U[5]:
   Install react-grab in a React project so agents can copy exact component context from the browser
@@ -13,4 +13,4 @@ S[4]{n,action}:
   3,Plugin/API workflow — user wants custom actions; lifecycle hooks; formatting; or primitives like freeze()
   4,Troubleshooting/removal — user wants to fix setup problems or remove the integration cleanly
 R[1]:
-  Follow repository conventions and verify changes
+  Not for generic browser automation or login/session reuse (browser-harness, playwriter), broad UI…

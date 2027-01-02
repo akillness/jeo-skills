@@ -5,9 +5,9 @@ U[1]:
   Use when you need to resolve an in-progress git merge/rebase conflict
 S[5]{n,action}:
   1,See the current state of the merge/rebase. Check git history; and the conflicting files
-  2,Find the primary sources for each conflict. Understand deeply why each change was made; and what the original 
-  3,Resolve each hunk. Preserve both intents where possible. Where incompatible; pick the one matching the merge's
-  4,Discover the project's automated checks and run them; typically typecheck; then tests; then format. Fix anythi
-  5,Finish the merge/rebase. Stage everything and commit. If rebasing; continue the rebase process until all commi
+  2,Find the primary sources for each conflict. Understand deeply why each change was made; and what the…
+  3,Resolve each hunk. Preserve both intents where possible. Where incompatible; pick the one matching the…
+  4,Discover the project's automated checks and run them; typically typecheck; then tests; then format. Fix…
+  5,Finish the merge/rebase. Stage everything and commit. If rebasing; continue the rebase process until all…
 R[1]:
-  Follow repository conventions and verify changes
+  Pinned upstream commit 3cca18b368ae95cdbdebbff572ccafa662551015

@@ -1,10 +1,10 @@
 N:agent-pulse
-D:Operate and extend barretlee/agent-pulse, the evidence-backed AI industry intelligence system: inspect source catalog and lifecycle, collect and normalize signals, bind evidence, cluster Events, evaluate system health, g
+D:Operate and extend barretlee/agent-pulse, the evidence-backed AI industry intelligence system: inspect source catalog and lifecycle, collect and normalize signals, bind evidence, cluster Events, evaluate system health…
 G:agent-pulse research intelligence ai-intelligence evidence source-catalog collectors event-clustering scout github-pages
 U[5]:
-  The user wants to run Agent Pulse locally, refresh its repository snapshot, or inspect the Control Room and pu
+  The user wants to run Agent Pulse locally, refresh its repository snapshot, or inspect the Control Room and…
   The user needs to add, classify, test, activate, degrade, quarantine, or retire a data source
-  The user asks to collect signals, deduplicate or cluster Events, audit source health, or evaluate system capab
+  The user asks to collect signals, deduplicate or cluster Events, audit source health, or evaluate system…
   The user wants a narrative, weekly brief, Scout opportunity, or privacy-safe static export
   The user is changing collectors, schemas, ranking, publication gates, source lifecycle, or public DTOs
 S[6]{n,action}:
@@ -14,5 +14,3 @@ S[6]{n,action}:
   4,Evidence: primary URL or paper; source tier; provenance; freshness; and uncertainty
   5,Scope: one source; eligible batch; all sources; a narrative; or a release
   6,Proof: focused test; npm run check; export validation; privacy scan; or browser smoke
-R[1]:
-  Follow repository conventions and verify changes

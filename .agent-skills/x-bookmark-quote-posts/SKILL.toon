@@ -1,10 +1,17 @@
 N:x-bookmark-quote-posts
-D:Check a user's latest X/Twitter bookmarks and turn recent saved posts into source-backed quote-post drafts calibrated against the user's latest 100 authored posts. Use when asked to review X bookmarks, create quote posts from bookmarks, refresh a bookmark quote queue, run a bookmark quote automation, study a user's X voice, or write first-person quote posts from X sources.
-G:bookmark|quote|posts|mengto-skills|codex-workflow
-U[6]:
+D:Check a user's latest X/Twitter bookmarks and turn recent saved posts into source-backed quote-post drafts calibrated against the user's latest 100 authored posts. Use when asked to review X bookmarks, create quote…
+G:x-bookmark-quote-posts business marketing bookmark quote posts mengto-skills codex-workflow
+U[5]:
   Reviewing a user's latest X bookmarks and turning them into source-backed, dated quote-post drafts
-  Calibrating draft voice against that specific account's latest 100 authored posts before drafting anything
-  Refreshing or maintaining a dated bookmark quote-post queue file such as data/x-growth/bookmark-quote-posts/YYYY-MM-DD.md
-  Producing a ranked set of 7-10 quote-post drafts (Best Picks / Secondary Picks) plus a suggested-tweet summary table
-  Working through the Codex in-app browser against X under strict no-posting/no-reply/no-mutation rules
-  Not for general X/Twitter data collection, monitoring, or posting — use x-twitter-scraper for raw X data access
+  Calibrating the draft voice against that specific account's latest 100 authored posts (originals, replies…
+  Refreshing or maintaining a dated bookmark quote-post queue file, such as…
+  Producing a ranked set of 7-10 quote-post drafts (Best Picks / Secondary Picks) plus a suggested-tweet…
+  Working through the Codex in-app browser against X specifically, under strict…
+S[5]{n,action}:
+  1,X Bookmark Quote Posts
+  2,When to use this skill
+  3,Overview
+  4,Start
+  5,Calibrate Voice From 100 Posts
+R[1]:
+  Not for general X/Twitter data collection — searching tweets, user lookup, follower extraction, media…

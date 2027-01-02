@@ -1,5 +1,5 @@
 N:agent-reach
-D:Operate Panniantong/Agent-Reach, the MIT-licensed installer, doctor, and routing layer for platform-specific internet research tools. Use when the user names Agent Reach, agent-reach, its channel doctor, optional backend
+D:Operate Panniantong/Agent-Reach, the MIT-licensed installer, doctor, and routing layer for platform-specific internet research tools. Use when the user names Agent Reach, agent-reach, its channel doctor, optional…
 G:agent-reach cli-tools search-cli platform-research channel-routing doctor cli mcp opencli credential-safety
 U[4]:
   Install, inspect, configure, update, or remove a named Agent Reach installation
@@ -13,4 +13,4 @@ S[5]{n,action}:
   4,1. Select one operating mode
   5,2. Start without running upstream code
 R[1]:
-  Follow repository conventions and verify changes
+  Route generic crawling to scrapling and existing authenticated browser tasks to the browser or platform skill

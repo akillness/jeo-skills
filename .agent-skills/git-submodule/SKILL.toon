@@ -1,17 +1,16 @@
 N:git-submodule
-D:Decide when Git submodules are the right external-repo boundary, then choose one safe operator flow: add and pin, bootstrap recursively, sync to the recorded commit, advance a tracked branch, edit inside the submodule without detached-HEAD surprises, remove cleanly, or configure CI/hosted-platform checkout constraints. Use when the user asks about `.gitmodules`, `git submodule`, recursive clone/setup, pointer updates, detached HEAD, private submodules in CI, GitHub Pages submodule limits, or submodule vs subtree/vendoring/package delivery. Not for generic Git history cleanup or package-manager dependency delivery.
-G:git submodule subtree dependencies version-control ci repo-structure github-pages
+D:Decide when Git submodules are the right external-repo boundary, then choose one safe operator flow: add and pin, bootstrap recursively, sync to the recorded commit, advance a tracked branch, edit inside the submodule…
+G:git-submodule utilities git submodule subtree dependencies version-control ci repo-structure
 U[5]:
-  Add or pin an external repository as a submodule
-  Bootstrap or sync a repo with existing submodules safely
-  Advance a tracked branch and commit the pointer update
-  Work inside a submodule without detached HEAD confusion
-  Handle CI or hosted-platform constraints for submodules
-S[7]{n,action}:
-  1,Normalize the submodule request
-  2,Decide whether submodule is the right tool
-  3,Choose one workflow mode
-  4,Keep pinned-commit and detached-HEAD invariants visible
-  5,Build the Git Submodule Brief
-  6,Use the mode packets and hosted-constraint reference
-  7,Route adjacent problems to the right skill
+  Add an external repository to a project via git submodule add
+  Clone or initialize a repository that already contains submodules
+  Sync a submodule back to the commit recorded by the superproject
+  Advance a submodule to a tracked remote branch and commit the new pointer
+  Work inside a submodule without getting surprised by detached HEAD
+S[4]{n,action}:
+  1,Do we need a separate upstream Git history inside this repo?
+  2,Is exact commit pinning the real requirement?
+  3,Can the team tolerate recursive clone/bootstrap and CI checkout setup?
+  4,Is the dependency more like a subtree; a vendored snapshot; or a published package instead?
+R[1]:
+  Not for generic Git history cleanup or package-manager dependency delivery

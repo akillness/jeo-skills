@@ -1,5 +1,5 @@
 N:stitch-skills
-D:A collection of Agent Skills for the Stitch MCP server: generate high-fidelity UI screens, create multi-page websites from a single prompt, produce DESIGN.md documentation, enhance vague UI prompts, convert designs to Re
+D:A collection of Agent Skills for the Stitch MCP server: generate high-fidelity UI screens, create multi-page websites from a single prompt, produce DESIGN.md documentation, enhance vague UI prompts, convert designs to…
 G:stitch-skills web design stitch stitch-design stitch-loop screen-generation ui-generation enhance-prompt react-components remotion shadcn-ui
 U[5]:
   Generate high-fidelity UI screens from natural-language prompts via Stitch

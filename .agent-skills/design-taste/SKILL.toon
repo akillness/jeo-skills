@@ -1,5 +1,5 @@
 N:design-taste
-D:Operate madebymustafa/design-taste as a selective genre-and-craft reference for a brief-led marketing page or portfolio. Use when the user names Mustafa, madebymustafa/design-taste, its corporate-trust or editorial-minim
+D:Operate madebymustafa/design-taste as a selective genre-and-craft reference for a brief-led marketing page or portfolio. Use when the user names Mustafa, madebymustafa/design-taste, its corporate-trust or…
 G:design-taste web design ui-design source-pinned
 U[3]:
   The brief explicitly selects madebymustafa/design-taste or one of its packs
@@ -11,5 +11,6 @@ S[5]{n,action}:
   3,Instructions
   4,1. State the design read
   5,2. Select one genre; then only the needed craft
-R[1]:
-  Follow repository conventions and verify changes
+R[2]:
+  Route ordinary anti-generic frontend work and Leonxlnx dial-based taste work to design-taste-frontend
+  route visual-effect recipe discovery to web-design

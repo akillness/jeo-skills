@@ -12,5 +12,3 @@ S[5]{n,action}:
   3,Controls
   4,Mouse + keyboard
   5,Touch
-R[1]:
-  Follow repository conventions and verify changes

@@ -1,18 +1,19 @@
 N:open-3d-skills
-D:Operate Moh4696/open-3d-skills (1.1.0, MIT), a pinned collection of 9 agent skills for 3D and animated websites: threejs-scene, scroll-film, alpha-cutout, cursor-rig, exploded-view, render-reel, motion-assets, site-check
+D:Operate Moh4696/open-3d-skills (1.1.0, MIT), a pinned collection of 9 agent skills for 3D and animated websites: threejs-scene, scroll-film, alpha-cutout, cursor-rig, exploded-view, render-reel, motion-assets…
 G:open-3d-skills web graphics threejs scroll-film exploded-view render-reel alpha-cutout cursor-rig frame-capture site-check
 U[5]:
-  Adopt one or more of the 9 verified open-3d-skills sub-skills from a pinned commit for end-to-end 3D and anima
-  Build code-only Three.js hero worlds (threejs-scene), exploded machine explainers (exploded-view), or fast ren
-  Deliver scroll-scrubbed films (scroll-film), Safari-compatible stacked-alpha transparent video (alpha-cutout),
-  Plan AI motion assets with cost budgets (motion-assets), run headless Chromium/WebKit WebGL QA (site-check), o
+  Adopt one or more of the 9 verified open-3d-skills sub-skills from a pinned commit for end-to-end 3D and…
+  Build code-only Three.js hero worlds (threejs-scene), exploded machine explainers (exploded-view), or fast…
+  Deliver scroll-scrubbed films (scroll-film), Safari-compatible stacked-alpha transparent video…
+  Plan AI motion assets with cost budgets (motion-assets), run headless Chromium/WebKit WebGL QA (site-check)…
   Explicit Routing Boundaries
 S[6]{n,action}:
   1,Run offline preflight first
   2,Use the safe pinned-commit manual workflow ONLY (strict security rule)
   3,Upstream install.sh advertises a remote pipe-to-shell installer that must never be executed or copied
-  4,Instead; clone normally; check out the exact audited commit abb53d2322de84e18c644c4fb43bbddd2cb6ca7e; inspect 
-  5,Install optional helper dependencies only inside an isolated virtual environment after reviewing requirements.
+  4,Instead; clone normally; check out the exact audited commit abb53d2322de84e18c644c4fb43bbddd2cb6ca7e…
+  5,Install optional helper dependencies only inside an isolated virtual environment after reviewing…
   6,Select only the needed sub-skill from the 9 verified entries
-R[1]:
+R[2]:
   Pinned upstream commit abb53d2322de84e18c644c4fb43bbddd2cb6ca7e
+  Do not use for low-level Three.js API lessons (threejs-fundamentals, threejs-shaders), the 386-page 3D asset…

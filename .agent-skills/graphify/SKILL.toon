@@ -1,5 +1,5 @@
 N:graphify
-D:Drive Graphify from its CLI to build, refresh, query, export, and serve a durable code/corpus knowledge graph. Use when the user wants .graphify/GRAPH_REPORT.md, graph.json, graph.html, graphify update/summary/query/path
+D:Drive Graphify from its CLI to build, refresh, query, export, and serve a durable code/corpus knowledge graph. Use when the user wants .graphify/GRAPH_REPORT.md, graph.json, graph.html, graphify…
 G:graphify cli-tools automation-cli knowledge-graph codebase-analysis graphrag architecture cli corpus-analysis persistent-memory
 U[5]:
   The user explicitly wants GRAPH_REPORT.md, graph.json, graph.html, a codebase graph, or
@@ -15,4 +15,4 @@ S[6]{n,action}:
   5,install-packet — get Graphify into an agent for always-on use
   6,refresh-or-fallback-packet — update an existing graph; recover from weak output; or fall back
 R[1]:
-  Follow repository conventions and verify changes
+  Route simple locate/reference work to codebase-search, narrative knowledge-base work to llm-wiki, and…

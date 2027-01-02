@@ -1,17 +1,15 @@
 N:image-to-github-repo
-D:Find the GitHub repository behind an image. Reads a screenshot, card-news slide, SNS post (Instagram, Threads, X), YouTube thumbnail, slide-deck page, or README or terminal capture that names open-source programs without
+D:Find the GitHub repository behind an image. Reads a screenshot, card-news slide, SNS post (Instagram, Threads, X), YouTube thumbnail, slide-deck page, or README or terminal capture that names open-source programs…
 G:image-to-github-repo research web-research github image screenshot ocr repo-discovery open-source card-news
 U[5]:
-  The user sends a screenshot, card-news slide, social post, thumbnail, or slide and asks for the GitHub address
+  The user sends a screenshot, card-news slide, social post, thumbnail, or slide and asks for the GitHub…
   The image lists several tools ("5 free GitHub programs") and the user wants one link per tool
-  The image carries only a partial reference — an owner/repo, a handle, a gitingest.com/... URL, or a star count
+  The image carries only a partial reference — an owner/repo, a handle, a gitingest.com/... URL, or a star…
   Ranking or filtering a list of search hits → github-repo-candidate-quality-gate
   Downloading files or folders from a known repo → ghgrab
 S[5]{n,action}:
   1,View the image with the host's image capability; zoom or crop dense areas
-  2,Posts split content: the slide may show one project and the caption five. Read slide; caption; and any visible
-  3,Transcribe verbatim before interpreting: names; URLs; owner/repo slugs; @handles; star/fork counts with their 
-  4,If the host cannot read images; run tesseract <image> - -l kor+eng when installed; say OCR was used; and treat
-  5,For a carousel; only the visible slide was read. Say so and ask for the other slides if a link might be on the
-R[1]:
-  Follow repository conventions and verify changes
+  2,Posts split content: the slide may show one project and the caption five. Read slide; caption; and any…
+  3,Transcribe verbatim before interpreting: names; URLs; owner/repo slugs; @handles; star/fork counts with…
+  4,If the host cannot read images; run tesseract <image> - -l kor+eng when installed; say OCR was used; and…
+  5,For a carousel; only the visible slide was read. Say so and ask for the other slides if a link might be on…

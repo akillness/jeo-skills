@@ -1,17 +1,17 @@
 N:game-ci-cd-pipeline
-D:Turn messy Unity or Unreal build/release automation into one bounded game-pipeline packet after naming the signal tier first: fast branch-gate CI, nightly/package- candidate builds, or release/certification candidates. U
+D:Turn messy Unity or Unreal build/release automation into one bounded game-pipeline packet after naming the signal tier first: fast branch-gate CI, nightly/package- candidate builds, or release/certification candidates.…
 G:game-ci-cd-pipeline game release game-development unity unreal ci-cd github-actions build-pipeline release-engineering release-candidates
 U[5]:
   A Unity or Unreal team needs to set up CI/CD from scratch without overengineering it
-  A pipeline is repeatedly flaky, slow, or opaque, and the real problem is workflow structure rather than one is
+  A pipeline is repeatedly flaky, slow, or opaque, and the real problem is workflow structure rather than one…
   Build, cook/package, cache, artifact, or release-hand-off steps keep breaking trust in the pipeline
   A team still ships demo/review/release builds manually and needs the first reproducible pipeline packet
   A publisher helper, contractor, or technical lead needs a compact game-pipeline audit brief
 S[5]{n,action}:
   1,branch-gate — fast merge/commit validation where expensive packaging should stay exceptional
-  2,nightly-package-candidate — scheduled or manually triggered QA/review/demo candidate builds that are heavier t
+  2,nightly-package-candidate — scheduled or manually triggered QA/review/demo candidate builds that are heavier…
   3,release-certification-candidate — protected; approval-heavy; signed; store-bound; or cert-bound candidate work
   4,pipeline-setup — first reproducible pipeline plan for a team still doing too much by hand
   5,stage-split — separate restore/build/test/cook/package/publish so the first failing stage is visible
 R[1]:
-  Follow repository conventions and verify changes
+  Route one red log first-pass diagnosis to game-build-log-triage

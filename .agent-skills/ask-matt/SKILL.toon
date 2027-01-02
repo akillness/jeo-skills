@@ -1,5 +1,5 @@
 N:ask-matt
-D:Ask which skill or flow fits your situation. A router over the skills in this repo. Use when the user asks which of these engineering skills or flows fits their situation. Triggers on: ask- matt, which skill should I use
+D:Ask which skill or flow fits your situation. A router over the skills in this repo. Use when the user asks which of these engineering skills or flows fits their situation. Triggers on: ask- matt, which skill should I…
 G:ask-matt ai-agents discovery skill-routing workflow-selection phase-boundaries engineering-flow suite-router
 U[4]:
   Ask which skill or flow fits your situation
@@ -13,4 +13,4 @@ S[5]{n,action}:
   4,Ask Matt
   5,The main flow: idea → ship
 R[1]:
-  Follow repository conventions and verify changes
+  Pinned upstream commit 3cca18b368ae95cdbdebbff572ccafa662551015

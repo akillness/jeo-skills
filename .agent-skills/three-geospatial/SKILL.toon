@@ -1,10 +1,10 @@
 N:three-geospatial
-D:Operate takram-design-engineering/three-geospatial (MIT, core@0.9.1), a modular Three.js and React Three Fiber monorepo for geospatial rendering with precomputed atmospheric scattering (@takram/three-atmosphere), volumet
+D:Operate takram-design-engineering/three-geospatial (MIT, core@0.9.1), a modular Three.js and React Three Fiber monorepo for geospatial rendering with precomputed atmospheric scattering (@takram/three-atmosphere)…
 G:three-geospatial web graphics threejs r3f atmosphere volumetric-clouds gis webgpu geospatial
 U[5]:
-  Add physically based precomputed atmospheric scattering (@takram/three-atmosphere) or geospatial volumetric cl
-  Use GIS coordinate and rendering helpers from @takram/three-geospatial or effects from @takram/three-geospatia
-  Decide between the current shader-chunk WebGL API and the node-based WebGPU rewrite (@takram/three-atmosphere/
+  Add physically based precomputed atmospheric scattering (@takram/three-atmosphere) or geospatial volumetric…
+  Use GIS coordinate and rendering helpers from @takram/three-geospatial or effects from…
+  Decide between the current shader-chunk WebGL API and the node-based WebGPU rewrite…
   Sibling Routing
   Core Three.js scene setup, cameras, and render loops: threejs-fundamentals
 S[6]{n,action}:
@@ -14,5 +14,6 @@ S[6]{n,action}:
   4,@takram/three-clouds (0.7.6; Beta) — geospatial volumetric clouds
   5,@takram/three-geospatial (0.9.1; Alpha; in packages/core) — fundamental GIS rendering functions
   6,@takram/three-geospatial-effects (0.6.4; Alpha) — post-processing effects
-R[1]:
+R[2]:
   Pinned upstream commit b012ad06d858fc035d88aacfd73f092f93c994e4
+  Do not use for general Three.js fundamentals (threejs-fundamentals), shaders (threejs-shaders), R3F…

@@ -1,20 +1,14 @@
 N:authentication-setup
-D:Design or refactor product authentication setup for web apps and APIs. Use when choosing hosted/framework-native/platform-native/enterprise-add-on/self-hosted auth, sessions vs JWTs, OAuth/social login, passkeys, org/member models, callback/cookie environment setup, or SSO/SCIM rollout boundaries.
-G:authentication auth sessions JWT OAuth passkeys SSO SCIM product-auth backend
-U[4]:
-  Choose the smallest credible auth lane before implementation
-  Define provider-vs-app ownership for users, orgs, roles, sync points, and rollout boundaries
-  Decide session/token strategy plus environment-specific callback and cookie behavior
-  Route security hardening, API docs/design, testing, and DB-heavy work to neighboring skills
-S[5]{n,action}:
-  1,Classify the auth setup job and lane
-  2,Choose one primary auth stack with at most one fallback
-  3,Draw the provider/app ownership boundary
-  4,Record session, login, environment, and app-owned data decisions
-  5,Branch enterprise or migration work explicitly and route adjacent work out
-R[5]:
-  security-best-practices
-  api-design
-  api-documentation
-  backend-testing
-  database-schema-design
+D:Design or refactor product authentication setup for web apps and APIs. Use when choosing hosted/framework-native/platform-native/enterprise-add-on/self-hosted auth, sessions vs JWTs, OAuth/social login, passkeys…
+G:authentication-setup web auth sessions jwt oauth passkeys sso scim product-auth backend
+U[5]:
+  Set up auth for a new web app, SaaS product, admin app, or API-backed product
+  Decide between Clerk, Auth.js, Better Auth, Supabase Auth, Firebase Auth, Cognito, Keycloak, or similar paths
+  Add or refactor sessions, cookies, refresh-token strategy, OAuth providers, or passkeys
+  Define app-owned users, profiles, orgs, memberships, and role boundaries around an auth provider
+  Add organizations, invites, enterprise SSO, SCIM, or domain verification as the next milestone
+S[4]{n,action}:
+  1,What frameworks; runtimes; and deployment surfaces already exist?
+  2,Is the team optimizing for fastest safe launch; deeper control; enterprise support; or self-hosting?
+  3,Does the app only need sign-in; or also orgs; invites; roles; admin access; and customer SSO?
+  4,Which auth/data pieces are already fixed by the current stack?

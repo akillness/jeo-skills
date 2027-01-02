@@ -1,12 +1,9 @@
 N:beachhead-segment
-D:Identify the first beachhead market segment for a product launch. Evaluates segments against burning pain, willingness to pay, winnable market share, and referral potential. Use when choosing a first market, targeting an
+D:Identify the first beachhead market segment for a product launch. Evaluates segments against burning pain, willingness to pay, winnable market share, and referral potential. Use when choosing a first market, targeting…
 G:beachhead-segment business pm-go-to-market pm-skills product-management beachhead segment
-U[5]:
-  Choosing a first market for your product
-  Targeting an initial customer segment
-  Planning initial market entry strategy
-  Deciding where to focus limited resources
-  Validating GTM assumptions with early adopters
+U[2]:
+  Identify the first beachhead market segment for product launch
+  This skill evaluates potential market segments against key criteria to find your initial winning segment…
 S[6]{n,action}:
   1,Industry verticals (SaaS; healthcare; manufacturing; etc.)
   2,Company size (SMB; mid-market; enterprise)
@@ -14,5 +11,3 @@ S[6]{n,action}:
   4,Geographic regions
   5,Use cases or use-case variations
   6,Customer maturity level
-R[1]:
-  Follow repository conventions and verify changes

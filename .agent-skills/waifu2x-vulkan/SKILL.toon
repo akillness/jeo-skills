@@ -1,6 +1,17 @@
 N:waifu2x-vulkan
-D:Upscale and denoise images with Vulkan GPU-accelerated ncnn neural network models across Windows, Linux, and macOS.
-G:creative-media image cli waifu2x upscaler vulkan
-U[5]:batch-upscaling,noise-reduction,cunet-model-selection,vulkan-gpu-tuning,cli-artifact-cleanup
-S[4]:scripts/preflight.py,references/source.json,references/upstream.md,evals/evals.json
-R[3]:image,media-video,creative-media
+D:Operate Red2076-arch/waifu2x-image-upscaler-windows, a Vulkan GPU-accelerated image upscaler and photo denoiser powered by ncnn neural network runtimes across AMD, Intel, NVIDIA, and Apple Silicon. Use when upscaling…
+G:waifu2x-vulkan creative-media image waifu2x upscaler vulkan ncnn denoiser super-resolution image-processing
+U[3]:
+  Upscale and denoise images with Vulkan GPU-accelerated ncnn neural network models across Windows, Linux, and…
+  For complete trigger patterns: waifu2x, upscaler, vulkan, ncnn, denoiser, super-resolution, image-processing
+  Cross-routing boundaries: route out to image, media-video, creative-media where appropriate
+S[6]{n,action}:
+  1,Run offline preflight first to confirm tool availability and pinned file integrity
+  2,Verify installation channels & environment prerequisites
+  3,Binary release: waifu2x-ncnn-vulkan standalone release
+  4,Homebrew (macOS/Linux): brew install waifu2x-ncnn-vulkan
+  5,CLI usage: waifu2x-ncnn-vulkan -i in.png -o out.png -s 2 -n 2 -m models-cunet
+  6,Execute verified workflows & operations
+R[2]:
+  Pinned upstream commit 022f8f96aef4a63ffb2a3acf867d7a6aaa88b086
+  Do not use for diffusion generative image synthesis (route to image) or video temporal interpolation (route…

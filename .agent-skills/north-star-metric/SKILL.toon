@@ -1,5 +1,5 @@
 N:north-star-metric
-D:Define a North Star Metric and 3-5 supporting input metrics that form a metrics constellation. Classify the business game (Attention, Transaction, Productivity) and validate against 7 criteria for an effective North Star
+D:Define a North Star Metric and 3-5 supporting input metrics that form a metrics constellation. Classify the business game (Attention, Transaction, Productivity) and validate against 7 criteria for an effective North…
 G:north-star-metric business pm-growth pm-skills product-management north star metric
 U[5]:
   Defining your company's key metric framework
@@ -13,5 +13,3 @@ S[5]{n,action}:
   3,When to Use
   4,The Three Business Games
   5,Prompt
-R[1]:
-  Follow repository conventions and verify changes

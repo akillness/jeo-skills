@@ -1,5 +1,5 @@
 N:hyperiux
-D:Inspect and integrate Hyperiux Vault effects from Hyperiux-Immersion-Labs/hyperiux-components. Use when the user names Hyperiux, the hyperiux CLI, hyperiux.json, or a Vault effect; choose public-source review, approved p
+D:Inspect and integrate Hyperiux Vault effects from Hyperiux-Immersion-Labs/hyperiux-components. Use when the user names Hyperiux, the hyperiux CLI, hyperiux.json, or a Vault effect; choose public-source review, approved…
 G:hyperiux web frontend ui-design source-pinned
 U[3]:
   Inspect an exact Vault effect, its dependencies, license, exports, or React lifecycle
@@ -11,5 +11,3 @@ S[5]{n,action}:
   3,1. Select a bounded operation
   4,2. Resolve license and framework before design
   5,3. Inspect the exact implementation
-R[1]:
-  Follow repository conventions and verify changes

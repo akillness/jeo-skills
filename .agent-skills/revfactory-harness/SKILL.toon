@@ -1,11 +1,11 @@
 N:revfactory-harness
-D:Operate revfactory/harness, the Apache-2.0 Claude Code team-architecture factory: audit or install its plugin, design domain-specific agents and skills, select an execution mode, migrate v1 artifacts, and evolve an exist
+D:Operate revfactory/harness, the Apache-2.0 Claude Code team-architecture factory: audit or install its plugin, design domain-specific agents and skills, select an execution mode, migrate v1 artifacts, and evolve an…
 G:revfactory-harness ai-agents orchestration harness-factory claude-code-plugin agent-team skill-generation workflow harness-evolve migration
 U[4]:
-  Run the offline gate. From this repository root
-  Separate catalog installation from plugin activation. Read
-  Audit before generating. Read factory and evolution workflow
-  Choose a mode from the control flow and actual host capabilities. Deterministic
+  Use it for the revfactory/harness product: install/inspect the plugin, construct or extend a domain team…
+  Choose one operation before changing a project
+  This catalog's revfactory-harness is an operator guide, not the upstream harness plugin
+  The old catalog name harness remains retired in favor of harness2; do not restore that directory, overwrite…
 S[6]{n,action}:
   1,Run the offline gate. From this repository root
   2,Separate catalog installation from plugin activation. Read
@@ -13,5 +13,6 @@ S[6]{n,action}:
   4,Choose a mode from the control flow and actual host capabilities. Deterministic
   5,Generate the smallest approved team. Choose one of pipeline; fan-out/fan-in
   6,Keep execution and feedback bounded. Start with a small sample and explicit token
-R[1]:
-  Follow repository conventions and verify changes
+R[2]:
+  Pinned upstream commit 92d9f1b29e7af81acebf51a9fcd1832e739a1414
+  Do not use for google-research/harness2 benchmarks or generic harness optimization (harness2), standalone…

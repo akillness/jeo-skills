@@ -1,8 +1,8 @@
 N:google-workspace
-D:Plan and execute Google Workspace operations across Docs, Sheets, Slides, Drive, Gmail, Calendar, Forms, Chat, and Admin SDK by choosing the right surface first: Apps Script, direct REST API, or admin-only APIs. Use when
+D:Plan and execute Google Workspace operations across Docs, Sheets, Slides, Drive, Gmail, Calendar, Forms, Chat, and Admin SDK by choosing the right surface first: Apps Script, direct REST API, or admin-only APIs. Use…
 G:google-workspace utilities productivity google-docs google-sheets google-slides google-drive gmail google-calendar google-chat google-forms admin-sdk
 U[5]:
-  Create or update Docs, Sheets, Slides, Drive files/folders, Gmail messages, Calendar events, Forms, or Chat me
+  Create or update Docs, Sheets, Slides, Drive files/folders, Gmail messages, Calendar events, Forms, or Chat…
   Design a Workspace automation flow such as Form → Sheet → Gmail / Calendar / Drive
   Decide between Apps Script and direct REST APIs
   Choose the right auth model: OAuth user flow, service account, or domain-wide delegation
@@ -13,5 +13,3 @@ S[5]{n,action}:
   3,Actor / identity — end user; service account; delegated admin; or Apps Script owner
   4,Execution home — inside Workspace UI/runtime; backend service; cron/batch worker; or mixed workflow
   5,Trigger / cadence — manual; form submit; scheduled; web request; bulk migration; admin event
-R[1]:
-  Follow repository conventions and verify changes

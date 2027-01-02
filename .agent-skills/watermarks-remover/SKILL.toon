@@ -1,5 +1,5 @@
 N:watermarks-remover
-D:Strip multi-vendor AI provenance marks from text and files using the guillaumemeyer/watermarks-remover Python toolkit: invisible Unicode/space homoglyphs (Layer A, deterministic), statistical token-sampling watermarks vi
+D:Strip multi-vendor AI provenance marks from text and files using the guillaumemeyer/watermarks-remover Python toolkit: invisible Unicode/space homoglyphs (Layer A, deterministic), statistical token-sampling watermarks…
 G:watermarks-remover utilities files watermark-removal ai-provenance c2pa synthid unicode-scrub metadata-stripping privacy-hygiene exif content-credentials
 U[5]:
   Stripping invisible Unicode, bidi controls, tag characters, or exotic
@@ -13,5 +13,3 @@ S[5]{n,action}:
   3,When not to use this skill
   4,Instructions
   5,Step 1: Clone the repo and resolve the scripts directory
-R[1]:
-  Follow repository conventions and verify changes

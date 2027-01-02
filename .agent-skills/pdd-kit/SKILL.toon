@@ -1,20 +1,17 @@
 N:pdd-kit
-D:Operate githubnext/pdd-kit (0.0.20, MIT) for Proof-Driven Development across native Lean, Rust/Verus, TS/LemmaScript, C/C# Pulse, Go/Gobra, and TLA+.
-G:pdd-kit formal-verification verus lemmascript lean4 gobra pulse tla-plus ast-grep
+D:Operate githubnext/pdd-kit (0.0.20, MIT, research prototype) for Proof-Driven Development: formally verifying code in place across Lean (default), Rust/Verus, TypeScript/LemmaScript, C/Pulse, C#/Pulse, Go/Gobra, and…
+G:pdd-kit engineering code-quality proof-driven-development formal-verification verus lemmascript lean4 gobra pulse tla-plus ast-grep
 U[5]:
-  Formally verify code in place or model protocols with TLA+
-  Drive two-gate pdd-plan/pdd-setup, pdd-prove, and pdd-ship
-  Run pdd-kit CLI (setup, update, uninstall, mcp, tool) and ast_grep
-  Check spec-quality (mutate, differential), trust-gate, and CI gates
-  Inspect project readiness offline via scripts/preflight.py --json
+  Formally verifying an existing codebase, a new service, a migration, or a single pure function using…
+  Operating the PDD Kit lifecycle: pdd-kit-manual, pdd-plan, pdd-setup, pdd-prove, pdd-ship, and…
+  Selecting, configuring, or running native Lean (Lake) or PDD Kit's 6 registered backends (verus…
+  Handling explicit scoped requests cleanly
+  Plan only: draft and check plans/ and research/ without modifying production code or installing proof tools
 S[5]{n,action}:
-  1,Run python3 scripts/preflight.py --json --project-dir <path>
-  2,Route prose SDD to spec-kit; ledgers to 100x-engineer; AnTT to rattle; tests to tdd
-  3,Plan intent -> approve toolchain install -> pdd-setup (skip plan-only); run plan check + spec mutate/quality
-  4,Pass two-family review -> Status: ready to prove; wait for explicit prove request
-  5,Prove (spec-quality + trust/tlc + two-family review; Lean: lake --wfail build); ship trust-gate + CI
-R[4]:
-  Pinned githubnext/pdd-kit 0.0.20 @ 74543c6415e80b6c2c367ef8100eaeee650cc80d (MIT)
-  Verify via SHA256SUMS + gh attestation --cert-identity (signed out: --bundle); no pipe-to-shell
-  Proven vs Tested vs Trusted; 0.0.20 TLA+ empty/constrained liveness is UNCHECKED
-  Offline: PDD_KIT_OFFLINE=1 (updates); ATOMIC_OFFLINE=1 or PI_OFFLINE=1 (tool downloads)
+  1,Route (pdd-kit-manual): Pick inline verification (one small pure function) or full planned flow (multi-file…
+  2,Plan & Set up (pdd-plan + pdd-setup + create-plan-artifact)
+  3,Settle intent and mirror the target's logical modules under plans/ and research/ with plans/__plan__.md…
+  4,Gate 1 — Toolchain install approval: Unless the user asked for plan only (in which case skip setup and do…
+  5,Write formal contracts/models; SPOT tests; and plain-language behavioral walkthroughs; then check the spec…
+R[1]:
+  Pinned upstream commit 74543c6415e80b6c2c367ef8100eaeee650cc80d

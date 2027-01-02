@@ -1,24 +1,12 @@
 N:code-review
-D:Turn a PR, diff, merge request, or patch stack into one evidence-first review brief with severity, missing-proof checks, and route-outs.
-G:code-review code-quality security-review risk-review pull-request-review diff-review pre-merge missing-evidence
-U[5]:
-  Review a pull request or diff before merge
-  Decide approve vs request changes vs block
-  Check correctness, security, rollout risk, and missing evidence
-  Self-review a change before requesting teammates
-  Route Git, debugging, UI review, or repo-admin work correctly
-S[7]{n,action}:
-  1,Normalize the review packet
-  2,Choose the primary review mode
-  3,Inspect the highest-risk path first
-  4,Separate findings from missing evidence
-  5,Classify severity and route-outs
-  6,Produce a reviewer-grade decision brief
-  7,Escalate confidence honestly
-R[6]:
-  correctness
-  security or trust boundaries
-  migration or rollout risk
-  missing test or preview proof
-  maintainability
-  repo-admin route-outs
+D:Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating…
+G:code-review engineering code-quality standards-review spec-review parallel-subagents merge-base
+U[3]:
+  Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does…
+  Runs both reviews in parallel sub-agents and reports them side by side
+  Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to "review since X"
+S[2]{n,action}:
+  1,Standards: does the code conform to this repo's documented coding standards?
+  2,Spec: does the code faithfully implement the originating issue / spec?
+R[1]:
+  Pinned upstream commit 3cca18b368ae95cdbdebbff572ccafa662551015

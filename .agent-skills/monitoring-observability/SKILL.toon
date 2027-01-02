@@ -1,15 +1,17 @@
 N:monitoring-observability
-D:Route observability work from the current packet into one monitoring brief. Use when the main job is deciding service-health signals, telemetry rollout, dashboard/alert coverage, pipeline freshness/schema monitoring, or game live-ops visibility; choosing between service reliability, telemetry foundation, review audit, data/pipeline, and live-ops modes; and naming one smallest implementation slice. Route outage-log root cause to `log-analysis`, bottleneck tuning to `performance-optimization`, rollout execution to `deployment-automation`, LLM-specific tracing to `langsmith`, and engine-profiler interpretation to `game-performance-profiler`.
-G:observability monitoring telemetry alerts dashboards slos traces metrics pipeline-freshness live-ops
+D:Route observability work from the current packet into one monitoring brief. Use when the main job is deciding service-health signals, telemetry rollout, dashboard/alert coverage, pipeline freshness/schema monitoring…
+G:monitoring-observability infrastructure observability monitoring telemetry alerts dashboards slos logging traces metrics
 U[5]:
-  service health or launch-readiness packet needs signals and alerts
-  telemetry rollout or instrumentation ownership is unclear
-  stale dashboard / noisy-alert audit needs keep-fix-delete-add decisions
-  pipeline freshness or schema monitoring needs an observability brief
-  game live-ops visibility needs crash/session/build coverage without profiler work
+  New service, worker, API, or multi-service system needs health signals, alerts, dashboards, or SLO-style…
+  Existing stack has dashboards / alerts / telemetry, but trust is low and a keep/fix/delete/add audit is needed
+  Team needs to decide what to instrument, correlate, retain, or sample before choosing vendors or backend…
+  Data, marketing, analytics, or pipeline work needs freshness / schema / volume / lineage monitoring rather…
+  Game or live-ops work needs crash, session, build, or launch-event visibility without turning into…
 S[5]{n,action}:
-  1,Frame the packet and ownership
-  2,Choose the current intake packet
-  3,Pick one primary observability mode
-  4,Define the smallest signal plan and alert thresholds
-  5,Return the brief with route-outs
+  1,surface: service/API | worker/queue | data/pipeline | dashboard/audit | game/live-ops | mixed | unknown
+  2,request type: new setup | review/audit | incident follow-up | migration | launch readiness | unknown
+  3,current packet: architecture note | alert rules | dashboard inventory | incident summary | telemetry config…
+  4,user/business impact: latency | errors | stale data | missing visibility | crash/session risk | noisy pages…
+  5,ownership: app team | platform/SRE | data/ops | live-ops | shared | unknown
+R[1]:
+  root-cause log forensics → log-analysis

@@ -1,16 +1,14 @@
 N:survey
-D:Run a bounded cross-platform landscape scan before planning or implementation. Use when the real job is researching what exists, how people work around it, which solutions repeat, or how platform/tooling patterns map bef
+D:Run a bounded cross-platform landscape scan before planning or implementation. Use when the real job is researching what exists, how people work around it, which solutions repeat, or how platform/tooling patterns map…
 G:survey ai-agents planning-review landscape-scan research discovery groundwork oh-my-claudecode oh-my-codex oh-my-agent claude codex
 U[5]:
   The user asks what exists, what people actually use, or what the current solution landscape looks like
   A feature, workflow, tooling choice, or operational pain needs context before planning or implementation
   The topic spans multiple platforms or vendors and needs a vendor-neutral comparison
   Repo maintenance needs one bounded research pass before rewriting a skill, SOP, or reusable workflow
-  The right next step depends on understanding workarounds, repeated complaints, and structural gaps rather than
+  The right next step depends on understanding workarounds, repeated complaints, and structural gaps rather…
 S[4]{n,action}:
   1,market-landscape → products; categories; competitors; packaging; complaints
   2,workflow-landscape → how people do the job now; workarounds; operational rituals
   3,repo-maintenance → bounded research to improve an existing skill; SOP; or reusable workflow
   4,platform-comparison → normalize Claude / Codex / Gemini differences into settings; rules; hooks
-R[1]:
-  Follow repository conventions and verify changes

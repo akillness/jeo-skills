@@ -9,5 +9,3 @@ U[4]:
 S[2]{n,action}:
   1,Confirm Node.js and npm/npx are available
   2,Confirm project actually uses Supabase/Postgres before installing extra skills
-R[1]:
-  Follow repository conventions and verify changes

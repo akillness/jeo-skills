@@ -1,5 +1,5 @@
 N:mole
-D:Drive Mole (mo), tw93's GPL-3.0 macOS maintenance CLI that cleans caches and app leftovers, uninstalls apps with their remnants, purges rebuildable project artifacts, removes downloaded installers, explores disk usage, r
+D:Drive Mole (mo), tw93's GPL-3.0 macOS maintenance CLI that cleans caches and app leftovers, uninstalls apps with their remnants, purges rebuildable project artifacts, removes downloaded installers, explores disk usage…
 G:mole cli-tools developer-cli macos cleanup uninstaller disk-analyzer system-monitor cli tui maintenance homebrew
 U[5]:
   A user wants to free disk space, find what is eating their disk, or fully
@@ -13,5 +13,3 @@ S[5]{n,action}:
   3,Never parse a TUI frame. mo analyze and TTY-attached mo status are
   4,Never invent flags. The surface is small. If it is not in
   5,Protection is a whitelist; not an argument. To keep a cache; use
-R[1]:
-  Follow repository conventions and verify changes

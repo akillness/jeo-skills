@@ -1,10 +1,11 @@
 N:reflexion-pattern
-D:Critic node with verbal-memory of past failures, stable rubric scoring, and bounded retry budget. Use when an agent loop fails repeatedly on the same task and naive retry gives no improvement — Reflexion turns failure in
+D:Critic node with verbal-memory of past failures, stable rubric scoring, and bounded retry budget. Use when an agent loop fails repeatedly on the same task and naive retry gives no improvement — Reflexion turns failure…
 G:reflexion-pattern ai-agents orchestration oh-my-gods agent-engineering reflexion pattern
-U[3]:
-  Same task fails 2+ times with the same prompt
-  You have a clear success signal (tests, golden, judge)
-  Failure modes are recognizable in the trajectory (wrong tool, wrong arg, wrong plan)
+U[4]:
+  When an agent fails, retrying with the same prompt produces the same failure
+  Reflexion adds a critic that reads the failed trajectory, writes a short verbal lesson, and stores it in…
+  The actor reads the lesson on next attempt
+  Bounded by a retry budget so it can't loop forever
 S[5]{n,action}:
   1,Reflexion Pattern
   2,Overview

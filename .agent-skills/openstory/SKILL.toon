@@ -1,5 +1,5 @@
 N:openstory
-D:Work with OpenStory (github.com/openstory-so/openstory), the open-source AI script-to-video sequence platform built on Bun + TanStack Start + Cloudflare Workers (D1, R2, Workflows, Durable Objects) with Drizzle, Better A
+D:Work with OpenStory (github.com/openstory-so/openstory), the open-source AI script-to-video sequence platform built on Bun + TanStack Start + Cloudflare Workers (D1, R2, Workflows, Durable Objects) with Drizzle, Better…
 G:openstory creative-media video ai-video script-to-video cloudflare-workers cloudflare-workflows tanstack-start bun drizzle d1 fal-ai
 U[5]:
   Cloning, bootstrapping, or running OpenStory locally (bun dev), or wiring
@@ -10,5 +10,3 @@ U[5]:
 S[2]{n,action}:
   1,FAL_KEY — image; video; audio (and LLM via fal's OpenRouter endpoint)
   2,OPENROUTER_KEY — LLM script analysis
-R[1]:
-  Follow repository conventions and verify changes

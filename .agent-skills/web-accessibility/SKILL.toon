@@ -1,22 +1,18 @@
 N:web-accessibility
-D:Routing-first skill for web accessibility remediation and verification. Use when the main job is classifying which accessibility surface is failing — semantics, keyboard/focus, labels/announcements, visual perception/reflow, media alternatives, or routed-app navigation feedback — and turning vague audit, WCAG, axe/Lighthouse, or "make this accessible" requests into one concrete remediation packet. Broad UI critique for hierarchy, polish, and launch readiness belongs here too. Route component API architecture and system governance to `design-system`, and responsive layout strategy to `responsive-design`.
-G:accessibility|a11y|WCAG|keyboard|focus|ARIA|screen-reader|route-announcer|reflow
+D:Routing-first skill for web accessibility remediation and verification. Use when the main job is classifying which accessibility surface is failing — semantics, keyboard/focus, labels/announcements, visual…
+G:web-accessibility web accessibility a11y wcag aria keyboard-navigation focus-management screen-reader frontend
 U[5]:
-  Accessibility remediation packet after axe/Lighthouse/QA findings
-  Keyboard trap / focus return / visible focus remediation
-  Labels, errors, live-region, and announcement fixes
-  Routed app navigation feedback and focus-reset planning
-  Manual-vs-automated verification for forms, dialogs, and flows
-S[5]{n,action}:
-  1,Frame the accessibility job before naming fixes
-  2,Choose one primary remediation packet
-  3,Separate automated findings from manual proof
-  4,Route adjacent frontend work explicitly
-  5,Produce the remediation and verification packet
-R[6]:
-  semantics structure
-  keyboard focus
-  labels announcements
-  visual perception reflow
-  media alternatives
-  routed navigation feedback
+  A team says “make this accessible” and the missing accessibility surface is still unclear
+  axe, Lighthouse, Accessibility Insights, Pa11y, QA notes, or user reports need to be turned into one…
+  You need to decide whether the main issue is semantics, keyboard/focus, labels/announcements…
+  A modal, form, nav, menu, table, dashboard, or routed flow needs manual-vs-automated verification guidance…
+  Screen-reader, keyboard-only, or zoom/reflow issues are suspected, but ownership and next checks are unclear
+S[6]{n,action}:
+  1,semantics-structure
+  2,keyboard-focus
+  3,labels-announcements
+  4,visual-perception-reflow
+  5,media-alternatives
+  6,routed-navigation-feedback
+R[1]:
+  Route component API architecture and system governance to design-system, and responsive layout strategy to…

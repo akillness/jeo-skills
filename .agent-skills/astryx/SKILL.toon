@@ -1,5 +1,5 @@
 N:astryx
-D:Build fully customizable, agent-ready design systems with Astryx — Meta's production design system now open source. Ships 150+ React components built on StyleX with zero styling lock-in, component swizzling, brand themin
+D:Build fully customizable, agent-ready design systems with Astryx — Meta's production design system now open source. Ships 150+ React components built on StyleX with zero styling lock-in, component swizzling, brand…
 G:astryx web design design-system react-components component-library design-tokens accessibility stylex theming ui-framework meta
 U[5]:
   You're building or scaling a component library and want production-proven
@@ -13,5 +13,3 @@ S[5]{n,action}:
   3,When NOT to use this skill
   4,Quick Start
   5,Step 1 — Install Astryx into your project
-R[1]:
-  Follow repository conventions and verify changes

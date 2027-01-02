@@ -1,5 +1,5 @@
 N:superdesign
-D:Operate Superdesign canvas UI drafts through its CLI: prepare approved source context, resume a saved target, reproduce an existing page, refine a selected direction, compare requested alternatives, or extend a confirmed
+D:Operate Superdesign canvas UI drafts through its CLI: prepare approved source context, resume a saved target, reproduce an existing page, refine a selected direction, compare requested alternatives, or extend a…
 G:superdesign web design ui-design source-pinned
 U[4]:
   Continue a named Superdesign project, selected direction or saved UI target
@@ -13,4 +13,4 @@ S[5]{n,action}:
   4,2. Separate inspection from service execution
   5,3. Establish target context; not a second design system
 R[1]:
-  Follow repository conventions and verify changes
+  Route general visual recipes to web-design and shared token/component governance to design-system

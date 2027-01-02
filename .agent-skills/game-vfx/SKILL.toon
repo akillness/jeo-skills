@@ -1,5 +1,5 @@
 N:game-vfx
-D:Design, implement, budget, and verify readable real-time game visual effects: particles, smoke/fog, lightning, fire, trails, impacts, bloom/glow, and layered spell timelines. Use when a user needs a VFX spec, lifecycle, 
+D:Design, implement, budget, and verify readable real-time game visual effects: particles, smoke/fog, lightning, fire, trails, impacts, bloom/glow, and layered spell timelines. Use when a user needs a VFX spec…
 G:game-vfx game motion-vfx game-development vfx particles shaders performance accessibility
 U[4]:
   Turn a gameplay event into a layered, timed VFX specification
@@ -13,5 +13,3 @@ S[6]{n,action}:
   4,layer list; blend modes; attachment space; and depth order
   5,particle; draw-call; overdraw; texture; and frame-time budgets
   6,audio/screen-shake hooks
-R[1]:
-  Follow repository conventions and verify changes

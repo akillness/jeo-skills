@@ -1,20 +1,19 @@
 N:api-documentation
-D:Publish or refresh developer-facing API documentation for REST, GraphQL, webhook, SDK, and portal surfaces...
-G:api-documentation developer-docs OpenAPI Swagger GraphQL webhooks SDK quickstart portal migration
-U[4]:
-  Publish or refresh API reference docs, quickstarts, SDK guides, and webhook docs
-  Add truthful examples, auth/setup notes, and error/limit guidance to an existing contract
-  Group large API surfaces into partner-safe or developer-friendly portal/navigation packets
-  Route contract design to api-design and internal/end-user docs to neighboring writing skills
-S[5]{n,action}:
-  1,Classify the docs mode audience and navigation scope
-  2,Gather truthful source-of-truth evidence
-  3,Choose the smallest useful output packet
-  4,Apply example quality and anti-drift rules
-  5,Route adjacent work to the correct neighboring skill
-R[5]:
-  api-design
-  technical-writing
-  authentication-setup
-  changelog-maintenance
-  technical-writing
+D:Use this skill when the main job is publishing or refreshing developer-facing API docs that help integrators reach first success, understand reference truth, and stay unblocked as the API evolves.
+G:api-documentation web api developer-docs openapi swagger graphql webhooks sdk-docs developer-portal integration-guides
+U[5]:
+  A team needs API reference, quickstarts, or portal pages that external developers, partners, or internal…
+  An OpenAPI or schema artifact already exists, but the docs need structure, examples, auth/setup guidance…
+  Existing API docs drifted after auth, versioning, retry, pagination, webhook, or SDK changes
+  A public, partner, or internal API launch needs developer-facing guides, migration notes, or trustworthy…
+  A large API surface needs grouping, selective publishing, or cleaner portal structure instead of one giant…
+S[6]{n,action}:
+  1,reference → endpoint/schema truth with parameters; fields; errors; limits; and examples
+  2,quickstart → fastest path to first successful API call or webhook receipt
+  3,task-guide → one workflow or integration outcome
+  4,sdk-guide → language/client-library guidance plus examples and caveats
+  5,webhook-guide → delivery; verification; retry; and local-debug guidance
+  6,migration-update → changed behavior and transition path on the docs surface
+R[2]:
+  Lead with the developer task and integration surface, not marketing copy
+  State auth and environment assumptions early

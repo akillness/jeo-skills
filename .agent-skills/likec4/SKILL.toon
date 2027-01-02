@@ -1,15 +1,17 @@
 N:likec4
-D:Operate likec4/likec4, an architecture-as-code modeling language and live diagram generator inspired by the C4 model and Structurizr DSL for .c4/.likec4 views, exports, React/Webcomponent codegen, and @likec4/mcp.
+D:Operate likec4/likec4, an architecture-as-code modeling language and live diagram generator inspired by the C4 model and Structurizr DSL. Use when modeling complex software architecture, creating declarative system…
 G:likec4 engineering architecture architecture-as-code c4-model software-architecture diagram-generation c4-dsl interactive-diagrams
 U[3]:
-  Model software architecture in declarative .c4/.likec4 DSL files and interactive views
-  Export diagrams to PNG, Mermaid, D2, static web views, or React/Webcomponent bindings
-  Gate long-running likec4 start daemons, mass exports, or package installs with confirmation
-S[5]{n,action}:
-  1,Run offline preflight: python3 scripts/preflight.py --json
-  2,Verify Node.js/npm and initialize project (npx likec4@latest init or npm install -D likec4)
-  3,Author .c4/.likec4 model elements; relationships; and custom views
-  4,Validate/preview (npx likec4 start or npx likec4 build)
-  5,Export targets (npx likec4 export png/mermaid/d2) or codegen (npx likec4 codegen react)
-R[1]:
-  Pinned upstream commit 9c5d75f87bec9df87dd0ebb6001c3e8caae9c5a4 (likec4/likec4)
+  Operate likec4/likec4, an architecture-as-code modeling language and live diagram generator inspired by the…
+  Triggers on: likec4, architecture-as-code, c4-model, software-architecture, diagram-generation, c4-dsl…
+  Boundary: Gate all long-running server daemons (likec4 start), mass file exports, or package installations…
+S[6]{n,action}:
+  1,Run offline preflight first: python3 scripts/preflight.py --json
+  2,Verify Node.js/npm environment and initialize LikeC4 project: npx likec4@latest init or npm install -D likec4
+  3,Author architecture specifications in .c4 / .likec4 source files defining model elements; relationships; and…
+  4,Validate and preview architecture interactively: npx likec4 start for live preview or npx likec4 build for…
+  5,Export diagrams to static targets on demand: npx likec4 export png / npx likec4 export mermaid / npx likec4…
+  6,Generate typed React or webcomponent bindings using npx likec4 codegen react
+R[2]:
+  Pinned upstream commit 9c5d75f87bec9df87dd0ebb6001c3e8caae9c5a4
+  Do not use for raw UML sequence diagram tracing (route to plantuml or mermaid)

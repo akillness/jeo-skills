@@ -1,5 +1,5 @@
 N:mcp-server-sv-number
-D:Drive the SV Number MCP server (sv-number-mcp), nine stdio tools that order a private phone number for one signup, read the SMS verification code straight from the API, and hand the number back — covering 200+ countries.
+D:Drive the SV Number MCP server (sv-number-mcp), nine stdio tools that order a private phone number for one signup, read the SMS verification code straight from the API, and hand the number back — covering 200+…
 G:mcp-server-sv-number cli-tools ai-cli mcp mcp-server sms otp phone-verification sms-verification sv-number ai-agents stdio
 U[5]:
   A signup or account-creation flow demands a real phone number to receive an SMS/OTP code
@@ -13,5 +13,3 @@ S[5]{n,action}:
   3,When not to use this skill
   4,Instructions
   5,Step 1: Confirm the environment before ordering anything
-R[1]:
-  Follow repository conventions and verify changes

@@ -19,13 +19,15 @@
     <string>--pooling</string>
     <string>cls</string>
     <string>-c</string>
-    <string>8192</string>
+    <string>2048</string>
     <string>-b</string>
-    <string>8192</string>
+    <string>2048</string>
     <string>-ub</string>
-    <string>8192</string>
+    <string>512</string>
     <string>-np</string>
     <string>2</string>
+    <string>-fa</string>
+    <string>on</string>
     <string>-ngl</string>
     <string>99</string>
     <string>--no-webui</string>

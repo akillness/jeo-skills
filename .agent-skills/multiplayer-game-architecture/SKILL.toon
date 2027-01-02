@@ -1,5 +1,5 @@
 N:multiplayer-game-architecture
-D:Design and review the networking contract for multiplayer games before engine or backend implementation. Use when a team must choose dedicated-authoritative, listen-server, relay-assisted peer, lockstep, snapshot, or asy
+D:Design and review the networking contract for multiplayer games before engine or backend implementation. Use when a team must choose dedicated-authoritative, listen-server, relay-assisted peer, lockstep, snapshot, or…
 G:multiplayer-game-architecture game server multiplayer-game netcode network-architecture authoritative-server replication client-prediction snapshot-interpolation lag-compensation matchmaking
 U[5]:
   design or review a new multiplayer game's networking model
@@ -13,5 +13,3 @@ S[5]{n,action}:
   3,Instructions
   4,1. Freeze the session envelope
   5,2. Choose topology before transport
-R[1]:
-  Follow repository conventions and verify changes

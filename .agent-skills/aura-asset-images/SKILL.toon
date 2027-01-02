@@ -1,9 +1,15 @@
 N:aura-asset-images
-D:Use when you need high-quality stock-style images from Aura Assets (aura.build/assets) similar to Unsplash for design mockups and marketing: backgrounds, abstract wallpapers, architecture, portraits, and headshots. Includes a workflow for searching by tag on aura.build/assets and returns 5 real image URLs per category plus practical guidance for using different resolutions and aspect ratios.
-G:aura|asset|images|mengto-skills|stock-images|design-assets
-U[5]:
-  When the user needs stock-style image URLs from Aura's asset library at aura.build/assets, not local files or generated images
-  When searching by tag (background, abstract, architecture, portrait, headshot) and returning 5 real candidate URLs per category
-  When the user needs a specific resolution/aspect ratio, e.g. swapping _800w for _1600w, or cropping to 1:1, 4:5, 16:9, 9:16
-  When the user needs cropping guidance for faces (eye placement) or backgrounds (negative space for text)
-  When the request is for Unsplash's own photo library instead — route that to unsplash-asset-images, which searches unsplash.com instead of aura.build/assets
+D:Use when you need high-quality stock-style images from Aura Assets (aura.build/assets) similar to Unsplash for design mockups and marketing: backgrounds, abstract wallpapers, architecture, portraits, and headshots.…
+G:aura-asset-images creative-media image aura asset images mengto-skills stock-images design-assets
+U[4]:
+  Use when the user needs stock-style image URLs from Aura's asset library at aura.build/assets, not local…
+  Use when searching by tag (background, abstract, architecture, portrait, headshot) and returning 5 real…
+  Use when the user needs a specific resolution/aspect ratio (e.g. swapping _800w for _1600w, or cropping to…
+  Use when the user needs cropping guidance for faces (eye placement) or backgrounds (negative space for text)
+S[4]{n,action}:
+  1,Open: https://www.aura.build/assets
+  2,Use the search box or URL query
+  3,https://www.aura.build/assets?q=<tag>&order=popular
+  4,Tags that work well: background; abstract; architecture; portrait; headshot
+R[1]:
+  Do NOT use this for Unsplash's own photo library — route that to unsplash-asset-images, which searches…

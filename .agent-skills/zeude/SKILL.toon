@@ -1,5 +1,5 @@
 N:zeude
-D:Enterprise AI adoption platform for Claude Code — measures team usage via OpenTelemetry, syncs skills/MCP servers/hooks from a central dashboard, and delivers context-aware skill suggestions at prompt time. Solves the In
+D:Enterprise AI adoption platform for Claude Code — measures team usage via OpenTelemetry, syncs skills/MCP servers/hooks from a central dashboard, and delivers context-aware skill suggestions at prompt time. Solves the…
 G:zeude cli-tools ai-cli enterprise ai-adoption claude-code opentelemetry clickhouse supabase team-management skill-sync mcp-management
 U[5]:
   Measure Claude Code adoption rates across an engineering org without mandating behavior

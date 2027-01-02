@@ -1,18 +1,19 @@
 N:dream-textures
-D:Operate carson-katri/dream-textures (0.4.1, GPL-3.0), a Blender add-on embedding local Stable Diffusion (diffusers 0.27.2, torch 2.3.1) for seamless texture generation, depth-based Project Dream Texture scene texturing, 
+D:Operate carson-katri/dream-textures (0.4.1, GPL-3.0), a Blender add-on embedding local Stable Diffusion (diffusers 0.27.2, torch 2.3.1) for seamless texture generation, depth-based Project Dream Texture scene…
 G:dream-textures game art-resources blender stable-diffusion ai-textures seamless-textures texture-projection mps apple-silicon
 U[5]:
-  Generate seamless tiling textures, concept art, or background imagery directly inside Blender with local Stabl
-  Texture 3D geometry via Project Dream Texture (depth-to-image), restyle Cycles animations via the render pass,
-  Set up Dream Textures on Apple Silicon / macOS (MPS/CPU), CUDA, DirectML, or ROCm using the matching prebuilt 
-  Review Hugging Face model weight downloads, disk usage, gated-model token hygiene, and separate third-party we
+  Generate seamless tiling textures, concept art, or background imagery directly inside Blender with local…
+  Texture 3D geometry via Project Dream Texture (depth-to-image), restyle Cycles animations via the render…
+  Set up Dream Textures on Apple Silicon / macOS (MPS/CPU), CUDA, DirectML, or ROCm using the matching…
+  Review Hugging Face model weight downloads, disk usage, gated-model token hygiene, and separate third-party…
   Sibling Routing
 S[6]{n,action}:
   1,Run offline preflight first
   2,Install the matching prebuilt platform archive (do not manually install dev deps)
-  3,Upstream docs/SETUP.md explicitly advises downloading the prebuilt release archive for your platform from GitH
+  3,Upstream docs/SETUP.md explicitly advises downloading the prebuilt release archive for your platform from…
   4,Platform dependency profiles (requirements/)
   5,Apple Silicon / macOS: requirements/mac-mps-cpu.txt (default on darwin; PyTorch 2.3.1 MPS/CPU)
   6,Windows / Linux CUDA: requirements/win-linux-cuda.txt (CUDA cu118; torch==2.3.1)
-R[1]:
+R[2]:
   Pinned upstream commit 5895fcb5cb20eab1885276145b4d6ecec3d5a191
+  Do not use for procedural PBR node authoring (material-maker), CC0 Poly Haven asset browsing…

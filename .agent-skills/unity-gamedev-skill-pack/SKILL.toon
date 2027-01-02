@@ -1,5 +1,5 @@
 N:unity-gamedev-skill-pack
-D:Evaluate and adopt Unity game-development skill packs from external repositories into a safe, reusable local package. Use when maintainers want to import game-dev workflows (Addressables, Cinemachine, GAS, VContainer, Un
+D:Evaluate and adopt Unity game-development skill packs from external repositories into a safe, reusable local package. Use when maintainers want to import game-dev workflows (Addressables, Cinemachine, GAS, VContainer…
 G:unity-gamedev-skill-pack game client unity game-development skill-curation claude-code repository-maintenance
 U[3]:
   You discovered an external Unity skill repository during survey runs
@@ -10,5 +10,3 @@ S[4]{n,action}:
   2,check recency/activity
   3,check that instructions are deterministic and non-destructive
   4,flag engine-version assumptions explicitly
-R[1]:
-  Follow repository conventions and verify changes

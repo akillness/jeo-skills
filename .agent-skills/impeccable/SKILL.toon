@@ -1,5 +1,5 @@
 N:impeccable
-D:Operate pbakaus/impeccable, the design vocabulary and slop detector for coding agents: offline preflight, collision-aware install planning, routing to its commands (shape, init, document, extract, critique, audit, polish
+D:Operate pbakaus/impeccable, the design vocabulary and slop detector for coding agents: offline preflight, collision-aware install planning, routing to its commands (shape, init, document, extract, critique, audit…
 G:impeccable web design design-review ux-critique design-audit anti-slop design-detector design-md frontend-design
 U[4]:
   The user names Impeccable, types /impeccable <command> or $impeccable, or runs
@@ -12,5 +12,6 @@ S[5]{n,action}:
   3,Instructions
   4,1. Preflight offline
   5,2. Choose engine mode or standalone mode
-R[1]:
-  Follow repository conventions and verify changes
+R[2]:
+  Pinned upstream commit 02523aec3e4c4580102d996d1b6a71fbe062e03f
+  Route generic anti-generic taste work to design-taste-frontend, accessibility remediation to…

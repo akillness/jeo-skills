@@ -1,17 +1,15 @@
 N:game-demo-feedback-triage
-D:Triage mixed game demo and playtest feedback into a prioritized fix brief, weighted evidence summary, and next artifact recommendation. Use when a team has playtest notes, Steam Playtest responses, creator or streamer de
+D:Triage mixed game demo and playtest feedback into a prioritized fix brief, weighted evidence summary, and next artifact recommendation. Use when a team has playtest notes, Steam Playtest responses, creator or streamer…
 G:game-demo-feedback-triage game qa-performance game-development playtesting demo-feedback steam-playtest next-fest prioritization ux qa launch-ops
 U[5]:
   Internal playtest notes, survey responses, bug lists, and feedback docs need prioritization
   Steam Playtest, Next Fest, creator, or streamer demo reactions need to be converted into a ranked fix brief
   Teams have mixed qualitative and technical evidence and need to decide what matters before the next build
-  Feedback touches onboarding, clarity, difficulty, controls, performance, stability, or conversion and the team
+  Feedback touches onboarding, clarity, difficulty, controls, performance, stability, or conversion and the…
   Small studios need a short go / no-go or fix-first recommendation instead of a giant product report
 S[5]{n,action}:
-  1,source mix: internal playtest | Steam Playtest | creator/streamer | QA pass | survey/form | Discord/community 
+  1,source mix: internal playtest | Steam Playtest | creator/streamer | QA pass | survey/form |…
   2,build stage: prototype | vertical slice | demo | coming-soon | festival demo | launch candidate | post-launch
   3,audience fit: target players | friendly testers | broad audience | unknown
   4,evidence types: quotes; issue list; video/clip; survey counts; wishlist/context notes; perf/log findings
   5,target constraint: next playtest | Next Fest | creator beat | release date | unknown
-R[1]:
-  Follow repository conventions and verify changes

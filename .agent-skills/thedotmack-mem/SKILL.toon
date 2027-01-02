@@ -1,6 +1,19 @@
 N:thedotmack-mem
-D:Operate thedotmack/claude-mem persistent cross-session memory plugin (hooks, localhost:37777 worker, SQLite FTS5+Chroma, progressive MCP search/timeline/get_observations).
-G:ai-agents memory mcp claude-mem
-U[5]:install-setup,search-retrieval,worker-lifecycle,privacy-config,failure-triage
-S[4]:scripts/preflight.py,references/source.json,references/upstream.md,evals/evals.json
-R[4]:mex,graphify,context-mode,obsidian-second-brain
+D:Operate thedotmack/claude-mem, a persistent cross-session memory system for coding agents using lifecycle hooks, an HTTP worker daemon on localhost port 37777, SQLite FTS5 plus Chroma search, and progressive…
+G:thedotmack-mem ai-agents memory claude-mem hooks sqlite mcp progressive-retrieval
+U[5]:
+  Installing or repairing claude-mem hooks, SQLite FTS5 stores, and the background worker service…
+  Running progressive three-layer memory queries (search -> timeline -> get_observations, or smart_search…
+  Configuring privacy tags (<private>...</private>), telemetry opt-outs (npx claude-mem telemetry disable), or…
+  Triaging why npm install -g claude-mem failed to register hooks or why session context injection is missing
+  Routing out: use mex for repo-pinned .mex/ structural wikis, graphify for code-and-doc graph clusters…
+S[6]{n,action}:
+  1,Run offline preflight first before touching local plugin or ~/.claude-mem state
+  2,Install via plugin or npx installer (never global npm -g alone)
+  3,Interactive CLI setup (recommended across hosts): npx claude-mem install (pass --ide opencode for OpenCode…
+  4,Claude Code plugin marketplace path
+  5,/plugin marketplace add thedotmack/claude-mem
+  6,/plugin install claude-mem
+R[2]:
+  Pinned upstream commit 9b3b78dfa53f80e7c9c447b9269ceda255ee99d9
+  Do not use for repo-local living wikis (route to mex), structural code graphs (route to graphify), or…

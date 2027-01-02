@@ -1,5 +1,5 @@
 N:cursify
-D:Inspect ui-layouts/cursify cursor effects, assess reuse permission, and plan or review a scoped React cursor enhancement. Use when the user names Cursify, cursify.ui-layouts.com, a Cursify cursor follower, or its pointer
+D:Inspect ui-layouts/cursify cursor effects, assess reuse permission, and plan or review a scoped React cursor enhancement. Use when the user names Cursify, cursify.ui-layouts.com, a Cursify cursor follower, or its…
 G:cursify web frontend ui-design source-pinned
 U[4]:
   Preserve native pointer feedback, text selection, visible keyboard focus, and ordinary
@@ -13,4 +13,4 @@ S[5]{n,action}:
   4,3. Define the cursor contract
   5,4. Inspect ownership before adapting authorized code
 R[1]:
-  Follow repository conventions and verify changes
+  Route generic visual recipes to web-design, React Bits components to react-bits, and measured animation leak…

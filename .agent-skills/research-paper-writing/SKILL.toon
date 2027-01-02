@@ -1,5 +1,5 @@
 N:research-paper-writing
-D:Draft and revise ML, CV, NLP, and systems research papers with strong claim-evidence flow, reviewer-aware structure, and submission-ready section planning. Use when the user needs help with an abstract, introduction, rel
+D:Draft and revise ML, CV, NLP, and systems research papers with strong claim-evidence flow, reviewer-aware structure, and submission-ready section planning. Use when the user needs help with an abstract, introduction…
 G:research-paper-writing research academic academic-writing ml cv nlp experiments rebuttal
 U[5]:
   Drafting or rewriting an abstract around concrete claims and measurable evidence
@@ -13,5 +13,3 @@ S[5]{n,action}:
   3,proposed method
   4,strongest quantitative or qualitative result
   5,scope; limitation; or implication
-R[1]:
-  Follow repository conventions and verify changes

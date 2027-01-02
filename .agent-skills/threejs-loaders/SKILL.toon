@@ -1,8 +1,12 @@
 N:threejs-loaders
-D:Load and manage Three.js assets with LoadingManager, GLTFLoader, DRACOLoader, KTX2Loader, texture/HDR loaders, async errors, caching, progress, and resource ownership. Route post-load animation, texture, material, and geometry work to the matching threejs-* skill.
-G:three.js|loaders|gltf|glb|draco|ktx2|assets|loading-manager|webgl
+D:Load and manage Three.js assets with LoadingManager, GLTFLoader, DRACOLoader, KTX2Loader, texture/HDR loaders, async error handling, caching, progress reporting, and resource ownership. Use when importing GLB/GLTF…
+G:threejs-loaders web graphics three.js loaders gltf glb draco ktx2 assets loading-manager webgl
 U[4]:
-  Import GLB/GLTF models, HDR environments, textures, and compressed assets
-  Configure deployed Draco/KTX2 decoder paths and bundler-safe asset URLs
-  Provide observable loading, progress, error, cache, cloning, and disposal behavior
-  Diagnose CORS, missing decoder, repeated load, invalid model, and teardown failures
+  Load GLB/GLTF models, textures, cubemaps, HDR/EXR assets, or other Three.js formats
+  Configure Draco and KTX2 transcoding with paths compatible with the deployment
+  Convert callback-based loading into a cancellable/observable feature boundary
+  Diagnose missing assets, CORS failures, decoder path errors, duplicated fetches, or leaks
+S[3]{n,action}:
+  1,Confirm the installed Three.js revision and import add-ons from that project's supported
+  2,Determine asset URLs after the bundler/base-path transform; do not hard-code a local
+  3,Verify licensing; size budget; compression; CORS; and the runtime support required by

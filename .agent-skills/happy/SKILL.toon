@@ -1,6 +1,19 @@
 N:happy
-D:Operate slopus/happy end-to-end encrypted mobile/web remote control wrapper for Claude Code and Codex sessions (happy, happy claude, happy codex, happy-mcp).
-G:cli-tools ai-cli cli happy mobile-relay
-U[5]:cli-session-launch,e2e-mobile-pairing,mcp-daemon,self-host-server,failure-triage
-S[4]:scripts/preflight.py,references/source.json,references/upstream.md,evals/evals.json
-R[3]:orca,cc-switch,jarrodwatts-hud
+D:Operate slopus/happy, an end-to-end encrypted mobile and web remote control client for Claude Code and Codex sessions using device-held TweetNaCl keys, zero-knowledge relay sync, and instant desktop-mobile handoff. Use…
+G:happy cli-tools ai-cli mobile-control e2e-encryption claude-code codex relay
+U[5]:
+  Installing the happy CLI (npm install -g happy — note upstream migrated from happy-coder to happy) and…
+  Launching encrypted remote-controllable sessions via happy (defaults to Claude Code), happy claude, or happy…
+  Pairing a mobile/web client via local QR/device encryption keys or switching control seamlessly between…
+  Evaluating self-hosted relay architecture (packages/happy-server + packages/happy-wire) vs hosted relay…
+  Routing out: use orca for desktop Git-worktree agent orchestration, cc-switch for API provider/MCP profile…
+S[6]{n,action}:
+  1,Run offline preflight first to inspect happy; happy-mcp; node; and npm availability
+  2,Install and start an encrypted session
+  3,Install CLI globally (verify package name is happy; not deprecated happy-coder)
+  4,Launch Claude Code session with mobile E2E sync: happy or happy claude
+  5,Launch Codex session with mobile E2E sync: happy codex
+  6,Scan the terminal QR pairing prompt from the Happy mobile/web app to exchange device-held keys
+R[2]:
+  Pinned upstream commit 92826ef40fc96daec2ac87e975ce14ff00ad3a43
+  Do not use for local Git worktree fleets (route to orca) or API provider switching (route to cc-switch)

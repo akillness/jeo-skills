@@ -1,15 +1,16 @@
 N:skills-janitor
-D:Operate khendzel/skills-janitor, a zero-dependency context pruner and security audit utility for Claude Code skills, subagents, and MCP servers. Use when auditing installed skills for prompt injection risks, measuring wa
+D:Operate khendzel/skills-janitor, a zero-dependency context pruner and security audit utility for Claude Code skills, subagents, and MCP servers. Use when auditing installed skills for prompt injection risks, measuring…
 G:skills-janitor infrastructure tooling claude-code skill-audit context-optimization mcp-cleanup token-cost agent-hygiene
 U[3]:
-  Operate khendzel/skills-janitor, a zero-dependency context pruner and security audit utility for Claude Code s
-  Triggers on: skills-janitor, claude-code, skill-audit, context-optimization, mcp-cleanup, token-cost, agent-hy
-  Boundary: Gate all mutating system commands, network egress, and irreversible file removals with user confirma
+  Operate khendzel/skills-janitor, a zero-dependency context pruner and security audit utility for Claude Code…
+  Triggers on: skills-janitor, claude-code, skill-audit, context-optimization, mcp-cleanup, token-cost…
+  Boundary: Gate all mutating system commands, network egress, and irreversible file removals with user…
 S[5]{n,action}:
   1,Run offline preflight first: python3 scripts/preflight.py --json
   2,Execute skills-janitor shell script to inspect currently installed skills in ~/.claude/skills and MCP configs
   3,Review detected prompt injection heuristics and token consumption metrics per skill
   4,Selectively prune unused skills or swipe away high-overhead extensions
   5,Gate permanent skill file deletion with user confirmation
-R[1]:
-  Follow repository conventions and verify changes
+R[2]:
+  Pinned upstream commit 4b42f391fd537b791d1c09c7825be0bc641fd41c
+  Do not use for general file deletion

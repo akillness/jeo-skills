@@ -1,18 +1,19 @@
 N:filament
-D:Operate google/filament (v1.82.0, Apache-2.0), a compact cross-platform real-time physically based rendering engine for Android, iOS, Linux, macOS, Windows, WebGPU, and WebGL2/WASM. Use when integrating Filament runtime 
+D:Operate google/filament (v1.82.0, Apache-2.0), a compact cross-platform real-time physically based rendering engine for Android, iOS, Linux, macOS, Windows, WebGPU, and WebGL2/WASM. Use when integrating Filament…
 G:filament game client pbr rendering-engine vulkan metal webgpu webgl2 matc cmgen android
 U[5]:
-  Integrate Filament's real-time PBR engine on Android (com.google.android.filament:filament-android:1.82.0), iO
-  Compile .mat materials to .filamat with matc, generate IBL/cubemap assets with cmgen, or run filamesh, mipgen,
+  Integrate Filament's real-time PBR engine on Android (com.google.android.filament:filament-android:1.82.0)…
+  Compile .mat materials to .filamat with matc, generate IBL/cubemap assets with cmgen, or run filamesh…
   Build Filament from source using ./build.sh for native desktop or Emscripten WebAssembly targets
   Sibling Routing
   Low-level Vulkan/DX12/Metal rendering framework: the-forge
 S[6]{n,action}:
   1,Run offline preflight first
   2,Enforce strict tool-to-runtime version matching
-  3,Always obtain host-side tools (matc; cmgen; filamesh; mipgen; resgen; uberz) from the exact same release as th
+  3,Always obtain host-side tools (matc; cmgen; filamesh; mipgen; resgen; uberz) from the exact same release as…
   4,Material bytecode compiled by a mismatched matc fails to load or misbehaves at runtime
   5,Verify platform toolchain prerequisites (BUILDING.md; CMakeLists.txt)
   6,Core: CMake >=3.22.1; clang >=17.0 (Linux/macOS; MSVC on Windows); ninja >=1.10
-R[1]:
+R[2]:
   Pinned upstream commit 4ba9a34739acd325f3fad13cbd5fde3ca8b33eac
+  Do not use for low-level DX12/Vulkan/Metal engine framework work (the-forge), browser Three.js scenes…

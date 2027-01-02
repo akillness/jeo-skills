@@ -1,5 +1,5 @@
 N:animato
-D:Drive Animato (github.com/otdnnc/Animato) as an API-key agent loop that turns a rigged .fbx/.gltf model plus a plain-text motion request into a baked animation: upload the model, build the bpy prompt, spend one LLM call 
+D:Drive Animato (github.com/otdnnc/Animato) as an API-key agent loop that turns a rigged .fbx/.gltf model plus a plain-text motion request into a baked animation: upload the model, build the bpy prompt, spend one LLM…
 G:animato game animation game-development blender bpy 3d agent-loop api-key
 U[4]:
   Animate a rigged .fbx / .gltf character from a text request without opening Blender
@@ -12,5 +12,3 @@ S[5]{n,action}:
   3,Step 1: Capture one animation packet
   4,Step 2: Confirm the server and the key
   5,Step 3: Run the gated loop; not the raw endpoint
-R[1]:
-  Follow repository conventions and verify changes

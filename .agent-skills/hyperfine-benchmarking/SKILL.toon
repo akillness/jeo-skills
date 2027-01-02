@@ -11,5 +11,3 @@ S[5]{n,action}:
   3,Run warmups and enough runs for stable variance
   4,Export JSON/markdown outputs for review
   5,Summarize relative speedup + risk notes
-R[1]:
-  Follow repository conventions and verify changes

@@ -1,10 +1,10 @@
 N:langsmith
-D:Route LangSmith work into one workflow packet before touching SDK code. Use when the user needs LangSmith tracing, offline evals, annotation/review queues, prompt-registry decisions, audit/gap review, or cross-service tr
+D:Route LangSmith work into one workflow packet before touching SDK code. Use when the user needs LangSmith tracing, offline evals, annotation/review queues, prompt-registry decisions, audit/gap review, or cross-service…
 G:langsmith ai-agents evaluation langchain tracing observability llm-monitoring prompt-hub datasets openevals
 U[5]:
-  The user already chose LangSmith and needs the smallest useful packet for tracing, evals, review, prompt owner
-  A request mentions LangChain tracing, @traceable / traceable, wrap_openai / wrapOpenAI, annotation queues, run
-  The team needs to decide whether a change needs debugging traces, an offline eval gate, an online review queue
+  The user already chose LangSmith and needs the smallest useful packet for tracing, evals, review, prompt…
+  A request mentions LangChain tracing, @traceable / traceable, wrap_openai / wrapOpenAI, annotation queues…
+  The team needs to decide whether a change needs debugging traces, an offline eval gate, an online review…
   The user has some LangSmith setup already, but confidence is still low and they need an audit / gap review
   The real job is generic dashboards / alerts / SLOs / telemetry ownership → monitoring-observability
 S[6]{n,action}:
@@ -15,4 +15,4 @@ S[6]{n,action}:
   5,Prefer propagation when one request fans out beyond a single service boundary
   6,Prefer audit when the system already “has LangSmith” but confidence is still low
 R[1]:
-  Follow repository conventions and verify changes
+  Not for generic SLO/alert design, non-LangSmith deployment orchestration, or runtime guardrails outside…

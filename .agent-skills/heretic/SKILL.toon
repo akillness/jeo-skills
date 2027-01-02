@@ -13,5 +13,3 @@ S[5]{n,action}:
   3,Discover (if needed) via scrapling — base model; existing heretic version; benchmark baselines
   4,Install & run the smallest command for the mode. Prefer uv run heretic for reproducibility
   5,Report metrics — refusals + KL; checkpoint/plot paths — and the follow-up options
-R[1]:
-  Follow repository conventions and verify changes

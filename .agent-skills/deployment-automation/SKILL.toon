@@ -1,11 +1,11 @@
 N:deployment-automation
-D:Plan and review release execution for web, backend, and fullstack systems: preview releases, staging-to-production promotion, rollout strategy, post-deploy verification, rollback response, and release-hardening checklist
+D:Plan and review release execution for web, backend, and fullstack systems: preview releases, staging-to-production promotion, rollout strategy, post-deploy verification, rollback response, and release-hardening…
 G:deployment-automation infrastructure deployment release-rollout preview-environments rollback progressive-delivery post-deploy-verification devops
 U[5]:
   A preview or branch deployment exists, but nobody agrees what it is supposed to prove before merge
   A release already works mechanically, but staging/prod promotion still depends on tribal knowledge
   The main decision is rollout strategy, release gates, verification depth, or rollback readiness
-  A deploy failed and the next job is containment, rollback, and safe recovery rather than broad platform redesi
+  A deploy failed and the next job is containment, rollback, and safe recovery rather than broad platform…
   The team needs a vendor-neutral release packet before using a platform-specific operator skill
 S[6]{n,action}:
   1,preview-release — shareable verification before merge or promotion

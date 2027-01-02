@@ -1,12 +1,12 @@
 N:vercel-deploy
-D:Run Vercel-specific deployment operations for linked web/fullstack projects: preview deploys, direct production deploys, staged deploy + promote flows, aliases/domains, environment-variable sync, and rollback response. U
+D:Run Vercel-specific deployment operations for linked web/fullstack projects: preview deploys, direct production deploys, staged deploy + promote flows, aliases/domains, environment-variable sync, and rollback response.…
 G:vercel-deploy infrastructure deployment vercel preview production promote alias domains environment-variables rollback
 U[5]:
   The user explicitly wants to deploy a project on Vercel
   The job is about a Vercel preview URL, preview alias, or stable demo environment
   A linked Vercel deployment already exists and needs promotion or rollback handling
   The main issue is Vercel env scope, Vercel domain/alias state, or Vercel-specific release verification
-  The provider has already been chosen and the user needs Vercel operator guidance rather than vendor-neutral re
+  The provider has already been chosen and the user needs Vercel operator guidance rather than vendor-neutral…
 S[6]{n,action}:
   1,preview-deploy — create or refresh a testable Vercel preview
   2,production-deploy — run a direct fresh production deployment
@@ -15,4 +15,4 @@ S[6]{n,action}:
   5,env-sync — fix environment-variable scope or stale local/project env state
   6,rollback-response — move production back to a known-good deployment and verify recovery
 R[1]:
-  Follow repository conventions and verify changes
+  Route provider-neutral release strategy to deployment-automation, CI/workflow authoring to…
