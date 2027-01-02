@@ -45,6 +45,7 @@ class SkillsUpgradeTests(unittest.TestCase):
         # Copy required repo scripts & install_support
         shutil.copy2(UPGRADE_SH, self.repo / "scripts" / "skills-upgrade.sh")
         shutil.copy2(ROOT / "scripts" / "refresh-host-links.py", self.repo / "scripts" / "refresh-host-links.py")
+        shutil.copytree(ROOT / "scripts" / "lib", self.repo / "scripts" / "lib")
         shutil.copy2(ROOT / "scripts" / "build-skill-routing-index.mjs", self.repo / "scripts" / "build-skill-routing-index.mjs")
         shutil.copytree(ROOT / ".agent-skills" / "jeo-skill" / "scripts", self.repo / ".agent-skills" / "jeo-skill" / "scripts")
         shutil.copy2(self.repo / ".agent-skills" / "jeo-skill" / "scripts" / "SKILL.md" if (self.repo / ".agent-skills" / "jeo-skill" / "scripts" / "SKILL.md").exists() else ROOT / ".agent-skills" / "jeo-skill" / "SKILL.md", self.repo / ".agent-skills" / "jeo-skill" / "SKILL.md")
