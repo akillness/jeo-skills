@@ -16,7 +16,6 @@ compatibility: >
   accessibility-heavy remediation as the primary owner.
 license: MIT
 metadata:
-  tags: responsive, mobile-first, layout, container-queries, breakpoints, frontend, css, reflow
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "2.1.0"
   source: akillness/jeo-skills

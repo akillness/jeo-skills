@@ -25,7 +25,6 @@ compatibility: >
   accounts, licensed data, or laboratory hardware.
 license: MIT
 metadata:
-  tags: scientific-agent-skills, k-dense, science, research, agent-skills, skill-pack, bioinformatics, cheminformatics, laboratory, selective-install
   platforms: Claude, ChatGPT, Gemini, Codex, Cursor, Cline
   version: "1.0"
   source: https://github.com/K-Dense-AI/scientific-agent-skills

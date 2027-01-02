@@ -8,7 +8,6 @@ description: >-
   tuning.
 allowed-tools: Read Grep Glob Bash Write
 metadata:
-  tags: debugging, regression-isolation, reproduction, flaky-tests, git-bisect, root-cause
   platforms: Claude, ChatGPT, Gemini, Codex
   version: 2.1
   source: akillness/jeo-skills

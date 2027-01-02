@@ -18,7 +18,6 @@ compatibility: >
   remediation to neighboring frontend skills once the system boundary is clear.
 license: MIT
 metadata:
-  tags: frontend, design-system, ui, ux, design-tokens, governance, visual-language, accessibility
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "2.0"
   source: akillness/jeo-skills

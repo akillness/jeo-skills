@@ -11,7 +11,6 @@ compatibility: >
   Universal — works with any agent that has shell access. Requires Node.js 18+ and
   Tailwind CSS v4 support.
 metadata:
-  tags: react-bits, animated-components, gsap, three-js, framer-motion, tailwind-v4, jsrepo, react, vite
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "1.0"
   source: DavidHDev/react-bits

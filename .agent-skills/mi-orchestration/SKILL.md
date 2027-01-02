@@ -17,7 +17,7 @@ compatibility: >
 metadata:
   version: "1.0"
   source: user-provided-mi-orchestration-flow.html
-  tags: market-intelligence, mobile-games, data-lineage, reproducibility, health-gates, backfill, human-decisions
+
 ---
 
 # MI orchestration

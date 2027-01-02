@@ -26,7 +26,6 @@ compatibility: >
   of model downloads, and a GPU is strongly recommended for CtrlRegen. MIT
   license.
 metadata:
-  tags: watermark-removal, ai-provenance, c2pa, synthid, unicode-scrub, metadata-stripping, privacy-hygiene, exif, content-credentials, python
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "1.0"
   source: https://github.com/guillaumemeyer/watermarks-remover

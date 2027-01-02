@@ -8,7 +8,6 @@ description: >
   workflow, framework-aware bmad, and BMAD for agent frameworks.
 allowed-tools: Read Write Bash Grep Glob
 metadata:
-  tags: langchain, langgraph, deep-agents, bmad, workflow, structured-development, framework-selection
   platforms: Claude, Gemini, Codex, OpenCode
   keyword: langchain-bmad
   version: 1.1.0

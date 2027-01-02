@@ -7,7 +7,6 @@ description: >-
   stabilization across local and CI.
 allowed-tools: Bash Read Write Edit Glob Grep
 metadata:
-  tags: testing, backend, api-test, integration-test, contract-test, testcontainers, ci
   platforms: Claude, ChatGPT, Gemini
   version: 1.2.0
 ---

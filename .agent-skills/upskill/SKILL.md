@@ -26,7 +26,6 @@ compatibility: >
   Codex/OpenClaw/Cursor needs an equivalent session-hook + context-injection
   layer.
 metadata:
-  tags: upskill, knowledge-distillation, teacher-student, ralph-loop, skill-generation, claude-code-hooks, terminal-bench, cost-optimization
   platforms: Claude Code
   keyword: upskill
   version: "1.0.0"

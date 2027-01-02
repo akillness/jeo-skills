@@ -8,7 +8,6 @@ compatibility: >
   Replaces the retired diagnose skill. Route broad root-cause workflow design to debugging and
   profiler capture reading to performance-optimization.
 metadata:
-  tags: debugging, diagnosis-loop, performance-regression, hitl-loop, feedback-loop
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "1.0"
   source: mattpocock/skills

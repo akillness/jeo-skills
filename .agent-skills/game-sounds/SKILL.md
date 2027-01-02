@@ -10,7 +10,6 @@ description: >
 allowed-tools: Bash Read Write Edit Glob Grep
 compatibility: macOS, Linux, or Windows with Python 3 and a supported local audio player; Claude hooks require Claude Code
 metadata:
-  tags: utilities, developer-experience, audio, claude-code, hooks, sound-packs
   version: "1.0.0"
   source: https://github.com/Citedy/game-sounds
 ---

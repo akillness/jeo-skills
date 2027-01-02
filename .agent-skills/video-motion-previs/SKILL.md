@@ -9,10 +9,7 @@ permissions:
 compatibility: Node.js 18+; packaged app supports macOS Apple Silicon and Windows 11 x64, while source development also supports Linux with explicit media runtime overrides. The app must be running for motion commands.
 license: Apache-2.0
 metadata:
-  category: creative-media
-  subcategory: motion
   interface: cli
-  tags: video-motion, previsualization, ai-video, pose-extraction, depth, camera-motion, openpose, control-layers, cli, mcp
   version: "2.0.0"
   source: https://github.com/wassermanproductions/motion-previs-studio
 ---

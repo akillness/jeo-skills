@@ -11,7 +11,6 @@ metadata:
   version: 2.1.0
   modernization: 2026-04-14
   structural_hardening: 2026-04-17
-  tags: authentication-setup, auth, sessions, jwt, oauth, passkeys, sso, scim, product-auth, backend
   platforms: Claude, ChatGPT, Gemini
 ---
 

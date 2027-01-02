@@ -9,7 +9,6 @@ compatibility: >
   Routes only inside the mattpocock/skills suite. For catalog-wide discovery use jeo-skill, find-
   skills, or openspace.
 metadata:
-  tags: skill-routing, workflow-selection, phase-boundaries, engineering-flow, suite-router
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "1.0"
   source: mattpocock/skills

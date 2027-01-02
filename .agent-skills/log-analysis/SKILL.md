@@ -16,7 +16,6 @@ compatibility: >
   Best for repositories, incidents, or pasted excerpts where the main task is
   read-only log triage rather than observability platform setup or code changes.
 metadata:
-  tags: logs, triage, debugging, observability, incidents, ci, browser, grep
   version: "2.1"
   source: akillness/jeo-skills
 ---

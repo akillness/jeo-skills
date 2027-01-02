@@ -15,7 +15,6 @@ compatibility: >
   or cross-machine reproducibility. Use alongside `environment-setup` for
   application env files, env validation, and secret handoff details.
 metadata:
-  tags: environment-setup, reproducibility, devcontainers, docker-compose, onboarding, toolchains, local-parity
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "1.1"
   source: akillness/jeo-skills

@@ -16,7 +16,6 @@ compatibility: >
   pipeline. Works as a pipeline audit-and-brief workflow, not an automatic deployer or
   secret-rotation system.
 metadata:
-  tags: game-development, unity, unreal, ci-cd, github-actions, build-pipeline, release-engineering, release-candidates
   version: "1.2.0"
   source: akillness/jeo-skills
   hardening: 2026-04-19

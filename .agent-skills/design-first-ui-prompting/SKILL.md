@@ -8,7 +8,6 @@ allowed-tools: Bash Read Write Edit Glob Grep WebFetch
 compatibility: Prompt-authoring workflow; works with any UI-generating agent or model. No local dependencies.
 license: MIT
 metadata:
-  tags: design, first, prompting, mengto-skills, ui-prompting, design-first
   version: "1.0"
   source: https://github.com/MengTo/Skills/tree/main/agent-skills/ui/design-first-ui-prompting
 ---

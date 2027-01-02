@@ -11,7 +11,6 @@ description: >
   React component inspector, clipboard component source, get element context from browser, grab UI element.
 allowed-tools: Bash Read Write Edit Glob Grep WebFetch
 metadata:
-  tags: react-grab, grab, element-context, ai-agent, clipboard, component-inspector, dev-tools, react, browser, mcp
   version: "1.1"
   source: https://github.com/aidenybai/react-grab
   license: MIT

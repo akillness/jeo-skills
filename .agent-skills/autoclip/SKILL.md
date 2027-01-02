@@ -20,10 +20,7 @@ compatibility: >
   the review frontend. Local transcription uses Whisper/CTranslate2; LLM selection runs offline
   with Ollama or BYOK (Anthropic, OpenAI, Gemini). MIT licensed.
 metadata:
-  category: creative-media
-  subcategory: video
   interface: cli
-  tags: autoclip, video-clipper, shorts, reels, tiktok, podcast-clips, local-first, whisper, mediapipe, speaker-tracking, captions, ffmpeg
   platforms: Claude Code, Codex, OpenCode, Terminal
   version: "1.0"
   source: https://github.com/artbyjazi/autoclip

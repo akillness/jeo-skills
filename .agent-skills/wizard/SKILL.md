@@ -10,7 +10,6 @@ compatibility: >
   Generates a guided bash script for steps only a human can perform. Do not use it for steps the
   agent can run itself.
 metadata:
-  tags: interactive-bash-wizard, human-in-the-loop, provisioning, credentials, cutover
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "1.0"
   source: mattpocock/skills

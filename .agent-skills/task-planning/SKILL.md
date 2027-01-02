@@ -20,7 +20,6 @@ compatibility: >
   planning and decomposition workflow, not the long-term system of record.
 license: MIT
 metadata:
-  tags: task-planning, backlog-grooming, sprint-planning, milestone-planning, roadmap-slicing, feature-breakdown, launch-planning, game-development
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "2.1.0"
   source: akillness/jeo-skills

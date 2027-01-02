@@ -18,7 +18,6 @@ compatibility: >
   GPU (CUDA or Apple MLX) recommended for training; CPU-only works for
   init/advise/profile/cost/data commands. Apache-2.0.
 metadata:
-  tags: soup, soup-cli, llm-fine-tuning, post-training, sft, dpo, grpo, orpo, qlora, lora, layer-streaming, peft, trl, python
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "1.0"
   source: https://github.com/MakazhanAlpamys/Soup

@@ -19,7 +19,6 @@ compatibility: >
   Claude Code (CLI), Claude Desktop, VS Code / GitHub Copilot, Cursor, Cline,
   Windsurf. Helper scripts need bash + curl only.
 metadata:
-  tags: scrapingant, mcp, web-scraping, markdown, anti-bot, cloudflare, headless-chrome, residential-proxy, js-rendering, rag, live-web-access, sponsor
   platforms: Claude, Claude Code, Claude Desktop, Cursor, Windsurf, VS Code Copilot, Cline, jeo, gjc, jeopi, OpenCode
   version: "1.0"
   source: https://docs.scrapingant.com/mcp-server

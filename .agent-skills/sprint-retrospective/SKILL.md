@@ -19,7 +19,6 @@ compatibility: >
   for reflection and follow-through, not the system of record for planning or
   incident RCA.
 metadata:
-  tags: retrospective, sprint-retro, postmortem, async-retro, hybrid-retro, agile, project-management, game-development
   version: "1.2"
   source: akillness/jeo-skills
 ---

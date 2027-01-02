@@ -9,7 +9,6 @@ compatibility: >
   Thin user-invoked entry point that pairs grilling with domain-modeling so ADRs and glossary
   entries land during the session.
 metadata:
-  tags: plan-review, adr, glossary, grilling-entrypoint, domain-modeling
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "1.0"
   source: mattpocock/skills

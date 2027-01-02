@@ -10,7 +10,6 @@ compatibility: >
   Free Google accounts are limited to 50 queries/day.
 license: MIT
 metadata:
-  tags: notebooklm, google, browser-automation, patchright, research, notebook, knowledge-base, citation, grounded-answers
   platforms: Claude Code
   keyword: notebooklm
   version: "1.3.0"

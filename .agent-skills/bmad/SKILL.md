@@ -7,7 +7,6 @@ description: >-
   review, execution slicing, runtime setup, or game-production work outward.
 allowed-tools: Read Write Bash Grep Glob
 metadata:
-  tags: bmad, workflow, orchestration, phased-development, planning, architecture, implementation
   platforms: Claude, Gemini, Codex, OpenCode
   keyword: bmad
   version: 2.1.0

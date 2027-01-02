@@ -3,7 +3,6 @@ name: rhwp-edit
 description: Edit HWP documents — insert/delete text, replace-all, create tables, set cell text — with the k-skill-rhwp CLI that wraps the @rhwp/core WASM engine (rhwp by Edward Kim).
 license: MIT
 metadata:
-  category: documents
   locale: ko-KR
   phase: v1.5
 ---

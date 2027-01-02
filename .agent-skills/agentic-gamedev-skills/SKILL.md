@@ -10,7 +10,6 @@ description: >
 allowed-tools: Bash Read Write Edit Glob Grep
 compatibility: Git, Bash, and an Agent Skills-compatible skill directory
 metadata:
-  tags: game-development, agent-skills, godot, browser-games, skill-installer, abagames
   version: "1.0.0"
   source: https://github.com/abagames/agentic-gamedev-skills
 ---

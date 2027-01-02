@@ -16,7 +16,6 @@ permissions: [env]
 compatibility: Needs an agent that can read images (or a local OCR such as tesseract) and Python 3.9+. Verification needs network access to api.github.com; GITHUB_TOKEN is optional and only raises rate limits.
 license: MIT
 metadata:
-  tags: github, image, screenshot, ocr, repo-discovery, open-source, card-news
   version: "1.0.0"
   source: akillness/jeo-skills
 ---

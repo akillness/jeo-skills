@@ -9,7 +9,6 @@ compatibility: >
   For decisions you cannot answer alone and must delegate. Route interactive stress-testing to
   grilling and spec synthesis to to-spec.
 metadata:
-  tags: questionnaire, delegated-decision, open-questions, stakeholder-input, decision-capture
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "1.0"
   source: mattpocock/skills

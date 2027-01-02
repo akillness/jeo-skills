@@ -5,7 +5,6 @@ license: MIT
 compatibility: "Prompt-only; reads repository history, ticket exports, and existing changelog files. Works with Release Drafter / Changesets output as draft input."
 allowed-tools: Read Write Edit Glob Grep
 metadata:
-  tags: changelog, release-notes, patch-notes, migration, semantic-versioning, documentation, release-communication
   platforms: Claude, ChatGPT, Gemini
   version: 2.1.0
   modernization: 2026-04-14

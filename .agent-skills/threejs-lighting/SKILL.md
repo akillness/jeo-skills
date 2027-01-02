@@ -10,7 +10,6 @@ description: >
 allowed-tools: Bash Read Write Edit Glob Grep
 license: MIT
 metadata:
-  tags: three.js, lighting, shadows, environment-map, ibl, hdr, pbr, webgl
   version: "1.0"
   source: https://github.com/CloudAI-X/threejs-skills/tree/main/skills/threejs-lighting
 ---

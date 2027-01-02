@@ -11,7 +11,6 @@ license: MIT
 metadata:
   author: vercel
   version: 1.1.0
-  tags: React, Next.js, performance, optimization, vercel, waterfalls, bundle-size, RSC
   platforms: Claude, ChatGPT, Gemini
 ---
 

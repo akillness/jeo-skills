@@ -23,7 +23,6 @@ compatibility: >
   Go 1.24+ only to build the `analyze`/`status` TUI binaries. The CLI is
   GPL-3.0; the "Mole for Mac" GUI at mole.fit is a separate paid product.
 metadata:
-  tags: mole, macos, cleanup, uninstaller, disk-analyzer, system-monitor, cli, tui, maintenance, homebrew, go, bash
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "1.0"
   source: https://github.com/tw93/Mole

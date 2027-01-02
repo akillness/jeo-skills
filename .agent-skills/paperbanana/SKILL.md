@@ -13,7 +13,6 @@ allowed-tools: Bash Read Write Edit Glob Grep WebFetch
 compatibility: Requires Python 3.10+ and works best in a virtual environment. Diagram generation needs an image-gen provider key (OpenAI/Azure/Gemini/Atlas/OpenRouter); statistical plots need only a VLM key. Studio, PDF, and MCP surfaces require extras.
 license: MIT
 metadata:
-  tags: paperbanana, academic-figures, diagram-generation, statistical-plots, multi-agent, vlm-as-judge, mcp, cli, publication, python
   version: "1.0"
   source: https://github.com/llmsresearch/paperbanana
 ---

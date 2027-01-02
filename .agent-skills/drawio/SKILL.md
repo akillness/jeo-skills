@@ -25,7 +25,6 @@ compatibility: >
   diagrams-as-code-in-git to mermaid/plantuml, deck artifacts to
   `presentation-builder`, and generic plugin browsing to `ccpi-marketplace`.
 metadata:
-  tags: drawio, diagram, erd, uml, flowchart, architecture-diagram, sequence-diagram, code-visualization, shape-search, ai-logos, export, plugin
   platforms: Claude, Codex, Gemini, Cursor, Copilot, OpenClaw, All
   keyword: drawio
   version: "1.0.0"

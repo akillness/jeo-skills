@@ -16,7 +16,6 @@ compatibility: >
   owning merge policy, or doing generic UI screenshot review.
 license: MIT
 metadata:
-  tags: plan, plannotator, plan-review, diff-review, spec-review, markdown-review, claude-code, codex, gemini, opencode, annotation, visual-review, obsidian, bear-notes
   platforms: Claude, OpenCode, Codex, Gemini
   keyword: plan
   version: "1.1.0"

@@ -16,7 +16,6 @@ description: >
   harness execute, persistent completion.
 allowed-tools: Read Write Bash Grep Glob WebFetch Agent Env
 metadata:
-  tags: ooo, ouroboros, specification-first, socratic, interview, seed, evaluate, evolve, loop, completion, nine-minds, double-diamond, convergence, drift, multi-platform, mcp, plugin, git-aware, spec-kit, execution-planning, cli-anything, cli-hub, harness-execution
   platforms: Claude Code, Codex CLI, Gemini CLI, OpenCode
   keyword: ooo
   version: 0.29.0

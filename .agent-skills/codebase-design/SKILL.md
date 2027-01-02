@@ -9,7 +9,6 @@ compatibility: >
   Shared vocabulary layer. Pairs with improve-codebase-architecture for scanning and code-
   refactoring for behavior-preserving cleanup.
 metadata:
-  tags: deep-modules, seams, testability, interface-design, design-it-twice
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "1.0"
   source: mattpocock/skills

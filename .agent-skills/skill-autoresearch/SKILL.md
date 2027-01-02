@@ -16,7 +16,6 @@ compatibility: >
   Works best when the target artifact has 3-5 representative prompts or scenarios,
   3-6 binary checks, and a deterministic way to inspect outputs or dry-run behavior.
 metadata:
-  tags: skill-autoresearch, skill-optimization, evals, prompt-iteration, benchmarking, mutation-loop, ratcheting, karpathy
   version: "1.2.0"
   source: https://github.com/olelehmann100kMRR/autoresearch-skill
 ---

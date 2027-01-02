@@ -13,7 +13,6 @@ compatibility: >
   versioning. Requires network access to fetch prompts.chat repository data.
 license: MIT
 metadata:
-  tags: prompts, prompt-engineering, ai-optimization, prompt-templates, prompt-library, prompt-discovery, deployment-automation, prompt-curation
   platforms: Claude, ChatGPT, Gemini, Codex, jeo, jeopi
   version: "1.0.0"
   source: https://github.com/f/prompts.chat

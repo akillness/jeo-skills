@@ -18,7 +18,6 @@ compatibility: >
   droid, trae, trae-cn, hermes, kimi, kiro, antigravity, vscode and windows variants; jeo,
   jeopi and gjc have no platform id and install through the shared `~/.agents/skills` root.
 metadata:
-  tags: knowledge-graph, codebase-analysis, graphrag, architecture, graphify, cli, corpus-analysis, persistent-memory
   platforms: Claude, Codex, Gemini, OpenCode, jeo, jeopi, gjc
   version: "3.0"
   source: https://github.com/Graphify-Labs/graphify

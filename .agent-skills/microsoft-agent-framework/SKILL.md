@@ -7,7 +7,6 @@ description: >
   governance, and maintainable multi-agent architecture.
 allowed-tools: Bash Read Write Edit Grep Glob
 metadata:
-  tags: agentic-ai, microsoft, enterprise, governance, orchestration
   version: "1.0"
   source: microsoft/agent-framework
 ---

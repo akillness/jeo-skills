@@ -17,7 +17,6 @@ compatibility: >
   architecture or viewport-first layout strategy as the main owner.
 license: MIT
 metadata:
-  tags: accessibility, a11y, wcag, aria, keyboard-navigation, focus-management, screen-reader, frontend
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "2.1.0"
   modernization: 2026-04-13

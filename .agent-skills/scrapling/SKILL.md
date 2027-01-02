@@ -10,7 +10,6 @@ allowed-tools: Bash Read Write Edit Glob Grep WebFetch
 compatibility: Requires Python 3.10+ and works best in a virtual environment. Browser-backed fetchers, CLI shell, MCP, and spiders require extras plus `scrapling install` for browser dependencies.
 license: BSD-3-Clause
 metadata:
-  tags: scrapling, web-scraping, crawling, adaptive-scraping, mcp, cli, playwright, cloudflare, spiders, python, research-harvesting, ai4s-research-open-science
   version: "1.2"
   source: https://github.com/D4Vinci/Scrapling
 ---

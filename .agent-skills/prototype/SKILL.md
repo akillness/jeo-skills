@@ -8,7 +8,6 @@ compatibility: >
   For disposable exploration that answers one design question. Route production implementation to
   implement and durable architecture decisions to codebase-design.
 metadata:
-  tags: throwaway-prototype, design-question, state-model, ui-exploration, spike
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "1.0"
   source: mattpocock/skills

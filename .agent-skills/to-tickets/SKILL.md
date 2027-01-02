@@ -11,7 +11,6 @@ compatibility: >
   Replaces the retired to-issues and to-plan skills. Route spec writing to to-spec, sizing to
   task-estimation, and issue-state governance to triage.
 metadata:
-  tags: tracer-bullets, vertical-slices, wide-refactor, blocking-edges, issue-tracker
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "1.0"
   source: mattpocock/skills

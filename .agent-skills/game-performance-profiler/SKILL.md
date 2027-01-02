@@ -17,7 +17,6 @@ compatibility: >
   target-device review packets. Works as a triage and planning workflow, not as
   an automatic optimizer or build-tuning bot.
 metadata:
-  tags: game-development, unity, unreal, profiling, performance, optimization, frame-time, steam-deck
   version: "1.2"
   source: akillness/jeo-skills
 ---

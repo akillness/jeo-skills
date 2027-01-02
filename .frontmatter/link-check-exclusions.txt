@@ -18,12 +18,12 @@
 # okf documents its own link conventions; this line is the counter-example in
 # prose ("`/tables/customers.md` survives file moves; `../tables/customers.md`
 # silently breaks"). The target is meant not to exist.
-.agent-skills/okf/SKILL.md:414	7b	../tables/customers.md
+.agent-skills/okf/SKILL.md:413	7b	../tables/customers.md
 
 # --- illustrative examples in prose ---------------------------------------
 # codeflow explains that `[text](./relative.md)` becomes a graph edge; the path
 # is syntax illustration, not a link.
-.agent-skills/codeflow/SKILL.md:57	7a	./relative.md
+.agent-skills/codeflow/SKILL.md:56	7a	./relative.md
 .agent-skills/codeflow/references/features.md:18	7a	./relative.md
 
 # --- upstream repository artifacts ----------------------------------------

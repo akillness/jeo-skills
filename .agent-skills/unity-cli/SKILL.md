@@ -14,7 +14,6 @@ compatibility: >
   macOS, Linux, Windows with .NET 6.0+ runtime. Requires active Unity license or trial account.
   Works with Unity 2020 LTS and later projects. Experimental CLI and Pipeline package as of July 2026.
 metadata:
-  tags: unity, cli, automation, ci-cd, build, project-management, cloud, licensing, production, pipeline
   version: "1.1.0"
   source: https://unity.com/kr/blog/meet-the-unity-cli
 ---

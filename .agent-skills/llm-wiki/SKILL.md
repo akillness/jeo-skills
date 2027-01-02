@@ -12,7 +12,6 @@ description: >
 allowed-tools: Bash Read Write Edit Glob Grep WebFetch
 license: Idea adapted into repository skill implementation
 metadata:
-  tags: llm-wiki, obsidian, knowledge-base, markdown, research, synthesis, scrapling, qmd, notes, wiki
   version: "1.0"
   source: https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f
 ---

@@ -18,7 +18,6 @@ compatibility: >
   knowledge graphs to `graphify`, web scraping into OKF docs to `scrapling`, and
   the separate OKF v0.2 Go CLI/MCP runtime to `okf-agent-memory`.
 metadata:
-  tags: okf, open-knowledge-format, knowledge-bundle, llm-wiki, knowledge-graph, metadata, context-engineering, interoperability, yaml-frontmatter, google, agent-context
   platforms: Claude, Codex, Gemini, Cursor, Copilot, OpenCode, All
   keyword: okf
   version: "1.0.1"

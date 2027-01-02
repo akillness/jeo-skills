@@ -8,7 +8,6 @@ compatibility: >
   Executes an already-agreed spec or ticket set. Route slicing to to-tickets, delivery lifecycle
   policy to agentic-skills, and long autonomous loops to ralph.
 metadata:
-  tags: implementation, spec-execution, ticket-execution, tdd-seams, commit-flow
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "1.0"
   source: mattpocock/skills

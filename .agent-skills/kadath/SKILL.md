@@ -24,7 +24,6 @@ compatibility: >
   CLI directly). Python 3.11+ backs the `kadath` package declared in `pyproject.toml`. Apache-2.0
   license.
 metadata:
-  tags: kadath, evolutionary-agents, smolagents, multi-agent, agent-benchmarking, docker, llm-agents, genetic-algorithm, python
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "1.0"
   source: https://github.com/i3T4AN/KADATH

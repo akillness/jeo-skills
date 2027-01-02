@@ -13,7 +13,6 @@ permissions:
   - network
 compatibility: Requires Python 3.9+ and Node.js/npm only when installing skills
 metadata:
-  tags: skill-management, taxonomy, selective-install, categories, deduplication, cli
   version: "1.0.0"
   source: akillness/jeo-skills
 ---

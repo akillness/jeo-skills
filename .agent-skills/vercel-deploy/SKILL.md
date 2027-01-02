@@ -19,7 +19,6 @@ compatibility: >
   can inspect repo config and run Vercel commands if authenticated.
 license: MIT
 metadata:
-  tags: vercel, deployment, preview, production, promote, alias, domains, environment-variables, rollback
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "2.1.0"
   modernization: 2026-04-15

@@ -11,7 +11,6 @@ compatibility: >
   Reviews changes since a fixed point along Standards and Spec axes in parallel sub-agents. Route
   hosted PR policy design and severity triage to the local review routing notes in references.
 metadata:
-  tags: code-review, standards-review, spec-review, parallel-subagents, merge-base
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "1.0"
   source: mattpocock/skills

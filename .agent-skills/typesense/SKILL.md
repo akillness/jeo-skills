@@ -23,7 +23,6 @@ compatibility: >
   `opik`/`langsmith`, agent-facing code search to `semble`, and broad service
   telemetry to `monitoring-observability`.
 metadata:
-  tags: typesense, search-engine, typo-tolerant, algolia-alternative, elasticsearch-alternative, instantsearch, faceted-search, geo-search, self-hosted, plugin
   platforms: Claude, Gemini, Codex, OpenCode, All
   keyword: typesense
   version: "1.0.0"

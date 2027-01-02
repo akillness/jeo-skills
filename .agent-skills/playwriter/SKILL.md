@@ -6,7 +6,6 @@ compatibility: Requires Chrome/Chromium plus the Playwriter extension and CLI (`
 metadata:
   version: 1.1.0
   source: remorses/playwriter
-  tags: playwriter, playwright, browser-automation, chrome-extension, mcp, authenticated, stateful, session-reuse
 allowed-tools: Read Write Bash Grep Glob
 ---
 

@@ -15,7 +15,6 @@ compatibility: >
   repo boundary around external code: submodule choice, bootstrap, pointer
   updates, detached-HEAD handling, or CI / hosted-platform behavior.
 metadata:
-  tags: git, submodule, subtree, dependencies, version-control, ci, repo-structure
   platforms: Claude, ChatGPT, Gemini, Codex, OpenCode
   version: "2.1.0"
   source: akillness/jeo-skills

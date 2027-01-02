@@ -11,7 +11,6 @@ allowed-tools: Bash Read Write Edit
 license: MIT
 metadata:
   source: https://github.com/fractalmind-ai/agent-manager-skill
-  tags: agent-management, tmux, python, lifecycle, scheduling, heartbeat
   version: "1.0"
 ---
 

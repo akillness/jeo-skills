@@ -8,7 +8,6 @@ compatibility: >
   Test-first feature and bugfix work. Route after-the-fact suites to testing-strategies and
   existing failures to diagnosing-bugs.
 metadata:
-  tags: tdd, red-green-refactor, integration-tests, mocking, test-first
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "1.0"
   source: mattpocock/skills

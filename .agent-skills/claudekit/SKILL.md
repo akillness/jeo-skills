@@ -5,7 +5,6 @@ description: >-
   auto-formatting, workflow automation
 allowed-tools: Read Write Bash Grep Glob WebFetch
 metadata:
-  tags: claude-code, workflow, plugin, skills, agents, mcp, hooks
   platforms: Claude Code
   keyword: claudekit
   version: latest

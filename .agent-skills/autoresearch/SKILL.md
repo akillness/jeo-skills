@@ -7,7 +7,6 @@ description: >-
   to LangSmith, Promptfoo, Braintrust, or skill-autoresearch.
 allowed-tools: Bash Read Write Edit Glob Grep WebFetch
 metadata:
-  tags: autoresearch, ml-experiments, autonomous-research, karpathy, gpu, train, val-bpb, overnight, ratcheting
   version: 1.2.0
   source: "https://github.com/karpathy/autoresearch"
   license: MIT

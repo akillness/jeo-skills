@@ -3,7 +3,6 @@ name: hwp
 description: Use kordoc for agent-native HWP/HWPX document parsing, JSON extraction, diffing, form-field extraction, and Markdown→HWPX reverse conversion (read/convert only — for binary editing use rhwp-edit).
 license: MIT
 metadata:
-  category: documents
   locale: ko-KR
   phase: v1
 ---

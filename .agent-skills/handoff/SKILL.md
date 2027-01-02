@@ -9,7 +9,6 @@ compatibility: >
   Writes a throwaway handoff file to the OS temp directory. Route durable project memory to
   opencontext and committed knowledge bases to llm-wiki.
 metadata:
-  tags: session-handoff, context-compaction, agent-continuity, redaction, suggested-skills
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "1.0"
   source: mattpocock/skills

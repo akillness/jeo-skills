@@ -14,7 +14,6 @@ description: >
   and direct in-app SDK integration to `genkit` (`client-ai-logic` mode).
 allowed-tools: Bash Read Write Edit Glob Grep WebFetch
 metadata:
-  tags: firebase, firebase-cli, firebase-tools, deploy, hosting, functions, firestore, database, emulators, auth, remote-config, app-distribution, extensions, apphosting, dataconnect
   version: "1.1"
   source: https://firebase.google.com/docs/cli
   license: Apache-2.0

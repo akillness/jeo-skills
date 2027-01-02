@@ -10,7 +10,6 @@ description: >
   productivity, context management, session recovery, worktree, MCP, multi-agent.
 allowed-tools: Read Write Bash Grep Glob
 metadata:
-  tags: agent-workflow, productivity, session-management, mcp, worktree, multi-agent
   platforms: Claude, Gemini, ChatGPT, Codex
   version: 2.0.0
   source: Claude Code Complete Guide - 70 tips (ykdojo + Ado Kukic)

@@ -9,7 +9,6 @@ compatibility: >
   Runs a workspace-scoped learning session with persistent records. Route audience-level
   explanation to eli5 and confusion recovery to wait-what.
 metadata:
-  tags: teaching, learning-record, mission, glossary, workspace-learning
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "1.0"
   source: mattpocock/skills

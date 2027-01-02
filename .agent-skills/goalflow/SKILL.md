@@ -22,7 +22,6 @@ compatibility: >
   MIT. Defaults lean toward Qwen/DashScope and Alibaba Cloud OSS because the
   project was extracted from an internal production system.
 metadata:
-  tags: goalflow, goal-flow, langgraph, dify, dify2langgraph, transpiler, agent-loop, agent-kit, middleware, hitl, sse-streaming, data-adapter, llmops, python
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "1.0"
   source: https://github.com/wanmol/goal-flow

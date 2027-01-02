@@ -10,7 +10,6 @@ allowed-tools: Bash Read Write Edit Glob Grep WebFetch
 compatibility: Authored for Codex CLI workflows; portable to any agent with filesystem and shell access. Some steps need the tool named in the skill body (browser capture, ffmpeg, Gmail, X/Twitter, ElevenLabs).
 license: MIT
 metadata:
-  tags: daily, inspiration, capture, mengto-skills, codex-workflow
   version: "1.0"
   source: https://github.com/MengTo/Skills/tree/main/agent-skills/codex/daily-ui-inspiration-capture
 ---

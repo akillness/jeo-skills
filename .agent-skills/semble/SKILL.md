@@ -9,7 +9,6 @@ description: >
   find code, code search mcp, agent code search, semble find-related, semble savings.
 allowed-tools: Read Write Bash Grep Glob WebFetch
 metadata:
-  tags: semble, code-search, semantic-search, mcp, token-efficient, agent-tools, python, cli, codebase-navigation
   platforms: Claude Code, Codex CLI, Gemini CLI, OpenCode, Cursor
   keyword: semble
   version: latest

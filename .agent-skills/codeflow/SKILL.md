@@ -11,7 +11,6 @@ description: >-
   the self-updating CodeFlow Card SVG onto a README.
 allowed-tools: Bash Read Write Edit Glob Grep WebFetch
 metadata:
-  tags: codeflow, codebase-visualization, dependency-graph, blast-radius, code-ownership, health-score, pr-impact, security-scanner, wiki-link-graph, plugin
   platforms: Claude, Codex, Gemini, OpenCode, All
   keyword: codeflow
   version: 1.0.0

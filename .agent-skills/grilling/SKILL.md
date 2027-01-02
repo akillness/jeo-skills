@@ -8,7 +8,6 @@ compatibility: >
   Owns the grilling procedure. grill-me and grill-with-docs are thin entry points that call this
   skill.
 metadata:
-  tags: design-tree, frontier-rounds, stress-testing, plan-review, interview
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "1.0"
   source: mattpocock/skills

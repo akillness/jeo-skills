@@ -18,7 +18,6 @@ compatibility: >
   pinned UEFI firmware build. Pairs with `build-fix` for general
   Rust workspace debugging.
 metadata:
-  tags: nightrun, rust, no_std, uefi, bare-metal, local-llm, llama-cpp-parity, gguf, qemu, raspberry-pi
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "1.0"
   source: hardrave/NIGHTRUN

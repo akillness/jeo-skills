@@ -12,7 +12,6 @@ description: >
 allowed-tools: Bash Read Write Edit Glob Grep WebFetch
 license: MIT
 metadata:
-  tags: rtk, rust-token-killer, token-optimization, claude-code, codex, gemini, opencode, cursor, copilot, shell-hooks
   version: "1.0"
   source: https://github.com/akillness/rtk
 ---

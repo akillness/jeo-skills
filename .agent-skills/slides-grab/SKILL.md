@@ -25,7 +25,6 @@ compatibility: >
   `presentation-builder`, AI image generation to `god-tibo-imagen`, and
   broad local design-artifact generation to `open-design`.
 metadata:
-  tags: slides-grab, slide-generation, presentation, html-slides, slide-editor, pdf-export, pptx-export, card-news, claude-design-alternative, plugin
   platforms: Claude, Codex, Gemini, OpenCode, All
   keyword: slides-grab
   version: "1.0.0"

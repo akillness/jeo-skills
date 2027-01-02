@@ -7,7 +7,6 @@ description: >
 allowed-tools: Bash Read Write Grep Glob
 license: MIT
 metadata:
-  tags: github, search, triage, quality-gate, repo-maintenance
   version: "1.0.0"
   source: akillness/jeo-skills
 ---

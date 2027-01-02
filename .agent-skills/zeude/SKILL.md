@@ -9,7 +9,6 @@ description: >
   enterprise claude, opentelemetry claude, skill sync, team claude management.
 allowed-tools: Read Write Bash Grep Glob WebFetch
 metadata:
-  tags: enterprise, ai-adoption, claude-code, opentelemetry, clickhouse, supabase, team-management, skill-sync, mcp-management, analytics
   platforms: Claude Code
   keyword: zeude
   version: latest

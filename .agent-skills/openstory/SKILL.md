@@ -24,7 +24,6 @@ compatibility: >
   generation needs `FAL_KEY` and/or `OPENROUTER_KEY` and spends real money.
   Video export is production-only (container binding). MIT licensed.
 metadata:
-  tags: openstory, ai-video, script-to-video, cloudflare-workers, cloudflare-workflows, tanstack-start, bun, drizzle, d1, fal-ai, storyboard, video-generation
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "1.0"
   source: https://github.com/openstory-so/openstory

@@ -13,7 +13,6 @@ compatibility: >
   needing efficient LLM inference on consumer hardware or edge devices. Pairs well with
   model quantization, local inference infrastructure, and LLM application development skills.
 metadata:
-  tags: colibri, llm-inference, glm-5.2, moe, speculative-decoding, quantization, expert-streaming, consumer-hardware, c-runtime
   platforms: Claude, ChatGPT, Gemini, Codex, jeopi
   version: "1.0"
   source: JustVugg/colibri

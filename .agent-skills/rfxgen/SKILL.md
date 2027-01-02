@@ -9,7 +9,6 @@ description: >
 allowed-tools: Bash Read Write Edit Glob Grep
 compatibility: rFXGen desktop binary, or CMake 3.11+ and a desktop C toolchain for source builds
 metadata:
-  tags: game-development, audio, sound-effects, procedural-audio, raylib, cli
   version: "1.0.0"
   source: https://github.com/raysan5/rfxgen
 ---

@@ -18,7 +18,6 @@ compatibility: >
   Edge) for dev; ffmpeg is optional (only needed for RMVB/AVI/HEVC-style
   auto-transcode; H.264 MP4 works without it).
 metadata:
-  tags: lapian-notes, film-analysis, shot-by-shot, ai-assisted, react, vite, typescript, local-first, video-notes, open-source
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "1.0"
   source: bkingfilm/lapian-notes

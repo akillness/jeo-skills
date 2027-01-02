@@ -20,7 +20,6 @@ compatibility: >
   spec-first orchestration to `ooo`, planning-packet routing to `bmad`, and
   artifact approval to `plannotator`.
 metadata:
-  tags: spec-kit, speckit, specify, sdd, spec-driven-development, planning, github, plugin, multi-agent
   platforms: Claude, Copilot, Gemini, Codex, Cursor, OpenCode, Qwen, Kiro, All
   keyword: spec-kit
   version: "1.0.0"

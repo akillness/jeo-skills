@@ -11,7 +11,6 @@ compatibility: >
   Unity/Claude-Code skill packs are candidates for adaptation into internal skill
   docs, toon rules, and eval suites.
 metadata:
-  tags: unity, game-development, skill-curation, claude-code, repository-maintenance
   version: "1.0.0"
   source: akillness/jeo-skills
 ---

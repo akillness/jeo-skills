@@ -22,7 +22,6 @@ compatibility: >
   money, and must remain behind an exact preview plus explicit confirmation.
 license: MIT
 metadata:
-  tags: short-drama, motion-comic, screenwriting, storyboard, image-prompts, video-prompts, novel-adaptation, creator-first, agent-skills, python
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "1.0"
   source: https://github.com/zenstory-ai/drama-skills

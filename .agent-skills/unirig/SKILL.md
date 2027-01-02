@@ -12,7 +12,6 @@ allowed-tools: Bash Read Write Edit Glob Grep WebFetch
 compatibility: Requires Python 3.11 and an NVIDIA CUDA GPU for inference (spconv, flash_attn, torch_scatter/torch_cluster). The routing, dry-run planning, and GLB inspection paths work on any machine.
 license: MIT
 metadata:
-  tags: unirig, 3d-rigging, auto-rigging, skeleton-prediction, skinning-weights, blender, fbx, glb, vrm, character-animation, game-art, pytorch
   version: "1.0"
   source: https://github.com/VAST-AI-Research/UniRig
 ---

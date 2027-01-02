@@ -435,6 +435,9 @@ TRUNCATION_SUFFIXES = ("...", "…")
 # placeholder check while shipping "Use this skill when > Conduct a …" to agents.
 STRAY_INDICATOR_RE = re.compile(r"^\s*use\s+(?:this\s+)?skill\s+when\s*[>|][+-]?\s+", re.I)
 
+FORBIDDEN_FRONTMATTER_TAXONOMY_KEYS = ("category", "subcategory", "tags", "relationships")
+
+
 def _safe_yaml_load(yaml_module: Any, text: str) -> Any:
     """Parse with libyaml's safe constructor when available."""
     loader = getattr(yaml_module, "CSafeLoader", yaml_module.SafeLoader)
@@ -461,6 +464,18 @@ def validate_skill_documents(repo_root: Path, skill_names: list[str], manifest_d
             raise ValidationError(f"{name}: SKILL.md frontmatter is not valid YAML ({str(error).splitlines()[0]}) — run scripts/repair-skill-frontmatter.py")
         require(isinstance(data, dict), f"{name}: SKILL.md frontmatter must be a mapping")
         require(data.get("name") == name, f"{name}: SKILL.md declares name {data.get('name')!r}")
+        for forbidden_key in FORBIDDEN_FRONTMATTER_TAXONOMY_KEYS:
+            require(
+                forbidden_key not in data,
+                f"{name}: SKILL.md duplicates {forbidden_key!r} in frontmatter — taxonomy lives once in .agent-skills/skills.json",
+            )
+        meta = data.get("metadata")
+        if isinstance(meta, dict):
+            for forbidden_key in FORBIDDEN_FRONTMATTER_TAXONOMY_KEYS:
+                require(
+                    forbidden_key not in meta,
+                    f"{name}: SKILL.md duplicates metadata.{forbidden_key} in frontmatter — taxonomy lives once in .agent-skills/skills.json",
+                )
         description = str(data.get("description", "")).strip()
         require(description not in STRAY_SCALARS, f"{name}: description is the placeholder {description!r} — run scripts/repair-skill-frontmatter.py")
         require(len(description) >= MIN_DESCRIPTION, f"{name}: description is {len(description)} chars; agents cannot match on it")

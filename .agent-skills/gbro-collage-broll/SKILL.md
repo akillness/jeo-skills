@@ -6,7 +6,6 @@ allowed-tools: Bash Read Write Edit Glob Grep
 permissions: [env, network]
 compatibility: Runs in Codex environment (Gate 2 depends on built-in image_gen). Requires Python >= 3.10, google-genai >= 2.10.0, GEMINI_API_KEY, and ffmpeg/ffprobe.
 metadata:
-  tags: video-generation, b-roll, paper-collage, halftone, gemini-omni-flash, editorial-animation
   version: "1.0"
 ---
 

@@ -19,7 +19,6 @@ compatibility: >
   internal knowledge bases.
 license: MIT
 metadata:
-  tags: technical-writing, documentation, specs, architecture, adr, runbooks, migration, developer-docs, docs-as-code
   platforms: Claude, ChatGPT, Gemini
   version: "2.1.0"
   modernization: 2026-04-13

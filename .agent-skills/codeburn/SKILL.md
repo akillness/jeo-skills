@@ -22,7 +22,6 @@ compatibility: >
   tool with session data already on disk. Everything runs locally — no
   wrapper, no proxy, no API keys, nothing leaves the machine. MIT license.
 metadata:
-  tags: codeburn, ai-cost-tracking, token-usage, claude-code, codex, cursor, observability, cost-optimization, cli, mcp, tui, guard-hooks
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "1.0"
   source: https://github.com/getagentseal/codeburn

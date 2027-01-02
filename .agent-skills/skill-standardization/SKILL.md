@@ -14,7 +14,6 @@ description: >
 allowed-tools: Bash Read Write Edit Glob Grep
 compatibility: Designed for Claude Code and compatible agent clients with filesystem access
 metadata:
-  tags: skill-management, standardization, validation, agentskills-spec, automation, deduplication, catalog-sync
   version: "2.3"
 ---
 

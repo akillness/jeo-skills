@@ -14,7 +14,6 @@ compatibility: >
   reproducibility: env files, config layering, schema validation, and secrets
   handoff boundaries.
 metadata:
-  tags: environment, env-files, dotenv, env-validation, config-management, secrets-handoff
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "1.1"
   source: akillness/jeo-skills

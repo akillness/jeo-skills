@@ -6,7 +6,6 @@ description: >-
   Unity, Unreal Engine, Godot, and custom engines.
 allowed-tools: Read Write Bash Grep Glob
 metadata:
-  tags: bmad, gds, game-development, game-production, gdd, milestone-planning, playtesting, launch-ops, orchestration
   platforms: Claude, Gemini, Codex, OpenCode
   keyword: bmad-gds
   version: 1.0.0

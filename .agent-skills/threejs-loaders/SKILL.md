@@ -10,7 +10,6 @@ description: >
 allowed-tools: Bash Read Write Edit Glob Grep
 license: MIT
 metadata:
-  tags: three.js, loaders, gltf, glb, draco, ktx2, assets, loading-manager, webgl
   version: "1.0"
   source: https://github.com/CloudAI-X/threejs-skills/tree/main/skills/threejs-loaders
 ---

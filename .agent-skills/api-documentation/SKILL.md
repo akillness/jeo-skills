@@ -7,7 +7,6 @@ description: >-
 license: MIT
 allowed-tools: Read Write Edit Glob Grep
 metadata:
-  tags: api-documentation, developer-docs, openapi, swagger, graphql, webhooks, sdk-docs, developer-portal, integration-guides
   platforms: Claude, ChatGPT, Gemini
   version: 2.1.0
   modernization: 2026-04-13

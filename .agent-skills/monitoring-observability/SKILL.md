@@ -18,7 +18,6 @@ compatibility: >
   checklists where the real decision is what to measure, what should alert a
   human, who owns the signal, and what work belongs in a neighboring skill.
 metadata:
-  tags: observability, monitoring, telemetry, alerts, dashboards, slos, logging, traces, metrics
   version: "2.1"
   source: akillness/jeo-skills
 ---

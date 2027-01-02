@@ -9,7 +9,6 @@ description: >
   chatgpt image, ai image, gpt image generation.
 allowed-tools: Read Write Bash Grep Glob WebFetch
 metadata:
-  tags: image-generation, ai-image, codex, chatgpt, gti, cli, npm, python, multimodal
   platforms: Claude Code, Codex CLI, Gemini CLI, OpenCode
   keyword: god-tibo-imagen
   version: latest

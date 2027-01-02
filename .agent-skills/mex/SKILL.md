@@ -20,7 +20,6 @@ compatibility: >
   build-from-source only, no `mex mcp` CLI subcommand ships in the released
   package. Supports TypeScript, JavaScript, Python, and Rust code analysis.
 metadata:
-  tags: mex, mex-agent, project-memory, code-graphs, drift-detection, documentation, agent-memory, living-wiki, tree-sitter, sqlite, cli, project-anchor
   platforms: Claude, ChatGPT, Gemini, Codex, Cursor, Windsurf, jeo, gjc, jeopi, OpenCode
   version: "1.2"
   source: https://github.com/mex-memory/mex

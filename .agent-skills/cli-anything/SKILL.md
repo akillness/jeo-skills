@@ -8,7 +8,6 @@ description: >-
   2,461 tests, Click CLIs with REPL + --json.
 allowed-tools: Bash Read Write Edit Glob Grep WebFetch
 metadata:
-  tags: cli-anything, cli-hub, agent-native, computer-use, cli-generation, harness, click, repl, json-output, hkuds, plugin
   platforms: Claude, Codex, OpenCode, OpenClaw, Pi, Hermes, Copilot, All
   keyword: cli-anything
   version: 1.0.0

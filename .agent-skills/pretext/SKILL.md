@@ -11,7 +11,6 @@ description: >
   height, line layout, text reflow, canvas text measurement, DOM reflow.
 allowed-tools: Read Write Bash Grep Glob WebFetch
 metadata:
-  tags: pretext, text-measurement, text-layout, typography, canvas, dom, svg, reflow, multiline, cjk, emoji, rich-text, javascript, typescript
   platforms: Claude Code, Codex CLI, Gemini CLI, OpenCode
   keyword: pretext
   version: latest

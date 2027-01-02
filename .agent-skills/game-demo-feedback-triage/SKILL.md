@@ -13,7 +13,6 @@ compatibility: >
   Steam Playtest notes, or mixed demo review packets. Works as a triage and prioritization workflow,
   not as a substitute for full telemetry dashboards or automatic balance tuning.
 metadata:
-  tags: game-development, playtesting, demo-feedback, steam-playtest, next-fest, prioritization, ux, qa, launch-ops
   version: "1.0"
   source: akillness/jeo-skills
 ---

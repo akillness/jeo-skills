@@ -10,7 +10,6 @@ compatibility: >
   Scans for deepening opportunities and reports them visually. Route the shared deep-module
   vocabulary to codebase-design.
 metadata:
-  tags: deepening-opportunities, html-report, architecture-scan, seams, grilling
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "1.0"
   source: mattpocock/skills

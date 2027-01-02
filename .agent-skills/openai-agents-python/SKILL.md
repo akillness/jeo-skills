@@ -7,7 +7,6 @@ description: >
   OpenAI-native patterns, handoff routing, or production-ready agent loops.
 allowed-tools: Bash Read Write Edit Grep Glob
 metadata:
-  tags: agentic-ai, multi-agent, orchestration, openai, python, handoff
   version: "1.0"
   source: openai/openai-agents-python
 ---

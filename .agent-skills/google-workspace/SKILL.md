@@ -16,7 +16,6 @@ permissions: [env, network]
 license: Apache-2.0
 compatibility: Requires Python 3.8+ plus google-api-python-client / google-auth libraries for direct API use. Apps Script routes are valid when the workflow should live inside Workspace.
 metadata:
-  tags: google-workspace, google-docs, google-sheets, google-slides, google-drive, gmail, google-calendar, google-chat, google-forms, admin-sdk, apps-script, automation
   version: "1.1.0"
   author: Agent Skills Team
   platforms: Claude, Gemini, Codex, OpenCode

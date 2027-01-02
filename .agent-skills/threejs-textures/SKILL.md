@@ -10,7 +10,6 @@ description: >
 allowed-tools: Bash Read Write Edit Glob Grep
 license: MIT
 metadata:
-  tags: three.js, textures, uv, color-space, hdr, environment-map, render-target, webgl
   version: "1.0"
   source: https://github.com/CloudAI-X/threejs-skills/tree/main/skills/threejs-textures
 ---

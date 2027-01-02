@@ -25,7 +25,6 @@ compatibility: >
   --experimental-strip-types), and Git. QMD semantic search is optional.
 license: MIT
 metadata:
-  tags: obsidian-mind, obsidian, agent-memory, persistent-memory, session-hooks, performance-review, brag-doc, shardmind, claude-code, codex-cli, gemini-cli, qmd
   version: "1.0"
   source: https://github.com/breferrari/obsidian-mind
 ---

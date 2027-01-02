@@ -8,7 +8,6 @@ compatibility: >
   Owns project vocabulary and ADR records. Route storage schema decisions to database-schema-
   design and API contracts to api-design.
 metadata:
-  tags: domain-model, ubiquitous-language, adr, context-md, terminology
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "1.0"
   source: mattpocock/skills

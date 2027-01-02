@@ -9,7 +9,6 @@ compatibility: >
   other agent platforms. The description field is the most critical element as it
   is what agents see when deciding to activate a skill.
 metadata:
-  tags: skill-creation, agent-skills, documentation, reusability, skill-design
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "1.0"
   source: mattpocock/skills

@@ -16,7 +16,6 @@ compatibility: >
 metadata:
   version: "1.0"
   source: phuryn/pm-skills
-  tags: product-management, product-discovery, prd, strategy, go-to-market, user-research, analytics, agile
 allowed-tools: Bash Read Write Edit Glob Grep WebFetch WebSearch
 ---
 

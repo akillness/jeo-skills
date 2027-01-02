@@ -18,7 +18,6 @@ metadata:
   author: supercent-io
   keyword: fabric
   platforms: All platforms
-  tags: fabric, patterns, ai-prompts, prompt-orchestration, content-transforms, cli, piping, summarize, extract, custom-patterns, multi-provider
   source: Daniel Miessler Fabric README + REST API docs + GitHub issue survey (2026-04-18); offline helper and audit pinned to the upstream commit below
   upstream_commit: 8e8511c770b2589a6066398a86343fbf8c2a56a3
 ---

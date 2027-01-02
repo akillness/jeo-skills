@@ -9,7 +9,6 @@ description: >-
   performance-optimization, and pure symbol inventory to codebase-search.
 allowed-tools: Read Grep Glob Bash Write
 metadata:
-  tags: refactoring, code-quality, behavior-preservation, cleanup, codemod, migration, technical-debt, legacy-code
   platforms: Claude, ChatGPT, Gemini, Codex
   version: 2.1
   source: akillness/jeo-skills

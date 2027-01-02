@@ -22,10 +22,7 @@ compatibility: >
   source is AGPL-3.0 and has no tagged release at this skill's pinned revision.
 license: AGPL-3.0
 metadata:
-  category: creative-media
-  subcategory: video
   interface: workflow
-  tags: openmontage, agentic-video, video-production, pipeline, backlot, remotion, hyperframes, ffmpeg, provider-routing, checkpoints
   platforms: Claude Code, Cursor, Copilot, Windsurf, Codex
   version: "1.0"
   source: https://github.com/calesthio/OpenMontage

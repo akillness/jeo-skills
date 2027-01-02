@@ -5,7 +5,6 @@ description: >-
   pair-programming on one small feature or bug.
 allowed-tools: Bash Read Write Edit Glob Grep
 metadata:
-  tags: aider, cli, ai-pair-programming, git, test-driven, code-review
   platforms: Claude, Codex, Gemini, OpenCode
   source: akillness/jeo-skills
   version: 1.0.0

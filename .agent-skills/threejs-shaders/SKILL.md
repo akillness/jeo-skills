@@ -11,7 +11,6 @@ description: >
 allowed-tools: Bash Read Write Edit Glob Grep
 license: MIT
 metadata:
-  tags: three.js, shaders, glsl, shadermaterial, rawshadermaterial, uniforms, webgl
   version: "1.0"
   source: https://github.com/CloudAI-X/threejs-skills/tree/main/skills/threejs-shaders
 ---

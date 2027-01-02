@@ -7,7 +7,6 @@ allowed-tools: Bash Read Write Edit Glob Grep
 metadata:
   version: 1.1.0
   author: Agent Skills Team
-  tags: api-design, REST, GraphQL, OpenAPI, contract-design, versioning, backend
   platforms: Claude, ChatGPT, Gemini
 ---
 

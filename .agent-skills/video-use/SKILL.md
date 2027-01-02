@@ -19,10 +19,7 @@ compatibility: >
   Scribe verbatim word-level transcription. Node.js 22+ required if HyperFrames animation
   overlays are used. MIT licensed.
 metadata:
-  category: creative-media
-  subcategory: video
   interface: workflow
-  tags: video-use, video-editing, conversational-video, claude-code, ffmpeg, elevenlabs, transcript, subtitles, color-grading, overlays, remotion, hyperframes
   platforms: Claude Code, Codex, OpenCode, Terminal
   version: "1.0"
   source: https://github.com/browser-use/video-use

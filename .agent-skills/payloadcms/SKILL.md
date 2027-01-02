@@ -7,7 +7,6 @@ description: >
   Next.js + headless CMS integration.
 allowed-tools: Bash Read Write Edit Glob Grep WebFetch
 metadata:
-  tags: payloadcms,payload,cms,headless-cms,nextjs,backend,content-model,migration
   version: "1.0"
   source: https://github.com/payloadcms/payload
   license: MIT

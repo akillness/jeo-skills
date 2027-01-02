@@ -19,7 +19,6 @@ compatibility: >
   (`vercel env pull` or a manual `AI_GATEWAY_API_KEY`) — none is needed on
   Vercel deployments, which authenticate via OIDC. MIT licensed.
 metadata:
-  tags: chatbot-template, nextjs, ai-sdk, shadcn-ui, shadcn-react, vercel-ai-gateway, streaming-chat, tool-calling, react
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "1.0"
   source: https://github.com/shadcn-ui/chatbot-template

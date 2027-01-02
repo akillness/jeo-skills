@@ -6,7 +6,6 @@ description: >-
   rollbacks.
 allowed-tools: Read Write Bash Grep Glob WebFetch
 metadata:
-  tags: ccpi, claude-code, plugin-marketplace, skills-marketplace, cli, package-management
   platforms: Claude Code, Codex, Gemini CLI, OpenCode
   keyword: ccpi
   version: latest

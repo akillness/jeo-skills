@@ -9,7 +9,6 @@ compatibility: >
   available. Pairs with improve-codebase-architecture for deeper analysis and
   codebase-search for targeted navigation.
 metadata:
-  tags: architecture, navigation, context, modules, codebase-understanding, orientation
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "1.0"
   source: mattpocock/skills

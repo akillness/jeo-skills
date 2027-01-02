@@ -5,7 +5,6 @@ compatibility: ">"
 allowed-tools: Bash Read Write Edit Glob Grep WebFetch
 permissions: [env, network]
 metadata:
-  tags: scientific-llm-benchmarks, llm-benchmarks, science-llms, evaluation, awesome-list, reasoning, discovery, stem
   version: 1.0.0
   source: "https://github.com/subinium/Awesome-Scientific-LLM-Benchmarks"
   license: MIT

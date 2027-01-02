@@ -16,7 +16,6 @@ compatibility: >
   maintenance, graph construction, human-first note curation, or one-shot repo
   prompt packing.
 metadata:
-  tags: opencontext, context-management, memory, project-memory, multi-agent, handoff, stable-links, manifests
   platforms: Claude, Gemini, ChatGPT, Codex, Cursor
   version: "2.1"
   source: OpenContext Multi-Agent Workflow Guide + upstream OpenContext README

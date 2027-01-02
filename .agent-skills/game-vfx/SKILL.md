@@ -10,7 +10,6 @@ description: >
 allowed-tools: Bash Read Write Edit Glob Grep
 compatibility: Engine-neutral workflow with Apple SwiftUI/Canvas/Metal reference routes derived from lev-os/agents research
 metadata:
-  tags: game-development, vfx, particles, shaders, performance, accessibility
   version: "1.0.0"
   source: https://github.com/lev-os/agents
 ---

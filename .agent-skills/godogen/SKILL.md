@@ -23,7 +23,6 @@ compatibility: >
   with WebGL2. Asset generation optionally needs paid provider keys. The
   bundled helper is read-only and the cost estimator is offline.
 metadata:
-  tags: godogen, autonomous-game-development, godot, bevy, babylonjs, claude-code, codex, asset-generation, tripo3d, proof-video
   platforms: Claude Code, Codex
   version: "1.0"
   source: https://github.com/htdt/godogen

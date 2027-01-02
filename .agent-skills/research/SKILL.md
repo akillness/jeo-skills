@@ -9,7 +9,6 @@ compatibility: >
   Produces one cited Markdown findings file in the repo. Route multi-agent report pipelines to
   deep-research and landscape scans to survey.
 metadata:
-  tags: primary-sources, background-agent, citation, docs-research, findings-file
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "1.0"
   source: mattpocock/skills

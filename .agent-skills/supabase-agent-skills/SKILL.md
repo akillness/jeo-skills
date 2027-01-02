@@ -7,7 +7,6 @@ description: >
 allowed-tools: Bash Read Write Edit Glob Grep WebFetch
 license: MIT
 metadata:
-  tags: supabase, postgres, agent-skills, ai-agent, database, backend, cli
   version: "1.0"
   source: https://github.com/supabase/agent-skills
 ---

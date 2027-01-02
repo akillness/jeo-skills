@@ -8,7 +8,6 @@ allowed-tools: Read Grep Glob Bash Write Edit
 compatibility: >
   Claude Code hook setup only. Route general Git workflow guidance to git-workflow.
 metadata:
-  tags: git-safety, claude-code-hooks, pretooluse, destructive-commands, guardrails
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "1.0"
   source: mattpocock/skills

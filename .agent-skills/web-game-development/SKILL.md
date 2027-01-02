@@ -21,7 +21,6 @@ compatibility: >
   CI/CD pipeline design, or Steam marketing ops — route those elsewhere.
 license: MIT
 metadata:
-  tags: game-development, three.js, webgl, browser-games, skill-routing, skill-pack, mengto-skills
   version: "1.0"
   source: https://github.com/MengTo/Skills/tree/main/agent-skills/game-development
 ---

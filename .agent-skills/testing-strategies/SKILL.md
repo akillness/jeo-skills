@@ -16,7 +16,6 @@ compatibility: >
   main question is policy, confidence, or gate design. Not for stack-specific
   test implementation, root-cause debugging, or line-by-line diff review.
 metadata:
-  tags: testing, test-strategy, risk-based-testing, regression-policy, flaky-tests, release-confidence
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "2.1"
   source: akillness/jeo-skills

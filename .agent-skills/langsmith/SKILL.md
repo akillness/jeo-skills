@@ -18,7 +18,6 @@ compatibility: >
   Best with Python or TypeScript projects plus access to `LANGSMITH_API_KEY`;
   self-hosted setups may also need `LANGSMITH_ENDPOINT` and `LANGSMITH_WORKSPACE_ID`.
 metadata:
-  tags: langsmith, langchain, tracing, observability, evaluation, llm-monitoring, prompt-hub, datasets, openevals
   version: "2.1.0"
   source: https://docs.langchain.com/langsmith/home
 ---

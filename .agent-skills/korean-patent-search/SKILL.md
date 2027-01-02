@@ -5,7 +5,6 @@ license: MIT
 allowed-tools: Bash Read
 permissions: [env, network]
 metadata:
-  category: ip
   locale: ko-KR
   phase: v1
 ---

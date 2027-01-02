@@ -4,7 +4,6 @@ description: >-
   Analyze datasets to extract insights, identify patterns, and generate reports.
 allowed-tools: Read Grep Glob Bash
 metadata:
-  tags: data-analysis, csv, sql, notebooks, telemetry, experimentation, analytics
   platforms: Claude, ChatGPT, Gemini, Codex
   version: 2.0
 ---

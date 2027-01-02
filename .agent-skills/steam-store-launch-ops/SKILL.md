@@ -16,7 +16,6 @@ compatibility: >
   checklists. Works as a Steam-specific diagnosis and packet-selection workflow,
   not as a generic marketing strategist, PR CRM, or build-debugging system.
 metadata:
-  tags: steam, indie-games, game-marketing, launch-ops, next-fest, wishlists, store-page, demos
   version: "1.2"
   source: akillness/jeo-skills
 ---

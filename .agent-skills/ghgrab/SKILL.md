@@ -7,7 +7,6 @@ description: >
 allowed-tools: Bash Read Write Edit Glob Grep
 license: MIT
 metadata:
-  tags: ghgrab, github, cli, file-download, developer-productivity
   version: "1.0"
   source: https://github.com/abhixdd/ghgrab
 ---

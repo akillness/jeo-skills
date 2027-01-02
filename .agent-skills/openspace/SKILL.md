@@ -17,7 +17,6 @@ permissions: [env]
 compatibility: Requires Python 3.12+ (uv recommended). Routing hooks support Claude Code, Codex, Gemini CLI/Antigravity, Kimi Code, jeo-code (builds with `pre-prompt` hooks), jeopi, omp, pi, gjc, and OpenCode; an experimental Antigravity CLI (agy) adapter is fixture-tested but not verified in a native authenticated run. The MCP server needs an MCP-capable host. Local search, routing, evaluation, and evolution work without cloud access; sharing to the cloud hub needs an OpenSpace cloud agent key.
 license: MIT
 metadata:
-  tags: openspace, skill-management, skill-discovery, skill-routing, prompt-hook, skill-retrieval, skill-evaluation, skill-evolution, mcp, agent-skills, quality-layer, cloud-hub
   version: "2.0"
   source: https://github.com/HKUDS/OpenSpace
 ---

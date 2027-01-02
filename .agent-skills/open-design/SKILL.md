@@ -11,7 +11,6 @@ allowed-tools: Bash Read Write Edit Glob Grep WebFetch
 compatibility: Requires Node.js ~24 and pnpm 10.33.x. Run `pnpm tools-dev run web` to launch the local UI. Auto-detects 13+ coding agent CLIs (Claude Code, Cursor, Gemini CLI, GitHub Copilot, etc.). Extend with file-based skills in the `skills/` directory. Plugin install via `claude plugin marketplace add nexu-io/open-design`.
 license: MIT
 metadata:
-  tags: open-design, design-tool, local-first, prototype, deck, ui-generation, multi-format, design-system, media-generation, html-export, pptx-export
   version: "1.0"
   source: https://github.com/nexu-io/open-design
   platforms: Claude, Gemini, Codex, ChatGPT

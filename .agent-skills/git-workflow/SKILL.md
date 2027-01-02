@@ -14,7 +14,6 @@ compatibility: >
   branch shape, worktree/index cleanup, history edits, sync decisions, conflict
   handling, or recovery.
 metadata:
-  tags: git, version-control, branching, commits, rebasing, conflict-resolution, recovery, collaboration
   platforms: Claude, ChatGPT, Gemini, Codex, OpenCode
   version: "1.2"
   source: akillness/jeo-skills

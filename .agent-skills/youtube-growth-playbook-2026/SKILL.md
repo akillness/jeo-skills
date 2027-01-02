@@ -12,7 +12,6 @@ compatibility: >
   Universal — Claude Code, Codex, Gemini CLI. Needs only a browser-accessible
   YouTube Studio account. All tools are free tier; no paid SaaS required.
 metadata:
-  tags: youtube, channel-growth, packaging, ab-test, algorithm-myths, retention
   platforms: Claude, Codex, Gemini
   version: "1.0"
   source: local (derived from RbTNzyRVBdY analysis + official YouTube docs, verified 2026-08-31)

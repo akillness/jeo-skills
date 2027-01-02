@@ -24,7 +24,6 @@ compatibility: >
   are free and open source; only the generative AI processing is closed
   source and requires login + subscription. GPLv3.
 metadata:
-  tags: palmier-pro, video-editor, mcp, swift, swiftui, avfoundation, ai-video, timeline-editing, macos, generative-ai
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "1.0"
   source: https://github.com/palmier-io/palmier-pro

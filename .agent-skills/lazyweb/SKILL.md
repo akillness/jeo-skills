@@ -17,7 +17,6 @@ allowed-tools:
   - WebFetch
   - AskUserQuestion
 metadata:
-  tags: lazyweb, design-research, ui-reference, product-design, competitive-analysis, paywall-optimization, a-b-testing, monetization
   platforms: Claude, Codex, Gemini, OpenCode, jeo, jeopi
   keyword: lazyweb
   version: "1.0.0"

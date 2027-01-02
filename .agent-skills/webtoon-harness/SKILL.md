@@ -14,7 +14,6 @@ allowed-tools: Bash Read Write Edit Glob Grep WebFetch Agent
 compatibility: Requires Claude Code with CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1 for agent-team execution, and the codex CLI (ChatGPT OAuth) for parallel panel image rendering (max 5 concurrent codex sessions). Trend-research web extraction uses the scrapling skill (Python 3.10+).
 license: MIT
 metadata:
-  tags: webtoon, agent-team, multi-agent, content-production, codex-image, panel-render, trend-research, scrapling, vertical-scroll, claude-code
   version: "1.0"
   source: https://github.com/revfactory/webtoon-harness
 ---

@@ -18,7 +18,6 @@ compatibility: >
   Requires a funded `SVN_API_KEY` from sms-verification-number.com — there is no free tier.
   MIT license; the underlying SMS service is a commercial, paid API.
 metadata:
-  tags: mcp, mcp-server, sms, otp, phone-verification, sms-verification, sv-number, ai-agents, stdio, npx, totp
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "1.0"
   source: https://github.com/sv-number/mcp-server

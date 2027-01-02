@@ -13,7 +13,6 @@ allowed-tools: Bash Read Write Edit Glob Grep WebFetch
 compatibility: Requires the Agent Pulse repository, Node.js 22+, npm, and its documented local environment. SQLite is the zero-configuration default.
 license: MIT
 metadata:
-  tags: agent-pulse, ai-intelligence, evidence, source-catalog, collectors, event-clustering, scout, github-pages
   version: "1.0"
   source: https://github.com/barretlee/agent-pulse
 ---

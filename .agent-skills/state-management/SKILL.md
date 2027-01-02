@@ -15,7 +15,6 @@ compatibility: >
   tuning, backend API contract design, or debugging already-broken state code.
 license: MIT
 metadata:
-  tags: state-management, react, context, redux-toolkit, zustand, jotai, tanstack-query, client-state, server-state
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "2.2"
   source: akillness/jeo-skills

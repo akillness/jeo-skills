@@ -21,7 +21,6 @@ compatibility: >
   Airship account, no telemetry. Works with Vite, Next, Remix, Rails, or any
   dev server that serves HTML over HTTP. MIT license.
 metadata:
-  tags: airship, visual-editor, design-canvas, dev-server, claude-code, codex, opencode, cli, frontend-tooling, ui-editing
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "1.0"
   source: https://github.com/0xnyn/airship

@@ -13,7 +13,6 @@ allowed-tools: Bash Read Write Edit Glob Grep WebFetch
 permissions: [env, mcp]
 compatibility: Requires Node.js 22 or newer for the current @zvec/zvec-grep package; native zvec runtime support depends on the host platform.
 metadata:
-  tags: zvec-grep, zvec, workspace-search, hybrid-search, semantic-search, bm25, ripgrep, mcp, cli, local-first, embeddings, node
   platforms: Claude Code, Codex CLI, Qwen Code, Qoder, OpenCode, Cursor
   keyword: zvec-grep
   version: "0.2.2"

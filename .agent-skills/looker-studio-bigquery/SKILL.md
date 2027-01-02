@@ -15,7 +15,6 @@ compatibility: >
   is not a full GCP bootstrap skill.
 license: MIT
 metadata:
-  tags: looker-studio, data-studio, bigquery, dashboard, kpi, analytics, reporting, marketing, pm-ops, live-ops, bi-engine
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "2.1.0"
   modernization: 2026-04-15

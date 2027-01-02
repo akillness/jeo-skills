@@ -23,7 +23,6 @@ compatibility: >
   Telegram, Google Chat, and Gmail. The bundled helper and config auditor are
   read-only and offline.
 metadata:
-  tags: openexecutive, sentelabs, multi-agent, virtual-executive, anthropic-claude, fastapi, nextjs, chromadb, rag, self-hosted
   version: "1.0"
   source: https://github.com/SenteLabsAI/OpenExecutive
 ---

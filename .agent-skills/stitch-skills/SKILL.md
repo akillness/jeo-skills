@@ -10,7 +10,6 @@ description: >
   react-components, remotion, shadcn-ui, screen generation, ui generation.
 allowed-tools: Read Write Bash Grep Glob WebFetch
 metadata:
-  tags: stitch, stitch-design, stitch-loop, screen-generation, ui-generation, enhance-prompt, react-components, remotion, shadcn-ui, design-md, mcp, agent-skills
   platforms: Claude Code, Codex CLI, Gemini CLI, OpenCode
   keyword: stitch-skills
   version: latest

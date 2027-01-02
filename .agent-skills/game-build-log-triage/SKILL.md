@@ -14,7 +14,6 @@ compatibility: >
   cook transcripts, or error excerpts. Works as a read-first debugging workflow,
   not as an automatic fixer.
 metadata:
-  tags: game-development, unity, unreal, logs, debugging, build-failures, ci, triage
   version: "1.0"
   source: akillness/jeo-skills
 ---

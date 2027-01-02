@@ -22,7 +22,6 @@ compatibility: >
   `langsmith`, generic service dashboards/alerts to `monitoring-observability`,
   and offline KPI interpretation to `data-analysis`.
 metadata:
-  tags: opik, comet, llm-observability, tracing, evaluation, llm-as-a-judge, prompt-optimization, guardrails, monitoring, plugin
   platforms: Claude, Gemini, Codex, OpenCode, All
   keyword: opik
   version: "1.0.0"

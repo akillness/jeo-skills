@@ -8,7 +8,6 @@ allowed-tools: Read Grep Glob Bash Write Edit
 compatibility: >
   Specific to the ai-hero course repository layout. Not a general project scaffolder.
 metadata:
-  tags: exercise-scaffolding, ai-hero-cli, course-sections, problem-solution, lint-compliant
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "1.0"
   source: mattpocock/skills

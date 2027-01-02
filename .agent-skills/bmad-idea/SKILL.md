@@ -7,7 +7,6 @@ description: >-
   execution, or game-production routing.
 allowed-tools: Read Write Bash Grep Glob
 metadata:
-  tags: bmad, ideation, concept-design, problem-framing, positioning, storytelling, product-discovery, game-concept, creative-routing
   platforms: Claude, Gemini, Codex, OpenCode
   keyword: bmad-idea
   version: 2.0.0

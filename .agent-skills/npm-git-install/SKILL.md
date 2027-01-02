@@ -18,7 +18,6 @@ compatibility: >
   administration, or full environment setup. Covers npm, pnpm, Yarn, and Bun at
   the decision level.
 metadata:
-  tags: npm, pnpm, yarn, bun, git, github, package-management, node, monorepo, private-packages
   platforms: Claude, ChatGPT, Gemini, Codex, OpenCode
   version: "2.1.0"
   source: akillness/jeo-skills

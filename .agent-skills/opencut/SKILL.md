@@ -13,7 +13,6 @@ compatibility: >
   Universal — works with any agent that has shell access. Requires internet access
   to clone the repo; Bun/Docker (classic) or proto/moon (rewrite) for local dev.
 metadata:
-  tags: opencut, video-editor, capcut-alternative, rust, wasm, nextjs, bun, moonrepo, open-source
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "1.0"
   source: OpenCut-app/OpenCut

@@ -4,7 +4,6 @@ description: Install the k-skill bundle, use the unified CLI, resolve credential
 license: MIT
 allowed-tools: Bash Read
 metadata:
-  category: setup
   locale: ko-KR
   phase: v1
 ---

@@ -10,7 +10,6 @@ compatibility: >
   Moves issues and external PRs through triage roles. Route backlog decomposition to to-tickets
   and estimation to task-estimation.
 metadata:
-  tags: triage-roles, state-machine, agent-brief, issue-categorisation, external-prs
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "1.0"
   source: mattpocock/skills

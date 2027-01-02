@@ -10,7 +10,6 @@ description: >
 allowed-tools: Bash Read Write Edit Glob Grep
 compatibility: Python 3; upstream mapper expects a local graphical/browser workflow and defaults to the Windows save location
 metadata:
-  tags: game-development, save-files, json, map-visualization, underworld-overseer
   version: "1.0.0"
   source: https://github.com/RobThePCGuy/Underworld-Overseer-Save-Mapper
 ---

@@ -19,7 +19,6 @@ compatibility: >
   then export or downstream cleanup in PPTX/PDF/Slides surfaces after approval.
 license: MIT
 metadata:
-  tags: presentation, slides-grab, pitch-deck, roadmap-deck, investor-deck, demo-deck, pptx, pdf, html-slides, storytelling
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "2.1.0"
   modernization: 2026-04-15

@@ -9,7 +9,6 @@ compatibility: >
   Replaces the retired to-prd skill. Synthesises the current conversation with no interview. Route
   slicing into work items to to-tickets.
 metadata:
-  tags: spec, prd, issue-tracker, conversation-synthesis, no-interview
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "1.0"
   source: mattpocock/skills

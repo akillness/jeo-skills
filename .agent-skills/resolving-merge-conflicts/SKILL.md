@@ -7,7 +7,6 @@ compatibility: >
   For an in-progress merge or rebase only. Route branch strategy and history cleanup to git-
   workflow and submodule pointer conflicts to git-submodule.
 metadata:
-  tags: merge-conflict, rebase, intent-preservation, automated-checks, git-recovery
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "1.0"
   source: mattpocock/skills

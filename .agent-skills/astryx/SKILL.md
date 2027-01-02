@@ -19,7 +19,6 @@ compatibility: >
   `react-best-practices` for component performance optimization, `react-grab` for
   UI element context capture. Upstream: https://github.com/facebook/astryx (MIT).
 metadata:
-  tags: astryx, design-system, react-components, component-library, design-tokens, accessibility, stylex, theming, ui-framework, meta
   platforms: Claude, Codex, Gemini, Cursor, OpenCode, jeopi, jeo, All
   keyword: astryx
   version: "1.0.0"

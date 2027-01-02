@@ -18,7 +18,6 @@ compatibility: >
   Prefer narrower skills when the request is already clearly specialist or
   domain-specific.
 metadata:
-  tags: marketing, cro, copywriting, seo, analytics, growth, automation
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "2.1"
   hardening: 2026-04-18

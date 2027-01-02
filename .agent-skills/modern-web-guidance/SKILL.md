@@ -7,7 +7,6 @@ compatibility: >-
   Modern web applications using HTML, CSS, client-side JS, React, Vue, Svelte, Next.js.
 license: Apache-2.0
 metadata:
-  tags: web, frontend, modern-web, html, css, javascript, web-components, accessibility, performance, cwv
   version: "1.0.0"
   source: https://github.com/GoogleChrome/modern-web-guidance
 ---

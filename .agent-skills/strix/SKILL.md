@@ -12,7 +12,6 @@ allowed-tools: Bash Read Write Edit Glob Grep WebFetch
 compatibility: Requires Docker access and a configured LLM provider or compatible OpenAI-style endpoint. The CLI installs a native binary and pulls a sandbox image on first run.
 license: Apache-2.0
 metadata:
-  tags: strix, appsec, pentest, vulnerability-scan, ci-cd, docker, llm, security-testing, bug-bounty, browser-automation
   version: "1.0"
   source: https://github.com/usestrix/strix
 ---

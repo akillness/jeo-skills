@@ -12,7 +12,6 @@ compatibility: >
   Model discovery / dataset / benchmark web research uses the `scrapling` skill.
 license: AGPL-3.0-or-later
 metadata:
-  tags: heretic, abliteration, directional-ablation, decensor, refusal-direction, interpretability, residual-geometry, llm-safety-research, optuna, scrapling
   version: "1.0"
   source: https://github.com/p-e-w/heretic
 ---

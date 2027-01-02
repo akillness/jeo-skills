@@ -17,7 +17,6 @@ compatibility: >
   needs Python, Claude CLI access, and metered model calls.
 license: MIT
 metadata:
-  tags: eli5, explain, plain-language, audience, teaching, communication, analogy, simplify
   platforms: Claude, ChatGPT, Gemini, Codex, Cursor, Cline
   version: "1.0"
   source: https://github.com/DreambigOu/ELI5

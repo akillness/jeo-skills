@@ -17,7 +17,6 @@ compatibility: >
   access to clone the repo; Docker + Docker Compose for the default single-
   container dev/self-host path, or Go 1.2x+ / Node.js + npm for native dev.
 metadata:
-  tags: tokhub, ai-api-gateway, api-monitoring, openai-compatible, go, react, typescript, postgresql, timescaledb, redis, nats, docker, open-source
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "1.0"
   source: yaojingang/TokHub

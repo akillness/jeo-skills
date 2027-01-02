@@ -15,7 +15,6 @@ compatibility: >
   Genkit workflow planning. Best for repository packets, app feature wiring,
   backend routes, flow/eval docs, Cloud Run plans, and launch-readiness reviews.
 metadata:
-  tags: genkit, firebase, ai-workflows, flows, tool-calling, rag, evaluation, observability, cloud-run, fullstack, backend
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "2.1"
   source: Firebase Genkit docs + Genkit official docs

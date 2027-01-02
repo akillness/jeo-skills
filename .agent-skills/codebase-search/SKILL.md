@@ -7,7 +7,6 @@ description: >-
   inspected before a change.
 allowed-tools: Read Grep Glob Bash
 metadata:
-  tags: codebase-search, code-navigation, repo-triage, impact-analysis, grep, ripgrep, ast-grep
   platforms: Claude, ChatGPT, Gemini, Codex
   version: 2.1
 ---

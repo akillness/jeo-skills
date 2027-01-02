@@ -18,7 +18,6 @@ compatibility: >
   system of record or a people-performance reporting tool.
 license: MIT
 metadata:
-  tags: standup, daily-scrum, async-standup, blocker-triage, agile, project-management, delivery-sync, hybrid-teams
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "2.0.0"
   source: akillness/jeo-skills

@@ -19,7 +19,6 @@ compatibility: >
   entry point for Remotion-named requests; the former `remotion-video-production`
   alias was merged here and is listed in `skills.json` retired_skills.
 metadata:
-  tags: video, automation, remotion, short-form, content-ops, templates, react
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "2.0"
 ---

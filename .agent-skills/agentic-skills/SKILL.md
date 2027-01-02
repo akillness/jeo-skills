@@ -6,7 +6,6 @@ description: >-
 license: MIT
 allowed-tools: Bash Read Write Edit Glob Grep WebFetch Agent
 metadata:
-  tags: agentic-skills, production-engineering, spec-driven, tdd, code-review, security, performance, git-workflow, ci-cd, google-practices
   version: 1.0
   source: "https://github.com/addyosmani/agent-skills"
   plugin: addyosmani/agent-skills

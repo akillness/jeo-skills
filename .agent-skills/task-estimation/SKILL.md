@@ -18,7 +18,6 @@ compatibility: >
   generator or commitment engine.
 license: MIT
 metadata:
-  tags: task-estimation, story-points, t-shirt-sizing, planning-poker, forecasting, uncertainty, project-management, game-development
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "2.0.0"
   source: akillness/jeo-skills

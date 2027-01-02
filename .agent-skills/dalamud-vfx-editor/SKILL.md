@@ -10,7 +10,6 @@ description: >
 allowed-tools: Bash Read Write Edit Glob Grep
 compatibility: FFXIV with XIVLauncher/Dalamud for plugin use; .NET and Dalamud development environment for source builds
 metadata:
-  tags: game-development, ffxiv, dalamud, vfx, modding, asset-editor
   version: "1.0.0"
   source: https://github.com/0ceal0t/Dalamud-VFXEditor
 ---

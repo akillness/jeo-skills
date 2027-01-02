@@ -7,7 +7,6 @@ license: MIT
 compatibility: "Requires Python 3.10+ and Chrome/Chromium with remote debugging enabled. Works from Claude Code, Codex CLI, Antigravity (`agy`), Gemini CLI, and OpenCode when the agent can edit/run the local Python workspace. Includes a Claude-safe screenshot patch for PIL file-handle and image-size issues."
 allowed-tools: Bash Read Write Edit Glob Grep WebFetch
 metadata:
-  tags: browser-harness, browser-automation, self-healing, cdp, chrome-devtools-protocol, llm-browser, codex, antigravity, claude-code, claude-vision-safe, screenshot, domain-skills
   version: 1.1.0
   source: "https://github.com/browser-use/browser-harness"
   platforms: Claude Code, Codex, Antigravity, Gemini CLI, OpenCode

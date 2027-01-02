@@ -10,7 +10,6 @@ compatibility: >
   For work larger than one agent session can hold. Route executable slicing to to-tickets and
   milestone shaping to task-planning.
 metadata:
-  tags: decision-tickets, wayfinding-map, multi-session-planning, issue-tracker, big-chunk
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "1.0"
   source: mattpocock/skills

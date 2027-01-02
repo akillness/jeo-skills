@@ -9,7 +9,6 @@ allowed-tools: Bash Read Write Edit Glob Grep WebFetch
 compatibility: Needs web access to browse the asset library and return real image URLs. No local dependencies.
 license: MIT
 metadata:
-  tags: unsplash, asset, images, mengto-skills, stock-images, design-assets
   version: "1.0"
   source: https://github.com/MengTo/Skills/tree/main/agent-skills/media/unsplash-asset-images
 ---

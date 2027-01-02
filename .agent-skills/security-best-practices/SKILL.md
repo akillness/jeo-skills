@@ -20,7 +20,6 @@ metadata:
   version: "2.1.0"
   modernization: 2026-04-14
   hardening: 2026-04-18
-  tags: security-best-practices, owasp, appsec, csp, csrf, secrets, rate-limiting, web-security, api-security
   platforms: Claude, ChatGPT, Gemini, Codex
 ---
 

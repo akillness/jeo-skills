@@ -10,7 +10,6 @@ compatibility: >
   Run once per repo before the other suite skills. Route agent documentation scaffolding to
   deepinit and skill installation to find-skills.
 metadata:
-  tags: repo-configuration, issue-tracker, triage-labels, domain-docs, one-time-setup
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "1.0"
   source: mattpocock/skills

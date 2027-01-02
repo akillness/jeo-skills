@@ -14,7 +14,6 @@ metadata:
   version: 2.1.0
   modernization: 2026-04-14
   hardening: 2026-04-19
-  tags: database, schema-design, migrations, indexing, constraints, relational, nosql, backend
   platforms: Claude, ChatGPT, Gemini
 ---
 

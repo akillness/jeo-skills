@@ -8,7 +8,6 @@ compatibility: >
   A one-shot recovery trigger when the last message did not land. Route sustained audience-level
   explanation to eli5 and teaching sessions to teach.
 metadata:
-  tags: re-pitch, simplified-technical-english, ubiquitous-language, confusion-recovery, context-md
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "1.0"
   source: mattpocock/skills

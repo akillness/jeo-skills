@@ -7,7 +7,6 @@ description: >
 allowed-tools: Bash Read Write Edit Glob Grep WebFetch
 compatibility: Designed for Claude Code and compatible agent clients with filesystem access
 metadata:
-  tags: video-production, remotion, motion-design, product-promo, shot-cards, cinematic-video
   version: "1.0"
 ---
 

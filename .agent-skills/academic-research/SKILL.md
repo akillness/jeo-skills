@@ -8,7 +8,6 @@ description: >-
   Imbad0202/academic-research-skills
 allowed-tools: Bash Read Write Edit Glob Grep WebFetch
 metadata:
-  tags: academic-research, deep-research, paper-writing, peer-review, literature-review, systematic-review, citation-check, research-pipeline, scholarly-publishing, ars
   version: 1.0.0
   source: "https://github.com/Imbad0202/academic-research-skills"
   upstream_version: 3.13.0

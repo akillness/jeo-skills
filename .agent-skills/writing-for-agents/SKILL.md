@@ -8,7 +8,6 @@ compatibility: >
   Upstream replacement for the retired write-a-skill skill. Route spec compliance checks to skill-
   standardization and quality ratcheting to skill-autoresearch.
 metadata:
-  tags: skill-writing, agents-md, claude-md, skill-mechanics, agent-prose
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "1.0"
   source: mattpocock/skills

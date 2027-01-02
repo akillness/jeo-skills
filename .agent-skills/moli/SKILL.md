@@ -20,7 +20,6 @@ compatibility: >
   install required. Building from source needs the Rust workspace (Cargo).
   MIT OR Apache-2.0.
 metadata:
-  tags: moli, lexmount, headless-browser, cdp, webdriver, web-scraping, browser-automation, playwright, puppeteer, rust
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "1.0"
   source: https://github.com/lexmount/moli

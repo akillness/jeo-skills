@@ -7,10 +7,7 @@ compatibility: >
   The established Node product needs Node.js 22+, npm, Linux or macOS, Git for normal software-change runs, and a supported provider CLI or configured Gateway. Docker and forge CLIs are optional by lane. The standalone Rust npm installer needs Node.js 18+ and supports Linux x64/arm64, macOS x64/arm64, and Windows x64 at the audited v0.4.0 release. Source Rust needs 1.85+; the source Python SDK needs Python 3.11+ and was not published on PyPI when audited.
 license: MIT
 metadata:
-  category: cli-tools
-  subcategory: ai-cli
   interface: cli
-  tags: zeroshot, the-open-engine, multi-agent, coding-agents, conductor, worktree, docker, provider-routing, pr-delivery, rust-cli, python-sdk, trace-jsonl
   platforms: Claude, Codex, Gemini, OpenCode, Copilot, All
   version: "1.0"
   source: https://github.com/the-open-engine/zeroshot

@@ -26,7 +26,6 @@ compatibility: >
   modeling, route planning, and natural-language suggestions when absent. The
   upstream UI and reports are Chinese-language. Docker image available.
 metadata:
-  tags: wai-play, web-game-testing, auto-playtest, game-qa, playwright, streamlit, gameflow-agent-api, evidence, game-scoring, html5-game
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "1.0"
   source: https://github.com/waiterve/wai-play

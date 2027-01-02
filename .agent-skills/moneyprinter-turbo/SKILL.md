@@ -20,10 +20,7 @@ compatibility: >
   key. Stock footage search needs Pexels or Pixabay API keys. Optional AI video synthesis connects
   to MiniMax H3, Volcano Engine Seedance, Wan2GP, or MuAPI. MIT licensed.
 metadata:
-  category: creative-media
-  subcategory: video
   interface: workflow
-  tags: moneyprinter-turbo, ai-video, short-video, text-to-video, faceless-video, edge-tts, pexels, subtitles, automated-shorts, tiktok, reels, youtube-shorts
   platforms: Claude Code, Codex, OpenCode, Terminal
   version: "1.3"
   source: https://github.com/harry0703/MoneyPrinterTurbo

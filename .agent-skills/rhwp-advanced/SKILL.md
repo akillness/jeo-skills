@@ -3,7 +3,6 @@ name: rhwp-advanced
 description: Debug HWP layout, dump document IR, compare versions, extract thumbnails, and unlock read-only HWPs with the upstream rhwp Rust CLI (export-svg/dump/dump-pages/ir-diff/thumbnail/convert).
 license: MIT
 metadata:
-  category: documents
   locale: ko-KR
   phase: v1.5
 ---

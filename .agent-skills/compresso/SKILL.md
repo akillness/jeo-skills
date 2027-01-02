@@ -5,7 +5,6 @@ description: >-
   formats, embed subtitles. Install: brew install --cask codeforreal1/tap/compresso
 allowed-tools: Read Write Bash Grep Glob WebFetch
 metadata:
-  tags: compresso, compression, video-compression, image-compression, batch-compression, ffmpeg, tauri, offline, cross-platform, pngquant, jpegoptim, gifski
   platforms: Claude Code, Codex CLI, Gemini CLI, OpenCode
   keyword: compresso
   version: latest

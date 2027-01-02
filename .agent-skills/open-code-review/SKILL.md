@@ -20,7 +20,6 @@ compatibility: >
   Routes evidence-first human review judgment to `code-review`, Git mechanics to
   `git-workflow`, and live-failure reproduction to `debugging`.
 metadata:
-  tags: open-code-review, ocr, ai-code-review, pull-request-review, diff-review, security-review, cli, plugin, alibaba, git
   platforms: Claude, Codex, Gemini, Cursor, OpenCode, All
   keyword: ocr
   version: "1.0.0"

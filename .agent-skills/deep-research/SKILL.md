@@ -17,7 +17,6 @@ compatibility: >
   OPENCODE_ENABLE_EXA=1). Works in Claude Code, Codex, Gemini CLI, OpenCode,
   Cursor, Copilot. Plugin-installable via `npx skills add`.
 metadata:
-  tags: deep-research, structured-research, research-outline, web-search, literature-review, benchmark, competitor-analysis, due-diligence, parallel-agents, report-generation, human-in-the-loop
   platforms: Claude, Codex, Gemini, Cursor, Copilot, OpenCode, All
   keyword: deep-research
   version: "1.0.3"

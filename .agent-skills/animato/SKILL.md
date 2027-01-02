@@ -13,7 +13,6 @@ allowed-tools: Bash Read Write Edit Glob Grep
 permissions: [env, network]
 compatibility: Local Animato server (FastAPI + bpy 5.x, Python 3.13/uv) with any Gemini or OpenAI-compatible API key; scripts are stdlib-only
 metadata:
-  tags: game-development, animation, blender, bpy, 3d, agent-loop, api-key
   version: "1.0.0"
   source: https://github.com/otdnnc/Animato
 ---

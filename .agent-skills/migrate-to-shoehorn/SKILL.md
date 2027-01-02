@@ -7,7 +7,6 @@ allowed-tools: Read Grep Glob Bash Write Edit
 compatibility: >
   TypeScript test files only. Route broader test policy to testing-strategies.
 metadata:
-  tags: typescript, shoehorn, type-assertions, test-data, total-typescript
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "1.0"
   source: mattpocock/skills

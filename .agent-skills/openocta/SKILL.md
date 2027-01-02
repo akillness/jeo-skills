@@ -22,7 +22,6 @@ compatibility: >
   targets have separate credentials and network requirements.
 license: Apache-2.0
 metadata:
-  tags: openocta, aiops, itops, sre, desktop-agent, gateway, monitoring, knowledge-vault, mcp, skills, channels
   platforms: Claude, ChatGPT, Gemini, Codex, Cursor, Cline
   version: "1.0"
   source: https://github.com/openocta/openocta

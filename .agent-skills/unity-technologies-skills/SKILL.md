@@ -24,7 +24,6 @@ compatibility: >
   services and platform accounts.
 license: Unity Companion License
 metadata:
-  tags: unity, official-unity, agent-skills, skill-pack, unity-cli, unity-editor, upm, ugs, iap, levelplay, skill-installer
   platforms: Claude, ChatGPT, Gemini, Codex, Cursor, Cline
   version: "1.0"
   source: https://github.com/Unity-Technologies/skills

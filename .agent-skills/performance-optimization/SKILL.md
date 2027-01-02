@@ -18,7 +18,6 @@ compatibility: >
   prove improvement. Not for observability platform setup, generic refactoring, or
   correctness-first debugging.
 metadata:
-  tags: performance, profiling, bottleneck-analysis, latency, throughput, memory, bundle-size, query-plans, web-vitals, flamegraphs
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "2.1"
   source: akillness/jeo-skills

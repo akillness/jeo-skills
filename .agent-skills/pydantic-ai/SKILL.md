@@ -7,7 +7,6 @@ description: >
   free-form text generation.
 allowed-tools: Bash Read Write Edit Grep Glob
 metadata:
-  tags: pydantic, structured-output, validation, llm-app, python
   version: "1.0"
   source: pydantic/pydantic-ai
 ---

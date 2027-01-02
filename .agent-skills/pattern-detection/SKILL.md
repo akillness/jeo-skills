@@ -13,7 +13,6 @@ description: >
   specialist skills, and alert/incident operations to monitoring-observability.
 allowed-tools: Read Grep Glob Bash
 metadata:
-  tags: patterns, anomalies, outliers, structural-search, telemetry, detection, routing
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "2.1"
 ---

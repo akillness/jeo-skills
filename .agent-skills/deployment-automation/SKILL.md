@@ -17,7 +17,6 @@ compatibility: >
   rollback across preview, staging, and production environments.
 license: MIT
 metadata:
-  tags: deployment, release-rollout, preview-environments, rollback, progressive-delivery, post-deploy-verification, devops
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "2.1.0"
   modernization: 2026-04-16

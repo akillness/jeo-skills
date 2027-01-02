@@ -17,7 +17,6 @@ compatibility: >
   Obsidian and its CLI remain separate prerequisites. Routing-skill installation
   alone does not initialize a vault, indexes, provider access or automation.
 metadata:
-  tags: obsidian-second-brain, obsidian, second-brain, llm-wiki, knowledge-vault, note-taking, self-rewriting, contradiction-reconciliation, synthesis, research-toolkit, cross-cli, claude-code, codex, gemini, opencode
   platforms: Claude, Codex, Gemini, OpenCode, All
   keyword: obsidian-second-brain
   version: "1.1.0"

@@ -24,7 +24,6 @@ compatibility: >
   automation, ffmpeg, Paged.js, image providers, or author-specific local files.
 license: MIT
 metadata:
-  tags: solo-skills, bam-bam-2, korean, solopreneur, agent-skills, skill-pack, discord, notion, naver, threads, automation, content-workflow
   platforms: Claude, ChatGPT, Gemini, Codex, Cursor, Cline
   version: "1.0"
   source: https://github.com/bam-bam-2/solo-skills

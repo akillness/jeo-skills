@@ -8,7 +8,6 @@ compatibility: >
   Thin user-invoked entry point. The procedure lives in grilling; use grill-with-docs when domain
   docs should be written during the session.
 metadata:
-  tags: plan-review, stress-testing, grilling-entrypoint, design-tree, user-invoked
   platforms: Claude, ChatGPT, Gemini, Codex
   version: "1.0"
   source: mattpocock/skills
