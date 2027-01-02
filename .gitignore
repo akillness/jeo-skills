@@ -9,6 +9,14 @@
 !/.mex/
 !/.agent-skills/
 !/.frontmatter/
+!/.agents/
+/.agents/*
+!/.agents/rules/
+/.agents/rules/*
+!/.agents/rules/jeo-branch-workflow.md
+!/.agents/scripts/
+/.agents/scripts/*
+!/.agents/scripts/push-with-backup.sh
 !/assets/
 !/changelog/
 !/docs/

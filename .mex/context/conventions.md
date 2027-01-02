@@ -12,7 +12,7 @@ edges:
   - target: context/architecture.md
     condition: when a convention depends on understanding the system structure
 grounds_to: []
-last_updated: 2026-12-09
+last_updated: 2027-01-02
 mex:
   id: mx_01M9DPYGG9K4JSZ0SSC285F7V7
   type: convention
@@ -59,6 +59,7 @@ revision: 1
 - **Atomic Symlink-Safe Config Writes:** Never write directly in place or follow unexpected symlinks on user config files (`~/.claude.json`, `~/.codex/config.toml`, `~/.gemini/settings.json`, `~/.agents/rules/*`). Inspect via `lstat`, stage in a same-directory temp file (`0o600` on create, existing mode preserved on merge), validate syntax (`json.loads` / `tomllib.loads`), then `os.replace`.
 - **SQLite FTS5 External-Content Synchronization:** Let `AFTER DELETE` triggers (`chunks_ad`) maintain `chunks_fts`; never combine manual `('delete', rowid, NULL, ...)` inserts with trigger-backed `DELETE FROM chunks`.
 - **Project-Isolated Workflow Overrides:** Resolve `cwd` with `realpath`, walk ancestors stopping before `$HOME`, and honor `.harness2/workspace.json` `workflow.custom: true` without mutating global `~/.agents/rules/jeo-workflows.md`.
+- **Branch, Jev & Backup Workflow:** Follow `.agents/rules/jeo-branch-workflow.md` — use Jev + subagents on every prompt, do all active work on `work-brench`, keep `main` as the latest verified branch synced with `origin/main` (never edit directly on `main`), and ship via `.agents/scripts/push-with-backup.sh [--version <버전명>] [--dry-run]` (`--no-ff` merge to `main`, create & push `backup/<버전명>`, fast-forward sync `work-brench` back to `main`; never overwrite or force-delete `backup/*`).
 
 <!-- mex:entity
 id: mx_01M9DPYG8Q4N2FRCE7C326E93C

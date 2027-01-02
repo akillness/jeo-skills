@@ -28,6 +28,7 @@ Then read this file fully before doing anything else in this session.
 ## Current Project State
 
 **Working:**
+  - 2027-01-02 `jeo-branch-workflow` 규칙·백업 머지 헬퍼 도입: `.agents/rules/jeo-branch-workflow.md`(`alwaysApply: true`, 매 프롬프트 Jev + subagent, 작업 브랜치 `work-brench`, 최신 통합 브랜치 `main`, 푸시 시 `backup/<버전명>` 백업), `.agents/scripts/push-with-backup.sh`(기본 `.agent-skills/skills.json` `version`, `--dry-run`/`--allow-untracked`), `.gitignore` 최소 예외 allowlist, `AGENTS.md`·`.mex/context/conventions.md` 반영, `scripts/test_push_with_backup.py`·CI 연동.
   - 2027-01-02 전방위 감사 및 구조 개선 (Phases 1–6, 648 스킬 카탈로그):
     - **Phase 1 (`7c47a9322`)**: AGY `PreInvocation` 중복 주입 제거, `pg-jev`/`typesafe-computer-use` 오탐 태그 정리, `routing-index.v1.json` 증분 임베딩/바운디드 풀/`--include-local-skills`, 648개 `SKILL.toon` 단어 안전 재생성, `skills-upgrade.sh` `PATH`/fallback/죽은 브리지 정리, LaunchAgent plist 튜닝(`qev-server -c 12288`, `bge-m3 -np 2 -fa on`, `bge-reranker-v2-m3 -np 4 -fa on`).
     - **Phase 2 (`cc060ce25`)**: 비허용 라이선스·바이너리 팩 4종(`mroffice`, `artex`, `unity-skills`, `yuwen-publish-precheck`) 클린룸 가이드화(`expanded_skills` 444→400), HIGH 스크립트 결함 수정, 26개 git preflight + 9개 symlink preflight 하드닝, `security-lint-skills.py`에 `bundled-wasm-binary`·`vendored-nonpermissive-license` 규칙 추가(`0 findings`).
