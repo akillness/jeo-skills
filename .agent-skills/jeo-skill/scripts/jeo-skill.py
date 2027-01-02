@@ -519,6 +519,32 @@ def gjc_config_name() -> str:
     return ".gjc"
 
 
+def _global_shared_root() -> Path:
+    configured = os.environ.get("JEO_SKILLS_SHARED_ROOT", "").strip()
+    if configured:
+        return Path(configured).expanduser().absolute()
+    return (Path.home() / ".agents" / "skills").absolute()
+
+
+def _load_catalog_retired() -> dict[str, dict[str, str]]:
+    candidates: list[Path] = []
+    configured = os.environ.get("JEO_SKILLS_CATALOG", "").strip()
+    if configured:
+        candidates.append(Path(configured).expanduser())
+    local_catalog = Path(__file__).resolve().parents[2] / "skills.json"
+    candidates.append(local_catalog)
+    for path in candidates:
+        try:
+            if path.is_file():
+                data = json.loads(path.read_text(encoding="utf-8"))
+                retired = data.get("retired_skills") if isinstance(data, dict) else None
+                if isinstance(retired, dict):
+                    return retired
+        except (OSError, ValueError):
+            continue
+    return {}
+
+
 def preflight_destination(root: Path, selected: list[str]) -> None:
     # Ignore OS aliases above the explicit HOME/cwd boundary (e.g. macOS /var),
     # but never follow a linked installation root or selected skill tree.
@@ -535,6 +561,20 @@ def preflight_destination(root: Path, selected: list[str]) -> None:
                 continue
             if ancestor.is_symlink():
                 raise ValueError(f"Refusing symlink destination: {ancestor}")
+    shared = _global_shared_root()
+    if root.is_dir() and os.path.realpath(root) != os.path.realpath(shared):
+        shared_real = os.path.realpath(shared)
+        with os.scandir(root) as entries:
+            for entry in entries:
+                if not entry.is_symlink():
+                    continue
+                target_real = os.path.realpath(entry.path)
+                if target_real == shared_real or target_real.startswith(shared_real + os.sep):
+                    raise JeoSkillError(
+                        f"Refusing copy install into symlink-managed host root {root} "
+                        f"(contains shared-root symlink {entry.name}). "
+                        "Install to ~/.agents/skills (-a universal -g) and run `jeo-skill sync`."
+                    )
     for name in selected:
         if not re.fullmatch(r"[a-z0-9][a-z0-9._-]*", name):
             raise JeoSkillError(f"Unsafe skill name: {name}")
@@ -582,7 +622,9 @@ def clean_retired(roots: Iterable[Path | None], *, dry_run: bool, global_install
     try:
         report_retired(remove_retired_installs(
             _with_boundaries(roots), dry_run=dry_run,
-            link_roots=_with_boundaries(retired_sweep_roots(global_install))))
+            link_roots=_with_boundaries(retired_sweep_roots(global_install)),
+            catalog_retired=_load_catalog_retired(),
+            shared_root=_global_shared_root() if global_install else None))
     except OSError as error:
         print(f"Warning: retired-skill cleanup did not complete: {error}", file=sys.stderr)
 
@@ -613,6 +655,27 @@ def command_prune_retired(args: argparse.Namespace) -> None:
     clean_retired(retired_sweep_roots(args.global_install), dry_run=args.dry_run,
                   global_install=args.global_install)
     print("Retired-skill sweep " + ("previewed; nothing removed." if args.dry_run else "completed."))
+
+
+def command_sync(args: argparse.Namespace) -> int:
+    candidates: list[Path] = []
+    env_repo = os.environ.get("JEO_SKILLS_REPO_DIR", "").strip()
+    if env_repo:
+        candidates.append(Path(env_repo).expanduser() / "scripts" / "skills-upgrade.sh")
+    candidates.append(Path(__file__).resolve().parents[3] / "scripts" / "skills-upgrade.sh")
+    script = next((p for p in candidates if p.is_file()), None)
+    if script is None:
+        raise JeoSkillError(
+            "skills-upgrade.sh not found; run from a jeo-skills checkout or set JEO_SKILLS_REPO_DIR."
+        )
+    cmd = ["bash", str(script)]
+    if args.skip_pull:
+        cmd.append("--skip-pull")
+    if args.dry_run:
+        cmd.append("--dry-run")
+    if args.replace_copies:
+        cmd.append("--replace-copies")
+    return subprocess.run(cmd, check=False).returncode
 
 
 
@@ -1400,6 +1463,12 @@ def build_parser() -> argparse.ArgumentParser:
     prune.add_argument("-g", "--global", dest="global_install", action="store_true")
     prune.add_argument("--dry-run", action="store_true")
 
+    sync = sub.add_parser("sync",
+                          help="Reconcile shared skills, host symlinks, and routing index via scripts/skills-upgrade.sh")
+    sync.add_argument("--skip-pull", action="store_true")
+    sync.add_argument("--dry-run", action="store_true")
+    sync.add_argument("--replace-copies", action="store_true")
+
     readiness = sub.add_parser("readiness",
                                help="Offline, read-only readiness report for the GitHub program operators")
     readiness.add_argument("names", nargs="*", help="Operators to check (default: all five)")
@@ -1434,6 +1503,8 @@ def main() -> int:
         if args.command == "prune-retired":
             command_prune_retired(args)
             return 0
+        if args.command == "sync":
+            return command_sync(args)
         if workflow_log_cli is not None and args.command in workflow_log_cli.NO_CATALOG_COMMANDS:
             return workflow_log_cli.run(args)
         if args.command in skill_usage_cli.NO_CATALOG_COMMANDS:

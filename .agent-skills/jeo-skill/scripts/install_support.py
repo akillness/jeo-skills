@@ -217,8 +217,26 @@ def _checked_root(root: Path, boundary: Path) -> tuple[Path, dict[str, str] | No
     return root, None
 
 
+def _is_inside_dir(candidate: Path, root: Path) -> bool:
+    norm_cand = Path(os.path.normpath(str(candidate.absolute())))
+    norm_root = Path(os.path.normpath(str(root.absolute())))
+    try:
+        norm_cand.relative_to(norm_root)
+        return True
+    except ValueError:
+        pass
+    try:
+        real_parent = Path(os.path.realpath(norm_cand.parent))
+        (real_parent / norm_cand.name).relative_to(Path(os.path.realpath(norm_root)))
+        return True
+    except ValueError:
+        return False
+
+
 def remove_retired_installs(roots: list[tuple[Path, Path]], *, dry_run: bool,
-                            link_roots: list[tuple[Path, Path]] = ()) -> list[dict[str, str]]:
+                            link_roots: list[tuple[Path, Path]] = (),
+                            catalog_retired: dict[str, dict[str, str]] | None = None,
+                            shared_root: Path | None = None) -> list[dict[str, str]]:
     """Remove (or, with dry_run, report) catalog copies of retired skills under each root.
 
     `roots`/`link_roots` hold (root, boundary) pairs; every path component from the boundary
@@ -226,10 +244,23 @@ def remove_retired_installs(roots: list[tuple[Path, Path]], *, dry_run: bool,
     ancestor such as `~/.config -> elsewhere` skips that root. Pass 1 removes
     fingerprint-matched directories in `roots` only. Pass 2 inspects retired-name symlinks in
     `roots` and `link_roots` and unlinks one only when its resolved target is a directory
-    pass 1 removed (or would remove) in this same call; every other link is kept. No state
-    is persisted between calls.
+    pass 1 removed (or would remove) in this same call, or (for extra entries from
+    `catalog_retired`) when it is a dangling symlink pointing into `shared_root`.
+    Every other link is kept. No state is persisted between calls.
     """
     report: list[dict[str, str]] = []
+    registry: dict[str, tuple[str, str | None]] = {
+        name: (replacement, heading) for name, (replacement, heading) in RETIRED_INSTALLS.items()
+    }
+    extra_retired_names: set[str] = set()
+    if isinstance(catalog_retired, dict):
+        for name, meta in catalog_retired.items():
+            if name in registry or not isinstance(meta, dict):
+                continue
+            replacement = str(meta.get("replacement") or "catalog replacement")
+            heading = meta.get("h1") if isinstance(meta.get("h1"), str) and meta.get("h1").startswith("# ") else None
+            registry[name] = (replacement, heading)
+            extra_retired_names.add(name)
 
     def usable_roots(pairs: list[tuple[Path, Path]], *, quiet: bool) -> list[Path]:
         out: list[Path] = []
@@ -247,7 +278,9 @@ def remove_retired_installs(roots: list[tuple[Path, Path]], *, dry_run: bool,
     removal_roots = usable_roots(list(roots), quiet=False)
     removed: set[str] = set()
     for root in removal_roots:
-        for name, (replacement, heading) in RETIRED_INSTALLS.items():
+        for name, (replacement, heading) in registry.items():
+            if heading is None:
+                continue
             candidate = root / name
             reason = _retired_reason(candidate, name, heading)
             if reason in {"absent", "symlink kept"}:
@@ -265,17 +298,31 @@ def remove_retired_installs(roots: list[tuple[Path, Path]], *, dry_run: bool,
         if extra not in scan:
             scan.append(extra)
     in_removal_scope = set(removal_roots)
+    eff_shared = Path(os.path.abspath(shared_root)) if shared_root is not None else None
     for root in scan:
-        for name, (replacement, _heading) in RETIRED_INSTALLS.items():
+        for name, (replacement, _heading) in registry.items():
             link = root / name
             if not os.path.islink(link):
                 continue
             target = os.path.realpath(link)
-            if target in removed and (dry_run or not os.path.exists(link)):
+            raw = Path(os.readlink(link))
+            resolved_raw = Path(os.path.normpath(str(raw if raw.is_absolute() else (root / raw))))
+            dangling_in_shared = (
+                name in extra_retired_names
+                and eff_shared is not None
+                and not os.path.exists(link)
+                and _is_inside_dir(resolved_raw, eff_shared)
+            )
+            if (target in removed and (dry_run or not os.path.exists(link))) or dangling_in_shared:
                 if not dry_run:
                     os.unlink(link)
+                reason_msg = (
+                    f"dangling link to retired catalog skill {name}; use {replacement}"
+                    if dangling_in_shared
+                    else f"link to a removed retired catalog copy; use {replacement}"
+                )
                 report.append({"path": str(link), "action": "would-remove" if dry_run else "removed",
-                               "reason": f"link to a removed retired catalog copy; use {replacement}"})
-            elif root in in_removal_scope:
+                               "reason": reason_msg})
+            elif root in in_removal_scope and name in RETIRED_INSTALLS:
                 report.append({"path": str(link), "action": "kept", "reason": "symlink kept"})
     return report

@@ -119,7 +119,7 @@ class RefreshHostLinksTests(unittest.TestCase):
         self.assertEqual(actions[("claude", "alpha")], "replace-copy")
         self.assertEqual(actions[("pi", "alpha")], "replace-copy")
 
-        q_base = self.state / "quarantine"
+        q_base = self.state / "quarantine" / "links"
         q_dirs = sorted(p for p in q_base.iterdir() if p.is_dir())
         self.assertEqual(len(q_dirs), 1)
         q_mode = stat.S_IMODE(q_dirs[0].stat().st_mode)
@@ -138,8 +138,14 @@ class RefreshHostLinksTests(unittest.TestCase):
         self.assertTrue((self.claude / "gamma-child").resolve().samefile(self.shared / "gamma-child"))
 
     def test_quarantine_retention_keep_and_age(self) -> None:
-        q_base = self.state / "quarantine"
+        q_base = self.state / "quarantine" / "links"
         q_base.mkdir(parents=True)
+        # Sibling unused-skill quarantine directory must never be pruned by link refresh.
+        sibling = self.state / "quarantine" / "unused-skill-x"
+        sibling.mkdir(parents=True)
+        (sibling / "SKILL.md").write_text("# unused\n", encoding="utf-8")
+        old_ts = time.time() - 90 * 86400.0
+        os.utime(sibling, (old_ts, old_ts))
         now = time.time()
         names_and_ages = [
             ("upgrade-old-1", 30),
@@ -164,6 +170,24 @@ class RefreshHostLinksTests(unittest.TestCase):
         self.assertEqual(app["tally"].get("prune-quarantine"), 3)
         remaining = [p.name for p in q_base.iterdir() if p.is_dir()]
         self.assertEqual(remaining, ["upgrade-newest"])
+        self.assertTrue((self.state / "quarantine" / "unused-skill-x" / "SKILL.md").is_file())
+
+    def test_multi_aside_accounts_and_retired_symlink_pruning(self) -> None:
+        aside_1 = self.home / ".aside" / "u" / "1" / "skills" / "user"
+        aside_1.mkdir(parents=True)
+        cat_data = json.loads(self.catalog_path.read_text(encoding="utf-8"))
+        cat_data["retired_skills"] = {"old-retired": {"replacement": "alpha", "reason": "test"}}
+        self.catalog_path.write_text(json.dumps(cat_data), encoding="utf-8")
+        (self.shared / "old-retired").mkdir()
+        os.symlink(self.shared / "old-retired", self.claude / "old-retired")
+
+        report = self.run_cli("--apply")
+        actions = {(a["host"], a["name"]): a["action"] for a in report["actions"]}
+        self.assertEqual(actions.get(("aside-user", "alpha")), "create-link")
+        self.assertEqual(actions.get(("aside-user-1", "alpha")), "create-link")
+        self.assertEqual(actions.get(("claude", "old-retired")), "remove-stale-link")
+        self.assertFalse(os.path.islink(self.claude / "old-retired"))
+        self.assertTrue(os.path.islink(aside_1 / "alpha"))
 
     def test_config_agents_prunes_dangling_shared_links_only(self) -> None:
         cfg_agents = self.home / ".config" / "agents" / "skills"

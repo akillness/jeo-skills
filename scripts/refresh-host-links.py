@@ -36,39 +36,22 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 
-SHARED_ROOT_ENV = "JEO_SKILLS_SHARED_ROOT"
+_LIB_DIR = Path(__file__).resolve().parent / "lib"
+if str(_LIB_DIR) not in sys.path:
+    sys.path.insert(0, str(_LIB_DIR))
+
+from hosts_registry import (  # noqa: E402
+    PRUNE_DANGLING_HOSTS,
+    SHARED_ROOT_ENV,
+    SHARED_ROOT_HOSTS,
+    all_link_hosts,
+    all_supported_hosts,
+    shared_root,
+)
+
 CATALOG_JSON_ENV = "JEO_SKILLS_CATALOG_JSON"
-
-DEFAULT_HOSTS: dict[str, Path] = {
-    "claude": Path("~/.claude/skills"),
-    "pi": Path("~/.pi/agent/skills"),
-    "gjc": Path("~/.gjc/agent/skills"),
-    "antigravity": Path("~/.gemini/antigravity-cli/skills"),
-    "aside-user": Path("~/.aside/u/0/skills/user"),
-}
-
-# Hosts that natively discover ~/.agents/skills; symlinking catalog skills into
-# their host-specific skill directories duplicates every skill.
-SHARED_ROOT_HOSTS: dict[str, Path] = {
-    "opencode-config": Path("~/.config/opencode/skills"),
-    "cursor": Path("~/.cursor/skills"),
-    "jeo": Path("~/.jeo/skills"),
-}
-
-# Host roots where only dangling symlinks pointing into ~/.agents/skills/* are pruned
-# (valid symlinks — whether into shared root or elsewhere — and real entries are preserved).
-PRUNE_DANGLING_HOSTS: dict[str, Path] = {
-    "config-agents": Path("~/.config/agents/skills"),
-}
-
-SUPPORTED_HOSTS = {**DEFAULT_HOSTS, **SHARED_ROOT_HOSTS, **PRUNE_DANGLING_HOSTS}
-
-
-def shared_root() -> Path:
-    configured = os.environ.get(SHARED_ROOT_ENV)
-    if configured:
-        return Path(configured).expanduser().absolute()
-    return (Path.home() / ".agents" / "skills").absolute()
+DEFAULT_HOSTS: dict[str, Path] = all_link_hosts()
+SUPPORTED_HOSTS: dict[str, Path] = all_supported_hosts()
 
 
 def _load_catalog_data() -> dict | list:
@@ -107,6 +90,13 @@ def expanded_entries() -> list[dict]:
     if isinstance(data, dict) and isinstance(data.get("expanded_skills"), list):
         return [e for e in data["expanded_skills"] if isinstance(e, dict)]
     return []
+
+
+def retired_names() -> set[str]:
+    data = _load_catalog_data()
+    if isinstance(data, dict) and isinstance(data.get("retired_skills"), dict):
+        return {str(name) for name in data["retired_skills"].keys()}
+    return set()
 
 
 def _copy_expanded_dir(src_dir: Path, dst_dir: Path, shared: Path) -> None:
@@ -211,6 +201,7 @@ def plan_host(
     catalog: set[str],
     replace_copies: bool,
     extra_slots: dict[str, Path] | None = None,
+    retired: set[str] | None = None,
 ) -> list[dict]:
     """Compute reconciliation actions for one host root (read-only)."""
     skip = _host_is_symlinked_or_missing(root, shared)
@@ -258,6 +249,16 @@ def plan_host(
         resolved = _resolve_link_target(root, raw)
         if not resolved.exists() or is_inside_shared(resolved, shared):
             actions.append(_action(host, name, "remove-stale-link", detail=f"target={resolved}"))
+
+    # Retired catalog skills: prune symlinks that dangle or point into the shared root.
+    if retired:
+        for entry in sorted(root.iterdir()):
+            if entry.name not in retired or entry.name in entries or not os.path.islink(entry):
+                continue
+            raw = Path(os.readlink(entry))
+            resolved = _resolve_link_target(root, raw)
+            if not resolved.exists() or is_inside_shared(resolved, shared):
+                actions.append(_action(host, entry.name, "remove-stale-link", detail=f"retired target={resolved}"))
 
     return actions
 
@@ -310,7 +311,7 @@ def _state_dir() -> Path:
 
 
 def _quarantine_base_dir() -> Path:
-    return _state_dir() / "quarantine"
+    return _state_dir() / "quarantine" / "links"
 
 
 def _allocate_quarantine_root() -> Path:
@@ -454,11 +455,13 @@ def _action(
 
 
 def main() -> int:
+    link_hosts = all_link_hosts()
+    supported_hosts = all_supported_hosts()
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument(
         "--hosts",
-        default=",".join((*DEFAULT_HOSTS, *PRUNE_DANGLING_HOSTS)),
-        help="comma-separated host ids (default: %s)" % ",".join((*DEFAULT_HOSTS, *PRUNE_DANGLING_HOSTS)),
+        default=",".join((*link_hosts, *PRUNE_DANGLING_HOSTS)),
+        help="comma-separated host ids (default: %s)" % ",".join((*link_hosts, *PRUNE_DANGLING_HOSTS)),
     )
     parser.add_argument("--apply", action="store_true", help="write changes; without it this is a dry-run report")
     parser.add_argument(
@@ -501,9 +504,9 @@ def main() -> int:
 
     if not args.prune_quarantine:
         host_ids = [h.strip() for h in args.hosts.split(",") if h.strip()]
-        unknown = [h for h in host_ids if h not in SUPPORTED_HOSTS]
+        unknown = [h for h in host_ids if h not in supported_hosts]
         if unknown:
-            print("unknown hosts: %s (supported: %s)" % (", ".join(unknown), ", ".join(SUPPORTED_HOSTS)), file=sys.stderr)
+            print("unknown hosts: %s (supported: %s)" % (", ".join(unknown), ", ".join(supported_hosts)), file=sys.stderr)
             return 2
 
         shared = shared_root()
@@ -511,7 +514,8 @@ def main() -> int:
             print(f"shared root missing: {shared}", file=sys.stderr)
             return 3
         catalog = catalog_names()
-        host_roots = {h: SUPPORTED_HOSTS[h].expanduser() for h in host_ids}
+        retired = retired_names()
+        host_roots = {h: supported_hosts[h].expanduser() for h in host_ids}
         if args.prune_shared_links:
             for h, p in SHARED_ROOT_HOSTS.items():
                 host_roots.setdefault(h, p.expanduser())
@@ -525,9 +529,9 @@ def main() -> int:
                 if host in PRUNE_DANGLING_HOSTS:
                     plan.extend(plan_dangling_shared_links(host, root, shared))
                 else:
-                    plan.extend(plan_host(host, root, shared, catalog, args.replace_copies, extra_slots=extra_slots))
+                    plan.extend(plan_host(host, root, shared, catalog, args.replace_copies, extra_slots=extra_slots, retired=retired))
         if args.prune_shared_links:
-            plan.extend(plan_shared_link_prune(shared, {h: SUPPORTED_HOSTS[h] for h in SHARED_ROOT_HOSTS}))
+            plan.extend(plan_shared_link_prune(shared, {h: supported_hosts[h] for h in SHARED_ROOT_HOSTS}))
 
     quarantine_actions = plan_quarantine_prune(args.quarantine_keep, args.quarantine_max_age_days)
     if not args.apply:
