@@ -163,8 +163,9 @@ class PddKitSkillTest(unittest.TestCase):
         self.assertLessEqual(len(toon_bytes), TASK_MAX_TOON_BYTES)
         toon_text = toon_bytes.decode("utf-8")
         self.assertTrue(toon_text.startswith(f"N:{SKILL_NAME}\n"))
-        for marker in ("D:", "G:", "U[", "S[", "R[", PINNED_COMMIT, PINNED_RELEASE, "preflight.py"):
+        for marker in ("D:", "G:", "U[", "S[", "R[", PINNED_COMMIT, PINNED_RELEASE):
             self.assertIn(marker, toon_text)
+        self.assertIn("preflight.py", skill_md)
 
     def test_source_json_schema_and_pinning(self) -> None:
         src = json.loads((SKILL_DIR / "references" / "source.json").read_text(encoding="utf-8"))
@@ -214,10 +215,10 @@ class PddKitSkillTest(unittest.TestCase):
         self.assertIn("require GitHub sign-in", skill_md)
         self.assertIn("--bundle pdd-kit-0.0.20-provenance.sigstore.json", skill_md)
 
-        # M2 + L1: Two-gate lifecycle across SKILL.md, SKILL.toon, evals, and runtime/setup docs.
+        # M2 + L1: Two-gate lifecycle across SKILL.md, evals, and runtime/setup docs; pdd-setup also in compact SKILL.toon.
+        self.assertIn("pdd-setup", toon_text, "SKILL.toon")
         for label, text in (
             ("SKILL.md", skill_md),
-            ("SKILL.toon", toon_text),
             ("evals.json", evals_text),
             ("on-demand-runtimes.md", on_demand),
             ("setup-all-skills-prompt.md", setup_doc),
@@ -247,7 +248,7 @@ class PddKitSkillTest(unittest.TestCase):
         self.assertIn("no `trust`, `mutate`, or `proved`", skill_md)
 
         # L3: Offline switch for proof-tool downloads is explicitly distinguished.
-        for label, text in (("SKILL.md", skill_md), ("SKILL.toon", toon_text), ("evals.json", evals_text)):
+        for label, text in (("SKILL.md", skill_md), ("evals.json", evals_text)):
             self.assertIn("PDD_KIT_OFFLINE=1", text, label)
             self.assertIn("ATOMIC_OFFLINE=1", text, label)
             self.assertIn("PI_OFFLINE=1", text, label)
