@@ -1,43 +1,53 @@
 {
-  "updated": "2026-11-24",
-  "purpose": "README illustration and source-grounded infographics",
+  "updated": "2027-01-02",
+  "purpose": "README illustrations aligned with the JeoBts warm-pastel character world",
+  "style_reference": "../jeo-bot/docs/assets/jeobts-hero.webp",
   "palette": {
-    "background": "#090F25",
-    "surface": "#131C39",
-    "text": "#EDF6FF",
-    "secondary_text": "#C8D6EE",
-    "cyan": "#65E5F5",
-    "violet": "#C9A7FF"
+    "background": "#FDF8F2",
+    "surface": "#FFFDF9",
+    "inset_surface": "#F6EFE7",
+    "border": "#DFC8B8",
+    "text": "#4A332A",
+    "secondary_text": "#7A6358",
+    "coral": "#E05A4F",
+    "terracotta": "#D97757",
+    "sage": "#6FA67B"
   },
   "hero": {
-    "path": "assets/readme-cover.webp",
-    "generator": "Gemini macOS app, Image mode (Neon model)",
-    "reference_inputs": ["../jeo-code/assets/hero.png", "../jeopi/assets/jeopi-hero.png"],
-    "generated_size": "1376x768",
-    "published_size": "1376x768",
+    "path": "assets/jeo-skills-hero.webp",
+    "generator": "Antigravity image-generator (agy)",
+    "reference_style": "../jeo-bot/README.md",
+    "published_size": "1344x756",
     "published_format": "WebP",
-    "conversion": "cwebp -q 82",
-    "prompt_summary": "Red crayfish wizard with heterochromatic cyan/magenta glasses and stitched hooded doll in a luminous deep-indigo cosmic library with orbiting archive rings and floating skill tomes; no text, no logos.",
+    "conversion": "Pillow WebP quality=86 method=6",
+    "size_bytes": 59882,
     "boundary": "Illustrative generated artwork, not a screenshot."
   },
   "diagrams": {
-    "paths": ["assets/how-it-works.webp", "assets/catalog-map.webp", "assets/skill-lifecycle.webp"],
-    "generator": "Gemini macOS app, Image mode (Neon model), 16:9",
-    "published_size": "1376x768",
+    "paths": [
+      "assets/jeo-skills-flow.webp",
+      "assets/jeo-skills-categories.webp",
+      "assets/jeo-skills-lifecycle.webp",
+      "assets/jeo-skills-jev-flow.webp"
+    ],
+    "generator": "Antigravity image-generator (agy), 16:9",
+    "published_size": "1344x756",
     "published_format": "WebP",
-    "conversion": "cwebp -q 85",
-    "authoring": "Generated from text prompts that spell out every label; labels were checked by eye against the README, skills.json categories and jeo-skill commands. Replaces the earlier hand-authored SVGs.",
-    "source_of_truth": ["README.md", ".agent-skills/skills.json", "install.sh", ".agent-skills/jeo-skill/SKILL.md", "jev/README.md"],
-    "boundary": "Static illustrations, not screenshots. Installation, host activation, optional routing, provider authorization and maintainer retirement are distinct."
+    "conversion": "Pillow WebP quality=86 method=6",
+    "authoring": "Cohesive warm-cream pastel illustrations featuring Jeo the crayfish and companions. Labels were checked visually against README.md, skills.json categories, jeo-skill commands, and jev/README.md.",
+    "source_of_truth": [
+      "README.md",
+      ".agent-skills/skills.json",
+      "install.sh",
+      ".agent-skills/jeo-skill/SKILL.md",
+      "jev/README.md",
+      "jev/jev-control-plane.rule.md"
+    ],
+    "boundary": "Static illustrations, not screenshots. Installation, host activation, optional routing, provider authorization and maintainer retirement remain distinct."
   },
-  "jev_control_plane_diagrams": {
-    "paths": ["assets/jev-control-plane-flow.webp", "assets/jev-control-plane-flow.ko.webp", "assets/jev-control-plane-flow.es-ES.webp"],
-    "generator": "Localized HTML/CSS (en, ko, es-ES) rendered by headless Chrome via Playwright; deterministic, not generative AI",
-    "published_size": "3280x1960",
-    "published_format": "WebP",
-    "conversion": "cwebp -quiet -q 90 -m 6",
-    "authoring": "Hand-authored with a DOM audit for text overflow and connector alignment. Labels follow jev/README.md and jev/jev-control-plane.rule.md.",
-    "source_of_truth": ["jev/README.md", "jev/jev-control-plane.rule.md", "README.md"],
-    "boundary": "Static illustration, not a screenshot. Host permissions stay authoritative; the diagram does not claim any host is activated."
+  "dry_run_preview": {
+    "path": "assets/jeo-skill-dry-run.svg",
+    "generator": "Hand-authored SVG restyled to the JeoBts warm-cream pastel palette",
+    "boundary": "Recorded CLI preview output; no installation or provider validation was performed."
   }
 }

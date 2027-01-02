@@ -23,7 +23,7 @@ Runtime IDs are independent profile namespaces; do not infer a host from `PATH`.
 | GJC | `gjc` | none | `gjc` | `~/.gjc/agent/skills`; project `.gjc/skills` | extension adapter (`extensions/jev-control-plane.js`); live loading not verified |
 | Codex | `codex` | none | `codex` | shared `~/.agents/skills`; project `.agents/skills` | native hooks |
 | OpenCode | `opencode` | none | `opencode` | shared `~/.agents/skills`; project `.agents/skills` | adapter-only; no native Jev lifecycle verified |
-| Antigravity CLI | `agy` | `antigravity-cli` | `agy` | `~/.gemini/antigravity-cli/skills`; project `.agents/skills` | `PreInvocation` and `PreToolUse` hooks; no context event; not live-verified |
+| Antigravity CLI | `agy` | `antigravity-cli` | `agy` | `~/.gemini/antigravity-cli/skills`; project `.agents/skills` | `PreInvocation` (single-injection dedupe) and `PreToolUse` hooks; no context event; not live-verified |
 | Kimi Code | `kimi` | `kimi-code-cli` | `kimi` (router alias for upstream `kimi-code-cli`) | shared `~/.agents/skills`; project `.agents/skills`; optional `${KIMI_CODE_HOME:-~/.kimi-code}/skills` | explicit harness only; no native Jev loading verified |
 | Grok Build | `grok` | none | `grok` | `${GROK_HOME:-$HOME/.grok}/skills`; project `.grok/skills` | explicit-selection-only harness; Grok Build only; installed Superagent v1.0.1 `grok` has no Jev skill loader |
 | Cursor | `cursor` | none | `cursor` | shared `~/.agents/skills`; project `.agents/skills` | `beforeSubmitPrompt` and `preToolUse` command hooks in `~/.cursor/hooks.json` (advisory skill names and optional action review; no skill injection, no context filtering); not live-verified |

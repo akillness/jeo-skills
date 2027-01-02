@@ -1,23 +1,29 @@
-<div align="center">
+<p align="center">
+  <img src="assets/jeo-skills-hero.webp" alt="Jeo, un pequeño cangrejo rojo con gafas redondas, y sus amigos bots en colores pastel organizando habilidades en un taller luminoso" width="100%" />
+</p>
 
-<img src="assets/readme-cover.webp" alt="Una biblioteca cósmica en tonos azul y magenta, con un cangrejo mago rojo y un muñeco encapuchado" width="100%">
+<h1 align="center">jeo-skills</h1>
 
-# jeo-skills
+<p align="center">
+  <strong>Una estantería de habilidades y una guía tranquila para los agentes de programación que ya usas. Elige solo lo que te sirve y mantén cada extra bajo tu control.</strong>
+</p>
 
-**Una biblioteca de habilidades y una guía de configuración para agentes de distintos proveedores: descubre, elige y prepara lo que necesitas en tu propio entorno.**
+<p align="center">
+  <a href="README.md">English</a> · <a href="README.ko.md">한국어</a> · <strong>Español</strong>
+</p>
 
-[![Habilidades](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fakillness%2Fjeo-skills%2Fmain%2F.agent-skills%2Fskills.json&query=%24.skill_count&label=skills&color=137E73&style=flat-square)](#-lista-de-habilidades)
-[![Categorías](https://img.shields.io/badge/categories-10-12231E?style=flat-square)](#-categorías)
-[![Formato](https://img.shields.io/badge/format-SKILL.md-AC6415?style=flat-square)](https://agentskills.io/specification)
-[![CI](https://img.shields.io/github/actions/workflow/status/akillness/jeo-skills/ci.yml?branch=main&label=CI&style=flat-square)](https://github.com/akillness/jeo-skills/actions/workflows/ci.yml)
-[![Licencia](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
-[![Invítame a un café](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-AC6415?style=flat-square&logo=buy-me-a-coffee)](https://www.buymeacoffee.com/akillness3q)
+<p align="center">
+  <a href="#-lista-de-habilidades"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fakillness%2Fjeo-skills%2Fmain%2F.agent-skills%2Fskills.json&query=%24.skill_count&label=skills&color=E05A4F&labelColor=4A332A&style=flat-square" alt="Habilidades" /></a>
+  <a href="#-categorías"><img src="https://img.shields.io/badge/categories-10-D97757?labelColor=4A332A&style=flat-square" alt="Categorías" /></a>
+  <a href="https://agentskills.io/specification"><img src="https://img.shields.io/badge/format-SKILL.md-6FA67B?labelColor=4A332A&style=flat-square" alt="Formato" /></a>
+  <a href="https://github.com/akillness/jeo-skills/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/akillness/jeo-skills/ci.yml?branch=main&label=CI&color=6FA67B&labelColor=4A332A&style=flat-square" alt="CI" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-6FA67B?labelColor=4A332A&style=flat-square" alt="Licencia" /></a>
+  <a href="https://www.buymeacoffee.com/akillness3q"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-D97757?labelColor=4A332A&style=flat-square&logo=buy-me-a-coffee&logoColor=white" alt="Invítame a un café" /></a>
+</p>
 
-[Inicio rápido](#-inicio-rápido) · [Cómo funciona](#-cómo-funciona) · [Categorías](#-categorías) · [Instalación](#-opciones-de-instalación) · [Entornos](#-entornos-compatibles) · [CLI](#-cli-del-enrutador) · [Ciclo de vida](#-seguimiento-de-uso-y-limpieza) · [Integraciones](#-integraciones-opcionales) · [Habilidades](#-lista-de-habilidades)
-
-[English](README.md) · [한국어](README.ko.md) · **Español**
-
-</div>
+<p align="center">
+  <a href="#-inicio-rápido">Inicio rápido</a> · <a href="#-cómo-funciona">Cómo funciona</a> · <a href="#-categorías">Categorías</a> · <a href="#-opciones-de-instalación">Instalación</a> · <a href="#-entornos-compatibles">Entornos</a> · <a href="#-cli-del-enrutador">CLI</a> · <a href="#-seguimiento-de-uso-y-limpieza">Ciclo de vida</a> · <a href="#-integraciones-opcionales">Opcional</a> · <a href="#-lista-de-habilidades">Habilidades</a>
+</p>
 
 ---
 
@@ -61,7 +67,7 @@ jeo-skill install react-best-practices --global --yes      # instala
 
 ## 🧭 Cómo funciona
 
-<img src="assets/how-it-works.webp" alt="Flujo de cinco pasos desde el catálogo de habilidades pasando por selección, instalación y verificación hasta el host del agente, con enrutamiento opcional OpenSpace, plano de control Jev y Jevgrep, y la nota de que colocar archivos no activa un host ni autoriza a un proveedor" width="100%">
+<img src="assets/jeo-skills-flow.webp" alt="Flujo en tonos pastel de cinco pasos desde el catálogo plano pasando por selección, instalación y verificación hasta el host del agente, con notas opcionales de OpenSpace, Jev y Jevgrep" width="100%">
 
 <details>
 <summary>Seguir el camino desde el catálogo hasta el host</summary>
@@ -77,7 +83,7 @@ El flujo separa selección, instalación y activación: cada paso tiene su propi
 
 ## 🗂 Categorías
 
-<img src="assets/catalog-map.webp" alt="Diez categorías de habilidades en mosaicos luminosos: Web, Infraestructura, Juegos, Medios Creativos, Herramientas CLI, IA y Agentes, Ingeniería, Investigación y Análisis, Negocios y Utilidades, con sus subcategorías" width="100%">
+<img src="assets/jeo-skills-categories.webp" alt="Diez categorías en mosaicos pastel: Web, Infraestructura, Juegos, Medios Creativos, Herramientas CLI, IA y Agentes, Ingeniería, Investigación y Análisis, Negocios y Utilidades" width="100%">
 
 Explora una categoría con su comando o despliega la lista generada más abajo.
 
@@ -236,7 +242,7 @@ Desde este repositorio, el catálogo local permite previsualizar sin descargarlo
 
 ## 🧹 Seguimiento de uso y limpieza
 
-<img src="assets/skill-lifecycle.webp" alt="Ciclo de vida de las habilidades en tres carriles: seguimiento (usage scan, resumen local, used, protected, in grace, candidate), limpieza local (previsualización prune-unused, aplicación con revisión Jev, lote en cuarentena, restauración o purga) y mantenimiento (retire-unused-skills.py, nombres aprobados, regeneración y validación, reversión ante fallos)" width="100%">
+<img src="assets/jeo-skills-lifecycle.webp" alt="Ciclo de vida en tonos pastel con tres carriles: seguimiento, cuarentena y restauración local, y retirada de mantenimiento con reversión" width="100%">
 
 <details>
 <summary>Revisar el uso observado y gestionar la cuarentena</summary>
@@ -318,7 +324,7 @@ launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.jeo-skills.skills-up
 
 ## 🔌 Integraciones opcionales
 
-<img src="assets/jev-control-plane-flow.es-ES.webp" alt="Flujo del plano de control de Jev en cuatro columnas: (1) entrada por hooks de 15 hosts (extensiones nativas, hooks/adaptadores y arnés manual) y una puerta de perfil y caché TTL que falla en cerrado; (2) la canalización route-skills (abstención, híbrido BM25 más denso con RRF, puerta de verificación, modo de inyección) y el bucle de protección del turno (prune-context, review y gate-tool, moderate, evaluate-run); (3) sidecars semánticos en los puertos 18018 y 18019 y una cola de prioridad en 127.0.0.1:8017; (4) backends por nivel de confianza (api, systemone, local, ollama, lmstudio) tras un cortafuegos de confianza. Tres salvaguardas abajo: los permisos del host prevalecen, fallo en cerrado sin alternativas silenciosas y solo las cabezas atestadas pueden devolver permit" width="100%">
+<img src="assets/jeo-skills-jev-flow.webp" alt="Flujo en tonos pastel del plano de control de Jev: hooks de host, puerta de perfil, route-skills híbrido con bge-m3 y bge-reranker-v2-m3, cola local en 127.0.0.1:8017 y backends por nivel de confianza" width="100%">
 
 <details>
 <summary>Configurar Jev y consultar los límites de integración</summary>

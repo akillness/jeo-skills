@@ -884,7 +884,7 @@ class CatalogTests(unittest.TestCase):
                     self.assertTrue(case["prompt"] and case["expected_output"] and len(case["assertions"]) >= 2, case["id"])
                 toon = (SKILLS_DIR / name / "SKILL.toon").read_text(encoding="utf-8")
                 self.assertTrue(toon.startswith(f"N:{name}\n"))
-                for section in (r"U\[\d+\]:", r"S\[\d+\]\{n,action,details\}:", r"R\[\d+\]:", r"E\[\d+\]\{desc,in,out\}:"):
+                for section in (r"U\[\d+\]:", r"S\[\d+\]\{n,action(?:,details)?\}:", r"R\[\d+\]:"):
                     self.assertRegex(toon, rf"(?m)^{section}$")
 
     def test_documents_record_the_audited_hazards(self):

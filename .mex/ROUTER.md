@@ -16,7 +16,7 @@ edges:
     condition: when checking code-to-knowledge pairings, query history links, or active work memory
   - target: patterns/INDEX.md
     condition: when starting a task — check the pattern index for a matching pattern file
-last_updated: 2026-12-30
+last_updated: 2027-01-02
 ---
 
 # Session Bootstrap
@@ -28,6 +28,13 @@ Then read this file fully before doing anything else in this session.
 ## Current Project State
 
 **Working:**
+  - 2027-01-02 전방위 감사 및 구조 개선 (Phases 1–6, 648 스킬 카탈로그):
+    - **Phase 1 (`7c47a9322`)**: AGY `PreInvocation` 중복 주입 제거, `pg-jev`/`typesafe-computer-use` 오탐 태그 정리, `routing-index.v1.json` 증분 임베딩/바운디드 풀/`--include-local-skills`, 648개 `SKILL.toon` 단어 안전 재생성, `skills-upgrade.sh` `PATH`/fallback/죽은 브리지 정리, LaunchAgent plist 튜닝(`qev-server -c 12288`, `bge-m3 -np 2 -fa on`, `bge-reranker-v2-m3 -np 4 -fa on`).
+    - **Phase 2 (`cc060ce25`)**: 비허용 라이선스·바이너리 팩 4종(`mroffice`, `artex`, `unity-skills`, `yuwen-publish-precheck`) 클린룸 가이드화(`expanded_skills` 444→400), HIGH 스크립트 결함 수정, 26개 git preflight + 9개 symlink preflight 하드닝, `security-lint-skills.py`에 `bundled-wasm-binary`·`vendored-nonpermissive-license` 규칙 추가(`0 findings`).
+    - **Phase 3 (`69fb1c397`)**: `jev-gateway.mjs` `POST /jev/route-skills` 핫 인덱스 + 30초 서킷 브레이커 + `jev-harness.mjs` 폴백, `ingest-prompt`/`ingest-output` 배치 `insert_marker_lines` 및 인프로세스 Stop, `install.sh` `hooks/ctx/layers/*.py` 복사, `setup-workspace.py`(`--force-jeox`, `rtk`/`semble` 분리, `jeobts` 중복 링크 정리), OpenCode v2 단일 프롬프트 훅, `codex-runtime@orca` 탐지, `workflow-events` 회전 보존, `AGENTS.md` 정리.
+    - **Phase 4 (`38480e5c3`)**: `scripts/lib/hosts_registry.py` SSOT 및 동적 `~/.aside/u/*/skills/user` 탐색, `refresh-host-links.py` 은퇴 링크 정리·`quarantine/links` 격리, `jeo-skill` 동적 `retired_skills` 정리·글로벌 심볼릭링크 가드·`jeo-skill sync`, `setup-all-skills-prompt.md` `install.sh` SHA-256 동기화.
+    - **Phase 5**: 237개 `SKILL.md` 중복 `metadata.{tags,category,subcategory}` 제거 및 `validate-catalog-projections.py` SSOT 강제.
+    - **Phase 6**: `../jeo-bot`(JeoBts) 톤·크림 파스텔 캐릭터로 `README.md`/`README.ko.md`/`README.es-ES.md`/`jev/README.md`/`assets/jeo-skill-dry-run.svg`/`assets/readme-visuals.json` 전면 개편, `agy` `image-generator`로 생성한 `assets/jeo-skills-*.webp` 5종(266 KB) 적용 및 구버전 이미지·미사용 SVG 9종 삭제.
   - 2026-12-30 X (`@Jackmudr`) 검증된 3D 핵심 오퍼레이터 10종 추가 (`jackmudr-3d-core-10`, 648 스킬 카탈로그; `5edbf9309` 기준 638→648): `three-geospatial`(`b012ad06`, `MIT`), `filament`(`v1.82.0` @ `4ba9a347`, `Apache-2.0`), `spark`(`v2.5.0` @ `6af54f08`, `MIT`), `mesh2motion`(`342da149`, `MIT AND CC0-1.0` + 변형별 `CC-BY`), `meshlab`(`MeshLab-2025.07` @ `71e7b0b5`, `GPL-3.0`), `infinigen`(`2.0.0a5` @ `3a33ea71`, `BSD-3-Clause`), `openmoonray`(`v2026.51.0` @ `4d9c3df7`, `Apache-2.0`), `dream-textures`(`0.4.1` @ `5895fcb5`, `GPL-3.0`), `open-3d-skills`(`1.1.0` @ `abb53d23`, `MIT`, 9개 서브스킬·pipe-to-shell 배제·수동 핀 체크아웃 전용), `polyhavenassets`(`v1.2.4` @ `014da32f`, `GPL-3.0`, HTTP 404 `Poly-Haven/polyhaven-blender` 공식 대체·Blender `4.5`–`5.3`). `web-3d-rendering-and-splatting`·`3d-rendering-and-mesh-pipelines`·`blender-3d-asset-and-texture-addons` 신설, `scripts/test_jackmudr_3d_10_skills.py`·CI·문서 동기화.
   - 2026-12-30 GitHub Actions CI 푸시 안정화 (`.github/workflows/ci.yml`): 호스팅 `macos-latest`(arm64) 러너 확보 15분 타임아웃으로 반복되던 `main` 푸시 워크플로 실패를 해소하기 위해 기본 `push`/`pull_request`의 `installer` 매트릭스를 `ubuntu-latest`로 고정하고, 수동 실행(`workflow_dispatch` `run_macos: true`) 시에만 `macos-latest`를 포함하도록 `fromJSON` 동적 매트릭스 적용 + 최소 권한(`permissions: contents: read`), PR 전용 취소 `concurrency`, 잡별 `timeout-minutes`(`test` 15m / `installer` 45m) 추가.
   - 2026-12-30 `skylos` 코딩 에이전트 PR 게이트·SAST·데드 코드 오퍼레이터 추가 (638 스킬 카탈로그; `103f8d608` 기준 637→638): [`duriantaco/skylos`](https://github.com/duriantaco/skylos) `v5.14.0` @ `8cbb86e0b57f28d9bc816b64a18d501089c6f01c`(`2026-12-29T13:41:26Z`, `Apache-2.0`; 5,804개 파일 감사, IOC `0`건, 테스트 픽스처 BiDi `1`건, 업스트림 Go 바이너리 `skylos/engines/go/skylos-go` `1`건; 업스트림 파일 미내장). 8개 명령 그룹(`skylos . -a`, `skylos done --base main`, `skylos verify --diff`, `skylos agent install-hooks`, `skylos discover`/`defend`, `skylos cicd init --no-upload`, `skylos mcp`), 14개 언어 매트릭스·깊이 한계, `.skylos.toml` > `skylos.toml` > `pyproject.toml` 우선순위, 이그레스 옵트아웃·MCP `SKYLOS_API_KEY` 구분, 12개 SHA-256 해시, `coding-agent-pr-gates` 신설 및 `vulnerability-and-threat-intel` 확장, `scripts/test_skylos_skill.py`·CI·문서 동기화.

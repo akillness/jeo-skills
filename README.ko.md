@@ -1,23 +1,29 @@
-<div align="center">
+<p align="center">
+  <img src="assets/jeo-skills-hero.webp" alt="동그란 안경을 쓴 작은 빨간 가재 제오와 파스텔 봇 친구들이 따뜻한 작업실에서 스킬을 정리하는 모습" width="100%" />
+</p>
 
-<img src="assets/readme-cover.webp" alt="별빛 도서관에서 붉은 가재 마법사와 후드 인형이 스킬을 살펴보는 그림" width="100%">
+<h1 align="center">jeo-skills</h1>
 
-# jeo-skills
+<p align="center">
+  <strong>이미 쓰는 코딩 에이전트를 위한 스킬 서랍과 친절한 설치 가이드. 필요한 것만 골라 담고, 선택 기능은 내 뜻대로 켭니다.</strong>
+</p>
 
-**여러 에이전트에서 필요한 스킬을 찾고, 선택해 설치하고, 각 호스트에 맞게 운영하세요.**
+<p align="center">
+  <a href="README.md">English</a> · <strong>한국어</strong> · <a href="README.es-ES.md">Español</a>
+</p>
 
-[![Skills](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fakillness%2Fjeo-skills%2Fmain%2F.agent-skills%2Fskills.json&query=%24.skill_count&label=skills&color=137E73&style=flat-square)](#-스킬-목록)
-[![Categories](https://img.shields.io/badge/categories-10-12231E?style=flat-square)](#-카테고리)
-[![Format](https://img.shields.io/badge/format-SKILL.md-AC6415?style=flat-square)](https://agentskills.io/specification)
-[![CI](https://img.shields.io/github/actions/workflow/status/akillness/jeo-skills/ci.yml?branch=main&label=CI&style=flat-square)](https://github.com/akillness/jeo-skills/actions/workflows/ci.yml)
-[![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
-[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-AC6415?style=flat-square&logo=buy-me-a-coffee)](https://www.buymeacoffee.com/akillness3q)
+<p align="center">
+  <a href="#-스킬-목록"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fakillness%2Fjeo-skills%2Fmain%2F.agent-skills%2Fskills.json&query=%24.skill_count&label=skills&color=E05A4F&labelColor=4A332A&style=flat-square" alt="Skills" /></a>
+  <a href="#-카테고리"><img src="https://img.shields.io/badge/categories-10-D97757?labelColor=4A332A&style=flat-square" alt="Categories" /></a>
+  <a href="https://agentskills.io/specification"><img src="https://img.shields.io/badge/format-SKILL.md-6FA67B?labelColor=4A332A&style=flat-square" alt="Format" /></a>
+  <a href="https://github.com/akillness/jeo-skills/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/akillness/jeo-skills/ci.yml?branch=main&label=CI&color=6FA67B&labelColor=4A332A&style=flat-square" alt="CI" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-6FA67B?labelColor=4A332A&style=flat-square" alt="License" /></a>
+  <a href="https://www.buymeacoffee.com/akillness3q"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-D97757?labelColor=4A332A&style=flat-square&logo=buy-me-a-coffee&logoColor=white" alt="Buy Me a Coffee" /></a>
+</p>
 
-[빠른 시작](#-빠른-시작) · [작동 방식](#-작동-방식) · [카테고리](#-카테고리) · [설치 옵션](#-설치-옵션) · [지원 런타임](#-지원-런타임) · [라우터 CLI](#-라우터-cli) · [수명 주기](#-사용-추적-및-정리) · [선택적 통합](#-선택적-통합) · [스킬 목록](#-스킬-목록)
-
-[English](README.md) · **한국어** · [Español](README.es-ES.md)
-
-</div>
+<p align="center">
+  <a href="#-빠른-시작">빠른 시작</a> · <a href="#-작동-방식">작동 방식</a> · <a href="#-카테고리">카테고리</a> · <a href="#-설치-옵션">설치</a> · <a href="#-지원-런타임">런타임</a> · <a href="#-라우터-cli">CLI</a> · <a href="#-사용-추적-및-정리">수명 주기</a> · <a href="#-선택적-통합">선택 통합</a> · <a href="#-스킬-목록">스킬 목록</a>
+</p>
 
 ---
 
@@ -63,7 +69,7 @@ jeo-skill install react-best-practices --global --yes      # 설치
 
 ## 🧭 작동 방식
 
-<img src="assets/how-it-works.webp" alt="스킬 카탈로그에서 선택·설치·검증을 거쳐 에이전트 호스트로 전달되는 5단계 흐름과 선택적 OpenSpace 라우팅, Jev 컨트롤 플레인, Jevgrep 및 파일 배치가 호스트 활성화나 제공자 승인을 뜻하지 않는다는 안내" width="100%">
+<img src="assets/jeo-skills-flow.webp" alt="스킬 카탈로그에서 선택·설치·검증을 거쳐 에이전트 호스트로 전달되는 따뜻한 파스텔 5단계 흐름과 선택적 OpenSpace, Jev, Jevgrep 안내" width="100%">
 
 <details>
 <summary>카탈로그에서 호스트까지의 흐름 보기</summary>
@@ -77,7 +83,7 @@ jeo-skill install react-best-practices --global --yes      # 설치
 
 ## 🗂 카테고리
 
-<img src="assets/catalog-map.webp" alt="Web, Infrastructure, Game, Creative Media, CLI Tools, AI and Agents, Engineering, Research and Analysis, Business, Utilities 10개 카테고리와 하위 분류를 보여주는 타일 지도" width="100%">
+<img src="assets/jeo-skills-categories.webp" alt="Web, Infrastructure, Game, Creative Media, CLI Tools, AI and Agents, Engineering, Research and Analysis, Business, Utilities 10개 카테고리를 파스텔 타일로 정리한 지도" width="100%">
 
 | 카테고리 | 초점 | 찾아보기 |
 |---|---|---|
@@ -231,7 +237,7 @@ GJC 전역 설정 디렉터리는 `GJC_CONFIG_DIR`, 다음으로 `PI_CONFIG_DIR`
 
 ## 🧹 사용 추적 및 정리
 
-<img src="assets/skill-lifecycle.webp" alt="Track(usage scan, 로컬 사용 요약, used, protected, in grace, candidate), Clean up locally(prune-unused 미리 보기, Jev 리뷰 후 적용, 격리 배치, 복원 또는 영구 삭제), Maintainer(retire-unused-skills.py, 승인 목록, 재생성 및 검증, 실패 시 롤백) 세 트랙으로 나타낸 스킬 수명 주기" width="100%">
+<img src="assets/jeo-skills-lifecycle.webp" alt="사용 추적, 로컬 격리·복원 정리, 유지관리자 은퇴·롤백 세 트랙으로 정리한 파스텔 스킬 수명 주기" width="100%">
 
 <details>
 <summary>사용 상태, 격리 및 복원 절차 보기</summary>
@@ -315,7 +321,7 @@ launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.jeo-skills.skills-up
 
 ## 🔌 선택적 통합
 
-<img src="assets/jev-control-plane-flow.ko.webp" alt="Jev 컨트롤 플레인 흐름을 네 열로 나타낸 그림: (1) 15개 호스트의 훅 진입(네이티브 확장, 훅·어댑터, 수동 하네스)과 실패 시 차단되는 프로필·TTL 캐시 게이트, (2) route-skills 파이프라인(기권, BM25+밀집 하이브리드와 RRF, 검증 게이트, 주입 모드)과 턴 보호 루프(prune-context, review·gate-tool, moderate, evaluate-run), (3) 18018·18019 포트의 시맨틱 사이드카와 127.0.0.1:8017 우선순위 큐, (4) 신뢰 방화벽 뒤의 신뢰 등급별 백엔드(api, systemone, local, ollama, lmstudio). 하단의 세 가지 가드레일: 호스트 권한 우선, 조용한 대체 없는 실패 차단, 증명된 헤드만 permit 반환" width="100%">
+<img src="assets/jeo-skills-jev-flow.webp" alt="호스트 훅, fail-closed 프로필 게이트, 로컬 bge-m3·bge-reranker-v2-m3 기반 하이브리드 route-skills, 127.0.0.1:8017 게이트웨이 큐, 신뢰 등급별 백엔드를 정리한 파스텔 Jev 컨트롤 플레인 흐름" width="100%">
 
 <details>
 <summary>선택적 라우팅·검색 통합과 Jev 프로필 경계 보기</summary>

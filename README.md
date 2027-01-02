@@ -1,23 +1,29 @@
-<div align="center">
+<p align="center">
+  <img src="assets/jeo-skills-hero.webp" alt="Jeo, a cute small red crayfish with round glasses, and pastel bot companions organizing skills in a warm sunlit workshop" width="100%" />
+</p>
 
-<img src="assets/readme-cover.webp" alt="A red crayfish wizard and a hooded doll explore a glowing cosmic library of skills" width="100%">
+<h1 align="center">jeo-skills</h1>
 
-# jeo-skills
+<p align="center">
+  <strong>A curated skill shelf and calm setup guide for the coding agents you already use. Pick only what helps, and keep every optional piece under your control.</strong>
+</p>
 
-**A library of agent skills and a guided setup for the coding agents you already use. Choose what to install, and keep optional integrations under your control.**
+<p align="center">
+  <strong>English</strong> · <a href="README.ko.md">한국어</a> · <a href="README.es-ES.md">Español</a>
+</p>
 
-[![Skills](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fakillness%2Fjeo-skills%2Fmain%2F.agent-skills%2Fskills.json&query=%24.skill_count&label=skills&color=137E73&style=flat-square)](#-skills-list)
-[![Categories](https://img.shields.io/badge/categories-10-12231E?style=flat-square)](#-categories)
-[![Format](https://img.shields.io/badge/format-SKILL.md-AC6415?style=flat-square)](https://agentskills.io/specification)
-[![CI](https://img.shields.io/github/actions/workflow/status/akillness/jeo-skills/ci.yml?branch=main&label=CI&style=flat-square)](https://github.com/akillness/jeo-skills/actions/workflows/ci.yml)
-[![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
-[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-AC6415?style=flat-square&logo=buy-me-a-coffee)](https://www.buymeacoffee.com/akillness3q)
+<p align="center">
+  <a href="#-skills-list"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fakillness%2Fjeo-skills%2Fmain%2F.agent-skills%2Fskills.json&query=%24.skill_count&label=skills&color=E05A4F&labelColor=4A332A&style=flat-square" alt="Skills" /></a>
+  <a href="#-categories"><img src="https://img.shields.io/badge/categories-10-D97757?labelColor=4A332A&style=flat-square" alt="Categories" /></a>
+  <a href="https://agentskills.io/specification"><img src="https://img.shields.io/badge/format-SKILL.md-6FA67B?labelColor=4A332A&style=flat-square" alt="Format" /></a>
+  <a href="https://github.com/akillness/jeo-skills/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/akillness/jeo-skills/ci.yml?branch=main&label=CI&color=6FA67B&labelColor=4A332A&style=flat-square" alt="CI" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-6FA67B?labelColor=4A332A&style=flat-square" alt="License" /></a>
+  <a href="https://www.buymeacoffee.com/akillness3q"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-D97757?labelColor=4A332A&style=flat-square&logo=buy-me-a-coffee&logoColor=white" alt="Buy Me a Coffee" /></a>
+</p>
 
-[Start](#-quick-start) · [How it works](#-how-it-works) · [Categories](#-categories) · [Install options](#-install-options) · [Runtimes](#-supported-runtimes) · [Router CLI](#-router-cli) · [Lifecycle](#-usage-tracking-and-cleanup) · [Integrations](#-optional-integrations) · [Catalog](#-skills-list)
-
-**English** · [한국어](README.ko.md) · [Español](README.es-ES.md)
-
-</div>
+<p align="center">
+  <a href="#-quick-start">Start</a> · <a href="#-how-it-works">How it works</a> · <a href="#-categories">Categories</a> · <a href="#-install-options">Install</a> · <a href="#-supported-runtimes">Runtimes</a> · <a href="#-router-cli">CLI</a> · <a href="#-usage-tracking-and-cleanup">Lifecycle</a> · <a href="#-optional-integrations">Optional</a> · <a href="#-skills-list">Catalog</a>
+</p>
 
 ---
 
@@ -61,7 +67,7 @@ jeo-skill install react-best-practices --global --yes      # install
 
 ## 🧭 How it works
 
-<img src="assets/how-it-works.webp" alt="Five-step flow from the skill catalog through select, install and verify to the agent host, with optional OpenSpace routing, Jev control plane and Jevgrep, and a note that placing files does not activate a host or authorize a provider" width="100%">
+<img src="assets/jeo-skills-flow.webp" alt="Five-step warm pastel workflow from the flat skill catalog through select, install, and verify to the coding agent host, with optional OpenSpace, Jev, and Jevgrep notes" width="100%">
 
 <details>
 <summary>Explore the path from catalog to host</summary>
@@ -76,7 +82,7 @@ jeo-skill install react-best-practices --global --yes      # install
 
 ## 🗂 Categories
 
-<img src="assets/catalog-map.webp" alt="Ten skill categories as glowing tiles: Web, Infrastructure, Game, Creative Media, CLI Tools, AI and Agents, Engineering, Research and Analysis, Business, Utilities, each with its subcategories" width="100%">
+<img src="assets/jeo-skills-categories.webp" alt="Ten pastel skill category tiles in a cozy grid: Web, Infrastructure, Game, Creative Media, CLI Tools, AI and Agents, Engineering, Research and Analysis, Business, and Utilities" width="100%">
 
 | Category | Focus | Browse |
 |---|---|---|
@@ -231,7 +237,7 @@ Recorded local dry-run example: this preview selected two skills and showed the 
 
 ## 🧹 Usage tracking and cleanup
 
-<img src="assets/skill-lifecycle.webp" alt="Skill lifecycle in three lanes: track (usage scan, local usage summary, used, protected, in grace, candidate), clean up locally (prune-unused preview, apply with Jev review, quarantine batch, restore or purge) and maintainer (retire-unused-skills.py, approved names, regenerate and validate, rollback on failure)" width="100%">
+<img src="assets/jeo-skills-lifecycle.webp" alt="Warm pastel three-lane skill lifecycle showing track, local quarantine and restore cleanup, and maintainer retirement with rollback" width="100%">
 
 <details>
 <summary>Review usage, quarantine and restore skills</summary>
@@ -315,7 +321,7 @@ launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.jeo-skills.skills-up
 
 ## 🔌 Optional integrations
 
-<img src="assets/jev-control-plane-flow.webp" alt="Jev control-plane flow in four columns: (1) host hook entry for 15 hosts, split into native extensions, hooks/adapters and manual harness, then a fail-closed profile and TTL cache gate; (2) the route-skills pipeline (abstain, BM25 plus dense hybrid with RRF, verify gate, inject mode) and the turn protection loop (prune-context, review and gate-tool, moderate, evaluate-run); (3) semantic sidecars on ports 18018 and 18019 and a priority queue on 127.0.0.1:8017; (4) trust-tiered backends (api, systemone, local, ollama, lmstudio) behind a trust firewall. Three guardrails along the bottom: host permissions stay authoritative, fail closed with no silent fallbacks, and only attested heads can return permit" width="100%">
+<img src="assets/jeo-skills-jev-flow.webp" alt="Warm pastel Jev control-plane flow showing host hooks, fail-closed profile gate, hybrid route-skills with local bge-m3 and bge-reranker-v2-m3 sidecars, localhost gateway queue at 127.0.0.1:8017, and trust-tiered backends" width="100%">
 
 <details>
 <summary>Choose an optional routing or discovery integration</summary>
