@@ -23,7 +23,7 @@
     <string>-b</string>
     <string>2048</string>
     <string>-ub</string>
-    <string>512</string>
+    <string>1024</string>
     <string>-np</string>
     <string>2</string>
     <string>-fa</string>

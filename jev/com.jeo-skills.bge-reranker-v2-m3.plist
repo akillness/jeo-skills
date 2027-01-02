@@ -19,11 +19,11 @@
     <string>--pooling</string>
     <string>rank</string>
     <string>-c</string>
-    <string>2048</string>
+    <string>4096</string>
     <string>-b</string>
-    <string>2048</string>
+    <string>4096</string>
     <string>-ub</string>
-    <string>512</string>
+    <string>1024</string>
     <string>-np</string>
     <string>4</string>
     <string>-fa</string>
