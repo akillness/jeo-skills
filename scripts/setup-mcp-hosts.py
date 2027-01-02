@@ -749,6 +749,12 @@ def _discover_claude_and_codex_targets(home: Path) -> tuple[list[tuple[str, Path
     if rt.exists() and str(rt.resolve()) not in seen_x:
         seen_x.add(str(rt.resolve()))
         codex_list.append(("codex-runtime", rt, rt.parent))
+    env_orca = os.environ.get("ORCA_USER_DATA_PATH", "").strip()
+    orca_root = Path(env_orca).expanduser() if env_orca and _within_home(Path(env_orca).expanduser()) else (home / "Library/Application Support/orca")
+    orca_rt = orca_root / "codex-runtime-home/home/config.toml"
+    if orca_rt.exists() and str(orca_rt.resolve()) not in seen_x:
+        seen_x.add(str(orca_rt.resolve()))
+        codex_list.append(("codex-runtime@orca", orca_rt, orca_rt.parent))
     for p in sorted(home.glob("Library/Application Support/orca/codex-accounts/*/home/config.toml")):
         key = str(p.resolve())
         if key not in seen_x:

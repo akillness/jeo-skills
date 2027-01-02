@@ -174,6 +174,7 @@ class Ctx:
             else Path(os.environ.get("SKILLS_ROOT") or self.home / ".agents/skills")
         self.dry = args.dry_run
         self.repair = bool(getattr(args, "repair", False))
+        self.force_jeox = bool(getattr(args, "force_jeox", False))
         self.env = dict(os.environ, HOME=str(self.home))
         extra = [self.home / d for d in (".local/bin", ".cargo/bin", ".bun/bin")]
         self.env["PATH"] = os.pathsep.join([str(p) for p in extra] + [self.env.get("PATH", "")])
@@ -587,10 +588,13 @@ def step_jeox(ctx: Ctx) -> dict:
             os.replace(tmp, link)
             notes.append(f"jeox symlink -> {want}")
 
-    code, out = ctx.run([*cmd_prefix, "build", "--repo", str(ctx.project)], 300, ctx.project)
-    notes.append("jeo-code build " + (tail(out) if code == 0 else f"exit {code}"))
-    if code != 0:
-        return result("failed", "; ".join(notes))
+    if (ctx.project / ".mex/graph.db").is_file() and not ctx.force_jeox:
+        notes.append("skipped jeo-code build (.mex/graph.db present; pass --force-jeox to rebuild)")
+    else:
+        code, out = ctx.run([*cmd_prefix, "build", "--repo", str(ctx.project)], 300, ctx.project)
+        notes.append("jeo-code build " + (tail(out) if code == 0 else f"exit {code}"))
+        if code != 0:
+            return result("failed", "; ".join(notes))
 
     oc = ctx.project / ".opencode/opencode.json"
     if oc.parent.is_dir() and not ctx.dry:
@@ -901,14 +905,17 @@ def settings_has_hook(settings: Path, event: str, tokens: tuple[str, ...]) -> bo
 
 
 def step_rtk_semble(ctx: Ctx) -> dict:
-    missing = [t for t in ("rtk", "semble") if not ctx.which(t)]
-    if missing:
+    has_rtk = bool(ctx.which("rtk"))
+    has_semble = bool(ctx.which("semble"))
+    if not has_rtk:
+        missing = ["rtk"] + ([] if has_semble else ["semble"])
         return result("pending", "not installed: " + ", ".join(missing) + " (run the full-tools helper)")
+    semble_note = "semble CLI present" if has_semble else "semble not installed (optional)"
     if ctx.veto("JEO_SKILLS_APPROVE_ALL_HOOKS_MCP"):
-        return result("skipped", "rtk hook registration vetoed; semble CLI present")
+        return result("skipped", f"rtk hook registration vetoed; {semble_note}")
     homes = claude_config_homes(ctx, include_missing_default=bool(ctx.which("claude")))
     if not homes:
-        return result("ok", "rtk and semble present; no Claude Code settings to patch")
+        return result("ok", f"rtk present; {semble_note}; no Claude Code settings to patch")
     default = (ctx.home / ".claude").resolve()
     registered, present = [], []
     for label, directory in homes:
@@ -935,7 +942,7 @@ def step_rtk_semble(ctx: Ctx) -> dict:
                      + ", ".join(registered))
     if present:
         parts.append("already present in " + ", ".join(present))
-    return result("ok", "; ".join(parts) + "; semble CLI present")
+    return result("ok", "; ".join(parts) + f"; {semble_note}")
 
 
 def step_jev(ctx: Ctx) -> dict:
@@ -1166,6 +1173,7 @@ def _prune_redundant_shared_links(ctx: Ctx) -> list[str]:
         ("opencode", ctx.home / ".config/opencode/skills"),
         ("cursor", ctx.home / ".cursor/skills"),
         ("jeo", ctx.home / ".jeo/skills"),
+        ("jeobts", ctx.home / ".jeobts/skills"),
     ):
         if root.is_symlink() or not root.is_dir():
             continue
@@ -1882,6 +1890,8 @@ def parse(argv: list[str]) -> argparse.Namespace:
     p.add_argument("--dry-run", action="store_true", help="report the plan; run and write nothing")
     p.add_argument("--repair", action="store_true",
                    help="explicitly repair drifted owned second-brain hook settings or managed crontab block")
+    p.add_argument("--force-jeox", action="store_true",
+                   help="rebuild .jeo/db/jeo.db via jeo-code even when .mex/graph.db is present")
     p.add_argument("--json", action="store_true", help="machine-readable report")
     p.add_argument("--verify", action="store_true",
                    help="read-only: check the written rules would be applied; exit 1 if not")

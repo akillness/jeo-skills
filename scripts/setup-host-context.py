@@ -776,7 +776,7 @@ def _render_workflow_pointer(home: Path) -> str:
         "code/memory → `.mex/`, semantic search → `zg query`, ontology → open-ontologies,\n"
         "harness changes → `.harness2/`. Code graph/DB fallback: `jeox` (`.jeo/db/jeo.db`,\n"
         "managed exclusively by `../jeo-code` — `jeo jeox who-calls|what-calls|where-defined|impact|query`,\n"
-        f"MCP `tools.jeox.*`). Full rules: `.agents/rules/jeo-workflows.md` (global copy `{home / '.agents/rules/jeo-workflows.md'}`)."
+        "MCP `tools.jeox.*`). Full rules: `.agents/rules/jeo-workflows.md` (global copy `~/.agents/rules/jeo-workflows.md`)."
     )
 
 
@@ -1278,27 +1278,32 @@ function runCtxHook(action) {
 
 const textByAssistantMsg = new Map();
 
-function createServerHooks() {
+function createServerHooks(includePromptHooks = true) {
+  const promptHooks = includePromptHooks
+    ? {
+        "chat.message": async (input, output) => {
+          const parts = Array.isArray(output?.parts) ? output.parts : [];
+          const prompt = parts
+            .filter((part) => part?.type === "text" && !part.synthetic && typeof part.text === "string")
+            .map((part) => part.text)
+            .join("\\n")
+            .trim();
+          if (!prompt) return;
+          pipeIngest({
+            hook_event_name: "chat.message",
+            prompt,
+            session_id: input?.sessionID,
+            cwd: process.cwd(),
+          });
+        },
+      }
+    : {};
   return {
-    "chat.message": async (input, output) => {
-      const parts = Array.isArray(output?.parts) ? output.parts : [];
-      const prompt = parts
-        .filter((part) => part?.type === "text" && !part.synthetic && typeof part.text === "string")
-        .map((part) => part.text)
-        .join("\\n")
-        .trim();
-      if (!prompt) return;
-      pipeIngest({
-        hook_event_name: "chat.message",
-        prompt,
-        session_id: input?.sessionID,
-        cwd: process.cwd(),
-      });
-    },
+    ...promptHooks,
     event: async ({ event }) => {
       if (!event?.type) return;
       const sessionID = event.properties?.sessionID;
-      if (event.type === "session.next.prompt.admitted") {
+      if (includePromptHooks && event.type === "session.next.prompt.admitted") {
         const prompt = event.properties?.prompt?.text;
         if (typeof prompt === "string" && prompt.trim()) {
           pipeIngest({
@@ -1347,13 +1352,13 @@ function createServerHooks() {
 }
 """
     if not use_v2:
-        return common + "\nexport const JeoContextIngest = async () => createServerHooks();\n"
+        return common + "\nexport const JeoContextIngest = async () => createServerHooks(true);\n"
     return (
         common
         + """
 export default {
   id: "jeo-context-ingest",
-  server: async () => createServerHooks(),
+  server: async () => createServerHooks(false),
   setup: async (ctx) => {
     if (!ctx || typeof ctx.session?.hook !== "function") return;
     await ctx.session.hook("prompt", async (input) => {
@@ -2102,6 +2107,7 @@ def detect_host_targets(home: Path, env: dict[str, str] | None = None) -> list[t
 
     static_map = (
         ("jeo", home / ".jeo"),
+        ("jeobts", home / ".jeobts"),
         ("jeopi", home / ".jeopi" / "agent"),
         ("gjc", home / ".gjc" / "agent"),
         ("pi", home / ".pi" / "agent"),
@@ -2169,6 +2175,11 @@ def sync_host_context(
             c, n = _sync_codex(target_dir, home, paths, dry_run=dry_run, include_hooks=include_hooks)
         elif host == "jeo":
             c, n = _sync_jeo(target_dir, home, paths, dry_run=dry_run, include_hooks=include_hooks)
+        elif host == "jeobts":
+            c, n = [], []
+            ptr_path = target_dir / "jeo-context.json"
+            if _write_json_if_changed(ptr_path, _render_host_pointer_json(paths, "jeobts"), dry_run=dry_run):
+                c.append(str(ptr_path))
         elif host in {"jeopi", "gjc", "pi", "omp"}:
             c, n = _sync_agent_extension_host(
                 host, target_dir, home, paths, dry_run=dry_run, include_hooks=include_hooks
@@ -2279,6 +2290,9 @@ def verify_host_context(
             if include_hooks:
                 hk, hk_err = _read_json_dict(target_dir / "hooks.json")
                 add("jeo:hooks.json", hk_err is None and "ingest-prompt.py" in json.dumps(hk or {}), hk_err or str(target_dir / "hooks.json"))
+        elif host == "jeobts":
+            ptr = target_dir / "jeo-context.json"
+            add("jeobts:jeo-context.json", ptr.is_file(), str(ptr))
         elif host in {"jeopi", "gjc", "pi", "omp"}:
             md = target_dir / "AGENTS.md"
             add(f"{host}:AGENTS.md", md.is_file() and CONTEXT_START in md.read_text(encoding="utf-8", errors="replace"), str(md))

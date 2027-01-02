@@ -1043,7 +1043,8 @@ class HostSkillIsolationTests(unittest.TestCase):
             capture_output=True, text=True, check=False,
         )
         self.assertEqual(sync_proc.returncode, 0, sync_proc.stdout + sync_proc.stderr)
-        self.assertIn("444 skills", sync_proc.stdout)
+        expected_count = len(json.loads((ROOT / ".agent-skills/skills.json").read_text(encoding="utf-8"))["expanded_skills"])
+        self.assertIn(f"{expected_count} skills", sync_proc.stdout)
 
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)

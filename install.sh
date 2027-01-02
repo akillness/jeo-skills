@@ -306,6 +306,17 @@ if [ "$SELECTION" = all ] && [ "$GLOBAL" = true ] && [ "${JEO_SKILLS_WORKSPACE:-
             cp "$ctx_f" "$HOME/.agents/hooks/ctx/$ctx_name"
           fi
         done
+        if [ -d "$HOOKS_SRC/ctx/layers" ] && [ ! -L "$HOOKS_SRC/ctx/layers" ] && [ ! -L "$HOME/.agents/hooks/ctx/layers" ]; then
+          mkdir -p "$HOME/.agents/hooks/ctx/layers"
+          for layer_f in "$HOOKS_SRC"/ctx/layers/*.py; do
+            [ -f "$layer_f" ] || continue
+            [ ! -L "$layer_f" ] || continue
+            layer_name="$(basename "$layer_f")"
+            if [ ! -L "$HOME/.agents/hooks/ctx/layers/$layer_name" ]; then
+              cp "$layer_f" "$HOME/.agents/hooks/ctx/layers/$layer_name"
+            fi
+          done
+        fi
       fi
     fi
   fi

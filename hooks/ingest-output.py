@@ -380,23 +380,32 @@ def _compact_index_auto_bullets(
     return re.sub(r"\n{3,}", "\n\n", "\n".join(kept))
 
 
-def insert_marker_line(file_path: Path, marker: str, line: str) -> None:
-    """Insert `line` before `<!-- MARKER:END -->`; else before the ctx:auto END
-    marker (so auto bullets stay inside the ctx-managed block); else create the
-    marker block at EOF. Rewrites via temp+rename."""
-    anchor = f"<!-- {marker}:END -->"
-    text = file_path.read_text(encoding="utf-8") if file_path.exists() else ""
-    if line in text:
+def insert_marker_lines(file_path: Path, entries: list[tuple[str, str]]) -> None:
+    """Insert multiple `(marker, line)` bullets into `file_path` with a single read/compact/atomic rename."""
+    if not entries:
         return
-    if anchor in text:
-        text = text.replace(anchor, f"{line}\n{anchor}", 1)
-    elif AUTO_END in text:
-        text = text.replace(AUTO_END, f"{line}\n{AUTO_END}", 1)
-    else:
-        text = text.rstrip() + f"\n\n## {marker.title()}\n<!-- {marker}:START -->\n{line}\n<!-- {marker}:END -->\n"
+    text = file_path.read_text(encoding="utf-8") if file_path.exists() else ""
+    changed = False
+    for marker, line in entries:
+        if line in text:
+            continue
+        anchor = f"<!-- {marker}:END -->"
+        if anchor in text:
+            text = text.replace(anchor, f"{line}\n{anchor}", 1)
+        elif AUTO_END in text:
+            text = text.replace(AUTO_END, f"{line}\n{AUTO_END}", 1)
+        else:
+            text = text.rstrip() + f"\n\n## {marker.title()}\n<!-- {marker}:START -->\n{line}\n<!-- {marker}:END -->\n"
+        changed = True
+    if not changed:
+        return
     if file_path.name == "index.md":
         text = _compact_index_auto_bullets(text, file_path.parent)
     atomic_write(file_path, text)
+
+
+def insert_marker_line(file_path: Path, marker: str, line: str) -> None:
+    insert_marker_lines(file_path, [(marker, line)])
 
 def atomic_write(file_path: Path, text: str) -> None:
     tmp = file_path.with_name(f".{file_path.name}.{os.getpid()}.tmp")
@@ -451,15 +460,17 @@ def reconcile_deferred_index() -> None:
     try:
         lines = [line.strip() for line in note.read_text(encoding="utf-8").splitlines() if line.strip()]
         note.unlink(missing_ok=True)
+        entries: list[tuple[str, str]] = []
         for line in lines:
             item = json.loads(line)
             title = item.get("title", "Deferred Capture")
             if item.get("source"):
-                insert_marker_line(VAULT_ROOT / "index.md", "SOURCES", f"- [[{item['source']}]] - {title}")
+                entries.append(("SOURCES", f"- [[{item['source']}]] - {title}"))
             if item.get("query"):
-                insert_marker_line(VAULT_ROOT / "index.md", "QUERIES", f"- [[{item['query']}]] - {title}")
+                entries.append(("QUERIES", f"- [[{item['query']}]] - {title}"))
             if item.get("report"):
-                insert_marker_line(VAULT_ROOT / "index.md", "REPORTS", f"- [[{item['report']}]] - {title}")
+                entries.append(("REPORTS", f"- [[{item['report']}]] - {title}"))
+        insert_marker_lines(VAULT_ROOT / "index.md", entries)
     except Exception:
         pass
 
@@ -568,8 +579,13 @@ def write_output_files(output_text: str, session_id: str) -> None:
     try:
         with layer_lock("vault", wait_seconds=VAULT_LOCK_WAIT):
             reconcile_deferred_index()
-            insert_marker_line(VAULT_ROOT / "index.md", "SOURCES", f"- [[{source_rel.with_suffix('').as_posix()}]] - {title}")
-            insert_marker_line(VAULT_ROOT / "index.md", "REPORTS", f"- [[{report_rel.with_suffix('').as_posix()}]] - {title}")
+            insert_marker_lines(
+                VAULT_ROOT / "index.md",
+                [
+                    ("SOURCES", f"- [[{source_rel.with_suffix('').as_posix()}]] - {title}"),
+                    ("REPORTS", f"- [[{report_rel.with_suffix('').as_posix()}]] - {title}"),
+                ],
+            )
             append_log(
                 title,
                 [

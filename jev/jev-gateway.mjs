@@ -20,6 +20,15 @@ import { createHash } from 'node:crypto';
 import http from 'node:http';
 import { realpathSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
+import {
+  DEFAULT_ROUTING_INDEX_PATH,
+  DEFAULT_EMBED_ENDPOINT,
+  DEFAULT_RERANK_ENDPOINT,
+  loadOfflineRoutingIndex,
+  retrieveHybridShortlist,
+  rerankWithCrossEncoder,
+  finalizeDynamicSelection,
+} from './routing-engine.mjs';
 
 const MAX_BODY_BYTES = 2 * 1024 * 1024; // 2 MiB safety cap
 const P0_OPS = new Set(['review', 'gate-tool', 'decide-action', 'moderate']);
@@ -615,6 +624,9 @@ export function createJevGateway({
 
   const cache = new BoundedLruCache(cacheMaxEntries, cacheTtlMs, cacheMaxBytes);
   const inFlight = new Map(); // key -> { refs, lane, job, promise, abortController }
+  let embedCircuitOpenUntil = 0;
+  let rerankCircuitOpenUntil = 0;
+  let loadedIndexMeta = null;
 
   const scheduler = new FairPriorityScheduler({
     concurrency,
@@ -890,6 +902,7 @@ export function createJevGateway({
         cacheEntries: cache.size,
         cacheBytes: cache.bytes,
         inFlight: inFlight.size,
+        routingIndexLoaded: Boolean(loadedIndexMeta),
         ...scheduler.snapshotMetrics(),
       });
       return;
@@ -961,6 +974,165 @@ export function createJevGateway({
         sendJson(res, 400, { error: { code: 400, message: 'Malformed JSON body', type: 'bad_request' } });
         return;
       }
+    }
+
+    if (path === '/jev/route-skills') {
+      const body = parsedBody && typeof parsedBody === 'object' ? parsedBody : {};
+      const task = typeof body.task === 'string' ? body.task : '';
+      if (!task.trim()) {
+        sendJson(res, 400, { error: { code: 400, message: 'route-skills requires a non-empty task string', type: 'bad_request' } });
+        return;
+      }
+      const rawTopK = body.topK === undefined ? 10 : Number(body.topK);
+      const topK = Number.isInteger(rawTopK) && rawTopK >= 1 && rawTopK <= 50 ? rawTopK : 10;
+      const fast = Boolean(body.fast);
+      const denseOnly = Boolean(body.denseOnly);
+      const qevOnly = Boolean(body.qevOnly);
+      const allowReranker = body.allowReranker !== false;
+      const resolvedIndexPath = typeof body.indexPath === 'string' && body.indexPath.trim()
+        ? body.indexPath.trim()
+        : DEFAULT_ROUTING_INDEX_PATH;
+      const effEmbed = typeof body.embedEndpoint === 'string' && body.embedEndpoint.trim()
+        ? body.embedEndpoint.trim()
+        : DEFAULT_EMBED_ENDPOINT;
+      const effRerank = typeof body.rerankEndpoint === 'string' && body.rerankEndpoint.trim()
+        ? body.rerankEndpoint.trim()
+        : DEFAULT_RERANK_ENDPOINT;
+
+      for (const [label, ep] of [['embedEndpoint', effEmbed], ['rerankEndpoint', effRerank]]) {
+        if (ep) {
+          try {
+            const parsedEp = new URL(ep);
+            if (!isLoopbackHost(parsedEp.hostname)) {
+              sendJson(res, 400, { error: { code: 400, message: `Refusing non-loopback ${label}`, type: 'bad_request' } });
+              return;
+            }
+          } catch {
+            sendJson(res, 400, { error: { code: 400, message: `Invalid ${label} URL`, type: 'bad_request' } });
+            return;
+          }
+        }
+      }
+
+      const offline = loadOfflineRoutingIndex(resolvedIndexPath);
+      if (!offline || !Array.isArray(offline.meta?.skills) || !offline.meta.skills.length) {
+        sendJson(res, 503, { error: { code: 503, message: 'routing index unavailable', type: 'index_unavailable' } });
+        return;
+      }
+      loadedIndexMeta = offline.meta;
+
+      const priorObj = body.openspacePriorMap && typeof body.openspacePriorMap === 'object' && !Array.isArray(body.openspacePriorMap)
+        ? body.openspacePriorMap
+        : null;
+      const priorMap = priorObj ? new Map(Object.entries(priorObj).map(([k, v]) => [k, Number(v) || 0])) : null;
+      const indexStamp = offline.meta.generatedAt || offline.meta.skillCount || 0;
+      const routeCacheKey = createHash('sha256')
+        .update(`route-skills:${stableCanonicalJson({
+          indexPath: resolvedIndexPath,
+          indexStamp,
+          skillCount: offline.meta.skillCount || offline.meta.skills.length,
+          task,
+          topK,
+          fast,
+          denseOnly,
+          qevOnly,
+          allowReranker,
+          prior: priorObj,
+        })}`)
+        .digest('hex');
+      const bypassRouteCache = String(req.headers['x-jev-no-cache'] || '').trim() === '1';
+      if (!bypassRouteCache) {
+        const cached = cache.get(routeCacheKey);
+        if (cached) {
+          scheduler.metrics.cacheHits += 1;
+          if (!res.destroyed && !res.writableEnded) {
+            res.writeHead(cached.status, {
+              'Content-Type': cached.contentType,
+              'Content-Length': String(cached.bodyBuf.length),
+              'X-Jev-Cache': 'HIT',
+            });
+            res.end(cached.bodyBuf);
+          }
+          return;
+        }
+      }
+
+      try {
+        const now = Date.now();
+        const embedDisabled = now < embedCircuitOpenUntil;
+        const stage1 = await retrieveHybridShortlist(task, offline.meta.skills, {
+          shortlistLimit: fast ? 14 : 20,
+          openspacePriorMap: priorMap,
+          indexPath: resolvedIndexPath,
+          embedEndpoint: effEmbed,
+          disableDense: embedDisabled,
+        });
+        if (!stage1.abstained && !embedDisabled) {
+          if (!stage1.denseActive) embedCircuitOpenUntil = Date.now() + 30_000;
+          else embedCircuitOpenUntil = 0;
+        }
+
+        let rerankScores = null;
+        if (!stage1.abstained && stage1.candidates.length && !denseOnly && allowReranker && !qevOnly && Date.now() >= rerankCircuitOpenUntil) {
+          rerankScores = await rerankWithCrossEncoder(task, stage1, { endpoint: effRerank });
+          if (!rerankScores) rerankCircuitOpenUntil = Date.now() + 30_000;
+          else rerankCircuitOpenUntil = 0;
+        }
+
+        const finalized = finalizeDynamicSelection({
+          stage1,
+          rerankScores,
+          qevAnswers: null,
+          topK,
+          catalogRoot: null,
+          task,
+        });
+        const toEntry = c => ({
+          name: c.name,
+          score: c.score,
+          rerank: c.rerank ?? null,
+          rerankLogit: c.rerankLogit ?? null,
+          fits: c.fits ?? c.rerank ?? c.score,
+          dense: c.dense,
+          lexical: c.lexical,
+          probability: c.score,
+          reason: c.reason,
+          vetoed: c.vetoed,
+          companionOf: c.companionOf || null,
+        });
+        const needsStage2Qev = Boolean(!denseOnly && !stage1.abstained && stage1.candidates.length && !rerankScores);
+        const payload = {
+          gatewayHotIndex: true,
+          gate: { value: finalized.gate ?? 1, stats: stage1.stats },
+          finalists: (finalized.candidates || finalized.topK || []).map(toEntry),
+          ranked: (finalized.topK || []).map(toEntry),
+          abstained: Boolean(finalized.abstained),
+          reason: finalized.reason,
+          stage2Mode: finalized.stage2Mode || (rerankScores ? 'bge-reranker-v2-m3' : 'stage1-only'),
+          rerankMs: rerankScores?.rerankMs ?? null,
+          isMultiIntent: Boolean(finalized.isMultiIntent),
+          subQueries: finalized.subQueries || [],
+          requests: rerankScores ? 1 + (rerankScores.clauseBatches || 0) : 0,
+          denseActive: Boolean(stage1.denseActive),
+          needsStage2Qev,
+        };
+        const raw = Buffer.from(JSON.stringify(payload), 'utf8');
+        const cacheable = stage1.abstained || (stage1.denseActive && (!allowReranker || denseOnly || Boolean(rerankScores)));
+        if (!bypassRouteCache && cacheable) {
+          cache.set(routeCacheKey, { status: 200, contentType: 'application/json', bodyBuf: raw });
+        }
+        if (!res.destroyed && !res.writableEnded) {
+          res.writeHead(200, {
+            'Content-Type': 'application/json',
+            'Content-Length': String(raw.length),
+            'X-Jev-Cache': 'MISS',
+          });
+          res.end(raw);
+        }
+      } catch (err) {
+        sendJson(res, 502, { error: { code: 502, message: `route-skills failed: ${err.message}`, type: 'gateway_error' } });
+      }
+      return;
     }
 
     const coalesceKey = buildCoalesceKey(method, path, parsedBody);

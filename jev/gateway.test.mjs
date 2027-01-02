@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
+import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import {
   createJevGateway,
   FairPriorityScheduler,
@@ -953,5 +956,114 @@ test('forwardToUpstream strips hop-by-hop headers, Connection tokens, and intern
   } finally {
     await gw.close();
     await new Promise((r) => upstreamServer.close(r));
+  }
+});
+
+test('POST /jev/route-skills serves hot-index routes, caches hits, and returns 503 when index is missing', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'jev-gw-route-'));
+  let embedCalls = 0;
+  let rerankCalls = 0;
+  const embedServer = http.createServer((req, res) => {
+    req.resume();
+    req.on('end', () => {
+      embedCalls += 1;
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ data: [{ embedding: [1, 0, 0, 0] }] }));
+    });
+  });
+  const rerankServer = http.createServer((req, res) => {
+    const chunks = [];
+    req.on('data', c => chunks.push(c));
+    req.on('end', () => {
+      rerankCalls += 1;
+      const body = JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}');
+      const docs = Array.isArray(body.documents) ? body.documents : [];
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ results: docs.map((_, index) => ({ index, relevance_score: index === 0 ? 4.2 : -1.5 })) }));
+    });
+  });
+  await new Promise(r => embedServer.listen(0, '127.0.0.1', r));
+  await new Promise(r => rerankServer.listen(0, '127.0.0.1', r));
+  const embedEndpoint = `http://127.0.0.1:${embedServer.address().port}/v1/embeddings`;
+  const rerankEndpoint = `http://127.0.0.1:${rerankServer.address().port}/v1/rerank`;
+
+  const indexPath = join(dir, 'routing-index.v1.json');
+  const vecPath = join(dir, 'routing-vectors.f32');
+  const vectors = new Float32Array([1, 0, 0, 0, 0, 1, 0, 0]);
+  writeFileSync(vecPath, Buffer.from(vectors.buffer));
+  writeFileSync(indexPath, JSON.stringify({
+    version: 1,
+    generatedAt: '2027-01-02T00:00:00Z',
+    dim: 4,
+    vectorsFile: 'routing-vectors.f32',
+    skillCount: 2,
+    skills: [
+      {
+        name: 'alpha-deploy',
+        category: 'infrastructure',
+        description: 'Deploy alpha services safely to Kubernetes clusters with rollback.',
+        positiveText: 'Deploy alpha services safely to Kubernetes clusters with rollback.',
+        negativeText: '',
+        tags: ['deploy', 'kubernetes'],
+        tokens: ['alpha', 'deploy', 'kubernetes', 'rollback'],
+      },
+      {
+        name: 'beta-draw',
+        category: 'creative-media',
+        description: 'Draw cute pastel stickers and vector icons for websites.',
+        positiveText: 'Draw cute pastel stickers and vector icons for websites.',
+        negativeText: '',
+        tags: ['draw', 'pastel', 'icon'],
+        tokens: ['beta', 'draw', 'pastel', 'icon'],
+      },
+    ],
+  }));
+
+  const gw = createJevGateway({ host: '127.0.0.1', port: 0, upstream: 'http://127.0.0.1:18017' });
+  const gwAddr = await gw.listen();
+  const baseUrl = `http://127.0.0.1:${gwAddr.port}`;
+
+  try {
+    const missing = await fetch(`${baseUrl}/jev/route-skills`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ task: 'deploy alpha kubernetes', indexPath: join(dir, 'missing.json') }),
+    });
+    assert.equal(missing.status, 503);
+
+    const payload = JSON.stringify({ task: 'deploy alpha kubernetes', topK: 2, indexPath, embedEndpoint, rerankEndpoint });
+    const first = await fetch(`${baseUrl}/jev/route-skills`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: payload,
+    });
+    assert.equal(first.status, 200);
+    assert.equal(first.headers.get('x-jev-cache'), 'MISS');
+    const firstJson = await first.json();
+    assert.equal(firstJson.gatewayHotIndex, true);
+    assert.equal(firstJson.denseActive, true);
+    assert.equal(firstJson.needsStage2Qev, false);
+    assert.equal(firstJson.ranked[0]?.name, 'alpha-deploy');
+    const callsAfterFirst = { embedCalls, rerankCalls };
+    assert.ok(callsAfterFirst.embedCalls >= 1);
+    assert.ok(callsAfterFirst.rerankCalls >= 1);
+
+    const second = await fetch(`${baseUrl}/jev/route-skills`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: payload,
+    });
+    assert.equal(second.status, 200);
+    assert.equal(second.headers.get('x-jev-cache'), 'HIT');
+    assert.equal(embedCalls, callsAfterFirst.embedCalls);
+    assert.equal(rerankCalls, callsAfterFirst.rerankCalls);
+
+    const metrics = await (await fetch(`${baseUrl}/jev/queue-metrics`)).json();
+    assert.equal(metrics.routingIndexLoaded, true);
+  } finally {
+    await gw.close();
+    await new Promise(r => embedServer.close(r));
+    await new Promise(r => rerankServer.close(r));
+    rmSync(dir, { recursive: true, force: true });
   }
 });

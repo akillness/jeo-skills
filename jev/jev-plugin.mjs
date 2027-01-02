@@ -158,6 +158,25 @@ function scrubWorkflowField(val) {
   return val;
 }
 
+function pruneRotatedSegments(directory, prefix, retentionBytes = USAGE_RETENTION_BYTES) {
+  const escaped = prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const segRe = new RegExp(`^${escaped}\\..+\\.jsonl$`);
+  const segments = readdirSync(directory, { withFileTypes: true })
+    .filter(entry => entry.isFile() && segRe.test(entry.name))
+    .map(entry => ({ name: entry.name, path: join(directory, entry.name) }))
+    .sort((left, right) => right.name < left.name ? -1 : right.name > left.name ? 1 : 0);
+  let retained = 0;
+  for (const [index, segment] of segments.entries()) {
+    try {
+      const size = lstatSync(segment.path).size;
+      retained += size;
+      if (index > 0 && retained > retentionBytes) unlinkSync(segment.path);
+    } catch {
+      // A concurrently removed segment needs no further handling.
+    }
+  }
+}
+
 function appendBoundedJsonl(directory, filename, prefix, event, rotateBytes = USAGE_LEDGER_ROTATE_BYTES, retentionBytes = USAGE_RETENTION_BYTES) {
   try {
     mkdirSync(directory, { recursive: true, mode: 0o700 });
@@ -176,6 +195,7 @@ function appendBoundedJsonl(directory, filename, prefix, event, rotateBytes = US
         const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.(\d{3})Z$/, '$1Z');
         const rotated = join(directory, `${prefix}.${stamp}-${process.pid}-${randomUUID().slice(0, 8)}.jsonl`);
         try { renameSync(ledger, rotated); } catch {}
+        try { pruneRotatedSegments(directory, prefix, retentionBytes); } catch {}
       }
     }
     appendFileSync(ledger, `${JSON.stringify(event)}\n`, { mode: 0o600 });

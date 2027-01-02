@@ -2461,6 +2461,67 @@ async function selectHybridUnified(catalog, task, backend, kind, topK, { priorBo
     ? priorBoosts
     : (priorBoosts && typeof priorBoosts === 'object' ? new Map(Object.entries(priorBoosts)) : null);
   const shortlistLimit = fast ? 14 : 20;
+
+  if (kind === 'local' && process.env.JEV_GATEWAY_ROUTE !== '0' && !qevOnly && backend.endpoint) {
+    try {
+      const gwUrl = new URL(backend.endpoint);
+      const gwHost = gwUrl.hostname.toLowerCase().replace(/^\[|\]$/g, '');
+      if (gwHost === '127.0.0.1' || gwHost === 'localhost' || gwHost === '::1') {
+        const res = await fetch(`${gwUrl.origin}/jev/route-skills`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-Jev-Op': 'route-skills' },
+          body: JSON.stringify({
+            task,
+            topK,
+            fast,
+            denseOnly,
+            qevOnly,
+            allowReranker,
+            ...(process.env.JEV_ROUTING_INDEX_PATH ? { indexPath: process.env.JEV_ROUTING_INDEX_PATH } : {}),
+            openspacePriorMap: openspacePriorMap ? Object.fromEntries(openspacePriorMap) : null,
+          }),
+          signal: AbortSignal.timeout(4000),
+        });
+        if (res.ok) {
+          const data = await res.json();
+          const catalogMeta = CATALOG_META.get(catalog);
+          const catalogByName = catalogMeta?.byName || Object.fromEntries(catalog.skills.map(s => [s.name, s]));
+          const auxByName = catalogMeta?.auxByName || Object.create(null);
+          if (data?.gatewayHotIndex === true && !data.needsStage2Qev) {
+            const rehydrate = item => {
+              if (!item || !catalogByName[item.name]) return null;
+              const aux = auxByName[item.name] || {};
+              const resolvedPath = aux.resolvedPath || catalogByName[item.name].path || null;
+              const toonPath = aux.toonPath && existsSync(aux.toonPath) ? aux.toonPath : null;
+              return { ...item, resolvedPath, toonPath };
+            };
+            const finalists = (Array.isArray(data.finalists) ? data.finalists : []).map(rehydrate).filter(Boolean);
+            const ranked = (Array.isArray(data.ranked) ? data.ranked : []).map(rehydrate).filter(Boolean);
+            const allKnown = (Array.isArray(data.ranked) ? data.ranked : []).every(item => item && catalogByName[item.name]);
+            if (allKnown) {
+              return {
+                gate: { value: data.gate?.value ?? 1, threshold: GATE_THRESHOLD, values: {}, stats: data.gate?.stats || {} },
+                finalists,
+                ranked,
+                abstained: Boolean(data.abstained),
+                reason: data.reason,
+                stage2Mode: data.stage2Mode || 'bge-reranker-v2-m3',
+                rerankMs: data.rerankMs ?? null,
+                isMultiIntent: Boolean(data.isMultiIntent),
+                subQueries: data.subQueries || [],
+                envelope: null,
+                requests: data.requests ?? 0,
+                denseActive: Boolean(data.denseActive),
+              };
+            }
+          }
+        }
+      }
+    } catch {
+      // Gateway offline, timed out, or incompatible — fall back seamlessly to in-process routing.
+    }
+  }
+
   const stage1 = await ROUTING_ENGINE.retrieveHybridShortlist(task, catalog.skills, {
     shortlistLimit,
     openspacePriorMap,
